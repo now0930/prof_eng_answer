@@ -388,7 +388,7 @@ class GeneratedContractRegressionTests(unittest.TestCase):
     def test_patterns_outline_aliases_and_importance(self) -> None:
         patterns = self.model["expected_question_patterns"]
         outlines = self.model["recommended_outline"]
-        self.assertEqual(len(patterns), 11)
+        self.assertEqual(len(patterns), 12)
         water_anchor = "reduce_liquid_temperature_prevention"
         water_patterns = [row for row in patterns if "물 계통에서 온도 저하" in row["pattern"]]
         self.assertEqual(len(water_patterns), 1)

@@ -95,20 +95,88 @@ class FactAnchorEvidenceAdapterTests(unittest.TestCase):
             topic_ids=[topic],
         )
         rows = {row["requirement_id"]: row for row in result["requirements"]}
-        self.assertIn("cavitation_classification", rows)
-        self.assertIn("reduce_liquid_temperature_prevention", rows)
+        expected = {
+            "vapor_formation_condition",
+            "cavitation_classification",
+            "cavitation_flashing_commonality",
+            "cavitation_flashing_difference",
+            "cavitation_damage_mechanism",
+            "flashing_damage_mechanism",
+            "pressure_drop_staging_prevention",
+            "anti_cavitation_trim_not_flashing_cure",
+        }
+        self.assertEqual(set(rows), expected)
+        self.assertEqual(
+            result["question_contract_selections"][0]["mode"],
+            "explicit_question_contract",
+        )
+        self.assertNotIn("reduce_liquid_temperature_prevention", rows)
+        self.assertNotIn("higher_fl_low_recovery_selection", rows)
         self.assertNotIn("flashing_classification", rows)  # independent revision hold
         self.assertIn("기포가 붕괴한다", rows["cavitation_classification"]["evidence_text"])
-        self.assertIn("온도를 낮추어", rows["reduce_liquid_temperature_prevention"]["evidence_text"])
         self.assertEqual(
             result["question_scope_diagnostics"][0]["status"],
-            "INCOMPLETE_COMPOSITE_SCOPE",
+            "COVERED",
         )
-        self.assertIn(
-            "impact",
-            result["question_scope_diagnostics"][0]["unrepresented_facets"],
+        self.assertEqual(result["provider_calls"], 0)
+
+    def test_cavitation_composite_question_contract_limits_unrequested_requirements(self):
+        topic = "control_valve_cavitation_flashing_choked_flow_damage_prevention"
+        question = (
+            "액체용 제어 밸브에서 발생하는 캐비테이션(Cavitation), "
+            "플래싱(Flashing)의 발생 원리와 차이점을 설명하고, "
+            "각 현상이 제어 밸브/배관에 미치는 영향, "
+            "방지/저감 대책을 기술하시오."
         )
-        self.assertEqual(result["question_scope_diagnostics"][0]["score_effect"], "none")
+        answer = (
+            "밸브 restriction에서 유속이 증가하여 vena contracta의 Pvc가 "
+            "operating temperature의 Pv보다 낮아지면 cavitation과 flashing "
+            "모두 vapor가 형성될 수 있다. P2가 Pv보다 높게 회복되면 기포가 "
+            "collapse하여 cavitation이 되고, P2가 Pv보다 낮으면 vapor가 "
+            "downstream까지 지속되는 flashing이다. 두 현상은 Pvc<Pv에서 "
+            "시작하지만, cavitation은 bubble collapse, flashing은 persistent "
+            "two-phase flow가 핵심이다. Cavitation의 collapse는 microjet와 "
+            "local shock pressure를 만들어 trim/body pitting과 erosion, "
+            "vibration을 일으킬 수 있다. Flashing은 고속 two-phase jet와 "
+            "droplet impact로 valve outlet과 downstream pipe erosion을 "
+            "일으킬 수 있다. Cavitation은 pressure drop을 여러 stage로 "
+            "나누어 각 stage의 국부 압력 저하를 줄인다. Anti-cavitation trim은 "
+            "cavitation을 억제할 수 있지만 flashing vapor를 재응축하지 않는다. "
+            "Flashing이 불가피하면 outlet flow path와 downstream geometry/material을 "
+            "검토하여 erosion damage를 줄인다."
+        )
+        expected = {
+            "vapor_formation_condition",
+            "cavitation_classification",
+            "cavitation_flashing_commonality",
+            "cavitation_flashing_difference",
+            "cavitation_damage_mechanism",
+            "flashing_damage_mechanism",
+            "pressure_drop_staging_prevention",
+            "anti_cavitation_trim_not_flashing_cure",
+        }
+        result = evaluate_fact_anchor_requirements(
+            question_text=question,
+            answer_text=answer,
+            topic_ids=[topic],
+        )
+        rows = {row["requirement_id"]: row for row in result["requirements"]}
+        self.assertEqual(
+            result["question_contract_selections"][0]["mode"],
+            "explicit_question_contract",
+        )
+        self.assertEqual(set(rows), expected)
+        self.assertTrue(all(row["status"] == "SATISFIED" for row in rows.values()))
+        self.assertEqual(
+            result["question_scope_diagnostics"][0]["status"],
+            "COVERED",
+        )
+        self.assertEqual(result["provider_calls"], 0)
+        self.assertFalse({
+            "liquid_phase_change_operating_cases",
+            "reduce_liquid_temperature_prevention",
+            "higher_fl_low_recovery_selection",
+        } & set(rows))
 
     def test_noncomposite_scope_diagnostic_is_neutral(self):
         topic = "control_valve_cavitation_flashing_choked_flow_damage_prevention"

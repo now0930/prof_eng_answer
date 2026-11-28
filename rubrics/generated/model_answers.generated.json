@@ -1,5 +1,5 @@
 {
-  "version": "sha256-1190dc84777728639ebc45d07396a1d1f3d7df74d0cec823277748c306a89c12-generated-topic-pack-model-answers",
+  "version": "sha256-e209eac84adb741dedf06b7a6031480cb02ab506968a7e4c3113b5763b428c50-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -3485,6 +3485,20 @@
       "title_ko": "제어밸브의 캐비테이션·플래싱·액체 초크 유동 및 손상 방지",
       "question_type": "PRINCIPLE_INTERPRETATION",
       "expected_question_patterns": [
+        {
+          "pattern": "액체용 제어 밸브에서 발생하는 캐비테이션(Cavitation), 플래싱(Flashing)의 발생 원리와 차이점을 설명하고, 각 현상이 제어 밸브/배관에 미치는 영향, 방지/저감 대책을 기술하시오.",
+          "intent": "Vapor formation과 cavitation·flashing 차이, 각 손상 영향 및 대표 저감 대책을 평가하며 sizing factor와 모든 운전 케이스는 요구하지 않는다.",
+          "required_anchor_ids": [
+            "vapor_formation_condition",
+            "cavitation_classification",
+            "cavitation_flashing_commonality",
+            "cavitation_flashing_difference",
+            "cavitation_damage_mechanism",
+            "flashing_damage_mechanism",
+            "pressure_drop_staging_prevention",
+            "anti_cavitation_trim_not_flashing_cure"
+          ]
+        },
         {
           "pattern": "Liquid control valve의 P1→Pvc→P2 pressure profile과 pressure recovery를 설명하시오.",
           "intent": "Pressure profile과 vena-contracta minimum pressure를 설명한다.",
