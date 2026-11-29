@@ -55,20 +55,23 @@ def test_screening_inventory_and_historical_reconciliation():
 
 
 def test_proposals_preserve_source_identity_and_non_scoring_status():
-    proposal = load(REPORTS / "stage2_3_pilot_wording_proposals.json")
-    assert proposal["score_effect"] == "none"
+    paths = [REPORTS / "stage2_3_pilot_wording_proposals.json",
+             *sorted(REPORTS.glob("stage2_3_wording_batch_*.json"))]
     seen = set()
-    for row in proposal["rows"]:
-        source = ROOT / row["source_path"]
-        key = (row["topic_id"], row["anchor_id"])
-        assert key not in seen
-        seen.add(key)
-        assert blob_sha(source) == row["source_blob_sha"]
-        assert anchor_rows(source)[row["anchor_id"]] == row["before"]
-        assert row["proposed"].strip()
-        assert row["review_status"] == "PROPOSED_NOT_APPLIED"
-        assert row["score_effect"] == "none"
-    assert len(seen) == sum(proposal["counts"].values())
+    for path in paths:
+        proposal = load(path)
+        assert proposal["score_effect"] == "none"
+        assert len(proposal["rows"]) == sum(proposal["counts"].values())
+        for row in proposal["rows"]:
+            source = ROOT / row["source_path"]
+            key = (row["topic_id"], row["anchor_id"])
+            assert key not in seen
+            seen.add(key)
+            assert blob_sha(source) == row["source_blob_sha"]
+            assert anchor_rows(source)[row["anchor_id"]] == row["before"]
+            assert row["proposed"].strip()
+            assert row["review_status"] == "PROPOSED_NOT_APPLIED"
+            assert row["score_effect"] == "none"
     for filename, source_file, key in (
         ("stage4_concept_review.json", "engineering_concepts.json", "concepts"),
         ("stage4_predicate_review.json", "canonical_predicates.json", "predicates"),
