@@ -39,6 +39,112 @@ class GradeSubmissionNormalizerTest(
         )
         self.assertFalse(result["changed"])
 
+    def test_explicit_dabyeon_labels_preserve_boundaries(self) -> None:
+        newline = chr(10)
+        question_lines = [
+            "문제: PID 제어기의 특성을",
+            "정상상태 오차를 설명하시오.",
+        ]
+        expected_question = newline.join(
+            ["PID 제어기의 특성을", "정상상태 오차를 설명하시오."]
+        )
+        cases = (
+            (
+                "답변: Kₚ = 2.0,",
+                ["Tᵢ = 1.5, P₁ + P₂ → 0"],
+                ["Kₚ = 2.0,", "Tᵢ = 1.5, P₁ + P₂ → 0"],
+            ),
+            (
+                "답변：",
+                ["Kₚ = 2.0, Tᵢ = 1.5, P₁ + P₂ → 0"],
+                ["Kₚ = 2.0, Tᵢ = 1.5, P₁ + P₂ → 0"],
+            ),
+            ("답안", ["기존 답안"], ["기존 답안"]),
+            ("답안:", ["인라인 기존 답안"], ["인라인 기존 답안"]),
+            ("[답안]", ["괄호 기존 답안"], ["괄호 기존 답안"]),
+        )
+
+        for marker_line, answer_lines, expected_answer_lines in cases:
+            with self.subTest(marker_line=marker_line):
+                source = newline.join(
+                    [*question_lines, marker_line, *answer_lines]
+                )
+                result = normalize_grade_submission(source)
+                self.assertEqual(result["normalized_text"], source)
+                self.assertEqual(result["question_text"], expected_question)
+                self.assertEqual(
+                    result["answer_text"],
+                    newline.join(expected_answer_lines),
+                )
+                self.assertEqual(
+                    result["question_answer_boundary"]["status"],
+                    "explicit_question_answer_markers",
+                )
+
+        timestamped_source = newline.join(
+            [
+                *question_lines,
+                "[2026-08-19 오후 3:05] 답변: Kₚ = 2.0,",
+            ]
+        )
+        timestamped = normalize_grade_submission(timestamped_source)
+        self.assertEqual(
+            timestamped["normalized_text"],
+            newline.join([*question_lines, "답변: Kₚ = 2.0,"]),
+        )
+        self.assertEqual(timestamped["answer_text"], "Kₚ = 2.0,")
+        self.assertEqual(
+            timestamped["question_answer_boundary"]["status"],
+            "explicit_question_answer_markers",
+        )
+        self.assertIn("timestamp_prefix_removed", timestamped["events"])
+
+        natural_language_source = newline.join(
+            [
+                "문제: PID 제어기의 특성을 설명하시오.",
+                "답변에서 제어 이득을 설명한다.",
+                "답변의 목적은 안정성을 높이는 것이다.",
+            ]
+        )
+        natural_language = normalize_grade_submission(natural_language_source)
+        self.assertEqual(
+            natural_language["question_answer_boundary"]["status"],
+            "explicit_question_line",
+        )
+        self.assertEqual(
+            natural_language["answer_text"],
+            newline.join(
+                [
+                    "답변에서 제어 이득을 설명한다.",
+                    "답변의 목적은 안정성을 높이는 것이다.",
+                ]
+            ),
+        )
+
+        questionless_source = "답변: Kₚ = 2.0, Tᵢ = 1.5"
+        questionless = normalize_grade_submission(questionless_source)
+        self.assertEqual(questionless["question_text"], "")
+        self.assertEqual(questionless["answer_text"], questionless_source)
+        self.assertEqual(
+            questionless["question_answer_boundary"]["status"],
+            "unknown_answer_only",
+        )
+        self.assertTrue(
+            questionless["question_answer_boundary"]["manual_review_required"]
+        )
+
+        idempotent_source = newline.join(
+            [*question_lines, "답변: Kₚ = 2.0,", "Tᵢ = 1.5"]
+        )
+        first = normalize_grade_submission(idempotent_source)
+        second = normalize_grade_submission(first["normalized_text"])
+        self.assertEqual(first["normalized_text"], second["normalized_text"])
+        self.assertEqual(
+            first["question_answer_boundary"]["status"],
+            second["question_answer_boundary"]["status"],
+        )
+        self.assertEqual(first["answer_text"], second["answer_text"])
+
     def test_nested_grade_uses_last_submission(
         self,
     ) -> None:

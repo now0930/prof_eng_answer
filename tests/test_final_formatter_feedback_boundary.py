@@ -219,10 +219,163 @@ class FinalFormatterFeedbackBoundaryTest(unittest.TestCase):
                     self.assertNotIn(token, source)
 
 
+    @staticmethod
+    def _score_adjustment_grade(total_score, component_scores, deterministic_score):
+        names = (
+            ("A_structure", 3),
+            ("B_requirement_completeness", 6),
+            ("C_fact_correctness", 8),
+            ("D_engineering_judgment", 6),
+            ("E_linkage", 2),
+        )
+        return {
+            "marker": "DETERMINISTIC_GRADING_PRIMARY_V1",
+            "total_score": total_score,
+            "max_score": 25,
+            "score_range": "18~19",
+            "confidence": "high",
+            "official_pass_score": 15,
+            "practical_target_score": 17.5,
+            "high_score_target": 20,
+            "summary": "합성 답안 채점",
+            "deterministic_score": deterministic_score,
+            "breakdown": [
+                {
+                    "item": name,
+                    "score": score,
+                    "max_score": maximum,
+                    "reason": "합성 근거",
+                }
+                for (name, maximum), score in zip(names, component_scores)
+            ],
+        }
+
+    def test_ceiling_mismatch_shows_evidence_reason(self):
+        grade = self._score_adjustment_grade(
+            18.5,
+            [3, 5, 8, 2.5, 1],
+            {
+                "raw_score": 19.5,
+                "total_score": 18.5,
+                "applied_ceiling": 18.5,
+                "pass_evidence_eligible": True,
+                "high_score_evidence_eligible": False,
+                "high_score_ineligible_ceiling": 18.5,
+                "attempt_floor_applied": False,
+                "evidenced_attempt_floor_applied": False,
+                "technically_adequate_floor_applied": False,
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("A~E 항목 합계 19.5점 -> 최종 점수 18.5점", rendered)
+        self.assertIn("ceiling 18.5점 적용", rendered)
+        self.assertIn("고득점 증거 기준 미충족", rendered)
+
+    def test_attempt_floor_mismatch_shows_floor_reason(self):
+        grade = self._score_adjustment_grade(
+            4.5,
+            [1.5, 1, 0, 0, 0],
+            {
+                "score_before_floors": 2.5,
+                "raw_score": 4.5,
+                "total_score": 4.5,
+                "applied_ceiling": 11,
+                "pass_evidence_eligible": False,
+                "high_score_evidence_eligible": False,
+                "attempt_floor_applied": True,
+                "evidenced_attempt_floor_applied": False,
+                "technically_adequate_floor_applied": False,
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("A~E 항목 합계 2.5점 -> 최종 점수 4.5점", rendered)
+        self.assertIn("비어 있지 않은 답안 응시 하한 4.5점 적용", rendered)
+        self.assertIn("하한 적용 전 계산값: 2.5점", rendered)
+
+    def test_equal_ae_and_final_scores_have_no_adjustment_text(self):
+        grade = self._score_adjustment_grade(
+            16,
+            [3, 4, 5, 2, 2],
+            {
+                "score_before_floors": 16,
+                "raw_score": 16,
+                "total_score": 16,
+                "applied_ceiling": 18.5,
+                "pass_evidence_eligible": True,
+                "high_score_evidence_eligible": False,
+                "attempt_floor_applied": False,
+                "evidenced_attempt_floor_applied": False,
+                "technically_adequate_floor_applied": False,
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertNotIn("A~E 항목 합계", rendered)
+
+    def test_equal_ae_and_final_scores_ignore_inconsistent_intermediate_metadata(self):
+        grade = self._score_adjustment_grade(
+            16,
+            [3, 4, 5, 2, 2],
+            {
+                "score_before_floors": 15,
+                "raw_score": 15,
+                "total_score": 16,
+                "applied_ceiling": 18.5,
+                "attempt_floor_applied": False,
+                "evidenced_attempt_floor_applied": False,
+                "technically_adequate_floor_applied": False,
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertNotIn("A~E 항목 합계", rendered)
+        self.assertNotIn("조정 사유:", rendered)
+
+
 # STAGE18B3_STRUCTURED_DEFECT_OUTPUT_PRIORITY_V1
 class StructuredDefectFinalFormatterPriorityTest(
     unittest.TestCase
 ):
+    @staticmethod
+    def _score_adjustment_grade(total_score, component_scores, deterministic_score):
+        names = (
+            ("A_structure", 3),
+            ("B_requirement_completeness", 6),
+            ("C_fact_correctness", 8),
+            ("D_engineering_judgment", 6),
+            ("E_linkage", 2),
+        )
+        return {
+            "marker": "DETERMINISTIC_GRADING_PRIMARY_V1",
+            "total_score": total_score,
+            "max_score": 25,
+            "score_range": "18~19",
+            "confidence": "high",
+            "official_pass_score": 15,
+            "practical_target_score": 17.5,
+            "high_score_target": 20,
+            "summary": "합성 답안 채점",
+            "deterministic_score": deterministic_score,
+            "breakdown": [
+                {
+                    "item": name,
+                    "score": score,
+                    "max_score": maximum,
+                    "reason": "합성 근거",
+                }
+                for (name, maximum), score in zip(names, component_scores)
+            ],
+        }
     @staticmethod
     def _grade() -> dict:
         return {
@@ -403,6 +556,391 @@ class StructuredDefectFinalFormatterPriorityTest(
             "비용·유지보수 검토",
             rendered,
         )
+
+
+    def test_combined_floor_and_ceiling_displays_intermediate_scores(self):
+        grade = self._score_adjustment_grade(
+            12,
+            [3, 2, 2, 2, 1],
+            {
+                "score_before_floors": 10,
+                "raw_score": 15,
+                "total_score": 12,
+                "applied_ceiling": 12,
+                "pass_evidence_eligible": False,
+                "high_score_evidence_eligible": False,
+                "high_score_ineligible_ceiling": 12,
+                "attempt_floor_applied": False,
+                "evidenced_attempt_floor_applied": False,
+                "technically_adequate_floor_applied": True,
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("A~E 항목 합계 10점 -> 최종 점수 12점", rendered)
+        self.assertIn("하한 적용 전 계산값: 10점", rendered)
+        self.assertIn("floor 반영 후 원점수: 15점", rendered)
+        self.assertIn("ceiling 12점 적용", rendered)
+
+
+    def test_binding_ceiling_does_not_infer_reason_from_eligibility(self):
+        grade = self._score_adjustment_grade(
+            12,
+            [3, 4, 5, 2, 1],
+            {
+                "raw_score": 15,
+                "total_score": 12,
+                "applied_ceiling": 12,
+                "pass_evidence_eligible": False,
+                "high_score_evidence_eligible": False,
+                "high_score_ineligible_ceiling": 18.5,
+                "attempt_floor_applied": False,
+                "evidenced_attempt_floor_applied": False,
+                "technically_adequate_floor_applied": False,
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("ceiling 12점 적용", rendered)
+        self.assertNotIn("합격 증거 기준 미충족", rendered)
+        self.assertNotIn("고득점 증거 기준 미충족", rendered)
+
+
+    def test_floor_then_difficulty_ceiling_displays_intermediate_scores(self):
+        grade = self._score_adjustment_grade(
+            12,
+            [3, 2, 2, 2, 1],
+            {
+                "score_before_floors": 10,
+                "raw_score": 15,
+                "total_score": 15,
+                "applied_ceiling": 24,
+                "maximum_automatic_score": 24,
+                "pass_evidence_eligible": True,
+                "high_score_evidence_eligible": False,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": False,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+                "attempt_floor_applied": False,
+                "evidenced_attempt_floor_applied": False,
+                "technically_adequate_floor_applied": True,
+            },
+        )
+        grade["difficulty_ceiling_evaluation"] = {
+            "cap_applied": True,
+            "original_score": 15,
+            "recommended_cap": 12,
+            "capped_score": 12,
+            "reason": "synthetic difficulty policy",
+        }
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("A~E 항목 합계 10점 -> 최종 점수 12점", rendered)
+        self.assertIn("하한 적용 전 계산값: 10점", rendered)
+        self.assertIn("floor 반영 후 원점수: 15점", rendered)
+        self.assertIn("난이도 ceiling 12점 적용: synthetic difficulty policy", rendered)
+
+    def test_stacked_floor_flags_report_only_effective_floor(self):
+        grade = self._score_adjustment_grade(
+            7,
+            [1.5, 1, 0, 0, 0],
+            {
+                "score_before_floors": 2.5,
+                "raw_score": 7,
+                "total_score": 7,
+                "applied_ceiling": 11,
+                "attempt_floor_applied": True,
+                "evidenced_attempt_floor_applied": True,
+                "technically_adequate_floor_applied": False,
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("근거가 확인된 답안의 최소 점수 floor 적용", rendered)
+        self.assertNotIn("비어 있지 않은 답안 응시 하한 적용", rendered)
+
+    def test_fatal_ceiling_binds_despite_other_ineligible_flags(self):
+        grade = self._score_adjustment_grade(
+            12,
+            [3, 4, 5, 2, 1],
+            {
+                "raw_score": 15,
+                "total_score": 12,
+                "applied_ceiling": 12,
+                "maximum_automatic_score": 24,
+                "pass_evidence_eligible": False,
+                "high_score_evidence_eligible": False,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": True,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+                "attempt_floor_applied": False,
+                "evidenced_attempt_floor_applied": False,
+                "technically_adequate_floor_applied": False,
+            },
+        )
+        grade["logic_check_evaluation"] = {
+            "fatal_error_detected": True,
+            "findings": [
+                {
+                    "classification": "core_error",
+                    "recommended_ceiling": 12,
+                }
+            ],
+        }
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("ceiling 12점 적용", rendered)
+        self.assertIn("검증된 Fatal/core-error finding", rendered)
+        self.assertNotIn("합격 증거 기준 미충족", rendered)
+        self.assertNotIn("고득점 요구조건 미충족", rendered)
+        self.assertNotIn("분량 고득점 증거 미충족", rendered)
+
+    def test_fatal_binding_is_not_mislabeled_from_other_eligibility(self):
+        grade = self._score_adjustment_grade(
+            18.5,
+            [3, 5, 8, 2.5, 1],
+            {
+                "raw_score": 19.5,
+                "total_score": 18.5,
+                "applied_ceiling": 18.5,
+                "maximum_automatic_score": 24,
+                "high_score_ineligible_ceiling": 18.5,
+                "pass_evidence_eligible": True,
+                "high_score_evidence_eligible": False,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": True,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+            },
+        )
+        grade["logic_check_evaluation"] = {
+            "findings": [
+                {
+                    "classification": "fatal",
+                    "recommended_ceiling": 18.5,
+                }
+            ],
+        }
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("검증된 Fatal/core-error finding", rendered)
+        self.assertNotIn("분량 고득점 증거 미충족", rendered)
+        self.assertNotIn("고득점 요구조건 미충족", rendered)
+
+    def test_no_satisfied_nonfatal_ceiling_is_attributed_when_binding(self):
+        grade = self._score_adjustment_grade(
+            11,
+            [3, 4, 5, 2, 1],
+            {
+                "raw_score": 15,
+                "total_score": 11,
+                "applied_ceiling": 11,
+                "maximum_automatic_score": 24,
+                "pass_evidence_eligible": False,
+                "high_score_evidence_eligible": False,
+                "no_satisfied_nonfatal_ceiling_applied": True,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": False,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("충족 요건 없는 비치명 답안 상한", rendered)
+        self.assertNotIn("합격 증거 기준 미충족", rendered)
+        self.assertNotIn("분량 고득점 증거 미충족", rendered)
+
+    def test_requirement_high_score_ceiling_is_attributed_when_binding(self):
+        grade = self._score_adjustment_grade(
+            19.99,
+            [3, 5, 8, 3, 1],
+            {
+                "raw_score": 22,
+                "total_score": 19.99,
+                "applied_ceiling": 19.99,
+                "maximum_automatic_score": 24,
+                "pass_evidence_eligible": True,
+                "high_score_evidence_eligible": False,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": True,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("고득점 요구조건 미충족", rendered)
+        self.assertNotIn("분량 고득점 증거 미충족", rendered)
+
+    def test_pass_evidence_reason_is_reported_only_when_binding(self):
+        grade = self._score_adjustment_grade(
+            14.5,
+            [3, 4, 5, 2, 1],
+            {
+                "raw_score": 15,
+                "total_score": 14.5,
+                "applied_ceiling": 14.5,
+                "maximum_automatic_score": 24,
+                "pass_evidence_eligible": False,
+                "high_score_evidence_eligible": False,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": False,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("합격 증거 기준 미충족", rendered)
+        self.assertNotIn("고득점 요구조건 미충족", rendered)
+        self.assertNotIn("분량 고득점 증거 미충족", rendered)
+
+    def test_high_score_evidence_ceiling_is_reported_when_binding(self):
+        grade = self._score_adjustment_grade(
+            18.5,
+            [3, 5, 8, 2, 1],
+            {
+                "raw_score": 20,
+                "total_score": 18.5,
+                "applied_ceiling": 18.5,
+                "maximum_automatic_score": 24,
+                "pass_evidence_eligible": True,
+                "high_score_evidence_eligible": True,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": False,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("분량 고득점 증거 미충족", rendered)
+
+    def test_automatic_policy_ceiling_is_reported_when_binding(self):
+        grade = self._score_adjustment_grade(
+            24,
+            [3, 6, 8, 6, 2],
+            {
+                "raw_score": 25,
+                "total_score": 24,
+                "applied_ceiling": 24,
+                "maximum_automatic_score": 24,
+                "pass_evidence_eligible": True,
+                "high_score_evidence_eligible": True,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": True,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("일반 자동 점수 상한", rendered)
+
+    def test_tied_binding_ceilings_report_each_actual_reason(self):
+        grade = self._score_adjustment_grade(
+            14.5,
+            [3, 6, 8, 2, 1],
+            {
+                "raw_score": 20,
+                "total_score": 14.5,
+                "applied_ceiling": 14.5,
+                "maximum_automatic_score": 24,
+                "pass_evidence_eligible": False,
+                "high_score_evidence_eligible": False,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": True,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+            },
+        )
+        grade["logic_check_evaluation"] = {
+            "findings": [
+                {
+                    "severity": "fatal",
+                    "recommended_ceiling": 14.5,
+                }
+            ],
+        }
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn("검증된 Fatal/core-error finding", rendered)
+        self.assertIn("합격 증거 기준 미충족", rendered)
+        self.assertNotIn("고득점 요구조건 미충족", rendered)
+
+    def test_inconsistent_ceiling_metadata_is_not_attributed(self):
+        grade = self._score_adjustment_grade(
+            13,
+            [3, 5, 8, 2.5, 1],
+            {
+                "raw_score": 19.5,
+                "total_score": 13,
+                "applied_ceiling": 12,
+                "maximum_automatic_score": 24,
+                "pass_evidence_eligible": True,
+                "high_score_evidence_eligible": True,
+                "score_evidence": {
+                    "high_score_eligibility": {
+                        "eligible": True,
+                        "ceiling_when_ineligible": 18.5,
+                    }
+                },
+            },
+        )
+
+        import bot
+        rendered = bot.format_result(grade)
+
+        self.assertIn(
+            "적용 floor/ceiling 사유 metadata가 없거나 일치하지 않음",
+            rendered,
+        )
+        self.assertNotIn("ceiling 12점 적용", rendered)
 
 
 if __name__ == "__main__":

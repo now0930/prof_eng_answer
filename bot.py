@@ -12,6 +12,7 @@ from grading_agents import run_agent_pipeline
 from grading.scoring.grade_output_summarizer import summarize_grade_for_telegram
 from grading.providers.settings import get_chat_provider, set_chat_provider, reset_chat_provider, provider_label
 from grading.scoring.grade_score_reconciler import reconcile_grade_score
+from grading.scoring.deterministic_primary_grader import DeterministicPrimaryError
 from grading.scoring.grade_submission_normalizer import (
     attach_submission_normalization,
     normalize_grade_submission,
@@ -824,15 +825,49 @@ def grade_answer(chat_id, raw_text, state):
         save_meta(sid, meta)
         return sid, {"input_review_required": True}, None
 
-    raw_result, parsed = run_agent_pipeline(
-        call_ollama_fn=call_ollama,
-        raw_text=raw_text,
-        rubric=rubric,
-        sid=sid,
-        image_count=image_count,
-        session_dir=session_dir,
-        qualitative_de_provider=get_chat_provider(chat_id),
-    )
+    try:
+        raw_result, parsed = run_agent_pipeline(
+            call_ollama_fn=call_ollama,
+            raw_text=raw_text,
+            rubric=rubric,
+            sid=sid,
+            image_count=image_count,
+            session_dir=session_dir,
+            qualitative_de_provider=get_chat_provider(chat_id),
+        )
+    except DeterministicPrimaryError as exc:
+        if exc.failure_stage != "deterministic_topic_routing":
+            raise
+        occurred_at = datetime.now().isoformat(timespec="seconds")
+        failure = {
+            "schema_version": "grading_failure.v1",
+            "session_id": sid,
+            "failure_stage": exc.failure_stage,
+            "reason": str(exc),
+            "routing_context": exc.failure_context or {},
+            "occurred_at": occurred_at,
+            "telegram_notification": {"status": "pending"},
+        }
+        (session_dir / "grading_failure.json").write_text(
+            json.dumps(failure, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        meta["status"] = "grading_abstained"
+        meta["grading_failure"] = {
+            "session_id": sid,
+            "failure_stage": exc.failure_stage,
+            "occurred_at": occurred_at,
+        }
+        save_meta(sid, meta)
+        hold_reason = (exc.failure_context or {}).get("hold_reason") or str(exc)
+        log(
+            f"grading stopped session={sid} "
+            f"failure_stage={exc.failure_stage} hold_reason={hold_reason}"
+        )
+        return sid, {
+            "topic_routing_abstained": True,
+            "failure_stage": exc.failure_stage,
+        }, None
 
     if parsed:
         parsed = reconcile_grade_score(
@@ -1100,12 +1135,283 @@ def format_result(parsed, sid=None):
     lines.append(f"{score_label}: {_display_score(total)}/{max_score:g}")
     if deterministic_grade:
         deterministic_score = parsed.get("deterministic_score") or {}
-        if deterministic_score.get("attempt_floor_applied"):
+        floor_display = (
+            ("technically_adequate_floor_applied", "기술적 적정성 floor 15점 적용"),
+            ("evidenced_attempt_floor_applied", "근거가 확인된 답안의 최소 점수 floor 적용"),
+            ("attempt_floor_applied", "비어 있지 않은 답안 응시 하한 4.5점 적용"),
+        )
+        effective_floor = next(
+            (
+                label
+                for flag, label in floor_display
+                if deterministic_score.get(flag) is True
+            ),
+            None,
+        )
+        if effective_floor is not None:
             pre_floor = deterministic_score.get("score_before_floors")
             lines.append(
-                "※ 비어 있지 않은 답안 응시 하한 4.5점 적용"
-                + (f" (하한 적용 전 계산값: {_display_score(pre_floor)}점)" if pre_floor is not None else "")
+                "※ "
+                + effective_floor
+                + (
+                    f" (하한 적용 전 계산값: {_display_score(pre_floor)}점)"
+                    if pre_floor is not None
+                    else ""
+                )
             )
+            raw_score = deterministic_score.get("raw_score")
+            if (
+                isinstance(pre_floor, (int, float))
+                and not isinstance(pre_floor, bool)
+                and math.isfinite(float(pre_floor))
+                and isinstance(raw_score, (int, float))
+                and not isinstance(raw_score, bool)
+                and math.isfinite(float(raw_score))
+                and not math.isclose(
+                    float(pre_floor), float(raw_score), abs_tol=0.01
+                )
+            ):
+                lines.append(
+                    f"※ floor 반영 후 원점수: {_display_score(raw_score)}점"
+                )
+
+        layer_names = (
+            "A_structure",
+            "B_requirement_completeness",
+            "C_fact_correctness",
+            "D_engineering_judgment",
+            "E_linkage",
+        )
+        breakdown = parsed.get("breakdown") or []
+        layer_scores = {
+            row.get("item"): row.get("score")
+            for row in breakdown
+            if isinstance(row, dict)
+        } if isinstance(breakdown, list) else {}
+        component_scores = [layer_scores.get(name) for name in layer_names]
+        if all(
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(float(value))
+            for value in component_scores
+        ) and isinstance(total, (int, float)) and not isinstance(total, bool):
+            breakdown_total = sum(float(value) for value in component_scores)
+            final_total = float(total)
+            pre_floor_score = deterministic_score.get("score_before_floors")
+            raw_score = deterministic_score.get("raw_score")
+            if math.isfinite(final_total) and not math.isclose(
+                breakdown_total, final_total, abs_tol=0.01
+            ):
+                reasons = []
+                if effective_floor is not None:
+                    reasons.append(effective_floor)
+
+                if (
+                    isinstance(raw_score, (int, float))
+                    and not isinstance(raw_score, bool)
+                    and math.isfinite(float(raw_score))
+                    and float(raw_score) > final_total
+                ):
+                    applied_ceiling = deterministic_score.get(
+                        "applied_ceiling"
+                    )
+                    if (
+                        isinstance(applied_ceiling, (int, float))
+                        and not isinstance(applied_ceiling, bool)
+                        and math.isfinite(float(applied_ceiling))
+                        and math.isclose(
+                            final_total,
+                            float(applied_ceiling),
+                            abs_tol=0.01,
+                        )
+                        and float(raw_score) > float(applied_ceiling)
+                    ):
+                        ceiling_candidates = []
+
+                        def add_ceiling_candidate(value, label):
+                            if (
+                                isinstance(value, (int, float))
+                                and not isinstance(value, bool)
+                                and math.isfinite(float(value))
+                            ):
+                                ceiling_candidates.append(
+                                    (float(value), label)
+                                )
+
+                        logic_evaluation = parsed.get(
+                            "logic_check_evaluation"
+                        ) or {}
+                        findings = (
+                            logic_evaluation.get("findings", [])
+                            if isinstance(logic_evaluation, dict)
+                            else []
+                        )
+                        if isinstance(findings, list):
+                            for finding in findings:
+                                if not isinstance(finding, dict):
+                                    continue
+                                classification = str(
+                                    finding.get("classification") or ""
+                                ).strip().lower()
+                                severity = str(
+                                    finding.get("severity") or ""
+                                ).strip().lower()
+                                if classification in {
+                                    "fatal", "core_error", "core-error"
+                                } or severity in {
+                                    "fatal", "core_error", "core-error"
+                                }:
+                                    add_ceiling_candidate(
+                                        finding.get("recommended_ceiling"),
+                                        "검증된 Fatal/core-error finding",
+                                    )
+
+                        add_ceiling_candidate(
+                            deterministic_score.get(
+                                "maximum_automatic_score"
+                            ),
+                            "일반 자동 점수 상한",
+                        )
+                        from grading.scoring.deterministic_score_engine import (
+                            HIGH_SCORE_EVIDENCE_CEILING_RATIO,
+                            NO_SATISFIED_NONFATAL_CEILING_RATIO,
+                            PASS_EVIDENCE_CEILING_RATIO,
+                        )
+
+                        cap_max_score = deterministic_score.get(
+                            "max_score", max_score
+                        )
+                        if (
+                            isinstance(cap_max_score, (int, float))
+                            and not isinstance(cap_max_score, bool)
+                            and math.isfinite(float(cap_max_score))
+                        ):
+                            if (
+                                deterministic_score.get(
+                                    "pass_evidence_eligible"
+                                ) is False
+                            ):
+                                add_ceiling_candidate(
+                                    float(cap_max_score)
+                                    * PASS_EVIDENCE_CEILING_RATIO,
+                                    "합격 증거 기준 미충족",
+                                )
+                            if (
+                                deterministic_score.get(
+                                    "high_score_evidence_eligible"
+                                ) is False
+                            ):
+                                add_ceiling_candidate(
+                                    float(cap_max_score)
+                                    * HIGH_SCORE_EVIDENCE_CEILING_RATIO,
+                                    "고득점 요구조건 미충족",
+                                )
+                            if (
+                                deterministic_score.get(
+                                    "no_satisfied_nonfatal_ceiling_applied"
+                                ) is True
+                            ):
+                                add_ceiling_candidate(
+                                    float(cap_max_score)
+                                    * NO_SATISFIED_NONFATAL_CEILING_RATIO,
+                                    "충족 요건 없는 비치명 답안 상한",
+                                )
+
+                        score_evidence = deterministic_score.get(
+                            "score_evidence"
+                        ) or {}
+                        high_score_eligibility = (
+                            score_evidence.get(
+                                "high_score_eligibility"
+                            ) or {}
+                            if isinstance(score_evidence, dict)
+                            else {}
+                        )
+                        if (
+                            isinstance(high_score_eligibility, dict)
+                            and high_score_eligibility.get("eligible")
+                            is False
+                        ):
+                            add_ceiling_candidate(
+                                high_score_eligibility.get(
+                                    "ceiling_when_ineligible"
+                                ),
+                                "분량 고득점 증거 미충족",
+                            )
+                        elif (
+                            not isinstance(high_score_eligibility, dict)
+                            or high_score_eligibility.get("eligible") is not True
+                        ):
+                            add_ceiling_candidate(
+                                deterministic_score.get(
+                                    "high_score_ineligible_ceiling"
+                                ),
+                                "고득점 증거 기준 미충족",
+                            )
+
+                        binding_reasons = list(dict.fromkeys(
+                            label
+                            for ceiling, label in ceiling_candidates
+                            if math.isclose(
+                                ceiling,
+                                float(applied_ceiling),
+                                abs_tol=0.01,
+                            )
+                        ))
+                        if binding_reasons:
+                            reasons.append(
+                                f"ceiling {_display_score(applied_ceiling)}점 적용"
+                                f" ({', '.join(binding_reasons)})"
+                            )
+                        else:
+                            reasons.append(
+                                f"ceiling {_display_score(applied_ceiling)}점 적용"
+                                " (상한 원인 metadata가 없거나 일치하지 않음)"
+                            )
+
+                difficulty_ceiling = parsed.get(
+                    "difficulty_ceiling_evaluation"
+                ) or {}
+                if isinstance(difficulty_ceiling, dict) and (
+                    difficulty_ceiling.get("cap_applied") is True
+                ):
+                    difficulty_cap = difficulty_ceiling.get("capped_score")
+                    difficulty_original = difficulty_ceiling.get(
+                        "original_score"
+                    )
+                    if (
+                        isinstance(difficulty_cap, (int, float))
+                        and not isinstance(difficulty_cap, bool)
+                        and math.isfinite(float(difficulty_cap))
+                        and isinstance(difficulty_original, (int, float))
+                        and not isinstance(difficulty_original, bool)
+                        and math.isfinite(float(difficulty_original))
+                        and float(difficulty_original) > float(difficulty_cap)
+                        and math.isclose(
+                            final_total,
+                            float(difficulty_cap),
+                            abs_tol=0.01,
+                        )
+                    ):
+                        cap_reason = str(
+                            difficulty_ceiling.get("reason") or ""
+                        ).strip()
+                        reasons.append(
+                            "난이도 ceiling "
+                            f"{_display_score(difficulty_cap)}점 적용"
+                            + (f": {cap_reason}" if cap_reason else "")
+                        )
+
+                if not reasons:
+                    reasons.append(
+                        "적용 floor/ceiling 사유 metadata가 없거나 "
+                        "일치하지 않음"
+                    )
+                lines.append(
+                    f"※ A~E 항목 합계 {_display_score(breakdown_total)}점 -> "
+                    f"최종 점수 {_display_score(final_total)}점; "
+                    f"조정 사유: {'; '.join(reasons)}"
+                )
     lines.append(f"예상 점수대: {score_range}")
     lines.append(f"신뢰도: {confidence}")
     if deterministic_grade:
@@ -1780,13 +2086,46 @@ def _ensure_fresh_grade_session(
         meta.get("status") or ""
     ).strip().lower()
 
-    if status == "graded":
+    if status in {"graded", "grading_abstained"}:
         sid = new_session(
             chat_id,
             state,
         )
 
     return sid
+
+
+def _notify_topic_routing_abstention(chat_id, sid, raw_result):
+    if not isinstance(raw_result, dict) or not raw_result.get("topic_routing_abstained"):
+        return False
+
+    failure_path = SESSIONS_DIR / sid / "grading_failure.json"
+    failure = json.loads(failure_path.read_text(encoding="utf-8"))
+    message = "문제에 맞는 채점 기준을 확정하지 못해 채점을 종료했습니다"
+    try:
+        send_message(chat_id, message)
+    except Exception as exc:
+        failure["telegram_notification"] = {
+            "status": "failed",
+            "failure_stage": "telegram_notification",
+            "error_type": type(exc).__name__,
+        }
+        failure_path.write_text(
+            json.dumps(failure, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        log(
+            f"Telegram notification failed session={sid} "
+            f"failure_stage=telegram_notification error_type={type(exc).__name__}"
+        )
+        return True
+
+    failure["telegram_notification"] = {"status": "sent"}
+    failure_path.write_text(
+        json.dumps(failure, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return True
 
 
 def _finalize_pending_grade(chat_id, state):
@@ -1854,6 +2193,8 @@ def _finalize_pending_grade(chat_id, state):
                 "grade session mismatch: "
                 f"prepared={prepared_sid} actual={sid}"
             )
+        if _notify_topic_routing_abstention(chat_id, sid, raw_result):
+            return
         if isinstance(raw_result, dict) and raw_result.get(
             "input_review_required"
         ):
@@ -1885,6 +2226,8 @@ def _finalize_pending_grade(chat_id, state):
             "grade session mismatch: "
             f"prepared={prepared_sid} actual={sid}"
         )
+    if _notify_topic_routing_abstention(chat_id, sid, raw_result):
+        return
     if isinstance(raw_result, dict) and raw_result.get(
         "input_review_required"
     ):
