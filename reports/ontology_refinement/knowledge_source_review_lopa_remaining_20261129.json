@@ -1,0 +1,144 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+  "reviewed_blob": "c4691f4c131eff3b6e3e026ece55acc69d18ef7b",
+  "prior_review": "knowledge_source_review_lopa_rrf_20261129.json",
+  "source": "The Safety Critical Systems Handbook (2016), printed pages cited per row",
+  "status": "SOURCE_REVIEW_CANDIDATES_NOT_APPROVED",
+  "rows": [
+    {
+      "anchor_id": "hazop_lopa_hazop_role",
+      "statement": "HAZOP은 가이드워드를 이용하여 공정 편차, 원인, 결과 및 보호수단을 체계적으로 식별한다. HAZOP 자체가 목표 SIL을 직접 결정하는 것은 아니다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§1.7 pp.19–23; §2.1",
+      "scope": "HAZOP identifies deviations/causes/consequences/safeguards; SIL allocation is separate.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_lopa_scenario_boundary",
+      "statement": "LOPA는 하나의 개시사건, 하나의 결과 종점 및 해당 운전조건으로 정의된 시나리오를 분석 단위로 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§2.1.2 pp.35–36; §1.7.6 p.23",
+      "scope": "Individual initiating-cause rows and consequence categories supported; strict one-initiator scenario definition not directly established; aggregate relevant causes.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_consequence_without_credited_protection",
+      "statement": "LOPA consequence는 해당 scenario에서 credit하려는 보호계층의 효과를 먼저 포함하지 않은 상태로 정의해야 순환논리와 이중계산을 피할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "p.23; pp.35–36",
+      "scope": "Unprotected consequence before credit; avoid double counting as derived rationale.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_ipl_definition",
+      "statement": "IPL은 특정 scenario를 예방하거나 결과를 완화하는 독립된 보호수단으로서 기능이 명확하고 성능을 검증할 수 있어야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.35–36",
+      "scope": "Specific protective role, independence and PFD supported; full formal IPL criteria need direct guidance.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_ipl_specificity",
+      "statement": "보호수단은 분석 대상 시나리오에 대해 구체적인 위험감소 기능을 수행해야 한다. 일반적인 우수 설계나 교육만으로 IPL을 인정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.35–36",
+      "scope": "Applicable protection for hazard supported; categorical exclusion of generic training not explicitly established.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_ipl_dependability_auditability",
+      "statement": "IPL은 요구 시 동작할 충분한 dependability와 시험·정비·기록을 통한 auditability를 갖추어야 하며 주장한 PFD를 수명주기 동안 유지해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.35–36,44,154",
+      "scope": "PFD and lifecycle audit supported; IPL-specific auditability criteria require additional source.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_no_double_counting",
+      "statement": "동일 Sensor, Logic Solver, Final Element, Utility 또는 동일 작업자 대응에 의존하는 보호기능은 독립성이 입증되지 않으면 서로 다른 IPL로 중복 credit하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.35–36,156",
+      "scope": "Shared resources are dependency candidates, not automatic proof of dependence; independent credit requires justification.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_common_cause_dependency",
+      "statement": "공통 전원·배관·계측탭·환경·정비절차·소프트웨어와 같은 dependency는 IPL 곱셈 전에 식별하고 독립성 또는 공통원인 보정을 검토해야 한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.35–36,156",
+      "scope": "Exclude dependent layer or justify reduced credit; listed mechanisms are examples requiring scenario assessment.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_bpcs_ipl_credit",
+      "statement": "BPCS 기능을 IPL로 credit하려면 initiating cause와의 독립성, 감지–판단–조작 경로, 고장모드와 성능 근거를 확인해야 하며 BPCS가 원인인 경우 같은 기능을 자동 credit할 수 없다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "p.156; pp.35–36",
+      "scope": "BPCS as initiator and protection requires dependency assessment; exact permitted credit and path requirements need normative text.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_alarm_operator_ipl",
+      "statement": "경보와 운전원 대응을 IPL로 인정하려면 독립된 검출, 명확한 경보, 충분한 대응시간, 검증된 절차와 훈련 및 성능 근거가 필요하다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.28–29,149",
+      "scope": "Manual intervention and human capability discussed; full alarm/operator IPL criteria and response-time proof not directly established.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_proposed_safeguard_not_creditable",
+      "statement": "HAZOP recommendation이나 계획된 safeguard는 구현·검증·운영관리 체계가 확인되기 전에는 현재 IPL로 credit하지 않는다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§1.7.1 p.20; pp.35–36",
+      "scope": "Separate current credited protection from planned future design assumptions; implementation/verification condition is derived, not quoted rule.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_sil_band_mapping",
+      "statement": "Low-demand mode에서 목표 PFDavg를 표준의 SIL 구간에 대응시켜 목표 SIL을 정하며 SIL 1, 2, 3의 PFDavg 범위는 각각 10^-2 이상 10^-1 미만, 10^-3 이상 10^-2 미만, 10^-4 이상 10^-3 미만이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.8,31; Table 1.1 referenced",
+      "scope": "Mode distinction and SIL mapping supported; exact interval endpoints not recovered in retrieved table text; hold numeric boundary approval.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_target_vs_achieved_sil",
+      "statement": "LOPA가 정하는 것은 요구되는 target SIL 또는 RRF이며 실제 achieved SIL은 SIF 설계의 PFDavg 계산, 구조제약, 체계적 능력과 수명주기 검증으로 별도 확인한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.8,11–12,150",
+      "scope": "Quantitative target, architecture and systematic lifecycle requirements separately assessed; low-demand PFDavg only for applicable mode.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_sif_allocation_boundary",
+      "statement": "SIF는 센서, 로직 솔버, 최종제어요소와 함께 트립 설정값, 안전상태, 응답시간 및 공정안전시간을 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.148–150,156",
+      "scope": "Trip, safe state, response and subsystem specification supported; explicit process safety time definition not recovered.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_srs_handoff",
+      "statement": "분석 결과의 원인, 측정변수, 트립 조건, 안전상태, 목표 SIL, 응답시간, 정기시험, 바이패스, 복귀 및 운전모드 요구를 SRS에 반영한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "p.156; pp.148–149",
+      "scope": "SRS records functional requirements, demand, trip, safe state, response, tests, bypass and reset; trace source causes and target allocation.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "coverage": {
+    "previous": 10,
+    "current": 15,
+    "total": 25,
+    "unique": 25
+  },
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 6,
+    "PARTIALLY_SUPPORTED": 8,
+    "DERIVED_WITH_SCOPE": 1
+  },
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "notes": "No normative IEC text reviewed; no canonical changes or approval. Partial support remains open."
+}
