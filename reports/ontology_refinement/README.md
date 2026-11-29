@@ -6,8 +6,8 @@ Baseline: `a4dccee12f185254bb9286c73a1f88c38d69daa2` (main). This branch is non-
 | --- | --- | --- |
 | 0 | Branch and plan | None for scope setup |
 | 1 | Mechanical screening: 89 topics / 2,096 unique topic+anchor identities; 1,214 flagged, 882 unflagged. All 457 historic candidate IDs located; 234 identical source blobs, 223 changed blobs. | Independent review of prose and current source text; changed blob does not prove changed statement. |
-| 2 | First pass covers all 89 topics / 2,096 anchors. Individual proposals now cover 1,288 anchors in 62 topics (61.45% of anchors); the initial 237-candidate checkpoint remains preserved. | Remaining 808 anchors in 27 topics require individual review; verify equivalence, context, terminology and source mirrors before canonical application. |
-| 3 | Individual batches: 1,096 STYLE_ONLY, 60 SPLIT_PROPOSAL, 65 TECHNICAL_REVIEW, 3 DUPLICATE_CANDIDATE, 61 RELATION_REVIEW and 3 KEEP. | Evidence and scoring-group review, remaining topics and original fact IDs. |
+| 2 | First pass covers all 89 topics / 2,096 anchors. Individual proposals cover 1,510 anchors in 70 topics (72.04% of anchors). | Remaining 586 anchors in 19 topics require individual review; verify equivalence, context, terminology and source mirrors before canonical application. |
+| 3 | Individual batches: 1,234 STYLE_ONLY, 60 SPLIT_PROPOSAL, 71 TECHNICAL_REVIEW, 3 DUPLICATE_CANDIDATE, 80 RELATION_REVIEW and 62 KEEP. | Evidence and scoring-group review, remaining topics and original fact IDs. |
 | 4 | All 180 concept definitions/types and 38 predicate definitions/direction proposals; 15 concept alias and 11 predicate alias collisions; 19 composite/placeholder concepts flagged. | Review definitions, contract usage, migration and regression before runtime modifications. |
 | 5 | 21 dimension, 35 quantity, 6 formula relation candidates. | Engineering source review, domain semantics, expression parser and runtime tests. |
 | 6 | Additive offline tests for inventory, provenance and proposal reference integrity; PR #52 converted to draft. | Full regression at final review-ready PR; no claim of full semantic/accuracy validation. |
@@ -45,3 +45,10 @@ Use the existing content-update approval/source-hash/validation workflow for cha
 - Cumulative coverage: 62/89 topics, 1,288/2,096 anchors; 27 topics and 808 anchors remain. See `stage2_individual_review_progress.json` for the remaining topic inventory and source hashes.
 - The original first-pass summary remains an immutable checkpoint. Later individual proposals supersede lexical-draft candidates for the corresponding anchors for review purposes only.
 - Proposal classifications do not constitute technical verification or authorization for scoring. No canonical application, full regression, or release performed. PR #52 remains draft; final full regression is deferred until the review-ready PR.
+
+## Individual review checkpoint (batches 22–25)
+
+- Reconciled batches 22–24 (195 rows) already present on the branch and added batch 25 (27 quantum computing / emerging technology rows).
+- Batch 25: 23 STYLE_ONLY, 2 TECHNICAL_REVIEW (measurement, entanglement), 2 RELATION_REVIEW (topic boundaries).
+- Cumulative: 70/89 topics, 1,510/2,096 anchors; 19 topics / 586 anchors remain. See `stage2_individual_review_progress.json`.
+- Next pending topic: hazardous-area explosion protection / intrinsic safety (22 anchors). All changes remain review proposals; canonical grading data unchanged. Full regression deferred to final review-ready PR.
