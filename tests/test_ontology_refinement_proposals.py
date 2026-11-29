@@ -1,0 +1,102 @@
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORTS = ROOT / "reports/ontology_refinement"
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def blob_sha(path):
+    data = path.read_bytes()
+    return hashlib.sha1(f"blob {len(data)}\\0".replace("\\0", "\0").encode() + data).hexdigest()
+
+
+def anchor_rows(path):
+    return {(a.get("anchor_id") or a.get("id")):
+            next((a[k] for k in ("statement", "claim", "description")
+                  if isinstance(a.get(k), str) and a[k].strip()), "")
+            for a in load(path)["anchors"]}
+
+
+def test_screening_inventory_and_historical_reconciliation():
+    summary = load(REPORTS / "stage1_screening_summary.json")
+    topic_count = load(ROOT / "rubrics/generated/topic_pack_manifest.generated.json")["topic_count"]
+    assert summary["expected_topics"] == summary["topics_read"] == topic_count
+    current = {}
+    for path in sorted(REPORTS.glob("screening_batch_*.json")):
+        report = load(path)
+        assert report["score_effect"] == "none"
+        for topic in report["topics"]:
+            if topic.get("error"):
+                continue
+            source = ROOT / "rubrics/topic_packs" / topic["topic"] / "fact_anchor.json"
+            assert topic["sha"] == blob_sha(source)
+            assert len(topic["rows"]) == topic["count"]
+            assert {r["id"] for r in topic["rows"]} == set(anchor_rows(source))
+            for r in topic["rows"]:
+                key = (topic["topic"], r["id"])
+                assert key not in current
+                current[key] = topic["sha"]
+    assert len(current) == summary["anchor_count"] == summary["unique_anchor_ids"]
+    historical = load(REPORTS / "stage1_historical_identity_reconciliation.json")
+    assert historical["score_effect"] == "none"
+    keys = [(r["topic_id"], r["anchor_id"]) for r in historical["rows"]]
+    assert len(set(keys)) == historical["unique_history_ids"] == historical["history_rows"]
+    for r, key in zip(historical["rows"], keys):
+        assert r["current_blob_sha"] == current.get(key)
+        status = ("NOT_FOUND" if key not in current else
+                  "SAME_SOURCE_BLOB" if current[key] == r["prior_blob_sha"] else
+                  "SOURCE_BLOB_CHANGED_RECHECK_TEXT")
+        assert r["identity_status"] == status
+
+
+def test_proposals_preserve_source_identity_and_non_scoring_status():
+    proposal = load(REPORTS / "stage2_3_pilot_wording_proposals.json")
+    assert proposal["score_effect"] == "none"
+    seen = set()
+    for row in proposal["rows"]:
+        source = ROOT / row["source_path"]
+        key = (row["topic_id"], row["anchor_id"])
+        assert key not in seen
+        seen.add(key)
+        assert blob_sha(source) == row["source_blob_sha"]
+        assert anchor_rows(source)[row["anchor_id"]] == row["before"]
+        assert row["proposed"].strip()
+        assert row["review_status"] == "PROPOSED_NOT_APPLIED"
+        assert row["score_effect"] == "none"
+    assert len(seen) == sum(proposal["counts"].values())
+    for filename, source_file, key in (
+        ("stage4_concept_review.json", "engineering_concepts.json", "concepts"),
+        ("stage4_predicate_review.json", "canonical_predicates.json", "predicates"),
+    ):
+        report = load(REPORTS / filename)
+        source = ROOT / "grading_ontology" / source_file
+        assert report["source_blob_sha"] == blob_sha(source)
+        expected = {x["id"]: x["aliases"] for x in load(source)[key]}
+        assert {r["id"]: r["existing_aliases"] for r in report["rows"]} == expected
+        assert len(report["rows"]) == len(expected)
+        assert report["score_effect"] == "none"
+        assert all(r["status"] == "PROPOSED_NOT_APPLIED" and r["definition"].strip()
+                   for r in report["rows"])
+
+
+def test_quantity_dimension_proposals_are_reference_consistent():
+    report = load(REPORTS / "stage5_quantity_relation_proposals.json")
+    assert report["score_effect"] == "none"
+    assert report["review_status"] == "PROPOSED_NOT_APPLIED"
+    for stem in ("quantities", "dimensions"):
+        assert report["source_blob_shas"][stem] == blob_sha(
+            ROOT / "grading_ontology" / (stem + ".json"))
+    dims = report["existing_dimension_ids"] + [r["id"] for r in report["dimension_candidates"]]
+    assert len(dims) == len(set(dims))
+    quantities = report["existing_quantity_ids"] + [r["id"] for r in report["quantity_candidates"]]
+    assert len(quantities) == len(set(quantities))
+    assert all(r["dimension"] in dims for r in report["quantity_candidates"])
+    for relation in report["formula_candidates"]:
+        path = ROOT / "rubrics/topic_packs" / relation["owner_topic"] / "fact_anchor.json"
+        assert relation["anchor_ref"] in anchor_rows(path)
+        assert relation["conditions"]
