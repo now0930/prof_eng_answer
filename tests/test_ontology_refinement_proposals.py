@@ -1,31 +1,47 @@
 import hashlib
 import json
 import re
+from collections import Counter
+from functools import lru_cache
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports/ontology_refinement"
+BASELINE = "a4dccee12f185254bb9286c73a1f88c38d69daa2"
 
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=None)
+def baseline_bytes(path):
+    relative = path.relative_to(ROOT).as_posix()
+    return subprocess.check_output(
+        ["git", "show", f"{BASELINE}:{relative}"], cwd=ROOT
+    )
+
+
+def baseline_json(path):
+    return json.loads(baseline_bytes(path).decode("utf-8"))
+
+
 def blob_sha(path):
-    data = path.read_bytes()
-    return hashlib.sha1(f"blob {len(data)}\\0".replace("\\0", "\0").encode() + data).hexdigest()
+    data = baseline_bytes(path)
+    return hashlib.sha1(f"blob {len(data)}".encode() + bytes([0]) + data).hexdigest()
 
 
 def anchor_rows(path):
     return {(a.get("anchor_id") or a.get("id")):
             next((a[k] for k in ("statement", "claim", "description")
                   if isinstance(a.get(k), str) and a[k].strip()), "")
-            for a in load(path)["anchors"]}
+            for a in baseline_json(path)["anchors"]}
 
 
 def test_screening_inventory_and_historical_reconciliation():
     summary = load(REPORTS / "stage1_screening_summary.json")
-    topic_count = load(ROOT / "rubrics/generated/topic_pack_manifest.generated.json")["topic_count"]
+    topic_count = baseline_json(ROOT / "rubrics/generated/topic_pack_manifest.generated.json")["topic_count"]
     assert summary["expected_topics"] == summary["topics_read"] == topic_count
     current = {}
     for path in sorted(REPORTS.glob("screening_batch_*.json")):
@@ -80,7 +96,7 @@ def test_proposals_preserve_source_identity_and_non_scoring_status():
         report = load(REPORTS / filename)
         source = ROOT / "grading_ontology" / source_file
         assert report["source_blob_sha"] == blob_sha(source)
-        expected = {x["id"]: x["aliases"] for x in load(source)[key]}
+        expected = {x["id"]: x["aliases"] for x in baseline_json(source)[key]}
         assert {r["id"]: r["existing_aliases"] for r in report["rows"]} == expected
         assert len(report["rows"]) == len(expected)
         assert report["score_effect"] == "none"
@@ -167,3 +183,54 @@ def test_first_pass_covers_all_source_anchors_without_approval():
     assert len(seen - manual) == summary["automatic_rows"]
     assert changed == summary["automatic_changed"]
     assert len(seen - manual) - changed == summary["automatic_unchanged"]
+
+
+def test_complete_individual_proposal_inventory():
+    report = load(REPORTS / "stage2_individual_review_progress.json")
+    inventory = load(REPORTS / "stage1_screening_summary.json")
+    assert report["baseline"] == BASELINE
+    assert report["review_status"] == "INDIVIDUAL_PROPOSALS_COMPLETE_NOT_APPROVED"
+    assert report["score_effect"] == "none"
+    assert report["canonical_changes"] == 0
+    assert report["remaining_topics"] == report["remaining_anchors"] == 0
+    assert report["pending_topics"] == []
+    assert report["full_regression"] == "DEFERRED_FINAL_READY_PR"
+    names = ["stage2_3_pilot_wording_proposals.json",
+             *[p.name for p in sorted(REPORTS.glob("stage2_3_wording_batch_*.json"))]]
+    assert len(names) == len(set(names))
+    assert set(names) == set(report["individual_files"])
+    actual = set()
+    counts = Counter()
+    topic_counts = Counter()
+    for name in names:
+        batch = load(REPORTS / name)
+        assert batch["baseline"] == BASELINE
+        assert batch["score_effect"] == "none"
+        batch_counts = Counter()
+        for row in batch["rows"]:
+            topic, anchor = row["topic_id"], row["anchor_id"]
+            assert (topic, anchor) not in actual
+            actual.add((topic, anchor))
+            source = ROOT / "rubrics/topic_packs" / topic / "fact_anchor.json"
+            assert row["source_path"] == source.relative_to(ROOT).as_posix()
+            assert row["source_blob_sha"] == blob_sha(source)
+            assert row["before"] == anchor_rows(source)[anchor]
+            assert row["proposed"].strip()
+            assert row["review_status"] == "PROPOSED_NOT_APPLIED"
+            assert row["score_effect"] == "none"
+            batch_counts[row["disposition"]] += 1
+            topic_counts[topic] += 1
+        assert dict(batch_counts) == batch["counts"]
+        counts.update(batch_counts)
+    expected = {(t["topic_id"], anchor)
+                for t in inventory["topics"]
+                for anchor in anchor_rows(ROOT / "rubrics/topic_packs" /
+                                          t["topic_id"] / "fact_anchor.json")}
+    assert actual == expected
+    assert len(actual) == report["anchors_total"] == report["individual_candidates"]
+    assert len(topic_counts) == report["topics_total"] == report["individual_topics"]
+    assert dict(counts) == report["individual_dispositions"]
+    assert dict(topic_counts) == {t["topic_id"]: t["rows"] for t in report["reviewed_topics"]}
+    assert all(t["source_blob_sha"] == blob_sha(ROOT / "rubrics/topic_packs" /
+                                                t["topic_id"] / "fact_anchor.json")
+               for t in report["reviewed_topics"])
