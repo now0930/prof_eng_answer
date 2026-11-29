@@ -1,0 +1,441 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "batch": 3,
+  "segment": 3,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 42,
+  "source": "Katsuhiko Ogata, Modern Control Engineering, 5th ed., Google Drive text extraction",
+  "source_url": "https://drive.google.com/file/d/1-MPteZXgW_kkHF1l0IrW7aV3vCPTBh20/view?usp=drivesdk",
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 12,
+    "PARTIALLY_SUPPORTED": 21,
+    "DERIVED_WITH_SCOPE": 6,
+    "UNVERIFIED": 3
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "state_space_model_and_dimensions",
+      "statement": "연속시간 LTI 시스템은 x_dot=Ax+Bu, y=Cx+Du로 표현한다. 상태, 입력 및 출력 벡터와 A, B, C, D 행렬의 차원이 일치해야 한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2–4–5 pp.34–35; §9–6–7 pp.676–688; §10–2 pp.723–732",
+      "scope": "연속 LTI, 무제약 입력, 알려진 입력, 실수 이득의 켤레 극점 조건. 상태행렬 및 랭크 판정 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "transfer_function_realization_relation",
+      "statement": "영 초기조건에서 전달함수 행렬은 G(s)=C(sI−A)^(-1)B+D이다. 동일한 전달함수에 여러 상태공간 실현(realization)이 존재할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2–4–5 pp.34–35; §9–6–7 pp.676–688; §10–2 pp.723–732",
+      "scope": "연속 LTI, 무제약 입력, 알려진 입력, 실수 이득의 켤레 극점 조건. 상태행렬 및 랭크 판정 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "eigenvalue_pole_minimal_realization",
+      "statement": "A의 고유값은 시스템의 내부 모드를 나타낸다. 최소 실현에서는 전달함수 극점과 일치하지만 비최소 실현에서는 전달함수에 나타나지 않는 내부 모드가 존재할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§9–6–7 pp.676–688; §10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "상쇄에 따른 숨은 모드, 안정화 가능성·검출 가능성, Ackermann 공식, 관측기 및 서보 설계 관련 근거 확인. PBH 정확한 랭크식, 수치 조건, 분리원리의 상세 증명, 빠른 관측기의 잡음 및 구현 조건 직접 확인 미완료. 비안정 모드에는 허수축도 포함해야 함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "controllability_matrix_rank",
+      "statement": "제어가능성 행렬 C_c=[B,AB,A^2B,...,A^(n-1)B]의 rank가 n이면 유한시간 입력으로 임의의 초기상태에서 임의의 최종상태로 이동할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2–4–5 pp.34–35; §9–6–7 pp.676–688; §10–2 pp.723–732",
+      "scope": "연속 LTI, 무제약 입력, 알려진 입력, 실수 이득의 켤레 극점 조건. 상태행렬 및 랭크 판정 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "pbh_controllability_stabilizability",
+      "statement": "PBH test는 각 고유값 λ에 대해 rank[λI-A,B]=n인지 확인하며, 완전 제어가능하지 않더라도 모든 불안정 모드가 제어가능하면 stabilizable하다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§9–6–7 pp.676–688; §10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "상쇄에 따른 숨은 모드, 안정화 가능성·검출 가능성, Ackermann 공식, 관측기 및 서보 설계 관련 근거 확인. PBH 정확한 랭크식, 수치 조건, 분리원리의 상세 증명, 빠른 관측기의 잡음 및 구현 조건 직접 확인 미완료. 비안정 모드에는 허수축도 포함해야 함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "observability_matrix_rank",
+      "statement": "가관측성 행렬 O=[C;CA;CA^2;...;CA^(n−1)]의 랭크가 n이면 유한시간의 입력·출력 정보로 초기상태를 유일하게 복원할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2–4–5 pp.34–35; §9–6–7 pp.676–688; §10–2 pp.723–732",
+      "scope": "연속 LTI, 무제약 입력, 알려진 입력, 실수 이득의 켤레 극점 조건. 상태행렬 및 랭크 판정 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "pbh_observability_detectability",
+      "statement": "PBH 관측가능성 test는 각 고유값 λ에 대해 rank[[λI-A];C]=n인지 확인하며, 모든 불안정 모드가 관측가능하면 detectable하다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§9–6–7 pp.676–688; §10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "상쇄에 따른 숨은 모드, 안정화 가능성·검출 가능성, Ackermann 공식, 관측기 및 서보 설계 관련 근거 확인. PBH 정확한 랭크식, 수치 조건, 분리원리의 상세 증명, 빠른 관측기의 잡음 및 구현 조건 직접 확인 미완료. 비안정 모드에는 허수축도 포함해야 함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "state_feedback_closed_loop",
+      "statement": "u=−Kx+Nr를 적용하면 폐루프 상태행렬은 A−BK이며 폐루프 극점은 A−BK의 고유값으로 결정된다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2–4–5 pp.34–35; §9–6–7 pp.676–688; §10–2 pp.723–732",
+      "scope": "연속 LTI, 무제약 입력, 알려진 입력, 실수 이득의 켤레 극점 조건. 상태행렬 및 랭크 판정 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "pole_placement_conditions",
+      "statement": "완전 가제어 시스템에서는 상태피드백으로 폐루프 극점을 임의 배치할 수 있다. 제어 불가능한 모드는 K로 이동시킬 수 없다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2–4–5 pp.34–35; §9–6–7 pp.676–688; §10–2 pp.723–732",
+      "scope": "연속 LTI, 무제약 입력, 알려진 입력, 실수 이득의 켤레 극점 조건. 상태행렬 및 랭크 판정 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "ackermann_and_numerical_limits",
+      "statement": "SISO 완전 가제어 시스템에서는 Ackermann 공식으로 K를 계산할 수 있다. 고차 시스템 또는 수치적으로 조건이 나쁜 시스템에서는 계산이 민감해질 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§9–6–7 pp.676–688; §10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "상쇄에 따른 숨은 모드, 안정화 가능성·검출 가능성, Ackermann 공식, 관측기 및 서보 설계 관련 근거 확인. PBH 정확한 랭크식, 수치 조건, 분리원리의 상세 증명, 빠른 관측기의 잡음 및 구현 조건 직접 확인 미완료. 비안정 모드에는 허수축도 포함해야 함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "observer_error_dynamics",
+      "statement": "Luenberger 관측기의 관측오차 e=x−x_hat은 e_dot=(A−LC)e를 만족한다. 관측기 극점은 A−LC의 고유값이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§9–6–7 pp.676–688; §10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "상쇄에 따른 숨은 모드, 안정화 가능성·검출 가능성, Ackermann 공식, 관측기 및 서보 설계 관련 근거 확인. PBH 정확한 랭크식, 수치 조건, 분리원리의 상세 증명, 빠른 관측기의 잡음 및 구현 조건 직접 확인 미완료. 비안정 모드에는 허수축도 포함해야 함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "separation_principle_conditions",
+      "statement": "LTI 시스템에서 제어기와 관측기를 각각 설계할 수 있으면 관측기 기반 상태피드백의 폐루프 극점은 A−BK의 극점 집합과 A−LC의 극점 집합으로 분리된다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§9–6–7 pp.676–688; §10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "상쇄에 따른 숨은 모드, 안정화 가능성·검출 가능성, Ackermann 공식, 관측기 및 서보 설계 관련 근거 확인. PBH 정확한 랭크식, 수치 조건, 분리원리의 상세 증명, 빠른 관측기의 잡음 및 구현 조건 직접 확인 미완료. 비안정 모드에는 허수축도 포함해야 함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "reference_tracking_integral_action",
+      "statement": "상태피드백은 폐루프 극점을 변경하지만 정상상태 추종오차 0을 자동으로 보장하지 않는다. 기준입력 프리필터 또는 적분상태 확장이 필요할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§9–6–7 pp.676–688; §10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "상쇄에 따른 숨은 모드, 안정화 가능성·검출 가능성, Ackermann 공식, 관측기 및 서보 설계 관련 근거 확인. PBH 정확한 랭크식, 수치 조건, 분리원리의 상세 증명, 빠른 관측기의 잡음 및 구현 조건 직접 확인 미완료. 비안정 모드에는 허수축도 포함해야 함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+      "blob": "0f7333034859834343bfee21167a8f16cb8e2443",
+      "anchor_id": "implementation_tradeoffs_validation",
+      "statement": "제어기와 관측기의 극점을 빠르게 배치하면 응답속도를 높일 수 있으나 제어입력, 포화, 잡음, 피킹(peaking), 샘플링 및 모델오차에 대한 민감도가 증가할 수 있으므로 단계적으로 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§9–6–7 pp.676–688; §10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "상쇄에 따른 숨은 모드, 안정화 가능성·검출 가능성, Ackermann 공식, 관측기 및 서보 설계 관련 근거 확인. PBH 정확한 랭크식, 수치 조건, 분리원리의 상세 증명, 빠른 관측기의 잡음 및 구현 조건 직접 확인 미완료. 비안정 모드에는 허수축도 포함해야 함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_design_objective",
+      "statement": "상태피드백 극점배치는 적절한 가제어성·안정화 가능성 조건에서 폐루프 pole을 정하는 절차이지, 그 자체로 기준입력의 크기 보정이나 정상상태 추종오차 제거를 보장하지 않는다. 추종·외란응답·입력제약은 설계 요구로 별도 정의하고, 필요에 따라 reference prefilter, 적분상태 확장 및 구현 제약을 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "극점배치와 서보·관측기 별도 설계 원리 확인. 적분기의 상수 외란 제거는 실현 가능 평형, 안정한 확대계 및 포화 해소 조건 필요. 분리원리 증명과 구현 제약 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_feedback_law_closed_loop",
+      "statement": "상태를 측정할 수 있을 때 u=−Kx+N_r r을 적용하면 x_dot=(A−BK)x+B N_r r이 된다. K는 A−BK의 폐루프 동특성을, N_r은 기준입력의 정상상태 크기를 조정한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§10–2 pp.723–732; §10–4 pp.739–750; §2–4 pp.34–35",
+      "scope": "상태방정식과 정상상태 평형의 대수적 도출. N_r 공식은 SISO D=0, Hurwitz A−BK 및 비영 DC 이득. 프리필터는 외란 경로를 바꾸지 않으며 확대계는 명시된 적분 부호에 의존.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_pole_placement_tracking_distinction",
+      "statement": "가제어 시스템에서는 K로 A−BK의 극점을 배치할 수 있다. 그러나 극점배치만으로 y_ss=r 또는 정상상태 오차 0이 자동으로 보장되지는 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "극점배치와 서보·관측기 별도 설계 원리 확인. 적분기의 상수 외란 제거는 실현 가능 평형, 안정한 확대계 및 포화 해소 조건 필요. 분리원리 증명과 구현 제약 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_prefilter_steady_state_derivation",
+      "statement": "SISO, D=0, 안정한 A−BK 및 0이 아닌 폐루프 DC 이득을 가정한다. 정상상태 방정식으로 N_r=−[C(A−BK)^(-1)B]^(-1)을 구하면 상수 기준입력의 정상상태 스케일을 맞출 수 있다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§10–2 pp.723–732; §10–4 pp.739–750; §2–4 pp.34–35",
+      "scope": "상태방정식과 정상상태 평형의 대수적 도출. N_r 공식은 SISO D=0, Hurwitz A−BK 및 비영 DC 이득. 프리필터는 외란 경로를 바꾸지 않으며 확대계는 명시된 적분 부호에 의존.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_prefilter_existence_model_dependence",
+      "statement": "프리필터는 모델 기반 기준입력 피드포워드 보상이며 폐루프 DC 이득이 가역이어야 한다. 적분 피드백과 달리 모델오차 및 외란의 영향을 자동으로 제거하지 않는다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§10–2 pp.723–732; §10–4 pp.739–750; §2–4 pp.34–35",
+      "scope": "상태방정식과 정상상태 평형의 대수적 도출. N_r 공식은 SISO D=0, Hurwitz A−BK 및 비영 DC 이득. 프리필터는 외란 경로를 바꾸지 않으며 확대계는 명시된 적분 부호에 의존.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_integral_internal_model_principle",
+      "statement": "ξ_dot=r-y의 출력오차 적분상태를 추가하면 제어기에 상수 신호의 내부모델이 포함되어, 안정한 폐루프와 비지속 포화 조건에서 상수 기준입력과 상수 외란의 정상상태 오차를 제거할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "극점배치와 서보·관측기 별도 설계 원리 확인. 적분기의 상수 외란 제거는 실현 가능 평형, 안정한 확대계 및 포화 해소 조건 필요. 분리원리 증명과 구현 제약 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_augmented_system_formulation",
+      "statement": "D=0에서 확대상태 x_a=[x^T ξ^T]^T를 정의하면 A_a=[[A,0],[−C,0]], B_a=[[B],[0]]로 구성할 수 있다. 제어법칙 u=−K_x x+K_i ξ의 부호 규약에 맞추어 확대 폐루프 이득을 설계한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§10–2 pp.723–732; §10–4 pp.739–750; §2–4 pp.34–35",
+      "scope": "상태방정식과 정상상태 평형의 대수적 도출. N_r 공식은 SISO D=0, Hurwitz A−BK 및 비영 DC 이득. 프리필터는 외란 경로를 바꾸지 않으며 확대계는 명시된 적분 부호에 의존.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_augmented_controllability_stabilizability",
+      "statement": "원래 시스템이 가제어하더라도 적분 확대계가 자동으로 가제어한 것은 아니다. 임의 극점배치에는 확대계의 가제어성이, 안정화에는 최소한 안정화 가능성이 필요하다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "극점배치와 서보·관측기 별도 설계 원리 확인. 적분기의 상수 외란 제거는 실현 가능 평형, 안정한 확대계 및 포화 해소 조건 필요. 분리원리 증명과 구현 제약 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_prefilter_integral_role_separation",
+      "statement": "프리필터는 모델 기반 피드포워드 크기 보상이고 적분기는 출력오차 기반 피드백 보상이다. 두 방법은 명령응답, 모델 의존성, 외란 강인성, 위상지연 및 와인드업 특성이 다르다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "극점배치와 서보·관측기 별도 설계 원리 확인. 적분기의 상수 외란 제거는 실현 가능 평형, 안정한 확대계 및 포화 해소 조건 필요. 분리원리 증명과 구현 제약 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_disturbance_reference_performance",
+      "statement": "기준입력 추종과 외란 제거는 신호의 입력 위치 및 모델에 따라 구분한다. 프리필터만으로 플랜트의 입력 또는 출력 외란을 제거할 수 없다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§10–2 pp.723–732; §10–4 pp.739–750; §2–4 pp.34–35",
+      "scope": "상태방정식과 정상상태 평형의 대수적 도출. N_r 공식은 SISO D=0, Hurwitz A−BK 및 비영 DC 이득. 프리필터는 외란 경로를 바꾸지 않으며 확대계는 명시된 적분 부호에 의존.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_observer_separation_principle",
+      "statement": "상태를 모두 측정할 수 없으면 추정상태 x_hat을 사용하며, 가관측성 또는 검출 가능성을 만족하는 이상적 LTI 시스템에서는 제어기와 관측기 극점을 독립적으로 설계하는 분리원리가 성립한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "극점배치와 서보·관측기 별도 설계 원리 확인. 적분기의 상수 외란 제거는 실현 가능 평형, 안정한 확대계 및 포화 해소 조건 필요. 분리원리 증명과 구현 제약 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_saturation_anti_windup",
+      "statement": "구동기가 포화된 동안 적분오차가 계속 누적되면 와인드업이 발생한다. 조건부 적분, 적분 제한(clamping) 또는 역계산(back-calculation) 등의 안티와인드업을 적용하고 포화 응답을 별도로 검증한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "조건부 적분, clamping, back-calculation 상세 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_robustness_noise_gain_tradeoff",
+      "statement": "상태관측기의 오차수렴을 빠르게 하려고 큰 observer gain을 쓰면 측정잡음과 모델 오차의 영향이 커질 수 있으므로 관측기 속도는 제어기 응답과 잡음 조건을 고려해 정한다. 또한 적분상태를 포함한 제어기에서 actuator saturation이 발생하면 적분 windup이 생길 수 있으므로 포화가 있는 구현에는 적절한 anti-windup 처리를 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "극점배치와 서보·관측기 별도 설계 원리 확인. 적분기의 상수 외란 제거는 실현 가능 평형, 안정한 확대계 및 포화 해소 조건 필요. 분리원리 증명과 구현 제약 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+      "blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365",
+      "anchor_id": "state_tracking_implementation_validation",
+      "statement": "상태피드백 설계는 명목 플랜트에서 요구 폐루프 극점과 기준입력 추종 특성을 확인한다. 관측기를 사용하면 가관측성과 관측오차 동특성을, 적분상태를 추가하면 확대계의 안정화 가능성을 확인한다. 구동기 포화, 측정잡음 및 이산시간 구현은 해당 설계의 제약에 포함될 때 검증한다. 모든 설계에 같은 시험항목을 일률 적용하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–2 pp.723–732; §10–4–7 pp.739–792",
+      "scope": "극점배치와 서보·관측기 별도 설계 원리 확인. 적분기의 상수 외란 제거는 실현 가능 평형, 안정한 확대계 및 포화 해소 조건 필요. 분리원리 증명과 구현 제약 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_design_objective_cost",
+      "statement": "LQR은 상태편차와 제어입력 사용량 사이의 상충관계를 이차 비용함수 J=∫(x^TQx+u^TRu)dt로 정의하고, 이를 최소화하는 상태피드백 이득을 구하는 최적제어 방법이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§10–8 pp.793–799, Eqs.10–112–118",
+      "scope": "연속시간 무한시간, 교차항 없는 무제약 LQR의 비용, Q/R 조건, CARE 및 상태피드백 확인. 교재의 P 양의 정부호 설명을 일반 준정부호 해에 그대로 확대하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_weight_matrix_conditions",
+      "statement": "기본 연속시간 LQR에서 Q는 대칭 양의 준정부호 행렬, R은 대칭 양의 정부호 행렬이며 각각 상태편차와 제어입력의 비용을 정의한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§10–8 pp.793–799, Eqs.10–112–118",
+      "scope": "연속시간 무한시간, 교차항 없는 무제약 LQR의 비용, Q/R 조건, CARE 및 상태피드백 확인. 교재의 P 양의 정부호 설명을 일반 준정부호 해에 그대로 확대하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_care_stabilizing_solution",
+      "statement": "교차항이 없는 연속시간 무한시간 LQR의 연속시간 대수 리카티 방정식(CARE)은 A^TP+PA−PBR^(-1)B^TP+Q=0이다. 제어에는 A−BR^(-1)B^TP를 안정하게 만드는 안정화 해 P를 사용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§10–8 pp.793–799, Eqs.10–112–118",
+      "scope": "연속시간 무한시간, 교차항 없는 무제약 LQR의 비용, Q/R 조건, CARE 및 상태피드백 확인. 교재의 P 양의 정부호 설명을 일반 준정부호 해에 그대로 확대하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_optimal_gain_closed_loop",
+      "statement": "리카티 방정식의 안정화 해 P로부터 K=R^(-1)B^TP를 구한다. u=−Kx를 적용하면 폐루프 상태행렬은 A−BK이며 그 고유값이 LQR 폐루프 극점이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§10–8 pp.793–799, Eqs.10–112–118",
+      "scope": "연속시간 무한시간, 교차항 없는 무제약 LQR의 비용, Q/R 조건, CARE 및 상태피드백 확인. 교재의 P 양의 정부호 설명을 일반 준정부호 해에 그대로 확대하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_existence_stabilizability_detectability",
+      "statement": "교차항이 없는 표준 연속시간 무한시간 LQR에서 Q=Q^T⪰0, R=R^T≻0, (A,B)가 stabilizable이고 (Q^(1/2),A)가 detectable이면 폐루프 A-BK를 Hurwitz로 만드는 고유한 양의 준정부호 안정화 해 P=P^T⪰0가 존재한다. 완전 가제어성과 완전 관측성은 더 강한 충분조건이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–8 pp.793–799; §9–6–7 pp.676–688; §10–4 pp.739–750",
+      "scope": "가중치의 상대 중요도와 안정화 불가능 사례, 서보 및 관측 가능성 관련 근거 확인. 일반 CARE 존재·유일성 정리의 정확한 detectability 조건, LQI와 포화, 가중치별 동특성 전체는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_q_weight_state_tradeoff",
+      "statement": "특정 상태의 Q 가중치를 상대적으로 높이면 해당 상태편차의 억제를 더 중시하는 최적해를 얻는다. 리카티 해와 폐루프 이득은 결합하여 변하므로 모든 상태응답이 단조롭게 개선되는 것은 아니다. 제어입력, 포화, 측정·추정 잡음 및 모델 불확실성에 대한 민감도를 별도로 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–8 pp.793–799; §9–6–7 pp.676–688; §10–4 pp.739–750",
+      "scope": "가중치의 상대 중요도와 안정화 불가능 사례, 서보 및 관측 가능성 관련 근거 확인. 일반 CARE 존재·유일성 정리의 정확한 detectability 조건, LQI와 포화, 가중치별 동특성 전체는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_r_weight_control_tradeoff",
+      "statement": "R을 상대적으로 증가시키면 제어입력 사용을 더 제한한다. R을 감소시키면 더 큰 입력을 허용하여 빠른 응답을 유도할 수 있으나 포화 및 미모델링 동특성 문제가 증가할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–8 pp.793–799; §9–6–7 pp.676–688; §10–4 pp.739–750",
+      "scope": "가중치의 상대 중요도와 안정화 불가능 사례, 서보 및 관측 가능성 관련 근거 확인. 일반 CARE 존재·유일성 정리의 정확한 detectability 조건, LQI와 포화, 가중치별 동특성 전체는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_common_scaling_invariance",
+      "statement": "기본 무한시간 LQR에서 Q와 R을 동일한 양의 상수 gamma로 배율 조정하면 비용함수와 P의 크기는 달라지지만 최적 상태피드백 이득 K는 변하지 않는다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§10–8 Eqs.10–114–118",
+      "scope": "Q,R을 같은 양수 배율로 변경하면 P도 같은 비율로 변경되며 K 불변; 안정화 해 존재 전제.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_state_input_normalization_bryson",
+      "statement": "상태와 입력의 단위 및 허용범위가 다르므로 정규화가 필요하며, Bryson's rule의 Q_ii=1/x_i,max^2, R_jj=1/u_j,max^2는 초기 가중치 선정용 경험칙이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "Bryson 경험칙 및 이산시간 DARE 정확한 식의 해당 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_pole_placement_distinction",
+      "statement": "극점 배치법은 원하는 폐루프 극점을 직접 지정한다. LQR은 Q와 R로 정의한 비용함수의 최소화 결과로 폐루프 극점이 간접적으로 결정된다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§10–8 pp.793–799, Eqs.10–112–118",
+      "scope": "연속시간 무한시간, 교차항 없는 무제약 LQR의 비용, Q/R 조건, CARE 및 상태피드백 확인. 교재의 P 양의 정부호 설명을 일반 준정부호 해에 그대로 확대하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_tracking_prefilter_lqi",
+      "statement": "기본 LQR은 원점 조절기이다. 비영점 평형점을 추종하려면 실현 가능한 정상상태 (x_r,u_r)를 구하고 x-x_r, u-u_r의 오차좌표로 설계한다. 정적 프리필터는 명목 정상상태 추종을 보완하지만 모델 오차와 상수 외란에 대한 robust zero error를 보장하지 않는다. LQI는 적분상태를 포함한 확대시스템의 stabilizability를 확인하고 포화 시 windup을 검증해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–8 pp.793–799; §9–6–7 pp.676–688; §10–4 pp.739–750",
+      "scope": "가중치의 상대 중요도와 안정화 불가능 사례, 서보 및 관측 가능성 관련 근거 확인. 일반 CARE 존재·유일성 정리의 정확한 detectability 조건, LQI와 포화, 가중치별 동특성 전체는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_saturation_constraints_limit",
+      "statement": "표준 LQR의 u^TRu 항은 제어입력 사용에 비용을 부과한다. 그러나 구동기의 물리적 포화나 상태·입력의 상한 및 하한을 직접 제약조건으로 강제하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§10–8 pp.793–799, Eqs.10–112–118",
+      "scope": "연속시간 무한시간, 교차항 없는 무제약 LQR의 비용, Q/R 조건, CARE 및 상태피드백 확인. 교재의 P 양의 정부호 설명을 일반 준정부호 해에 그대로 확대하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_continuous_discrete_riccati_distinction",
+      "statement": "연속시간 LQR은 CARE를 사용하며 이산시간 LQR은 DARE 및 K_d=(R+B_d^TPB_d)^(-1)B_d^TPA_d를 사용한다. 두 리카티 해를 동일하게 취급하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "Bryson 경험칙 및 이산시간 DARE 정확한 식의 해당 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "blob": "7449f666e3bd21d3d947268b02424dcae953af44",
+      "anchor_id": "state_lqr_robustness_observer_implementation_validation",
+      "statement": "(Q^(1/2),A)의 detectability는 비용함수에서 보이지 않는 불안정 모드를 배제하기 위한 CARE 조건이다. 실제 상태를 모두 측정하지 못해 관측기를 사용할 때에는 측정쌍 (C,A)의 detectability와 추정오차 동역학 A-LC의 안정성을 별도로 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§10–8 pp.793–799; §9–6–7 pp.676–688; §10–4 pp.739–750",
+      "scope": "가중치의 상대 중요도와 안정화 불가능 사례, 서보 및 관측 가능성 관련 근거 확인. 일반 CARE 존재·유일성 정리의 정확한 detectability 조건, LQI와 포화, 가중치별 동특성 전체는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Grouped first-pass; precise PBH, generalized CARE theorem, discrete LQR and anti-windup require independent additional sources; no canonical approval."
+}
