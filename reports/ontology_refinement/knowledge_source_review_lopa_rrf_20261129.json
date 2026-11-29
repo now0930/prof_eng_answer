@@ -1,0 +1,130 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+  "reviewed_commit": "bc0359c3871ded4f384b9122bce58c34371965de",
+  "reviewed_blob": "c4691f4c131eff3b6e3e026ece55acc69d18ef7b",
+  "source": "The Safety Critical Systems Handbook, printed pages 28–29, 35–36, 237–238",
+  "status": "SOURCE_REVIEW_CANDIDATES_NOT_APPROVED",
+  "total_anchors": 25,
+  "reviewed_anchors": 10,
+  "rows": [
+    {
+      "anchor_id": "hazop_lopa_initiating_event_frequency",
+      "statement": "Initiating event frequency는 원인 사건이 분석조건에서 발생하는 빈도이며 설비 이력, 신뢰성 자료와 적용 경계를 근거로 정한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.35–36",
+      "scope": "개시사건 빈도와 기존 IPL 적용 후 잔여빈도는 별도 수량 역할이며 단위가 같아도 동의어가 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_enabling_and_conditional_modifiers",
+      "statement": "Enabling condition과 conditional modifier는 실제 노출시간, 점화확률, 재실확률 등 scenario에 필요한 조건부 확률만 근거 있게 적용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Table 2.4 pp.28–29; Table 13.4 p.238",
+      "scope": "노출·점화 등 조건부 확률은 빈도에 이미 반영된 요소와 중복 적용하지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_lopa_frequency_equation",
+      "statement": "잔여 사고빈도는 개시사건 빈도에 해당 조건부 수정인자와 인정된 독립보호계층의 PFD를 곱하여 산정한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.35–36, Table 13.4 p.238",
+      "scope": "개시빈도와 조건부 확률 및 IPL PFD의 곱은 동일 시나리오·결과 종점·시간 기준에 적용하며 독립성 및 중복 반영 여부를 확인한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_tolerable_event_frequency",
+      "statement": "Tolerable event frequency는 회사 또는 사업장의 승인된 위험수용기준에서 consequence category별로 정하며 분석자가 임의로 선택하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.35–36; Table 13.4 p.238",
+      "scope": "사용자 절차의 위험 기준과 결과 범주에 대응하며 복수 위험에 대한 배분을 고려한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_ipl_independence",
+      "statement": "IPL credit은 initiating event와 다른 IPL로부터 충분히 독립되어야 하며, 공유 자원과 공통원인에 따른 동시 상실 가능성을 평가·관리한 근거가 필요하다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.35–36",
+      "scope": "개시사건과 IPL 사이 및 IPL 상호 독립성. 공통원인 존재 시 제외 또는 근거 있는 감소 credit.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_residual_frequency_after_existing_ipls",
+      "statement": "기존 non-SIS IPL을 반영한 residual frequency가 허용빈도보다 크면 그 차이를 줄일 추가 위험감소가 필요하다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.35–36; Table 13.4 p.238",
+      "scope": "추가 SIF 적용 전 중간 빈도와 최종 완화 빈도를 구분한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_required_rrf",
+      "statement": "요구 위험감소계수 RRF_required는 기존 IPL 적용 후 residual frequency를 tolerable event frequency로 나눈 값이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§13.6 pp.237–238, Table 13.4",
+      "scope": "기존 보호계층 반영 후 추가 SIF 적용 전 빈도를 동일 결과 종점·위험 범주·시간 기준의 양의 허용빈도로 나눈다. 역수 관계는 교재의 PFD 목표식에서 도출.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_no_additional_sif_when_ratio_below_one",
+      "statement": "요구 위험감소계수가 1 이하이면 해당 비교 기준만으로는 추가 SIF가 요구되지 않는다. 다른 시나리오와 ALARP 등의 요구는 별도로 검토한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "pp.35–36; Table 13.4 p.238",
+      "scope": "비율 ≤1이면 해당 빈도 비교에서 추가 감소가 필요하지 않다는 수학적 귀결. 다른 위험 및 ALARP 검토는 별도이며 이 발췌문으로 ALARP 세부 요구 확정 불가.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_pfdavg_rrf_relation",
+      "statement": "Low-demand SIF의 목표 평균 요구시고장확률은 근사적으로 PFDavg_target ≤ 1/RRF_required 관계를 사용하되 분석 가정과 운전모드를 명시한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.35–36; pp.237–238",
+      "scope": "저수요 모드의 추가 SIF에 대해 동일 분석 경계 및 독립성 가정 아래 PFDavg_target ≤ f_tol/f_pre = 1/RRF_required. 목표 상한과 실제 달성값 구분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "anchor_id": "hazop_lopa_scenario_aggregation_moc",
+      "statement": "여러 scenario가 하나의 SIF를 요구하면 각 요구빈도와 기능요구를 함께 검토한다. 공정·운전모드·initiating frequency·IPL·시험주기 변경은 MOC 영향평가를 거쳐, 위험 시나리오나 기존 설계 가정에 영향이 있을 때 관련 LOPA·SIL 배분·SRS·검증을 필요한 범위에서 갱신한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Table 13.4 p.238",
+      "scope": "동일 결과 범주에서 복수 개시원인의 MEF 합산 예시 확인. MOC 세부 절차는 이번 근거로 확정하지 않는다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "relation_proposals": {
+    "status": "NOT_REGISTERED",
+    "quantity_roles": [
+      "initiating_event_frequency",
+      "pre_additional_sif_residual_frequency",
+      "tolerable_event_frequency",
+      "post_sif_mitigated_frequency"
+    ],
+    "alias_policy": "F_residual and 잔여 사건빈도 must not be unconditional aliases of initiating_event_frequency; resolve stage and scenario before binding. Generic PFD is not necessarily target PFDavg.",
+    "formula": "RRF_required = f_pre / f_tol; f_tol > 0; same consequence endpoint, risk category and time basis; low-demand independent additional SIF for reciprocal PFDavg target",
+    "example": {
+      "source": "Table 13.4 safety row p.238",
+      "f_pre_per_year": 0.005,
+      "f_tol_per_year": 0.00001,
+      "rrf_derived": 500,
+      "pfd_target": 0.002,
+      "target_sil_as_reported": 2
+    }
+  },
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "remaining_anchor_ids": [
+    "hazop_lopa_hazop_role",
+    "hazop_lopa_lopa_scenario_boundary",
+    "hazop_lopa_consequence_without_credited_protection",
+    "hazop_lopa_ipl_definition",
+    "hazop_lopa_ipl_specificity",
+    "hazop_lopa_ipl_dependability_auditability",
+    "hazop_lopa_no_double_counting",
+    "hazop_lopa_common_cause_dependency",
+    "hazop_lopa_bpcs_ipl_credit",
+    "hazop_lopa_alarm_operator_ipl",
+    "hazop_lopa_proposed_safeguard_not_creditable",
+    "hazop_lopa_sil_band_mapping",
+    "hazop_lopa_target_vs_achieved_sil",
+    "hazop_lopa_sif_allocation_boundary",
+    "hazop_lopa_srs_handoff"
+  ]
+}
