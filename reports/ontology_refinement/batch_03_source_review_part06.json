@@ -1,0 +1,1020 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "batch": 3,
+  "segment": 6,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 100,
+  "source": "Smith and Simpson, The Safety Critical Systems Handbook, 2016, retrieved printed pages",
+  "counts": {
+    "UNVERIFIED": 21,
+    "PARTIALLY_SUPPORTED": 51,
+    "SUPPORTED_WITH_SCOPE": 23,
+    "INTERNAL_POLICY": 5
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_purpose",
+      "statement": "MC/DC는 복합 불리언 결정에서 각 원자조건이 다른 조건의 영향과 구분되어 결정 결과에 독립적으로 영향을 미치는지 입증하는 구조적 커버리지 기준이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_structural_vs_requirements_coverage",
+      "statement": "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 평가하고 요구사항 커버리지는 각 요구사항이 시험과 결과로 검증되었는지 확인한다. 두 증거는 상호보완적이며 서로 대체하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_statement_coverage",
+      "statement": "문장 커버리지(Statement Coverage)는 실행 가능한 각 문장 또는 구문이 한 번 이상 실행되었는지 평가하지만 결정 내부의 개별 조건이 독립적으로 영향을 미쳤는지는 보장하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_decision_coverage",
+      "statement": "Decision 또는 Branch Coverage는 각 Decision 결과가 True와 False를 모두 취했는지를 확인하지만 개별 조건이 결과를 실제로 좌우했는지는 입증하지 못한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_condition_coverage",
+      "statement": "조건 커버리지(Condition Coverage)는 각 원자조건이 참과 거짓을 모두 취했는지 확인하지만 그 변화가 결정 결과를 바꾸었다는 독립 영향 증거는 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_definition",
+      "statement": "MC/DC 기준은 프로그램의 각 진입점·종료점 실행, 각 Decision의 모든 결과, 각 조건의 모든 가능한 결과와 각 조건이 해당 Decision 결과에 독립적으로 영향을 준다는 증거를 포함한다. 독립 영향 Test Pair의 허용 방식은 적용 기준의 정의를 따른다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_independent_effect_pair",
+      "statement": "조건 하나의 독립 영향 Test Pair는 대상 조건의 값 변화가 Decision 결과를 변화시키고 나머지 조건은 고정되거나 그 Pair에서 결과에 영향을 줄 수 없도록 마스킹되어야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_unique_cause",
+      "statement": "Unique-cause MC/DC는 대상 조건만 변경하고 나머지 조건을 모두 고정한 두 시험 사례로 독립 영향을 입증하는 방식이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_masking",
+      "statement": "Masking MC/DC는 다른 조건의 값도 달라질 수 있으나 불리언 마스킹으로 해당 조건들이 결정 결과에 영향을 줄 수 없음을 보이고 대상 조건의 독립 영향을 입증하는 방식이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_multiple_condition_coverage",
+      "statement": "Multiple Condition Coverage는 가능한 조건 조합을 폭넓게 시험하는 기준이며 조합 수가 지수적으로 증가하므로 MC/DC와 목적·비용을 구분해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_n_plus_one_limit",
+      "statement": "독립된 n개 조건의 단순 Decision은 흔히 n+1개 Test Case로 MC/DC를 구성할 수 있지만 결합조건, 단락평가와 논리구조 때문에 항상 n+1개가 보장되는 것은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_short_circuit",
+      "statement": "Short-circuit Evaluation에서는 앞 조건의 결과에 따라 뒤 조건이 실행되지 않을 수 있으므로 실제 평가된 조건과 Instrumentation 결과를 기준으로 Test Pair를 설계해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_coupled_conditions",
+      "statement": "동일 변수나 논리적으로 종속된 조건이 한 Decision에 반복되면 조건을 독립적으로 변화시킬 수 없어 Unique-cause MC/DC가 불가능할 수 있으므로 식의 재구성 또는 Masking 근거가 필요하다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_masked_inactive_condition",
+      "statement": "OR 식의 이미 참인 조건이나 AND 식의 이미 거짓인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 시험쌍을 선정할 때 각 조건이 결과에 영향을 미칠 수 있는 상태인지 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_requirements_based_testing_first",
+      "statement": "MC/DC는 요구사항 기반 시험을 수행한 후 구현 구조에 남은 미실행 부분을 식별하는 보완 증거이다. 코드 구조만을 기준으로 한 시험이 요구사항 기반 시험을 대체하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_coverage_analysis_workflow",
+      "statement": "구조적 커버리지 분석은 Requirement–Design–Code–Test–Result 추적 후 Coverage Report를 확인하고 미달 항목의 원인을 분석하여 시험 추가, 요구사항 보완, 코드 제거 또는 정당화로 종결한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_uncovered_code_disposition",
+      "statement": "미실행 코드가 발견되면 누락 시험, 누락 요구사항, 잘못된 방어코드, Dead Code, Deactivated Code 또는 도구·계측 한계 중 원인을 분류하고 승인된 처분과 재시험 증거를 남겨야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_dead_code",
+      "statement": "Dead Code는 어떤 정상 구성과 허용 입력에서도 실행될 수 없고 요구 기능도 수행하지 않는 코드이므로 원칙적으로 제거하고 영향분석과 회귀시험을 수행해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_deactivated_code",
+      "statement": "Deactivated Code는 특정 구성 또는 운전모드에서 의도적으로 실행되지 않지만 다른 승인 구성에서는 실행될 수 있는 코드이므로 활성 조건, 요구사항, 시험 또는 정당화를 추적해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_defensive_code",
+      "statement": "Defensive Code는 비정상 입력과 내부 오류를 안전하게 처리하기 위한 코드이며 해당 동작을 Derived Requirement로 명세하고 정상·오류 경로 시험과 Safe State 근거를 연결해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_source_object_coverage",
+      "statement": "Compiler 최적화, 자동 생성코드 또는 Source와 Object 간 구조 차이가 안전 관련 동작을 추가하거나 제거할 수 있으면 적용 표준과 계획에 따라 Object Code Coverage 또는 등가 분석이 필요할 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_compiler_optimization",
+      "statement": "Compiler의 Boolean 변환, 조건 병합과 최적화는 Source 수준 Test Pair와 실행 Object 구조의 대응을 바꿀 수 있으므로 Compiler Version·Option과 생성물의 추적성을 통제해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_instrumentation_effect",
+      "statement": "커버리지 계측은 실행시간, 메모리, 태스크 스케줄링 및 최적화에 영향을 줄 수 있다. 대상 실행환경의 대표성, 계측 영향(probe effect) 및 결과 재현성을 평가한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "MC/DC 전용 기준, 코드 처분 및 컴파일러/계측 세부 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_coverage_tool_qualification",
+      "statement": "Coverage Tool 오류가 미실행 코드를 실행된 것으로 잘못 보고하고 그 결과를 독립적으로 검출하지 못할 수 있으면 Tool Qualification, 검증 또는 독립 확인 수준을 정해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_static_analysis_relation",
+      "statement": "정적분석은 프로그램을 실행하지 않고 제어 흐름, 데이터 흐름, 복잡도, 코딩규칙 및 잠재적 도달불가 코드를 분석한다. MC/DC의 실행 증거를 직접 대체하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_dynamic_analysis_relation",
+      "statement": "동적분석은 실행 중 경로, 타이밍, 자원 및 반응을 관찰하고 커버리지 계측으로 MC/DC 증거를 수집할 수 있다. 예상결과 판정기준(test oracle) 및 요구사항 추적성이 별도로 필요하다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_control_data_flow_complement",
+      "statement": "MC/DC는 불리언 결정의 구조에 집중하는 평가이다. 초기화 누락, 데이터 결합, 경계값, 오버플로, 타이밍 및 경쟁조건은 정적분석, 데이터 흐름 분석 및 동적시험으로 보완한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_target_environment",
+      "statement": "커버리지 시험은 가능한 한 대상 프로세서, 컴파일러, 실행환경 및 실제 스케줄링을 대표해야 한다. 호스트 시험만 수행하는 경우 하드웨어, 컴파일러 및 타이밍 차이를 별도로 보완한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_regression_change",
+      "statement": "불리언 식, 컴파일러, 생성도구, 라이브러리 또는 구성이 변경되면 영향을 받는 요구사항과 결정의 시험쌍 및 커버리지 보고서를 갱신하고 회귀시험을 수행한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_one_hundred_percent_limit",
+      "statement": "100% MC/DC는 구현된 복합 결정의 구조가 규정된 수준으로 실행되었음을 보여준다. 요구사항의 완전성, 알고리즘 타당성, 타이밍 안전성 및 전체 SIL 달성을 단독으로 보장하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_industrial_application_boundary",
+      "statement": "MC/DC의 적용 여부와 목표 수준은 산업별 기능안전 표준, Systematic Capability, 자체 개발 코드 범위, 언어와 Functional Safety Plan으로 결정하며 모든 일반 PLC·HMI 소프트웨어에 일률 적용하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_safety_plc_boundary",
+      "statement": "인증된 Safety PLC의 내부 Firmware와 검증된 Function Block을 사용하더라도 Application Program의 SRS 추적과 입력조합 시험은 필요하며 내부 코드 MC/DC 재수행 여부는 인증범위와 Safety Manual에 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+      "blob": "60c49d14041ffd301f9f3641881626301b6f11be",
+      "anchor_id": "mcdc_lifecycle_vv_boundary",
+      "statement": "MC/DC는 소프트웨어 수명주기의 검증·확인에 사용하는 구조적 커버리지 증거이며 요구사항 추적성, 독립성 및 검증·확인 활동을 대체하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "요구사항 추적, 모듈/통합 시험, 도구 평가, 코드 검토와 재시험 관련 근거. MC/DC 세부 정의 및 커버리지별 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "sis_sif_relation",
+      "statement": "SIS는 하나 이상의 안전계장기능(SIF)을 구현하는 안전계장시스템이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "sil_property_of_safety_function",
+      "statement": "SIL은 개별 제품명이 아니라 Safety Function에 요구되는 Safety Integrity의 이산 수준이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "sif_end_to_end_boundary",
+      "statement": "안전계장기능(SIF)은 센서, 로직솔버, 최종제어요소 및 관련 지원요소를 포함한 전체 안전기능 경로로 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "risk_to_srs_flow",
+      "statement": "위험요인 및 위험도 분석 결과를 보호계층 할당과 안전요구사항 명세(SRS)의 기능·무결성 요구로 연결한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "srs_functional_integrity_requirements",
+      "statement": "SRS는 안전기능 요구와 안전무결성 요구를 구분하여 규정한다. 요구사항이 상세하고 명확할수록 설계자의 해석 여지와 오류 가능성을 줄일 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "application_program_role",
+      "statement": "안전 응용 프로그램은 안전 PLC의 안전 관련 논리를 구현한다. 프로그램 논리가 안전기능 명세를 정확하고 빠짐없이 구현하는지 검증한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "software_safety_lifecycle",
+      "statement": "Safety Software는 명세, 설계, 구현, 통합, Verification, Validation, 운전지원 및 변경의 수명주기로 관리한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "random_hardware_failure",
+      "statement": "Random Hardware Failure는 시간에 따른 물리적 열화에서 발생하는 확률적 고장이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "systematic_failure",
+      "statement": "Systematic Failure는 특정 조건에서 반복 재현될 수 있는 요구, 설계, Software, Tool, 설치 또는 변경 결함이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "systematic_not_simple_rate",
+      "statement": "소프트웨어의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "verification_definition",
+      "statement": "검증(Verification)은 각 단계의 산출물이 해당 단계의 입력 요구사항을 충족하는지 확인하는 활동이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "validation_definition",
+      "statement": "Validation은 통합된 SIS가 의도된 운전환경에서 SRS를 만족하는지 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "functional_test_boundary",
+      "statement": "Safety-related control system validation에는 FAT가 포함될 수 있으며, 이는 모든 Hardware와 Software가 설치된 뒤 수행하는 Overall Safety Validation과 구분되는 단계다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "proof_test_relation",
+      "statement": "Proof Test는 진단으로 발견되지 않은 위험 고장을 검출하고 기능을 복원하기 위한 주기 시험이며 Software Validation을 대체하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "independence_purpose",
+      "statement": "Functional Safety Assessment는 프로젝트팀과 독립된 인원이 증거를 바탕으로 기능안전 달성 여부를 판단하는 기술 평가다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "separation_shared_resources",
+      "statement": "BPCS와 SIS를 분리하더라도 센서, 전원, 네트워크, 엔지니어링 도구 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "common_cause_dependency",
+      "statement": "공통원인과 종속성은 채널 간 독립성 가정을 훼손하므로 정량·정성 평가에서 별도로 고려한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "diversity_tradeoff",
+      "statement": "서로 다른 기술과 기능을 사용하는 다양성은 공통모드 고장을 줄이는 수단이지만 제거를 보장하지 않는다. 구현 복잡성 증가 등 절충요소를 평가하고 단순한 기술적 해법을 우선 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "certified_product_scope",
+      "statement": "인증 제품은 인증 범위, Systematic Capability, Architecture 조건과 Safety Manual 제한을 만족할 때만 증거가 된다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "safety_manual_constraints",
+      "statement": "Safety Manual의 가정, 사용조건, Diagnostic, Proof Test 및 제한사항은 SIF 설계에 반영해야 한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "proven_in_use_evidence",
+      "statement": "Proven in Use는 식별된 Version, 대표성 있는 환경, 충분한 운전이력과 결함기록을 요구한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "tool_qualification_basis",
+      "statement": "Tool Qualification은 Tool 오류의 Safety 영향과 후속 단계의 오류 검출 가능성을 근거로 정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "library_validation_control",
+      "statement": "Siemens Safety Integrated의 재사용 F-block은 시험·승인된 block signature와 사용 instruction version을 기록하고, 재사용 시 일치 여부를 확인한다. 기록된 instruction version이 달라지면 기능 차이를 검토하고 block을 재시험·재승인한다. 이 절차를 모든 제조사 library의 보편 규칙으로 확대하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "Siemens 재사용 F-block 제조사 원문 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "bidirectional_traceability",
+      "statement": "안전 수명주기 기록에서는 위험요인·위험도 분석, 안전요구사항, 안전기능 할당, 설계 및 검증 간 추적성을 유지한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "modification_revalidation",
+      "statement": "SIS 변경은 무단·성급한 변경을 방지하는 관리절차로 통제한다. 유능한 인원이 설계·구현하고 안전 검증을 통해 안전기능과 무결성의 유지 여부를 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "bypass_override_controls",
+      "statement": "Override는 승인·보안·기록·감시·검토·Reset 절차로 관리한다. 유지보수 중 Bypass가 불가피하면 임시 방벽이나 작업허가 등으로 동등한 안전수준을 확보하고, 작업 뒤 복구와 시험을 수행한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "audit_role",
+      "statement": "기능안전 감사(Functional Safety Audit)는 수명주기 활동과 관리체계가 계획에 따라 수행되는지 확인하는 활동이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "competence_management",
+      "statement": "역량(Competence)은 역할별 교육, 경험, 책임 및 평가 근거에 따라 관리한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "pfd_pfh_mode_boundary",
+      "statement": "PFDavg는 저요구 모드, PFH는 고요구·연속 모드의 목표 고장척도이며 서로 임의 교환하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "quantitative_assumptions",
+      "statement": "PFD 근사 계산은 Demand Mode, 진단, Proof Test, Repair, 공통원인과 독립성 가정을 명시한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "sis_mcdc_structural_coverage_boundary",
+      "statement": "SW-05는 SIL 안전수명주기와 Safety V&V의 적용근거를 소유하되 MC/DC 독립 영향 Test Pair, Coverage Gap, Dead·Deactivated Code와 Compiler·Coverage Tool 증거의 상세는 전용 MC/DC Topic으로 이관한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "random_hardware_failure__unit_test_not_random_hardware_integrity",
+      "statement": "단위시험은 소프트웨어 모듈의 요구사항 대비 결함을 검출하는 검증 활동이다. 확률적 고장률, PFDavg 및 PFH로 평가하는 랜덤 하드웨어 무결성을 입증하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "random_hardware_failure_unit_test_not_random_hardware_integrity__misra_not_unit_test_tool",
+      "statement": "MISRA는 안전 관련 소프트웨어의 코딩 지침이며 규칙 준수 여부는 정적 분석 등으로 확인한다. MISRA 자체를 동적 단위시험 도구로 분류하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,77,80–85,91,108,151–152,193,297",
+      "scope": "안전기능 및 무결성, 무작위/체계적 고장, V&V, 시험, 변경, 도구 및 재사용의 관련 근거. 엄밀 정의, 독립성 수준, HSE 절차, MISRA 및 수요모드 상세 전체 직접 확인 불충분. 7번은 물리적 열화만으로 무작위 고장을 한정할 위험 있어 수정 후보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "blob": "1dc3d192f8fb9b165a6c9621ff04e8d983cda83c",
+      "anchor_id": "sis_mcdc_structural_coverage_boundary__vmodel_does_not_guarantee_sil",
+      "statement": "V-Model은 요구사항과 단위·통합·시스템 시험의 대응을 체계화하는 검증 구조이다. 적용 자체만으로 SIF의 목표 SIL 달성을 보장하지 않으며 전체 SIF의 설계, 검증 및 운영 증거가 필요하다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.16–17,44–45,59–60,80–85,151–152,297",
+      "scope": "기능안전 수명주기, 명세, 독립성, 시험, 역량, 안전 매뉴얼의 관련 근거 확인. 교재 설명 범위에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_scope_general_lifecycle",
+      "statement": "SW-04는 일반 계측제어 소프트웨어의 요구사항, 아키텍처, 상세설계, 구현, 시험, 추적성, 결함관리와 승인까지의 수명주기를 다룬다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_sw05_boundary",
+      "statement": "SIS 안전 소프트웨어의 Safety Integrity, 독립성, 체계적 고장 통제와 Safety V&V는 SW-05로 이관한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_sw10_boundary",
+      "statement": "FAT·SAT·Loop test·시운전·성능시험·Acceptance·Handover는 SW-10의 프로젝트 수행 및 인수 영역이다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_v_model_definition",
+      "statement": "V-Model은 좌측의 요구사항·설계·구현 단계와 우측의 대응 시험·확인 단계를 연결하고, 시험기준을 개발 초기에 준비하는 lifecycle 모델이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_requirements_specification",
+      "statement": "요구사항은 식별자, 기능, 성능, 인터페이스, 운전모드, 예외·고장응답 및 수용기준을 포함하며 명확하고 시험 가능해야 한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_system_architecture",
+      "statement": "시스템 아키텍처는 제어기, HMI, 서버, 네트워크, I/O 및 외부시스템의 기능배분, 인터페이스, 데이터 흐름과 고장경계를 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_software_architecture",
+      "statement": "소프트웨어 아키텍처는 모듈, 태스크, 상태관리, 데이터, 통신, 진단 및 자원배분의 구조와 인터페이스를 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_detailed_design",
+      "statement": "상세설계는 알고리즘, 상태전이, I/O 처리, 예외처리, 데이터형, 경계조건 및 모듈 인터페이스를 구현 가능한 수준으로 구체화한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_coding_standard",
+      "statement": "코딩 표준은 명명, 자료형, 초기화, 범위, 예외처리, 복잡도, 금지구문, 주석 및 검토 기준을 일관되게 규정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_configuration_baseline",
+      "statement": "요구사항, 설계, 소스코드, 시험절차, 도구 및 환경을 식별된 기준선과 버전으로 관리하여 결과를 재현할 수 있도록 한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_unit_test",
+      "statement": "단위시험은 함수, 모듈, 기능블록(FB) 등 최소 설계단위를 격리하여 정상·경계·오류 경로 및 인터페이스 계약을 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_integration_test",
+      "statement": "통합시험은 모듈, 태스크, 통신, 데이터베이스 및 장치 인터페이스 사이의 데이터, 순서, 타이밍과 오류전파를 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_system_test",
+      "statement": "시스템시험은 통합된 제어 소프트웨어가 시스템 요구사항, 운전모드, 성능, 장애복구 및 외부 인터페이스를 충족하는지 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_verification_definition",
+      "statement": "검증(Verification)은 각 단계의 산출물이 해당 단계의 명세와 설계기준을 충족하는지 확인하는 활동이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_validation_definition",
+      "statement": "Validation은 통합된 시스템이 의도된 사용목적과 운전환경에서 사용자 요구를 충족하는지를 확인하는 활동이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_verification_validation_relationship",
+      "statement": "Verification과 Validation은 상호보완적이며 어느 하나의 성공이 다른 하나를 자동으로 보장하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_rtm_bidirectional",
+      "statement": "요구사항 추적성 매트릭스(RTM)는 요구사항에서 설계·코드·시험·결과로의 순방향과 시험·결과에서 요구사항으로의 역방향 추적을 지원한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_static_analysis",
+      "statement": "정적분석은 프로그램을 실행하지 않고 규칙 위반, 데이터 흐름, 제어 흐름, 복잡도, 미초기화 및 잠재 결함을 분석한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_dynamic_analysis",
+      "statement": "동적분석은 소프트웨어를 실행하여 입력조건별 실행경로, 시간, 메모리·자원, 인터페이스 및 실제 반응을 관찰한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_regression_test",
+      "statement": "회귀시험은 변경된 기능뿐 아니라 영향받을 수 있는 기존 기능과 인터페이스가 유지되는지 반복 확인한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_simulation",
+      "statement": "시뮬레이션은 플랜트, 공정 또는 장치 모델로 정상·비정상 시나리오를 반복 검증하는 방법이다. 모델의 가정과 한계를 관리해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_hil",
+      "statement": "HIL은 실제 대상 제어기 하드웨어 또는 실제 I/O 하드웨어를 실시간 Plant Model과 폐루프로 연결하여 I/O, timing, 통신과 제어동작을 시험한다. 실제 대상 하드웨어 없이 소프트웨어 실행환경만 모델과 연결하는 시험은 software-in-the-loop(SiL)이다. Virtual Commissioning은 시운전 전 검증 활동으로 SiL 또는 HIL을 활용할 수 있으며 시험환경의 상호배타적 분류가 아니다. 여기서 SiL은 Safety Integrity Level(SIL)이 아니라 Software-in-the-loop를 뜻한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HIL/SiL 및 virtual commissioning 구분의 직접 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_fault_injection",
+      "statement": "Fault injection은 센서단선, 고착, 통신지연·손실, 전원복귀, 데이터오염과 task 이상 등을 의도적으로 주입해 검출·격리·복구를 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_test_specification",
+      "statement": "시험명세에는 목적, 사전조건, 입력, 절차, 예상결과, 허용오차, 판정기준, 환경, 증적 및 요구사항 참조를 포함한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_coverage_exit_criteria",
+      "statement": "시험 완료 여부는 단순 실행 건수가 아니라 요구사항, 위험, 경로 및 인터페이스 커버리지, 미해결 결함과 종료기준을 함께 평가하여 판단한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_defect_management",
+      "statement": "결함관리에서는 재현조건, 영향, 심각도, 원인, 수정버전, 재시험 및 종결 증적을 추적하며 실패한 시험을 임의로 삭제하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_change_impact",
+      "statement": "변경관리는 요구사항·설계·코드 또는 환경 변경에 대해 영향분석, 승인, baseline 갱신, RTM 갱신과 선택된 회귀시험을 수행한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_review_approval",
+      "statement": "검토와 승인에서는 역할, 입력자료, 검토기준, 지적사항, 조치확인 및 승인권자를 구분하고 객관적인 증적을 남긴다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_test_environment",
+      "statement": "시험환경은 대상 하드웨어, OS, 펌웨어, 라이브러리, 네트워크, 스캔시간, I/O 스케일링 및 도구 버전을 식별하고 실제 운전환경과의 차이를 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_lifecycle_feedback",
+      "statement": "소프트웨어 수명주기는 단방향 문서흐름이 아니라 검토, 결함 및 변경 결과를 선행 산출물과 시험계획에 반영하는 통제된 반복과정이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_evidence_and_auditability",
+      "statement": "V&V 결과는 수행자, 대상, 버전, 환경 및 적용기준을 추적할 수 있는 증적으로 남긴다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.80–85,151–152,297",
+      "scope": "안전 SW 사례에서 V 모델, 명확한 명세, 단계별 확인, 버전·변경·재시험·승인 기록 근거 확인. 일반 SW 적용은 해당 수명주기 계획에 한정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "sw04_mcdc_detailed_coverage_boundary",
+      "statement": "SW-04는 일반 정적·동적 분석과 시험수명주기를 소유하되 Statement·Decision·Condition·MC/DC의 상세 구조적 커버리지 설계, Coverage Gap과 Code 처분은 전용 MC/DC Topic으로 이관한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "blob": "51c37c18d4820a9e3643678a2bc7c0d8ac42324f",
+      "anchor_id": "vmodel_no_sil_guarantee__mcdc_adjacent_boundary",
+      "statement": "V-model은 요구사항 추적성과 검증·확인 활동을 체계화하지만 그 적용만으로 SIL 달성을 보장하지 않는다. MC/DC는 별도의 구조적 커버리지 증거이며 V-model이나 SIL 달성을 대체하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.80–85,91–92,151–152,297",
+      "scope": "아키텍처, 모듈 시험, 추적성, 시험 계획과 결과 관리의 관련 근거. 상세 체크리스트, 일반 SW 도구와 HIL 관련 세부, MC/DC 직접 근거 불충분.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Grouped first-pass triage; MC/DC and HIL dedicated standards, vendor documents not independently inspected. No canonical approval."
+}
