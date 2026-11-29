@@ -1,0 +1,1020 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "batch": 2,
+  "segment": 6,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 100,
+  "source": "Lessons In Industrial Instrumentation v2.32, retrieved printed pages",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 36,
+    "UNVERIFIED": 57,
+    "SUPPORTED_WITH_SCOPE": 5,
+    "INTERNAL_POLICY": 2
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "smart_positioner_diagnostic_scope",
+      "statement": "스마트 포지셔너 진단은 기기 데이터, 밸브 시그니처, 운전 맥락, 고장 원인 분리 및 정비결과의 환류를 종합한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "diagnostic_signal_data_chain",
+      "statement": "Command, actual travel, supply pressure, actuator pressure, output signal과 device status를 하나의 diagnostic data chain으로 연결한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "online_monitoring_offline_test_boundary",
+      "statement": "온라인 감시는 운전 중 추세를 관찰하고 오프라인 진단시험은 계획된 행정시험 또는 시그니처 시험을 수행한다. 두 활동의 목적과 공정 위험을 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "static_dynamic_signature_boundary",
+      "statement": "정적 밸브 시그니처와 운전 중 동적 시그니처는 가진 방식, 샘플링, 공정조건 및 해석목적이 다르다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "device_status_event_configuration_history",
+      "statement": "기기 상태, 이벤트 로그, 경보 이력 및 설정 변경 이력을 함께 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "data_quality_time_sync_units",
+      "statement": "진단자료의 품질 플래그, 타임스탬프 동기화, 공학단위 및 샘플링 기준을 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "vendor_variable_dictionary_verification",
+      "statement": "Available diagnostic variable, status code와 signature definition은 exact device manual과 vendor dictionary로 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "as_left_reference_signature",
+      "statement": "Commissioning 또는 overhaul 후 정상 as-left 상태를 reference signature로 저장한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "comparable_context_baseline",
+      "statement": "기준자료 비교는 같은 밸브, 행정방향, 공급압력, 공정차압, 온도 및 시험모드에서 수행한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "command_travel_error_signed",
+      "statement": "부호 있는 행정오차는 ex=xcmd−xmeas로 정의하고 일관된 부호 규약을 사용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "full_span_travel_error",
+      "statement": "Full-span travel error는 EFS=100(xcmd-xmeas)/(xmax-xmin)이며 xmax>xmin domain을 갖는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "up_down_hysteresis_signature",
+      "statement": "같은 명령과 비교 가능한 조건에서 H(u)=|xup(u)−xdown(u)|로 증가·감소 방향의 히스테리시스를 계산한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "actuator_pressure_open_close_band",
+      "statement": "같은 밸브 위치에서 개방 및 폐쇄 시의 구동기 압력 차이를 ΔPsig(x)=|Popen(x)−Pclose(x)|로 비교할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.2161,2212",
+      "scope": "같은 위치의 개폐 압력차, 압력차×유효면적/2 마찰 추정 및 착좌 프로파일 확인. 준정적 단동 구동기 및 동일 반대 하중 가정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "pressure_band_friction_proxy",
+      "statement": "Fproxy≈Aeff·ΔPsig/2는 effective area와 opposing force가 적절히 가정될 때 friction proxy로 사용할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.2161,2212",
+      "scope": "같은 위치의 개폐 압력차, 압력차×유효면적/2 마찰 추정 및 착좌 프로파일 확인. 준정적 단동 구동기 및 동일 반대 하중 가정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "process_force_confounding",
+      "statement": "공정차압, 유동방향, 유체온도 및 불평형력은 압력 시그니처와 행정응답의 해석에 영향을 주는 교란요인이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "supply_pressure_regulator_droop",
+      "statement": "공급압력 강하, 레귤레이터의 압력 저하(droop) 및 유로 제한은 구동기 압력과 행정시간 추세를 왜곡할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "ip_zero_span_drift_trend",
+      "statement": "I/P 전류–압력 응답 및 영점·스팬 드리프트를 기준자료와 비교하고 센서와 공급조건도 함께 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "relay_pilot_fill_vent_health",
+      "statement": "릴레이, 파일럿단 및 충전·배기 경로의 이상은 압력응답, 응답의 비대칭성 및 행정시간 추세를 이용하여 진단한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "pneumatic_air_consumption_leakage",
+      "statement": "공기 소비량과 공압 누설의 추세는 동일한 공급 및 명령 조건에서의 기준자료 차이로 평가한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "feedback_sensor_drift_noise_dropout",
+      "statement": "행정 피드백센서의 드리프트, 잡음, 신호 소실 및 교정오차를 기계적 마찰과 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "cycle_count_definition",
+      "statement": "사이클 계수에는 전체·부분 사이클, 방향 반전 및 계수 규칙의 정의가 필요하다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "accumulated_travel_direction_reversal",
+      "statement": "누적 행정은 TAT=Σ|xk−xk-1|로 계산할 수 있으며 샘플링 및 정규화 기준을 기록한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "stroke_time_response_trend",
+      "statement": "행정시간 추세는 방향, 명령범위, 공급조건, 공정부하 및 배기경로가 비교 가능한 조건에서 비교한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "endpoint_seat_contact_mechanical_stop",
+      "statement": "시트 접촉, 끝점, 초과 행정 및 기계적 스토퍼의 변화는 시그니처 끝점의 형상과 압력응답에 나타날 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.2161,2212",
+      "scope": "같은 위치의 개폐 압력차, 압력차×유효면적/2 마찰 추정 및 착좌 프로파일 확인. 준정적 단동 구동기 및 동일 반대 하중 가정.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "packing_stem_shaft_resistance_trend",
+      "statement": "Packing, stem·shaft와 bearing resistance 변화는 hysteresis·pressure band·travel response를 함께 사용해 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "trim_balance_seal_friction_handoff",
+      "statement": "Trim·balance-seal friction이 signature에 영향을 줄 수 있으나 구조와 물리 원인은 Topic 10 경계를 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "baseline_residual_context",
+      "statement": "운전 맥락을 반영한 기준자료와의 잔차는 rz=zcurrent−zbaseline(context)로 정의한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "percent_change_domain",
+      "statement": "변화율(%)은 100(zcurrent−zbaseline)/|zbaseline|이며 기준값이 0이 아닌 경우에 사용한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "rate_of_change_time_domain",
+      "statement": "시간에 따른 변화율은 (z2−z1)/(t2−t1)로 나타내며 t2>t1 및 일관된 샘플링 구간을 적용한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "threshold_persistence_deadband",
+      "statement": "경고 및 경보에는 임계값뿐 아니라 지속시간, 리셋 로직 및 경보 불감대를 함께 정의한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "multi_evidence_failure_isolation",
+      "statement": "근본원인 분리는 행정, 압력, 공급조건, 공기 사용량, 시간정보, 기기 상태 및 공정 맥락에 대한 복수 근거를 활용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "diagnostic_confidence_data_quality",
+      "statement": "진단결과에는 신뢰도, 데이터 품질 플래그 및 누락·무효 데이터의 처리방법을 포함한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "false_positive_negative_context",
+      "statement": "오탐과 미탐을 줄이기 위해 운전 맥락과 정비 확인 결과를 활용한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "detection_confirmation_boundary",
+      "statement": "이상 탐지는 이상 징후를 발견하는 단계이며 물리적 검사와 시험은 근본원인을 확인하는 단계이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "detect_verify_diagnose_priority_workflow",
+      "statement": "정비 업무는 이상 탐지, 확인, 진단, 우선순위 결정, 계획, 수리 및 수리 후 상태 기록의 순서로 구성한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "time_condition_predictive_maintenance_compare",
+      "statement": "시간기반, 상태기반 및 예지보전은 정비 실행의 기준, 데이터 요구, 비용 및 위험 측면에서 비교한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "degradation_trend_lead_time",
+      "statement": "Predictive maintenance는 degradation trend와 actionable lead time을 제시하지만 exact failure date를 보장하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "maintenance_priority_consequence",
+      "statement": "정비 우선순위는 진단된 이상 심각도와 생산, 안전, 품질 및 환경상의 결과를 종합하여 결정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "hart_fieldbus_asset_integration",
+      "statement": "HART, 필드버스 및 자산관리시스템의 연계에서는 데이터 갱신율, 통신품질 및 설정관리 체계를 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "offline_test_process_risk",
+      "statement": "오프라인 시그니처 시험은 공정 중단, 전체 행정에 따른 위험, 기계적 한계 및 안전 승인 여부를 검토하여 수행한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "기기 사양, 데이터 관리 및 진단 절차·정의의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "as_found_as_left_work_order_feedback",
+      "statement": "수리 전 상태(as-found)와 수리 후 상태(as-left)의 시그니처를 작업지시 결과와 연결하여 진단 규칙을 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "topic1_topic3_topic11_boundary",
+      "statement": "Physical force·friction sizing은 Topic 1, deadband·stiction 시험과 tuning은 Topic 3, positioner·I/P·accessory 원리와 calibration은 Topic 11이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "저장소 내부 담당 범위.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "topic13_topic15_topic16_boundary",
+      "statement": "Seat leakage·packing emissions는 Topic 13, SIS·ESD·PST는 Topic 15, full package lifecycle은 Topic 16이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "저장소 내부 담당 범위.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "blob": "92ce8a24cba6bb5386ffb9db5b133ec20ba9c1bc",
+      "anchor_id": "final_closed_loop_diagnostic_verification",
+      "statement": "최종 진단 검증에서는 기준자료, 추세, 경보, 물리적 검사, 수리 및 수리 후 상태를 연계하여 교차 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2159–2161,2212",
+      "scope": "압력·위치·오차·누적행정 진단과 마찰·착좌 사례 확인. 세부 데이터 체인, 공식, 비교 조건, 예지 및 업무절차 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "strain_gauge_resistance_change_principle",
+      "statement": "금속 스트레인 게이지는 피측정체의 변형을 길이, 단면적 및 비저항 변화에 따른 전기저항 변화로 변환한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "형상에 따른 저항 변화, 활성·더미 게이지 보상, 여자전압 영향 및 과부하의 관련 근거 확인; 정확한 GF 식, 브리지 감도, 비저항·열계수·신호처리 및 설치 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "strain_gauge_factor_definition",
+      "statement": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비이며 GF=(ΔR/R)/ε로 정의한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "게이지율·포아송비의 정확한 정의 및 로드셀 성능오차 시험 정의 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "strain_poisson_transverse_effect",
+      "statement": "축방향 변형률에 따라 포아송비로 표현되는 횡방향 변형률이 발생한다. 이 효과는 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "게이지율·포아송비의 정확한 정의 및 로드셀 성능오차 시험 정의 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "wheatstone_bridge_balance_output",
+      "statement": "휘트스톤 브리지에서 네 저항의 비가 평형조건을 만족하면 차동출력은 0이다. 게이지 저항이 변하면 불평형 전압이 발생한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "브리지 평형과 저항 변화에 의한 불평형 출력 및 탄성체-게이지 하중 변환 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "quarter_bridge_sensitivity_temperature",
+      "statement": "Quarter bridge는 한 개의 활성 게이지를 사용하며, 작은 변형률에서 출력 크기는 대략 Vo/Vex≈GF·ε/4이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "형상에 따른 저항 변화, 활성·더미 게이지 보상, 여자전압 영향 및 과부하의 관련 근거 확인; 정확한 GF 식, 브리지 감도, 비저항·열계수·신호처리 및 설치 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "half_bridge_sensitivity_compensation",
+      "statement": "두 활성 게이지가 같은 크기의 반대 변형을 받아 출력이 합산되도록 결선하면, 작은 변형에서 한 활성 게이지를 쓰는 회로보다 감도가 높다. 활성 게이지 하나와 무변형 보상 게이지는 온도 영향 상쇄에 쓰이며 두 활성 게이지의 감도 증가를 만들지 않는다. 회로 명칭은 배치와 제조사 분류를 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "형상에 따른 저항 변화, 활성·더미 게이지 보상, 여자전압 영향 및 과부하의 관련 근거 확인; 정확한 GF 식, 브리지 감도, 비저항·열계수·신호처리 및 설치 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "full_bridge_sensitivity_compensation",
+      "statement": "Full bridge는 네 개의 활성 게이지를 사용하며, 인장과 압축 게이지를 출력이 합산되도록 배치하면 가장 높은 감도와 우수한 공통 온도보상을 얻을 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "형상에 따른 저항 변화, 활성·더미 게이지 보상, 여자전압 영향 및 과부하의 관련 근거 확인; 정확한 GF 식, 브리지 감도, 비저항·열계수·신호처리 및 설치 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "load_cell_force_strain_voltage_chain",
+      "statement": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 변환하고 게이지의 저항 변화와 브리지 불평형 전압을 통해 전기신호로 변환한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "브리지 평형과 저항 변화에 의한 불평형 출력 및 탄성체-게이지 하중 변환 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "load_cell_excitation_ratiometric_output",
+      "statement": "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "형상에 따른 저항 변화, 활성·더미 게이지 보상, 여자전압 영향 및 과부하의 관련 근거 확인; 정확한 GF 식, 브리지 감도, 비저항·열계수·신호처리 및 설치 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "instrumentation_amplifier_adc_signal_chain",
+      "statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "형상에 따른 저항 변화, 활성·더미 게이지 보상, 여자전압 영향 및 과부하의 관련 근거 확인; 정확한 GF 식, 브리지 감도, 비저항·열계수·신호처리 및 설치 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "temperature_zero_span_compensation",
+      "statement": "온도 변화는 게이지 저항, 접착층, 탄성체 열팽창과 탄성계수를 변화시켜 로드셀의 영점과 감도에 오차를 만든다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "형상에 따른 저항 변화, 활성·더미 게이지 보상, 여자전압 영향 및 과부하의 관련 근거 확인; 정확한 GF 식, 브리지 감도, 비저항·열계수·신호처리 및 설치 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "creep_hysteresis_nonlinearity_repeatability",
+      "statement": "크리프, 히스테리시스, 비직선성과 반복성은 서로 다른 로드셀 성능오차이며 각각의 시험조건과 정의로 평가해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "게이지율·포아송비의 정확한 정의 및 로드셀 성능오차 시험 정의 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "installation_eccentric_load_overload",
+      "statement": "로드셀은 지정된 하중축과 지지조건에 맞게 설치한다. 편심하중, 측하중, 모멘트 및 과부하는 출력오차와 영구변형을 유발할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "형상에 따른 저항 변화, 활성·더미 게이지 보상, 여자전압 영향 및 과부하의 관련 근거 확인; 정확한 GF 식, 브리지 감도, 비저항·열계수·신호처리 및 설치 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "blob": "50010d95422ae1c9ca23a932475db9678da0776b",
+      "anchor_id": "wiring_shield_ground_fault_diagnostics",
+      "statement": "스트레인 게이지와 로드셀의 배선에서는 리드선 저항, 전자기 잡음 및 접지루프를 관리하고 단선, 단락 및 브리지 불평형 고장을 진단한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.330–334,1325–1327",
+      "scope": "형상에 따른 저항 변화, 활성·더미 게이지 보상, 여자전압 영향 및 과부하의 관련 근거 확인; 정확한 GF 식, 브리지 감도, 비저항·열계수·신호처리 및 설치 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "humidity_water_vapor_partial_pressure",
+      "statement": "기체 혼합물에서 수증기는 partial pressure P_w로 표현할 수 있으며 습도계측의 RH, dew point, mixing ratio 계산은 수증기 분압과 포화수증기압의 관계를 바탕으로 해석한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "relative_humidity_definition",
+      "statement": "상대습도(RH)는 같은 온도에서 실제 수증기 분압 P_w와 포화수증기압 P_ws(T)의 비로 RH[%]=100·P_w/P_ws(T)이다. 포화수증기압이 온도의 함수이므로 상대습도는 온도의 영향을 크게 받는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "rh_temperature_dependence",
+      "statement": "수증기량이 거의 변하지 않아도 공기온도가 올라가면 P_ws(T)가 증가하여 RH가 낮아질 수 있고, 냉각하면 RH가 증가하여 100%에 접근할 수 있다. 따라서 RH sensor는 sensor temperature와 process temperature의 차이에 민감하다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "absolute_humidity_definition",
+      "statement": "Absolute humidity는 단위 체적당 수증기 질량 ρ_v = m_v/V이며 이상기체 근사에서는 ρ_v = P_w/(R_v T)이다(T는 절대온도). Relative humidity(RH)는 같은 온도에서 수증기 분압과 포화수증기압의 비로 RH = P_w/P_ws(T) × 100%이다. 두 물리량은 서로 다르며 온도와 수증기 분압 또는 체적 변화에 따라 모두 달라질 수 있다. 변화 방향은 무엇을 일정하게 유지하는지에 따라 판단한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "dew_point_definition",
+      "statement": "이슬점 T_d는 현재 수증기 함량과 압력조건에서 기체를 냉각할 때 액체 물의 응축이 시작되는 온도이다. 주위온도가 이슬점에 가까워지면 응축 위험이 증가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.148–149",
+      "scope": "순수 증기의 압력별 포화·응축 관계만 확인. 혼합기체 이슬점 정의와 압력 환산은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "frost_point_distinction",
+      "statement": "0°C 이하의 매우 건조한 조건에서는 응축상이 ice인지 liquid water인지에 따라 frost point와 dew point를 구분할 수 있다. Subzero moisture specification에서는 사용한 정의와 계산 기준을 확인해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "pressure_dew_point_effect",
+      "statement": "이슬점은 압력조건의 영향을 받으므로 압축가스의 압력 이슬점과 대기압 환산 이슬점을 구분한다. 수분 함량이 같아도 압력이 변하면 응축 조건이 달라질 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.148–149",
+      "scope": "순수 증기의 압력별 포화·응축 관계만 확인. 혼합기체 이슬점 정의와 압력 환산은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "capacitive_polymer_principle",
+      "statement": "정전용량식 습도센서는 다공성 전극 사이의 흡습성 고분자 유전체가 수분을 흡수하거나 방출할 때 유전율과 정전용량이 변하는 원리를 이용한다. 전자회로는 정전용량 변화를 상대습도 신호로 환산한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "capacitive_sensor_temperature_compensation",
+      "statement": "정전용량식 상대습도 센서는 고분자 재료의 응답, 전자회로 및 상대습도 정의 자체가 온도의 영향을 받으므로 동일 위치의 온도 측정과 교정계수를 이용한 온도보상이 중요하다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "capacitive_sensor_hysteresis_drift",
+      "statement": "고분자 정전용량식 센서는 흡착·탈착 경로 차이에 따른 히스테리시스, 장기 드리프트, 화학물질 노출, 오염 및 반복 응축의 영향을 받을 수 있다. 교정주기와 회복특성을 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "resistive_humidity_principle",
+      "statement": "저항식 습도센서는 수분에 민감한 감지소자의 저항 또는 임피던스 변화를 측정한다. 제조사 및 기술자료의 고분자 또는 도전성 염 구조에서는 수증기 흡수에 따른 이온전도 변화가 저항성 응답을 만든다. 특정 재료의 구조와 응답특성을 모든 저항식 센서에 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "resistive_sensor_ac_measurement",
+      "statement": "저항식 습도센서의 여자 방식은 소자 사양에 따른다. HDK는 HIS-08V를 포함한 HIS-08 계열의 저항식 소자에 교류 구동을 지정하고 직류 인가를 제한한다. 구동 파형, 주파수 및 판독회로는 해당 제품 지침을 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "resistive_sensor_limits",
+      "statement": "TI의 저항식 습도센서 설계 세미나는 ESI SRHR-233C 예시(T=25°C)에서 임피던스–상대습도 응답이 비선형이며 사용 가능한 습도범위가 제한됨을 보여준다. 측정범위와 전달특성은 모델별 자료를 확인하며, 이 예시를 모든 저항식 센서의 응축·오염·온도 회복 특성에 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "chilled_mirror_principle",
+      "statement": "냉각거울식 습도계는 거울을 냉각하면서 반사광의 변화를 관찰하여 응축 시작을 검출한다. 증발과 응축이 평형을 이루는 상태에서 거울온도를 이슬점 또는 서리점으로 읽는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "chilled_mirror_maintenance",
+      "statement": "Michell Optidew 사용설명서에 따르면 운전조건과 오염물 부착 가능성에 따라 거울과 광학창의 주기적 세정이 필요할 수 있다. 오염 경고 시 세정 및 DCC·광학 보정 절차를 수행하며 심한 오염은 고장 상태와 대기모드를 유발할 수 있다. 세정주기와 절차는 제품 및 공정조건을 따른다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "psychrometric_wet_dry_bulb",
+      "statement": "건습구법은 건구와 젖은 습구 사이의 증발냉각에 따른 온도차를 이용한다. 공기흐름, 심지, 물의 순도 및 압력을 고려한 건습구 관계식으로 습도를 구한다. 습구온도와 이슬점은 서로 다른 개념이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "condensation_sensor_temperature_error",
+      "statement": "센서 표면이 주변 공기보다 차가우면 국부 상대습도가 높아지고 이슬점 이하에서는 응축이 발생할 수 있다. 반대로 자기발열이나 높은 표면온도는 국부 상대습도를 낮춰 실제 공정 상대습도와 차이를 만들 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "high_humidity_warmed_probe",
+      "statement": "High-RH와 condensation risk 환경에서는 warmed probe 또는 heated sensor head로 sensing surface를 dew point보다 높게 유지하고 별도 ambient temperature를 이용해 actual RH를 계산하는 방식이 사용될 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "low_humidity_dew_point_selection",
+      "statement": "매우 낮은 습도에서는 상대습도 값이 작고 온도 민감도와 교정 불확도의 영향이 커질 수 있으므로 이슬점·서리점 또는 미량수분 측정방식이 더 적합할 수 있다. 요구 측정범위와 불확도에 따라 선정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "selection_environment_process",
+      "statement": "습도계기 선정은 필요한 humidity parameter/range와 process 온도·압력, condensation/contaminant 조건, installation 및 response 요구를 특정 모델의 사양·옵션에 대조한다. 제조사 자료는 application마다 요구가 다르고 모든 조건에 맞는 단일 기기가 없다고 설명한다. 구체적인 range, recovery 및 설치 제약은 제품별이며 hazardous-area 인증은 별도 적용기준으로 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "calibration_traceability_field_check",
+      "statement": "습도센서는 염 용액, 습도발생기, 기준 습도계 또는 냉각거울식 습도계 등 적합한 기준과 비교하여 교정할 수 있다. 현장 점검과 정식 교정의 목적을 구분하고 측정의 추적성과 평형 도달시간을 관리한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "blob": "67f9e02ffcb34e47f555b3e22a71ee61071c83ec",
+      "anchor_id": "humidity_lifecycle_maintainability_selection",
+      "statement": "최종 선정은 sensor replacement, filter cleaning, calibration access, spare, contamination recovery, DCS/PLC interface, shutdown, hazardous-area requirement와 lifecycle cost까지 포함해야 현장 적용성이 높다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "습도계측 및 해당 제조사 원문의 직접 근거 미확보. 일반 지식으로 대체하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_direct_effect_charge_generation",
+      "statement": "기계적 힘 또는 응력이 압전재료의 분극을 변화시켜 전극에 전하를 발생시킨다. 압전센서는 이러한 직접 압전효과를 이용한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_charge_constant_q_df",
+      "statement": "단일 축 선형영역에서 발생 전하는 Q=dF로 나타낸다. d는 시간미분이 아니라 재료, 결정축, 분극 및 하중방향에 따른 압전 전하상수이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_direct_inverse_effect_distinction",
+      "statement": "직접 압전효과는 기계적 입력을 전하로 바꾸어 센서에 사용하고 역압전효과는 전기장을 변형으로 바꾸어 액추에이터에 사용한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_equivalent_circuit_charge_capacitance_leakage",
+      "statement": "압전센서의 등가회로는 전하원, 센서 정전용량 Cp 및 절연·누설을 나타내는 병렬저항 Rp로 구성한다. 케이블과 입력단의 영향도 등가회로에 포함한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_voltage_charge_capacitance_relation",
+      "statement": "개방회로 전압은 V=Q/C로 근사할 수 있다. 단순 전압입력 방식에서는 센서와 케이블의 등가정전용량이 감도와 주파수특성에 영향을 준다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_static_limit_electrical_time_constant",
+      "statement": "압전소자에서 발생한 전하는 누설경로를 통해 감소한다. 전기적 시정수 τ=RC 때문에 진정한 직류 또는 무기한 정하중 측정에는 제한이 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "charge_amplifier_output_feedback_capacitance",
+      "statement": "이상적인 전하증폭기의 출력은 Vo≈−Q/Cf이며, 피드백 정전용량 Cf가 전하–전압 변환비를 결정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "charge_amplifier_feedback_resistor_low_frequency_cutoff",
+      "statement": "피드백 저항 Rf는 방전경로를 제공한다. 저주파 차단주파수는 fc≈1/(2πRfCf)로 근사하며 RfCf가 클수록 더 낮은 주파수를 측정할 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_charge_output_iepe_distinction",
+      "statement": "전하출력형 압전센서는 외부 전하증폭기와 고절연 케이블을 사용한다. IEPE형은 내장 임피던스 변환회로와 외부 정전류 여자전원을 사용한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_charge_voltage_sensitivity_units",
+      "statement": "pC/N 및 pC/g는 입력당 전하감도를 나타내며 mV/N 및 mV/g는 전하–전압 변환회로를 포함한 전압감도를 나타낸다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_force_sensor_measurement_chain",
+      "statement": "압전식 힘센서는 힘을 압전소자의 응력과 전하로 변환한다. 신호조절기의 출력과 교정감도를 이용하여 힘을 산출한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_pressure_sensor_dynamic_chain",
+      "statement": "압력은 다이어프램과 유효면적을 통해 힘으로 변환되며 압전전하로 검출된다. 압전식 압력센서는 연소압, 충격압 및 맥동압 등 동압 측정에 적합하다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_accelerometer_inertial_force_chain",
+      "statement": "압전 가속도계는 내부 관성질량에 작용하는 힘 F=ma를 압전소자로 검출하여 가속도로 환산한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_frequency_band_flat_response_resonance",
+      "statement": "압전센서의 유효 측정대역은 전기적 저주파 차단과 기계적 고주파 공진 사이에 있다. 정밀측정은 일반적으로 공진을 피한 평탄 응답 대역에서 수행한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_mounting_stiffness_torque_contact_resonance",
+      "statement": "설치강성, 체결토크 및 설치면 상태는 접촉공진과 고주파 응답에 영향을 주므로 규정된 설치조건을 유지한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_cable_triboelectric_insulation_error",
+      "statement": "전하 케이블의 움직임은 마찰전기 잡음을 발생시킬 수 있다. 습기, 오염 및 절연저하는 누설을 증가시켜 저주파 응답을 악화시킨다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_temperature_pyroelectric_thermal_shock",
+      "statement": "온도는 압전센서의 감도와 절연저항에 영향을 준다. 급격한 온도 변화는 열팽창 응력과 초전효과에 의한 과도출력을 발생시킬 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_cross_axis_base_strain_mass_loading",
+      "statement": "직각방향 입력은 횡감도, 설치면 변형은 base strain, 센서 질량은 구조물 동특성을 바꾸는 mass loading 오차를 만든다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_signal_conditioning_filter_adc_antialias",
+      "statement": "측정시스템은 신호조절기, 입력범위, 고역·저역통과필터, 앨리어싱 방지 필터, 샘플링 주파수 및 ADC 동적범위를 함께 고려하여 설계한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+      "blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da",
+      "anchor_id": "piezoelectric_calibration_traceability_diagnostics",
+      "statement": "교정은 센서·conditioner·케이블·DAQ 전체 측정사슬을 대상으로 하며 감도, 주파수응답, 위상, 절연저항, IEPE bias와 불확도를 관리한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "첨부 교재에서 직접 압전효과 및 전하증폭기 관련 근거를 확보하지 못함. 압저항식 센서와 압전식 센서는 구분하며 다른 자료로 재검토 필요.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Conservative grouped triage; humidity and piezoelectric direct evidence not recovered; no independent approval."
+}
