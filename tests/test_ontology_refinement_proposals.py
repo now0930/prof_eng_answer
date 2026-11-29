@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,3 +104,66 @@ def test_quantity_dimension_proposals_are_reference_consistent():
         path = ROOT / "rubrics/topic_packs" / relation["owner_topic"] / "fact_anchor.json"
         assert relation["anchor_ref"] in anchor_rows(path)
         assert relation["conditions"]
+
+
+def test_first_pass_covers_all_source_anchors_without_approval():
+    summary = load(REPORTS / "stage2_first_pass_summary.json")
+    assert summary["score_effect"] == "none"
+    assert summary["review_status"] == "FIRST_PASS_COMPLETE_NOT_APPROVED"
+    assert summary["canonical_changes"] == 0
+    inventory = load(REPORTS / "stage1_screening_summary.json")
+    source_topics = {t["topic_id"]: t for t in inventory["topics"]}
+    seen = set()
+    manual = set()
+    manual_paths = [REPORTS / "stage2_3_pilot_wording_proposals.json",
+                    *sorted(REPORTS.glob("stage2_3_wording_batch_0[2-5].json"))]
+    for path in manual_paths:
+        proposal = load(path)
+        for row in proposal["rows"]:
+            key = (row["topic_id"], row["anchor_id"])
+            assert key not in seen
+            seen.add(key)
+            manual.add(key)
+    changed = 0
+    for path in sorted(REPORTS.glob("lexical_draft_batch_*.json")):
+        proposal = load(path)
+        assert proposal["baseline"] == summary["baseline"]
+        assert proposal["score_effect"] == "none"
+        assert proposal["scope"] == "lexical_only_not_semantic_review"
+        glossary = proposal["glossary"]
+        pattern = re.compile(r"(?<![A-Za-z0-9_./-])(" +
+                             "|".join(re.escape(k) for k in sorted(glossary, key=len, reverse=True))
+                             + r")(?![A-Za-z0-9_./-])")
+        for topic in proposal["topics"]:
+            topic_id = topic["topic_id"]
+            source = ROOT / "rubrics/topic_packs" / topic_id / "fact_anchor.json"
+            assert blob_sha(source) == topic["source_blob_sha"]
+            assert topic["source_blob_sha"] == source_topics[topic_id]["source_blob_sha"]
+            rows = anchor_rows(source)
+            assert len(topic["rows"]) == len(rows)
+            for row in topic["rows"]:
+                key = (topic_id, row["anchor_id"])
+                assert key not in seen
+                seen.add(key)
+                assert row["status"] == "AUTO_CANDIDATE_UNREVIEWED"
+                before = rows[row["anchor_id"]]
+                parts = re.split(r"(`[^`]*`|https?://\S+|\([^)]*\))", before)
+                after = ("".join(part if i % 2 else pattern.sub(
+                    lambda m: glossary[m.group(0)], part)
+                    for i, part in enumerate(parts))
+                    if re.search(r"[가-힣]", before) else before)
+                assert row["changed"] == (before != after)
+                if row["changed"]:
+                    changed += 1
+                    assert row["before"] == before
+                    assert row["proposed"] == after
+                else:
+                    assert "proposed" not in row
+    all_source_keys = {(topic, anchor) for topic in source_topics
+                       for anchor in anchor_rows(ROOT / "rubrics/topic_packs" / topic / "fact_anchor.json")}
+    assert seen == all_source_keys
+    assert len(seen) == summary["anchors_total"] == inventory["anchor_count"]
+    assert len(manual) == summary["individual_candidates"]
+    assert len(seen - manual) == summary["automatic_rows"]
+    assert changed == summary["automatic_changed"]
+    assert len(seen - manual) - changed == summary["automatic_unchanged"]
