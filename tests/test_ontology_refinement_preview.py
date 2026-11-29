@@ -94,8 +94,14 @@ def test_full_preview_has_complete_coverage_without_scoring_changes(tmp_path):
         assert digest(raw) == topic["source_sha256"]
         assert blob_sha(raw) == topic["source_blob_sha"]
         assert digest(outputs[topic["preview_path"]]) == topic["preview_sha256"]
-    assert manifest["live_draft_applied_anchors"] == 10
-    assert sum(e["applied_on_draft_branch"] for e in queue["rows"]) == 10
+    ledgers = [json.loads(p.read_text(encoding="utf-8"))
+               for p in sorted((ROOT / "reports/ontology_refinement").glob("applied_style_batch_*.json"))]
+    applied_keys = {(ledger["topic_id"], aid) for ledger in ledgers
+                    for aid in ledger["applied_anchor_ids"]}
+    assert len(applied_keys) == sum(len(ledger["applied_anchor_ids"]) for ledger in ledgers)
+    assert manifest["live_draft_applied_anchors"] == len(applied_keys)
+    assert {(e["topic_id"], e["anchor_id"]) for e in queue["rows"]
+            if e["applied_on_draft_branch"]} == applied_keys
     assert manifest["registry_linked_rows"] > 0
     assert 0 <= manifest["preview_text_changes"] <= 1702
     # Avoid rebuilding the full preview a second time; path checks fail before build.

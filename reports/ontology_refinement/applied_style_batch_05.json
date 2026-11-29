@@ -1,0 +1,57 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "second_order_system_resonance_frequency_response",
+  "review_basis": "Direct before/after comparison: preserve standard second-order system scope, damping conditions, formulae and stability distinctions. User-directed wording application to draft canonical source; no new technical source approval. IDs, weights, requirements and keywords unchanged.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_06.json",
+  "applied_anchor_ids": [
+    "F1",
+    "F3",
+    "F4",
+    "F5"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "F2",
+      "reason": "TECHNICAL_REVIEW"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json": "d3787f2eb1a803b51c97d7135fd31c9d79dbee22",
+    "rubrics/topic_packs/second_order_system_resonance_frequency_response/logic_check.json": "7970b63c4426f89eeb562f3dd178428aa7667849",
+    "rubrics/topic_packs/second_order_system_resonance_frequency_response/model_answer.json": "3a7fa13aa4829a8813b63765cfeb894d7a2cf6cf",
+    "rubrics/topic_packs/second_order_system_resonance_frequency_response/topic_importance.json": "0c318f300dbd832103f4c0edbb43788bdffcc6ea"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+      "anchor_id": "F1",
+      "before": "표준 2차계는 G(s)=Kωn²/(s²+2ζωn s+ωn²)로 표현하며, ωn은 고유진동수, ζ는 감쇠비이다. 주파수응답은 s=jω를 대입하여 해석한다.",
+      "after": "표준 2차계의 전달함수는 G(s)=Kωn²/(s²+2ζωn s+ωn²)이다. ωn은 고유진동수, ζ는 감쇠비이며, s=jω를 대입하여 주파수응답을 해석한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+      "anchor_id": "F3",
+      "before": "유한한 공진 피크는 0<ζ<1/√2에서 ωr=ωn√(1−2ζ²)에 나타난다. ζ=0은 ωn에서 이상적 특이점이고 ζ=1/√2에서는 양의 주파수 공진 피크가 없다.",
+      "after": "0<ζ<1/√2이면 유한한 공진 피크가 ωr=ωn√(1−2ζ²)에서 나타난다. ζ=0이면 ωn에서 이상적인 특이점이 발생하며, ζ=1/√2이면 양의 주파수에서 공진 피크가 나타나지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+      "anchor_id": "F4",
+      "before": "시간응답의 감쇠진동수 ωd=ωn√(1-ζ²)와 주파수응답의 공진주파수 ωr=ωn√(1-2ζ²)는 다르다. 또한 overshoot 조건(0<ζ<1)과 resonance 조건(0<ζ<1/√2)은 구분되어야 한다.",
+      "after": "시간응답의 감쇠진동 각주파수 ωd=ωn√(1−ζ²)와 주파수응답의 공진 각주파수 ωr=ωn√(1−2ζ²)는 서로 다르다. 오버슈트 조건(0<ζ<1)과 공진 조건(0<ζ<1/√2)도 구분한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+      "anchor_id": "F5",
+      "before": "공진은 진동 증폭, 노이즈 증폭, 제어루프 불안정, 센서·기계 구조물 손상 위험과 연결되므로 감쇠비, bandwidth, loop tuning, mechanical resonance 회피를 함께 고려해야 한다.",
+      "after": "공진은 진동 및 잡음 증폭, 제어루프 불안정, 센서와 기계구조물의 손상 위험과 관련되므로 감쇠비, 대역폭, 루프 조정 및 기계적 공진 회피를 함께 고려한다.",
+      "occurrences": 2
+    }
+  ]
+}
