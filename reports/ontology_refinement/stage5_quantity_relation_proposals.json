@@ -1,0 +1,459 @@
+{
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "source_blob_shas": {
+    "quantities": "06c64c708f3fc0102d178747058e92e167a8d9d2",
+    "dimensions": "b2b178699f7a6843af9a5d900b0bc1d92d618a71"
+  },
+  "review_status": "PROPOSED_NOT_APPLIED",
+  "score_effect": "none",
+  "existing_quantity_ids": [
+    "failure_rate",
+    "pfh",
+    "pfdavg",
+    "pfd"
+  ],
+  "existing_dimension_ids": [
+    "dimensionless",
+    "inverse_time"
+  ],
+  "dimension_candidates": [
+    {
+      "id": "time",
+      "exponents": {
+        "time": 1
+      }
+    },
+    {
+      "id": "length",
+      "exponents": {
+        "length": 1
+      }
+    },
+    {
+      "id": "area",
+      "exponents": {
+        "length": 2
+      }
+    },
+    {
+      "id": "volume",
+      "exponents": {
+        "length": 3
+      }
+    },
+    {
+      "id": "mass",
+      "exponents": {
+        "mass": 1
+      }
+    },
+    {
+      "id": "velocity",
+      "exponents": {
+        "length": 1,
+        "time": -1
+      }
+    },
+    {
+      "id": "acceleration",
+      "exponents": {
+        "length": 1,
+        "time": -2
+      }
+    },
+    {
+      "id": "mass_density",
+      "exponents": {
+        "mass": 1,
+        "length": -3
+      }
+    },
+    {
+      "id": "pressure",
+      "exponents": {
+        "mass": 1,
+        "length": -1,
+        "time": -2
+      }
+    },
+    {
+      "id": "volumetric_flow_rate",
+      "exponents": {
+        "length": 3,
+        "time": -1
+      }
+    },
+    {
+      "id": "mass_flow_rate",
+      "exponents": {
+        "mass": 1,
+        "time": -1
+      }
+    },
+    {
+      "id": "dynamic_viscosity",
+      "exponents": {
+        "mass": 1,
+        "length": -1,
+        "time": -1
+      }
+    },
+    {
+      "id": "temperature",
+      "exponents": {
+        "temperature": 1
+      }
+    },
+    {
+      "id": "electric_current",
+      "exponents": {
+        "current": 1
+      }
+    },
+    {
+      "id": "electric_voltage",
+      "exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -3,
+        "current": -1
+      }
+    },
+    {
+      "id": "electric_resistance",
+      "exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -3,
+        "current": -2
+      }
+    },
+    {
+      "id": "electric_capacitance",
+      "exponents": {
+        "mass": -1,
+        "length": -2,
+        "time": 4,
+        "current": 2
+      }
+    },
+    {
+      "id": "force",
+      "exponents": {
+        "mass": 1,
+        "length": 1,
+        "time": -2
+      }
+    },
+    {
+      "id": "energy_or_torque",
+      "exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -2
+      }
+    },
+    {
+      "id": "power",
+      "exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -3
+      }
+    },
+    {
+      "id": "inverse_temperature",
+      "exponents": {
+        "temperature": -1
+      }
+    }
+  ],
+  "quantity_candidates": [
+    {
+      "id": "elapsed_time",
+      "dimension": "time",
+      "si_unit": "s",
+      "label_ko": "시간"
+    },
+    {
+      "id": "test_interval",
+      "dimension": "time",
+      "si_unit": "s",
+      "label_ko": "시험주기"
+    },
+    {
+      "id": "mean_repair_time",
+      "dimension": "time",
+      "si_unit": "s",
+      "label_ko": "평균 수리시간"
+    },
+    {
+      "id": "length",
+      "dimension": "length",
+      "si_unit": "m",
+      "label_ko": "길이"
+    },
+    {
+      "id": "area",
+      "dimension": "area",
+      "si_unit": "m²",
+      "label_ko": "단면적"
+    },
+    {
+      "id": "volume",
+      "dimension": "volume",
+      "si_unit": "m³",
+      "label_ko": "체적"
+    },
+    {
+      "id": "mass",
+      "dimension": "mass",
+      "si_unit": "kg",
+      "label_ko": "질량"
+    },
+    {
+      "id": "local_velocity",
+      "dimension": "velocity",
+      "si_unit": "m/s",
+      "label_ko": "국소 유속"
+    },
+    {
+      "id": "mean_normal_velocity",
+      "dimension": "velocity",
+      "si_unit": "m/s",
+      "label_ko": "단면 평균 법선유속"
+    },
+    {
+      "id": "acceleration",
+      "dimension": "acceleration",
+      "si_unit": "m/s²",
+      "label_ko": "가속도"
+    },
+    {
+      "id": "density",
+      "dimension": "mass_density",
+      "si_unit": "kg/m³",
+      "label_ko": "밀도"
+    },
+    {
+      "id": "pressure",
+      "dimension": "pressure",
+      "si_unit": "Pa",
+      "label_ko": "압력"
+    },
+    {
+      "id": "differential_pressure",
+      "dimension": "pressure",
+      "si_unit": "Pa",
+      "label_ko": "차압"
+    },
+    {
+      "id": "volumetric_flow",
+      "dimension": "volumetric_flow_rate",
+      "si_unit": "m³/s",
+      "label_ko": "체적유량"
+    },
+    {
+      "id": "mass_flow",
+      "dimension": "mass_flow_rate",
+      "si_unit": "kg/s",
+      "label_ko": "질량유량"
+    },
+    {
+      "id": "dynamic_viscosity",
+      "dimension": "dynamic_viscosity",
+      "si_unit": "Pa·s",
+      "label_ko": "동점성계수가 아닌 점성계수"
+    },
+    {
+      "id": "absolute_temperature",
+      "dimension": "temperature",
+      "si_unit": "K",
+      "label_ko": "열역학적 온도"
+    },
+    {
+      "id": "temperature_difference",
+      "dimension": "temperature",
+      "si_unit": "K",
+      "label_ko": "온도차"
+    },
+    {
+      "id": "electric_current",
+      "dimension": "electric_current",
+      "si_unit": "A",
+      "label_ko": "전류"
+    },
+    {
+      "id": "electric_voltage",
+      "dimension": "electric_voltage",
+      "si_unit": "V",
+      "label_ko": "전압"
+    },
+    {
+      "id": "electric_resistance",
+      "dimension": "electric_resistance",
+      "si_unit": "Ω",
+      "label_ko": "전기저항"
+    },
+    {
+      "id": "electric_capacitance",
+      "dimension": "electric_capacitance",
+      "si_unit": "F",
+      "label_ko": "정전용량"
+    },
+    {
+      "id": "force",
+      "dimension": "force",
+      "si_unit": "N",
+      "label_ko": "힘"
+    },
+    {
+      "id": "torque",
+      "dimension": "energy_or_torque",
+      "si_unit": "N·m",
+      "label_ko": "토크"
+    },
+    {
+      "id": "energy",
+      "dimension": "energy_or_torque",
+      "si_unit": "J",
+      "label_ko": "에너지"
+    },
+    {
+      "id": "power",
+      "dimension": "power",
+      "si_unit": "W",
+      "label_ko": "전력 또는 동력"
+    },
+    {
+      "id": "frequency",
+      "dimension": "inverse_time",
+      "si_unit": "Hz",
+      "label_ko": "주파수"
+    },
+    {
+      "id": "angular_frequency",
+      "dimension": "inverse_time",
+      "si_unit": "rad/s",
+      "label_ko": "각주파수"
+    },
+    {
+      "id": "time_constant",
+      "dimension": "time",
+      "si_unit": "s",
+      "label_ko": "시간상수"
+    },
+    {
+      "id": "damping_ratio",
+      "dimension": "dimensionless",
+      "si_unit": "1",
+      "label_ko": "감쇠비"
+    },
+    {
+      "id": "phase_angle",
+      "dimension": "dimensionless",
+      "si_unit": "rad",
+      "label_ko": "위상각"
+    },
+    {
+      "id": "phase_margin",
+      "dimension": "dimensionless",
+      "si_unit": "rad",
+      "label_ko": "위상여유"
+    },
+    {
+      "id": "risk_reduction_factor",
+      "dimension": "dimensionless",
+      "si_unit": "1",
+      "label_ko": "위험감소계수"
+    },
+    {
+      "id": "temperature_coefficient_of_resistance",
+      "dimension": "inverse_temperature",
+      "si_unit": "K⁻¹",
+      "label_ko": "저항 온도계수"
+    },
+    {
+      "id": "diagnostic_coverage",
+      "dimension": "dimensionless",
+      "si_unit": "1",
+      "label_ko": "진단범위"
+    }
+  ],
+  "formula_candidates": [
+    {
+      "id": "volumetric_flow_area_mean_normal_velocity",
+      "owner_topic": "flow_measurement_meter_principles_velocity_selection",
+      "anchor_ref": "flow_volumetric_rate_area_integral",
+      "equation": "Q = A * v_mean_normal",
+      "conditions": [
+        "단면 평균 법선유속의 정의"
+      ],
+      "check": "L^3/T = L^2 * L/T"
+    },
+    {
+      "id": "mass_flow_density_volume",
+      "owner_topic": "flow_measurement_meter_principles_velocity_selection",
+      "anchor_ref": "flow_mass_rate_density_relation",
+      "equation": "m_dot = rho * Q",
+      "conditions": [
+        "측정 단면에서 밀도가 균일한 경우는 충분조건"
+      ],
+      "check": "M/T = M/L^3 * L^3/T"
+    },
+    {
+      "id": "rtd_resistance",
+      "owner_topic": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+      "anchor_ref": "rtd_excitation_voltage_measurement",
+      "equation": "R_RTD = V_RTD / I_exc",
+      "conditions": [
+        "측정전류와 전압의 적용 조건 유지",
+        "I_exc != 0"
+      ],
+      "check": "V/A = ohm"
+    },
+    {
+      "id": "rtd_self_heating",
+      "owner_topic": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+      "anchor_ref": "rtd_self_heating_thermal_error",
+      "equation": "P = I_exc^2 * R_RTD",
+      "conditions": [
+        "저항성 발열",
+        "발열량과 온도상승은 별도 열전달 관계"
+      ],
+      "check": "A^2 * ohm = W"
+    },
+    {
+      "id": "required_rrf",
+      "owner_topic": "sil_target_determination_risk_reduction_and_lifecycle",
+      "anchor_ref": "required_rrf_relation",
+      "equation": "RRF_required = F_residual / F_tolerable",
+      "conditions": [
+        "F_residual > F_tolerable",
+        "동일 사건빈도 단위",
+        "F_tolerable > 0"
+      ],
+      "check": "(1/T)/(1/T) = 1"
+    },
+    {
+      "id": "target_pfd",
+      "owner_topic": "sil_target_determination_risk_reduction_and_lifecycle",
+      "anchor_ref": "target_pfd_relation",
+      "equation": "PFDavg_target <= F_tolerable / F_residual",
+      "conditions": [
+        "저요구 모드",
+        "동일 시나리오 및 빈도 단위",
+        "F_residual > 0"
+      ],
+      "check": "(1/T)/(1/T) = 1"
+    }
+  ],
+  "design_constraints": [
+    "Same dimension is necessary, not sufficient for comparability or equivalence (e.g. energy versus torque, PFH versus rotational frequency).",
+    "Distinguish absolute temperature from temperature difference; affine conversions require separate semantics.",
+    "Distinguish frequency and angular frequency despite same dimension.",
+    "Do not treat angle, gain, probability, count, and ratio as interchangeable merely because dimensionless.",
+    "No automatic inference from an unverified concept, no automatic changes in severity or scoring.",
+    "Migrate aliases and quantity references only after scope and collision checks. Keep existing dimensions and quantities unchanged until tests and approval."
+  ]
+}
