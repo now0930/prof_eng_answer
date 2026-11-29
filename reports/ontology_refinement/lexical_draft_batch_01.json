@@ -1,0 +1,1891 @@
+{
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "scope": "lexical_only_not_semantic_review",
+  "score_effect": "none",
+  "glossary": {
+    "signal conditioning": "신호조절",
+    "diagnostic coverage": "진단범위",
+    "proof test interval": "정기 기능시험 주기",
+    "response time": "응답시간",
+    "steady state": "정상상태",
+    "common cause": "공통원인",
+    "reference accuracy": "기준 정확도",
+    "pressure drop": "압력손실",
+    "control valve": "제어밸브",
+    "process fluid": "공정유체",
+    "signal ground": "신호접지",
+    "ground loop": "접지루프",
+    "test coverage": "시험범위",
+    "transmitter": "전송기",
+    "sensor": "센서",
+    "controller": "제어기",
+    "actuator": "구동기",
+    "positioner": "포지셔너",
+    "setpoint": "설정값",
+    "feedback": "피드백",
+    "hysteresis": "히스테리시스",
+    "deadband": "불감대",
+    "backlash": "백래시",
+    "stiction": "스틱션",
+    "calibration": "교정",
+    "redundancy": "이중화",
+    "diagnostics": "진단",
+    "interlock": "인터록",
+    "offset": "오프셋",
+    "drift": "드리프트",
+    "noise": "잡음",
+    "bandwidth": "대역폭",
+    "latency": "지연시간",
+    "shielding": "차폐",
+    "grounding": "접지",
+    "sampling": "샘플링",
+    "filtering": "필터링",
+    "linearity": "선형성",
+    "repeatability": "반복성",
+    "traceability": "추적성",
+    "uncertainty": "불확도"
+  },
+  "remaining_topic_count": 73,
+  "batch": 1,
+  "topics": [
+    {
+      "topic_id": "analog_current_loop_4_20ma_two_wire_active_passive_troubleshooting",
+      "source_blob_sha": "04b5dbed4defad4ed52aff57b285d7df73fb9c9e",
+      "rows": [
+        {
+          "anchor_id": "acl_current_loop_principle",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "acl_live_zero_fault_discrimination",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "acl_two_wire_loop_powered",
+          "changed": true,
+          "before": "2선식 transmitter는 전원과 신호가 한 쌍을 공유하며 외부 loop supply에서 공급된 전류로 기기를 구동하고 측정값을 전송한다.",
+          "proposed": "2선식 전송기는 전원과 신호가 한 쌍을 공유하며 외부 loop supply에서 공급된 전류로 기기를 구동하고 측정값을 전송한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "acl_active_source_output",
+          "changed": true,
+          "before": "Active 또는 sourcing 출력은 transmitter가 신호 루프에 전원과 전류를 공급하는 형식으로, passive input 또는 적합한 부하와 결선한다.",
+          "proposed": "Active 또는 sourcing 출력은 전송기가 신호 루프에 전원과 전류를 공급하는 형식으로, passive input 또는 적합한 부하와 결선한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "acl_passive_sink_output",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "acl_source_sink_compatibility",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "acl_compliance_voltage_load_budget",
+          "changed": true,
+          "before": "루프는 공급전압이 transmitter의 최소 동작전압과 cable·barrier·indicator·input resistance의 최대 전압강하를 감당하는 compliance/load budget을 만족해야 한다.",
+          "proposed": "루프는 공급전압이 전송기의 최소 동작전압과 cable·barrier·indicator·input resistance의 최대 전압강하를 감당하는 compliance/load budget을 만족해야 한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "acl_resistor_voltage_measurement",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "acl_calibrator_isolation_workflow",
+          "changed": true,
+          "before": "Loop calibrator로 measure·source·2-wire simulate mode와 회로 전원 상태를 맞춰 사용하고, 수신부에 4·12·20 mA를 주입해 cable/input/scaling과 transmitter 구간을 분리한다.",
+          "proposed": "Loop calibrator로 measure·source·2-wire simulate mode와 회로 전원 상태를 맞춰 사용하고, 수신부에 4·12·20 mA를 주입해 cable/input/scaling과 전송기 구간을 분리한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "acl_closed_loop_verification",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
+      "source_blob_sha": "d65f2233c477c0b7cc97f7e17560079ec5d0710b",
+      "rows": [
+        {
+          "anchor_id": "control_valve_balanced_unbalanced_scope",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "trim_pressure_boundary_terms",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "unbalanced_trim_direct_pressure_loading",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "effective_unbalanced_area",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "nominal_seat_area_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "unbalanced_force_equation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "force_direction_sign_convention",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "balanced_trim_pressure_communication",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "balance_hole_passage_function",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "balanced_trim_residual_force",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "residual_effective_area",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "ideal_full_balance_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "force_reduction_ratio_conditional",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "cage_guided_balanced_plug_structure",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "balance_seal_function",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "balance_seal_loading",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "balance_seal_friction",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "breakaway_running_friction_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "balance_seal_leakage_path",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "seat_leakage_path_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pressure_equalization_transient",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "passage_plugging_dynamic_imbalance",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "flow_direction_geometry_dependency",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "seat_load_shutoff_margin_boundary",
+          "changed": true,
+          "before": "Seat load, residual pressure force, friction, spring force와 design margin을 별도 actuator inputs로 구분한다.",
+          "proposed": "Seat load, residual pressure force, friction, spring force와 design margin을 별도 구동기 inputs로 구분한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "actuator_sizing_topic1_handoff",
+          "changed": true,
+          "before": "Quantitative actuator thrust와 fail-safe spring sizing은 Topic 1로 hand-off한다.",
+          "proposed": "Quantitative 구동기 thrust와 fail-safe spring sizing은 Topic 1로 hand-off한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "dynamic_friction_topic3_handoff",
+          "changed": true,
+          "before": "Sliding-stem valve에서는 packing friction이 주요 마찰원이며 deadband의 원인이 될 수 있다. Deadband와 hysteresis는 기계적 응답 특성이고, stiction을 모든 지연·진동의 단일 원인으로 단정하지 않는다. 상세한 밸브 동특성 진단은 Topic 3에서 다룬다.",
+          "proposed": "Sliding-stem valve에서는 packing friction이 주요 마찰원이며 불감대의 원인이 될 수 있다. Deadband와 히스테리시스는 기계적 응답 특성이고, 스틱션을 모든 지연·진동의 단일 원인으로 단정하지 않는다. 상세한 밸브 동특성 진단은 Topic 3에서 다룬다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "body_cage_guide_topic4_handoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "low_noise_trim_topic9_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "leakage_packing_topic13_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "severe_service_material_topic14_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "clean_high_dp_large_size_application",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "dirty_slurry_particulate_limit",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "high_temperature_cryogenic_seal_limit",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "fluid_compatibility_seal_degradation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "operating_case_force_matrix",
+          "changed": true,
+          "before": "제조사 sizing 자료의 Minimum·Normal·Maximum 및 기타 정의된 service condition을 구분하고, 선택된 trim·actuator에 영향을 주는 각 설계 case에서 해당 압력차, critical travel의 유체력, seat load와 seal/packing friction을 제조사 구성자료로 검토한다. Startup·shutdown은 설계기준에 포함되는 경우 case로 평가하며 모든 설비에 공통 필수라고 가정하지 않는다.",
+          "proposed": "제조사 sizing 자료의 Minimum·Normal·Maximum 및 기타 정의된 service condition을 구분하고, 선택된 trim·구동기에 영향을 주는 각 설계 case에서 해당 압력차, critical travel의 유체력, seat load와 seal/packing friction을 제조사 구성자료로 검토한다. Startup·shutdown은 설계기준에 포함되는 경우 case로 평가하며 모든 설비에 공통 필수라고 가정하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "vendor_cutaway_force_table_crosscheck",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "bode_frequency_response_stability_margin_bandwidth",
+      "source_blob_sha": "64f1b54adcfd3a4aba437471b909c8da676a6a37",
+      "rows": [
+        {
+          "anchor_id": "open_loop_closed_loop_roles",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "log_frequency_and_decibel",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pole_zero_magnitude_slopes",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "phase_contribution_nonminimum_phase",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "positive_gain_shift",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "gain_phase_crossover_frequencies",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "phase_margin_calculation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "gain_margin_calculation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "multiple_or_missing_crossovers",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "closed_loop_bandwidth",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "margin_transient_response_approximation",
+          "changed": true,
+          "before": "PM 증가와 감쇠 증가·overshoot 감소, bandwidth 증가와 응답속도 향상의 관계는 dominant second-order와 유사한 조건에서 사용하는 근사적 설계 경향이다.",
+          "proposed": "PM 증가와 감쇠 증가·overshoot 감소, 대역폭 증가와 응답속도 향상의 관계는 dominant second-order와 유사한 조건에서 사용하는 근사적 설계 경향이다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "delay_and_nonminimum_phase_limits",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sensitivity_robustness_noise_tradeoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "compensator_and_field_validation",
+          "changed": true,
+          "before": "lead·lag·PID 보상은 목표 crossover, PM, 저주파 이득과 잡음 조건을 함께 고려하고, 적용 전 운전점·시간지연·포화·rate limit·deadband·모델 오차를 검증한다.",
+          "proposed": "lead·lag·PID 보상은 목표 crossover, PM, 저주파 이득과 잡음 조건을 함께 고려하고, 적용 전 운전점·시간지연·포화·rate limit·불감대·모델 오차를 검증한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "configuration_change_release_backup_rollback_migration_obsolescence_management",
+      "source_blob_sha": "2cc927c77fec2c570e8de895bc6e2f9e68e89e91",
+      "rows": [
+        {
+          "anchor_id": "sw06_configuration_item_scope",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_configuration_identification_relationship",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_baseline_approved_reference",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_version_control_status_accounting",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_as_built_consistency",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_moc_trigger_and_scope",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_change_request_problem_objective",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_impact_analysis_multidisciplinary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_risk_based_approval_authority",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_change_implementation_plan",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_pre_change_backup_restore_readiness",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_release_package_content",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_release_control_authorized_artifact",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_risk_based_regression",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_release_acceptance_and_asbuilt_update",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_rollback_preplanned_criteria",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_restore_rollback_distinction",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_irreversible_change_forward_recovery",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_backup_scope_and_consistency",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_backup_integrity_separation_retention",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_restore_test_recovery_evidence",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_disaster_recovery_objectives",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_migration_discovery_dependency_inventory",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_compatibility_matrix",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_data_configuration_transformation_validation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_migration_strategy_selection",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_parallel_operation_controls",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_cutover_freeze_gonogo",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_post_cutover_stabilization_decommission",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_legacy_system_risk_based_management",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_obsolescence_proactive_process",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_obsolescence_mitigation_options",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_spare_lifecycle_management",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_vendor_lockin_lifecycle_risk",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_license_entitlement_continuity",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_firmware_compatibility_control",
+          "changed": true,
+          "before": "OT firmware·software 변경 전에는 현재 구성과 버전을 기록하고, 제조사 호환성 자료 및 대표 환경의 회귀시험으로 engineering tool·controller·application의 동작 영향을 확인한다. 모든 제품에 공통인 동일 major revision 규칙은 없다.",
+          "proposed": "OT firmware·software 변경 전에는 현재 구성과 버전을 기록하고, 제조사 호환성 자료 및 대표 환경의 회귀시험으로 engineering tool·제어기·application의 동작 영향을 확인한다. 모든 제품에 공통인 동일 major revision 규칙은 없다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_documentation_training_knowledge_retention",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_emergency_change_retrospective_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_sw04_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw06_sw09_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_hardware_lifecycle_panel_architecture_component_selection_production_verification",
+      "source_blob_sha": "1e6268832fa88ad89cc912fa0938731aff747123",
+      "rows": [
+        {
+          "anchor_id": "chl_scope_chain",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_requirement_traceability",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_architecture_partitioning",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_interface_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_power_budget",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_power_protection",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_component_selection_multicriteria",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_derating_rule",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_tolerance_stack_boundary",
+          "changed": true,
+          "before": "Hardware selection 단계에서는 tolerance·accuracy budget이 requirement를 만족하는지 확인하되, noise·drift·aging·power variation이 측정오차로 전파되는 상세 component-level error chain은 `electronics_error_noise_drift_tolerance_aging_power_mitigation` Topic이 소유한다.",
+          "proposed": "Hardware selection 단계에서는 tolerance·accuracy budget이 requirement를 만족하는지 확인하되, 잡음·드리프트·aging·power variation이 측정오차로 전파되는 상세 component-level error chain은 `electronics_error_noise_drift_tolerance_aging_power_mitigation` Topic이 소유한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_obsolescence_availability",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_thermal_design",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_panel_layout",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_grounding_emc_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_field_installation_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_io_selection",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_communication_interface",
+          "changed": true,
+          "before": "Communication hardware는 physical layer, connector/media, isolation, port count, network load/throughput requirement, redundancy or recovery requirement와 field device compatibility를 확인하며 protocol software 기능과 hardware interface 책임을 구분한다.",
+          "proposed": "Communication hardware는 physical layer, connector/media, isolation, port count, network load/throughput requirement, 이중화 or recovery requirement와 field device compatibility를 확인하며 protocol software 기능과 hardware interface 책임을 구분한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_connector_terminal_selection",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_prototype_not_production",
+          "changed": true,
+          "before": "Prototype의 기능시험 합격은 component availability, tolerance spread, assembly variation, process capability, production test coverage와 configuration control을 입증하지 않으므로 production readiness와 동일하지 않다.",
+          "proposed": "Prototype의 기능시험 합격은 component availability, tolerance spread, assembly variation, process capability, production 시험범위와 configuration control을 입증하지 않으므로 production readiness와 동일하지 않다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_design_review",
+          "changed": true,
+          "before": "Hardware design review는 requirement traceability, architecture/interface consistency, schematic/BOM/layout, power/thermal margin, failure risk, testability, manufacturability와 maintainability를 단계별로 검토하고 open action을 closure evidence로 관리한다.",
+          "proposed": "Hardware design review는 requirement 추적성, architecture/interface consistency, schematic/BOM/layout, power/thermal margin, failure risk, testability, manufacturability와 maintainability를 단계별로 검토하고 open action을 closure evidence로 관리한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_verification_plan",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_verification_vs_validation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_prototype_design_verification",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_environmental_qualification_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_dfm_dfa",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_bom_configuration",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_incoming_material_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_work_instruction_process_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_production_test_coverage",
+          "changed": true,
+          "before": "Production verification은 설계검증 전체를 반복하는 것이 아니라 제조변동·오조립·부품불량을 검출하도록 unit-level 검사와 functional test coverage를 정의하고 critical path가 실제로 검사되는지 확인한다.",
+          "proposed": "Production verification은 설계검증 전체를 반복하는 것이 아니라 제조변동·오조립·부품불량을 검출하도록 unit-level 검사와 functional 시험범위를 정의하고 critical path가 실제로 검사되는지 확인한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_eol_test",
+          "changed": true,
+          "before": "End-of-line 또는 final production test는 적용 product requirement에 따라 power-up, supply current, I/O channels, communication ports, diagnostics, alarms, protection path와 calibration-related checks 중 필요한 항목을 검증하고 unit-specific result를 기록한다.",
+          "proposed": "End-of-line 또는 final production test는 적용 product requirement에 따라 power-up, supply current, I/O channels, communication ports, 진단, alarms, protection path와 calibration-related checks 중 필요한 항목을 검증하고 unit-specific result를 기록한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_test_fixture_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_nonconformance_rework",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_fat_boundary",
+          "changed": true,
+          "before": "FAT는 프로젝트·시스템 acceptance의 한 단계일 수 있으나 hardware requirement traceability, component/thermal margin, design verification와 production process capability 전체를 대체하지 않으며 전체 FAT/SAT/commissioning acceptance는 `control_software_project_engineering_documents_fat_sat_commissioning_acceptance` Topic이 소유한다.",
+          "proposed": "FAT는 프로젝트·시스템 acceptance의 한 단계일 수 있으나 hardware requirement 추적성, component/thermal margin, design verification와 production process capability 전체를 대체하지 않으며 전체 FAT/SAT/commissioning acceptance는 `control_software_project_engineering_documents_fat_sat_commissioning_acceptance` Topic이 소유한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_software_lifecycle_boundary",
+          "changed": true,
+          "before": "Software requirement, implementation, software verification/validation과 V-model traceability는 `instrumentation_control_software_lifecycle_v_model_traceability_verification_validation` Topic이 소유하며, 본 Topic은 processor/I/O/interface/panel hardware lifecycle과 그 verification evidence를 소유한다.",
+          "proposed": "Software requirement, implementation, software verification/validation과 V-model 추적성는 `instrumentation_control_software_lifecycle_v_model_traceability_verification_validation` Topic이 소유하며, 본 Topic은 processor/I/O/interface/panel hardware lifecycle과 그 verification evidence를 소유한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_change_impact",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "chl_release_gate",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe",
+      "source_blob_sha": "a1250371ca00a731daf6ae578a73ffb0471dec0e",
+      "rows": [
+        {
+          "anchor_id": "sw02_scope_operational_logic",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_sequence_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_state_transition_model",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_transition_guard",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_state_entry_exit_actions",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_permissive_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_interlock_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_trip_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_shutdown_classes",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_cause_effect",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_voting_logic",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_first_out",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_bypass",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_override",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_fail_safe",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_watchdog",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_feedback_confirmation_timeout",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_trip_latch_reset",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_abnormal_transition_prevention",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_command_arbitration",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_signal_quality",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_restart_recovery",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_degraded_mode",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_scan_edge_memory",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_debounce_hysteresis",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_manual_mode_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_sw03_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw02_sw05_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+      "source_blob_sha": "f45ac8eb7f0ddf263a1386582e962e7496c2179c",
+      "rows": [
+        {
+          "anchor_id": "sw10_scope_project_execution",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_sw04_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_sw02_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_sw03_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_feasibility",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_scope_baseline",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_schedule_dependencies",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_cost_change_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_control_philosophy",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_urs",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_frs",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_fds",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_sds",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_document_hierarchy_traceability",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_io_list",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_tag_list",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_alarm_list",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_interlock_list",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_cause_effect",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_logic_diagram",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_test_specification",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_fat",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_fat_limit",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_sat",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_fat_sat_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_loop_test",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_site_integration_test",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_commissioning",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_performance_test",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_acceptance",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_punch_list",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_as_built_handover",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_configuration_backup",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw10_change_punch_closure",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_system_operations_maintenance_calibration_inspection_spares_kpi",
+      "source_blob_sha": "37fa80908a33316394a055ff18bd293ae612aebc",
+      "rows": [
+        {
+          "anchor_id": "om_asset_register_system_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "maintenance_strategy_corrective_preventive_condition_predictive",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "maintenance_criticality_risk_prioritization",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "maintenance_plan_task_interval_basis",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "work_order_history_closed_loop",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "failure_coding_rca_bad_actor_feedback",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "calibration_program_traceability",
+          "changed": true,
+          "before": "NIST metrological traceability는 측정결과가 불확도를 기여하는 문서화된 끊김 없는 교정 사슬을 통해 기준과 연결되는 특성이다. 추적성만으로 용도 적합성이 보장되지는 않는다. 재교정 주기는 정확도 요구, 계약·법규, 기기 안정성, 환경과 과거 측정이력에 따라 정당화해야 하며 NIST가 보편 주기를 지정하지 않는다.",
+          "proposed": "NIST metrological 추적성는 측정결과가 불확도를 기여하는 문서화된 끊김 없는 교정 사슬을 통해 기준과 연결되는 특성이다. 추적성만으로 용도 적합성이 보장되지는 않는다. 재교정 주기는 정확도 요구, 계약·법규, 기기 안정성, 환경과 과거 측정이력에 따라 정당화해야 하며 NIST가 보편 주기를 지정하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "calibration_interval_risk_history",
+          "changed": true,
+          "before": "교정주기는 모든 계측기에 동일하게 적용하지 않고 측정 중요도, 안정성, drift 이력, 사용빈도, 환경, 제조사 권고, 법규 및 as-found 결과를 근거로 단축·유지·연장한다.",
+          "proposed": "교정주기는 모든 계측기에 동일하게 적용하지 않고 측정 중요도, 안정성, 드리프트 이력, 사용빈도, 환경, 제조사 권고, 법규 및 as-found 결과를 근거로 단축·유지·연장한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "calibration_as_found_as_left_oot",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "calibration_reference_standard_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "inspection_program_routine_functional_loop",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "inspection_findings_defect_priority_closeout",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "deferred_maintenance_risk_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "spares_criticality_classification",
+          "changed": true,
+          "before": "Critical Spare 선정은 해당 부품이 중요 자산을 복구하는 데 필요한지와 그 자산의 고장 결과(안전·환경·운영·임무 영향), redundancy나 대체수단, 조달 및 수리 lead time을 고려하는 자산별 위험판단이다. NASA 시설 RCM 지침은 안전·환경·임무 결과와 redundancy를 고려하고, 높은 수리비나 과도한 spare 조달시간을 높은 criticality의 예로 든다. DOE OIG도 credible failure 뒤 critical asset을 복구하는 데 필요한 부품과 합리적 조달 lead time을 critical spare 맥락에서 설명한다. 과거 사용빈도나 구매가격 하나만으로 분류하지 않으며, 범주·가중치와 repairability·substitution·obsolescence 추가기준은 자산·사업장별로 정한다. 인용 근거가 하나의 보편 분류 알고리즘을 규정하는 것은 아니다.",
+          "proposed": "Critical Spare 선정은 해당 부품이 중요 자산을 복구하는 데 필요한지와 그 자산의 고장 결과(안전·환경·운영·임무 영향), 이중화나 대체수단, 조달 및 수리 lead time을 고려하는 자산별 위험판단이다. NASA 시설 RCM 지침은 안전·환경·임무 결과와 이중화를 고려하고, 높은 수리비나 과도한 spare 조달시간을 높은 criticality의 예로 든다. DOE OIG도 credible failure 뒤 critical asset을 복구하는 데 필요한 부품과 합리적 조달 lead time을 critical spare 맥락에서 설명한다. 과거 사용빈도나 구매가격 하나만으로 분류하지 않으며, 범주·가중치와 repairability·substitution·obsolescence 추가기준은 자산·사업장별로 정한다. 인용 근거가 하나의 보편 분류 알고리즘을 규정하는 것은 아니다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "spares_stock_policy_reorder_leadtime",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "spares_preservation_shelf_life_rotation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "spares_obsolescence_substitution_moc",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "kpi_mtbf_definition_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "kpi_mttr_definition_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "kpi_intrinsic_availability_equation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "kpi_pm_compliance_backlog_schedule",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "kpi_gaming_single_metric_tradeoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "maintenance_data_quality_cmms_taxonomy",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "maintenance_roles_competence_permit_restoration",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "maintenance_configuration_backup_change_handoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "om_continuous_improvement_pdca_lifecycle_cost",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_valve_authority_rangeability_gain_installed_performance",
+      "source_blob_sha": "315afc6229ea8f380821f835de6df1e3b2974bc2",
+      "rows": [
+        {
+          "anchor_id": "valve_authority_physical_meaning",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "authority_simple_series_formula",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "authority_system_boundary_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pressure_drop_redistribution_with_flow",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "low_authority_installed_characteristic_distortion",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "authority_not_fixed_universal_target",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "oversizing_low_normal_travel",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "oversizing_reduces_effective_valve_drop",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "oversizing_increases_local_gain_sensitivity",
+          "changed": true,
+          "before": "과대 선정은 낮은 travel 영역의 국부 설치 이득을 크게 하거나 불균일하게 만들 수 있고 deadband와 resolution의 상대적 영향도 증가시킬 수 있다.",
+          "proposed": "과대 선정은 낮은 travel 영역의 국부 설치 이득을 크게 하거나 불균일하게 만들 수 있고 불감대와 resolution의 상대적 영향도 증가시킬 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "inherent_gain_constant_pressure_drop",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "installed_gain_actual_system_slope",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "installed_gain_operating_point_dependency",
+          "changed": true,
+          "before": "Installed gain은 유량, travel, valve pressure drop와 system resistance가 변하면 달라지므로 전체 운전범위에서 하나의 상수로 취급하지 않는다.",
+          "proposed": "Installed gain은 유량, travel, valve 압력손실와 system resistance가 변하면 달라지므로 전체 운전범위에서 하나의 상수로 취급하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "installed_gain_differs_from_inherent_gain",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "process_gain_operating_point_dependency",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "loop_gain_component_product",
+          "changed": true,
+          "before": "루프의 정적 민감도는 controller, actuator·positioner, installed valve, process와 measurement gain의 결합으로 해석할 수 있다.",
+          "proposed": "루프의 정적 민감도는 제어기, 구동기·포지셔너, installed valve, process와 measurement gain의 결합으로 해석할 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "valve_process_gain_compensation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "equal_percentage_compensation_is_conditional",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "gain_variation_affects_control_performance",
+          "changed": true,
+          "before": "운전점에 따른 loop gain 변화가 크면 한 운전점에서의 controller tuning이 다른 운전점에서 과민하거나 둔감해질 수 있다.",
+          "proposed": "운전점에 따른 loop gain 변화가 크면 한 운전점에서의 제어기 tuning이 다른 운전점에서 과민하거나 둔감해질 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_range_gain_acceptance_concept",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "rangeability_controllable_cv_ratio",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "rangeability_not_travel_ratio",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "installed_rangeability_flow_ratio",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "installed_rangeability_differs_from_rated",
+          "changed": true,
+          "before": "가변 차압, 배관 저항, actuator·valve 비선형성과 측정 한계 때문에 installed rangeability는 catalog rangeability보다 작거나 다를 수 있다.",
+          "proposed": "가변 차압, 배관 저항, 구동기·valve 비선형성과 측정 한계 때문에 installed rangeability는 catalog rangeability보다 작거나 다를 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "process_turndown_distinct_from_rangeability",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "minimum_controllable_flow_limits",
+          "changed": true,
+          "before": "최소 제어 가능 유량은 seat leakage, trim 형상, Reynolds effect, actuator·valve resolution, deadband, stiction와 measurement noise의 영향을 받는다.",
+          "proposed": "최소 제어 가능 유량은 seat leakage, trim 형상, Reynolds effect, 구동기·valve resolution, 불감대, 스틱션와 measurement 잡음의 영향을 받는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "seat_leakage_not_minimum_control_flow",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "min_normal_max_operating_point_validation",
+          "changed": true,
+          "before": "Installed performance는 minimum, normal과 maximum flow에서 travel, pressure drop, gain과 제어 여유를 모두 검증해야 한다.",
+          "proposed": "Installed performance는 minimum, normal과 maximum flow에서 travel, 압력손실, gain과 제어 여유를 모두 검증해야 한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "gain_curve_installed_curve_final_verification",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_valve_cavitation_flashing_choked_flow_damage_prevention",
+      "source_blob_sha": "c324e11f6f484a285ce50b8812e05d2634dcc1c4",
+      "rows": [
+        {
+          "anchor_id": "liquid_pressure_profile_scope",
+          "changed": true,
+          "before": "Liquid control valve의 cavitation·flashing·choked-flow 해석은 P1, Pvc, P2, Pv와 Pc의 pressure relation에서 시작한다.",
+          "proposed": "Liquid 제어밸브의 cavitation·flashing·choked-flow 해석은 P1, Pvc, P2, Pv와 Pc의 pressure relation에서 시작한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "absolute_pressure_basis_liquid_phase_change",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "vapor_pressure_operating_temperature",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "thermodynamic_critical_pressure_meaning",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "vena_contracta_minimum_pressure",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "vapor_formation_condition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "downstream_pressure_recovery",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pressure_recovery_factor_fl_meaning",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "fl_direction_and_cavitation_susceptibility",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "fl_style_trim_travel_dependency",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "critical_pressure_ratio_factor_ff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "bare_valve_liquid_choked_limit",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piping_geometry_factor_fp_liquid",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "combined_recovery_factor_flp",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "fitting_adjusted_liquid_choked_limit",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "effective_liquid_sizing_pressure_drop",
+          "changed": true,
+          "before": "Liquid sizing의 ΔPsizing은 actual pressure drop과 liquid choked limit 중 작은 값이다.",
+          "proposed": "Liquid sizing의 ΔPsizing은 actual 압력손실과 liquid choked limit 중 작은 값이다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "liquid_choked_flow_capacity_limit",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "liquid_choked_flow_not_zero",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "cavitation_classification",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "flashing_classification",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "cavitation_flashing_commonality",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "cavitation_flashing_difference",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "cavitation_inception_development_damage_levels",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "cavitation_damage_mechanism",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "flashing_damage_mechanism",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "choked_vapor_damage_axes_separated",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "liquid_phase_change_operating_cases",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "increase_downstream_pressure_prevention",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "reduce_liquid_temperature_prevention",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "reduce_total_pressure_drop_prevention",
+          "changed": true,
+          "before": "Valve across total pressure drop을 줄이면 vena-contracta pressure 저하와 liquid choked 가능성을 줄일 수 있다.",
+          "proposed": "Valve across total 압력손실을 줄이면 vena-contracta pressure 저하와 liquid choked 가능성을 줄일 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pressure_drop_staging_prevention",
+          "changed": true,
+          "before": "Series restriction 또는 multi-stage trim으로 pressure drop을 분할하면 각 stage의 local pressure가 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
+          "proposed": "Series restriction 또는 multi-stage trim으로 압력손실을 분할하면 각 stage의 local pressure가 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "higher_fl_low_recovery_selection",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "flashing_service_geometry_location",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "anti_cavitation_trim_not_flashing_cure",
+          "changed": true,
+          "before": "Anti-cavitation trim은 pressure drop을 분할해 cavitation을 억제하지만 이미 지속되는 flashing vapor를 재응축하는 장치가 아니다.",
+          "proposed": "Anti-cavitation trim은 압력손실을 분할해 cavitation을 억제하지만 이미 지속되는 flashing vapor를 재응축하는 장치가 아니다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "vendor_crosscheck_liquid_phase_change",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "topic9_topic14_handoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening",
+      "source_blob_sha": "6d24ea91784aec84b2668d76eca7fa2cbb8362d5",
+      "rows": [
+        {
+          "anchor_id": "control_valve_inherent_characteristic_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_installed_characteristic_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_inherent_installed_distinction",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_normalized_travel_relative_capacity",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_flow_valve_dp_dependency_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_linear_characteristic_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_equal_percentage_characteristic_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_equal_percentage_exponential_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_equal_percentage_absolute_increment",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_quick_opening_characteristic_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_inherent_constant_pressure_drop_condition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_installed_pressure_drop_redistribution",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_system_resistance_flow_squared_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_pump_curve_installed_characteristic_effect",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_static_head_installed_characteristic_effect",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_linear_installed_distortion",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_equal_percentage_partial_compensation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_characteristic_selection_criteria",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_application_mapping_is_conditional",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_installed_local_slope_topic_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_manufacturer_curve_system_model_verification",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_commissioning_characteristic_verification",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "source_blob_sha": "b1dfa6b9074e3fd7e77f3a9a96b765c844478dbb",
+      "rows": [
+        {
+          "anchor_id": "final_control_element_variability_path",
+          "changed": true,
+          "before": "제어기 출력은 positioner·actuator·valve travel·유량을 거쳐 공정변수에 전달되므로 Final Control Element의 비선형성과 지연은 공정변동성을 증가시킬 수 있다.",
+          "proposed": "제어기 출력은 포지셔너·구동기·valve travel·유량을 거쳐 공정변수에 전달되므로 Final Control Element의 비선형성과 지연은 공정변동성을 증가시킬 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "deadband_definition_direction_reversal",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "deadband_not_dead_time",
+          "changed": true,
+          "before": "밸브 travel을 관측 출력으로 하는 시험에서 deadband는 입력 방향을 반전한 뒤에도 관측 출력 변화가 시작되지 않는 입력 신호 범위이며, dead time은 step 입력을 시작한 때부터 첫 관측 가능한 응답이 나올 때까지의 시간이다. 따라서 deadband는 신호 크기 범위, dead time은 시간 간격이며 시험의 입력·출력 변수를 명시해 서로 구분한다.",
+          "proposed": "밸브 travel을 관측 출력으로 하는 시험에서 불감대는 입력 방향을 반전한 뒤에도 관측 출력 변화가 시작되지 않는 입력 신호 범위이며, dead time은 step 입력을 시작한 때부터 첫 관측 가능한 응답이 나올 때까지의 시간이다. 따라서 불감대는 신호 크기 범위, dead time은 시간 간격이며 시험의 입력·출력 변수를 명시해 서로 구분한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "backlash_mechanical_clearance",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "hysteresis_direction_dependent_output",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "static_friction_starting_force",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "stiction_stick_then_jump",
+          "changed": true,
+          "before": "Control valve stiction 양상에서는 정지마찰을 극복할 구동력이 형성되기 전 밸브 travel이 정지할 수 있고, 저항을 넘으면 travel이 갑자기 변할 수 있다. 이는 밸브·positioner·actuator의 해당 구성에서 관찰되는 동작이며, 모든 지연이나 갑작스러운 움직임의 원인을 stiction으로 단정하지 않는다.",
+          "proposed": "Control valve 스틱션 양상에서는 정지마찰을 극복할 구동력이 형성되기 전 밸브 travel이 정지할 수 있고, 저항을 넘으면 travel이 갑자기 변할 수 있다. 이는 밸브·포지셔너·구동기의 해당 구성에서 관찰되는 동작이며, 모든 지연이나 갑작스러운 움직임의 원인을 스틱션으로 단정하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "stick_slip_repeated_motion",
+          "changed": true,
+          "before": "Control valve stiction의 stick-slip travel 양상에서는 입력이 변하는 동안 stem/travel이 일정 구간 정지해 있다가 정지마찰을 넘으면 slip-jump로 급변하는 국면이 나타나며, 이 정지·급변이 반복될 수 있다. 단일 jump만으로 반복주기나 공정변동을 단정하지 않는다.",
+          "proposed": "Control valve 스틱션의 stick-slip travel 양상에서는 입력이 변하는 동안 stem/travel이 일정 구간 정지해 있다가 정지마찰을 넘으면 slip-jump로 급변하는 국면이 나타나며, 이 정지·급변이 반복될 수 있다. 단일 jump만으로 반복주기나 공정변동을 단정하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "stiction_limit_cycle_path",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "oscillation_requires_differential_diagnosis",
+          "changed": true,
+          "before": "Emerson/Fisher Control Valve Handbook은 hunting을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하고, 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 control system 또는 valve positioner의 불안정으로 actuator loading pressure가 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나를 제시하며 모든 현장 진동의 원인을 확정하지 않는다.",
+          "proposed": "Emerson/Fisher Control Valve Handbook은 hunting을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하고, 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 control system 또는 valve 포지셔너의 불안정으로 구동기 loading pressure가 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나를 제시하며 모든 현장 진동의 원인을 확정하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "response_time_dead_dynamic_separation",
+          "changed": true,
+          "before": "Valve response time은 command 변화 후 움직임 시작 전 dead time과 움직임 시작 후 목표 변화에 접근하는 dynamic time으로 구분할 수 있다.",
+          "proposed": "Valve 응답시간은 command 변화 후 움직임 시작 전 dead time과 움직임 시작 후 목표 변화에 접근하는 dynamic time으로 구분할 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "opening_closing_response_asymmetry",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "small_step_test_control_resolution",
+          "changed": true,
+          "before": "Small-step response 시험은 실제 제어에 가까운 작은 input step에 대한 valve stem/shaft 응답을 측정해 작은 신호에서의 deadband, resolution 및 response 특성을 평가한다. 100% full-stroke time 시험은 전체 stroke 속도를 평가하며, 일반적인 작은 제어변화에 대한 성능을 대신하지 않는다.",
+          "proposed": "Small-step response 시험은 실제 제어에 가까운 작은 input step에 대한 valve stem/shaft 응답을 측정해 작은 신호에서의 불감대, resolution 및 response 특성을 평가한다. 100% full-stroke time 시험은 전체 stroke 속도를 평가하며, 일반적인 작은 제어변화에 대한 성능을 대신하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "large_step_test_pneumatic_capacity",
+          "changed": true,
+          "before": "100% full-stroke step test는 지정된 방향의 입력 변화에 대해 valve assembly가 전체 travel을 완료하는 시간을 측정한다. 결과는 시험한 stroke direction과 step 조건으로 보고하고, 공압 공급·배기 제한이나 saturation의 원인은 travel과 actuator pressure/supply condition을 함께 조사해 진단한다. Full-stroke time만으로 그 원인이나 작은 신호 성능을 확정할 수 없다.",
+          "proposed": "100% full-stroke step test는 지정된 방향의 입력 변화에 대해 valve assembly가 전체 travel을 완료하는 시간을 측정한다. 결과는 시험한 stroke direction과 step 조건으로 보고하고, 공압 공급·배기 제한이나 saturation의 원인은 travel과 구동기 pressure/supply condition을 함께 조사해 진단한다. Full-stroke time만으로 그 원인이나 작은 신호 성능을 확정할 수 없다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "reversal_test_deadband_hysteresis",
+          "changed": true,
+          "before": "IEC 60534-4의 dead-band test는 약 25%, 50%, 75% rated travel 위치에서 입력 방향을 반전시켜 stem/shaft 움직임을 반전시키는 데 필요한 operating-signal 변화를 측정한다. 표준은 dead band와 hysteresis를 별도 정의하므로 두 값을 같은 용어로 취급하지 않는다. 이는 정해진 시험 구성의 시험이며 모든 process-loaded 성능을 직접 보증하지 않는다.",
+          "proposed": "IEC 60534-4의 dead-band test는 약 25%, 50%, 75% rated travel 위치에서 입력 방향을 반전시켜 stem/shaft 움직임을 반전시키는 데 필요한 operating-signal 변화를 측정한다. 표준은 dead band와 히스테리시스를 별도 정의하므로 두 값을 같은 용어로 취급하지 않는다. 이는 정해진 시험 구성의 시험이며 모든 process-loaded 성능을 직접 보증하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "step_sensitivity_not_resolution_only",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "positioner_closed_loop_position_feedback",
+          "changed": true,
+          "before": "Positioner는 command와 실제 stem 또는 shaft position의 차이를 이용해 actuator pressure를 조절하는 위치 피드백 장치이다.",
+          "proposed": "Positioner는 command와 실제 stem 또는 shaft position의 차이를 이용해 구동기 pressure를 조절하는 위치 피드백 장치이다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "positioner_cannot_remove_mechanical_backlash",
+          "changed": true,
+          "before": "Fisher 3660 positioner는 feedback lever와 range spring으로 stem 움직임을 positioner에 되돌려 pressure 출력을 조절한다. 별도로 Fisher 1052 actuator는 clamped shaft lever와 single-pivot linkage로 actuator–valve lost motion을 줄인다. 따라서 positioner feedback/tuning과 기계적 linkage lost motion은 서로 다른 문제이며, 해당 자료는 positioner 조정이 유격을 물리적으로 제거한다고 말하지 않는다. 이 설명은 문서화된 Fisher 구성에 한정된다.",
+          "proposed": "Fisher 3660 포지셔너는 피드백 lever와 range spring으로 stem 움직임을 포지셔너에 되돌려 pressure 출력을 조절한다. 별도로 Fisher 1052 구동기는 clamped shaft lever와 single-pivot linkage로 구동기–valve lost motion을 줄인다. 따라서 포지셔너 feedback/tuning과 기계적 linkage lost motion은 서로 다른 문제이며, 해당 자료는 포지셔너 조정이 유격을 물리적으로 제거한다고 말하지 않는다. 이 설명은 문서화된 Fisher 구성에 한정된다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "positioner_cannot_replace_actuator_thrust",
+          "changed": true,
+          "before": "Positioner는 actuator에 전달되는 pressure를 조절하지만 actuator 자체의 가용 thrust를 대체하지 않는다. Fisher 685SR sizing 사례는 서비스 하중·unbalance·seat load·packing friction으로 필요한 valve thrust를 산정하고, 공급압력·actuator 크기·spring 조건에서의 가용 thrust와 비교한다. 가용 thrust가 부족하면 더 큰 actuator를 선정해 sizing을 반복해야 한다. 수치는 해당 밸브·액추에이터·서비스 조건에 한정된다.",
+          "proposed": "Positioner는 구동기에 전달되는 pressure를 조절하지만 구동기 자체의 가용 thrust를 대체하지 않는다. Fisher 685SR sizing 사례는 서비스 하중·unbalance·seat load·packing friction으로 필요한 valve thrust를 산정하고, 공급압력·구동기 크기·spring 조건에서의 가용 thrust와 비교한다. 가용 thrust가 부족하면 더 큰 구동기를 선정해 sizing을 반복해야 한다. 수치는 해당 밸브·액추에이터·서비스 조건에 한정된다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "positioner_gain_speed_stability_tradeoff",
+          "changed": true,
+          "before": "Fisher FIELDVUE DVC6200 SIS의 travel tuning set은 C에서 가장 느린 응답, M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 response를 낮추고 sluggish하면 response를 높이도록 안내하며, 사전 설정값은 초기값이므로 실제 valve·actuator 응답을 확인해 조정해야 한다. 이는 해당 제품의 튜닝 지침이며 모든 positioner의 gain–air-consumption 관계를 일반화하지 않는다.",
+          "proposed": "Fisher FIELDVUE DVC6200 SIS의 travel tuning set은 C에서 가장 느린 응답, M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 response를 낮추고 sluggish하면 response를 높이도록 안내하며, 사전 설정값은 초기값이므로 실제 valve·구동기 응답을 확인해 조정해야 한다. 이는 해당 제품의 튜닝 지침이며 모든 포지셔너의 gain–air-consumption 관계를 일반화하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pneumatic_supply_tubing_spool_capacity",
+          "changed": true,
+          "before": "Fisher FIELDVUE DVC6200 SIS의 공압 연결·용량 요구는 relay 구성별로 다르다. 제조사는 Low Bleed Relay에 3/8 in tubing을 권장하고, High Cv relay에는 port connection size 이상 tubing을 권장하며, relay별 출력용량과 허용 공급압력도 별도로 규정한다. 이 제품별 사양만으로 모든 positioner의 배관 길이·내경과 응답시간 관계를 일반화하지 않는다.",
+          "proposed": "Fisher FIELDVUE DVC6200 SIS의 공압 연결·용량 요구는 relay 구성별로 다르다. 제조사는 Low Bleed Relay에 3/8 in tubing을 권장하고, High Cv relay에는 port connection size 이상 tubing을 권장하며, relay별 출력용량과 허용 공급압력도 별도로 규정한다. 이 제품별 사양만으로 모든 포지셔너의 배관 길이·내경과 응답시간 관계를 일반화하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "volume_booster_flow_capacity_feedback_condition",
+          "changed": true,
+          "before": "Fisher VBL은 positioner와 함께 throttling valve actuator의 stroking speed를 높이며, 큰 입력 변화에는 booster가 공급·배기 포트를 열어 고유량을 전달한다. 안정성을 위해 integral bypass를 조정해 큰 변화에는 booster가 동작하고 작은 positioner 신호는 bypass를 통해 전달되도록 한다. 제조사는 부적절한 구성의 positioner saturation 가능성도 명시한다. 이는 Fisher VBL의 제품별 동작·조정 지침이다.",
+          "proposed": "Fisher VBL은 포지셔너와 함께 throttling valve 구동기의 stroking speed를 높이며, 큰 입력 변화에는 booster가 공급·배기 포트를 열어 고유량을 전달한다. 안정성을 위해 integral bypass를 조정해 큰 변화에는 booster가 동작하고 작은 포지셔너 신호는 bypass를 통해 전달되도록 한다. 제조사는 부적절한 구성의 포지셔너 saturation 가능성도 명시한다. 이는 Fisher VBL의 제품별 동작·조정 지침이다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "hunting_multicausal_diagnosis",
+          "changed": true,
+          "before": "Hunting은 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 안정한계 부근 운전을 나타낼 수 있다. 제어밸브에서는 control system 또는 positioner의 불안정이 actuator loading pressure 진동으로 나타날 수 있으므로, 관측된 hunting만으로 특정 원인을 단정하지 않고 controller output·actuator pressure·travel·PV의 추세를 비교해 원인을 좁힌다.",
+          "proposed": "Hunting은 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 안정한계 부근 운전을 나타낼 수 있다. 제어밸브에서는 control system 또는 포지셔너의 불안정이 구동기 loading pressure 진동으로 나타날 수 있으므로, 관측된 hunting만으로 특정 원인을 단정하지 않고 제어기 output·구동기 pressure·travel·PV의 추세를 비교해 원인을 좁힌다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "improvement_verify_same_test_and_process_result",
+          "changed": true,
+          "before": "IEC 60534-9은 응답시험의 valve·actuator·positioner 구성과 결과에 영향을 주는 조건을 기록하고, baseline·small-step·response-time 시험 및 측정 변수를 정한다. 개선 전후 비교에서는 해당 configuration과 시험조건을 비교 가능하게 유지해야 한다. 실제 PV variability·품질·에너지·air consumption은 공정별로 선정할 application KPI이며, 표준이 모든 현장에 공통으로 요구하는 목록은 아니다.",
+          "proposed": "IEC 60534-9은 응답시험의 valve·구동기·포지셔너 구성과 결과에 영향을 주는 조건을 기록하고, baseline·small-step·response-time 시험 및 측정 변수를 정한다. 개선 전후 비교에서는 해당 configuration과 시험조건을 비교 가능하게 유지해야 한다. 실제 PV variability·품질·에너지·air consumption은 공정별로 선정할 application KPI이며, 표준이 모든 현장에 공통으로 요구하는 목록은 아니다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    }
+  ]
+}
