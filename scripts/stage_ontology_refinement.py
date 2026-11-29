@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""Build a reproducible, score-neutral ontology migration preview.
+
+This is NOT an approval or canonical apply command. Only exact source-pinned
+STYLE_ONLY proposals are materialized in isolated candidate payloads. They
+still require semantic equivalence review and managed application. All other
+dispositions remain in the review queue; no scoring artifacts are generated.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORTS = Path("reports/ontology_refinement")
+BASELINE = "a4dccee12f185254bb9286c73a1f88c38d69daa2"
+DISPOSITIONS = {
+    "STYLE_ONLY", "KEEP", "SPLIT_PROPOSAL", "TECHNICAL_REVIEW",
+    "RELATION_REVIEW", "DUPLICATE_CANDIDATE",
+}
+
+
+class PreviewError(ValueError):
+    pass
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise PreviewError(message)
+
+
+def digest(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def blob_sha(raw: bytes) -> str:
+    return hashlib.sha1(b"blob " + str(len(raw)).encode() + bytes([0]) + raw).hexdigest()
+
+
+def serialized(value: Any) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def read_json(path: Path) -> Any:
+    return json.loads(path.read_bytes())
+
+
+def source_path(root: Path, relative: str) -> Path:
+    path = (root / relative).resolve()
+    require(path.is_relative_to(root.resolve()), f"unsafe source path: {relative}")
+    return path
+
+
+def anchor_index(payload: dict) -> dict[str, dict]:
+    result = {}
+    for anchor in payload["anchors"]:
+        key = anchor.get("anchor_id") or anchor.get("id")
+        require(isinstance(key, str) and bool(key) and key not in result,
+                f"invalid or duplicate anchor ID: {key}")
+        result[key] = anchor
+    return result
+
+
+def statement_field(anchor: dict) -> str:
+    keys = [k for k in ("statement", "claim", "description")
+            if isinstance(anchor.get(k), str) and anchor[k].strip()]
+    require(bool(keys), "missing anchor statement")
+    return keys[0]
+
+
+def build_topic_candidate(raw: bytes, rows: list[dict], expected_topic: str) -> tuple[dict, list[dict]]:
+    """Pure transformation; every untouched field and ID must survive."""
+    source = json.loads(raw)
+    require(source.get("topic_id") == expected_topic, "topic identity mismatch")
+    candidate = copy.deepcopy(source)
+    before = anchor_index(source)
+    after = anchor_index(candidate)
+    row_ids = set()
+    entries = []
+    for row in rows:
+        aid = row["anchor_id"]
+        require(row["topic_id"] == expected_topic and aid in before and aid not in row_ids,
+                f"invalid or duplicate proposal: {expected_topic}/{aid}")
+        row_ids.add(aid)
+        require(row["source_blob_sha"] == blob_sha(raw), f"stale source: {expected_topic}")
+        field = statement_field(before[aid])
+        require(before[aid][field] == row["before"], f"before mismatch: {aid}")
+        disposition = row["disposition"]
+        require(disposition in DISPOSITIONS, f"invalid disposition: {aid}")
+        require(row["review_status"] == "PROPOSED_NOT_APPLIED" and row["score_effect"] == "none",
+                f"invalid review authority: {aid}")
+        require(isinstance(row["proposed"], str) and bool(row["proposed"].strip()),
+                f"empty proposed statement: {aid}")
+        changed = disposition == "STYLE_ONLY" and row["before"] != row["proposed"]
+        if changed:
+            after[aid][field] = row["proposed"]
+        entries.append({
+            "topic_id": expected_topic, "anchor_id": aid, "field": field,
+            "disposition": disposition, "before": row["before"], "proposed": row["proposed"],
+            "materialized_in_preview": changed,
+            "state": ("EQUIVALENCE_REVIEW_REQUIRED" if disposition == "STYLE_ONLY"
+                      else "KEEP_CURRENT" if disposition == "KEEP"
+                      else "ADJUDICATION_REQUIRED"),
+            "source_blob_sha": row["source_blob_sha"], "note": row.get("note", ""),
+            "score_effect": "none",
+        })
+    require(row_ids == set(before), f"incomplete proposal coverage: {expected_topic}")
+    # Reverse exactly the draft text edits; assert the original payload is recovered.
+    reverted = copy.deepcopy(candidate)
+    reverted_index = anchor_index(reverted)
+    for entry in entries:
+        if entry["materialized_in_preview"]:
+            reverted_index[entry["anchor_id"]][entry["field"]] = entry["before"]
+    require(reverted == source, f"non-statement field changed: {expected_topic}")
+    return candidate, entries
+
+
+def walk_exact(value: Any, sought: str, pointer: str = ""):
+    """Find exact text mirrors, not substring matches or inferred semantics."""
+    if isinstance(value, str):
+        if value == sought:
+            yield pointer or "/"
+    elif isinstance(value, dict):
+        for key, child in value.items():
+            escaped = str(key).replace("~", "~0").replace("/", "~1")
+            yield from walk_exact(child, sought, pointer + "/" + escaped)
+    elif isinstance(value, list):
+        for i, child in enumerate(value):
+            yield from walk_exact(child, sought, pointer + "/" + str(i))
+
+
+def build(root: Path) -> tuple[dict, dict[str, bytes]]:
+    root = root.resolve()
+    report_dir = root / REPORTS
+    progress = read_json(report_dir / "stage2_individual_review_progress.json")
+    require(progress["baseline"] == BASELINE, "unexpected baseline")
+    require(progress["review_status"] == "INDIVIDUAL_PROPOSALS_COMPLETE_NOT_APPROVED",
+            "incomplete or unexpected proposal status")
+    names = ["stage2_3_pilot_wording_proposals.json",
+             *[p.name for p in sorted(report_dir.glob("stage2_3_wording_batch_*.json"))]]
+    require(set(names) == set(progress["individual_files"]), "batch inventory mismatch")
+    grouped = defaultdict(list)
+    counts = Counter()
+    batch_hashes = {}
+    for name in names:
+        path = report_dir / name
+        raw = path.read_bytes()
+        payload = json.loads(raw)
+        require(payload["baseline"] == BASELINE and payload["score_effect"] == "none",
+                f"invalid proposal provenance: {name}")
+        actual = Counter(row["disposition"] for row in payload["rows"])
+        require(dict(actual) == payload["counts"], f"batch count mismatch: {name}")
+        counts.update(actual)
+        batch_hashes[name] = digest(raw)
+        for row in payload["rows"]:
+            grouped[row["topic_id"]].append(row)
+    require(dict(counts) == progress["individual_dispositions"], "disposition mismatch")
+    require(sum(counts.values()) == progress["anchors_total"] == 2096, "anchor count mismatch")
+    require(len(grouped) == progress["topics_total"] == 89, "topic count mismatch")
+
+    registry_path = root / "grading/evidence/approved_fact_registry.json"
+    registry_raw = registry_path.read_bytes()
+    registry = defaultdict(list)
+    for fact in json.loads(registry_raw)["facts"]:
+        registry[(fact["topic_id"], fact.get("legacy_anchor_id"))].append(fact)
+    outputs = {}
+    manifest_topics = []
+    all_entries = []
+    for topic, rows in sorted(grouped.items()):
+        relative = f"rubrics/topic_packs/{topic}/fact_anchor.json"
+        require(all(row["source_path"] == relative for row in rows), f"source path mismatch: {topic}")
+        source = source_path(root, relative)
+        raw = source.read_bytes()
+        # Git blob pin matches the exact live bytes; stale source refuses preview.
+        candidate, entries = build_topic_candidate(raw, rows, topic)
+        mirrors = {}
+        for name in ("logic_check.json", "model_answer.json", "topic_importance.json"):
+            path = source.parent / name
+            if path.is_file():
+                mirror_raw = path.read_bytes()
+                mirrors[name] = (json.loads(mirror_raw), digest(mirror_raw))
+        master = root / "master_topic_packs" / f"{topic}.json"
+        master_hash = digest(master.read_bytes()) if master.is_file() else None
+        for entry in entries:
+            key = (topic, entry["anchor_id"])
+            entry["registry_refs"] = [
+                {"fact_id": f["fact_id"], "review_status": f.get("review_status"),
+                 "verification_status": f.get("verification_status"),
+                 "verification_refs": f.get("verification_refs", [])}
+                for f in registry[key]
+            ]
+            entry["exact_text_mirrors"] = [
+                {"file": name, "pointer": pointer}
+                for name, (payload, _) in mirrors.items()
+                for pointer in walk_exact(payload, entry["before"])
+            ]
+            entry["mirror_scan_limit"] = "Exact text only; semantic mirrors and ID references require review."
+        preview_path = f"topic_candidates/{topic}.json"
+        preview_raw = serialized(candidate)
+        outputs[preview_path] = preview_raw
+        manifest_topics.append({
+            "topic_id": topic, "source_path": relative,
+            "source_blob_sha": blob_sha(raw), "source_sha256": digest(raw),
+            "master_sha256": master_hash,
+            "mirror_sha256": {k: h for k, (_, h) in mirrors.items()},
+            "preview_path": preview_path, "preview_sha256": digest(preview_raw),
+            "anchors": len(entries),
+            "preview_text_changes": sum(e["materialized_in_preview"] for e in entries),
+        })
+        all_entries.extend(entries)
+
+    # Ontology candidates stay separate from active extractor and dimension evaluator.
+    concepts = read_json(report_dir / "stage4_concept_review.json")
+    predicates = read_json(report_dir / "stage4_predicate_review.json")
+    quantities = read_json(report_dir / "stage5_quantity_relation_proposals.json")
+    for report, name, key in (
+        (concepts, "engineering_concepts.json", "concepts"),
+        (predicates, "canonical_predicates.json", "predicates"),
+    ):
+        raw = (root / "grading_ontology" / name).read_bytes()
+        require(report["source_blob_sha"] == blob_sha(raw), f"stale ontology: {name}")
+        actual = {r["id"]: r["aliases"] for r in json.loads(raw)[key]}
+        require(actual == {r["id"]: r["existing_aliases"] for r in report["rows"]},
+                f"ontology identity/alias mismatch: {name}")
+    for name in ("quantities", "dimensions"):
+        raw = (root / "grading_ontology" / (name + ".json")).read_bytes()
+        require(quantities["source_blob_shas"][name] == blob_sha(raw), f"stale ontology: {name}")
+    outputs["ontology_candidates.json"] = serialized({
+        "status": "UNAPPROVED_METADATA_AND_RELATION_CANDIDATES",
+        "score_effect": "none", "concepts": concepts, "predicates": predicates,
+        "quantity_dimension_formula": quantities,
+    })
+    outputs["review_queue.json"] = serialized({
+        "status": "UNAPPROVED", "score_effect": "none", "rows": all_entries,
+    })
+    manifest = {
+        "schema_version": "ontology_refinement_preview.v1",
+        "baseline": BASELINE, "status": "PREVIEW_ONLY_NOT_APPLIED",
+        "score_effect": "none", "canonical_changes": 0,
+        "topics": len(grouped), "anchors": len(all_entries),
+        "dispositions": dict(counts),
+        "preview_text_changes": sum(e["materialized_in_preview"] for e in all_entries),
+        "registry_linked_rows": sum(bool(e["registry_refs"]) for e in all_entries),
+        "exact_mirror_rows": sum(bool(e["exact_text_mirrors"]) for e in all_entries),
+        "registry_sha256": digest(registry_raw),
+        "batch_sha256": batch_hashes, "topic_manifests": manifest_topics,
+        "output_sha256": {k: digest(v) for k, v in sorted(outputs.items())},
+        "limitations": [
+            "Preview materialization is not technical equivalence, approval, or scoring eligibility.",
+            "Existing registry evidence is provenance only; it does not independently verify new wording.",
+            "No split, alias, predicate, dimension, scoring or canonical mirror change is applied.",
+            "Exact mirror scanning cannot establish semantic equivalence or all downstream dependencies.",
+            "Use the existing managed approval, candidate and release workflow for actual application.",
+        ],
+    }
+    return manifest, outputs
+
+
+def export(root: Path, output: Path) -> dict:
+    root, output = root.resolve(), output.resolve()
+    require(not output.is_relative_to(root) and not root.is_relative_to(output),
+            "output must be a new directory outside the repository")
+    require(not output.exists(), "output directory already exists")
+    manifest, outputs = build(root)
+    output.mkdir(parents=True, exist_ok=False)
+    for name, raw in outputs.items():
+        dest = output / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(raw)
+    (output / "manifest.json").write_bytes(serialized(manifest))
+    return manifest
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="new directory outside repository; omit for read-only preflight")
+    args = parser.parse_args()
+    manifest = export(ROOT, args.output) if args.output else build(ROOT)[0]
+    print(json.dumps({k: v for k, v in manifest.items()
+                      if k not in ("topic_manifests", "batch_sha256", "output_sha256")},
+                     ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
