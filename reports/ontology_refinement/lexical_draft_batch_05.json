@@ -1,0 +1,1403 @@
+{
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "scope": "lexical_only_not_semantic_review",
+  "score_effect": "none",
+  "glossary": {
+    "signal conditioning": "신호조절",
+    "diagnostic coverage": "진단범위",
+    "proof test interval": "정기 기능시험 주기",
+    "response time": "응답시간",
+    "steady state": "정상상태",
+    "common cause": "공통원인",
+    "reference accuracy": "기준 정확도",
+    "pressure drop": "압력손실",
+    "control valve": "제어밸브",
+    "process fluid": "공정유체",
+    "signal ground": "신호접지",
+    "ground loop": "접지루프",
+    "test coverage": "시험범위",
+    "transmitter": "전송기",
+    "sensor": "센서",
+    "controller": "제어기",
+    "actuator": "구동기",
+    "positioner": "포지셔너",
+    "setpoint": "설정값",
+    "feedback": "피드백",
+    "hysteresis": "히스테리시스",
+    "deadband": "불감대",
+    "backlash": "백래시",
+    "stiction": "스틱션",
+    "calibration": "교정",
+    "redundancy": "이중화",
+    "diagnostics": "진단",
+    "interlock": "인터록",
+    "offset": "오프셋",
+    "drift": "드리프트",
+    "noise": "잡음",
+    "bandwidth": "대역폭",
+    "latency": "지연시간",
+    "shielding": "차폐",
+    "grounding": "접지",
+    "sampling": "샘플링",
+    "filtering": "필터링",
+    "linearity": "선형성",
+    "repeatability": "반복성",
+    "traceability": "추적성",
+    "uncertainty": "불확도"
+  },
+  "remaining_topic_count": 73,
+  "batch": 5,
+  "topics": [
+    {
+      "topic_id": "lead_lag_compensator_phase_margin_steady_state_error",
+      "source_blob_sha": "9d398ce0e96bcff6723292a4dbb5844f27bf89df",
+      "rows": [
+        {
+          "anchor_id": "lead_lag_design_objective",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_lead_pole_zero_geometry",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_lead_maximum_phase_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_lead_center_frequency_magnitude",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_lead_phase_margin_design_sequence",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_lead_bandwidth_noise_effort_tradeoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_lag_pole_zero_geometry",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_lag_steady_state_error_improvement",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_lag_crossover_phase_loss",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_lag_gain_ratio_error_constant",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_combined_design",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_root_locus_frequency_consistency",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_plant_robustness_limits",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "lead_lag_implementation_validation",
+          "changed": true,
+          "before": "Lead-lag 설계는 명시된 plant 모델과 설계 요구조건에 대해 관련 폐루프 시간응답 및 주파수응답을 검증해야 한다. GM·PM, crossover·대역폭, 정상상태 오차, sensitivity, 제어입력·포화, noise, 지연·불확실성 및 이산화 영향은 각각 설계 요구, 모델과 실제 구현에 관련되는 경우 검증항목으로 선택한다. 모든 설계에 동일한 전체 체크리스트가 적용되는 것은 아니다.",
+          "proposed": "Lead-lag 설계는 명시된 plant 모델과 설계 요구조건에 대해 관련 폐루프 시간응답 및 주파수응답을 검증해야 한다. GM·PM, crossover·대역폭, 정상상태 오차, sensitivity, 제어입력·포화, 잡음, 지연·불확실성 및 이산화 영향은 각각 설계 요구, 모델과 실제 구현에 관련되는 경우 검증항목으로 선택한다. 모든 설계에 동일한 전체 체크리스트가 적용되는 것은 아니다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "lqr_optimal_state_feedback_riccati_weighting_design",
+      "source_blob_sha": "4aed9109cbf6bdcb8eb3837fdfd3f13b3a3d9f3e",
+      "rows": [
+        {
+          "anchor_id": "state_lqr_design_objective_cost",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_weight_matrix_conditions",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_care_stabilizing_solution",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_optimal_gain_closed_loop",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_existence_stabilizability_detectability",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_q_weight_state_tradeoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_r_weight_control_tradeoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_common_scaling_invariance",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_state_input_normalization_bryson",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_pole_placement_distinction",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_tracking_prefilter_lqi",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_saturation_constraints_limit",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_continuous_discrete_riccati_distinction",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_lqr_robustness_observer_implementation_validation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+      "source_blob_sha": "fc24ab1ba4e63673dfbece0aa11b2c60a49b98f9",
+      "rows": [
+        {
+          "anchor_id": "closed_loop_characteristic_equation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "nyquist_contour_and_mapping",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "argument_principle_pnz_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "critical_point_minus_one",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "open_loop_rhp_poles_count",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "closed_loop_rhp_poles_count",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "stable_open_loop_special_case",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "imaginary_axis_pole_indentation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "conjugate_symmetry",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "gain_margin_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "phase_margin_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "multiple_crossover_interpretation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "time_delay_phase_effect",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "field_robustness_validation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "optical_laser_photoelectric_noncontact_measurement_tof_triangulation",
+      "source_blob_sha": "957afcba5b0c0fddfe10345f052898f93f7a90e4",
+      "rows": [
+        {
+          "anchor_id": "optical_noncontact_measurement_chain",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "photoelectric_conversion_principle",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "photoelectric_through_beam_mode",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "photoelectric_retroreflective_mode",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "photoelectric_diffuse_reflective_mode",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "photoelectric_intensity_boundary",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "optical_direct_tof_round_trip",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "optical_direct_tof_distance_equation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "optical_indirect_tof_phase_principle",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "optical_itof_phase_ambiguity",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "laser_triangulation_principle",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "laser_triangulation_detector_coordinate",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "laser_triangulation_calibration",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "triangulation_range_resolution_tradeoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "surface_reflectivity_color_effect",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "specular_transparent_surface_error",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "ambient_light_filtering",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "laser_speckle_effect",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "alignment_occlusion_geometry",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "tof_timing_jitter_resolution",
+          "changed": true,
+          "before": "Direct ToF에서 거리 불확도는 시간측정 불확도 δt에 대해 근사적으로 δd≈c·δt/(2n)이다. Hamamatsu가 설명한 펄스 검출 사례에서는 detector jitter, pulse rise-time variation, electrical noise 및 threshold crossing이 측정시간의 변동 원인이 된다. 따라서 빛의 전파속도가 빠르다는 사실만으로 높은 거리정확도가 보장되지는 않으며, 이 관계는 해당 왕복시간 측정모델에 한정된다.",
+          "proposed": "Direct ToF에서 거리 불확도는 시간측정 불확도 δt에 대해 근사적으로 δd≈c·δt/(2n)이다. Hamamatsu가 설명한 펄스 검출 사례에서는 detector jitter, pulse rise-time variation, electrical 잡음 및 threshold crossing이 측정시간의 변동 원인이 된다. 따라서 빛의 전파속도가 빠르다는 사실만으로 높은 거리정확도가 보장되지는 않으며, 이 관계는 해당 왕복시간 측정모델에 한정된다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "detector_saturation_dynamic_range",
+          "changed": true,
+          "before": "수광 기반 광학 거리측정에서 수광량이 부족하면 측정 노이즈·반복도가 악화될 수 있고, 수광부가 포화되면 유효한 거리값을 얻지 못할 수 있다. Mitsubishi MH11은 특정 조건에서 sampling cycle에 따른 수광 부족 또는 정반사 포화를 경고하며 방출량·sampling 설정 조정을 안내하고, ToF 카메라 연구는 수광 진폭에 따른 깊이 노이즈와 센서 포화를 보고한다. 보정 방법은 센서·표적·측정 설정에 따라야 한다.",
+          "proposed": "수광 기반 광학 거리측정에서 수광량이 부족하면 측정 노이즈·반복도가 악화될 수 있고, 수광부가 포화되면 유효한 거리값을 얻지 못할 수 있다. Mitsubishi MH11은 특정 조건에서 샘플링 cycle에 따른 수광 부족 또는 정반사 포화를 경고하며 방출량·샘플링 설정 조정을 안내하고, ToF 카메라 연구는 수광 진폭에 따른 깊이 노이즈와 센서 포화를 보고한다. 보정 방법은 센서·표적·측정 설정에 따라야 한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "multipath_mixed_pixel_error",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "calibration_reference_traceability",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "accuracy_resolution_repeatability_boundary",
+          "changed": true,
+          "before": "VIM에서 분해능은 측정량의 최소 변화 중 지시값에 감지 가능한 변화를 일으키는 크기이고, 반복도는 반복성 조건에서의 측정정밀도이며, 정확도는 측정값과 참값의 일치도이다. 정확도는 수치량으로 직접 표현되지 않으며 precision·repeatability와 같은 개념이 아니므로 세 지표를 혼용해서는 안 된다.",
+          "proposed": "VIM에서 분해능은 측정량의 최소 변화 중 지시값에 감지 가능한 변화를 일으키는 크기이고, 반복도는 반복성 조건에서의 측정정밀도이며, 정확도는 측정값과 참값의 일치도이다. 정확도는 수치량으로 직접 표현되지 않으며 precision·반복성와 같은 개념이 아니므로 세 지표를 혼용해서는 안 된다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "wavelength_material_selection",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "optical_method_selection_tradeoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "optical_vs_ultrasonic_tof_comparison",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "source_blob_sha": "c0b24aeb1ee669e726c1c7759a25252d40c504e8",
+      "rows": [
+        {
+          "anchor_id": "sw09_security_objectives",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_asset_inventory",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_criticality_classification",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_risk_assessment",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_system_under_consideration",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_zone_conduit",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_segmentation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_industrial_dmz",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_firewall_policy",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_unidirectional_gateway",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_ids_ips_monitoring",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_allowlisting",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_least_privilege",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_authentication",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_authorization",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_remote_access",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_jump_server",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_mfa",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_secure_remote_session",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_patch_management",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_vulnerability_management",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_legacy_compensating_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_secure_configuration_baseline",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_security_change_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_supply_chain_risk",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_supplier_assurance",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_sbom",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_software_firmware_integrity",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_removable_media",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_logging",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_time_synchronization_forensics",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_detection_triage",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_incident_response_plan",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_containment_eradication",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_trusted_recovery",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_backup_recovery_security",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_business_continuity",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_safety_coordination",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_exercise_metrics",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw09_lifecycle_decommissioning",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control",
+      "source_blob_sha": "b78244fe943f31aa1848b715037bb35e8d0f1780",
+      "rows": [
+        {
+          "anchor_id": "physical_ai_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "industrial_robot_architecture",
+          "changed": true,
+          "before": "Industrial robot 자체의 manipulator·actuator·controller 경계와, end-effector·sensor·power/interface가 포함된 robot system 경계, 그리고 주변 machine·process equipment·workpiece·safeguards까지 결합한 robot application/cell 경계를 구분해 정의한다. 안전검토는 robot 단품뿐 아니라 통합된 application과 cell에서 수행한다.",
+          "proposed": "Industrial robot 자체의 manipulator·구동기·제어기 경계와, end-effector·센서·power/interface가 포함된 robot system 경계, 그리고 주변 machine·process equipment·workpiece·safeguards까지 결합한 robot application/cell 경계를 구분해 정의한다. 안전검토는 robot 단품뿐 아니라 통합된 application과 cell에서 수행한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "collaborative_robot_application",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sensor_complementarity",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "timestamp_and_synchronization",
+          "changed": true,
+          "before": "Sensor fusion에서 서로 다른 시간에 취득된 측정값을 같은 상태의 관측처럼 결합하지 않도록 acquisition timestamp를 사용해 temporal association을 수행한다. Sensor의 sample rate가 다르거나 message transport delay·clock offset이 문제될 때는 exact/approximate matching, resampling 또는 delay·clock 보정을 적용하고, 허용 시간 오차는 application dynamics와 성능요구로 정한다. 보편적인 단일 sample rate나 synchronization tolerance가 있는 것은 아니다.",
+          "proposed": "Sensor fusion에서 서로 다른 시간에 취득된 측정값을 같은 상태의 관측처럼 결합하지 않도록 acquisition timestamp를 사용해 temporal association을 수행한다. Sensor의 sample rate가 다르거나 message transport delay·clock 오프셋이 문제될 때는 exact/approximate matching, resampling 또는 delay·clock 보정을 적용하고, 허용 시간 오차는 application dynamics와 성능요구로 정한다. 보편적인 단일 sample rate나 synchronization tolerance가 있는 것은 아니다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "calibration_coordinate_frame",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "fusion_uncertainty",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "common_cause_and_fault_detection",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "state_estimation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "localization",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "slam_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "observability_limits",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "world_model",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "digital_twin_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "digital_twin_fidelity",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "digital_twin_synchronization",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "simulation_scenario_coverage",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "synthetic_data_domain_gap",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "robot_planning_hierarchy",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "closed_loop_ai",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "edge_on_device_ai",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "latency_deadline_budget",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "autonomous_manufacturing",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "human_robot_collaboration",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "safety_envelope",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "safe_state_fallback_degraded_mode",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "supervisory_control_human_override",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "functional_safety_separation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "operational_design_domain_validation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "runtime_monitoring_change_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "pid_controller_tuning_sequence_gain_effects",
+      "source_blob_sha": "1fd9c4d31b4e83ed4bf22a4db7d494b6ae267417",
+      "rows": [
+        {
+          "anchor_id": "pid_controller_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_time_domain_formula",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_s_domain_formula",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "p_action_effect",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "i_action_effect",
+          "changed": true,
+          "before": "I 동작은 누적 오차를 보상하여 정상상태 오차와 offset을 제거하는 것이 주역할이며, 과도하면 overshoot, hunting, 응답 지연, 적분 windup을 유발할 수 있다.",
+          "proposed": "I 동작은 누적 오차를 보상하여 정상상태 오차와 오프셋을 제거하는 것이 주역할이며, 과도하면 overshoot, hunting, 응답 지연, 적분 windup을 유발할 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "d_action_effect",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "general_tuning_sequence",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pi_controller_common_in_process_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pd_controller_exists",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "field_constraints",
+          "changed": true,
+          "before": "현장 튜닝에서는 dead time, time constant, sensor noise, actuator saturation, valve stiction, valve wear, manual/auto 전환, output limit, anti-windup, derivative filter, bumpless transfer를 함께 고려해야 한다.",
+          "proposed": "현장 튜닝에서는 dead time, time constant, 센서 잡음, 구동기 saturation, valve 스틱션, valve wear, manual/auto 전환, output limit, anti-windup, derivative filter, bumpless transfer를 함께 고려해야 한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative",
+      "source_blob_sha": "c536ee3264a9e409bd24c0ec04635dbc0b6ff545",
+      "rows": [
+        {
+          "anchor_id": "pid_definition_scope",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_not_pid_controller",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pfd_pid_difference",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_not_physical_layout",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "equipment_and_piping_representation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "valve_function_distinction",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "instrument_tag_function_letters",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "loop_number_identity",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "instrument_symbol_location_convention",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "signal_line_legend",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "measurement_loop_chain",
+          "changed": true,
+          "before": "측정 loop는 process tapping·sensor 또는 primary element·transmitter·indication/recording/controller 등 신호 흐름과 기능 관계를 P&ID에서 추적할 수 있어야 한다.",
+          "proposed": "측정 loop는 process tapping·센서 또는 primary element·전송기·indication/recording/controller 등 신호 흐름과 기능 관계를 P&ID에서 추적할 수 있어야 한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "feedback_control_loop_chain",
+          "changed": true,
+          "before": "Feedback control loop는 process variable 측정, controller 판단, final control element 조작의 기능 연결을 P&ID에서 판독하되 tuning 상세는 별도 PID controller Topic이 소유한다.",
+          "proposed": "Feedback control loop는 process variable 측정, 제어기 판단, final control element 조작의 기능 연결을 P&ID에서 판독하되 tuning 상세는 별도 PID 제어기 Topic이 소유한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "control_valve_pid_representation",
+          "changed": true,
+          "before": "Control valve는 valve body와 actuator·positioner 등의 표기 및 controller output과의 연결을 P&ID에서 확인하고 fail action·accessory 상세는 tag, note, datasheet와 프로젝트 convention을 함께 본다.",
+          "proposed": "Control valve는 valve body와 구동기·포지셔너 등의 표기 및 제어기 output과의 연결을 P&ID에서 확인하고 fail action·accessory 상세는 tag, note, datasheet와 프로젝트 convention을 함께 본다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "alarm_trip_interlock_boundary",
+          "changed": true,
+          "before": "Alarm, trip, permissive, interlock은 P&ID에 기능적으로 표시될 수 있지만 sequence와 Boolean logic의 전체 상세는 Cause & Effect, logic diagram 또는 control narrative로 분리될 수 있다.",
+          "proposed": "Alarm, trip, permissive, 인터록은 P&ID에 기능적으로 표시될 수 있지만 sequence와 Boolean logic의 전체 상세는 Cause & Effect, logic diagram 또는 control narrative로 분리될 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_control_narrative_relation",
+          "changed": true,
+          "before": "Control narrative는 제어 목적, 정상·비정상 동작, mode, setpoint·override·shutdown 철학을 문장으로 보완하며 P&ID의 기호 연결만으로 모든 운전 의도를 대체하지 않는다.",
+          "proposed": "Control narrative는 제어 목적, 정상·비정상 동작, mode, 설정값·override·shutdown 철학을 문장으로 보완하며 P&ID의 기호 연결만으로 모든 운전 의도를 대체하지 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_loop_diagram_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_logic_diagram_relation",
+          "changed": true,
+          "before": "Logic diagram은 permissive, interlock, trip, sequence 등 논리 조건과 상태 관계를 더 직접적으로 표현하므로 P&ID와 목적이 다르며 두 문서의 tag와 cause/effect가 일치해야 한다.",
+          "proposed": "Logic diagram은 permissive, 인터록, trip, sequence 등 논리 조건과 상태 관계를 더 직접적으로 표현하므로 P&ID와 목적이 다르며 두 문서의 tag와 cause/effect가 일치해야 한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_instrument_index_io_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_line_list_spec_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "legend_project_convention_priority",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "design_review_cross_document_consistency",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "revision_moc_document_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "field_verification_asbuilt",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "pid_lifecycle_use",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration",
+      "source_blob_sha": "7a819650af84caa10199eadaba0f085cfc945efe",
+      "rows": [
+        {
+          "anchor_id": "piezoelectric_direct_effect_charge_generation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_charge_constant_q_df",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_direct_inverse_effect_distinction",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_equivalent_circuit_charge_capacitance_leakage",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_voltage_charge_capacitance_relation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_static_limit_electrical_time_constant",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "charge_amplifier_output_feedback_capacitance",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "charge_amplifier_feedback_resistor_low_frequency_cutoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_charge_output_iepe_distinction",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_charge_voltage_sensitivity_units",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_force_sensor_measurement_chain",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_pressure_sensor_dynamic_chain",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_accelerometer_inertial_force_chain",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_frequency_band_flat_response_resonance",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_mounting_stiffness_torque_contact_resonance",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_cable_triboelectric_insulation_error",
+          "changed": true,
+          "before": "전하케이블의 움직임은 triboelectric noise를 만들 수 있고 습기·오염·절연저하는 누설을 증가시켜 저주파 응답을 악화시킨다.",
+          "proposed": "전하케이블의 움직임은 triboelectric 잡음를 만들 수 있고 습기·오염·절연저하는 누설을 증가시켜 저주파 응답을 악화시킨다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_temperature_pyroelectric_thermal_shock",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_cross_axis_base_strain_mass_loading",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_signal_conditioning_filter_adc_antialias",
+          "changed": true,
+          "before": "측정시스템은 conditioner, 입력범위, high-pass와 low-pass filter, anti-aliasing filter, sampling rate와 ADC 동적범위를 함께 설계한다.",
+          "proposed": "측정시스템은 conditioner, 입력범위, high-pass와 low-pass filter, anti-aliasing filter, 샘플링 rate와 ADC 동적범위를 함께 설계한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "piezoelectric_calibration_traceability_diagnostics",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability",
+      "source_blob_sha": "8f356891f6e8ab7961af344b2b0e29280c1f4aef",
+      "rows": [
+        {
+          "anchor_id": "sw01_platform_role_selection",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_hierarchical_architecture",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_plc_architecture",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_dcs_architecture",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_scada_pc_role",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_remote_io_architecture",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_redundancy_scope",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_active_standby_architecture",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_power_io_server_network_redundancy",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_fault_detection_isolation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_state_synchronization",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_bumpless_transfer",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_failover_criteria",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_degraded_mode_local_control",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_recovery_resynchronization",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_reliability_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_maintainability_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_availability_definition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_availability_formula",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_series_parallel_reliability",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_single_point_failure",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_common_cause_failure",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_independence_diversity_separation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_maintenance_online_test",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_selection_tradeoff",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "sw01_acceptance_metrics",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "power_electronics_converters_motor_drive_control",
+      "source_blob_sha": "d71d2aeae6219d9619e6d4f80c59831b44dc365a",
+      "rows": [
+        {
+          "anchor_id": "power_electronics_converters_motor_drive_control_anchor_01",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "power_electronics_converters_motor_drive_control_anchor_02",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "power_electronics_converters_motor_drive_control_anchor_03",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "power_electronics_converters_motor_drive_control_anchor_04",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "power_electronics_converters_motor_drive_control_anchor_05",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "power_electronics_converters_motor_drive_control_anchor_06",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "power_electronics_converters_motor_drive_control_anchor_07",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    },
+    {
+      "topic_id": "process_control_loop_architecture_cascade_ratio_feedforward_override_split_range",
+      "source_blob_sha": "7e8d1f6c756887b8e16c2d504e9016a551593468",
+      "rows": [
+        {
+          "anchor_id": "process_loop_signal_chain",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "single_loop_architecture",
+          "changed": true,
+          "before": "단일루프 제어는 하나의 주 제어변수에 대해 하나의 주요 feedback loop가 최종제어요소를 조작하는 가장 기본적인 공정제어 구조이며, 구조가 단순하고 유지보수가 용이하지만 측정 가능한 주요 외란을 선제적으로 보상하거나 내부의 더 빠른 동특성을 별도로 제어하지는 않는다.",
+          "proposed": "단일루프 제어는 하나의 주 제어변수에 대해 하나의 주요 피드백 loop가 최종제어요소를 조작하는 가장 기본적인 공정제어 구조이며, 구조가 단순하고 유지보수가 용이하지만 측정 가능한 주요 외란을 선제적으로 보상하거나 내부의 더 빠른 동특성을 별도로 제어하지는 않는다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "cascade_structure",
+          "changed": true,
+          "before": "Cascade 제어는 primary(master) controller의 출력이 secondary(slave) controller의 설정값이 되고, secondary controller가 최종제어요소를 직접 조작하는 중첩 feedback 구조이다.",
+          "proposed": "Cascade 제어는 primary(master) 제어기의 출력이 secondary(slave) 제어기의 설정값이 되고, secondary 제어기가 최종제어요소를 직접 조작하는 중첩 피드백 구조이다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "cascade_secondary_faster",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "cascade_disturbance_condition",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "ratio_control_structure",
+          "changed": true,
+          "before": "Ratio 제어는 기준이 되는 wild/master stream과 조작되는 controlled stream 사이의 비를 유지하는 구조이며, 비의 정의를 명시하면 일반적으로 controlled-flow setpoint를 SP_c=R·F_w와 같이 생성해 secondary flow controller가 조작한다.",
+          "proposed": "Ratio 제어는 기준이 되는 wild/master stream과 조작되는 controlled stream 사이의 비를 유지하는 구조이며, 비의 정의를 명시하면 일반적으로 controlled-flow 설정값를 SP_c=R·F_w와 같이 생성해 secondary flow 제어기가 조작한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "ratio_scaling_and_low_flow",
+          "changed": true,
+          "before": "Ratio 제어에서는 두 측정값의 단위·범위·밀도 또는 보정 기준을 일치시켜야 하며, wild stream이 매우 작거나 0에 가까운 영역에서는 나눗셈형 ratio 계산과 noise가 불안정해질 수 있어 low-flow logic, limit 또는 startup mode가 필요하다.",
+          "proposed": "Ratio 제어에서는 두 측정값의 단위·범위·밀도 또는 보정 기준을 일치시켜야 하며, wild stream이 매우 작거나 0에 가까운 영역에서는 나눗셈형 ratio 계산과 잡음가 불안정해질 수 있어 low-flow logic, limit 또는 startup mode가 필요하다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "feedforward_principle",
+          "changed": true,
+          "before": "Feedforward 제어는 측정 가능한 외란 d를 이용해 controlled variable이 변하기 전에 조작량을 보정하는 구조이다. 선형 모델 y=G_u u+G_d d에서 이상적 보상은 조건이 허용되면 G_ff=-G_d/G_u로 표현할 수 있으나 실제 구현은 안정성·인과성·properness·model uncertainty를 고려한 실현 가능한 근사여야 한다.",
+          "proposed": "Feedforward 제어는 측정 가능한 외란 d를 이용해 controlled variable이 변하기 전에 조작량을 보정하는 구조이다. 선형 모델 y=G_u u+G_d d에서 이상적 보상은 조건이 허용되면 G_ff=-G_d/G_u로 표현할 수 있으나 실제 구현은 안정성·인과성·properness·model 불확도를 고려한 실현 가능한 근사여야 한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "feedforward_feedback_combination",
+          "changed": true,
+          "before": "Feedforward는 측정된 외란의 선제 보상에 강하지만 미측정 외란, 모델오차 및 장기 offset을 일반적으로 제거하지 못하므로 feedback과 결합해 feedforward가 선행 보상하고 feedback이 잔여오차를 보정하는 구조가 실무적으로 유리하다.",
+          "proposed": "Feedforward는 측정된 외란의 선제 보상에 강하지만 미측정 외란, 모델오차 및 장기 오프셋을 일반적으로 제거하지 못하므로 피드백과 결합해 feedforward가 선행 보상하고 피드백이 잔여오차를 보정하는 구조가 실무적으로 유리하다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "override_selective_control",
+          "changed": true,
+          "before": "Override 또는 selective control은 정상 제어목표와 안전·제약 제한목표를 가진 복수 controller 신호 중 high/low selector 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 지배하게 하는 구조이다.",
+          "proposed": "Override 또는 selective control은 정상 제어목표와 안전·제약 제한목표를 가진 복수 제어기 신호 중 high/low selector 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 지배하게 하는 구조이다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "override_tracking_antiwindup",
+          "changed": true,
+          "before": "Override에서 선택되지 않은 controller가 적분을 계속 누적하면 selector 전환 시 bump와 windup이 발생할 수 있으므로 external reset feedback, output tracking, anti-windup 또는 bumpless transfer를 설계해야 한다.",
+          "proposed": "Override에서 선택되지 않은 제어기가 적분을 계속 누적하면 selector 전환 시 bump와 windup이 발생할 수 있으므로 external reset 피드백, output tracking, anti-windup 또는 bumpless transfer를 설계해야 한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "split_range_control",
+          "changed": true,
+          "before": "Split-range 제어는 하나의 controller output 범위를 둘 이상의 최종제어요소에 분할하여 각 요소가 서로 다른 출력구간에서 작동하도록 하는 구조이다. 예를 들어 heating과 cooling valve를 하나의 temperature controller가 서로 다른 범위에서 구동할 수 있다.",
+          "proposed": "Split-range 제어는 하나의 제어기 output 범위를 둘 이상의 최종제어요소에 분할하여 각 요소가 서로 다른 출력구간에서 작동하도록 하는 구조이다. 예를 들어 heating과 cooling valve를 하나의 temperature 제어기가 서로 다른 범위에서 구동할 수 있다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "split_range_transition_design",
+          "changed": true,
+          "before": "Split-range 전환부의 deadband, overlap, valve characteristic, fail action 및 installed gain 불연속은 hunting과 응답 불연속을 유발할 수 있으므로 combined installed response를 기준으로 split point와 overlap/deadband를 조정하고 현장에서 transition test를 수행해야 한다.",
+          "proposed": "Split-range 전환부의 불감대, overlap, valve characteristic, fail action 및 installed gain 불연속은 hunting과 응답 불연속을 유발할 수 있으므로 combined installed response를 기준으로 split point와 overlap/deadband를 조정하고 현장에서 transition test를 수행해야 한다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "architecture_selection_criteria",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "loop_interaction_coordination",
+          "changed": true,
+          "before": "다중루프에서는 controller 간 상호작용, shared actuator, saturation, signal direction 및 mode transition이 성능을 좌우하므로 각 loop의 역할과 authority를 분리하고 필요 시 decoupling 또는 상위 coordination을 검토해야 한다. 이 Topic의 중심은 classical loop architecture이며 MIMO/LQR/MPC 설계 자체는 별도 범위이다.",
+          "proposed": "다중루프에서는 제어기 간 상호작용, shared 구동기, saturation, signal direction 및 mode transition이 성능을 좌우하므로 각 loop의 역할과 authority를 분리하고 필요 시 decoupling 또는 상위 coordination을 검토해야 한다. 이 Topic의 중심은 classical loop architecture이며 MIMO/LQR/MPC 설계 자체는 별도 범위이다.",
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "relation_control_offset_setpoint",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "feedforward_dynamic_compensation_timing",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "limit_control_bound_signal",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        },
+        {
+          "anchor_id": "field_implementation_validation",
+          "changed": false,
+          "status": "AUTO_CANDIDATE_UNREVIEWED"
+        }
+      ]
+    }
+  ]
+}
