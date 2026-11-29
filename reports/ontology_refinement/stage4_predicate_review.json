@@ -1,0 +1,665 @@
+{
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "source_blob_sha": "0737a003975423ba58fafd1b1384ab7080a4d2e5",
+  "review_status": "PROPOSED_NOT_APPLIED",
+  "score_effect": "none",
+  "predicate_count": 38,
+  "alias_collisions": [
+    {
+      "alias": "통제",
+      "predicates": [
+        "controls",
+        "manages"
+      ]
+    },
+    {
+      "alias": "구분",
+      "predicates": [
+        "classified_by",
+        "distinct_from"
+      ]
+    },
+    {
+      "alias": "결정",
+      "predicates": [
+        "classified_by",
+        "mapped_from"
+      ]
+    },
+    {
+      "alias": "대응",
+      "predicates": [
+        "corresponds_to",
+        "mapped_from"
+      ]
+    },
+    {
+      "alias": "연결",
+      "predicates": [
+        "corresponds_to",
+        "provides",
+        "traces"
+      ]
+    },
+    {
+      "alias": "검증",
+      "predicates": [
+        "verified_by",
+        "verifies"
+      ]
+    },
+    {
+      "alias": "확인",
+      "predicates": [
+        "checks",
+        "validates"
+      ]
+    },
+    {
+      "alias": "평가",
+      "predicates": [
+        "qualifies_as",
+        "validates"
+      ]
+    },
+    {
+      "alias": "추적",
+      "predicates": [
+        "provides",
+        "traces"
+      ]
+    },
+    {
+      "alias": "trace",
+      "predicates": [
+        "provides",
+        "traces"
+      ]
+    },
+    {
+      "alias": "정의",
+      "predicates": [
+        "defined_by",
+        "defines"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "applies_to",
+      "existing_aliases": [
+        "적용",
+        "사용",
+        "use",
+        "apply"
+      ],
+      "label_ko": "적용된다",
+      "definition": "방법·기기·규칙이 특정 적용 대상 또는 범위에 유효하다.",
+      "domain_candidate": "method/device/rule",
+      "range_candidate": "application_target",
+      "review_note": "사용 수단과 구분",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "controls",
+      "existing_aliases": [
+        "통제",
+        "제어",
+        "예방",
+        "억제",
+        "control",
+        "prevent"
+      ],
+      "label_ko": "제어한다",
+      "definition": "주체가 제어 대상의 상태나 값을 의도적으로 조절한다.",
+      "domain_candidate": "controller/control_measure",
+      "range_candidate": "controlled_variable/system",
+      "review_note": "예방·억제는 별도 관계 후보",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "distinct_from",
+      "existing_aliases": [
+        "구분",
+        "다르",
+        "별개",
+        "동일하지 않",
+        "distinct",
+        "different"
+      ],
+      "label_ko": "구별된다",
+      "definition": "두 개념은 동일 개념이 아니다.",
+      "domain_candidate": "concept",
+      "range_candidate": "concept",
+      "review_note": "대칭 관계; 부정 표현의 범위 확인",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "qualified_by",
+      "existing_aliases": [
+        "따라",
+        "조건",
+        "한정",
+        "영향을 받",
+        "depending on",
+        "qualified by"
+      ],
+      "label_ko": "조건이 부여된다",
+      "definition": "사실 또는 방법의 유효 범위가 조건에 의해 제한된다.",
+      "domain_candidate": "claim/method",
+      "range_candidate": "condition",
+      "review_note": "일반적인 영향 관계와 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "derived_by_ratio",
+      "existing_aliases": [
+        "비로",
+        "나누",
+        "분모",
+        "분자",
+        "ratio",
+        "/"
+      ],
+      "label_ko": "비로 산출된다",
+      "definition": "수량이 명시된 분자와 분모의 비로 산출된다.",
+      "domain_candidate": "quantity",
+      "range_candidate": "ratio_expression",
+      "review_note": "분자·분모의 방향 및 차원 검증",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "classified_by",
+      "existing_aliases": [
+        "분류",
+        "구분",
+        "결정",
+        "classified by"
+      ],
+      "label_ko": "기준으로 분류된다",
+      "definition": "대상이 분류 기준에 따라 범주화된다.",
+      "domain_candidate": "entity",
+      "range_candidate": "classification_criterion",
+      "review_note": "구분이라는 단어만으로 확정 금지",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "supplements",
+      "existing_aliases": [
+        "보완",
+        "보조",
+        "대체하지",
+        "supplement"
+      ],
+      "label_ko": "보완한다",
+      "definition": "주체가 기존 활동의 일부 목적을 보완한다.",
+      "domain_candidate": "activity/measure",
+      "range_candidate": "activity/measure",
+      "review_note": "대체하지 않는다는 표현만으로 보완 관계 확정 금지",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "derived_from",
+      "existing_aliases": [
+        "산정",
+        "도출",
+        "계산 결과",
+        "계산",
+        "근거",
+        "정한다",
+        "derived from"
+      ],
+      "label_ko": "도출된다",
+      "definition": "값·결과가 근거 또는 입력으로부터 도출된다.",
+      "domain_candidate": "result/quantity",
+      "range_candidate": "input/evidence",
+      "review_note": "근거와 산출식 분리 검토",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "equivalent_to",
+      "existing_aliases": [
+        "같",
+        "동일",
+        "이다",
+        "아니",
+        "equivalent",
+        "equal",
+        "not equal"
+      ],
+      "label_ko": "동등하다",
+      "definition": "명시된 조건에서 두 표현 또는 값이 같은 의미 또는 값을 가진다.",
+      "domain_candidate": "concept/quantity/expression",
+      "range_candidate": "same_type_expression",
+      "review_note": "이다와 아니의 단독 매칭 금지; 정의와 분리",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "corresponds_to",
+      "existing_aliases": [
+        "대응",
+        "연결",
+        "각 개발 단계에서 시험",
+        "correspond"
+      ],
+      "label_ko": "대응한다",
+      "definition": "주체와 대상 사이에 명시적인 대응 관계가 있다.",
+      "domain_candidate": "entity/stage",
+      "range_candidate": "entity/stage",
+      "review_note": "단순 연결과 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "plans",
+      "existing_aliases": [
+        "계획",
+        "준비",
+        "plan",
+        "prepare"
+      ],
+      "label_ko": "계획한다",
+      "definition": "주체가 활동의 계획을 수립한다.",
+      "domain_candidate": "actor/process",
+      "range_candidate": "activity",
+      "review_note": "준비만으로 계획 확정 금지",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "verifies",
+      "existing_aliases": [
+        "검증",
+        "시험",
+        "verify",
+        "test"
+      ],
+      "label_ko": "검증한다",
+      "definition": "활동 또는 증거가 명시된 요구사항·명세 충족 여부를 확인한다.",
+      "domain_candidate": "assurance_activity/evidence",
+      "range_candidate": "specified_requirement/artifact",
+      "review_note": "시험 자체와 검증 목적 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "validates",
+      "existing_aliases": [
+        "만족",
+        "확인",
+        "평가",
+        "validate"
+      ],
+      "label_ko": "유효성을 확인한다",
+      "definition": "활동이 결과물이 의도된 용도 및 요구를 충족하는지 확인한다.",
+      "domain_candidate": "assurance_activity",
+      "range_candidate": "product/system/intended_use",
+      "review_note": "일반 확인·평가와 분리",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "checks",
+      "existing_aliases": [
+        "적합",
+        "맞도록",
+        "확인",
+        "check"
+      ],
+      "label_ko": "점검한다",
+      "definition": "주체가 지정된 항목 또는 상태를 확인한다.",
+      "domain_candidate": "activity/actor",
+      "range_candidate": "criterion/state",
+      "review_note": "검증·유효성 확인과 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "provides",
+      "existing_aliases": [
+        "제공",
+        "연결",
+        "추적",
+        "provide",
+        "trace"
+      ],
+      "label_ko": "제공한다",
+      "definition": "주체가 대상 결과물 또는 기능을 제공한다.",
+      "domain_candidate": "provider/process",
+      "range_candidate": "artifact/function",
+      "review_note": "추적과 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "traces",
+      "existing_aliases": [
+        "추적",
+        "연결",
+        "trace"
+      ],
+      "label_ko": "추적한다",
+      "definition": "요구·설계·구현·검증 산출물 간 추적 관계를 유지한다.",
+      "domain_candidate": "artifact/requirement",
+      "range_candidate": "artifact/requirement",
+      "review_note": "단순 연결과 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "manages",
+      "existing_aliases": [
+        "관리",
+        "통제",
+        "baseline",
+        "manage"
+      ],
+      "label_ko": "관리한다",
+      "definition": "주체가 관리 대상의 상태·변경·이력을 관리한다.",
+      "domain_candidate": "actor/process",
+      "range_candidate": "managed_entity",
+      "review_note": "물리적 제어와 분리",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "composed_of",
+      "existing_aliases": [
+        "구성",
+        "이루어",
+        "consists of",
+        "composed of"
+      ],
+      "label_ko": "구성된다",
+      "definition": "전체가 명시된 구성 요소를 포함한다.",
+      "domain_candidate": "whole",
+      "range_candidate": "part",
+      "review_note": "방향 whole→part; 전체 구성의 완전성 별도",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "allocated_to",
+      "existing_aliases": [
+        "할당",
+        "SIF별",
+        "각 SIF의 요구",
+        "allocated to"
+      ],
+      "label_ko": "할당된다",
+      "definition": "요구·기능·목표가 지정 대상에 배정된다.",
+      "domain_candidate": "requirement/function/target",
+      "range_candidate": "allocation_target",
+      "review_note": "역방향 표현 명시",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "verified_by",
+      "existing_aliases": [
+        "검증",
+        "입증",
+        "verified by"
+      ],
+      "label_ko": "검증된다",
+      "definition": "대상이나 요구가 검증 활동 또는 증거를 통해 검증된다.",
+      "domain_candidate": "requirement/artifact",
+      "range_candidate": "assurance_activity/evidence",
+      "review_note": "verifies와 역관계 후보",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "requires",
+      "existing_aliases": [
+        "거친",
+        "필요",
+        "요구",
+        "requires"
+      ],
+      "label_ko": "필요로 한다",
+      "definition": "주체 성립 또는 수행에 대상 조건·자원이 필요하다.",
+      "domain_candidate": "entity/activity",
+      "range_candidate": "necessary_condition/resource",
+      "review_note": "필요조건과 충분조건 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "co_assessed_with",
+      "existing_aliases": [
+        "상호영향",
+        "영향을 평가",
+        "함께 검증",
+        "co-assessed"
+      ],
+      "label_ko": "함께 평가된다",
+      "definition": "주체와 대상을 상호 관계를 고려하여 평가한다.",
+      "domain_candidate": "assessment_subject",
+      "range_candidate": "assessment_subject",
+      "review_note": "평가 주체와 대상 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "bounded_by",
+      "existing_aliases": [
+        "경계",
+        "단위",
+        "포함",
+        "bounded by"
+      ],
+      "label_ko": "제약된다",
+      "definition": "값·활동·시스템의 범위가 명시된 경계 또는 제약에 의해 제한된다.",
+      "domain_candidate": "quantity/system/activity",
+      "range_candidate": "boundary/constraint",
+      "review_note": "단위·포함과 분리",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "represents",
+      "existing_aliases": [
+        "의미",
+        "발생하는 빈도",
+        "나타내",
+        "represents"
+      ],
+      "label_ko": "나타낸다",
+      "definition": "표현·지표가 특정 의미 또는 물리량을 나타낸다.",
+      "domain_candidate": "symbol/indicator",
+      "range_candidate": "concept/quantity",
+      "review_note": "수치 동등성과 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "qualifies_as",
+      "existing_aliases": [
+        "인정",
+        "평가",
+        "credit",
+        "충족",
+        "qualifies as"
+      ],
+      "label_ko": "인정된다",
+      "definition": "명시된 기준 충족 시 대상이 특정 자격·분류로 인정된다.",
+      "domain_candidate": "entity",
+      "range_candidate": "classification/credit",
+      "review_note": "적격 조건 명시",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "mapped_from",
+      "existing_aliases": [
+        "매핑",
+        "대응",
+        "구간으로 정",
+        "결정",
+        "mapped from"
+      ],
+      "label_ko": "매핑된다",
+      "definition": "대상 분류·값이 근원 입력으로부터 정해진 매핑으로 도출된다.",
+      "domain_candidate": "classification/value",
+      "range_candidate": "source_value",
+      "review_note": "도출과 매핑 범위 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "defines",
+      "existing_aliases": [
+        "정의",
+        "규정",
+        "명시",
+        "defines"
+      ],
+      "label_ko": "정의한다",
+      "definition": "주체가 대상의 의미 또는 요구를 명시적으로 규정한다.",
+      "domain_candidate": "standard/specification",
+      "range_candidate": "concept/requirement",
+      "review_note": "defined_by 역관계 후보",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "handed_off_to",
+      "existing_aliases": [
+        "인계",
+        "전달",
+        "handoff",
+        "handed off"
+      ],
+      "label_ko": "인계된다",
+      "definition": "산출물 또는 책임이 다음 역할·단계로 전달된다.",
+      "domain_candidate": "artifact/responsibility",
+      "range_candidate": "recipient/stage",
+      "review_note": "단순 정보 전달과 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "analyzes",
+      "existing_aliases": [
+        "분석",
+        "검출",
+        "찾",
+        "analyzes",
+        "detects"
+      ],
+      "label_ko": "분석한다",
+      "definition": "활동이 대상의 구조·동작·원인 또는 특성을 분석한다.",
+      "domain_candidate": "analysis_activity",
+      "range_candidate": "analysis_target",
+      "review_note": "검출과 분석 분리",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "does_not_guarantee",
+      "existing_aliases": [
+        "보장하지",
+        "단독으로 보장하지",
+        "does not guarantee"
+      ],
+      "label_ko": "보장하지 않는다",
+      "definition": "주체의 존재·충족만으로 대상 결과가 필연적으로 성립하지 않는다.",
+      "domain_candidate": "condition/measure",
+      "range_candidate": "outcome",
+      "review_note": "부정 내장 관계; polarity 중복 반전 방지",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "measured_by",
+      "existing_aliases": [
+        "측정",
+        "계측",
+        "measured by"
+      ],
+      "label_ko": "측정된다",
+      "definition": "측정 대상이 측정 기기 또는 방법에 의해 계측된다.",
+      "domain_candidate": "quantity",
+      "range_candidate": "device/method",
+      "review_note": "현 계약의 device→signal 용법은 별도 measures/uses_signal 관계로 이관 후보",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "proportional_to",
+      "existing_aliases": [
+        "비례",
+        "∝",
+        "proportional to"
+      ],
+      "label_ko": "비례한다",
+      "definition": "명시 조건에서 대상 간 일정한 비례계수가 성립한다.",
+      "domain_candidate": "quantity",
+      "range_candidate": "quantity/expression",
+      "review_note": "방향·조건·차원 및 선형/제곱근 구분",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "counts",
+      "existing_aliases": [
+        "계수",
+        "센다",
+        "count"
+      ],
+      "label_ko": "계수한다",
+      "definition": "기기 또는 방법이 사건이나 반복 횟수를 센다.",
+      "domain_candidate": "device/method",
+      "range_candidate": "event/cycle",
+      "review_note": "횟수와 측정량 구분",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "defined_by",
+      "existing_aliases": [
+        "정의",
+        "정의되",
+        "defined by"
+      ],
+      "label_ko": "정의된다",
+      "definition": "개념·수량이 정의 또는 표현에 의해 규정된다.",
+      "domain_candidate": "concept/quantity",
+      "range_candidate": "definition/expression",
+      "review_note": "defines와 역방향 구분",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "converts_to",
+      "existing_aliases": [
+        "변환",
+        "변환한다",
+        "converts to"
+      ],
+      "label_ko": "변환한다",
+      "definition": "기기·과정·신호가 지정된 출력 형태로 변환된다.",
+      "domain_candidate": "device/process/input",
+      "range_candidate": "output_form",
+      "review_note": "입력과 출력 양측 표현 필요 여부 검토",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "outputs",
+      "existing_aliases": [
+        "출력은",
+        "출력",
+        "outputs"
+      ],
+      "label_ko": "출력한다",
+      "definition": "주체가 지정된 출력 신호·값·형태를 생성한다.",
+      "domain_candidate": "device/process",
+      "range_candidate": "signal/value",
+      "review_note": "물리적 변환과 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "uses_working_fluid",
+      "existing_aliases": [
+        "작동유체",
+        "working fluid"
+      ],
+      "label_ko": "작동유체를 사용한다",
+      "definition": "시스템이 동력 전달에 지정된 작동유체를 사용한다.",
+      "domain_candidate": "fluid_power_system",
+      "range_candidate": "working_fluid",
+      "review_note": "일반 적용 대상과 분리",
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "diagnoses",
+      "existing_aliases": [
+        "진단",
+        "원인 분석",
+        "diagnose"
+      ],
+      "label_ko": "진단한다",
+      "definition": "활동이 증거에 근거해 상태 또는 원인을 판단한다.",
+      "domain_candidate": "diagnostic_activity",
+      "range_candidate": "condition/cause",
+      "review_note": "단순 검출·분석과 구별",
+      "status": "PROPOSED_NOT_APPLIED"
+    }
+  ]
+}
