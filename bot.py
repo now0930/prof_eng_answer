@@ -12,6 +12,7 @@ from grading_agents import run_agent_pipeline
 from grading.scoring.grade_output_summarizer import summarize_grade_for_telegram
 from grading.providers.settings import get_chat_provider, set_chat_provider, reset_chat_provider, provider_label
 from grading.scoring.grade_score_reconciler import reconcile_grade_score
+from grading.scoring.deterministic_primary_grader import DeterministicPrimaryError
 from grading.scoring.grade_submission_normalizer import (
     attach_submission_normalization,
     normalize_grade_submission,
@@ -824,15 +825,49 @@ def grade_answer(chat_id, raw_text, state):
         save_meta(sid, meta)
         return sid, {"input_review_required": True}, None
 
-    raw_result, parsed = run_agent_pipeline(
-        call_ollama_fn=call_ollama,
-        raw_text=raw_text,
-        rubric=rubric,
-        sid=sid,
-        image_count=image_count,
-        session_dir=session_dir,
-        qualitative_de_provider=get_chat_provider(chat_id),
-    )
+    try:
+        raw_result, parsed = run_agent_pipeline(
+            call_ollama_fn=call_ollama,
+            raw_text=raw_text,
+            rubric=rubric,
+            sid=sid,
+            image_count=image_count,
+            session_dir=session_dir,
+            qualitative_de_provider=get_chat_provider(chat_id),
+        )
+    except DeterministicPrimaryError as exc:
+        if exc.failure_stage != "deterministic_topic_routing":
+            raise
+        occurred_at = datetime.now().isoformat(timespec="seconds")
+        failure = {
+            "schema_version": "grading_failure.v1",
+            "session_id": sid,
+            "failure_stage": exc.failure_stage,
+            "reason": str(exc),
+            "routing_context": exc.failure_context or {},
+            "occurred_at": occurred_at,
+            "telegram_notification": {"status": "pending"},
+        }
+        (session_dir / "grading_failure.json").write_text(
+            json.dumps(failure, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        meta["status"] = "grading_abstained"
+        meta["grading_failure"] = {
+            "session_id": sid,
+            "failure_stage": exc.failure_stage,
+            "occurred_at": occurred_at,
+        }
+        save_meta(sid, meta)
+        hold_reason = (exc.failure_context or {}).get("hold_reason") or str(exc)
+        log(
+            f"grading stopped session={sid} "
+            f"failure_stage={exc.failure_stage} hold_reason={hold_reason}"
+        )
+        return sid, {
+            "topic_routing_abstained": True,
+            "failure_stage": exc.failure_stage,
+        }, None
 
     if parsed:
         parsed = reconcile_grade_score(
@@ -2051,13 +2086,46 @@ def _ensure_fresh_grade_session(
         meta.get("status") or ""
     ).strip().lower()
 
-    if status == "graded":
+    if status in {"graded", "grading_abstained"}:
         sid = new_session(
             chat_id,
             state,
         )
 
     return sid
+
+
+def _notify_topic_routing_abstention(chat_id, sid, raw_result):
+    if not isinstance(raw_result, dict) or not raw_result.get("topic_routing_abstained"):
+        return False
+
+    failure_path = SESSIONS_DIR / sid / "grading_failure.json"
+    failure = json.loads(failure_path.read_text(encoding="utf-8"))
+    message = "문제에 맞는 채점 기준을 확정하지 못해 채점을 종료했습니다"
+    try:
+        send_message(chat_id, message)
+    except Exception as exc:
+        failure["telegram_notification"] = {
+            "status": "failed",
+            "failure_stage": "telegram_notification",
+            "error_type": type(exc).__name__,
+        }
+        failure_path.write_text(
+            json.dumps(failure, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        log(
+            f"Telegram notification failed session={sid} "
+            f"failure_stage=telegram_notification error_type={type(exc).__name__}"
+        )
+        return True
+
+    failure["telegram_notification"] = {"status": "sent"}
+    failure_path.write_text(
+        json.dumps(failure, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return True
 
 
 def _finalize_pending_grade(chat_id, state):
@@ -2125,6 +2193,8 @@ def _finalize_pending_grade(chat_id, state):
                 "grade session mismatch: "
                 f"prepared={prepared_sid} actual={sid}"
             )
+        if _notify_topic_routing_abstention(chat_id, sid, raw_result):
+            return
         if isinstance(raw_result, dict) and raw_result.get(
             "input_review_required"
         ):
@@ -2156,6 +2226,8 @@ def _finalize_pending_grade(chat_id, state):
             "grade session mismatch: "
             f"prepared={prepared_sid} actual={sid}"
         )
+    if _notify_topic_routing_abstention(chat_id, sid, raw_result):
+        return
     if isinstance(raw_result, dict) and raw_result.get(
         "input_review_required"
     ):

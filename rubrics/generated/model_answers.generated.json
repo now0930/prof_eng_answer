@@ -1,5 +1,5 @@
 {
-  "version": "sha256-1190dc84777728639ebc45d07396a1d1f3d7df74d0cec823277748c306a89c12-generated-topic-pack-model-answers",
+  "version": "sha256-19225e3f6fcd28e78081b2fddf5f61f52acc1115a098588e0aa9958968407da9-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -618,6 +618,44 @@
           ]
         },
         {
+          "pattern": "공정제어계 불감시간이 위상여유와 폐루프 안정성에 미치는 영향 및 검증 방법을 설명하시오.",
+          "intent": "공정제어계 시간지연의 위상여유·안정성 영향을 주파수응답과 현장 검증으로 연결한다.",
+          "required_anchor_ids": [
+            "delay_and_nonminimum_phase_limits",
+            "phase_margin_calculation",
+            "compensator_and_field_validation"
+          ],
+          "routing_exclusive": true,
+          "routing_exclusive_block_terms": [
+            "실험으로 추정",
+            "파라미터 식별",
+            "parameter identification",
+            "system identification",
+            "제어밸브 응답시간",
+            "valve response time",
+            "dynamic time"
+          ]
+        },
+        {
+          "pattern": "공정제어계의 시간지연(불감시간)이 폐루프 대역폭과 위상여유, 강인 안정성에 미치는 영향 및 현장 검증 방법을 설명하시오.",
+          "intent": "공정제어계 시간지연의 대역폭·위상여유 제한과 강인성 검토·검증을 평가한다.",
+          "required_anchor_ids": [
+            "delay_and_nonminimum_phase_limits",
+            "phase_margin_calculation",
+            "compensator_and_field_validation"
+          ],
+          "routing_exclusive": true,
+          "routing_exclusive_block_terms": [
+            "실험으로 추정",
+            "파라미터 식별",
+            "parameter identification",
+            "system identification",
+            "제어밸브 응답시간",
+            "valve response time",
+            "dynamic time"
+          ]
+        },
+        {
           "pattern": "다중 crossover가 있는 시스템에서 고전적 PM·GM 판정의 한계를 설명하시오.",
           "required_anchor_ids": [
             "multiple_or_missing_crossovers",
@@ -985,6 +1023,9 @@
         "gain margin",
         "안정여유",
         "stability margin",
+        "공정제어계 불감시간 안정여유",
+        "공정 시간지연 위상여유",
+        "process dead time stability margin",
         "대역폭",
         "bandwidth",
         "0 dB crossover",
@@ -1012,7 +1053,10 @@
       ],
       "id": "bode_frequency_response_stability_margin_bandwidth_COMPARE_v1",
       "title": "Bode 선도에 의한 안정여유·대역폭 해석과 주파수응답 설계",
-      "question_examples": [],
+      "question_examples": [
+        "공정제어계 시간지연의 위상여유·안정성 영향을 주파수응답과 현장 검증으로 연결한다.",
+        "공정제어계 시간지연의 대역폭·위상여유 제한과 강인성 검토·검증을 평가한다."
+      ],
       "topic_aliases": [
         "Bode",
         "Bode plot",
@@ -1033,6 +1077,9 @@
         "gain margin",
         "안정여유",
         "stability margin",
+        "공정제어계 불감시간 안정여유",
+        "공정 시간지연 위상여유",
+        "process dead time stability margin",
         "대역폭",
         "bandwidth",
         "0 dB crossover",
