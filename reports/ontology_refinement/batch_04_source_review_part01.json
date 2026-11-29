@@ -1,0 +1,539 @@
+{
+  "batch": 4,
+  "segment": 1,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 52,
+  "source": "Kuphaldt v2.32 and Smith/Simpson Handbook 2016 retrieved passages",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 19,
+    "UNVERIFIED": 27,
+    "SUPPORTED_WITH_SCOPE": 1,
+    "INTERNAL_POLICY": 5
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_trip_definition",
+      "statement": "트립은 보호조건이 성립할 때 정상 시퀀스보다 우선하여 설비 또는 공정을 사전에 정의된 정지상태로 전환하는 보호동작이다. 위험도와 공정특성에 따라 래치와 수동 리셋을 적용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_shutdown_classes",
+      "statement": "셧다운은 목적과 응답속도에 따라 정상정지, 공정정지, 비상정지 등으로 구분한다. 정상정지는 순차적 감속·배출·정리 절차를 따를 수 있으며 트립은 보호목적의 우선 동작으로 설계한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_cause_effect",
+      "statement": "원인결과표(Cause & Effect)는 원인신호와 요구 동작을 행렬 또는 표로 연결하여 인터록, 트립, 경보 및 셧다운의 설계 의도를 나타낸다. 세부 상태전이, 타이머, 리셋 및 우선순위를 포함한 실행논리를 자동으로 대체하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_voting_logic",
+      "statement": "보팅 논리는 N개 입력 중 M개 이상에서 트립 조건이 성립할 때 동작하는 MooN 구조이다. 채널 독립성, 공통원인고장, 진단 및 입력 불일치 처리를 함께 설계한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_first_out",
+      "statement": "First-out은 연쇄 Trip에서 가장 먼저 발생한 유효 원인을 시간순으로 고정하여 후속 결과신호와 구분하는 기능이며, 원인진단과 복구 판단에 사용한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "first-out, 상태 배타성 및 디바운스 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_bypass",
+      "statement": "바이패스는 특정 입력 또는 보호경로를 제한된 조건과 기간 동안 우회하는 기능이다. 승인, 표시, 시간제한, 보완조치 및 복구확인을 관리한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_override",
+      "statement": "오버라이드는 정상 명령 또는 자동출력보다 우선하는 강제 명령이다. 바이패스와 구분하며 권한, 우선순위, 범위 및 해제조건을 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_fail_safe",
+      "statement": "고장안전(fail-safe)은 전원, 공기, 통신, 제어기 또는 신호 고장 시 위험을 최소화하도록 사전에 정의한 상태와 동작이다. 고장 시 닫힘 또는 소자 동작을 일률적으로 적용하지 않고 공정 위험분석과 최종제어요소 특성에 따라 정한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.2177–2178,2674",
+      "scope": "안전 방향은 위험 및 설비별로 정함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_watchdog",
+      "statement": "워치독은 제어기 태스크, 통신, 원격 I/O 또는 장치의 정상 갱신을 감시한다. 정해진 시간 내 하트비트가 없으면 진단상태를 설정하고 사전 정의된 유지, 제어정지 또는 안전동작으로 전환한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_feedback_confirmation_timeout",
+      "statement": "Sequence는 명령 출력만으로 단계완료를 판단하지 않고 위치·압력·속도·접점 등 독립적인 설비 피드백과 Timeout을 사용하여 성공, 지연, 고착, 센서불일치를 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_trip_latch_reset",
+      "statement": "기계의 비상정지 기능은 장치를 수동 Reset한 뒤 정상 조작부를 별도로 작동해 재기동해야 하며, Reset 자체가 기계를 재기동해서는 안 된다. 일반 공정 Trip의 latch·Reset 및 복귀 방식은 해당 Trip 기능과 시퀀스 설계에 따라 정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_abnormal_transition_prevention",
+      "statement": "비정상 전이 방지는 허용 전이표, Mutual exclusion, One-hot state, 전이 중 재명령 차단, Timeout, Debounce, 입력 품질검사 및 Illegal-state recovery를 조합하여 구현한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "first-out, 상태 배타성 및 디바운스 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_command_arbitration",
+      "statement": "현장·원격, 수동·자동, 시퀀스·운전원 및 정상·트립 명령 사이의 우선순위와 단일 출력 소유자를 정의하고 보호동작을 정상 운전명령보다 우선시한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_signal_quality",
+      "statement": "품질 불량, 오래된 데이터, 통신 단절 및 비현실값을 정상 신호로 처리하지 않는다. 입력별 대체값, 유지, 트립 또는 제한운전 정책을 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_restart_recovery",
+      "statement": "콜드 스타트, 웜 리스타트, 통신 복구 및 부분 정전 시나리오를 구분한다. 실제 설비상태를 확인한 후 상태 일치화, 퍼미시브 재확인, 래치 보존 및 운전원 승인 조건에 따라 운전을 재개한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_degraded_mode",
+      "statement": "제한운전(degraded mode)은 일부 기능이나 신호의 상실 시 허용 운전범위, 금지동작, 감시 강화 및 종료조건을 정의한 상태이며 무조건적인 계속운전을 의미하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_scan_edge_memory",
+      "statement": "PLC/DCS의 스캔 기반 논리는 레벨 신호와 에지 이벤트, 원샷, 메모리·래치를 구분한다. 한 스캔 내 설정·리셋 순서와 출력 갱신순서가 요구 우선순위를 충족하도록 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_debounce_hysteresis",
+      "statement": "접점 채터링과 임계값 주변의 진동은 디바운스, 온·오프 지연, 히스테리시스 및 지속시간 조건으로 억제한다. 보호응답 지연과 신호 누락 위험을 함께 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "first-out, 상태 배타성 및 디바운스 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_manual_mode_boundary",
+      "statement": "수동 모드는 정상 자동 시퀀스를 우회할 수 있으나 필수 보호 인터록과 트립까지 자동으로 무효화하지 않는다. 수동조작 범위와 금지조건을 별도로 정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.842,2674,2693; Handbook pp.150–151,154",
+      "scope": "시퀀스·보호동작, 입력 검증 및 재기동 관련 근거 일부. 상세 정책과 표준 요구 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_sw03_boundary",
+      "statement": "SW-03은 HMI·SCADA 화면, Alarm 우선순위·Deadband·Delay·Shelving·Suppression, Setpoint list, SOE 표시, Audit trail 및 Operator authority를 소유하고, SW-02는 그 정보가 발생하는 실제 Interlock·Trip·Sequence 상태전이 논리를 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 범위.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "blob": "6a46de3a3740ff26e6a948323c82e85c22500f48",
+      "anchor_id": "sw02_sw05_boundary",
+      "statement": "SW-05는 SIL 산정, 안전수명주기, 체계적 고장 통제, 독립성 및 Safety V&V를 소유하고, SW-02는 SIL 등급 산정이 아닌 운전논리의 상태전이와 보호동작 메커니즘만 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 범위.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_scope_operator_information",
+      "statement": "SW-03는 HMI·SCADA 구조, 고성능 HMI, Alarm 관리, Setpoint·Alarm·Trip·Interlock 값 관리, SOE, Audit trail, 운전자 권한과 비정상상황 대응을 운전정보 관리 체계로 연결한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 범위.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_hmi_scada_architecture",
+      "statement": "HMI는 운전자와 제어시스템이 상호작용하는 화면을 제공한다. SCADA는 원격 감시, 데이터 수집, 명령, 경보 및 이력 기능을 서버·통신망·현장 제어기와 연계하는 상위 감시체계이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_architecture_redundancy_quality",
+      "statement": "HMI·SCADA 구조는 서버와 네트워크의 이중화 여부뿐 아니라 통신 단절, Failover, 데이터 품질, Stale 상태 및 재연결 후 데이터 일치성을 운전자에게 명확히 전달해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_high_performance_hmi",
+      "statement": "고성능 HMI는 정상상태의 불필요한 장식을 줄이고 공정상태, 편차, 추세 및 비정상 징후를 신속히 인지하도록 정보 밀도와 시각적 우선순위를 설계한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_display_hierarchy",
+      "statement": "화면계층은 일반적으로 Level 1 공정 전체 개요, Level 2 단위설비·구역, Level 3 상세 운전, Level 4 진단·정비 정보로 구성한다. 상위 화면에서 이상 위치를 찾고 하위 화면에서 원인과 조치를 확인하도록 연결한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_color_context_navigation",
+      "statement": "색상은 알람, 비정상상태, 선택상태 및 품질저하 등 제한된 의미에 일관되게 사용한다. 화면을 이동하더라도 설비 위치, 운전모드, 추세 및 관련 알람의 맥락을 유지한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_definition",
+      "statement": "알람은 비정상상태를 운전자에게 알려 정해진 시간 안에 판단 또는 조치를 요구하는 기능이다. 조치가 필요하지 않은 단순 이벤트, 상태 및 통지와 구분한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_philosophy",
+      "statement": "Alarm philosophy는 Alarm의 목적, 역할, 우선순위 기준, 상태표현, 승인권한, Shelving·Suppression, 성능지표, 변경관리와 주기적 검토 원칙을 조직 차원에서 정의한 상위 정책이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_rationalization",
+      "statement": "Alarm rationalization은 후보 경보의 필요성을 철학서 기준으로 정당화하고 결과, 운전자 조치, 응답시간, 우선순위·설정값 등 필요한 속성을 기록한다. Deadband·Delay·Shelving 허용조건은 해당 설계와 현장 정책상 필요한 경우에 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_priority",
+      "statement": "알람 우선순위는 측정값의 크기만으로 정하지 않고 미조치 시 결과의 심각도와 운전자에게 허용된 대응시간을 함께 평가하여 결정한다. 우선순위별 표시와 대응절차를 일관되게 적용한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_state_acknowledgement",
+      "statement": "Alarm의 Process condition, Active·Return-to-normal 상태와 Acknowledgement 상태는 별개이며, 운전자 Acknowledge는 인지 기록일 뿐 원인 제거 또는 Alarm 조건 해제를 의미하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_deadband",
+      "statement": "알람 데드밴드는 알람 발생 임계값과 정상복귀 임계값 사이에 설정한 차이로, 경계 부근의 잡음으로 인한 반복 발생과 해제를 줄인다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_delay",
+      "statement": "알람 지연은 조건이 일정 시간 연속 유지된 후 알람을 발생시키거나 정상상태가 일정 시간 유지된 후 해제하는 시간 필터이다. 필요한 신속한 대응을 방해하지 않도록 공정 동특성과 허용 대응시간을 고려한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_shelving",
+      "statement": "임시 보류(shelving)는 운전자가 알람의 표시·알림을 일시적으로 억제하는 기능이다. 권한, 시간제한, 사유, 사용자, 시작 및 만료 기록은 적용 표준, 철학서와 구현 사양에 따라 정한다. 알람 정의를 삭제하거나 원인을 제거하는 기능은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_suppression",
+      "statement": "Suppression은 설비상태, 운전모드 또는 논리조건상 의미가 없는 Alarm을 설계된 조건에 따라 자동으로 발생하지 않게 하거나 표시대상에서 제외하는 기능이며, 운전자 임의 Shelving과 구분한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_flood_chattering",
+      "statement": "Alarm flood는 짧은 시간에 많은 Alarm이 집중되어 운전자의 인지·진단·조치를 방해하는 상태이고, Chattering은 같은 Alarm이 반복 발생·해제되는 현상이므로 원인 제거, 합리화, Deadband·Delay와 상태기반 Suppression으로 개선한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_performance_kpi",
+      "statement": "알람 성능은 시간당 발생률, 최대 발생률, 지속 알람, 채터링, 폭주 구간, 우선순위 분포 및 임시 보류 사용 현황을 현장 기준에 따라 추적하고 반복 원인을 개선한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_setpoint_value_classes",
+      "statement": "운전 설정값, 알람값, 트립값 및 인터록값은 목적과 관리책임이 다르다. 알람은 운전자 조치를 요구하고 트립과 인터록은 자동보호 또는 동작제약에 사용되므로 임의로 하나의 값으로 통합하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt p.2674; Handbook pp.150–151",
+      "scope": "보호동작과 입력 유효성 관련 근거만 확인. 운전정보 표현 및 권한 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_setpoint_governance",
+      "statement": "설정값 목록은 태그, 기능, 값, 단위, 방향, 데드밴드·지연, 적용모드, 근거, 승인자, 변경이력 및 관련 트립·인터록 참조를 관리한다. 온라인 변경은 권한, 검토, 기록 및 복구절차에 따른다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_alarm_trip_interlock_boundary",
+      "statement": "Alarm은 운전자 판단과 조치를 지원하는 정보 기능이고 Trip은 보호조건에 따른 자동 정지, Interlock은 위험하거나 허용되지 않은 동작을 금지·강제하는 논리이므로 표시정보와 실행논리를 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt p.2674; Handbook pp.150–151",
+      "scope": "보호동작과 입력 유효성 관련 근거만 확인. 운전정보 표현 및 권한 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_soe_definition",
+      "statement": "SOE는 접점, 상태, 명령 및 보호동작의 변화시각, 신호원, 이전값·새값과 품질을 공통 시간축에 높은 시간분해능으로 기록하여 사건의 선후관계와 원인전파를 분석하는 기능이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_time_sync_resolution",
+      "statement": "신뢰할 수 있는 SOE의 사건순서를 확보하려면 PLC·DCS·SCADA 및 보호장치의 시계를 동기화하고 발생원 타임스탬프, 시간정확도, 분해능, 통신지연 및 시간 품질을 관리한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_historian_vs_soe",
+      "statement": "Historian은 주기 또는 변화에 기반한 공정값 추세의 장기 저장에, SOE는 이산 이벤트의 정확한 발생순서 분석에 중점을 둔다. 표본주기와 타임스탬프 출처를 구분한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_first_out_relation",
+      "statement": "First-out은 한 연쇄사건에서 최초로 유효해진 원인을 Latch하여 보존하는 논리이고 SOE는 전체 이벤트 순서를 기록하므로, First-out은 빠른 원인지시를 제공하고 SOE는 상세 검증을 보완한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_audit_trail",
+      "statement": "감사추적(audit trail)은 인지 확인, 임시 보류, 억제 승인, 설정값 변경, 로그인·로그아웃 및 화면 명령 등의 사용자 행위에 대해 사용자, 시각, 대상, 이전값·새값, 사유 및 결과를 기록한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_operator_authority",
+      "statement": "운전자 권한은 역할기반 최소권한, 설비·기능·운전모드별 허용 범위, 중요조작의 재확인 또는 이중승인, 세션관리 및 감사추적을 통해 통제한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_human_error_prevention",
+      "statement": "인적오류를 줄이려면 현재 운전모드, 제어권, 인터록 사유, 명령대상 및 예상결과를 명확히 표시한다. 중요조작 확인, 오선택 방지, 명령과 피드백 구분 및 취소·복구 경로를 제공한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt p.2674; Handbook pp.150–151",
+      "scope": "보호동작과 입력 유효성 관련 근거만 확인. 운전정보 표현 및 권한 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_data_quality_display",
+      "statement": "Bad, Uncertain, Stale, 통신 상실 및 수동 대체 등 데이터 품질상태는 값 자체와 구분하여 표시한다. 품질이 낮은 값을 정상적인 최신값으로 오인하여 제어 또는 운전 판단에 사용하지 않도록 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt p.2674; Handbook pp.150–151",
+      "scope": "보호동작과 입력 유효성 관련 근거만 확인. 운전정보 표현 및 권한 상세는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_abnormal_situation_management",
+      "statement": "Abnormal situation management는 Overview에서 이상 징후를 조기에 발견하고 Alarm과 Trend로 진단하며 절차와 권한에 따라 대응한 뒤 정상복구와 사후분석으로 이어지는 Detect-Diagnose-Respond-Recover 흐름이다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "HMI/SCADA 및 경보관리 전용 교재·표준의 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_sw02_boundary",
+      "statement": "SW-03는 Alarm·Setpoint·SOE·화면·권한 등 운전자 정보와 관리정책을 소유하고, Interlock·Trip의 실제 논리구조, 상태전이, Latch·Reset 및 Fail-safe 동작은 SW-02로 넘긴다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 범위.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+      "blob": "19dea815f862a9305bb537da6a8af3588b3f6a19",
+      "anchor_id": "sw03_sw04_sw10_boundary",
+      "statement": "SW-03는 운전정보의 내용과 운영관리 원칙을 소유하고, 일반 소프트웨어 V-Model·추적성·시험체계는 SW-04, 프로젝트 문서 인도·FAT·SAT·시운전 절차는 SW-10으로 넘긴다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 범위.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Grouped first-pass; dedicated HMI/alarm standards not inspected. Sequence indices 7–27 only."
+}
