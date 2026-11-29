@@ -1,0 +1,541 @@
+{
+  "batch": 7,
+  "segment": 5,
+  "total": 37,
+  "source": {
+    "title": "ODVA, IEC, IEEE, OPC Foundation, MathWorks, MIL-STD-810 and manufacturer documentation",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 20,
+    "DERIVED_WITH_SCOPE": 2,
+    "PARTIALLY_SUPPORTED": 15
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+      "anchor_id": "sw08_dlr",
+      "statement": "DLR은 EtherNet/IP 계열의 장치 수준 링에서 감시자와 링 노드가 beacon 또는 announce를 이용하여 고장을 감지·복구하는 방식이다. 모든 이더넷 프로토콜의 범용 링 표준은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ODVA PUB00316R2, DLR with EtherNet/IP",
+      "source_urls": [
+        "https://www.odva.org/wp-content/uploads/2020/05/PUB00316R2_Guidelines-for-Using-Device-Level-Ring-DLR-with-EtherNetIP.pdf"
+      ],
+      "reason": "EtherNet/IP DLR의 감독자와 링 노드, beacon 및 announce 프레임에 의한 고장 감지 및 링 복구를 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+      "anchor_id": "sw08_hsr",
+      "statement": "HSR은 링의 양방향으로 프레임을 중복 전송하고 노드에서 프레임 전달 및 중복제거를 수행한다. 정의된 단일고장에 대한 무중단 통신을 목표로 하며 전달처리와 트래픽 증가를 고려한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 62439-3:2021 PRP/HSR requirements and overview",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/64423",
+        "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/IEC62439_2D00_3_2D00_2021-4.pdf"
+      ],
+      "reason": "HSR은 양 방향으로 복제 프레임을 전달하며 수신측에서 중복을 제거한다. 적용 가능한 단일고장에 대한 무복구시간 설계로, 트래픽과 노드 전달 처리가 증가한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+      "anchor_id": "sw08_mrp",
+      "statement": "MRP는 일반적으로 링 관리자와 링 클라이언트가 상태를 감시하고 고장 시 차단 경로를 전환하는 방식이다. 구성 프로파일과 링 조건에 따른 복구시간을 검증한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 62439-2 MRP overview",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/7017"
+      ],
+      "reason": "IEC MRP의 링 관리자와 참여 노드가 경로 중단을 감지하고 대체 경로를 개통하는 구조를 확인했다. 복구 시간은 지원 프로파일과 구성에서 확인한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+      "anchor_id": "sw08_prp",
+      "statement": "PRP는 동일 프레임을 독립된 두 LAN으로 동시에 전송하고 수신 노드에서 중복을 제거하여 단일 LAN 고장 시 재수렴 없이 통신을 지속하도록 설계한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 62439-3:2021 PRP/HSR requirements and overview",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/64423",
+        "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/IEC62439_2D00_3_2D00_2021-4.pdf"
+      ],
+      "reason": "PRP는 독립 LAN A/B에 동시 송신하고 수신 노드에서 중복을 폐기한다. 하나의 LAN 중단 시 다른 경로를 이용하므로 재수렴을 기다리지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+      "anchor_id": "sw08_seamless_independence",
+      "statement": "PRP와 HSR의 무중단 특성은 정의된 단일고장과 적합한 노드·경로 구성에서 성립한다. 공통전원, 공유 스위치, 구성 오류 및 다중고장에는 별도 보호가 필요하다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "IEC 62439-3:2021 PRP/HSR requirements and overview",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/64423",
+        "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/IEC62439_2D00_3_2D00_2021-4.pdf"
+      ],
+      "reason": "두 경로에 동일 원인의 고장이 생기면 단일 경로 단절 가정을 충족하지 않는다. 공통 전원·스위치·노드와 다중고장을 선정 검토에서 별도로 다룬다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+      "anchor_id": "sw08_tsn_policing",
+      "statement": "스트림별 필터링 및 폴리싱은 전송률, 버스트 및 게이트 위반을 제한하여 이상 송신자의 영향을 격리한다. 정책 오설정으로 정상 트래픽이 차단되는 경우도 시험한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
+      "source_urls": [
+        "https://1.ieee802.org/tsn/",
+        "https://www.ieee802.org/1/pages/802.1bv.html",
+        "https://1.ieee802.org/tsn/802-1qci/"
+      ],
+      "reason": "Qci의 스트림별 필터·게이트·계량 및 초과 트래픽 억제를 확인했다. 정상 프레임 오차단은 구성 성능 시험에서 다룰 실패 모드다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+      "anchor_id": "sw08_tsn_preemption",
+      "statement": "프레임 선점은 긴 저우선순위 프레임에 의한 고우선순위 프레임의 차단시간을 줄인다. 양단의 지원 여부, 분할 프레임의 추가 부담 및 동작을 검증한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
+      "source_urls": [
+        "https://1.ieee802.org/tsn/",
+        "https://www.ieee802.org/1/pages/802.1bv.html",
+        "https://1.ieee802.org/tsn/802-1qci/"
+      ],
+      "reason": "Qbu는 우선 전송의 긴 저우선순위 프레임 차단을 줄인다. 선점 가능한 프레임 및 링크 파트너 지원을 확인하고 조각 오버헤드를 고려한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+      "anchor_id": "sw08_tsn_qbv",
+      "statement": "IEEE 802.1Qbv의 시간 인식 셰이퍼는 공통 시간기준에 따라 대기열 게이트를 개폐하여 스케줄된 트래픽의 송신창을 만든다. 가드밴드, 스케줄 주기와 시계 정확도를 함께 설계한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
+      "source_urls": [
+        "https://1.ieee802.org/tsn/",
+        "https://www.ieee802.org/1/pages/802.1bv.html",
+        "https://1.ieee802.org/tsn/802-1qci/"
+      ],
+      "reason": "Qbv의 공통 시각에 따라 동작하는 큐 송신 게이트와 시간표를 확인했다. guard band와 시각 오차는 프레임 길이 및 요구 지연에 맞춘다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+      "anchor_id": "sw08_tsn_toolbox",
+      "statement": "TSN은 단일 protocol이 아니라 시간동기, scheduling, shaping, policing, redundancy, 자원예약 등 서로 다른 IEEE 802.1 기능의 기술군이다. 실제 산업망에서는 적용 profile과 요구 성능에 맞춰 필요한 기능 및 경로 구성을 선택한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
+      "source_urls": [
+        "https://1.ieee802.org/tsn/",
+        "https://www.ieee802.org/1/pages/802.1bv.html",
+        "https://1.ieee802.org/tsn/802-1qci/"
+      ],
+      "reason": "TSN 워킹그룹의 시간동기, 예약, 스케줄, 선점, 스트림 제어 및 복제 계열을 확인했다. 실제 조합은 프로파일과 경로 요구사항에 의존한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection/fact_anchor.json",
+      "anchor_id": "sw07_isa10011a",
+      "statement": "ISA100.11a는 산업용 무선 센서·구동기 통신체계이다. 현장장치, 백본 라우터, 게이트웨이·시스템 관리자 및 응용 매핑을 구성하고 지원 프로파일과 호스트 연계를 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Yokogawa Field Wireless Networks, ISA100.11a architecture table",
+      "source_urls": [
+        "https://web-material3.yokogawa.com/Field_Wireless_Networks.pdf"
+      ],
+      "reason": "ISA100.11a의 현장기기, 백본 라우터, 게이트웨이와 시스템 관리 역할 및 호스트 연결을 확인했다. 호환 범위는 제품 프로파일에 의존한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection/fact_anchor.json",
+      "anchor_id": "sw07_opcua",
+      "statement": "OPC UA는 플랫폼 독립적인 서비스, 주소공간, 정보모델, 메서드, 이벤트 및 구독을 제공하여 시스템 간 의미 있는 데이터 교환을 지원하는 상호운용 아키텍처이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OPC 10000-1, integrated models, services and systems concepts",
+      "source_urls": [
+        "https://reference.opcfoundation.org/specs/OPC-10000-1/full"
+      ],
+      "reason": "플랫폼 독립적인 주소공간과 객체·메서드·이벤트·구독 서비스가 표준에 포함된다. 정보 모델이 교환 내용의 의미를 표현한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+      "anchor_id": "sw04_hil",
+      "statement": "HIL은 실제 대상 제어기 하드웨어 또는 실제 I/O 하드웨어를 실시간 Plant Model과 폐루프로 연결하여 I/O, timing, 통신과 제어동작을 시험한다. 실제 대상 하드웨어 없이 소프트웨어 실행환경만 모델과 연결하는 시험은 software-in-the-loop(SiL)이다. Virtual Commissioning은 시운전 전 검증 활동으로 SiL 또는 HIL을 활용할 수 있으며 시험환경의 상호배타적 분류가 아니다. 여기서 SiL은 Safety Integrity Level(SIL)이 아니라 Software-in-the-loop를 뜻한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "MathWorks Simulink Model Development Processes",
+      "source_urls": [
+        "https://www.mathworks.com/help/simulink/slref/simulink-concepts-model-development-processes.html"
+      ],
+      "reason": "HIL이 실제 제어기와 실시간 플랜트 모델, SIL이 소프트웨어 실행환경 중심이라는 구분을 확인했다. virtual commissioning의 모든 구성과 I/O 구성별 포함 범위는 여기서 직접 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_combined_environment_interaction",
+      "statement": "온도, 습도, 진동 및 EMC 스트레스는 현장에서 상호 영향을 줄 수 있다. 시험순서, 사전처리 및 이전 스트레스의 누적 영향을 기록하고 필요한 경우 요구사항에 따른 복합·순차 검증을 고려한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "MIL-STD-810 environmental engineering and IEC 60068 profiles; IEC 60068-2-30 cyclic damp heat and IEC 60068-2-78 steady damp heat",
+      "source_urls": [
+        "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+        "https://webstore.iec.ch/en/publication/544",
+        "https://cdn.standards.iteh.ai/samples/iec/iec-60068-2-30-2025/47f7c7027dee4c17b4be867485a7d498/iec-60068-2-30-2025.pdf",
+        "https://theiteh.com/catalog/standards/iec/8776bb60-b075-4c23-b5d7-29b8ac7785f9/iec-60068-2-78-2025"
+      ],
+      "reason": "현장 환경을 반영하는 시험 맞춤과 사이클의 온습도 복합 노출을 확인했다. EMC·진동을 어떤 순서나 복합 프로파일로 구성해야 하는지는 제품 요구사항에 따른다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_condensation_condition",
+      "statement": "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 60068-2-30 cyclic damp heat and IEC 60068-2-78 steady damp heat",
+      "source_urls": [
+        "https://cdn.standards.iteh.ai/samples/iec/iec-60068-2-30-2025/47f7c7027dee4c17b4be867485a7d498/iec-60068-2-30-2025.pdf",
+        "https://theiteh.com/catalog/standards/iec/8776bb60-b075-4c23-b5d7-29b8ac7785f9/iec-60068-2-78-2025"
+      ],
+      "reason": "2-30의 결로가 가능한 순환 노출과 2-78의 비응축 정상상태 고습 시험 목적이 다르다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_emc_emi_distinction",
+      "statement": "EMC는 장비가 허용 가능한 전자기 환경에서 과도한 방해를 발생시키지 않으면서 요구 기능을 수행하는 적합성 개념이고, EMI는 기능에 영향을 주는 전자기 간섭 현상을 의미하므로 두 용어를 동일 개념으로 취급하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 61326-1:2020 scope and preview, emissions and immunity",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/62793",
+        "https://ecommerce.sist.si/catalog/standards/iec/741107b1-6ac3-4db7-b1ef-1a15aa53953c/iec-61326-1-2020"
+      ],
+      "reason": "EMC는 기기의 방해 방출과 요구 기능의 전자기 내성이 함께 성립하는 적합성이다. EMI는 기능에 영향을 줄 수 있는 간섭 현상이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_emc_test_categories",
+      "statement": "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 61326-1:2020 scope and preview, emissions and immunity",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/62793",
+        "https://ecommerce.sist.si/catalog/standards/iec/741107b1-6ac3-4db7-b1ef-1a15aa53953c/iec-61326-1-2020"
+      ],
+      "reason": "측정·제어기기 환경 및 전원·신호 포트에 맞춰 방출과 RF·ESD·EFT·서지 등 내성 시험이 구분된다. 수준은 적용 표와 기능 요구를 확인한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_emission_immunity_distinction",
+      "statement": "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 61326-1:2020 scope and preview, emissions and immunity",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/62793",
+        "https://ecommerce.sist.si/catalog/standards/iec/741107b1-6ac3-4db7-b1ef-1a15aa53953c/iec-61326-1-2020"
+      ],
+      "reason": "방출 한계와 외부 교란에 대한 내성 및 성능기준을 독립 시험 항목으로 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_humidity_failure_mechanisms",
+      "statement": "Humidity stress는 insulation resistance 저하, leakage, corrosion, condensation에 따른 short/creepage risk와 sensor/electronics drift 같은 failure mechanism을 유발할 수 있으므로 기능과 외관을 함께 평가한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60068-2-30 cyclic damp heat and IEC 60068-2-78 steady damp heat; MIL-STD-810 environmental engineering and IEC 60068 profiles",
+      "source_urls": [
+        "https://cdn.standards.iteh.ai/samples/iec/iec-60068-2-30-2025/47f7c7027dee4c17b4be867485a7d498/iec-60068-2-30-2025.pdf",
+        "https://theiteh.com/catalog/standards/iec/8776bb60-b075-4c23-b5d7-29b8ac7785f9/iec-60068-2-78-2025",
+        "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+        "https://webstore.iec.ch/en/publication/544"
+      ],
+      "reason": "고습·결로가 전기 및 물리 건전성에 미치는 영향을 검증할 근거가 있다. 열거한 creapage, 입력 오차, 부식의 모든 고장모드가 발생한다는 공통 결과는 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_humidity_recovery_check",
+      "statement": "습도 노출 후에는 요구된 회복시간과 표면상태를 고려하여 기능, 절연 및 부식 증거를 확인한다. 건조 후 정상복귀만으로 시험 중 일시적 고장을 무시하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60068-2-30 cyclic damp heat and IEC 60068-2-78 steady damp heat",
+      "source_urls": [
+        "https://cdn.standards.iteh.ai/samples/iec/iec-60068-2-30-2025/47f7c7027dee4c17b4be867485a7d498/iec-60068-2-30-2025.pdf",
+        "https://theiteh.com/catalog/standards/iec/8776bb60-b075-4c23-b5d7-29b8ac7785f9/iec-60068-2-78-2025"
+      ],
+      "reason": "습도시험의 사전·중간·최종 점검과 회복 조건을 구분한다. 시험 중 필수 기능감시 및 부식·절연 세부 합격조건은 제품 사양에서 정한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_post_vibration_inspection",
+      "statement": "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "MIL-STD-810 environmental engineering and IEC 60068 profiles",
+      "source_urls": [
+        "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+        "https://webstore.iec.ch/en/publication/544"
+      ],
+      "reason": "정현파 시험의 기계적 약점·성능 저하 확인 범위는 근거가 있다. 프레팅·교정 이동·모든 가동 접속부에 관한 고정 검사 목록은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_temperature_operating_storage",
+      "statement": "온도 적격성 시험은 사용(비포장)과 운송·보관(포장) 조건, 통전 여부 및 발열 시편 여부를 구분해 냉·건열 시험을 선정한다. 온도 변화 자체의 영향은 IEC 60068-2-1/-2의 안정상태 시험과 별도 방법으로 평가한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60068-2-14:2023 temperature change and ETSI EN 300 019-2 environmental classes",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/71503",
+        "https://standards.iteh.ai/catalog/standards/etsi/5bf55f81-1da2-4658-82e0-b8c396f3b0ad/etsi-en-300-019-2-1-v2-2-1-2014-10"
+      ],
+      "reason": "운용과 저장 환경의 분리 및 온도변화 전용 2-14를 검증했다. 2-1/-2 각 시편의 발열·통전·포장 적용 조문은 해당 판본의 전문 확인이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_temperature_transition_boundary",
+      "statement": "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 60068-2-14:2023 temperature change and ETSI EN 300 019-2 environmental classes; MIL-STD-810 environmental engineering and IEC 60068 profiles",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/71503",
+        "https://standards.iteh.ai/catalog/standards/etsi/5bf55f81-1da2-4658-82e0-b8c396f3b0ad/etsi-en-300-019-2-1-v2-2-1-2014-10",
+        "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+        "https://webstore.iec.ch/en/publication/544"
+      ],
+      "reason": "운용·저장 환경 분류 및 특정 온도변화 조건에 맞춰 시험을 선택한다. 모든 계측기에 공통 시험변화율을 지정하지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_vibration_functional_monitor",
+      "statement": "Vibration 중에는 intermittent contact, connector/terminal looseness, output noise, relay chatter, communication dropout과 structural resonance 징후를 기능감시 대상으로 포함한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "MIL-STD-810 environmental engineering and IEC 60068 profiles",
+      "source_urls": [
+        "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+        "https://webstore.iec.ch/en/publication/544"
+      ],
+      "reason": "진동 중 기기 성능을 관찰하는 적격성 원칙을 확인했다. 일시접촉·릴레이·통신 중단 등 기능감시 채널은 시험 대상에 맞춰 정한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_vibration_mounting",
+      "statement": "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "MIL-STD-810 environmental engineering and IEC 60068 profiles",
+      "source_urls": [
+        "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+        "https://webstore.iec.ch/en/publication/544"
+      ],
+      "reason": "진동 입력 및 실제 설치 조건을 대표하는 장착과 축 선정 근거는 있다. 모든 기기의 케이블 구속 및 토크·센서 위치 수치는 설치 시험 계획에 따른다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_vibration_sine_random",
+      "statement": "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "MIL-STD-810 environmental engineering and IEC 60068 profiles",
+      "source_urls": [
+        "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+        "https://webstore.iec.ch/en/publication/544"
+      ],
+      "reason": "정현파와 운용환경에 맞춘 진동 시험 프로파일을 구별한다. 공진관찰, 랜덤, 내구 및 방향은 명시된 설치환경·요구에 연결한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_environment_installation_protection",
+      "statement": "외함, 케이블 글랜드, 전선관·튜빙 인입부 및 밀봉은 물, 먼지, 부식, 온도, 진동 등 현장조건에 적합하게 설치하고 승인된 보호등급과 인증조건을 유지한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60079-14:2024 scope; Siemens A5E51029836A Ex control drawing",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/66049",
+        "https://support.industry.siemens.com/cs/attachments/109806304/Control_drawing_ET_200SP_HA_Ex.pdf"
+      ],
+      "reason": "위험장소 장비의 선정, 설치 및 초기 검사 범위를 확인했다. 외함의 비방폭 일반 부식·진동 적합성은 모델별 환경 인증과 별도 비교가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_gland_entry_integrity",
+      "statement": "Cable gland와 entry fitting은 cable 외경·armour/shield 구조·enclosure entry에 적합한 형식을 사용하고, 사용하지 않는 entry는 승인된 blanking/sealing 방식으로 닫아 enclosure integrity를 유지한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60079-14:2024 scope; Siemens A5E51029836A Ex control drawing",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/66049",
+        "https://support.industry.siemens.com/cs/attachments/109806304/Control_drawing_ET_200SP_HA_Ex.pdf"
+      ],
+      "reason": "인증된 인입 방식과 제어도면의 부속 조건을 확인했다. 해당 글랜드 외경·armour 처리·미사용 포트 봉인 방식은 모델과 설치조항별로 확인해야 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_intrinsic_safety_segregation_execution",
+      "statement": "본질안전 등 특별한 분리·식별이 필요한 회로는 승인된 위험장소·본질안전 설계와 적용 규정에 따라 케이블 경로, 단자, 글랜드 및 분리조건을 구현한다. 설치자가 회로 분류를 임의 변경하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 60079-14:2024 scope; Siemens A5E51029836A Ex control drawing",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/66049",
+        "https://support.industry.siemens.com/cs/attachments/109806304/Control_drawing_ET_200SP_HA_Ex.pdf"
+      ],
+      "reason": "본질안전 제어도면의 승인 회로, 연결 및 분리 제한과 Ex 전기설치 범위를 확인했다. 분류 및 연결 변경은 재검토 대상이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_spare_core_treatment",
+      "statement": "예비 심선과 미사용 도체는 프로젝트 배선 원칙에 따라 식별·절연·정리하여 다른 단자 또는 외함에 우발적으로 접촉하지 않도록 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Rockwell 1770-4.1 Wiring and Grounding Guidelines, raceway and power distribution",
+      "source_urls": [
+        "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf"
+      ],
+      "reason": "배선 분리·절연과 비의도 접촉 방지 원칙은 확인했다. 예비 심선의 공통 식별·정리 방법은 이 지침에 직접 규정되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "anchor_id": "ipgse_dc_supply_distribution",
+      "statement": "DC 계장 전원은 전원장치 용량, 분배 전압강하, 퓨즈·분기 선택협조, 공통 귀로 임피던스 및 부하 과도변화를 함께 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Rockwell 1770-4.1 Wiring and Grounding Guidelines, raceway and power distribution; Rockwell ControlLogix Power Load and Transformer Sizing",
+      "source_urls": [
+        "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf",
+        "https://literature.rockwellautomation.com/idc/groups/literature/documents/td/1756-td005_-en-e.pdf"
+      ],
+      "reason": "DC 부하별 공급기 용량, 배전과 귀환경로 고려를 확인했다. 분기 선택협조·배선강하 및 과도부하의 수치는 해당 전원회로 설계에 의존한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "anchor_id": "ipgse_filter_entry_bonding",
+      "statement": "전원선 EMI 필터는 외함 전원 인입부 가까이에 배치하고 필터 전후 배선을 분리하며 짧고 낮은 임피던스의 섀시 본딩을 확보하여 고주파 우회결합을 줄인다. 구체적 배치는 제품 지침과 설치구조에 따른다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Rockwell 1770-4.1 Wiring and Grounding Guidelines, raceway and power distribution",
+      "source_urls": [
+        "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf"
+      ],
+      "reason": "전원 배선 분리, 섀시의 낮은 임피던스 본딩과 필터링을 확인했다. 범용 필터의 인입 위치 및 입출력 케이블 이격 상세는 제품별 지침이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "anchor_id": "ipgse_power_quality_scope",
+      "statement": "계장 전원 이상을 분석할 때는 정격전압뿐 아니라 전압 강하·상승, 순간정전, 주파수 및 고조파 등 해당 설비에 관련된 전원품질 항목을 측정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 61000-4-30:2025 power quality measurement scope",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/71611"
+      ],
+      "reason": "전력품질 측정은 정상 전압 외에 sag/swell, 순간정전, 주파수 및 고조파의 별도 측정과 분류를 포함한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "anchor_id": "ipgse_redundant_supply_boundary",
+      "statement": "Redundant power supply는 단일 전원장치 고장에 대한 가용성을 높일 수 있지만 공통 입력전원, 공통 배선, ORing/diode module, 배터리와 분배반이 공통고장점이면 완전한 이중화가 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Schneider Galaxy VS installation / Easy UPS earthing principles",
+      "source_urls": [
+        "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
+        "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
+      ],
+      "reason": "병렬 전원의 독립성이 있어야 단일 공급기 고장에서 가용성을 유지한다. 공통 배전·바이패스·입력 또는 보호소자가 함께 상실되면 단일고장 내성이 성립하지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "anchor_id": "ipgse_spd_coordination",
+      "statement": "Surge protection은 전원·신호 경로의 SPD를 설비의 접지·본딩 체계와 함께 조정하고 접속 리드의 임피던스를 줄여 잔류 과전압과 우회경로를 관리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Rockwell 1770-4.1 Wiring and Grounding Guidelines, raceway and power distribution",
+      "source_urls": [
+        "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf"
+      ],
+      "reason": "서지 억제 장치와 본딩 및 배선의 역할을 확인했다. 전원과 신호 SPD의 단계별 협조와 리드 길이는 사용 제품의 조건을 별도 확인한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "anchor_id": "ipgse_ups_bypass_grounding",
+      "statement": "UPS의 정상·배터리·바이패스 운전 및 전환 시 중성선과 접지 기준이 설비의 접지 체계와 일치하는지 확인한다. 회로구조를 확인하지 않고 중성선을 임의 결선하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Schneider Galaxy VS installation / Easy UPS earthing principles",
+      "source_urls": [
+        "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
+        "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
+      ],
+      "reason": "바이패스 및 중성선·PE 연결을 제조사에 지정된 접지 계통별 그림에 맞추는 요건을 확인했다. 임의 결선은 허용조건을 벗어날 수 있다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "anchor_id": "ipgse_ups_function_boundary",
+      "statement": "UPS는 정전 또는 전압 이상 시 요구 시간 동안 중요 계장 부하에 전원을 공급하는 장치이며 모든 EMC, 서지 및 갈바닉 절연 문제를 자동으로 해결하지는 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Eaton UPS sizing guide and UPS FAQ; Schneider Galaxy VS installation / Easy UPS earthing principles",
+      "source_urls": [
+        "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/ups-sizing-guide.html",
+        "https://origin-login.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/uninterruptible-power-supply-faq.html",
+        "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
+        "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
+      ],
+      "reason": "UPS가 공급 이상 때 중요 부하의 전력을 유지하는 역할임을 확인했다. 접지·서지·절연 효과는 토폴로지와 명시된 보호장치마다 다르다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "anchor_id": "ipgse_ups_sizing_factors",
+      "statement": "UPS 선정에는 유효전력(W), 피상전력(VA), 역률, 효율, 돌입전류·파고 특성, 백업시간, 이중화, 배터리 노화 및 환경에 따른 디레이팅을 고려한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Eaton UPS sizing guide and UPS FAQ; Schneider Galaxy VS installation / Easy UPS earthing principles",
+      "source_urls": [
+        "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/ups-sizing-guide.html",
+        "https://origin-login.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/uninterruptible-power-supply-faq.html",
+        "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
+        "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
+      ],
+      "reason": "W·VA·역률, 가용 백업 시간과 부하 및 환경 조건의 선정 근거를 확인했다. 특정 crest factor·돌입·노화 정격의 공통 수치는 없다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "Batch 07 partial. Exact clauses and test limits remain evidence-pending where stated in individual judgments."
+}
