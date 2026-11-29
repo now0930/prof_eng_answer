@@ -135,6 +135,56 @@ def walk_exact(value: Any, sought: str, pointer: str = ""):
             yield from walk_exact(child, sought, pointer + "/" + str(i))
 
 
+def verified_application_sources(root: Path, grouped: dict) -> tuple[dict[str, bytes], set[tuple[str, str]]]:
+    """Recover pinned source bytes only after verifying recorded live text edits."""
+    originals = {}
+    applied = set()
+    for ledger_path in sorted((root / REPORTS).glob("applied_style_batch_*.json")):
+        ledger = read_json(ledger_path)
+        require(ledger["schema_version"] == "ontology_style_application.v1"
+                and ledger["baseline"] == BASELINE
+                and ledger["status"] == "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+                f"invalid application ledger: {ledger_path}")
+        topic = ledger["topic_id"]
+        proposals = {row["anchor_id"]: row for row in grouped[topic]}
+        ids = ledger["applied_anchor_ids"]
+        require(len(set(ids)) == len(ids), "duplicate applied ID")
+        require(all((topic, aid) not in applied for aid in ids), "duplicate applied anchor")
+        require(all(proposals[aid]["disposition"] == "STYLE_ONLY" for aid in ids),
+                "non-style proposal in application ledger")
+        prefix = f"rubrics/topic_packs/{topic}/"
+        permitted = {prefix + name for name in
+                     ("fact_anchor.json", "logic_check.json", "model_answer.json", "topic_importance.json")}
+        require(set(ledger["source_blobs"]) == permitted, "invalid application source set")
+        require(not (set(ledger["source_blobs"]) & set(originals)),
+                "multiple application ledgers for the same topic")
+        records = defaultdict(list)
+        for rec in ledger["replacements"]:
+            aid, relative = rec["anchor_id"], rec["path"]
+            require(aid in ids and relative in permitted, "invalid replacement identity")
+            row = proposals[aid]
+            require((rec["before"], rec["after"]) == (row["before"], row["proposed"])
+                    and rec["before"] != rec["after"], "replacement differs from proposal")
+            records[relative].append(rec)
+        require({rec["anchor_id"] for rec in records[prefix + "fact_anchor.json"]} == set(ids),
+                "application ledger does not cover every source statement")
+        for relative, expected_blob in ledger["source_blobs"].items():
+            raw = subprocess.check_output(["git", "show", f"{BASELINE}:{relative}"], cwd=root)
+            require(blob_sha(raw) == expected_blob, f"application baseline mismatch: {relative}")
+            expected = raw
+            for rec in records[relative]:
+                old = json.dumps(rec["before"], ensure_ascii=False).encode("utf-8")
+                new = json.dumps(rec["after"], ensure_ascii=False).encode("utf-8")
+                require(expected.count(old) == rec["occurrences"] > 0,
+                        f"application replacement count mismatch: {relative}")
+                expected = expected.replace(old, new)
+            require(source_path(root, relative).read_bytes() == expected,
+                    f"unrecorded source change: {relative}")
+            originals[relative] = raw
+        applied.update((topic, aid) for aid in ids)
+    return originals, applied
+
+
 def build(root: Path) -> tuple[dict, dict[str, bytes]]:
     root = root.resolve()
     report_dir = root / REPORTS
@@ -164,6 +214,7 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
     require(sum(counts.values()) == progress["anchors_total"] == 2096, "anchor count mismatch")
     require(len(grouped) == progress["topics_total"] == 89, "topic count mismatch")
 
+    original_sources, applied = verified_application_sources(root, grouped)
     registry_path = root / "grading/evidence/approved_fact_registry.json"
     registry_raw = registry_path.read_bytes()
     registry = defaultdict(list)
@@ -176,19 +227,20 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
         relative = f"rubrics/topic_packs/{topic}/fact_anchor.json"
         require(all(row["source_path"] == relative for row in rows), f"source path mismatch: {topic}")
         source = source_path(root, relative)
-        raw = source.read_bytes()
-        # Git blob pin matches the exact live bytes; stale source refuses preview.
+        raw = original_sources.get(relative, source.read_bytes())
+        # Reviewed live edits must match the explicit ledger; other source drift fails closed.
         candidate, entries = build_topic_candidate(raw, rows, topic)
         mirrors = {}
         for name in ("logic_check.json", "model_answer.json", "topic_importance.json"):
             path = source.parent / name
             if path.is_file():
-                mirror_raw = path.read_bytes()
+                mirror_raw = original_sources.get(path.relative_to(root).as_posix(), path.read_bytes())
                 mirrors[name] = (json.loads(mirror_raw), digest(mirror_raw))
         master = root / "master_topic_packs" / f"{topic}.json"
         master_hash = digest(master.read_bytes()) if master.is_file() else None
         for entry in entries:
             key = (topic, entry["anchor_id"])
+            entry["applied_on_draft_branch"] = key in applied
             entry["registry_refs"] = [
                 {"fact_id": f["fact_id"], "review_status": f.get("review_status"),
                  "verification_status": f.get("verification_status"),
@@ -244,6 +296,7 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
         "baseline": BASELINE, "status": "PREVIEW_ONLY_NOT_APPLIED",
         "score_effect": "none", "canonical_changes": 0,
         "topics": len(grouped), "anchors": len(all_entries),
+        "live_draft_applied_anchors": len(applied),
         "dispositions": dict(counts),
         "preview_text_changes": sum(e["materialized_in_preview"] for e in all_entries),
         "registry_linked_rows": sum(bool(e["registry_refs"]) for e in all_entries),
@@ -254,7 +307,7 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
         "limitations": [
             "Preview materialization is not technical equivalence, approval, or scoring eligibility.",
             "Existing registry evidence is provenance only; it does not independently verify new wording.",
-            "No split, alias, predicate, dimension, scoring or canonical mirror change is applied.",
+            "This preview writes no canonical inputs; separately recorded draft edits are checked against the frozen source.",
             "Exact mirror scanning cannot establish semantic equivalence or all downstream dependencies.",
             "Use the existing managed approval, candidate and release workflow for actual application.",
         ],

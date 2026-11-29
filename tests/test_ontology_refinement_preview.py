@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import copy
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
 
 from scripts.stage_ontology_refinement import (
-    ROOT, PreviewError, blob_sha, build, build_topic_candidate, digest,
+    ROOT, BASELINE, PreviewError, blob_sha, build, build_topic_candidate, digest,
     export, serialized, walk_exact,
 )
 
@@ -89,10 +90,12 @@ def test_full_preview_has_complete_coverage_without_scoring_changes(tmp_path):
     assert sum(e["state"] == "EQUIVALENCE_REVIEW_REQUIRED" for e in queue["rows"]) == 1702
     assert sum(e["state"] == "KEEP_CURRENT" for e in queue["rows"]) == 62
     for topic in manifest["topic_manifests"]:
-        raw = (ROOT / topic["source_path"]).read_bytes()
+        raw = subprocess.check_output(["git", "show", f"{BASELINE}:{topic['source_path']}"], cwd=ROOT)
         assert digest(raw) == topic["source_sha256"]
         assert blob_sha(raw) == topic["source_blob_sha"]
         assert digest(outputs[topic["preview_path"]]) == topic["preview_sha256"]
+    assert manifest["live_draft_applied_anchors"] == 10
+    assert sum(e["applied_on_draft_branch"] for e in queue["rows"]) == 10
     assert manifest["registry_linked_rows"] > 0
     assert 0 <= manifest["preview_text_changes"] <= 1702
     # Avoid rebuilding the full preview a second time; path checks fail before build.
