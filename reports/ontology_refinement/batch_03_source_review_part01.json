@@ -1,0 +1,580 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "batch": 3,
+  "segment": 1,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 56,
+  "source": "Katsuhiko Ogata, Modern Control Engineering, 5th ed., Google Drive text extraction",
+  "source_url": "https://drive.google.com/file/d/1-MPteZXgW_kkHF1l0IrW7aV3vCPTBh20/view?usp=drivesdk",
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 36,
+    "DERIVED_WITH_SCOPE": 5,
+    "PARTIALLY_SUPPORTED": 15
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+      "blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e",
+      "anchor_id": "so2_standard_transfer_function",
+      "statement": "표준 2차 지연계의 전달함수는 일반적으로 G(s)=Kω_n^2/(s^2+2ζω_n s+ω_n^2)로 나타낸다. 감쇠비 ζ와 고유진동수 ω_n이 과도응답 특성을 결정한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–3 pp.164–175",
+      "scope": "영점 없는 표준 2차계와 동일 고유진동수 조건; 단위계단 및 정규화 이득의 응답 특성.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+      "blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e",
+      "anchor_id": "so2_damping_ratio_definition",
+      "statement": "감쇠비 ζ는 2차 시스템 응답의 진동성, 오버슈트, 정착시간, 감쇠 정도를 결정하는 무차원 지표이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–3 pp.164–175",
+      "scope": "영점 없는 표준 2차계와 동일 고유진동수 조건; 단위계단 및 정규화 이득의 응답 특성.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+      "blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e",
+      "anchor_id": "so2_pole_response_relationship",
+      "statement": "표준 2차계에서 ωn>0이고 |ζ|<1인 복소극점 영역이면 s=-ζωn±jωd, ωd=ωn√(1-ζ²)이며 |s|=ωn이다. 실수부는 감쇠·성장률, 허수부는 진동주파수를 나타낸다. |ζ|>1의 실극점은 s=-ζωn±ωn√(ζ²-1)이므로 각 극점의 실수부나 원점까지 거리에 복소극점 관계를 그대로 적용하지 않는다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§5–3 pp.164–175",
+      "scope": "표준 특성다항식의 근 공식으로 도출. 양의 고유진동수 및 해당 감쇠비 영역 전제.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+      "blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e",
+      "anchor_id": "so2_underdamped_response",
+      "statement": "0<ζ<1인 부족감쇠 영역에서는 좌반평면에 복소켤레 극점이 형성되고 감쇠진동과 오버슈트가 나타난다. ζ가 작을수록 진동성과 오버슈트가 증가한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–3 pp.164–175",
+      "scope": "영점 없는 표준 2차계와 동일 고유진동수 조건; 단위계단 및 정규화 이득의 응답 특성.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+      "blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e",
+      "anchor_id": "so2_critical_damping_response",
+      "statement": "ζ=1인 임계감쇠에서는 중근이 형성된다. 오버슈트 없이 목표값에 접근하는 대표적인 경계 응답이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–3 pp.164–175",
+      "scope": "영점 없는 표준 2차계와 동일 고유진동수 조건; 단위계단 및 정규화 이득의 응답 특성.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+      "blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e",
+      "anchor_id": "so2_overdamped_response",
+      "statement": "동일한 ωn을 가진 영점 없는 표준 2차계에서 ζ>1이면 서로 다른 두 안정 실극점이 형성되며 단위계단 응답에 오버슈트가 없다. 느린 지배극의 감쇠율은 ζ=1인 중근의 감쇠율보다 작지만, 모든 응답시간 지표가 항상 더 크다는 의미는 아니다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–3 pp.164–175",
+      "scope": "영점 없는 표준 2차계와 동일 고유진동수 조건; 단위계단 및 정규화 이득의 응답 특성.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+      "blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e",
+      "anchor_id": "so2_zero_negative_damping",
+      "statement": "표준 2차 시스템에서 ωn>0, ζ=0이면 극점은 단순 순허수근 ±jωn이고 자유응답은 지속진동하는 임계 안정(marginal stability)이다. 이는 BIBO 안정성을 뜻하지 않으며 공진주파수의 유계 정현파 입력에는 출력이 비유계로 증가할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–1, §5–3, §7–2 p.413",
+      "scope": "지속진동과 무감쇠 공진, 응답속도·감쇠의 절충 확인; BIBO 정의 및 현장 보호 요건 전체는 추가 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+      "blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e",
+      "anchor_id": "so2_negative_damping_instability",
+      "statement": "표준 2차계에서 ζ<0이면 극점의 실수부가 양수가 되어 응답 진폭이 증가하고 발산하는 불안정 응답이 나타난다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§5–3 pp.164–175",
+      "scope": "표준 특성다항식의 근 공식으로 도출. 양의 고유진동수 및 해당 감쇠비 영역 전제.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+      "blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e",
+      "anchor_id": "so2_design_tradeoff",
+      "statement": "현장 설계에서는 오버슈트, 상승시간, 피크시간, 정착시간, 외란 응답, 구동기 한계 및 설비 보호 요구를 고려하여 응답속도와 안정성 사이의 절충으로 목표 감쇠비를 결정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–1, §5–3, §7–2 p.413",
+      "scope": "지속진동과 무감쇠 공진, 응답속도·감쇠의 절충 확인; BIBO 정의 및 현장 보호 요건 전체는 추가 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+      "blob": "a05dd6a030f200886701368e455545dff91a7b4f",
+      "anchor_id": "F1",
+      "statement": "표준 2차계의 전달함수는 G(s)=Kωn²/(s²+2ζωn s+ωn²)이다. ωn은 고유진동수, ζ는 감쇠비이며, s=jω를 대입하여 주파수응답을 해석한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–2 pp.410–413, Eqs.7–9–7–14; §5–3",
+      "scope": "표준 2차계의 공진과 감쇠진동 주파수 차이. 양의 주파수 공진 조건과 무감쇠 특이점 구분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+      "blob": "a05dd6a030f200886701368e455545dff91a7b4f",
+      "anchor_id": "F2",
+      "statement": "주파수비 r=ω/ωn에 대해 정규화 크기는 |G(jω)|/K = 1/sqrt((1-r²)²+(2ζr)²)로 표현된다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–2 Eq.7–9",
+      "scope": "정규화 식은 K>0일 때 그대로 성립; 일반 실수 이득이면 분모를 |K|로 표현해야 함. 수정 후보로 기록.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+      "blob": "a05dd6a030f200886701368e455545dff91a7b4f",
+      "anchor_id": "F3",
+      "statement": "0<ζ<1/√2이면 유한한 공진 피크가 ωr=ωn√(1−2ζ²)에서 나타난다. ζ=0이면 ωn에서 이상적인 특이점이 발생하며, ζ=1/√2이면 양의 주파수에서 공진 피크가 나타나지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–2 pp.410–413, Eqs.7–9–7–14; §5–3",
+      "scope": "표준 2차계의 공진과 감쇠진동 주파수 차이. 양의 주파수 공진 조건과 무감쇠 특이점 구분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+      "blob": "a05dd6a030f200886701368e455545dff91a7b4f",
+      "anchor_id": "F4",
+      "statement": "시간응답의 감쇠진동 각주파수 ωd=ωn√(1−ζ²)와 주파수응답의 공진 각주파수 ωr=ωn√(1−2ζ²)는 서로 다르다. 오버슈트 조건(0<ζ<1)과 공진 조건(0<ζ<1/√2)도 구분한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–2 pp.410–413, Eqs.7–9–7–14; §5–3",
+      "scope": "표준 2차계의 공진과 감쇠진동 주파수 차이. 양의 주파수 공진 조건과 무감쇠 특이점 구분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+      "blob": "a05dd6a030f200886701368e455545dff91a7b4f",
+      "anchor_id": "F5",
+      "statement": "공진은 진동 및 잡음 증폭, 제어루프 불안정, 센서와 기계구조물의 손상 위험과 관련되므로 감쇠비, 대역폭, 루프 조정 및 기계적 공진 회피를 함께 고려한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–2 pp.412–413; §7–7",
+      "scope": "공진 증폭과 대역폭 관련 원리 확인. 설비 손상 및 현장 보호 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "asymptotic_stability_open_lhp",
+      "statement": "연속시간 폐루프 시스템이 점근안정하려면 특성방정식의 모든 근이 열린 좌반평면에 존재해야 한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–6 pp.212–218",
+      "scope": "실계수 유한차수 특성다항식 및 원점근 별도 처리. 첫 열 부호 변화와 보조다항식, 계수 양수의 필요조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "first_column_sign_changes_rhp_count",
+      "statement": "Routh 배열 첫 열의 부호 변화 횟수는 중복도를 포함한 우반평면 근의 개수와 같다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–6 pp.212–218",
+      "scope": "실계수 유한차수 특성다항식 및 원점근 별도 처리. 첫 열 부호 변화와 보조다항식, 계수 양수의 필요조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "positive_coefficients_not_sufficient",
+      "statement": "최고차항 계수를 양수로 정규화하면 모든 계수가 양수인 것은 일반적으로 안정의 필요조건이다. 그러나 고차 다항식에서는 충분조건이 아니다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–6 pp.212–218",
+      "scope": "실계수 유한차수 특성다항식 및 원점근 별도 처리. 첫 열 부호 변화와 보조다항식, 계수 양수의 필요조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "routh_first_two_rows_layout",
+      "statement": "Routh 배열의 첫 행에는 a_n, a_(n−2), a_(n−4), ...를, 둘째 행에는 a_(n−1), a_(n−3), a_(n−5), ...를 배치한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–6 pp.212–218",
+      "scope": "실계수 유한차수 특성다항식 및 원점근 별도 처리. 첫 열 부호 변화와 보조다항식, 계수 양수의 필요조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "routh_recursive_row_calculation",
+      "statement": "셋째 행부터는 바로 위 두 행의 교차곱 구조를 일관된 부호 규약에 따라 적용하여 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–6 pp.212–218",
+      "scope": "실계수 유한차수 특성다항식 및 원점근 별도 처리. 첫 열 부호 변화와 보조다항식, 계수 양수의 필요조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "zero_first_column_epsilon_limit",
+      "statement": "어떤 행의 첫 원소만 0이고 행 전체가 0은 아니면 첫 원소를 작은 양수 ε로 대체한다. ε→0+ 극한에서 첫 열 원소의 부호를 판정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–6 pp.212–218; §7–2 p.417",
+      "scope": "Routh의 유한 다항식 조건과 경계·지연 문제의 관련 근거 확인. ε 특수 규칙, 허수축 중복근, Padé 및 현장 조건 전체 직접 확인 미완료.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "all_zero_row_auxiliary_polynomial",
+      "statement": "한 행의 모든 원소가 0이면 바로 위 행으로 보조다항식 A(s)를 구성한다. dA(s)/ds의 계수로 0행을 대체하여 계산을 계속한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–6 pp.212–218",
+      "scope": "실계수 유한차수 특성다항식 및 원점근 별도 처리. 첫 열 부호 변화와 보조다항식, 계수 양수의 필요조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "imaginary_axis_roots_stability_class",
+      "statement": "우반평면 근이 없고 허수축에 단순근만 존재하면 임계안정 가능성을 검토한다. 허수축의 중복극점은 불안정으로 판단한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–6 pp.212–218; §7–2 p.417",
+      "scope": "Routh의 유한 다항식 조건과 경계·지연 문제의 관련 근거 확인. ε 특수 규칙, 허수축 중복근, Padé 및 현장 조건 전체 직접 확인 미완료.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "gain_range_first_column_inequalities",
+      "statement": "특성다항식에 이득 K가 포함되면 Routh 배열 첫 열의 각 원소를 K의 식으로 나타낸다. 첫 열 원소가 동일한 부호를 유지하는 엄격 부등식의 교집합으로 점근안정 범위를 구한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§5–6 pp.212–218",
+      "scope": "첫 열 부호 조건의 교집합 및 복소평면 변수 평행이동으로 도출. 차수 고정 및 경계 별도 검사.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "gain_boundary_requires_verification",
+      "statement": "이득 K의 경계값에서는 허수축 근, 원점 근, 중복근 또는 차수 저하가 발생할 수 있다. 특성방정식 또는 보조다항식으로 경계의 유효성을 별도로 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–6 pp.212–218; §7–2 p.417",
+      "scope": "Routh의 유한 다항식 조건과 경계·지연 문제의 관련 근거 확인. ε 특수 규칙, 허수축 중복근, Padé 및 현장 조건 전체 직접 확인 미완료.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "relative_stability_axis_shift",
+      "statement": "모든 극점이 Re(s)<−α를 만족하는지 확인하려면 s=z−α를 대입한 P(z−α)에 대해 z 평면의 Routh 판별을 수행한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§5–6 pp.212–218",
+      "scope": "첫 열 부호 조건의 교집합 및 복소평면 변수 평행이동으로 도출. 차수 고정 및 경계 별도 검사.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "time_delay_requires_approximation_or_frequency_method",
+      "statement": "Routh–Hurwitz 판별은 유한차수 다항식에 적용한다. e^(−Ls)가 포함된 초월 특성방정식에는 직접 적용하지 않고 Padé 근사 또는 Nyquist 등 다른 방법을 이용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–6 pp.212–218; §7–2 p.417",
+      "scope": "Routh의 유한 다항식 조건과 경계·지연 문제의 관련 근거 확인. ε 특수 규칙, 허수축 중복근, Padé 및 현장 조건 전체 직접 확인 미완료.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "routh_does_not_return_exact_pole_locations",
+      "statement": "Routh 배열은 우반평면 근의 개수와 안정조건을 제공하지만 일반적으로 정확한 극점 위치, 감쇠비 및 안정여유를 직접 제공하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§5–6 pp.212–218",
+      "scope": "실계수 유한차수 특성다항식 및 원점근 별도 처리. 첫 열 부호 변화와 보조다항식, 계수 양수의 필요조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+      "blob": "f2fddc3d5782f31d9ad029843c4e0e54909e8fc4",
+      "anchor_id": "field_gain_selection_requires_margin",
+      "statement": "수학적으로 안정한 K 범위가 모두 현장에서 사용할 수 있는 범위인 것은 아니다. 안정 경계에서 여유를 두고 운전점, 지연, 잡음 및 포화의 영향을 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–6 pp.212–218; §7–2 p.417",
+      "scope": "Routh의 유한 다항식 조건과 경계·지연 문제의 관련 근거 확인. ε 특수 규칙, 허수축 중복근, Padé 및 현장 조건 전체 직접 확인 미완료.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "closed_loop_pole_gain_relationship",
+      "statement": "근궤적은 폐루프 특성방정식 1+KG(s)H(s)=0의 근이 이득 K에 따라 이동하는 경로이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "root_locus_definition",
+      "statement": "표준 양의 이득 근궤적은 K가 0에서 무한대로 변할 때 폐루프 극점이 복소평면에 그리는 궤적이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "root_locus_start_end_points",
+      "statement": "n개 가지는 개루프 극점에서 시작하고 m개 유한 개루프 영점과 n-m개 무한대 영점으로 끝난다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "real_axis_segment_rule",
+      "statement": "표준 양의 이득 근궤적에서 시험점 오른쪽의 실수 개루프 극점과 영점의 총수가 홀수인 실수축 구간이 근궤적에 속한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "asymptote_count_and_angles",
+      "statement": "점근선 수는 n-m이고 각도는 θ_a=(2q+1)180°/(n-m)이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "asymptote_centroid",
+      "statement": "점근선 중심은 σ_a=(Σp_i-Σz_i)/(n-m)로 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "breakaway_break_in_points",
+      "statement": "이탈점과 진입점 후보는 K(s)=−1/[G(s)H(s)]에 대해 dK(s)/ds=0을 풀어 구한 뒤 근궤적 조건에 맞는지 검증한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "departure_and_arrival_angles",
+      "statement": "복소극점의 출발각과 복소영점의 도착각은 대상 극점 또는 영점을 제외한 나머지 극점과 영점의 각도 기여를 이용하여 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "imaginary_axis_crossing",
+      "statement": "허수축 교차점과 임계 이득은 s=jω를 대입하거나 Routh 경계조건을 적용하여 구하고 안정 경계로 해석한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "gain_from_magnitude_condition",
+      "statement": "근궤적 위 설계점의 이득은 크기조건 K|G(s)H(s)|=1에서 K=1/|G(s)H(s)|로 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "angle_condition",
+      "statement": "표준 음의 피드백에서 양의 이득에 대한 근궤적은 각도조건 ∠G(s)H(s)=(2q+1)180°를 만족한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 pp.270–289, Eqs.6–2–6–6",
+      "scope": "양의 이득 음의 피드백, 실계수 유리함수, 통상 n≥m이며 점근선 공식은 n>m인 경우. 후보 이탈점 및 도착/출발 각도는 각도·이득조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "dominant_pole_design",
+      "statement": "목표 감쇠비와 정착시간을 이용하여 지배극을 정하고 비지배극의 영향을 확인한 뒤 이득 또는 보상기를 결정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–3 pp.164–175; §6–5–6–8 pp.308–342",
+      "scope": "우세극 근사 및 근궤적 보상 관련 근거 확인. 비지배극 영향과 실제 설비 제약은 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "transient_response_mapping",
+      "statement": "복소 우세극 s=-ζω_n±jω_n√(1-ζ²)는 감쇠비, 정착시간, 오버슈트와 연결된다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–3 pp.164–175; §6–5–6–8 pp.308–342",
+      "scope": "우세극 근사 및 근궤적 보상 관련 근거 확인. 비지배극 영향과 실제 설비 제약은 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218",
+      "anchor_id": "compensator_design_application",
+      "statement": "목표 극점이 기존 근궤적 위에 없으면 진상, 지상, 진상–지상 또는 PID 보상으로 근궤적을 변경하고 현장 적용 제약을 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–3 pp.164–175; §6–5–6–8 pp.308–342",
+      "scope": "우세극 근사 및 근궤적 보상 관련 근거 확인. 비지배극 영향과 실제 설비 제약은 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "open_loop_closed_loop_roles",
+      "statement": "음의 피드백에서 순방향 전달함수가 G(s), 피드백 전달함수가 H(s)이면 루프 전달함수는 L(s)=G(s)H(s), 기준입력에서 출력까지의 폐루프 전달함수는 G(s)/(1+G(s)H(s))이다. 단위 피드백 H(s)=1일 때에만 이를 L(s)/(1+L(s))로 쓸 수 있다. 위상여유와 이득여유는 L(s), 대역폭은 해당 폐루프 입출력 전달함수의 주파수응답에서 평가한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "log_frequency_and_decibel",
+      "statement": "Bode 크기선도는 로그 주파수축에서 진폭비를 20log10|L(jω)|로 표현한다. 전달함수의 곱은 dB 크기의 합과 위상의 합으로 나타낸다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "pole_zero_magnitude_slopes",
+      "statement": "1차 좌반평면 영점은 절점 이후 +20 dB/dec, 1차 좌반평면 극점은 -20 dB/dec를 추가하며 중복 차수만큼 기울기가 누적된다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "phase_contribution_nonminimum_phase",
+      "statement": "좌반평면 영점은 양의 위상, 좌반평면 극점은 음의 위상을 기여한다. 우반평면 영점은 대응하는 좌반평면 영점과 크기 특성이 같을 수 있으나 추가 위상지연을 발생시킨다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "positive_gain_shift",
+      "statement": "양의 상수 이득 K는 크기선도를 20log10K만큼 평행 이동시킨다. 위상선도 자체는 변하지 않지만 교차주파수와 안정여유는 달라질 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "gain_phase_crossover_frequencies",
+      "statement": "이득교차주파수 ω_gc는 |L(jω_gc)|=1을 만족하는 주파수이다. 위상교차주파수 ω_pc는 위상이 −(2k+1)180°에 도달하는 주파수이며 두 조건은 서로 다르다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "phase_margin_calculation",
+      "statement": "부호가 포함된 위상을 사용할 때 위상여유는 PM=180°+∠L(jω_gc)이며 이득교차주파수에서 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "gain_margin_calculation",
+      "statement": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 계산한다. dB로 나타내면 GM_dB=−20log10|L(jω_pc)|이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "multiple_or_missing_crossovers",
+      "statement": "0 dB 또는 −180° 교차가 없으면 해당 고전적 안정여유가 정의되지 않거나 무한대로 표현될 수 있다. 교차점이 여러 개이면 관련 교차점 전체와 폐루프 안정성을 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–7 pp.462–475; §7–10–13; Ch.10 Eqs.10–124–127",
+      "scope": "무교차 무한 여유 사례 및 S+T=1, 혼합 감도 설계 관련 근거 확인. 모든 교차 해석, 외란 입력 위치 및 현장 제약 전체는 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "closed_loop_bandwidth",
+      "statement": "저역통과형 폐루프 응답의 정확한 반전력 대역폭 ω_BW는 DC 크기가 유한하고 0이 아닐 때 |T(jω_BW)|=|T(0)|/√2가 되는 첫 주파수이다(−3.0103 dB).",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§7–7 pp.474–475, Fig.7–76",
+      "scope": "DC 기준 -3 dB 대역폭 정의를 정확한 반전력 비율로 환산. 저역통과형 및 첫 교차 전제.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "margin_transient_response_approximation",
+      "statement": "위상여유 증가와 감쇠 증가·오버슈트 감소, 대역폭 증가와 응답속도 향상 사이의 관계는 지배적 2차계와 유사한 조건에서 적용하는 근사적 설계 경향이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "delay_and_nonminimum_phase_limits",
+      "statement": "순수 시간지연 e^(−sτ)의 주파수응답은 크기 1, 위상 −ωτ rad이다. 시간지연과 우반평면 영점은 추가 위상지연을 발생시키고 달성 가능한 대역폭 및 안정여유를 제한한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §7–2 pp.403–417; §7–7 pp.462–475",
+      "scope": "음의 피드백과 통상 양의 정적 계수의 표준 인자, 교차점 정의, 위상 기준 및 지배 2차 근사. 다중 교차에서는 전체 Nyquist 안정조건 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "sensitivity_robustness_noise_tradeoff",
+      "statement": "감도함수 S(s)=1/(1+L(s))와 상보감도함수 T(s)=L(s)/(1+L(s))로 저주파 추종 및 외란 억제와 고주파 잡음 및 미모델 동특성 사이의 절충을 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–7 pp.462–475; §7–10–13; Ch.10 Eqs.10–124–127",
+      "scope": "무교차 무한 여유 사례 및 S+T=1, 혼합 감도 설계 관련 근거 확인. 모든 교차 해석, 외란 입력 위치 및 현장 제약 전체는 별도 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "blob": "9eb6a177cddae95e3fc63e1e1d988a72838707d8",
+      "anchor_id": "compensator_and_field_validation",
+      "statement": "진상, 지상 및 PID 보상은 목표 교차주파수, 위상여유, 저주파 이득 및 잡음 조건을 고려하여 설계한다. 적용 전 운전점, 시간지연, 포화, 변화율 제한, 불감대 및 모델오차를 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–7 pp.462–475; §7–10–13; Ch.10 Eqs.10–124–127",
+      "scope": "무교차 무한 여유 사례 및 S+T=1, 혼합 감도 설계 관련 근거 확인. 모든 교차 해석, 외란 입력 위치 및 현장 제약 전체는 별도 확인.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Grouped first-pass triage; formula extraction has occasional missing glyphs. Exact row scope and independent review still required. No canonical changes."
+}
