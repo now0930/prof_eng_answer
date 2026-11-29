@@ -2,6 +2,7 @@
 
 from datetime import datetime
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -77,6 +78,15 @@ def develop(args, ctx):
     validation.before()
     execute_tasks(ctx, executor, tasks, compiled, original_head, original_index)
     validation.after()
+
+    # Receipt for the separate reviewed publication stage.
+    (ctx.run_dir / "validation_receipt.json").write_text(
+        json.dumps({
+            "head": ctx.git("rev-parse", "HEAD").decode().strip(),
+            "patch_sha256": hashlib.sha256(ctx.git("diff", "HEAD", "--binary")).hexdigest(),
+            "pytest_exit": 0,
+        }, indent=2), encoding="utf-8",
+    )
 
     print("\n========================================")
     print("전체 계획 실행 및 pytest 검증 통과")
