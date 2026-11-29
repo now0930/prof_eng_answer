@@ -1,0 +1,571 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_16.json",
+  "applied_anchor_ids": [
+    "smart_positioner_diagnostic_scope",
+    "online_monitoring_offline_test_boundary",
+    "static_dynamic_signature_boundary",
+    "device_status_event_configuration_history",
+    "data_quality_time_sync_units",
+    "comparable_context_baseline",
+    "command_travel_error_signed",
+    "up_down_hysteresis_signature",
+    "actuator_pressure_open_close_band",
+    "process_force_confounding",
+    "supply_pressure_regulator_droop",
+    "ip_zero_span_drift_trend",
+    "relay_pilot_fill_vent_health",
+    "pneumatic_air_consumption_leakage",
+    "feedback_sensor_drift_noise_dropout",
+    "cycle_count_definition",
+    "accumulated_travel_direction_reversal",
+    "stroke_time_response_trend",
+    "endpoint_seat_contact_mechanical_stop",
+    "baseline_residual_context",
+    "percent_change_domain",
+    "rate_of_change_time_domain",
+    "threshold_persistence_deadband",
+    "multi_evidence_failure_isolation",
+    "diagnostic_confidence_data_quality",
+    "false_positive_negative_context",
+    "detection_confirmation_boundary",
+    "detect_verify_diagnose_priority_workflow",
+    "time_condition_predictive_maintenance_compare",
+    "maintenance_priority_consequence",
+    "hart_fieldbus_asset_integration",
+    "offline_test_process_risk",
+    "as_found_as_left_work_order_feedback",
+    "final_closed_loop_diagnostic_verification"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "diagnostic_signal_data_chain",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "vendor_variable_dictionary_verification",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "as_left_reference_signature",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "full_span_travel_error",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "pressure_band_friction_proxy",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "packing_stem_shaft_resistance_trend",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "trim_balance_seal_friction_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "degradation_trend_lead_time",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "topic1_topic3_topic11_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "topic13_topic15_topic16_boundary",
+      "reason": "RELATION_REVIEW"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json": "ea526d0336ec450e1b236893660690eaa2cb15c5",
+    "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json": "33092f8c8956830d3e3c096f1330490396f82eeb",
+    "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/model_answer.json": "5b7b6b9aa7e3db1528e3974e6f02f4d5932cea25",
+    "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/topic_importance.json": "54ae2a1c51badf3f866381277c8686d2c4bd8267"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "smart_positioner_diagnostic_scope",
+      "before": "Smart positioner 진단은 device data, valve signature, operating context, failure isolation과 maintenance feedback을 통합한다.",
+      "after": "스마트 포지셔너 진단은 기기 데이터, 밸브 시그니처, 운전 맥락, 고장 원인 분리 및 정비결과의 환류를 종합한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "online_monitoring_offline_test_boundary",
+      "before": "Online monitoring은 운전 중 trend를 관찰하고 offline diagnostic test는 계획된 stroke·signature 시험을 수행하므로 목적과 위험을 구분한다.",
+      "after": "온라인 감시는 운전 중 추세를 관찰하고 오프라인 진단시험은 계획된 행정시험 또는 시그니처 시험을 수행한다. 두 활동의 목적과 공정 위험을 구분한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "static_dynamic_signature_boundary",
+      "before": "Static valve signature와 dynamic operating signature는 excitation, sampling, process condition과 해석 목적이 다르다.",
+      "after": "정적 밸브 시그니처와 운전 중 동적 시그니처는 가진 방식, 샘플링, 공정조건 및 해석목적이 다르다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "device_status_event_configuration_history",
+      "before": "Device status, event log, alarm history와 configuration change history를 함께 검토한다.",
+      "after": "기기 상태, 이벤트 로그, 경보 이력 및 설정 변경 이력을 함께 검토한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "data_quality_time_sync_units",
+      "before": "Diagnostic data는 quality flag, timestamp synchronization, engineering unit와 sampling basis를 확인해야 한다.",
+      "after": "진단자료의 품질 플래그, 타임스탬프 동기화, 공학단위 및 샘플링 기준을 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "comparable_context_baseline",
+      "before": "Baseline 비교는 동일 valve, stroke direction, supply pressure, process ΔP, temperature와 test mode에서 수행한다.",
+      "after": "기준자료 비교는 같은 밸브, 행정방향, 공급압력, 공정차압, 온도 및 시험모드에서 수행한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "command_travel_error_signed",
+      "before": "Signed travel error는 ex=xcmd-xmeas로 정의하고 sign convention을 일관되게 유지한다.",
+      "after": "부호 있는 행정오차는 ex=xcmd−xmeas로 정의하고 일관된 부호 규약을 사용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "up_down_hysteresis_signature",
+      "before": "동일 command와 comparable condition에서 H(u)=|xup(u)-xdown(u)|로 upstroke·downstroke hysteresis를 계산한다.",
+      "after": "같은 명령과 비교 가능한 조건에서 H(u)=|xup(u)−xdown(u)|로 증가·감소 방향의 히스테리시스를 계산한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "actuator_pressure_open_close_band",
+      "before": "동일 position에서 opening·closing actuator pressure band를 ΔPsig(x)=|Popen(x)-Pclose(x)|로 비교할 수 있다.",
+      "after": "같은 밸브 위치에서 개방 및 폐쇄 시의 구동기 압력 차이를 ΔPsig(x)=|Popen(x)−Pclose(x)|로 비교할 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "process_force_confounding",
+      "before": "Process ΔP, flow direction, fluid temperature와 unbalanced force는 pressure signature와 travel response의 confounding factor이다.",
+      "after": "공정차압, 유동방향, 유체온도 및 불평형력은 압력 시그니처와 행정응답의 해석에 영향을 주는 교란요인이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "supply_pressure_regulator_droop",
+      "before": "Supply-pressure drop, regulator droop와 restriction은 actuator-pressure·stroke-time trend를 왜곡할 수 있다.",
+      "after": "공급압력 강하, 레귤레이터의 압력 저하(droop) 및 유로 제한은 구동기 압력과 행정시간 추세를 왜곡할 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "ip_zero_span_drift_trend",
+      "before": "I/P current-pressure response와 zero·span drift를 baseline과 비교하되 sensor·supply condition을 함께 확인한다.",
+      "after": "I/P 전류–압력 응답 및 영점·스팬 드리프트를 기준자료와 비교하고 센서와 공급조건도 함께 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "relay_pilot_fill_vent_health",
+      "before": "Relay, pilot stage와 fill·vent path 이상은 pressure response, asymmetry와 stroke-time trend로 진단한다.",
+      "after": "릴레이, 파일럿단 및 충전·배기 경로의 이상은 압력응답, 응답의 비대칭성 및 행정시간 추세를 이용하여 진단한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "pneumatic_air_consumption_leakage",
+      "before": "Air-consumption·pneumatic-leakage trend는 동일 supply와 command condition의 baseline 차이로 평가한다.",
+      "after": "공기 소비량과 공압 누설의 추세는 동일한 공급 및 명령 조건에서의 기준자료 차이로 평가한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "feedback_sensor_drift_noise_dropout",
+      "before": "Travel-feedback sensor의 drift, noise, dropout와 calibration error를 mechanical friction과 구분한다.",
+      "after": "행정 피드백센서의 드리프트, 잡음, 신호 소실 및 교정오차를 기계적 마찰과 구분한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "cycle_count_definition",
+      "before": "Cycle count는 full·partial cycle, direction reversal과 counting rule을 명시해야 한다.",
+      "after": "사이클 계수에는 전체·부분 사이클, 방향 반전 및 계수 규칙의 정의가 필요하다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "accumulated_travel_direction_reversal",
+      "before": "Accumulated travel은 TAT=Σ|xk-xk-1|로 계산할 수 있으며 sampling·normalization basis를 기록한다.",
+      "after": "누적 행정은 TAT=Σ|xk−xk-1|로 계산할 수 있으며 샘플링 및 정규화 기준을 기록한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "stroke_time_response_trend",
+      "before": "Stroke-time trend는 direction, command range, supply, process load와 exhaust path를 같은 조건에서 비교한다.",
+      "after": "행정시간 추세는 방향, 명령범위, 공급조건, 공정부하 및 배기경로가 비교 가능한 조건에서 비교한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "endpoint_seat_contact_mechanical_stop",
+      "before": "Seat contact, endpoint, overtravel와 mechanical stop 변화는 signature의 끝점 형상과 pressure response에 나타날 수 있다.",
+      "after": "시트 접촉, 끝점, 초과 행정 및 기계적 스토퍼의 변화는 시그니처 끝점의 형상과 압력응답에 나타날 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "baseline_residual_context",
+      "before": "Context-conditioned baseline residual은 rz=zcurrent-zbaseline(context)로 정의한다.",
+      "after": "운전 맥락을 반영한 기준자료와의 잔차는 rz=zcurrent−zbaseline(context)로 정의한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "percent_change_domain",
+      "before": "Percentage change는 100(zcurrent-zbaseline)/|zbaseline|이며 nonzero baseline에서만 사용한다.",
+      "after": "변화율(%)은 100(zcurrent−zbaseline)/|zbaseline|이며 기준값이 0이 아닌 경우에 사용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "rate_of_change_time_domain",
+      "before": "Rate of change는 (z2-z1)/(t2-t1)이며 t2>t1 domain과 consistent sampling window를 사용한다.",
+      "after": "시간에 따른 변화율은 (z2−z1)/(t2−t1)로 나타내며 t2>t1 및 일관된 샘플링 구간을 적용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "threshold_persistence_deadband",
+      "before": "Warning·alarm은 threshold뿐 아니라 persistence, reset logic와 alarm deadband를 함께 정의한다.",
+      "after": "경고 및 경보에는 임계값뿐 아니라 지속시간, 리셋 로직 및 경보 불감대를 함께 정의한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "multi_evidence_failure_isolation",
+      "before": "Root-cause isolation은 travel, pressure, supply, air usage, timing, status와 process context의 multi-evidence를 사용한다.",
+      "after": "근본원인 분리는 행정, 압력, 공급조건, 공기 사용량, 시간정보, 기기 상태 및 공정 맥락에 대한 복수 근거를 활용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "diagnostic_confidence_data_quality",
+      "before": "Diagnostic result에는 confidence, data-quality flag와 missing·invalid data 처리를 포함한다.",
+      "after": "진단결과에는 신뢰도, 데이터 품질 플래그 및 누락·무효 데이터의 처리방법을 포함한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "false_positive_negative_context",
+      "before": "False positive와 false negative를 줄이기 위해 operating context와 maintenance confirmation을 사용한다.",
+      "after": "오탐과 미탐을 줄이기 위해 운전 맥락과 정비 확인 결과를 활용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "detection_confirmation_boundary",
+      "before": "Anomaly detection은 이상 징후를 찾는 단계이고 physical inspection과 test는 root cause를 확인하는 단계이다.",
+      "after": "이상 탐지는 이상 징후를 발견하는 단계이며 물리적 검사와 시험은 근본원인을 확인하는 단계이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "detect_verify_diagnose_priority_workflow",
+      "before": "Maintenance workflow는 detect→verify→diagnose→prioritize→plan→repair→as-left 순서로 구성한다.",
+      "after": "정비 업무는 이상 탐지, 확인, 진단, 우선순위 결정, 계획, 수리 및 수리 후 상태 기록의 순서로 구성한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "time_condition_predictive_maintenance_compare",
+      "before": "Time-based, condition-based와 predictive maintenance를 trigger, data requirement, cost와 risk 측면에서 비교한다.",
+      "after": "시간기반, 상태기반 및 예지보전은 정비 실행의 기준, 데이터 요구, 비용 및 위험 측면에서 비교한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "maintenance_priority_consequence",
+      "before": "Maintenance priority는 diagnostic severity와 production, safety, quality, environmental consequence를 결합한다.",
+      "after": "정비 우선순위는 진단된 이상 심각도와 생산, 안전, 품질 및 환경상의 결과를 종합하여 결정한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "hart_fieldbus_asset_integration",
+      "before": "HART·Fieldbus·asset-management integration에서는 update rate, communication quality와 configuration governance를 확인한다.",
+      "after": "HART, 필드버스 및 자산관리시스템의 연계에서는 데이터 갱신율, 통신품질 및 설정관리 체계를 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "offline_test_process_risk",
+      "before": "Offline signature test는 process interruption, full-stroke risk, mechanical limit와 safety authorization을 검토한다.",
+      "after": "오프라인 시그니처 시험은 공정 중단, 전체 행정에 따른 위험, 기계적 한계 및 안전 승인 여부를 검토하여 수행한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "as_found_as_left_work_order_feedback",
+      "before": "Repair 전 as-found와 repair 후 as-left signature를 work-order result와 연결해 diagnostic rule을 검증한다.",
+      "after": "수리 전 상태(as-found)와 수리 후 상태(as-left)의 시그니처를 작업지시 결과와 연결하여 진단 규칙을 검증한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "final_closed_loop_diagnostic_verification",
+      "before": "Final verification은 baseline, trend, alarm, physical inspection, repair와 as-left result를 closed-loop로 교차 확인한다.",
+      "after": "최종 진단 검증에서는 기준자료, 추세, 경보, 물리적 검사, 수리 및 수리 후 상태를 연계하여 교차 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "smart_positioner_diagnostic_scope",
+      "before": "Smart positioner 진단은 device data, valve signature, operating context, failure isolation과 maintenance feedback을 통합한다.",
+      "after": "스마트 포지셔너 진단은 기기 데이터, 밸브 시그니처, 운전 맥락, 고장 원인 분리 및 정비결과의 환류를 종합한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "online_monitoring_offline_test_boundary",
+      "before": "Online monitoring은 운전 중 trend를 관찰하고 offline diagnostic test는 계획된 stroke·signature 시험을 수행하므로 목적과 위험을 구분한다.",
+      "after": "온라인 감시는 운전 중 추세를 관찰하고 오프라인 진단시험은 계획된 행정시험 또는 시그니처 시험을 수행한다. 두 활동의 목적과 공정 위험을 구분한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "static_dynamic_signature_boundary",
+      "before": "Static valve signature와 dynamic operating signature는 excitation, sampling, process condition과 해석 목적이 다르다.",
+      "after": "정적 밸브 시그니처와 운전 중 동적 시그니처는 가진 방식, 샘플링, 공정조건 및 해석목적이 다르다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "device_status_event_configuration_history",
+      "before": "Device status, event log, alarm history와 configuration change history를 함께 검토한다.",
+      "after": "기기 상태, 이벤트 로그, 경보 이력 및 설정 변경 이력을 함께 검토한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "data_quality_time_sync_units",
+      "before": "Diagnostic data는 quality flag, timestamp synchronization, engineering unit와 sampling basis를 확인해야 한다.",
+      "after": "진단자료의 품질 플래그, 타임스탬프 동기화, 공학단위 및 샘플링 기준을 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "comparable_context_baseline",
+      "before": "Baseline 비교는 동일 valve, stroke direction, supply pressure, process ΔP, temperature와 test mode에서 수행한다.",
+      "after": "기준자료 비교는 같은 밸브, 행정방향, 공급압력, 공정차압, 온도 및 시험모드에서 수행한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "command_travel_error_signed",
+      "before": "Signed travel error는 ex=xcmd-xmeas로 정의하고 sign convention을 일관되게 유지한다.",
+      "after": "부호 있는 행정오차는 ex=xcmd−xmeas로 정의하고 일관된 부호 규약을 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "up_down_hysteresis_signature",
+      "before": "동일 command와 comparable condition에서 H(u)=|xup(u)-xdown(u)|로 upstroke·downstroke hysteresis를 계산한다.",
+      "after": "같은 명령과 비교 가능한 조건에서 H(u)=|xup(u)−xdown(u)|로 증가·감소 방향의 히스테리시스를 계산한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "actuator_pressure_open_close_band",
+      "before": "동일 position에서 opening·closing actuator pressure band를 ΔPsig(x)=|Popen(x)-Pclose(x)|로 비교할 수 있다.",
+      "after": "같은 밸브 위치에서 개방 및 폐쇄 시의 구동기 압력 차이를 ΔPsig(x)=|Popen(x)−Pclose(x)|로 비교할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "process_force_confounding",
+      "before": "Process ΔP, flow direction, fluid temperature와 unbalanced force는 pressure signature와 travel response의 confounding factor이다.",
+      "after": "공정차압, 유동방향, 유체온도 및 불평형력은 압력 시그니처와 행정응답의 해석에 영향을 주는 교란요인이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "supply_pressure_regulator_droop",
+      "before": "Supply-pressure drop, regulator droop와 restriction은 actuator-pressure·stroke-time trend를 왜곡할 수 있다.",
+      "after": "공급압력 강하, 레귤레이터의 압력 저하(droop) 및 유로 제한은 구동기 압력과 행정시간 추세를 왜곡할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "ip_zero_span_drift_trend",
+      "before": "I/P current-pressure response와 zero·span drift를 baseline과 비교하되 sensor·supply condition을 함께 확인한다.",
+      "after": "I/P 전류–압력 응답 및 영점·스팬 드리프트를 기준자료와 비교하고 센서와 공급조건도 함께 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "relay_pilot_fill_vent_health",
+      "before": "Relay, pilot stage와 fill·vent path 이상은 pressure response, asymmetry와 stroke-time trend로 진단한다.",
+      "after": "릴레이, 파일럿단 및 충전·배기 경로의 이상은 압력응답, 응답의 비대칭성 및 행정시간 추세를 이용하여 진단한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "pneumatic_air_consumption_leakage",
+      "before": "Air-consumption·pneumatic-leakage trend는 동일 supply와 command condition의 baseline 차이로 평가한다.",
+      "after": "공기 소비량과 공압 누설의 추세는 동일한 공급 및 명령 조건에서의 기준자료 차이로 평가한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "feedback_sensor_drift_noise_dropout",
+      "before": "Travel-feedback sensor의 drift, noise, dropout와 calibration error를 mechanical friction과 구분한다.",
+      "after": "행정 피드백센서의 드리프트, 잡음, 신호 소실 및 교정오차를 기계적 마찰과 구분한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "cycle_count_definition",
+      "before": "Cycle count는 full·partial cycle, direction reversal과 counting rule을 명시해야 한다.",
+      "after": "사이클 계수에는 전체·부분 사이클, 방향 반전 및 계수 규칙의 정의가 필요하다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "accumulated_travel_direction_reversal",
+      "before": "Accumulated travel은 TAT=Σ|xk-xk-1|로 계산할 수 있으며 sampling·normalization basis를 기록한다.",
+      "after": "누적 행정은 TAT=Σ|xk−xk-1|로 계산할 수 있으며 샘플링 및 정규화 기준을 기록한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "stroke_time_response_trend",
+      "before": "Stroke-time trend는 direction, command range, supply, process load와 exhaust path를 같은 조건에서 비교한다.",
+      "after": "행정시간 추세는 방향, 명령범위, 공급조건, 공정부하 및 배기경로가 비교 가능한 조건에서 비교한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "endpoint_seat_contact_mechanical_stop",
+      "before": "Seat contact, endpoint, overtravel와 mechanical stop 변화는 signature의 끝점 형상과 pressure response에 나타날 수 있다.",
+      "after": "시트 접촉, 끝점, 초과 행정 및 기계적 스토퍼의 변화는 시그니처 끝점의 형상과 압력응답에 나타날 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "baseline_residual_context",
+      "before": "Context-conditioned baseline residual은 rz=zcurrent-zbaseline(context)로 정의한다.",
+      "after": "운전 맥락을 반영한 기준자료와의 잔차는 rz=zcurrent−zbaseline(context)로 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "percent_change_domain",
+      "before": "Percentage change는 100(zcurrent-zbaseline)/|zbaseline|이며 nonzero baseline에서만 사용한다.",
+      "after": "변화율(%)은 100(zcurrent−zbaseline)/|zbaseline|이며 기준값이 0이 아닌 경우에 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "rate_of_change_time_domain",
+      "before": "Rate of change는 (z2-z1)/(t2-t1)이며 t2>t1 domain과 consistent sampling window를 사용한다.",
+      "after": "시간에 따른 변화율은 (z2−z1)/(t2−t1)로 나타내며 t2>t1 및 일관된 샘플링 구간을 적용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "threshold_persistence_deadband",
+      "before": "Warning·alarm은 threshold뿐 아니라 persistence, reset logic와 alarm deadband를 함께 정의한다.",
+      "after": "경고 및 경보에는 임계값뿐 아니라 지속시간, 리셋 로직 및 경보 불감대를 함께 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "multi_evidence_failure_isolation",
+      "before": "Root-cause isolation은 travel, pressure, supply, air usage, timing, status와 process context의 multi-evidence를 사용한다.",
+      "after": "근본원인 분리는 행정, 압력, 공급조건, 공기 사용량, 시간정보, 기기 상태 및 공정 맥락에 대한 복수 근거를 활용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "diagnostic_confidence_data_quality",
+      "before": "Diagnostic result에는 confidence, data-quality flag와 missing·invalid data 처리를 포함한다.",
+      "after": "진단결과에는 신뢰도, 데이터 품질 플래그 및 누락·무효 데이터의 처리방법을 포함한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "false_positive_negative_context",
+      "before": "False positive와 false negative를 줄이기 위해 operating context와 maintenance confirmation을 사용한다.",
+      "after": "오탐과 미탐을 줄이기 위해 운전 맥락과 정비 확인 결과를 활용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "detection_confirmation_boundary",
+      "before": "Anomaly detection은 이상 징후를 찾는 단계이고 physical inspection과 test는 root cause를 확인하는 단계이다.",
+      "after": "이상 탐지는 이상 징후를 발견하는 단계이며 물리적 검사와 시험은 근본원인을 확인하는 단계이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "detect_verify_diagnose_priority_workflow",
+      "before": "Maintenance workflow는 detect→verify→diagnose→prioritize→plan→repair→as-left 순서로 구성한다.",
+      "after": "정비 업무는 이상 탐지, 확인, 진단, 우선순위 결정, 계획, 수리 및 수리 후 상태 기록의 순서로 구성한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "time_condition_predictive_maintenance_compare",
+      "before": "Time-based, condition-based와 predictive maintenance를 trigger, data requirement, cost와 risk 측면에서 비교한다.",
+      "after": "시간기반, 상태기반 및 예지보전은 정비 실행의 기준, 데이터 요구, 비용 및 위험 측면에서 비교한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "maintenance_priority_consequence",
+      "before": "Maintenance priority는 diagnostic severity와 production, safety, quality, environmental consequence를 결합한다.",
+      "after": "정비 우선순위는 진단된 이상 심각도와 생산, 안전, 품질 및 환경상의 결과를 종합하여 결정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "hart_fieldbus_asset_integration",
+      "before": "HART·Fieldbus·asset-management integration에서는 update rate, communication quality와 configuration governance를 확인한다.",
+      "after": "HART, 필드버스 및 자산관리시스템의 연계에서는 데이터 갱신율, 통신품질 및 설정관리 체계를 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "offline_test_process_risk",
+      "before": "Offline signature test는 process interruption, full-stroke risk, mechanical limit와 safety authorization을 검토한다.",
+      "after": "오프라인 시그니처 시험은 공정 중단, 전체 행정에 따른 위험, 기계적 한계 및 안전 승인 여부를 검토하여 수행한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "as_found_as_left_work_order_feedback",
+      "before": "Repair 전 as-found와 repair 후 as-left signature를 work-order result와 연결해 diagnostic rule을 검증한다.",
+      "after": "수리 전 상태(as-found)와 수리 후 상태(as-left)의 시그니처를 작업지시 결과와 연결하여 진단 규칙을 검증한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+      "anchor_id": "final_closed_loop_diagnostic_verification",
+      "before": "Final verification은 baseline, trend, alarm, physical inspection, repair와 as-left result를 closed-loop로 교차 확인한다.",
+      "after": "최종 진단 검증에서는 기준자료, 추세, 경보, 물리적 검사, 수리 및 수리 후 상태를 연계하여 교차 확인한다.",
+      "occurrences": 1
+    }
+  ]
+}

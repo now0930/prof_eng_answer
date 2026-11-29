@@ -1,0 +1,570 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_valve_selection_process_pressure_temperature_flow_media_lifecycle",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_18.json",
+  "applied_anchor_ids": [
+    "process_design_basis_traceability",
+    "tag_service_boundary",
+    "stakeholder_requirement_integration",
+    "requirement_classification_mandatory_preferred",
+    "operating_case_matrix",
+    "minimum_normal_maximum_cases",
+    "pressure_reference_consistency",
+    "temperature_envelope_and_thermal_transient",
+    "solids_fouling_corrosion_contaminant",
+    "control_objective_and_loop_dynamics",
+    "shutoff_leakage_fail_action",
+    "response_time_and_availability_requirement",
+    "selection_matrix_tradeoff",
+    "uncertainty_margin_and_double_margin",
+    "valve_body_flow_path_selection",
+    "trim_characteristic_and_flow_direction",
+    "pressure_temperature_rating_and_class",
+    "fail_action_spring_and_stored_energy",
+    "positioner_solenoid_booster_accessory_package",
+    "installation_orientation_piping_load_accessibility",
+    "requisition_scope_and_guarantees",
+    "vendor_bid_technical_comparison",
+    "deviation_exception_risk_register",
+    "vendor_sizing_assumption_validation",
+    "document_and_configuration_control",
+    "inspection_test_plan_and_hold_points",
+    "fat_functional_performance_acceptance",
+    "sat_loop_stroke_response_leakage",
+    "reliability_availability_maintainability",
+    "spare_parts_interchangeability_obsolescence",
+    "lifecycle_cost_energy_downtime"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "selection_process_ownership",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "governing_document_hierarchy",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "startup_shutdown_upset_cleaning_cases",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "flow_basis_and_uncertainty",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "fluid_phase_composition_properties",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "rangeability_turndown_travel_distribution",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "safety_environmental_regulatory_requirements",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "specialist_calculation_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "liquid_gas_sizing_cross_check",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "authority_installed_characteristic_cross_check",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "cavitation_flashing_noise_velocity_cross_check",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "severe_service_and_material_cross_check",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "final_element_sis_esd_cross_check",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "material_compatibility_and_corrosion",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "seat_packing_gasket_emissions",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "actuator_thrust_torque_supply_minimum",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "datasheet_completeness_and_units",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "material_certification_nde_traceability",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "commissioning_installed_performance_verification",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "as_built_baseline_and_handover",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "field_feedback_moc_revalidation",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json": "0bbe7b7bf6c9bcdad79ac5673c1b8c7f9ecb9952",
+    "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json": "eb6e5325b1b4f5e6989a80ac7d0b0cc5d8d6b573",
+    "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/model_answer.json": "ca33586832e5d8a11b7a37809606d89e96d93c63",
+    "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/topic_importance.json": "4e917a7ca3a04d69d6d255fba2072dcb36cbe394"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "process_design_basis_traceability",
+      "before": "각 선정 입력과 결과는 원 요구 문서, 계산서, datasheet 항목, vendor 응답, 시험 기준 및 최종 승인 근거까지 양방향으로 추적할 수 있어야 한다.",
+      "after": "각 선정 입력과 결과는 원 요구문서, 계산서, 데이터시트 항목, 제조사 응답, 시험기준 및 최종 승인 근거까지 양방향으로 추적할 수 있어야 한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "tag_service_boundary",
+      "before": "밸브 tag별 service boundary는 upstream·downstream equipment, bypass, isolation, recirculation, control-loop 역할 및 정상·비정상 유로를 포함하여 정의한다.",
+      "after": "밸브 태그별 사용범위는 상류·하류 설비, 바이패스, 격리, 재순환, 제어루프 역할 및 정상·비정상 유로를 포함하여 정의한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "stakeholder_requirement_integration",
+      "before": "Process, piping, instrument, mechanical, safety, operation, maintenance 및 procurement 요구를 동일한 requirement register에서 통합하고 담당자와 승인 상태를 지정한다.",
+      "after": "공정, 배관, 계장, 기계, 안전, 운전, 정비 및 구매 요구를 동일한 요구사항 등록부에서 통합하고 담당자와 승인 상태를 지정한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "requirement_classification_mandatory_preferred",
+      "before": "요구조건은 mandatory, preferred, optional 및 information으로 분류하여 필수 불충족과 최적화 대상의 우선순위를 구분한다.",
+      "after": "요구조건을 필수, 선호, 선택 및 정보 항목으로 구분하여 필수조건 미충족과 최적화 대상의 우선순위를 구분한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "operating_case_matrix",
+      "before": "운전조건은 case별로 유량, upstream·downstream pressure, temperature, phase, composition, property source, 지속시간 및 발생빈도를 행렬로 관리한다.",
+      "after": "운전조건별 유량, 상류·하류 압력, 온도, 상 상태, 조성, 물성자료 출처, 지속시간 및 발생빈도를 행렬로 관리한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "minimum_normal_maximum_cases",
+      "before": "Minimum, normal 및 maximum case는 단일 유량 열이 아니라 각 case의 동시 pressure drop, fluid property, required travel 및 control objective와 함께 평가한다.",
+      "after": "최소·정상·최대 운전조건은 유량뿐 아니라 해당 조건에서 동시에 성립하는 차압, 유체 물성, 요구 행정 및 제어목적을 함께 평가한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "pressure_reference_consistency",
+      "before": "압력은 absolute 또는 gauge 기준, upstream·downstream 위치, static head 및 line-loss 포함 여부를 명시하여 sizing과 pressure-rating 입력을 혼동하지 않는다.",
+      "after": "압력은 절대압 또는 게이지압 기준, 상류·하류 위치, 정수두 및 배관손실 포함 여부를 명시한다. 용량 산정용 입력과 압력 정격용 입력을 구분한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "temperature_envelope_and_thermal_transient",
+      "before": "온도 선정 범위는 정상 온도뿐 아니라 startup 열충격, cooldown, heat soak, ambient extreme 및 tracing·insulation 영향을 포함한다.",
+      "after": "온도 선정범위는 정상온도뿐 아니라 기동 열충격, 냉각, 열 침투, 극한 주위온도 및 열선·단열의 영향을 포함한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "solids_fouling_corrosion_contaminant",
+      "before": "입자 크기·형상·농도, fouling·polymerization 경향, corrosive species, moisture, contaminants 및 cleaning medium은 geometry와 material 선정 입력으로 관리한다.",
+      "after": "입자 크기·형상·농도, 오염·퇴적과 중합 경향, 부식성 물질, 수분, 오염물질 및 세정유체는 밸브 형상과 재료 선정의 입력으로 관리한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "control_objective_and_loop_dynamics",
+      "before": "선정은 유량 통과만 확인하지 않고 pressure·flow·level·temperature 등 control objective, process gain, dead time, disturbance 및 required response를 반영한다.",
+      "after": "선정 시 유량 통과 능력뿐 아니라 압력, 유량, 레벨, 온도 등 제어목적과 공정이득, 불감시간, 외란 및 요구 응답특성을 반영한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "shutoff_leakage_fail_action",
+      "before": "Shutoff differential pressure, required leakage, isolation objective, flow direction, fail action 및 loss-of-air·power·signal 상태를 하나의 기능 요구로 정의한다.",
+      "after": "차단 차압, 요구 누설량, 격리 목적, 유동방향, 고장 시 동작 및 공기·전원·신호 상실 상태를 기능 요구사항으로 정의한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "response_time_and_availability_requirement",
+      "before": "Stroke·trip·settling response, allowable downtime, required availability, repair-time target 및 bypass 허용조건을 명시하여 actuator와 maintenance 전략에 반영한다.",
+      "after": "행정시간, 트립시간, 정착응답, 허용 정지시간, 요구 가용도, 수리시간 목표 및 바이패스 허용조건을 명시하여 구동기와 유지보수 전략에 반영한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "selection_matrix_tradeoff",
+      "before": "후보안은 capacity, controllability, damage risk, safety, emissions, maintainability, delivery, cost 및 evidence quality를 공통 척도로 비교하며 필수조건 미충족안은 가중점수로 보상하지 않는다.",
+      "after": "후보안의 용량, 제어성, 손상 위험, 안전, 배출, 정비성, 납기, 비용 및 근거 품질을 공통 척도로 비교한다. 필수조건을 충족하지 못한 후보는 가중점수로 보상하지 않는다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "uncertainty_margin_and_double_margin",
+      "before": "Process uncertainty, calculation uncertainty, manufacturer tolerance 및 project contingency를 분리하여 기록하고 동일 위험에 margin을 중복 적용하지 않는다.",
+      "after": "공정 불확실성, 계산 불확실성, 제조사 공차 및 프로젝트 여유를 구분하여 기록하고 동일한 위험에 여유를 중복 적용하지 않는다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "valve_body_flow_path_selection",
+      "before": "Globe, angle, ball, butterfly 및 specialty body는 capacity뿐 아니라 pressure recovery, solids passage, erosion path, leakage, piping layout, weight 및 maintenance access로 선정한다.",
+      "after": "글로브, 앵글, 볼, 버터플라이 및 특수형 몸체는 용량뿐 아니라 압력회복, 고형물 통과성, 침식경로, 누설, 배관 배치, 중량 및 정비 접근성으로 선정한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "trim_characteristic_and_flow_direction",
+      "before": "Trim type, port geometry, characteristic, flow-to-open·flow-to-close 방향 및 staged pressure reduction은 control objective와 force·damage·stability 결과를 함께 만족해야 한다.",
+      "after": "트림 형식, 포트 형상, 유량특성, 유동 개방·폐쇄 방향 및 다단 감압은 제어목적과 힘·손상·안정성 평가 결과를 함께 만족해야 한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "pressure_temperature_rating_and_class",
+      "before": "ASME B16.34-2025는 적용 범위에 해당하는 신규 flanged, threaded, welding-end 및 wafer/flangeless valve construction에 대해 pressure-temperature ratings, materials, dimensions, examination, testing 및 marking을 규정한다. 선정 시 이 표준이 적용되는 valve scope와 해당 material/rating 조건을 확인하되, 이 조항을 flange·배관 전체의 보편적인 rating 표준으로 확대하지 않는다.",
+      "after": "ASME B16.34-2025는 적용범위에 해당하는 신규 플랜지식, 나사식, 용접단 및 웨이퍼·플랜지 없는 밸브의 압력·온도 정격, 재료, 치수, 검사, 시험 및 표시를 규정한다. 밸브 적용범위와 재료·정격 조건을 확인하며 이를 플랜지와 배관 전체의 보편 정격 표준으로 확대하지 않는다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "fail_action_spring_and_stored_energy",
+      "before": "Fail-open·fail-close·fail-in-place 결정은 hazard basis와 일치해야 하며 spring, accumulator, air reservoir 또는 electrical stored energy의 실제 usable capacity를 검증한다.",
+      "after": "Fail-open, fail-close 또는 fail-in-place의 결정은 위험 분석 근거와 일치해야 한다. 스프링, 어큐뮬레이터, 공기 저장조 또는 전기 저장에너지의 실제 사용 가능 용량을 검증한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "positioner_solenoid_booster_accessory_package",
+      "before": "Positioner, I/P, solenoid, volume booster, quick exhaust, filter regulator, limit switch 및 feedback device는 response, capacity, diagnostics, hazardous area 및 failure interaction으로 package 선정한다.",
+      "after": "포지셔너, I/P 변환기, 솔레노이드, 볼륨 부스터, 급속배기밸브, 필터 레귤레이터, 리미트 스위치 및 피드백 장치는 응답, 용량, 진단, 위험장소 및 고장 상호작용을 고려하여 조합으로 선정한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "installation_orientation_piping_load_accessibility",
+      "before": "선정은 orientation, actuator envelope, support, piping load, vibration, drain·vent, insulation, heat tracing, platform access, removal path 및 lifting 조건까지 포함한다.",
+      "after": "설치방향, 구동기 설치공간, 지지, 배관하중, 진동, 배수·벤트, 단열, 열선, 작업발판 접근성, 탈거 경로 및 인양 조건까지 고려하여 선정한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "requisition_scope_and_guarantees",
+      "before": "Requisition은 supply boundary, applicable codes, inspection, test, certification, guaranteed performance, spare parts, documentation, delivery 및 warranty를 명확히 정의한다.",
+      "after": "구매요청서는 공급 범위, 적용 규격, 검사, 시험, 인증, 보증성능, 예비품, 문서, 납기 및 보증을 명확하게 정의한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "vendor_bid_technical_comparison",
+      "before": "Vendor bid는 동일 datasheet revision과 case basis로 비교하고 sizing, materials, actuator, accessories, testing, documents, delivery 및 lifecycle support 차이를 tabulation한다.",
+      "after": "제조사 기술견적은 동일한 데이터시트 개정본과 운전조건 기준으로 비교하고 용량 산정, 재료, 구동기, 부속기기, 시험, 문서, 납기 및 수명주기 지원의 차이를 표로 정리한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "deviation_exception_risk_register",
+      "before": "Vendor deviation과 exception은 요구 ID, 기술 영향, risk, compensating measure, owner, due date 및 승인 상태를 deviation register로 관리한다.",
+      "after": "제조사 이탈사항과 예외는 요구 ID, 기술적 영향, 위험, 보완대책, 담당자, 기한 및 승인 상태를 이탈사항 등록부에서 관리한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "vendor_sizing_assumption_validation",
+      "before": "Vendor 계산과 selection software 결과는 입력 case, units, proprietary coefficient, correction, warning, trim option 및 guarantee basis를 독립 검토한다.",
+      "after": "제조사 계산 및 선정 소프트웨어 결과는 입력 운전조건, 단위, 독자 계수, 보정, 경고, 트림 선택사항 및 보증 기준을 독립적으로 검토한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "document_and_configuration_control",
+      "before": "구매 이후 datasheet, drawing, calculation, material list, firmware, accessory model 및 setpoint 변경은 approved configuration과 revision history로 통제한다.",
+      "after": "구매 이후 데이터시트, 도면, 계산서, 재료 목록, 펌웨어, 부속기기 모델 및 설정값 변경은 승인된 형상과 개정 이력으로 통제한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "inspection_test_plan_and_hold_points",
+      "before": "Inspection and Test Plan은 material receipt, machining, assembly, pressure test, leakage, functional test, painting, packing 및 shipment 단계의 witness·hold·review point를 정의한다.",
+      "after": "검사·시험계획(ITP)은 재료 입고, 가공, 조립, 압력시험, 누설시험, 기능시험, 도장, 포장 및 출하 단계의 입회·정지·검토 지점을 정의한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "fat_functional_performance_acceptance",
+      "before": "FAT는 pressure boundary, seat leakage, stroke, fail action, position indication, accessory logic, response, calibration 및 document completeness를 사전 합의한 acceptance criterion으로 판정한다.",
+      "after": "공장 인수시험(FAT)은 압력경계, 시트 누설, 행정, 고장 시 동작, 위치지시, 부속기기 로직, 응답, 교정 및 문서 완전성을 사전에 합의한 기준으로 판정한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "sat_loop_stroke_response_leakage",
+      "before": "SAT와 loop check는 실제 wiring·air supply·logic·interlock 조건에서 command, feedback, stroke, response, fail action 및 필요 시 installed leakage를 검증한다.",
+      "after": "현장 인수시험(SAT)과 루프시험은 실제 배선, 공기 공급, 로직 및 인터록 조건에서 명령, 피드백, 행정, 응답, 고장 시 동작 및 필요 시 설치 누설을 검증한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "reliability_availability_maintainability",
+      "before": "Reliability와 availability는 failure mode, duty cycle, environment, MTBF·MTTR assumption, online repair 가능성, bypass 및 maintenance access를 근거로 평가한다.",
+      "after": "신뢰도와 가용도는 고장 형태, 운전주기, 환경, MTBF·MTTR 가정, 운전 중 수리 가능성, 바이패스 및 정비 접근성을 근거로 평가한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "spare_parts_interchangeability_obsolescence",
+      "before": "Recommended spares는 criticality, installed population, lead time, interchangeability, storage life, repair capability 및 obsolescence risk를 기준으로 정한다.",
+      "after": "권장 예비품은 중요도, 설치 수량, 조달기간, 호환성, 보관수명, 수리능력 및 단종 위험에 따라 선정한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "lifecycle_cost_energy_downtime",
+      "before": "Lifecycle evaluation은 purchase price뿐 아니라 pressure-loss energy, maintenance labor, consumables, turnaround, failure downtime, production loss, service life 및 disposal cost를 포함한다.",
+      "after": "수명주기 평가에는 구매가격뿐 아니라 압력손실에 따른 에너지, 정비 인력, 소모품, 정기 보수, 고장 정지시간, 생산손실, 사용수명 및 폐기비용을 포함한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "process_design_basis_traceability",
+      "before": "각 선정 입력과 결과는 원 요구 문서, 계산서, datasheet 항목, vendor 응답, 시험 기준 및 최종 승인 근거까지 양방향으로 추적할 수 있어야 한다.",
+      "after": "각 선정 입력과 결과는 원 요구문서, 계산서, 데이터시트 항목, 제조사 응답, 시험기준 및 최종 승인 근거까지 양방향으로 추적할 수 있어야 한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "tag_service_boundary",
+      "before": "밸브 tag별 service boundary는 upstream·downstream equipment, bypass, isolation, recirculation, control-loop 역할 및 정상·비정상 유로를 포함하여 정의한다.",
+      "after": "밸브 태그별 사용범위는 상류·하류 설비, 바이패스, 격리, 재순환, 제어루프 역할 및 정상·비정상 유로를 포함하여 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "stakeholder_requirement_integration",
+      "before": "Process, piping, instrument, mechanical, safety, operation, maintenance 및 procurement 요구를 동일한 requirement register에서 통합하고 담당자와 승인 상태를 지정한다.",
+      "after": "공정, 배관, 계장, 기계, 안전, 운전, 정비 및 구매 요구를 동일한 요구사항 등록부에서 통합하고 담당자와 승인 상태를 지정한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "requirement_classification_mandatory_preferred",
+      "before": "요구조건은 mandatory, preferred, optional 및 information으로 분류하여 필수 불충족과 최적화 대상의 우선순위를 구분한다.",
+      "after": "요구조건을 필수, 선호, 선택 및 정보 항목으로 구분하여 필수조건 미충족과 최적화 대상의 우선순위를 구분한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "operating_case_matrix",
+      "before": "운전조건은 case별로 유량, upstream·downstream pressure, temperature, phase, composition, property source, 지속시간 및 발생빈도를 행렬로 관리한다.",
+      "after": "운전조건별 유량, 상류·하류 압력, 온도, 상 상태, 조성, 물성자료 출처, 지속시간 및 발생빈도를 행렬로 관리한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "minimum_normal_maximum_cases",
+      "before": "Minimum, normal 및 maximum case는 단일 유량 열이 아니라 각 case의 동시 pressure drop, fluid property, required travel 및 control objective와 함께 평가한다.",
+      "after": "최소·정상·최대 운전조건은 유량뿐 아니라 해당 조건에서 동시에 성립하는 차압, 유체 물성, 요구 행정 및 제어목적을 함께 평가한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "pressure_reference_consistency",
+      "before": "압력은 absolute 또는 gauge 기준, upstream·downstream 위치, static head 및 line-loss 포함 여부를 명시하여 sizing과 pressure-rating 입력을 혼동하지 않는다.",
+      "after": "압력은 절대압 또는 게이지압 기준, 상류·하류 위치, 정수두 및 배관손실 포함 여부를 명시한다. 용량 산정용 입력과 압력 정격용 입력을 구분한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "temperature_envelope_and_thermal_transient",
+      "before": "온도 선정 범위는 정상 온도뿐 아니라 startup 열충격, cooldown, heat soak, ambient extreme 및 tracing·insulation 영향을 포함한다.",
+      "after": "온도 선정범위는 정상온도뿐 아니라 기동 열충격, 냉각, 열 침투, 극한 주위온도 및 열선·단열의 영향을 포함한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "solids_fouling_corrosion_contaminant",
+      "before": "입자 크기·형상·농도, fouling·polymerization 경향, corrosive species, moisture, contaminants 및 cleaning medium은 geometry와 material 선정 입력으로 관리한다.",
+      "after": "입자 크기·형상·농도, 오염·퇴적과 중합 경향, 부식성 물질, 수분, 오염물질 및 세정유체는 밸브 형상과 재료 선정의 입력으로 관리한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "control_objective_and_loop_dynamics",
+      "before": "선정은 유량 통과만 확인하지 않고 pressure·flow·level·temperature 등 control objective, process gain, dead time, disturbance 및 required response를 반영한다.",
+      "after": "선정 시 유량 통과 능력뿐 아니라 압력, 유량, 레벨, 온도 등 제어목적과 공정이득, 불감시간, 외란 및 요구 응답특성을 반영한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "shutoff_leakage_fail_action",
+      "before": "Shutoff differential pressure, required leakage, isolation objective, flow direction, fail action 및 loss-of-air·power·signal 상태를 하나의 기능 요구로 정의한다.",
+      "after": "차단 차압, 요구 누설량, 격리 목적, 유동방향, 고장 시 동작 및 공기·전원·신호 상실 상태를 기능 요구사항으로 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "response_time_and_availability_requirement",
+      "before": "Stroke·trip·settling response, allowable downtime, required availability, repair-time target 및 bypass 허용조건을 명시하여 actuator와 maintenance 전략에 반영한다.",
+      "after": "행정시간, 트립시간, 정착응답, 허용 정지시간, 요구 가용도, 수리시간 목표 및 바이패스 허용조건을 명시하여 구동기와 유지보수 전략에 반영한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "selection_matrix_tradeoff",
+      "before": "후보안은 capacity, controllability, damage risk, safety, emissions, maintainability, delivery, cost 및 evidence quality를 공통 척도로 비교하며 필수조건 미충족안은 가중점수로 보상하지 않는다.",
+      "after": "후보안의 용량, 제어성, 손상 위험, 안전, 배출, 정비성, 납기, 비용 및 근거 품질을 공통 척도로 비교한다. 필수조건을 충족하지 못한 후보는 가중점수로 보상하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "uncertainty_margin_and_double_margin",
+      "before": "Process uncertainty, calculation uncertainty, manufacturer tolerance 및 project contingency를 분리하여 기록하고 동일 위험에 margin을 중복 적용하지 않는다.",
+      "after": "공정 불확실성, 계산 불확실성, 제조사 공차 및 프로젝트 여유를 구분하여 기록하고 동일한 위험에 여유를 중복 적용하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "valve_body_flow_path_selection",
+      "before": "Globe, angle, ball, butterfly 및 specialty body는 capacity뿐 아니라 pressure recovery, solids passage, erosion path, leakage, piping layout, weight 및 maintenance access로 선정한다.",
+      "after": "글로브, 앵글, 볼, 버터플라이 및 특수형 몸체는 용량뿐 아니라 압력회복, 고형물 통과성, 침식경로, 누설, 배관 배치, 중량 및 정비 접근성으로 선정한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "trim_characteristic_and_flow_direction",
+      "before": "Trim type, port geometry, characteristic, flow-to-open·flow-to-close 방향 및 staged pressure reduction은 control objective와 force·damage·stability 결과를 함께 만족해야 한다.",
+      "after": "트림 형식, 포트 형상, 유량특성, 유동 개방·폐쇄 방향 및 다단 감압은 제어목적과 힘·손상·안정성 평가 결과를 함께 만족해야 한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "pressure_temperature_rating_and_class",
+      "before": "ASME B16.34-2025는 적용 범위에 해당하는 신규 flanged, threaded, welding-end 및 wafer/flangeless valve construction에 대해 pressure-temperature ratings, materials, dimensions, examination, testing 및 marking을 규정한다. 선정 시 이 표준이 적용되는 valve scope와 해당 material/rating 조건을 확인하되, 이 조항을 flange·배관 전체의 보편적인 rating 표준으로 확대하지 않는다.",
+      "after": "ASME B16.34-2025는 적용범위에 해당하는 신규 플랜지식, 나사식, 용접단 및 웨이퍼·플랜지 없는 밸브의 압력·온도 정격, 재료, 치수, 검사, 시험 및 표시를 규정한다. 밸브 적용범위와 재료·정격 조건을 확인하며 이를 플랜지와 배관 전체의 보편 정격 표준으로 확대하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "fail_action_spring_and_stored_energy",
+      "before": "Fail-open·fail-close·fail-in-place 결정은 hazard basis와 일치해야 하며 spring, accumulator, air reservoir 또는 electrical stored energy의 실제 usable capacity를 검증한다.",
+      "after": "Fail-open, fail-close 또는 fail-in-place의 결정은 위험 분석 근거와 일치해야 한다. 스프링, 어큐뮬레이터, 공기 저장조 또는 전기 저장에너지의 실제 사용 가능 용량을 검증한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "positioner_solenoid_booster_accessory_package",
+      "before": "Positioner, I/P, solenoid, volume booster, quick exhaust, filter regulator, limit switch 및 feedback device는 response, capacity, diagnostics, hazardous area 및 failure interaction으로 package 선정한다.",
+      "after": "포지셔너, I/P 변환기, 솔레노이드, 볼륨 부스터, 급속배기밸브, 필터 레귤레이터, 리미트 스위치 및 피드백 장치는 응답, 용량, 진단, 위험장소 및 고장 상호작용을 고려하여 조합으로 선정한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "installation_orientation_piping_load_accessibility",
+      "before": "선정은 orientation, actuator envelope, support, piping load, vibration, drain·vent, insulation, heat tracing, platform access, removal path 및 lifting 조건까지 포함한다.",
+      "after": "설치방향, 구동기 설치공간, 지지, 배관하중, 진동, 배수·벤트, 단열, 열선, 작업발판 접근성, 탈거 경로 및 인양 조건까지 고려하여 선정한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "requisition_scope_and_guarantees",
+      "before": "Requisition은 supply boundary, applicable codes, inspection, test, certification, guaranteed performance, spare parts, documentation, delivery 및 warranty를 명확히 정의한다.",
+      "after": "구매요청서는 공급 범위, 적용 규격, 검사, 시험, 인증, 보증성능, 예비품, 문서, 납기 및 보증을 명확하게 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "vendor_bid_technical_comparison",
+      "before": "Vendor bid는 동일 datasheet revision과 case basis로 비교하고 sizing, materials, actuator, accessories, testing, documents, delivery 및 lifecycle support 차이를 tabulation한다.",
+      "after": "제조사 기술견적은 동일한 데이터시트 개정본과 운전조건 기준으로 비교하고 용량 산정, 재료, 구동기, 부속기기, 시험, 문서, 납기 및 수명주기 지원의 차이를 표로 정리한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "deviation_exception_risk_register",
+      "before": "Vendor deviation과 exception은 요구 ID, 기술 영향, risk, compensating measure, owner, due date 및 승인 상태를 deviation register로 관리한다.",
+      "after": "제조사 이탈사항과 예외는 요구 ID, 기술적 영향, 위험, 보완대책, 담당자, 기한 및 승인 상태를 이탈사항 등록부에서 관리한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "vendor_sizing_assumption_validation",
+      "before": "Vendor 계산과 selection software 결과는 입력 case, units, proprietary coefficient, correction, warning, trim option 및 guarantee basis를 독립 검토한다.",
+      "after": "제조사 계산 및 선정 소프트웨어 결과는 입력 운전조건, 단위, 독자 계수, 보정, 경고, 트림 선택사항 및 보증 기준을 독립적으로 검토한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "document_and_configuration_control",
+      "before": "구매 이후 datasheet, drawing, calculation, material list, firmware, accessory model 및 setpoint 변경은 approved configuration과 revision history로 통제한다.",
+      "after": "구매 이후 데이터시트, 도면, 계산서, 재료 목록, 펌웨어, 부속기기 모델 및 설정값 변경은 승인된 형상과 개정 이력으로 통제한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "inspection_test_plan_and_hold_points",
+      "before": "Inspection and Test Plan은 material receipt, machining, assembly, pressure test, leakage, functional test, painting, packing 및 shipment 단계의 witness·hold·review point를 정의한다.",
+      "after": "검사·시험계획(ITP)은 재료 입고, 가공, 조립, 압력시험, 누설시험, 기능시험, 도장, 포장 및 출하 단계의 입회·정지·검토 지점을 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "fat_functional_performance_acceptance",
+      "before": "FAT는 pressure boundary, seat leakage, stroke, fail action, position indication, accessory logic, response, calibration 및 document completeness를 사전 합의한 acceptance criterion으로 판정한다.",
+      "after": "공장 인수시험(FAT)은 압력경계, 시트 누설, 행정, 고장 시 동작, 위치지시, 부속기기 로직, 응답, 교정 및 문서 완전성을 사전에 합의한 기준으로 판정한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "sat_loop_stroke_response_leakage",
+      "before": "SAT와 loop check는 실제 wiring·air supply·logic·interlock 조건에서 command, feedback, stroke, response, fail action 및 필요 시 installed leakage를 검증한다.",
+      "after": "현장 인수시험(SAT)과 루프시험은 실제 배선, 공기 공급, 로직 및 인터록 조건에서 명령, 피드백, 행정, 응답, 고장 시 동작 및 필요 시 설치 누설을 검증한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "reliability_availability_maintainability",
+      "before": "Reliability와 availability는 failure mode, duty cycle, environment, MTBF·MTTR assumption, online repair 가능성, bypass 및 maintenance access를 근거로 평가한다.",
+      "after": "신뢰도와 가용도는 고장 형태, 운전주기, 환경, MTBF·MTTR 가정, 운전 중 수리 가능성, 바이패스 및 정비 접근성을 근거로 평가한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "spare_parts_interchangeability_obsolescence",
+      "before": "Recommended spares는 criticality, installed population, lead time, interchangeability, storage life, repair capability 및 obsolescence risk를 기준으로 정한다.",
+      "after": "권장 예비품은 중요도, 설치 수량, 조달기간, 호환성, 보관수명, 수리능력 및 단종 위험에 따라 선정한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+      "anchor_id": "lifecycle_cost_energy_downtime",
+      "before": "Lifecycle evaluation은 purchase price뿐 아니라 pressure-loss energy, maintenance labor, consumables, turnaround, failure downtime, production loss, service life 및 disposal cost를 포함한다.",
+      "after": "수명주기 평가에는 구매가격뿐 아니라 압력손실에 따른 에너지, 정비 인력, 소모품, 정기 보수, 고장 정지시간, 생산손실, 사용수명 및 폐기비용을 포함한다.",
+      "occurrences": 2
+    }
+  ]
+}

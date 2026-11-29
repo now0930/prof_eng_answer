@@ -1,0 +1,165 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_08.json",
+  "applied_anchor_ids": [
+    "strain_gauge_factor_definition",
+    "strain_poisson_transverse_effect",
+    "wheatstone_bridge_balance_output",
+    "load_cell_force_strain_voltage_chain",
+    "load_cell_excitation_ratiometric_output",
+    "instrumentation_amplifier_adc_signal_chain",
+    "installation_eccentric_load_overload",
+    "wiring_shield_ground_fault_diagnostics"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "strain_gauge_resistance_change_principle",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "quarter_bridge_sensitivity_temperature",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "half_bridge_sensitivity_compensation",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "full_bridge_sensitivity_compensation",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "temperature_zero_span_compensation",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "creep_hysteresis_nonlinearity_repeatability",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json": "9b3f61680a9e5f9bd1aee60c8fae7b25432d7c73",
+    "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json": "24149dfcea1449aa775045ce28fe9002eec23792",
+    "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/model_answer.json": "9427a50f0044be9eee68a80b1c97028bcd3d40e6",
+    "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/topic_importance.json": "a2aa349ddd023114879fe1b6eeba533614cf650d"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "strain_gauge_factor_definition",
+      "before": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비로 GF=(ΔR/R)/ε로 정의한다.",
+      "after": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비이며 GF=(ΔR/R)/ε로 정의한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "strain_poisson_transverse_effect",
+      "before": "축방향 변형률은 포아송비에 따른 횡방향 변형률을 발생시키며, 이 효과가 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
+      "after": "축방향 변형률에 따라 포아송비로 표현되는 횡방향 변형률이 발생한다. 이 효과는 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "wheatstone_bridge_balance_output",
+      "before": "휘트스톤 브리지는 네 저항의 비가 평형조건을 만족할 때 차동 출력이 0이 되고, 게이지 저항 변화에 따라 불평형 전압이 발생한다.",
+      "after": "휘트스톤 브리지에서 네 저항의 비가 평형조건을 만족하면 차동출력은 0이다. 게이지 저항이 변하면 불평형 전압이 발생한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "load_cell_force_strain_voltage_chain",
+      "before": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 바꾸고, 게이지 저항변화와 브리지 불평형 전압을 거쳐 전기신호로 변환한다.",
+      "after": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 변환하고 게이지의 저항 변화와 브리지 불평형 전압을 통해 전기신호로 변환한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "load_cell_excitation_ratiometric_output",
+      "before": "로드셀의 브리지 출력은 여자전압에 비례하며 일반적으로 정격하중에서의 감도를 mV/V 단위로 표시한다.",
+      "after": "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "instrumentation_amplifier_adc_signal_chain",
+      "before": "로드셀의 작은 차동 브리지 출력은 계측증폭기에서 증폭한 뒤 필터링하고 ADC로 변환한다.",
+      "after": "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "installation_eccentric_load_overload",
+      "before": "로드셀은 정해진 하중축과 지지조건으로 설치해야 하며, 편심하중, 측하중, 모멘트와 과부하는 출력오차와 영구변형을 유발할 수 있다.",
+      "after": "로드셀은 지정된 하중축과 지지조건에 맞게 설치한다. 편심하중, 측하중, 모멘트 및 과부하는 출력오차와 영구변형을 유발할 수 있다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "wiring_shield_ground_fault_diagnostics",
+      "before": "스트레인 게이지와 로드셀 배선은 리드선저항, 전자기잡음과 접지루프를 관리하고 단선·단락·브리지 불평형 고장을 진단해야 한다.",
+      "after": "스트레인 게이지와 로드셀의 배선에서는 리드선 저항, 전자기 잡음 및 접지루프를 관리하고 단선, 단락 및 브리지 불평형 고장을 진단한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json",
+      "anchor_id": "strain_gauge_factor_definition",
+      "before": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비로 GF=(ΔR/R)/ε로 정의한다.",
+      "after": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비이며 GF=(ΔR/R)/ε로 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json",
+      "anchor_id": "strain_poisson_transverse_effect",
+      "before": "축방향 변형률은 포아송비에 따른 횡방향 변형률을 발생시키며, 이 효과가 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
+      "after": "축방향 변형률에 따라 포아송비로 표현되는 횡방향 변형률이 발생한다. 이 효과는 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json",
+      "anchor_id": "wheatstone_bridge_balance_output",
+      "before": "휘트스톤 브리지는 네 저항의 비가 평형조건을 만족할 때 차동 출력이 0이 되고, 게이지 저항 변화에 따라 불평형 전압이 발생한다.",
+      "after": "휘트스톤 브리지에서 네 저항의 비가 평형조건을 만족하면 차동출력은 0이다. 게이지 저항이 변하면 불평형 전압이 발생한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json",
+      "anchor_id": "load_cell_force_strain_voltage_chain",
+      "before": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 바꾸고, 게이지 저항변화와 브리지 불평형 전압을 거쳐 전기신호로 변환한다.",
+      "after": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 변환하고 게이지의 저항 변화와 브리지 불평형 전압을 통해 전기신호로 변환한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json",
+      "anchor_id": "load_cell_excitation_ratiometric_output",
+      "before": "로드셀의 브리지 출력은 여자전압에 비례하며 일반적으로 정격하중에서의 감도를 mV/V 단위로 표시한다.",
+      "after": "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json",
+      "anchor_id": "instrumentation_amplifier_adc_signal_chain",
+      "before": "로드셀의 작은 차동 브리지 출력은 계측증폭기에서 증폭한 뒤 필터링하고 ADC로 변환한다.",
+      "after": "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json",
+      "anchor_id": "installation_eccentric_load_overload",
+      "before": "로드셀은 정해진 하중축과 지지조건으로 설치해야 하며, 편심하중, 측하중, 모멘트와 과부하는 출력오차와 영구변형을 유발할 수 있다.",
+      "after": "로드셀은 지정된 하중축과 지지조건에 맞게 설치한다. 편심하중, 측하중, 모멘트 및 과부하는 출력오차와 영구변형을 유발할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json",
+      "anchor_id": "wiring_shield_ground_fault_diagnostics",
+      "before": "스트레인 게이지와 로드셀 배선은 리드선저항, 전자기잡음과 접지루프를 관리하고 단선·단락·브리지 불평형 고장을 진단해야 한다.",
+      "after": "스트레인 게이지와 로드셀의 배선에서는 리드선 저항, 전자기 잡음 및 접지루프를 관리하고 단선, 단락 및 브리지 불평형 고장을 진단한다.",
+      "occurrences": 1
+    }
+  ]
+}

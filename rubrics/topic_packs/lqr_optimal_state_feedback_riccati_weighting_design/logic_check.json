@@ -94,19 +94,19 @@
       "rules": []
     },
     "truth_schema": [
-      "[state_lqr_design_objective_cost] LQR은 상태편차와 제어입력 사용량의 상충관계를 J=∫(x^TQx+u^TRu)dt의 이차 비용함수로 정의하고 이를 최소화하는 상태피드백 이득을 구하는 최적제어 방법이다.",
-      "[state_lqr_weight_matrix_conditions] 기본 연속시간 LQR에서 Q는 대칭 양의 준정부호이고 R은 대칭 양의 정부호여야 하며, 각각 상태편차와 제어입력의 비용을 정의한다.",
-      "[state_lqr_care_stabilizing_solution] 교차항이 없는 연속시간 무한시간 LQR의 CARE는 A^TP+PA-PBR^(-1)B^TP+Q=0이며, 제어에는 A-BR^(-1)B^TP를 안정하게 만드는 stabilizing solution P를 사용한다.",
-      "[state_lqr_optimal_gain_closed_loop] 안정화 Riccati 해 P에서 K=R^(-1)B^TP를 계산하고 u=-Kx를 적용하면 폐루프 행렬은 A-BK가 되며 그 고유값이 LQR 폐루프 극점이다.",
+      "[state_lqr_design_objective_cost] LQR은 상태편차와 제어입력 사용량 사이의 상충관계를 이차 비용함수 J=∫(x^TQx+u^TRu)dt로 정의하고, 이를 최소화하는 상태피드백 이득을 구하는 최적제어 방법이다.",
+      "[state_lqr_weight_matrix_conditions] 기본 연속시간 LQR에서 Q는 대칭 양의 준정부호 행렬, R은 대칭 양의 정부호 행렬이며 각각 상태편차와 제어입력의 비용을 정의한다.",
+      "[state_lqr_care_stabilizing_solution] 교차항이 없는 연속시간 무한시간 LQR의 연속시간 대수 리카티 방정식(CARE)은 A^TP+PA−PBR^(-1)B^TP+Q=0이다. 제어에는 A−BR^(-1)B^TP를 안정하게 만드는 안정화 해 P를 사용한다.",
+      "[state_lqr_optimal_gain_closed_loop] 리카티 방정식의 안정화 해 P로부터 K=R^(-1)B^TP를 구한다. u=−Kx를 적용하면 폐루프 상태행렬은 A−BK이며 그 고유값이 LQR 폐루프 극점이다.",
       "[state_lqr_existence_stabilizability_detectability] 교차항이 없는 표준 연속시간 무한시간 LQR에서 Q=Q^T⪰0, R=R^T≻0, (A,B)가 stabilizable이고 (Q^(1/2),A)가 detectable이면 폐루프 A-BK를 Hurwitz로 만드는 고유한 양의 준정부호 안정화 해 P=P^T⪰0가 존재한다. 완전 가제어성과 완전 관측성은 더 강한 충분조건이다.",
-      "[state_lqr_q_weight_state_tradeoff] 특정 상태의 Q 가중치를 상대적으로 높이면 그 상태편차 억제를 더 중시하는 최적해가 계산된다. 다만 Riccati 해와 폐루프 이득은 결합적으로 변하므로 모든 상태응답의 단조 개선을 보장하지 않는다. 제어입력, 포화, 측정·추정 잡음과 모델 불확실성에 대한 민감도는 별도로 검증한다.",
-      "[state_lqr_r_weight_control_tradeoff] R을 상대적으로 증가시키면 제어입력 사용을 더 제한하고, 감소시키면 더 큰 입력을 허용해 빠른 응답을 유도할 수 있지만 포화와 미모델 동특성 문제가 커질 수 있다.",
-      "[state_lqr_common_scaling_invariance] 기본 무한시간 LQR에서 Q와 R을 동일한 양의 상수 gamma로 동시에 배율 조정하면 비용함수와 P의 스케일은 변하지만 최적 상태피드백 이득 K는 변하지 않는다.",
+      "[state_lqr_q_weight_state_tradeoff] 특정 상태의 Q 가중치를 상대적으로 높이면 해당 상태편차의 억제를 더 중시하는 최적해를 얻는다. 리카티 해와 폐루프 이득은 결합하여 변하므로 모든 상태응답이 단조롭게 개선되는 것은 아니다. 제어입력, 포화, 측정·추정 잡음 및 모델 불확실성에 대한 민감도를 별도로 검증한다.",
+      "[state_lqr_r_weight_control_tradeoff] R을 상대적으로 증가시키면 제어입력 사용을 더 제한한다. R을 감소시키면 더 큰 입력을 허용하여 빠른 응답을 유도할 수 있으나 포화 및 미모델링 동특성 문제가 증가할 수 있다.",
+      "[state_lqr_common_scaling_invariance] 기본 무한시간 LQR에서 Q와 R을 동일한 양의 상수 gamma로 배율 조정하면 비용함수와 P의 크기는 달라지지만 최적 상태피드백 이득 K는 변하지 않는다.",
       "[state_lqr_state_input_normalization_bryson] 상태와 입력의 단위 및 허용범위가 다르므로 정규화가 필요하며, Bryson's rule의 Q_ii=1/x_i,max^2, R_jj=1/u_j,max^2는 초기 가중치 선정용 경험칙이다.",
-      "[state_lqr_pole_placement_distinction] 극점 배치는 원하는 폐루프 극점을 직접 지정하지만 LQR은 Q와 R로 정의한 비용함수 최소화 결과로 폐루프 극점이 간접 결정된다.",
+      "[state_lqr_pole_placement_distinction] 극점 배치법은 원하는 폐루프 극점을 직접 지정한다. LQR은 Q와 R로 정의한 비용함수의 최소화 결과로 폐루프 극점이 간접적으로 결정된다.",
       "[state_lqr_tracking_prefilter_lqi] 기본 LQR은 원점 조절기이다. 비영점 평형점을 추종하려면 실현 가능한 정상상태 (x_r,u_r)를 구하고 x-x_r, u-u_r의 오차좌표로 설계한다. 정적 프리필터는 명목 정상상태 추종을 보완하지만 모델 오차와 상수 외란에 대한 robust zero error를 보장하지 않는다. LQI는 적분상태를 포함한 확대시스템의 stabilizability를 확인하고 포화 시 windup을 검증해야 한다.",
-      "[state_lqr_saturation_constraints_limit] 표준 LQR의 u^TRu 항은 제어입력 사용에 비용을 부과하지만 액추에이터의 hard saturation이나 상태·입력 상하한을 직접 제약조건으로 강제하지 않는다.",
-      "[state_lqr_continuous_discrete_riccati_distinction] 연속시간 LQR은 CARE를 사용하고 이산시간 LQR은 DARE와 K_d=(R+B_d^TPB_d)^(-1)B_d^TPA_d를 사용하며, 두 해를 동일하게 취급해서는 안 된다.",
+      "[state_lqr_saturation_constraints_limit] 표준 LQR의 u^TRu 항은 제어입력 사용에 비용을 부과한다. 그러나 구동기의 물리적 포화나 상태·입력의 상한 및 하한을 직접 제약조건으로 강제하지 않는다.",
+      "[state_lqr_continuous_discrete_riccati_distinction] 연속시간 LQR은 CARE를 사용하며 이산시간 LQR은 DARE 및 K_d=(R+B_d^TPB_d)^(-1)B_d^TPA_d를 사용한다. 두 리카티 해를 동일하게 취급하지 않는다.",
       "[state_lqr_robustness_observer_implementation_validation] (Q^(1/2),A)의 detectability는 비용함수에서 보이지 않는 불안정 모드를 배제하기 위한 CARE 조건이다. 실제 상태를 모두 측정하지 못해 관측기를 사용할 때에는 측정쌍 (C,A)의 detectability와 추정오차 동역학 A-LC의 안정성을 별도로 확인한다."
     ],
     "fatal_conditions": [
@@ -128,7 +128,7 @@
       "표준 LQR의 R은 입력 사용을 억제하지만 hard saturation을 직접 보장하지 않는다.",
       "답안이 J=∫(x^TQx+2x^TNu+u^TRu)dt의 교차항 N을 포함한 일반화 LQR을 명시하고 비용 블록행렬 조건, 일반화 Riccati 방정식과 이득식을 일관되게 사용하면 기본식과 다르다는 이유만으로 오류 처리하지 않는다.",
       "(Q^(1/2),A)의 detectability는 비용함수에서 보이지 않는 불안정 모드를 배제하기 위한 CARE 조건이다. 실제 상태를 모두 측정하지 못해 관측기를 사용할 때에는 측정쌍 (C,A)의 detectability와 추정오차 동역학 A-LC의 안정성을 별도로 확인한다.",
-      "특정 상태의 Q 가중치를 상대적으로 높이면 그 상태편차 억제를 더 중시하는 최적해가 계산된다. 다만 Riccati 해와 폐루프 이득은 결합적으로 변하므로 모든 상태응답의 단조 개선을 보장하지 않는다. 제어입력, 포화, 측정·추정 잡음과 모델 불확실성에 대한 민감도는 별도로 검증한다.",
+      "특정 상태의 Q 가중치를 상대적으로 높이면 해당 상태편차의 억제를 더 중시하는 최적해를 얻는다. 리카티 해와 폐루프 이득은 결합하여 변하므로 모든 상태응답이 단조롭게 개선되는 것은 아니다. 제어입력, 포화, 측정·추정 잡음 및 모델 불확실성에 대한 민감도를 별도로 검증한다.",
       "Fatal의 직접 점수 영향은 B/C에 한정한다. D/E 점수는 직접 변경하지 않고 관련 현장 적용·제언의 claim trust만 limited로 표시한다."
     ],
     "output_contract": {
@@ -160,7 +160,7 @@
       {
         "id": "lqr_qr_tradeoff_overgeneralized",
         "description": "특정 Q 또는 R 변경이 모든 상태응답, 잡음 민감도와 강인성을 단조롭게 개선한다고 일반화했다.",
-        "correct_rule": "특정 상태의 Q 가중치를 상대적으로 높이면 그 상태편차 억제를 더 중시하는 최적해가 계산된다. 다만 Riccati 해와 폐루프 이득은 결합적으로 변하므로 모든 상태응답의 단조 개선을 보장하지 않는다. 제어입력, 포화, 측정·추정 잡음과 모델 불확실성에 대한 민감도는 별도로 검증한다."
+        "correct_rule": "특정 상태의 Q 가중치를 상대적으로 높이면 해당 상태편차의 억제를 더 중시하는 최적해를 얻는다. 리카티 해와 폐루프 이득은 결합하여 변하므로 모든 상태응답이 단조롭게 개선되는 것은 아니다. 제어입력, 포화, 측정·추정 잡음 및 모델 불확실성에 대한 민감도를 별도로 검증한다."
       },
       {
         "id": "lqr_tracking_equilibrium_or_lqi_condition_missing",

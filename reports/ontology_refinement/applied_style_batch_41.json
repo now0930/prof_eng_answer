@@ -1,0 +1,255 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_18.json",
+  "applied_anchor_ids": [
+    "as_found_condition_record",
+    "symptom_failure_mode_triage",
+    "external_cause_elimination",
+    "controlled_removal_marking",
+    "disassembly_sequence_traceability",
+    "cleaning_contamination_control",
+    "trim_stem_guide_body_inspection",
+    "repair_replace_lapping_decision",
+    "packing_gasket_seal_restoration",
+    "reassembly_alignment_torque",
+    "seat_endpoint_travel_restoration",
+    "seat_leakage_test",
+    "stroke_friction_hysteresis_test",
+    "fail_action_accessory_function_test"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "maintenance_scope_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "work_permit_isolation_depressurization",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "dimensional_acceptance_criteria",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "pressure_boundary_test",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "root_cause_evidence_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "return_to_service_as_left_record",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json": "2f6433663681b594786653d8ca362bc3f25dca40",
+    "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json": "046a5e0768f3dc94d2ec5464f903210bfc7e4ec4",
+    "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/model_answer.json": "48114cd48d4ed315a57999a47b8ea67fe51cf701",
+    "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/topic_importance.json": "45b8920d439c9ea9abfc419d76b99e620fa20607"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "as_found_condition_record",
+      "before": "분해 전 설치상태, tag, 방향, signal, supply, travel, 누설, 소음·진동을 as-found로 기록한다.",
+      "after": "분해 전에 설치상태, 태그, 설치방향, 신호, 공급조건, 행정, 누설 및 소음·진동을 정비 전 상태(as-found)로 기록한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "symptom_failure_mode_triage",
+      "before": "stick-slip, deadband, hunting, internal leakage, external leakage, slow response, fail-action 불량을 증상별로 분류한다.",
+      "after": "스틱슬립, 불감대, 헌팅, 내부·외부 누설, 느린 응답 및 고장 시 동작 불량을 증상별로 분류한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "external_cause_elimination",
+      "before": "공기원, 신호, 배관, positioner, actuator, process disturbance 등 외부 원인을 먼저 배제한다.",
+      "after": "공기원, 신호, 배관, 포지셔너, 구동기 및 공정 외란 등 외부 원인을 먼저 확인하여 배제한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "controlled_removal_marking",
+      "before": "배관 응력과 orientation을 관리하고 stem·plug·seat·actuator coupling 위치를 표시하여 분리한다.",
+      "after": "배관응력과 설치방향을 관리하고 스템, 플러그, 시트 및 구동기 커플링의 위치를 표시한 후 지정 절차로 분리한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "disassembly_sequence_traceability",
+      "before": "부품 순서와 방향을 추적 가능하게 유지하며 지정 절차로 분해한다.",
+      "after": "부품의 순서 및 방향을 추적할 수 있도록 기록하고 지정된 절차에 따라 분해한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "cleaning_contamination_control",
+      "before": "유체 특성에 맞게 세정하고 이물 재유입과 sealing surface 손상을 방지한다.",
+      "after": "유체 특성에 맞게 세정하며 이물질의 재유입과 밀봉면 손상을 방지한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "trim_stem_guide_body_inspection",
+      "before": "plug, seat, cage, stem, guide, body의 erosion, corrosion, cavitation, galling, bending, crack을 검사한다.",
+      "after": "플러그, 시트, 케이지, 스템, 가이드 및 몸체의 침식, 부식, 공동현상 손상, 갤링, 휨 및 균열을 검사한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "repair_replace_lapping_decision",
+      "before": "손상 원인·잔여수명·수리한계·부품가용성을 근거로 repair, replace, lapping 여부를 결정한다.",
+      "after": "손상 원인, 잔여수명, 수리한계 및 부품 가용성을 근거로 수리, 교체 또는 래핑 여부를 결정한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "packing_gasket_seal_restoration",
+      "before": "packing, gasket, seal을 적합한 재질·방향·preload로 복원하고 과도한 마찰을 방지한다.",
+      "after": "패킹, 개스킷 및 실은 적합한 재질, 방향 및 예압으로 복원하여 과도한 마찰을 방지한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "reassembly_alignment_torque",
+      "before": "stem·plug·seat·cage·actuator 정렬과 체결 순서·torque를 관리한다.",
+      "after": "스템, 플러그, 시트, 케이지 및 구동기의 정렬과 지정된 체결 순서·토크를 관리한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "seat_endpoint_travel_restoration",
+      "before": "seat endpoint, rated travel, mechanical stop, coupling을 복원하고 overtravel을 방지한다.",
+      "after": "시트 끝점, 정격 행정, 기계적 스토퍼 및 커플링을 복원하고 초과 행정을 방지한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "seat_leakage_test",
+      "before": "요구 차압·유체·방향·측정조건에서 seat leakage를 시험하고 허용기준과 비교한다.",
+      "after": "요구 차압, 시험유체, 방향 및 측정조건에서 시트 누설을 시험하고 허용 기준과 비교한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "stroke_friction_hysteresis_test",
+      "before": "전 구간 up/down stroke, friction, hysteresis, deadband, response를 확인한다.",
+      "after": "전 구간 증가·감소 방향의 행정과 마찰, 히스테리시스, 불감대 및 응답을 확인한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "fail_action_accessory_function_test",
+      "before": "signal·air·power loss에서 fail position과 solenoid·booster 등 accessory 기능을 확인한다.",
+      "after": "신호, 계장공기 및 전원 상실 시 고장 위치와 솔레노이드·부스터 등 부속기기의 기능을 확인한다.",
+      "occurrences": 7
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "as_found_condition_record",
+      "before": "분해 전 설치상태, tag, 방향, signal, supply, travel, 누설, 소음·진동을 as-found로 기록한다.",
+      "after": "분해 전에 설치상태, 태그, 설치방향, 신호, 공급조건, 행정, 누설 및 소음·진동을 정비 전 상태(as-found)로 기록한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "symptom_failure_mode_triage",
+      "before": "stick-slip, deadband, hunting, internal leakage, external leakage, slow response, fail-action 불량을 증상별로 분류한다.",
+      "after": "스틱슬립, 불감대, 헌팅, 내부·외부 누설, 느린 응답 및 고장 시 동작 불량을 증상별로 분류한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "external_cause_elimination",
+      "before": "공기원, 신호, 배관, positioner, actuator, process disturbance 등 외부 원인을 먼저 배제한다.",
+      "after": "공기원, 신호, 배관, 포지셔너, 구동기 및 공정 외란 등 외부 원인을 먼저 확인하여 배제한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "controlled_removal_marking",
+      "before": "배관 응력과 orientation을 관리하고 stem·plug·seat·actuator coupling 위치를 표시하여 분리한다.",
+      "after": "배관응력과 설치방향을 관리하고 스템, 플러그, 시트 및 구동기 커플링의 위치를 표시한 후 지정 절차로 분리한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "disassembly_sequence_traceability",
+      "before": "부품 순서와 방향을 추적 가능하게 유지하며 지정 절차로 분해한다.",
+      "after": "부품의 순서 및 방향을 추적할 수 있도록 기록하고 지정된 절차에 따라 분해한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "cleaning_contamination_control",
+      "before": "유체 특성에 맞게 세정하고 이물 재유입과 sealing surface 손상을 방지한다.",
+      "after": "유체 특성에 맞게 세정하며 이물질의 재유입과 밀봉면 손상을 방지한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "trim_stem_guide_body_inspection",
+      "before": "plug, seat, cage, stem, guide, body의 erosion, corrosion, cavitation, galling, bending, crack을 검사한다.",
+      "after": "플러그, 시트, 케이지, 스템, 가이드 및 몸체의 침식, 부식, 공동현상 손상, 갤링, 휨 및 균열을 검사한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "repair_replace_lapping_decision",
+      "before": "손상 원인·잔여수명·수리한계·부품가용성을 근거로 repair, replace, lapping 여부를 결정한다.",
+      "after": "손상 원인, 잔여수명, 수리한계 및 부품 가용성을 근거로 수리, 교체 또는 래핑 여부를 결정한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "packing_gasket_seal_restoration",
+      "before": "packing, gasket, seal을 적합한 재질·방향·preload로 복원하고 과도한 마찰을 방지한다.",
+      "after": "패킹, 개스킷 및 실은 적합한 재질, 방향 및 예압으로 복원하여 과도한 마찰을 방지한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "reassembly_alignment_torque",
+      "before": "stem·plug·seat·cage·actuator 정렬과 체결 순서·torque를 관리한다.",
+      "after": "스템, 플러그, 시트, 케이지 및 구동기의 정렬과 지정된 체결 순서·토크를 관리한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "seat_endpoint_travel_restoration",
+      "before": "seat endpoint, rated travel, mechanical stop, coupling을 복원하고 overtravel을 방지한다.",
+      "after": "시트 끝점, 정격 행정, 기계적 스토퍼 및 커플링을 복원하고 초과 행정을 방지한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "seat_leakage_test",
+      "before": "요구 차압·유체·방향·측정조건에서 seat leakage를 시험하고 허용기준과 비교한다.",
+      "after": "요구 차압, 시험유체, 방향 및 측정조건에서 시트 누설을 시험하고 허용 기준과 비교한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "stroke_friction_hysteresis_test",
+      "before": "전 구간 up/down stroke, friction, hysteresis, deadband, response를 확인한다.",
+      "after": "전 구간 증가·감소 방향의 행정과 마찰, 히스테리시스, 불감대 및 응답을 확인한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+      "anchor_id": "fail_action_accessory_function_test",
+      "before": "signal·air·power loss에서 fail position과 solenoid·booster 등 accessory 기능을 확인한다.",
+      "after": "신호, 계장공기 및 전원 상실 시 고장 위치와 솔레노이드·부스터 등 부속기기의 기능을 확인한다.",
+      "occurrences": 3
+    }
+  ]
+}

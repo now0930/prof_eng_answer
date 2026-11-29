@@ -1,0 +1,324 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "configuration_change_release_backup_rollback_migration_obsolescence_management",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_22.json",
+  "applied_anchor_ids": [
+    "sw06_configuration_item_scope",
+    "sw06_configuration_identification_relationship",
+    "sw06_baseline_approved_reference",
+    "sw06_change_request_problem_objective",
+    "sw06_risk_based_approval_authority",
+    "sw06_release_package_content",
+    "sw06_release_acceptance_and_asbuilt_update",
+    "sw06_restore_rollback_distinction",
+    "sw06_backup_integrity_separation_retention",
+    "sw06_restore_test_recovery_evidence",
+    "sw06_disaster_recovery_objectives",
+    "sw06_vendor_lockin_lifecycle_risk",
+    "sw06_firmware_compatibility_control"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "sw06_version_control_status_accounting",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw06_as_built_consistency",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_moc_trigger_and_scope",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_impact_analysis_multidisciplinary",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_change_implementation_plan",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_pre_change_backup_restore_readiness",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw06_release_control_authorized_artifact",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw06_risk_based_regression",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_rollback_preplanned_criteria",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_irreversible_change_forward_recovery",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_backup_scope_and_consistency",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_migration_discovery_dependency_inventory",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_compatibility_matrix",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_data_configuration_transformation_validation",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_migration_strategy_selection",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_parallel_operation_controls",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_cutover_freeze_gonogo",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_post_cutover_stabilization_decommission",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_legacy_system_risk_based_management",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw06_obsolescence_proactive_process",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw06_obsolescence_mitigation_options",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_spare_lifecycle_management",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_license_entitlement_continuity",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_documentation_training_knowledge_retention",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_emergency_change_retrospective_control",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw06_sw04_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "sw06_sw09_boundary",
+      "reason": "RELATION_REVIEW"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json": "2cc927c77fec2c570e8de895bc6e2f9e68e89e91",
+    "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json": "b7c9bc88a860a23ed46c612fb257404226bf8a73",
+    "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/model_answer.json": "697839024944cfd03764680dafd0f981954ab89e",
+    "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/topic_importance.json": "5b4c953ff0df13c49cc4fd38207d14417f63c616"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_configuration_item_scope",
+      "before": "Configuration Item(CI)은 식별·변경·상태기록의 통제를 받아야 하는 하드웨어, 소프트웨어, 펌웨어, 설정값, 화면, 데이터 구조, 인터페이스, 문서와 라이선스 등의 관리 단위이다.",
+      "after": "형상항목(CI)은 식별, 변경 및 상태기록의 통제 대상이 되는 하드웨어, 소프트웨어, 펌웨어, 설정값, 화면, 데이터 구조, 인터페이스, 문서 및 라이선스 등의 관리 단위이다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_configuration_identification_relationship",
+      "before": "형상식별은 CI의 고유 식별자, 버전, 위치, 소유자, 의존관계, 승인상태와 적용 설비를 추적할 수 있게 정의하는 활동이다.",
+      "after": "형상식별은 형상항목의 고유 식별자, 버전, 위치, 소유자, 의존관계, 승인상태 및 적용 설비를 정의하여 추적할 수 있게 하는 활동이다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_baseline_approved_reference",
+      "before": "Baseline은 검토와 승인을 거쳐 이후 변경의 기준이 되는 특정 시점의 형상 집합이며 단순히 가장 최신 파일이나 최근 백업을 뜻하지 않는다.",
+      "after": "형상 기준선(baseline)은 검토와 승인을 거쳐 이후 변경의 기준으로 확정한 특정 시점의 형상 집합이며 단순한 최신 파일이나 최근 백업과 구분한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_change_request_problem_objective",
+      "before": "변경요청은 현상, 변경 목적, 대상 CI, 기대효과, 위험, 우선순위, 요청자와 완료기준을 명확히 해야 한다.",
+      "after": "변경요청에는 현상, 목적, 대상 형상항목, 기대효과, 위험, 우선순위, 요청자 및 완료기준을 명시한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_risk_based_approval_authority",
+      "before": "변경 승인권한과 검토 깊이는 위험도, 설비 중요도, 변경 범위와 가역성에 따라 정하고 요청·검토·승인·배포 역할을 가능한 범위에서 분리한다.",
+      "after": "변경 승인권한과 검토 수준은 위험도, 설비 중요도, 변경 범위 및 가역성에 따라 정하며 요청·검토·승인·배포 역할을 가능한 범위에서 분리한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_release_package_content",
+      "before": "Release package는 승인된 실행물과 source, 버전·checksum, 변경목록, 의존성, 설치절차, 시험결과, Backup·Rollback 절차, 알려진 제약과 승인기록을 포함해야 한다.",
+      "after": "릴리스 패키지는 승인된 실행물과 소스, 버전·체크섬, 변경목록, 의존성, 설치절차, 시험결과, 백업·롤백 절차, 알려진 제약 및 승인기록을 포함한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_release_acceptance_and_asbuilt_update",
+      "before": "Release 완료는 설치 성공만이 아니라 기능·알람·인터페이스·운전성 확인, 이상 유무 감시, 문서와 As-built 갱신, 사용자 인수와 변경종결을 포함한다.",
+      "after": "릴리스 완료에는 설치 성공뿐 아니라 기능, 경보, 인터페이스 및 운전성 확인, 이상 감시, 문서와 준공 형상 갱신, 사용자 인수 및 변경종결이 포함된다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_restore_rollback_distinction",
+      "before": "Restore는 백업 사본에서 데이터·설정 또는 시스템 상태를 복구하는 행위다. Rollback은 변경의 문제를 해소하기 위해 이전의 승인 형상이나 안정 상태로 변경을 되돌리는 절차다. Rollback을 위해 backup restore를 사용할 수 있지만 두 용어는 동의어가 아니며, 적용 방식은 복구대상과 변경·복구 절차에 따른다.",
+      "after": "복원(restore)은 백업 사본으로부터 데이터, 설정 또는 시스템 상태를 복구하는 행위이다. 롤백(rollback)은 변경의 문제를 해소하기 위해 이전 승인 형상이나 안정 상태로 되돌리는 절차이다. 복원이 롤백 수단이 될 수 있으나 두 용어는 동의어가 아니며 적용 방법은 복구대상과 변경·복구 절차에 따른다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_backup_integrity_separation_retention",
+      "before": "Backup은 무결성 확인, 접근통제, 원본 장애와 분리된 보관, 세대별 보존과 보존기간을 적용하고 정상본이 손상본으로 덮어써지지 않게 관리해야 한다.",
+      "after": "백업은 무결성 확인, 접근통제, 원본 장애와 분리된 보관, 세대별 보존 및 보존기간 관리를 적용하여 정상본이 손상본으로 덮어써지지 않도록 한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_restore_test_recovery_evidence",
+      "before": "Backup의 유효성은 정기적인 Restore 시험 또는 대표 복구훈련으로 확인하고 복구시간, 누락 의존성, 절차 오류와 결과 증적을 기록해야 한다.",
+      "after": "백업의 유효성은 정기 복원시험 또는 대표 복구훈련을 통해 확인하고 복구시간, 누락된 의존성, 절차 오류 및 결과 증거를 기록한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_disaster_recovery_objectives",
+      "before": "Disaster recovery는 시스템 중요도와 공정 허용중단에 따라 복구 우선순위, 목표 복구시간, 허용 데이터 손실, 대체운전, 인력·장비·예비품과 통신체계를 정의한다.",
+      "after": "재해복구는 시스템 중요도와 공정 허용중단에 따라 복구 우선순위, 목표 복구시간, 허용 데이터 손실, 대체운전 및 인력·장비·예비품·통신체계를 정의한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_vendor_lockin_lifecycle_risk",
+      "before": "Vendor lock-in은 특정 공급자 종속 자체를 금지하는 개념이 아니라 데이터·설정 export, open interface, 대체품, 서비스조건, 소스·도구 접근성과 전환비용을 관리해야 하는 수명주기 위험이다.",
+      "after": "공급업체 종속은 특정 공급업체 사용 자체를 금지하는 개념이 아니라 데이터·설정 내보내기, 개방형 인터페이스, 대체품, 서비스조건, 소스·도구 접근성 및 전환비용으로 관리해야 할 수명주기 위험이다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_firmware_compatibility_control",
+      "before": "OT firmware·software 변경 전에는 현재 구성과 버전을 기록하고, 제조사 호환성 자료 및 대표 환경의 회귀시험으로 engineering tool·controller·application의 동작 영향을 확인한다. 모든 제품에 공통인 동일 major revision 규칙은 없다.",
+      "after": "OT 펌웨어·소프트웨어 변경 전에 현재 구성과 버전을 기록하고 제조사 호환성 자료 및 대표 환경의 회귀시험을 통해 엔지니어링 도구, 제어기 및 응용프로그램에 미치는 영향을 확인한다. 모든 제품에 동일한 주 버전 규칙을 적용하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_configuration_item_scope",
+      "before": "Configuration Item(CI)은 식별·변경·상태기록의 통제를 받아야 하는 하드웨어, 소프트웨어, 펌웨어, 설정값, 화면, 데이터 구조, 인터페이스, 문서와 라이선스 등의 관리 단위이다.",
+      "after": "형상항목(CI)은 식별, 변경 및 상태기록의 통제 대상이 되는 하드웨어, 소프트웨어, 펌웨어, 설정값, 화면, 데이터 구조, 인터페이스, 문서 및 라이선스 등의 관리 단위이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_configuration_identification_relationship",
+      "before": "형상식별은 CI의 고유 식별자, 버전, 위치, 소유자, 의존관계, 승인상태와 적용 설비를 추적할 수 있게 정의하는 활동이다.",
+      "after": "형상식별은 형상항목의 고유 식별자, 버전, 위치, 소유자, 의존관계, 승인상태 및 적용 설비를 정의하여 추적할 수 있게 하는 활동이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_baseline_approved_reference",
+      "before": "Baseline은 검토와 승인을 거쳐 이후 변경의 기준이 되는 특정 시점의 형상 집합이며 단순히 가장 최신 파일이나 최근 백업을 뜻하지 않는다.",
+      "after": "형상 기준선(baseline)은 검토와 승인을 거쳐 이후 변경의 기준으로 확정한 특정 시점의 형상 집합이며 단순한 최신 파일이나 최근 백업과 구분한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_change_request_problem_objective",
+      "before": "변경요청은 현상, 변경 목적, 대상 CI, 기대효과, 위험, 우선순위, 요청자와 완료기준을 명확히 해야 한다.",
+      "after": "변경요청에는 현상, 목적, 대상 형상항목, 기대효과, 위험, 우선순위, 요청자 및 완료기준을 명시한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_risk_based_approval_authority",
+      "before": "변경 승인권한과 검토 깊이는 위험도, 설비 중요도, 변경 범위와 가역성에 따라 정하고 요청·검토·승인·배포 역할을 가능한 범위에서 분리한다.",
+      "after": "변경 승인권한과 검토 수준은 위험도, 설비 중요도, 변경 범위 및 가역성에 따라 정하며 요청·검토·승인·배포 역할을 가능한 범위에서 분리한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_release_package_content",
+      "before": "Release package는 승인된 실행물과 source, 버전·checksum, 변경목록, 의존성, 설치절차, 시험결과, Backup·Rollback 절차, 알려진 제약과 승인기록을 포함해야 한다.",
+      "after": "릴리스 패키지는 승인된 실행물과 소스, 버전·체크섬, 변경목록, 의존성, 설치절차, 시험결과, 백업·롤백 절차, 알려진 제약 및 승인기록을 포함한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_release_acceptance_and_asbuilt_update",
+      "before": "Release 완료는 설치 성공만이 아니라 기능·알람·인터페이스·운전성 확인, 이상 유무 감시, 문서와 As-built 갱신, 사용자 인수와 변경종결을 포함한다.",
+      "after": "릴리스 완료에는 설치 성공뿐 아니라 기능, 경보, 인터페이스 및 운전성 확인, 이상 감시, 문서와 준공 형상 갱신, 사용자 인수 및 변경종결이 포함된다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_restore_rollback_distinction",
+      "before": "Restore는 백업 사본에서 데이터·설정 또는 시스템 상태를 복구하는 행위다. Rollback은 변경의 문제를 해소하기 위해 이전의 승인 형상이나 안정 상태로 변경을 되돌리는 절차다. Rollback을 위해 backup restore를 사용할 수 있지만 두 용어는 동의어가 아니며, 적용 방식은 복구대상과 변경·복구 절차에 따른다.",
+      "after": "복원(restore)은 백업 사본으로부터 데이터, 설정 또는 시스템 상태를 복구하는 행위이다. 롤백(rollback)은 변경의 문제를 해소하기 위해 이전 승인 형상이나 안정 상태로 되돌리는 절차이다. 복원이 롤백 수단이 될 수 있으나 두 용어는 동의어가 아니며 적용 방법은 복구대상과 변경·복구 절차에 따른다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_backup_integrity_separation_retention",
+      "before": "Backup은 무결성 확인, 접근통제, 원본 장애와 분리된 보관, 세대별 보존과 보존기간을 적용하고 정상본이 손상본으로 덮어써지지 않게 관리해야 한다.",
+      "after": "백업은 무결성 확인, 접근통제, 원본 장애와 분리된 보관, 세대별 보존 및 보존기간 관리를 적용하여 정상본이 손상본으로 덮어써지지 않도록 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_restore_test_recovery_evidence",
+      "before": "Backup의 유효성은 정기적인 Restore 시험 또는 대표 복구훈련으로 확인하고 복구시간, 누락 의존성, 절차 오류와 결과 증적을 기록해야 한다.",
+      "after": "백업의 유효성은 정기 복원시험 또는 대표 복구훈련을 통해 확인하고 복구시간, 누락된 의존성, 절차 오류 및 결과 증거를 기록한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_disaster_recovery_objectives",
+      "before": "Disaster recovery는 시스템 중요도와 공정 허용중단에 따라 복구 우선순위, 목표 복구시간, 허용 데이터 손실, 대체운전, 인력·장비·예비품과 통신체계를 정의한다.",
+      "after": "재해복구는 시스템 중요도와 공정 허용중단에 따라 복구 우선순위, 목표 복구시간, 허용 데이터 손실, 대체운전 및 인력·장비·예비품·통신체계를 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_vendor_lockin_lifecycle_risk",
+      "before": "Vendor lock-in은 특정 공급자 종속 자체를 금지하는 개념이 아니라 데이터·설정 export, open interface, 대체품, 서비스조건, 소스·도구 접근성과 전환비용을 관리해야 하는 수명주기 위험이다.",
+      "after": "공급업체 종속은 특정 공급업체 사용 자체를 금지하는 개념이 아니라 데이터·설정 내보내기, 개방형 인터페이스, 대체품, 서비스조건, 소스·도구 접근성 및 전환비용으로 관리해야 할 수명주기 위험이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+      "anchor_id": "sw06_firmware_compatibility_control",
+      "before": "OT firmware·software 변경 전에는 현재 구성과 버전을 기록하고, 제조사 호환성 자료 및 대표 환경의 회귀시험으로 engineering tool·controller·application의 동작 영향을 확인한다. 모든 제품에 공통인 동일 major revision 규칙은 없다.",
+      "after": "OT 펌웨어·소프트웨어 변경 전에 현재 구성과 버전을 기록하고 제조사 호환성 자료 및 대표 환경의 회귀시험을 통해 엔지니어링 도구, 제어기 및 응용프로그램에 미치는 영향을 확인한다. 모든 제품에 동일한 주 버전 규칙을 적용하지 않는다.",
+      "occurrences": 1
+    }
+  ]
+}

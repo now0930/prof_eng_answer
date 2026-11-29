@@ -1,0 +1,421 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_23.json",
+  "applied_anchor_ids": [
+    "sw10_scope_baseline",
+    "sw10_cost_change_control",
+    "sw10_control_philosophy",
+    "sw10_urs",
+    "sw10_frs",
+    "sw10_fds",
+    "sw10_sds",
+    "sw10_document_hierarchy_traceability",
+    "sw10_io_list",
+    "sw10_tag_list",
+    "sw10_alarm_list",
+    "sw10_interlock_list",
+    "sw10_logic_diagram",
+    "sw10_test_specification",
+    "sw10_fat",
+    "sw10_fat_limit",
+    "sw10_sat",
+    "sw10_loop_test",
+    "sw10_site_integration_test",
+    "sw10_performance_test",
+    "sw10_acceptance",
+    "sw10_punch_list",
+    "sw10_configuration_backup",
+    "sw10_change_punch_closure"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "sw10_scope_project_execution",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "sw10_sw04_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "sw10_sw02_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "sw10_sw03_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "sw10_feasibility",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw10_schedule_dependencies",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw10_cause_effect",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw10_fat_sat_relation",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "sw10_commissioning",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw10_as_built_handover",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json": "f45ac8eb7f0ddf263a1386582e962e7496c2179c",
+    "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json": "626c6ba52fd3d9c2f7025c52bd7727188976d5e4",
+    "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/model_answer.json": "4b8d1a604e43c075ecee9a6039fccf056b0aff2a",
+    "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/topic_importance.json": "bbfd7cf55498c1cd88eb03d65e4235279e2d58e7"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_scope_baseline",
+      "before": "Scope는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임, 수용기준을 정의하고 승인된 baseline으로 관리한다.",
+      "after": "프로젝트 범위에는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임 및 수용기준을 정의하고 승인된 기준선으로 관리한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_cost_change_control",
+      "before": "Cost는 인력·장비·라이선스·시험·현장지원·예비품·교육을 포함하고, 범위변경은 영향분석과 승인 후 예산·일정 baseline에 반영한다.",
+      "after": "비용에는 인력, 장비, 라이선스, 시험, 현장지원, 예비품 및 교육을 포함한다. 범위 변경은 영향분석과 승인 후 예산·일정 기준선에 반영한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_control_philosophy",
+      "before": "Control philosophy는 운전목표, 제어구조, 운전모드, 자동·수동 전환, Alarm·Interlock 원칙, Fail-safe와 비정상 운전 대응의 상위 기준이다.",
+      "after": "제어 철학(control philosophy)은 운전목표, 제어구조, 운전모드, 자동·수동 전환, 경보·인터록 원칙, 고장안전 및 비정상 운전 대응의 상위 기준이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_urs",
+      "before": "URS는 사용자가 필요로 하는 기능, 성능, 운전환경, 규제·품질, 인터페이스와 인수조건을 사용자 관점에서 정의한다.",
+      "after": "사용자 요구사항명세서(URS)는 필요한 기능, 성능, 운전환경, 규제·품질, 인터페이스 및 인수조건을 사용자 관점에서 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_frs",
+      "before": "FRS는 URS를 기능별 입력·처리·출력, 운전모드, Alarm·Interlock, 예외처리와 성능 요구로 구체화한다.",
+      "after": "기능 요구사항명세서(FRS)는 URS를 기능별 입력·처리·출력, 운전모드, 경보·인터록, 예외처리 및 성능 요구로 구체화한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_fds",
+      "before": "FDS는 기능 요구를 제어전략, 시퀀스, 화면, 데이터, 인터페이스, 권한과 진단 동작으로 설계 수준에서 정의한다.",
+      "after": "기능설계명세서(FDS)는 기능 요구를 제어전략, 시퀀스, 화면, 데이터, 인터페이스, 권한 및 진단 동작으로 설계 수준에서 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_sds",
+      "before": "SDS는 소프트웨어 모듈, 데이터 구조, 태스크, 통신, I/O 처리, 상태관리와 구현 제약을 상세 수준에서 정의한다.",
+      "after": "소프트웨어 설계명세서(SDS)는 모듈, 데이터 구조, 태스크, 통신, I/O 처리, 상태관리 및 구현 제약을 상세하게 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_document_hierarchy_traceability",
+      "before": "URS→FRS→FDS→SDS→시험명세→시험결과의 식별자와 양방향 추적을 유지하여 누락, 과잉구현과 미시험 요구를 검출한다.",
+      "after": "URS, FRS, FDS, SDS, 시험명세 및 시험결과 사이의 식별자와 양방향 추적성을 유지하여 누락, 과잉 구현 및 미시험 요구를 확인한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_io_list",
+      "before": "I/O list는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링과 연결 대상을 정의한다.",
+      "after": "I/O 목록에는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링 및 연결 대상을 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_tag_list",
+      "before": "Tag list는 설비·계기·소프트웨어 객체의 고유 Tag, 명칭, 위치, 서비스와 관련 문서 식별자를 관리한다.",
+      "after": "태그 목록은 설비, 계기 및 소프트웨어 객체의 고유 태그, 명칭, 위치, 서비스 및 관련 문서 식별자를 관리한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_alarm_list",
+      "before": "Alarm list는 Tag, 조건, 설정값, 우선순위, 지연·Deadband, 메시지와 운전자 조치를 직접 기록하거나 식별자로 연결된 승인 문서에서 관리하고 시험기준까지 추적한다.",
+      "after": "경보 목록은 태그, 발생조건, 설정값, 우선순위, 지연·불감대, 메시지 및 운전원 조치를 직접 기록하거나 승인된 관련 문서와 식별자로 연결하여 시험기준까지 추적한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_interlock_list",
+      "before": "Interlock list는 원인, 허용조건, 차단대상, 동작과 Latch·Reset을 정의하고 Bypass 권한, Fail-safe와 시험정보는 해당 문서 또는 식별자로 연결된 승인 문서에서 관리할 수 있다.",
+      "after": "인터록 목록에는 원인, 허용조건, 차단대상, 동작 및 래치·리셋을 정의한다. 바이패스 권한, 고장안전 및 시험정보는 해당 문서 또는 식별자로 연결된 승인 문서에서 관리할 수 있다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_logic_diagram",
+      "before": "Logic diagram은 Boolean 조건, Sequence·State, Timer, Interlock, 명령·Feedback과 예외경로를 구현 가능한 형태로 나타낸다.",
+      "after": "논리도는 불리언 조건, 시퀀스·상태, 타이머, 인터록, 명령·피드백 및 예외경로를 구현 가능한 형태로 표현한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_test_specification",
+      "before": "Test specification은 시험목적, 대상 baseline, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증적과 결함처리를 정의한다.",
+      "after": "시험명세에는 시험목적, 대상 기준선, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증거 및 결함처리를 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_fat",
+      "before": "FAT는 공급자 또는 통제된 시험환경에서 승인된 하드웨어·소프트웨어 구성과 문서 baseline을 대상으로 기능, 시퀀스, HMI, Alarm·Interlock, 통신과 복구를 검증한다.",
+      "after": "공장인수시험(FAT)은 공급자 또는 통제된 시험환경에서 승인된 하드웨어·소프트웨어 구성 및 문서 기준선을 대상으로 기능, 시퀀스, HMI, 경보·인터록, 통신 및 복구를 검증한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_fat_limit",
+      "before": "FAT는 Simulation과 I/O 모사를 활용할 수 있으나 실제 현장 배선, 설치환경, 공정 부하와 최종 인터페이스를 완전히 증명하지 못한다.",
+      "after": "FAT에서는 시뮬레이션과 I/O 모사를 활용할 수 있으나 실제 현장 배선, 설치환경, 공정 부하 및 최종 인터페이스까지 완전히 입증할 수는 없다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_sat",
+      "before": "SAT는 현장 설치 후 실제 배선·전원·네트워크·설비 인터페이스와 설치조건에서 기능, 통신, Alarm·Interlock과 운전 연계를 확인한다.",
+      "after": "현장인수시험(SAT)은 설치 후 실제 배선, 전원, 네트워크, 설비 인터페이스 및 설치조건에서 기능, 통신, 경보·인터록 및 운전 연계를 확인한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_loop_test",
+      "before": "Loop test는 해당 Loop의 현장 입력 또는 출력 종단에서 배선·I/O·스케일링·제어기·HMI까지 신호의 방향, 범위와 동작을 종단 간 확인한다. 폐루프 제어 Loop는 센서부터 제어기와 최종요소까지 확인하며, 최종요소가 없는 정보·감시 Loop는 해당 입력 종단까지 확인한다.",
+      "after": "루프시험은 해당 루프의 현장 입력·출력 종단, 배선, I/O, 스케일링, 제어기 및 HMI 사이의 신호 방향, 범위 및 동작을 확인한다. 폐루프 제어에서는 센서부터 제어기와 최종제어요소까지, 정보·감시 루프에서는 해당 입력 종단까지 확인한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_site_integration_test",
+      "before": "Site integration test는 DCS·PLC·SIS·패키지 설비·상위시스템 간 데이터, 명령, Handshake, 시간동기, 장애복구와 운전 시나리오를 확인한다.",
+      "after": "현장통합시험은 DCS, PLC, SIS, 패키지 설비 및 상위시스템 사이의 데이터, 명령, 핸드셰이크, 시간동기, 장애복구 및 운전 시나리오를 확인한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_performance_test",
+      "before": "Performance test는 처리량, 품질, 제어편차, 응답시간, 가용성, Alarm 부하 등 계약 성능을 정의된 조건·기간·측정방법과 허용기준으로 검증한다.",
+      "after": "성능시험은 처리량, 품질, 제어편차, 응답시간, 가용성 및 경보 부하 등 계약 성능을 정의된 조건, 기간, 측정방법 및 허용기준으로 검증한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_acceptance",
+      "before": "Acceptance는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품과 잔여 Punch 조건을 종합하여 계약상 수락을 결정한다.",
+      "after": "인수는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품 및 잔여 미결항목의 조건을 종합하여 계약상 수락 여부를 결정하는 활동이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_punch_list",
+      "before": "Punch list는 결함·미완료 항목을 안전·운전 영향과 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험과 closure 증적을 관리한다.",
+      "after": "미결항목 목록(punch list)은 결함과 미완료 항목을 안전·운전 영향 및 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험 및 종결 증거를 관리한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_configuration_backup",
+      "before": "프로젝트 전 과정에서 하드웨어·소프트웨어·Firmware·라이브러리·설정·문서 baseline과 백업을 식별하고 배포·복구 가능성을 확인한다.",
+      "after": "프로젝트 전 과정에서 하드웨어, 소프트웨어, 펌웨어, 라이브러리, 설정 및 문서의 기준선과 백업을 식별하고 배포·복구 가능성을 확인한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_change_punch_closure",
+      "before": "FAT 이후 변경과 Punch 수정은 영향분석, 승인, 문서·baseline 갱신, 선택된 회귀시험, 결과 승인과 closure까지 폐루프로 관리한다.",
+      "after": "FAT 이후 변경 및 미결항목 수정은 영향분석, 승인, 문서·기준선 갱신, 필요한 회귀시험, 결과 승인 및 종결까지 폐루프로 관리한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_scope_baseline",
+      "before": "Scope는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임, 수용기준을 정의하고 승인된 baseline으로 관리한다.",
+      "after": "프로젝트 범위에는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임 및 수용기준을 정의하고 승인된 기준선으로 관리한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_cost_change_control",
+      "before": "Cost는 인력·장비·라이선스·시험·현장지원·예비품·교육을 포함하고, 범위변경은 영향분석과 승인 후 예산·일정 baseline에 반영한다.",
+      "after": "비용에는 인력, 장비, 라이선스, 시험, 현장지원, 예비품 및 교육을 포함한다. 범위 변경은 영향분석과 승인 후 예산·일정 기준선에 반영한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_control_philosophy",
+      "before": "Control philosophy는 운전목표, 제어구조, 운전모드, 자동·수동 전환, Alarm·Interlock 원칙, Fail-safe와 비정상 운전 대응의 상위 기준이다.",
+      "after": "제어 철학(control philosophy)은 운전목표, 제어구조, 운전모드, 자동·수동 전환, 경보·인터록 원칙, 고장안전 및 비정상 운전 대응의 상위 기준이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_urs",
+      "before": "URS는 사용자가 필요로 하는 기능, 성능, 운전환경, 규제·품질, 인터페이스와 인수조건을 사용자 관점에서 정의한다.",
+      "after": "사용자 요구사항명세서(URS)는 필요한 기능, 성능, 운전환경, 규제·품질, 인터페이스 및 인수조건을 사용자 관점에서 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_frs",
+      "before": "FRS는 URS를 기능별 입력·처리·출력, 운전모드, Alarm·Interlock, 예외처리와 성능 요구로 구체화한다.",
+      "after": "기능 요구사항명세서(FRS)는 URS를 기능별 입력·처리·출력, 운전모드, 경보·인터록, 예외처리 및 성능 요구로 구체화한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_fds",
+      "before": "FDS는 기능 요구를 제어전략, 시퀀스, 화면, 데이터, 인터페이스, 권한과 진단 동작으로 설계 수준에서 정의한다.",
+      "after": "기능설계명세서(FDS)는 기능 요구를 제어전략, 시퀀스, 화면, 데이터, 인터페이스, 권한 및 진단 동작으로 설계 수준에서 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_sds",
+      "before": "SDS는 소프트웨어 모듈, 데이터 구조, 태스크, 통신, I/O 처리, 상태관리와 구현 제약을 상세 수준에서 정의한다.",
+      "after": "소프트웨어 설계명세서(SDS)는 모듈, 데이터 구조, 태스크, 통신, I/O 처리, 상태관리 및 구현 제약을 상세하게 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_document_hierarchy_traceability",
+      "before": "URS→FRS→FDS→SDS→시험명세→시험결과의 식별자와 양방향 추적을 유지하여 누락, 과잉구현과 미시험 요구를 검출한다.",
+      "after": "URS, FRS, FDS, SDS, 시험명세 및 시험결과 사이의 식별자와 양방향 추적성을 유지하여 누락, 과잉 구현 및 미시험 요구를 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_io_list",
+      "before": "I/O list는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링과 연결 대상을 정의한다.",
+      "after": "I/O 목록에는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링 및 연결 대상을 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_tag_list",
+      "before": "Tag list는 설비·계기·소프트웨어 객체의 고유 Tag, 명칭, 위치, 서비스와 관련 문서 식별자를 관리한다.",
+      "after": "태그 목록은 설비, 계기 및 소프트웨어 객체의 고유 태그, 명칭, 위치, 서비스 및 관련 문서 식별자를 관리한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_alarm_list",
+      "before": "Alarm list는 Tag, 조건, 설정값, 우선순위, 지연·Deadband, 메시지와 운전자 조치를 직접 기록하거나 식별자로 연결된 승인 문서에서 관리하고 시험기준까지 추적한다.",
+      "after": "경보 목록은 태그, 발생조건, 설정값, 우선순위, 지연·불감대, 메시지 및 운전원 조치를 직접 기록하거나 승인된 관련 문서와 식별자로 연결하여 시험기준까지 추적한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_interlock_list",
+      "before": "Interlock list는 원인, 허용조건, 차단대상, 동작과 Latch·Reset을 정의하고 Bypass 권한, Fail-safe와 시험정보는 해당 문서 또는 식별자로 연결된 승인 문서에서 관리할 수 있다.",
+      "after": "인터록 목록에는 원인, 허용조건, 차단대상, 동작 및 래치·리셋을 정의한다. 바이패스 권한, 고장안전 및 시험정보는 해당 문서 또는 식별자로 연결된 승인 문서에서 관리할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_logic_diagram",
+      "before": "Logic diagram은 Boolean 조건, Sequence·State, Timer, Interlock, 명령·Feedback과 예외경로를 구현 가능한 형태로 나타낸다.",
+      "after": "논리도는 불리언 조건, 시퀀스·상태, 타이머, 인터록, 명령·피드백 및 예외경로를 구현 가능한 형태로 표현한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_test_specification",
+      "before": "Test specification은 시험목적, 대상 baseline, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증적과 결함처리를 정의한다.",
+      "after": "시험명세에는 시험목적, 대상 기준선, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증거 및 결함처리를 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_fat",
+      "before": "FAT는 공급자 또는 통제된 시험환경에서 승인된 하드웨어·소프트웨어 구성과 문서 baseline을 대상으로 기능, 시퀀스, HMI, Alarm·Interlock, 통신과 복구를 검증한다.",
+      "after": "공장인수시험(FAT)은 공급자 또는 통제된 시험환경에서 승인된 하드웨어·소프트웨어 구성 및 문서 기준선을 대상으로 기능, 시퀀스, HMI, 경보·인터록, 통신 및 복구를 검증한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_fat_limit",
+      "before": "FAT는 Simulation과 I/O 모사를 활용할 수 있으나 실제 현장 배선, 설치환경, 공정 부하와 최종 인터페이스를 완전히 증명하지 못한다.",
+      "after": "FAT에서는 시뮬레이션과 I/O 모사를 활용할 수 있으나 실제 현장 배선, 설치환경, 공정 부하 및 최종 인터페이스까지 완전히 입증할 수는 없다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_sat",
+      "before": "SAT는 현장 설치 후 실제 배선·전원·네트워크·설비 인터페이스와 설치조건에서 기능, 통신, Alarm·Interlock과 운전 연계를 확인한다.",
+      "after": "현장인수시험(SAT)은 설치 후 실제 배선, 전원, 네트워크, 설비 인터페이스 및 설치조건에서 기능, 통신, 경보·인터록 및 운전 연계를 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_loop_test",
+      "before": "Loop test는 해당 Loop의 현장 입력 또는 출력 종단에서 배선·I/O·스케일링·제어기·HMI까지 신호의 방향, 범위와 동작을 종단 간 확인한다. 폐루프 제어 Loop는 센서부터 제어기와 최종요소까지 확인하며, 최종요소가 없는 정보·감시 Loop는 해당 입력 종단까지 확인한다.",
+      "after": "루프시험은 해당 루프의 현장 입력·출력 종단, 배선, I/O, 스케일링, 제어기 및 HMI 사이의 신호 방향, 범위 및 동작을 확인한다. 폐루프 제어에서는 센서부터 제어기와 최종제어요소까지, 정보·감시 루프에서는 해당 입력 종단까지 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_site_integration_test",
+      "before": "Site integration test는 DCS·PLC·SIS·패키지 설비·상위시스템 간 데이터, 명령, Handshake, 시간동기, 장애복구와 운전 시나리오를 확인한다.",
+      "after": "현장통합시험은 DCS, PLC, SIS, 패키지 설비 및 상위시스템 사이의 데이터, 명령, 핸드셰이크, 시간동기, 장애복구 및 운전 시나리오를 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_performance_test",
+      "before": "Performance test는 처리량, 품질, 제어편차, 응답시간, 가용성, Alarm 부하 등 계약 성능을 정의된 조건·기간·측정방법과 허용기준으로 검증한다.",
+      "after": "성능시험은 처리량, 품질, 제어편차, 응답시간, 가용성 및 경보 부하 등 계약 성능을 정의된 조건, 기간, 측정방법 및 허용기준으로 검증한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_acceptance",
+      "before": "Acceptance는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품과 잔여 Punch 조건을 종합하여 계약상 수락을 결정한다.",
+      "after": "인수는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품 및 잔여 미결항목의 조건을 종합하여 계약상 수락 여부를 결정하는 활동이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_punch_list",
+      "before": "Punch list는 결함·미완료 항목을 안전·운전 영향과 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험과 closure 증적을 관리한다.",
+      "after": "미결항목 목록(punch list)은 결함과 미완료 항목을 안전·운전 영향 및 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험 및 종결 증거를 관리한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_configuration_backup",
+      "before": "프로젝트 전 과정에서 하드웨어·소프트웨어·Firmware·라이브러리·설정·문서 baseline과 백업을 식별하고 배포·복구 가능성을 확인한다.",
+      "after": "프로젝트 전 과정에서 하드웨어, 소프트웨어, 펌웨어, 라이브러리, 설정 및 문서의 기준선과 백업을 식별하고 배포·복구 가능성을 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+      "anchor_id": "sw10_change_punch_closure",
+      "before": "FAT 이후 변경과 Punch 수정은 영향분석, 승인, 문서·baseline 갱신, 선택된 회귀시험, 결과 승인과 closure까지 폐루프로 관리한다.",
+      "after": "FAT 이후 변경 및 미결항목 수정은 영향분석, 승인, 문서·기준선 갱신, 필요한 회귀시험, 결과 승인 및 종결까지 폐루프로 관리한다.",
+      "occurrences": 1
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability",
+  "review_basis": "Direct before/after wording comparison; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_34.json",
+  "applied_anchor_ids": [
+    "sw01_platform_role_selection",
+    "sw01_hierarchical_architecture",
+    "sw01_remote_io_architecture",
+    "sw01_active_standby_architecture",
+    "sw01_fault_detection_isolation",
+    "sw01_state_synchronization",
+    "sw01_bumpless_transfer",
+    "sw01_failover_criteria",
+    "sw01_recovery_resynchronization",
+    "sw01_reliability_definition",
+    "sw01_single_point_failure",
+    "sw01_common_cause_failure",
+    "sw01_independence_diversity_separation",
+    "sw01_maintenance_online_test",
+    "sw01_acceptance_metrics"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "sw01_plc_architecture",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "sw01_dcs_architecture",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "sw01_scada_pc_role",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw01_redundancy_scope",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw01_power_io_server_network_redundancy",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw01_degraded_mode_local_control",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "sw01_maintainability_definition",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "sw01_availability_definition",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "sw01_availability_formula",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "sw01_series_parallel_reliability",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "sw01_selection_tradeoff",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json": "8f356891f6e8ab7961af344b2b0e29280c1f4aef",
+    "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json": "b10d9920f5f1417d6625efd9896854f83f200076",
+    "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/model_answer.json": "ae392f4fad826ea618a8332070d76359a74f1cf6",
+    "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/topic_importance.json": "c0aa571ba7f03a31c509043af7b8f035e8a40b7a"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_platform_role_selection",
+      "before": "PLC, DCS, SCADA, PC 기반 제어와 Remote I/O는 제어주기, 공정 연속성, 분산범위, 확장성, 유지보수성 및 장애영향을 기준으로 역할을 구분하고 선정해야 한다.",
+      "after": "PLC, DCS, SCADA, PC 기반 제어 및 원격 I/O는 제어주기, 공정 연속성, 분산범위, 확장성, 유지보수성 및 장애영향을 기준으로 역할을 구분하여 선정한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_hierarchical_architecture",
+      "before": "제어시스템은 현장기기·Remote I/O·제어기·제어네트워크·운전서버·운전원 단말의 계층으로 구성되며 제어경로와 감시경로의 장애영향을 구분해야 한다.",
+      "after": "제어시스템은 현장기기, 원격 I/O, 제어기, 제어네트워크, 운전서버 및 운전자 단말 등의 계층으로 구성되며 제어경로와 감시경로의 장애영향을 구분한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_remote_io_architecture",
+      "before": "Remote I/O는 현장 배선을 줄이고 분산 설치와 확장을 용이하게 하지만 통신망·커플러·전원 장애가 다수 신호에 공통 영향을 줄 수 있다.",
+      "after": "원격 I/O는 현장배선을 줄이고 분산 설치와 확장을 용이하게 하지만 통신망, 커플러 또는 전원 고장이 다수 신호에 공통 영향을 줄 수 있다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_active_standby_architecture",
+      "before": "Active/Standby 제어기 이중화는 주제어기와 대기제어기의 상태감시, 데이터 동기화, 절체판단 및 역할전환으로 구성된다.",
+      "after": "활성·대기 제어기의 이중화는 주제어기와 대기제어기의 상태감시, 데이터 동기화, 절체판단 및 역할전환으로 구성된다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_fault_detection_isolation",
+      "before": "절체는 Watchdog, Heartbeat, 자가진단, 통신상태, I/O Quality와 출력추종 상태를 조합하여 고장을 검출·격리한 뒤 수행해야 한다.",
+      "after": "절체는 워치독, 하트비트, 자기진단, 통신상태, I/O 품질 및 출력 추종상태를 조합하여 고장을 검출·격리한 후 수행한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_state_synchronization",
+      "before": "Standby 제어기는 프로그램 버전, 내부상태, PID 적분상태, Sequence 상태, Setpoint와 출력값을 필요한 주기와 일관성으로 동기화해야 한다.",
+      "after": "대기제어기는 프로그램 버전, 내부상태, PID 적분상태, 시퀀스 상태, 설정값 및 출력값을 필요한 주기와 일관성으로 동기화한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_bumpless_transfer",
+      "before": "Bumpless Transfer는 절체 전 Standby의 내부상태와 출력명령을 Active에 추종시키고 절체 후 출력연속성과 제어모드를 유지하도록 설계하는 것이다.",
+      "after": "무충격 절체(Bumpless Transfer)는 절체 전에 대기제어기의 내부상태와 출력명령이 주제어기를 추종하도록 하고 절체 후 출력 연속성과 제어모드를 유지하도록 설계하는 방식이다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_failover_criteria",
+      "before": "Failover 기준은 검출시간, 판정지속시간, 절체시간, 허용 공정중단시간, 오절체 위험과 복귀정책을 함께 고려해야 한다.",
+      "after": "장애전환 기준에는 고장검출시간, 판정 지속시간, 절체시간, 허용 공정중단시간, 오절체 위험 및 복귀정책을 함께 고려한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_recovery_resynchronization",
+      "before": "고장복구 후에는 원인확인, 건전성검증, 버전·상태 재동기화, 부하전환, 재발감시를 거쳐 계획적으로 원복해야 한다.",
+      "after": "고장복구 후에는 원인확인, 건전성검증, 버전·상태 재동기화, 부하전환 및 재발감시를 거쳐 계획적으로 원복한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_reliability_definition",
+      "before": "Reliability는 정해진 조건과 기간 동안 요구기능을 고장 없이 수행할 확률이며 시간구간을 포함하는 개념이다.",
+      "after": "신뢰도(Reliability)는 규정된 조건과 기간 동안 요구기능을 고장 없이 수행할 확률로 시간구간을 포함하는 개념이다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_single_point_failure",
+      "before": "Single Point of Failure는 하나의 고장만으로 요구기능 전체가 상실되는 구성요소 또는 경로이며 제어·전원·통신·냉각·시간동기·공통배선을 포함해 식별해야 한다.",
+      "after": "단일고장점(Single Point of Failure)은 하나의 고장으로 요구기능 전체가 상실되는 구성요소 또는 경로이다. 제어, 전원, 통신, 냉각, 시간동기 및 공통배선을 포함하여 식별한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_common_cause_failure",
+      "before": "Common Cause Failure는 공유 원인 하나가 다중 채널을 함께 고장내는 현상으로 동일 설계결함, 공통전원, 환경, 소프트웨어, 유지보수 오류가 원인이 될 수 있다.",
+      "after": "공통원인고장(CCF)은 하나의 공유 원인으로 여러 채널이 함께 고장나는 현상이다. 동일 설계결함, 공통전원, 환경, 소프트웨어 및 유지보수 오류 등이 원인이 될 수 있다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_independence_diversity_separation",
+      "before": "공통원인고장 저감은 전원·통신·배선의 독립성, 물리적 분리, 환경격리, 설계다양성, 독립시험과 변경통제를 조합하여 수행한다.",
+      "after": "공통원인고장을 줄이기 위해 전원·통신·배선의 독립성, 물리적 분리, 환경 격리, 설계 다양성, 독립시험 및 변경통제를 조합한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_maintenance_online_test",
+      "before": "고가용성은 온라인 교체, 정기 절체시험, 진단시험, 예비품, 장애기록과 복구훈련을 포함한 유지보수 체계가 실제로 작동할 때 달성된다.",
+      "after": "고가용성을 확보하려면 온라인 교체, 정기 절체시험, 진단시험, 예비품, 장애기록 및 복구훈련 등 유지보수 체계가 실제로 작동해야 한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_acceptance_metrics",
+      "before": "수용기준은 고장검출시간, 절체시간, 출력변동, 데이터손실, 복구시간, 가용도 목표와 정기시험 결과로 정량화해야 한다.",
+      "after": "수용기준은 고장검출시간, 절체시간, 출력변동, 데이터손실, 복구시간, 가용도 목표 및 정기시험 결과를 기준으로 정량화한다.",
+      "occurrences": 6
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_platform_role_selection",
+      "before": "PLC, DCS, SCADA, PC 기반 제어와 Remote I/O는 제어주기, 공정 연속성, 분산범위, 확장성, 유지보수성 및 장애영향을 기준으로 역할을 구분하고 선정해야 한다.",
+      "after": "PLC, DCS, SCADA, PC 기반 제어 및 원격 I/O는 제어주기, 공정 연속성, 분산범위, 확장성, 유지보수성 및 장애영향을 기준으로 역할을 구분하여 선정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_hierarchical_architecture",
+      "before": "제어시스템은 현장기기·Remote I/O·제어기·제어네트워크·운전서버·운전원 단말의 계층으로 구성되며 제어경로와 감시경로의 장애영향을 구분해야 한다.",
+      "after": "제어시스템은 현장기기, 원격 I/O, 제어기, 제어네트워크, 운전서버 및 운전자 단말 등의 계층으로 구성되며 제어경로와 감시경로의 장애영향을 구분한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_remote_io_architecture",
+      "before": "Remote I/O는 현장 배선을 줄이고 분산 설치와 확장을 용이하게 하지만 통신망·커플러·전원 장애가 다수 신호에 공통 영향을 줄 수 있다.",
+      "after": "원격 I/O는 현장배선을 줄이고 분산 설치와 확장을 용이하게 하지만 통신망, 커플러 또는 전원 고장이 다수 신호에 공통 영향을 줄 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_active_standby_architecture",
+      "before": "Active/Standby 제어기 이중화는 주제어기와 대기제어기의 상태감시, 데이터 동기화, 절체판단 및 역할전환으로 구성된다.",
+      "after": "활성·대기 제어기의 이중화는 주제어기와 대기제어기의 상태감시, 데이터 동기화, 절체판단 및 역할전환으로 구성된다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_fault_detection_isolation",
+      "before": "절체는 Watchdog, Heartbeat, 자가진단, 통신상태, I/O Quality와 출력추종 상태를 조합하여 고장을 검출·격리한 뒤 수행해야 한다.",
+      "after": "절체는 워치독, 하트비트, 자기진단, 통신상태, I/O 품질 및 출력 추종상태를 조합하여 고장을 검출·격리한 후 수행한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_state_synchronization",
+      "before": "Standby 제어기는 프로그램 버전, 내부상태, PID 적분상태, Sequence 상태, Setpoint와 출력값을 필요한 주기와 일관성으로 동기화해야 한다.",
+      "after": "대기제어기는 프로그램 버전, 내부상태, PID 적분상태, 시퀀스 상태, 설정값 및 출력값을 필요한 주기와 일관성으로 동기화한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_bumpless_transfer",
+      "before": "Bumpless Transfer는 절체 전 Standby의 내부상태와 출력명령을 Active에 추종시키고 절체 후 출력연속성과 제어모드를 유지하도록 설계하는 것이다.",
+      "after": "무충격 절체(Bumpless Transfer)는 절체 전에 대기제어기의 내부상태와 출력명령이 주제어기를 추종하도록 하고 절체 후 출력 연속성과 제어모드를 유지하도록 설계하는 방식이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_failover_criteria",
+      "before": "Failover 기준은 검출시간, 판정지속시간, 절체시간, 허용 공정중단시간, 오절체 위험과 복귀정책을 함께 고려해야 한다.",
+      "after": "장애전환 기준에는 고장검출시간, 판정 지속시간, 절체시간, 허용 공정중단시간, 오절체 위험 및 복귀정책을 함께 고려한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_recovery_resynchronization",
+      "before": "고장복구 후에는 원인확인, 건전성검증, 버전·상태 재동기화, 부하전환, 재발감시를 거쳐 계획적으로 원복해야 한다.",
+      "after": "고장복구 후에는 원인확인, 건전성검증, 버전·상태 재동기화, 부하전환 및 재발감시를 거쳐 계획적으로 원복한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_reliability_definition",
+      "before": "Reliability는 정해진 조건과 기간 동안 요구기능을 고장 없이 수행할 확률이며 시간구간을 포함하는 개념이다.",
+      "after": "신뢰도(Reliability)는 규정된 조건과 기간 동안 요구기능을 고장 없이 수행할 확률로 시간구간을 포함하는 개념이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_single_point_failure",
+      "before": "Single Point of Failure는 하나의 고장만으로 요구기능 전체가 상실되는 구성요소 또는 경로이며 제어·전원·통신·냉각·시간동기·공통배선을 포함해 식별해야 한다.",
+      "after": "단일고장점(Single Point of Failure)은 하나의 고장으로 요구기능 전체가 상실되는 구성요소 또는 경로이다. 제어, 전원, 통신, 냉각, 시간동기 및 공통배선을 포함하여 식별한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_common_cause_failure",
+      "before": "Common Cause Failure는 공유 원인 하나가 다중 채널을 함께 고장내는 현상으로 동일 설계결함, 공통전원, 환경, 소프트웨어, 유지보수 오류가 원인이 될 수 있다.",
+      "after": "공통원인고장(CCF)은 하나의 공유 원인으로 여러 채널이 함께 고장나는 현상이다. 동일 설계결함, 공통전원, 환경, 소프트웨어 및 유지보수 오류 등이 원인이 될 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_independence_diversity_separation",
+      "before": "공통원인고장 저감은 전원·통신·배선의 독립성, 물리적 분리, 환경격리, 설계다양성, 독립시험과 변경통제를 조합하여 수행한다.",
+      "after": "공통원인고장을 줄이기 위해 전원·통신·배선의 독립성, 물리적 분리, 환경 격리, 설계 다양성, 독립시험 및 변경통제를 조합한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_maintenance_online_test",
+      "before": "고가용성은 온라인 교체, 정기 절체시험, 진단시험, 예비품, 장애기록과 복구훈련을 포함한 유지보수 체계가 실제로 작동할 때 달성된다.",
+      "after": "고가용성을 확보하려면 온라인 교체, 정기 절체시험, 진단시험, 예비품, 장애기록 및 복구훈련 등 유지보수 체계가 실제로 작동해야 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+      "anchor_id": "sw01_acceptance_metrics",
+      "before": "수용기준은 고장검출시간, 절체시간, 출력변동, 데이터손실, 복구시간, 가용도 목표와 정기시험 결과로 정량화해야 한다.",
+      "after": "수용기준은 고장검출시간, 절체시간, 출력변동, 데이터손실, 복구시간, 가용도 목표 및 정기시험 결과를 기준으로 정량화한다.",
+      "occurrences": 1
+    }
+  ]
+}

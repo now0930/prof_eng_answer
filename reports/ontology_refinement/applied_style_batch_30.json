@@ -1,0 +1,443 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_12.json",
+  "applied_anchor_ids": [
+    "absolute_pressure_required",
+    "absolute_temperature_required",
+    "pressure_drop_ratio_definition",
+    "pressure_ratio_direction",
+    "gas_property_input_selection",
+    "compressibility_factor_meaning",
+    "heat_capacity_ratio_factor",
+    "valve_pressure_drop_ratio_factor_meaning",
+    "xT_valve_style_trim_travel_dependency",
+    "piping_geometry_factor_gas_service",
+    "xTP_fitting_adjusted_factor",
+    "no_fitting_reference_condition",
+    "choked_pressure_ratio_limit",
+    "sizing_ratio_minimum_selection",
+    "expansion_factor_physical_meaning",
+    "expansion_factor_subcritical_relation",
+    "expansion_factor_bounds",
+    "choked_flow_physical_meaning",
+    "choked_flow_not_zero_flow",
+    "choked_flow_downstream_independence",
+    "standard_volume_formula_structure",
+    "mass_flow_formula_structure",
+    "unit_constant_equation_dependency",
+    "required_vs_rated_gas_coefficient",
+    "selected_travel_xT_iteration",
+    "minimum_normal_maximum_gas_cases"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "compressible_control_valve_sizing_scope",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "flow_basis_standard_actual_mass_distinction",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "standard_condition_definition_required",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "subcritical_flow_behavior",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "fail_open_maximum_flow_case",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "steam_vapor_property_boundary",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "aerodynamic_noise_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "vendor_hand_calculation_crosscheck_gas",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json": "7631c902b28d0f36e31084dc6f623ca6cd129c0e",
+    "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json": "0c87f5297669bd5bef23fd827f49c0a42506a5f7",
+    "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/model_answer.json": "aacc293c5f60d07b7b6d3ca5cc39adc760f44b26",
+    "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/topic_importance.json": "d90aca28645c7068d4d99ef22f996739ea836dbc"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "absolute_pressure_required",
+      "before": "Gas sizing의 P1, P2와 pressure ratio에는 absolute pressure를 사용한다.",
+      "after": "가스 밸브 용량 산정의 P1, P2 및 압력비에는 절대압력을 사용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "absolute_temperature_required",
+      "before": "Gas sizing의 upstream temperature T1은 absolute temperature로 사용한다.",
+      "after": "가스 밸브 용량 산정의 상류온도 T1에는 절대온도를 사용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "pressure_drop_ratio_definition",
+      "before": "Pressure-drop ratio는 x=(P1-P2)/P1=ΔP/P1이다.",
+      "after": "압력강하비는 x=(P1−P2)/P1=ΔP/P1로 정의한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "pressure_ratio_direction",
+      "before": "동일 P1에서 P2가 감소하면 actual pressure-drop ratio x는 증가한다.",
+      "after": "P1이 일정하면 P2가 감소할수록 실제 압력강하비 x가 증가한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "gas_property_input_selection",
+      "before": "Gas sizing은 선택한 equation form에 따라 molecular weight, gas specific gravity 또는 inlet density를 사용한다.",
+      "after": "가스 밸브 용량 산정에는 선택한 산정식에 따라 분자량, 가스 비중 또는 입구 밀도를 사용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "compressibility_factor_meaning",
+      "before": "Z1은 inlet condition에서 real-gas behavior가 ideal-gas relation에서 벗어나는 정도를 보정한다.",
+      "after": "압축성계수 Z1은 입구조건에서 실제 기체가 이상기체 관계를 벗어나는 정도를 보정한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "heat_capacity_ratio_factor",
+      "before": "Fγ는 gas의 specific heat ratio가 choked limit와 expansion behavior에 미치는 영향을 보정한다.",
+      "after": "비열비 보정계수 Fγ는 기체 비열비가 초크 한계 및 팽창특성에 미치는 영향을 보정한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "valve_pressure_drop_ratio_factor_meaning",
+      "before": "xT는 bare valve의 choked-flow pressure-ratio 특성을 나타내는 manufacturer coefficient이다.",
+      "after": "압력강하비 계수 xT는 밸브 단독의 초크 유동 압력비 특성을 나타내는 제조사 계수이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "xT_valve_style_trim_travel_dependency",
+      "before": "xT는 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
+      "after": "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "piping_geometry_factor_gas_service",
+      "before": "Gas sizing의 FP는 directly attached reducer·expander와 fitting이 assembly capacity에 미치는 영향을 보정한다.",
+      "after": "가스 용량 산정의 배관 형상계수 FP는 직접 연결된 축소관, 확대관 및 기타 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "xTP_fitting_adjusted_factor",
+      "before": "xTP는 attached fittings의 영향을 포함한 pressure-drop-ratio factor이다.",
+      "after": "xTP는 부착 배관부속의 영향을 반영한 압력강하비 계수이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "no_fitting_reference_condition",
+      "before": "Sizing method가 요구하는 조건에서 attached fitting 영향이 없으면 일반적으로 FP=1이고 xTP=xT로 취급할 수 있다.",
+      "after": "적용 산정법의 조건에서 부착 배관부속의 영향이 없으면 일반적으로 FP=1, xTP=xT로 취급할 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "choked_pressure_ratio_limit",
+      "before": "Common relation에서 choked pressure-ratio limit는 bare valve에서 FγxT, fitting assembly에서 FγxTP로 표현된다.",
+      "after": "일반적인 산정 관계에서 초크 한계 압력강하비는 밸브 단독의 경우 FγxT, 부착 배관부속을 포함한 조립체의 경우 FγxTP로 나타낸다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "sizing_ratio_minimum_selection",
+      "before": "Sizing ratio는 actual x와 choked limit 중 작은 값을 사용한다.",
+      "after": "용량 산정용 압력강하비는 실제 압력강하비 x와 초크 한계 중 작은 값을 사용한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "expansion_factor_physical_meaning",
+      "before": "Expansion factor Y는 gas가 valve 통과 중 팽창하면서 density가 감소하는 영향을 보정한다.",
+      "after": "팽창계수 Y는 가스가 밸브를 통과하면서 팽창하여 밀도가 감소하는 영향을 보정한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "expansion_factor_subcritical_relation",
+      "before": "Common subcritical relation에서 Y=1-xsizing/(3FγxT) 또는 fitting-adjusted xTP 형태를 사용한다.",
+      "after": "일반적인 비초크 조건에서는 Y=1−xsizing/(3FγxT) 또는 부착 배관부속을 반영한 xTP 형태의 식을 사용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "expansion_factor_bounds",
+      "before": "Common standard relation에서 Y는 1 이하이고 choked limit에서 2/3에 도달한다.",
+      "after": "일반적인 표준 산정 관계에서 팽창계수 Y는 1 이하이며 초크 한계에서 2/3에 도달한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "choked_flow_physical_meaning",
+      "before": "Choked flow는 valve 내부 제한부에서 compressible-flow limit에 도달하여 downstream pressure 감소에 대한 mass-flow 민감도가 크게 줄어든 상태이다.",
+      "after": "초크 유동은 밸브 내부 제한부에서 압축성 유동의 한계에 도달하여 하류압력 감소에 대한 질량유량의 감도가 크게 감소한 상태이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "choked_flow_not_zero_flow",
+      "before": "Choked flow는 유량이 정지하거나 0이 되는 현상이 아니다.",
+      "after": "초크 유동은 유량이 정지하거나 0이 되는 현상이 아니다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "choked_flow_downstream_independence",
+      "before": "Choked limit 이후 downstream pressure를 더 낮춰도 동일 upstream condition과 valve state에서 flow가 무한히 증가하지 않는다.",
+      "after": "초크 한계 이후 동일한 상류조건과 밸브 상태에서 하류압력을 더 낮춰도 유량이 무한히 증가하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "standard_volume_formula_structure",
+      "before": "Standard-volume gas equation은 FP·C·P1·Y와 sqrt(xsizing/(M·T1·Z1)) 또는 대응 gas-specific-gravity term의 구조를 갖는다.",
+      "after": "표준체적유량 기준의 가스 산정식은 FP·C·P1·Y와 √(xsizing/(M·T1·Z1)) 또는 이에 대응하는 가스 비중 항의 구조를 가진다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "mass_flow_formula_structure",
+      "before": "Mass-flow equation은 FP·C·Y와 sqrt(xsizing·P1·ρ1) 구조를 갖는다.",
+      "after": "질량유량 기준의 산정식은 FP·C·Y와 √(xsizing·P1·ρ1)의 구조를 가진다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "unit_constant_equation_dependency",
+      "before": "N 상수는 flow basis, pressure·temperature unit, molecular-weight·density representation과 equation form에 따라 선택한다.",
+      "after": "산정식의 상수 N은 유량 기준, 압력·온도 단위, 분자량·밀도의 표현방식 및 산정식 형태에 따라 선택한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "required_vs_rated_gas_coefficient",
+      "before": "Required Cv 또는 Kv는 process gas condition에서 필요한 capacity이고 rated coefficient는 selected trim이 제공하는 catalog capacity이다.",
+      "after": "요구 Cv 또는 Kv는 공정 가스조건에서 필요한 용량이며 정격계수는 선정 트림의 카탈로그 용량이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "selected_travel_xT_iteration",
+      "before": "Selected trim과 travel에서 xT 또는 xTP가 최초 가정과 달라지면 required coefficient와 travel을 반복 계산한다.",
+      "after": "선정 트림 및 개도에서 xT 또는 xTP가 초기 가정과 달라지면 요구 유량계수와 개도를 반복 계산한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "minimum_normal_maximum_gas_cases",
+      "before": "Minimum, normal과 maximum gas-flow 조건에서 pressure, temperature, property와 required coefficient를 각각 검토한다.",
+      "after": "최소·정상·최대 가스유량 조건에서 압력, 온도, 물성 및 요구 유량계수를 각각 검토한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "absolute_pressure_required",
+      "before": "Gas sizing의 P1, P2와 pressure ratio에는 absolute pressure를 사용한다.",
+      "after": "가스 밸브 용량 산정의 P1, P2 및 압력비에는 절대압력을 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "absolute_temperature_required",
+      "before": "Gas sizing의 upstream temperature T1은 absolute temperature로 사용한다.",
+      "after": "가스 밸브 용량 산정의 상류온도 T1에는 절대온도를 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "pressure_drop_ratio_definition",
+      "before": "Pressure-drop ratio는 x=(P1-P2)/P1=ΔP/P1이다.",
+      "after": "압력강하비는 x=(P1−P2)/P1=ΔP/P1로 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "pressure_ratio_direction",
+      "before": "동일 P1에서 P2가 감소하면 actual pressure-drop ratio x는 증가한다.",
+      "after": "P1이 일정하면 P2가 감소할수록 실제 압력강하비 x가 증가한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "gas_property_input_selection",
+      "before": "Gas sizing은 선택한 equation form에 따라 molecular weight, gas specific gravity 또는 inlet density를 사용한다.",
+      "after": "가스 밸브 용량 산정에는 선택한 산정식에 따라 분자량, 가스 비중 또는 입구 밀도를 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "compressibility_factor_meaning",
+      "before": "Z1은 inlet condition에서 real-gas behavior가 ideal-gas relation에서 벗어나는 정도를 보정한다.",
+      "after": "압축성계수 Z1은 입구조건에서 실제 기체가 이상기체 관계를 벗어나는 정도를 보정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "heat_capacity_ratio_factor",
+      "before": "Fγ는 gas의 specific heat ratio가 choked limit와 expansion behavior에 미치는 영향을 보정한다.",
+      "after": "비열비 보정계수 Fγ는 기체 비열비가 초크 한계 및 팽창특성에 미치는 영향을 보정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "valve_pressure_drop_ratio_factor_meaning",
+      "before": "xT는 bare valve의 choked-flow pressure-ratio 특성을 나타내는 manufacturer coefficient이다.",
+      "after": "압력강하비 계수 xT는 밸브 단독의 초크 유동 압력비 특성을 나타내는 제조사 계수이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "xT_valve_style_trim_travel_dependency",
+      "before": "xT는 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
+      "after": "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "piping_geometry_factor_gas_service",
+      "before": "Gas sizing의 FP는 directly attached reducer·expander와 fitting이 assembly capacity에 미치는 영향을 보정한다.",
+      "after": "가스 용량 산정의 배관 형상계수 FP는 직접 연결된 축소관, 확대관 및 기타 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "xTP_fitting_adjusted_factor",
+      "before": "xTP는 attached fittings의 영향을 포함한 pressure-drop-ratio factor이다.",
+      "after": "xTP는 부착 배관부속의 영향을 반영한 압력강하비 계수이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "no_fitting_reference_condition",
+      "before": "Sizing method가 요구하는 조건에서 attached fitting 영향이 없으면 일반적으로 FP=1이고 xTP=xT로 취급할 수 있다.",
+      "after": "적용 산정법의 조건에서 부착 배관부속의 영향이 없으면 일반적으로 FP=1, xTP=xT로 취급할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "choked_pressure_ratio_limit",
+      "before": "Common relation에서 choked pressure-ratio limit는 bare valve에서 FγxT, fitting assembly에서 FγxTP로 표현된다.",
+      "after": "일반적인 산정 관계에서 초크 한계 압력강하비는 밸브 단독의 경우 FγxT, 부착 배관부속을 포함한 조립체의 경우 FγxTP로 나타낸다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "sizing_ratio_minimum_selection",
+      "before": "Sizing ratio는 actual x와 choked limit 중 작은 값을 사용한다.",
+      "after": "용량 산정용 압력강하비는 실제 압력강하비 x와 초크 한계 중 작은 값을 사용한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "expansion_factor_physical_meaning",
+      "before": "Expansion factor Y는 gas가 valve 통과 중 팽창하면서 density가 감소하는 영향을 보정한다.",
+      "after": "팽창계수 Y는 가스가 밸브를 통과하면서 팽창하여 밀도가 감소하는 영향을 보정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "expansion_factor_subcritical_relation",
+      "before": "Common subcritical relation에서 Y=1-xsizing/(3FγxT) 또는 fitting-adjusted xTP 형태를 사용한다.",
+      "after": "일반적인 비초크 조건에서는 Y=1−xsizing/(3FγxT) 또는 부착 배관부속을 반영한 xTP 형태의 식을 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "expansion_factor_bounds",
+      "before": "Common standard relation에서 Y는 1 이하이고 choked limit에서 2/3에 도달한다.",
+      "after": "일반적인 표준 산정 관계에서 팽창계수 Y는 1 이하이며 초크 한계에서 2/3에 도달한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "choked_flow_physical_meaning",
+      "before": "Choked flow는 valve 내부 제한부에서 compressible-flow limit에 도달하여 downstream pressure 감소에 대한 mass-flow 민감도가 크게 줄어든 상태이다.",
+      "after": "초크 유동은 밸브 내부 제한부에서 압축성 유동의 한계에 도달하여 하류압력 감소에 대한 질량유량의 감도가 크게 감소한 상태이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "choked_flow_not_zero_flow",
+      "before": "Choked flow는 유량이 정지하거나 0이 되는 현상이 아니다.",
+      "after": "초크 유동은 유량이 정지하거나 0이 되는 현상이 아니다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "choked_flow_downstream_independence",
+      "before": "Choked limit 이후 downstream pressure를 더 낮춰도 동일 upstream condition과 valve state에서 flow가 무한히 증가하지 않는다.",
+      "after": "초크 한계 이후 동일한 상류조건과 밸브 상태에서 하류압력을 더 낮춰도 유량이 무한히 증가하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "standard_volume_formula_structure",
+      "before": "Standard-volume gas equation은 FP·C·P1·Y와 sqrt(xsizing/(M·T1·Z1)) 또는 대응 gas-specific-gravity term의 구조를 갖는다.",
+      "after": "표준체적유량 기준의 가스 산정식은 FP·C·P1·Y와 √(xsizing/(M·T1·Z1)) 또는 이에 대응하는 가스 비중 항의 구조를 가진다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "mass_flow_formula_structure",
+      "before": "Mass-flow equation은 FP·C·Y와 sqrt(xsizing·P1·ρ1) 구조를 갖는다.",
+      "after": "질량유량 기준의 산정식은 FP·C·Y와 √(xsizing·P1·ρ1)의 구조를 가진다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "unit_constant_equation_dependency",
+      "before": "N 상수는 flow basis, pressure·temperature unit, molecular-weight·density representation과 equation form에 따라 선택한다.",
+      "after": "산정식의 상수 N은 유량 기준, 압력·온도 단위, 분자량·밀도의 표현방식 및 산정식 형태에 따라 선택한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "required_vs_rated_gas_coefficient",
+      "before": "Required Cv 또는 Kv는 process gas condition에서 필요한 capacity이고 rated coefficient는 selected trim이 제공하는 catalog capacity이다.",
+      "after": "요구 Cv 또는 Kv는 공정 가스조건에서 필요한 용량이며 정격계수는 선정 트림의 카탈로그 용량이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "selected_travel_xT_iteration",
+      "before": "Selected trim과 travel에서 xT 또는 xTP가 최초 가정과 달라지면 required coefficient와 travel을 반복 계산한다.",
+      "after": "선정 트림 및 개도에서 xT 또는 xTP가 초기 가정과 달라지면 요구 유량계수와 개도를 반복 계산한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+      "anchor_id": "minimum_normal_maximum_gas_cases",
+      "before": "Minimum, normal과 maximum gas-flow 조건에서 pressure, temperature, property와 required coefficient를 각각 검토한다.",
+      "after": "최소·정상·최대 가스유량 조건에서 압력, 온도, 물성 및 요구 유량계수를 각각 검토한다.",
+      "occurrences": 1
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "bode_frequency_response_stability_margin_bandwidth",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_06.json",
+  "applied_anchor_ids": [
+    "log_frequency_and_decibel",
+    "phase_contribution_nonminimum_phase",
+    "positive_gain_shift",
+    "gain_phase_crossover_frequencies",
+    "gain_margin_calculation",
+    "multiple_or_missing_crossovers",
+    "margin_transient_response_approximation",
+    "delay_and_nonminimum_phase_limits",
+    "sensitivity_robustness_noise_tradeoff",
+    "compensator_and_field_validation"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "open_loop_closed_loop_roles",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "pole_zero_magnitude_slopes",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "phase_margin_calculation",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "closed_loop_bandwidth",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json": "64f1b54adcfd3a4aba437471b909c8da676a6a37",
+    "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json": "3dd3a7f455274239115a4c40f66f5d2e87e0f9af",
+    "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/model_answer.json": "e03015b0c060f2891bf534cff4045e334841fb02",
+    "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/topic_importance.json": "11c48ae779899fcc073e2068fcff4aa92dcb6f3d"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "log_frequency_and_decibel",
+      "before": "Bode 크기선도는 로그 주파수축에서 20log10|L(jω)|로 진폭비를 표현하며, 전달함수 곱은 dB 크기와 위상의 합으로 나타낸다.",
+      "after": "Bode 크기선도는 로그 주파수축에서 진폭비를 20log10|L(jω)|로 표현한다. 전달함수의 곱은 dB 크기의 합과 위상의 합으로 나타낸다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "phase_contribution_nonminimum_phase",
+      "before": "좌반평면 영점은 양의 위상, 좌반평면 극점은 음의 위상을 기여하며 우반평면 영점은 대응 좌반평면 영점과 크기는 같을 수 있지만 추가 위상지연을 만든다.",
+      "after": "좌반평면 영점은 양의 위상, 좌반평면 극점은 음의 위상을 기여한다. 우반평면 영점은 대응하는 좌반평면 영점과 크기 특성이 같을 수 있으나 추가 위상지연을 발생시킨다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "positive_gain_shift",
+      "before": "양의 상수 이득 K는 크기선도를 20log10K만큼 평행 이동시키고 위상선도 자체는 바꾸지 않지만, 교차주파수와 안정여유는 달라질 수 있다.",
+      "after": "양의 상수 이득 K는 크기선도를 20log10K만큼 평행 이동시킨다. 위상선도 자체는 변하지 않지만 교차주파수와 안정여유는 달라질 수 있다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "gain_phase_crossover_frequencies",
+      "before": "이득교차주파수 ω_gc는 |L(jω_gc)|=1인 주파수이고, 위상교차주파수 ω_pc는 위상이 -(2k+1)180°에 도달하는 주파수이므로 서로 다른 조건이다.",
+      "after": "이득교차주파수 ω_gc는 |L(jω_gc)|=1을 만족하는 주파수이다. 위상교차주파수 ω_pc는 위상이 −(2k+1)180°에 도달하는 주파수이며 두 조건은 서로 다르다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "gain_margin_calculation",
+      "before": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 구하며 dB 표현은 GM_dB=-20log10|L(jω_pc)|이다.",
+      "after": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 계산한다. dB로 나타내면 GM_dB=−20log10|L(jω_pc)|이다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "multiple_or_missing_crossovers",
+      "before": "0 dB 또는 -180° 교차가 없으면 해당 고전적 margin이 정의되지 않거나 무한대로 표현될 수 있고, 다중 교차점에서는 모든 관련 교차점과 전체 안정성을 검토해야 한다.",
+      "after": "0 dB 또는 −180° 교차가 없으면 해당 고전적 안정여유가 정의되지 않거나 무한대로 표현될 수 있다. 교차점이 여러 개이면 관련 교차점 전체와 폐루프 안정성을 검토한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "margin_transient_response_approximation",
+      "before": "PM 증가와 감쇠 증가·overshoot 감소, bandwidth 증가와 응답속도 향상의 관계는 dominant second-order와 유사한 조건에서 사용하는 근사적 설계 경향이다.",
+      "after": "위상여유 증가와 감쇠 증가·오버슈트 감소, 대역폭 증가와 응답속도 향상 사이의 관계는 지배적 2차계와 유사한 조건에서 적용하는 근사적 설계 경향이다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "delay_and_nonminimum_phase_limits",
+      "before": "순수 시간지연 e^{-sτ}는 크기 1과 위상 -ωτ rad를 가지며, 우반평면 영점과 함께 추가 위상지연 및 달성 가능한 대역폭·안정여유의 한계를 만든다.",
+      "after": "순수 시간지연 e^(−sτ)의 주파수응답은 크기 1, 위상 −ωτ rad이다. 시간지연과 우반평면 영점은 추가 위상지연을 발생시키고 달성 가능한 대역폭 및 안정여유를 제한한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "sensitivity_robustness_noise_tradeoff",
+      "before": "S(s)=1/(1+L(s))와 T(s)=L(s)/(1+L(s))를 이용해 저주파 추종·외란 억제와 고주파 잡음·미모델 동특성 사이의 trade-off를 평가한다.",
+      "after": "감도함수 S(s)=1/(1+L(s))와 상보감도함수 T(s)=L(s)/(1+L(s))로 저주파 추종 및 외란 억제와 고주파 잡음 및 미모델 동특성 사이의 절충을 평가한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+      "anchor_id": "compensator_and_field_validation",
+      "before": "lead·lag·PID 보상은 목표 crossover, PM, 저주파 이득과 잡음 조건을 함께 고려하고, 적용 전 운전점·시간지연·포화·rate limit·deadband·모델 오차를 검증한다.",
+      "after": "진상, 지상 및 PID 보상은 목표 교차주파수, 위상여유, 저주파 이득 및 잡음 조건을 고려하여 설계한다. 적용 전 운전점, 시간지연, 포화, 변화율 제한, 불감대 및 모델오차를 검증한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "log_frequency_and_decibel",
+      "before": "Bode 크기선도는 로그 주파수축에서 20log10|L(jω)|로 진폭비를 표현하며, 전달함수 곱은 dB 크기와 위상의 합으로 나타낸다.",
+      "after": "Bode 크기선도는 로그 주파수축에서 진폭비를 20log10|L(jω)|로 표현한다. 전달함수의 곱은 dB 크기의 합과 위상의 합으로 나타낸다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "phase_contribution_nonminimum_phase",
+      "before": "좌반평면 영점은 양의 위상, 좌반평면 극점은 음의 위상을 기여하며 우반평면 영점은 대응 좌반평면 영점과 크기는 같을 수 있지만 추가 위상지연을 만든다.",
+      "after": "좌반평면 영점은 양의 위상, 좌반평면 극점은 음의 위상을 기여한다. 우반평면 영점은 대응하는 좌반평면 영점과 크기 특성이 같을 수 있으나 추가 위상지연을 발생시킨다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "positive_gain_shift",
+      "before": "양의 상수 이득 K는 크기선도를 20log10K만큼 평행 이동시키고 위상선도 자체는 바꾸지 않지만, 교차주파수와 안정여유는 달라질 수 있다.",
+      "after": "양의 상수 이득 K는 크기선도를 20log10K만큼 평행 이동시킨다. 위상선도 자체는 변하지 않지만 교차주파수와 안정여유는 달라질 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "gain_phase_crossover_frequencies",
+      "before": "이득교차주파수 ω_gc는 |L(jω_gc)|=1인 주파수이고, 위상교차주파수 ω_pc는 위상이 -(2k+1)180°에 도달하는 주파수이므로 서로 다른 조건이다.",
+      "after": "이득교차주파수 ω_gc는 |L(jω_gc)|=1을 만족하는 주파수이다. 위상교차주파수 ω_pc는 위상이 −(2k+1)180°에 도달하는 주파수이며 두 조건은 서로 다르다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "gain_margin_calculation",
+      "before": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 구하며 dB 표현은 GM_dB=-20log10|L(jω_pc)|이다.",
+      "after": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 계산한다. dB로 나타내면 GM_dB=−20log10|L(jω_pc)|이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "multiple_or_missing_crossovers",
+      "before": "0 dB 또는 -180° 교차가 없으면 해당 고전적 margin이 정의되지 않거나 무한대로 표현될 수 있고, 다중 교차점에서는 모든 관련 교차점과 전체 안정성을 검토해야 한다.",
+      "after": "0 dB 또는 −180° 교차가 없으면 해당 고전적 안정여유가 정의되지 않거나 무한대로 표현될 수 있다. 교차점이 여러 개이면 관련 교차점 전체와 폐루프 안정성을 검토한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "margin_transient_response_approximation",
+      "before": "PM 증가와 감쇠 증가·overshoot 감소, bandwidth 증가와 응답속도 향상의 관계는 dominant second-order와 유사한 조건에서 사용하는 근사적 설계 경향이다.",
+      "after": "위상여유 증가와 감쇠 증가·오버슈트 감소, 대역폭 증가와 응답속도 향상 사이의 관계는 지배적 2차계와 유사한 조건에서 적용하는 근사적 설계 경향이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "delay_and_nonminimum_phase_limits",
+      "before": "순수 시간지연 e^{-sτ}는 크기 1과 위상 -ωτ rad를 가지며, 우반평면 영점과 함께 추가 위상지연 및 달성 가능한 대역폭·안정여유의 한계를 만든다.",
+      "after": "순수 시간지연 e^(−sτ)의 주파수응답은 크기 1, 위상 −ωτ rad이다. 시간지연과 우반평면 영점은 추가 위상지연을 발생시키고 달성 가능한 대역폭 및 안정여유를 제한한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "sensitivity_robustness_noise_tradeoff",
+      "before": "S(s)=1/(1+L(s))와 T(s)=L(s)/(1+L(s))를 이용해 저주파 추종·외란 억제와 고주파 잡음·미모델 동특성 사이의 trade-off를 평가한다.",
+      "after": "감도함수 S(s)=1/(1+L(s))와 상보감도함수 T(s)=L(s)/(1+L(s))로 저주파 추종 및 외란 억제와 고주파 잡음 및 미모델 동특성 사이의 절충을 평가한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+      "anchor_id": "compensator_and_field_validation",
+      "before": "lead·lag·PID 보상은 목표 crossover, PM, 저주파 이득과 잡음 조건을 함께 고려하고, 적용 전 운전점·시간지연·포화·rate limit·deadband·모델 오차를 검증한다.",
+      "after": "진상, 지상 및 PID 보상은 목표 교차주파수, 위상여유, 저주파 이득 및 잡음 조건을 고려하여 설계한다. 적용 전 운전점, 시간지연, 포화, 변화율 제한, 불감대 및 모델오차를 검증한다.",
+      "occurrences": 1
+    }
+  ]
+}

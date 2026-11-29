@@ -5,7 +5,7 @@
   "anchors": [
     {
       "anchor_id": "acl_current_loop_principle",
-      "statement": "4–20 mA 루프는 직렬 경로의 동일 전류를 측정변수에 대응시켜 원거리로 전송하는 아날로그 신호 방식이다.",
+      "statement": "4–20 mA 전류루프는 직렬회로의 동일한 전류를 측정변수에 대응시켜 원거리로 전송하는 아날로그 신호방식이다.",
       "expected": "전류루프의 직렬 전류와 측정변수 대응 원리를 설명한다.",
       "keywords": ["4-20 mA", "current loop", "전류 루프", "직렬 전류"],
       "required": true,
@@ -13,7 +13,7 @@
     },
     {
       "anchor_id": "acl_live_zero_fault_discrimination",
-      "statement": "4 mA live zero는 정상 0% 공정값과 0 mA 근방의 단선·전원 상실을 구분하고 2선식 기기의 동작 전력을 제공한다.",
+      "statement": "4 mA 라이브제로는 정상 0% 공정값과 0 mA 부근의 단선·전원상실 상태를 구분할 수 있게 하며 2선식 계기의 동작전력을 제공한다.",
       "expected": "live zero의 고장 식별과 loop-powered 기능을 연결한다.",
       "keywords": ["live zero", "4 mA", "0 mA", "단선", "loop powered"],
       "required": true,
@@ -21,7 +21,7 @@
     },
     {
       "anchor_id": "acl_two_wire_loop_powered",
-      "statement": "2선식 transmitter는 전원과 신호가 한 쌍을 공유하며 외부 loop supply에서 공급된 전류로 기기를 구동하고 측정값을 전송한다.",
+      "statement": "2선식 트랜스미터는 전원과 신호에 동일한 한 쌍의 배선을 사용한다. 외부 루프전원에서 공급된 전류로 동작하면서 측정값을 전송한다.",
       "expected": "2선식의 전원·신호 공유와 외부 루프 전원 필요성을 설명한다.",
       "keywords": ["2-wire", "2선식", "loop powered", "loop supply"],
       "required": true,
@@ -29,7 +29,7 @@
     },
     {
       "anchor_id": "acl_active_source_output",
-      "statement": "Active 또는 sourcing 출력은 transmitter가 신호 루프에 전원과 전류를 공급하는 형식으로, passive input 또는 적합한 부하와 결선한다.",
+      "statement": "능동형 또는 소싱 출력은 트랜스미터가 신호루프에 전원과 전류를 공급하는 형식이다. 수동형 입력 또는 적합한 부하와 결선한다.",
       "expected": "active/source의 전원 공급 주체와 적합한 수신부를 설명한다.",
       "keywords": ["active output", "sourcing", "source", "전원 공급"],
       "required": true,
@@ -37,7 +37,7 @@
     },
     {
       "anchor_id": "acl_passive_sink_output",
-      "statement": "Passive 또는 sinking 출력은 신호 루프의 외부 전원을 받아 전류를 조절하는 형식으로, powered input 또는 별도 loop supply와 결선한다.",
+      "statement": "수동형 또는 싱킹 출력은 외부 루프전원을 받아 전류를 조절하는 형식이다. 전원을 공급하는 입력 또는 별도 루프전원과 결선한다.",
       "expected": "passive/sink의 외부 전원 필요성과 수신부 호환성을 설명한다.",
       "keywords": ["passive output", "sinking", "sink", "powered input"],
       "required": true,
@@ -53,7 +53,7 @@
     },
     {
       "anchor_id": "acl_compliance_voltage_load_budget",
-      "statement": "루프는 공급전압이 transmitter의 최소 동작전압과 cable·barrier·indicator·input resistance의 최대 전압강하를 감당하는 compliance/load budget을 만족해야 한다.",
+      "statement": "공급전압은 트랜스미터의 최소 동작전압과 케이블, 배리어, 지시계 및 입력저항의 최대 전압강하를 충족해야 한다. 루프의 허용 전압 및 부하 조건을 확인한다.",
       "expected": "선로저항이 전류루프에 무관하다고 절대화하지 않고 전압 여유를 계산한다.",
       "keywords": ["compliance voltage", "load budget", "loop resistance", "전압 강하"],
       "required": true,
@@ -61,7 +61,7 @@
     },
     {
       "anchor_id": "acl_resistor_voltage_measurement",
-      "statement": "수신저항 양단 전압을 안전하게 측정하면 I=V/R로 루프 전류를 확인할 수 있지만 저항값과 카드 구조를 먼저 확인해야 한다.",
+      "statement": "수신저항 양단의 전압을 안전하게 측정하면 I=V/R로 루프전류를 확인할 수 있다. 측정 전에 저항값과 입력카드의 구조를 확인한다.",
       "expected": "알려진 저항값에서 전압 측정으로 전류를 역산하며 250 ohm을 절대화하지 않는다.",
       "keywords": ["I=V/R", "250 ohm", "수신 저항", "전압 측정"],
       "required": false,

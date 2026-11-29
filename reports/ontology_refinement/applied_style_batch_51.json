@@ -1,0 +1,180 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_system_operations_maintenance_calibration_inspection_spares_kpi",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_23.json",
+  "applied_anchor_ids": [
+    "calibration_as_found_as_left_oot",
+    "inspection_program_routine_functional_loop",
+    "kpi_mtbf_definition_boundary",
+    "kpi_intrinsic_availability_equation",
+    "kpi_pm_compliance_backlog_schedule"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "om_asset_register_system_boundary",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "maintenance_strategy_corrective_preventive_condition_predictive",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "maintenance_criticality_risk_prioritization",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "maintenance_plan_task_interval_basis",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "work_order_history_closed_loop",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "failure_coding_rca_bad_actor_feedback",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "calibration_program_traceability",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "calibration_interval_risk_history",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "calibration_reference_standard_control",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "inspection_findings_defect_priority_closeout",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "deferred_maintenance_risk_control",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "spares_criticality_classification",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "spares_stock_policy_reorder_leadtime",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "spares_preservation_shelf_life_rotation",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "spares_obsolescence_substitution_moc",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "kpi_mttr_definition_boundary",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "kpi_gaming_single_metric_tradeoff",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "maintenance_data_quality_cmms_taxonomy",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "maintenance_roles_competence_permit_restoration",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "maintenance_configuration_backup_change_handoff",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "om_continuous_improvement_pdca_lifecycle_cost",
+      "reason": "KEEP"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json": "37fa80908a33316394a055ff18bd293ae612aebc",
+    "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/logic_check.json": "08c9b4f53b3b0e5704856c14148eed57ef597718",
+    "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/model_answer.json": "3a74dd8d7a0c11b32788ffbb0e6bfe342e57466b",
+    "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/topic_importance.json": "5a164373ed40d38faa97c43848dbec806ee8549e"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "calibration_as_found_as_left_oot",
+      "before": "교정에서는 조정 전 As-Found 값과 조정·교정 후 As-Left 값을 구분해 기록하고, 허용오차를 벗어난 Out-of-Tolerance가 발견되면 영향기간과 관련 공정·품질 데이터의 유효성을 평가해야 한다.",
+      "after": "교정에서는 조정 전(as-found) 값과 조정·교정 후(as-left) 값을 구분하여 기록한다. 허용오차 이탈이 발견되면 영향기간과 관련 공정·품질 데이터의 유효성을 평가한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "inspection_program_routine_functional_loop",
+      "before": "점검 프로그램은 외관·전원·배선·접지·배관·누설·환경상태 같은 Routine Inspection과 기능시험, Loop Check, 인터록·알람 시험 등 기능검증을 목적과 위험에 따라 구분해 계획한다.",
+      "after": "점검계획은 외관, 전원, 배선, 접지, 배관, 누설 및 환경상태의 일상점검과 기능시험, 루프점검, 인터록·경보 시험 등의 기능검증을 목적과 위험에 따라 구분한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "kpi_mtbf_definition_boundary",
+      "before": "MTBF는 수리 가능한 자산에서 운전시간을 해당 기간의 고장횟수로 나눈 평균 고장간 운전시간의 대표 지표이며, 고장 정의와 관찰기간·운전시간 경계를 일관되게 해야 비교가 의미 있다.",
+      "after": "수리 가능한 자산의 MTBF는 해당 기간의 총 운전시간을 고장횟수로 나눈 평균 고장간 운전시간의 대표 지표이다. 비교 시 고장 정의, 관찰기간 및 운전시간 경계를 일관되게 적용한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "kpi_intrinsic_availability_equation",
+      "before": "단순한 수리 가능 2상태 모델에서 고유가용도는 A_i=MTBF/(MTBF+MTTR)로 표현할 수 있지만, 실제 운영가용도에는 예방정비·물류대기·행정지연·계획정지 등 추가 시간요소가 포함될 수 있어 지표 정의를 구분해야 한다.",
+      "after": "단순한 수리 가능 2상태 모델의 고유가용도는 A_i=MTBF/(MTBF+MTTR)로 표현할 수 있다. 실제 운영가용도에는 예방정비, 물류대기, 행정지연 및 계획정지 등 추가 시간요소가 포함될 수 있으므로 지표 정의를 구분한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "kpi_pm_compliance_backlog_schedule",
+      "before": "유지보수 관리 KPI는 MTBF·MTTR·가용도 외에도 PM Compliance, Schedule Compliance, Maintenance Backlog, 긴급정비 비율 등을 사용할 수 있으며, 각 지표는 목표·분모·제외조건과 데이터 수집규칙을 먼저 정의해야 한다.",
+      "after": "유지보수 KPI에는 MTBF, MTTR, 가용도 외에 예방정비 준수율, 일정 준수율, 미처리 정비량 및 긴급정비 비율 등을 사용할 수 있다. 각 지표의 목표, 분모, 제외조건 및 데이터 수집규칙을 사전에 정의한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/logic_check.json",
+      "anchor_id": "calibration_as_found_as_left_oot",
+      "before": "교정에서는 조정 전 As-Found 값과 조정·교정 후 As-Left 값을 구분해 기록하고, 허용오차를 벗어난 Out-of-Tolerance가 발견되면 영향기간과 관련 공정·품질 데이터의 유효성을 평가해야 한다.",
+      "after": "교정에서는 조정 전(as-found) 값과 조정·교정 후(as-left) 값을 구분하여 기록한다. 허용오차 이탈이 발견되면 영향기간과 관련 공정·품질 데이터의 유효성을 평가한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/logic_check.json",
+      "anchor_id": "inspection_program_routine_functional_loop",
+      "before": "점검 프로그램은 외관·전원·배선·접지·배관·누설·환경상태 같은 Routine Inspection과 기능시험, Loop Check, 인터록·알람 시험 등 기능검증을 목적과 위험에 따라 구분해 계획한다.",
+      "after": "점검계획은 외관, 전원, 배선, 접지, 배관, 누설 및 환경상태의 일상점검과 기능시험, 루프점검, 인터록·경보 시험 등의 기능검증을 목적과 위험에 따라 구분한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/logic_check.json",
+      "anchor_id": "kpi_mtbf_definition_boundary",
+      "before": "MTBF는 수리 가능한 자산에서 운전시간을 해당 기간의 고장횟수로 나눈 평균 고장간 운전시간의 대표 지표이며, 고장 정의와 관찰기간·운전시간 경계를 일관되게 해야 비교가 의미 있다.",
+      "after": "수리 가능한 자산의 MTBF는 해당 기간의 총 운전시간을 고장횟수로 나눈 평균 고장간 운전시간의 대표 지표이다. 비교 시 고장 정의, 관찰기간 및 운전시간 경계를 일관되게 적용한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/logic_check.json",
+      "anchor_id": "kpi_intrinsic_availability_equation",
+      "before": "단순한 수리 가능 2상태 모델에서 고유가용도는 A_i=MTBF/(MTBF+MTTR)로 표현할 수 있지만, 실제 운영가용도에는 예방정비·물류대기·행정지연·계획정지 등 추가 시간요소가 포함될 수 있어 지표 정의를 구분해야 한다.",
+      "after": "단순한 수리 가능 2상태 모델의 고유가용도는 A_i=MTBF/(MTBF+MTTR)로 표현할 수 있다. 실제 운영가용도에는 예방정비, 물류대기, 행정지연 및 계획정지 등 추가 시간요소가 포함될 수 있으므로 지표 정의를 구분한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/logic_check.json",
+      "anchor_id": "kpi_pm_compliance_backlog_schedule",
+      "before": "유지보수 관리 KPI는 MTBF·MTTR·가용도 외에도 PM Compliance, Schedule Compliance, Maintenance Backlog, 긴급정비 비율 등을 사용할 수 있으며, 각 지표는 목표·분모·제외조건과 데이터 수집규칙을 먼저 정의해야 한다.",
+      "after": "유지보수 KPI에는 MTBF, MTTR, 가용도 외에 예방정비 준수율, 일정 준수율, 미처리 정비량 및 긴급정비 비율 등을 사용할 수 있다. 각 지표의 목표, 분모, 제외조건 및 데이터 수집규칙을 사전에 정의한다.",
+      "occurrences": 2
+    }
+  ]
+}

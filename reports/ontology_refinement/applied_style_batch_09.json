@@ -1,0 +1,187 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_07.json",
+  "applied_anchor_ids": [
+    "closed_loop_characteristic_equation",
+    "nyquist_contour_and_mapping",
+    "argument_principle_pnz_relation",
+    "critical_point_minus_one",
+    "open_loop_rhp_poles_count",
+    "imaginary_axis_pole_indentation",
+    "conjugate_symmetry",
+    "gain_margin_definition",
+    "time_delay_phase_effect",
+    "field_robustness_validation"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "closed_loop_rhp_poles_count",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "stable_open_loop_special_case",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "phase_margin_definition",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "multiple_crossover_interpretation",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json": "fc24ab1ba4e63673dfbece0aa11b2c60a49b98f9",
+    "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json": "ed3d4201d1b8ca52b35df6af21df1b5d88dfb374",
+    "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/model_answer.json": "c2d7f21c1eac71a58bd9605c9e17bfd6996bd7e5",
+    "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/topic_importance.json": "4bb48a0d8425c49669358769d66e5f649c83fb29"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "closed_loop_characteristic_equation",
+      "before": "표준 음의 피드백에서 폐루프 특성방정식은 1+L(s)=0이다.",
+      "after": "표준 음의 피드백 시스템의 폐루프 특성방정식은 1+L(s)=0이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "nyquist_contour_and_mapping",
+      "before": "Nyquist contour는 열린 우반평면을 둘러싸고 그 경로를 L(s) 평면에 사상한다.",
+      "after": "Nyquist 경로(contour)는 열린 우반평면을 둘러싸며, 이 경로를 루프 전달함수 L(s)에 의해 복소평면에 사상한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "argument_principle_pnz_relation",
+      "before": "순시계방향 선회를 양수로 정의하면 N_cw=Z-P이고 Z=P+N_cw이다.",
+      "after": "순시계방향 선회수를 양수로 정의하면 N_cw=Z−P이며 Z=P+N_cw가 성립한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "critical_point_minus_one",
+      "before": "표준 음의 피드백 Nyquist 안정 판정의 임계점은 -1+j0이다.",
+      "after": "표준 음의 피드백 시스템의 Nyquist 안정 판정에서 임계점은 −1+j0이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "open_loop_rhp_poles_count",
+      "before": "P는 L(s)의 열린 우반평면 극점 수이며 중복도를 포함해 계산한다.",
+      "after": "P는 루프 전달함수 L(s)의 열린 우반평면 극점 수이며 중복도를 포함한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "imaginary_axis_pole_indentation",
+      "before": "허수축 위 개루프 극점은 Nyquist contour가 극점을 통과하지 않도록 작은 반원으로 우회한다.",
+      "after": "개루프 극점이 허수축 위에 있으면 Nyquist 경로가 해당 극점을 지나지 않도록 작은 반원으로 우회한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "conjugate_symmetry",
+      "before": "실계수 전달함수는 L(-jω)=L(jω)*이므로 음의 주파수 궤적이 실수축 대칭이다.",
+      "after": "실계수 전달함수는 L(−jω)=L(jω)*를 만족하므로 음의 주파수 궤적은 양의 주파수 궤적과 실수축에 대해 대칭이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "gain_margin_definition",
+      "before": "gain margin은 phase crossover frequency에서 GM=1/|L(jω_pc)|로 계산한다.",
+      "after": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 계산한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "time_delay_phase_effect",
+      "before": "순수 시간지연 e^(-sT)는 크기가 1이고 위상을 -ωT만큼 추가 지연시킨다.",
+      "after": "순수 시간지연 e^(−sT)의 주파수응답 크기는 1이며 위상은 −ωT만큼 지연된다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "anchor_id": "field_robustness_validation",
+      "before": "현장 이득은 Nyquist 임계경계에서 여유를 두고 운전점, 모델 오차, 지연, 잡음과 포화를 검증한다.",
+      "after": "현장 이득은 Nyquist 안정 경계에서 여유를 두어 선정하며 운전점, 모델오차, 시간지연, 잡음 및 포화의 영향을 검증한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "closed_loop_characteristic_equation",
+      "before": "표준 음의 피드백에서 폐루프 특성방정식은 1+L(s)=0이다.",
+      "after": "표준 음의 피드백 시스템의 폐루프 특성방정식은 1+L(s)=0이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "nyquist_contour_and_mapping",
+      "before": "Nyquist contour는 열린 우반평면을 둘러싸고 그 경로를 L(s) 평면에 사상한다.",
+      "after": "Nyquist 경로(contour)는 열린 우반평면을 둘러싸며, 이 경로를 루프 전달함수 L(s)에 의해 복소평면에 사상한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "argument_principle_pnz_relation",
+      "before": "순시계방향 선회를 양수로 정의하면 N_cw=Z-P이고 Z=P+N_cw이다.",
+      "after": "순시계방향 선회수를 양수로 정의하면 N_cw=Z−P이며 Z=P+N_cw가 성립한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "critical_point_minus_one",
+      "before": "표준 음의 피드백 Nyquist 안정 판정의 임계점은 -1+j0이다.",
+      "after": "표준 음의 피드백 시스템의 Nyquist 안정 판정에서 임계점은 −1+j0이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "open_loop_rhp_poles_count",
+      "before": "P는 L(s)의 열린 우반평면 극점 수이며 중복도를 포함해 계산한다.",
+      "after": "P는 루프 전달함수 L(s)의 열린 우반평면 극점 수이며 중복도를 포함한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "imaginary_axis_pole_indentation",
+      "before": "허수축 위 개루프 극점은 Nyquist contour가 극점을 통과하지 않도록 작은 반원으로 우회한다.",
+      "after": "개루프 극점이 허수축 위에 있으면 Nyquist 경로가 해당 극점을 지나지 않도록 작은 반원으로 우회한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "conjugate_symmetry",
+      "before": "실계수 전달함수는 L(-jω)=L(jω)*이므로 음의 주파수 궤적이 실수축 대칭이다.",
+      "after": "실계수 전달함수는 L(−jω)=L(jω)*를 만족하므로 음의 주파수 궤적은 양의 주파수 궤적과 실수축에 대해 대칭이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "gain_margin_definition",
+      "before": "gain margin은 phase crossover frequency에서 GM=1/|L(jω_pc)|로 계산한다.",
+      "after": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 계산한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "time_delay_phase_effect",
+      "before": "순수 시간지연 e^(-sT)는 크기가 1이고 위상을 -ωT만큼 추가 지연시킨다.",
+      "after": "순수 시간지연 e^(−sT)의 주파수응답 크기는 1이며 위상은 −ωT만큼 지연된다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "anchor_id": "field_robustness_validation",
+      "before": "현장 이득은 Nyquist 임계경계에서 여유를 두고 운전점, 모델 오차, 지연, 잡음과 포화를 검증한다.",
+      "after": "현장 이득은 Nyquist 안정 경계에서 여유를 두어 선정하며 운전점, 모델오차, 시간지연, 잡음 및 포화의 영향을 검증한다.",
+      "occurrences": 1
+    }
+  ]
+}

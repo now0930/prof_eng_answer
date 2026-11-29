@@ -7,7 +7,7 @@
   "anchors": [
     {
       "id": "process_loop_signal_chain",
-      "statement": "기본 공정제어 루프는 공정변수(PV)를 센서·트랜스미터가 측정하고, 제어기가 설정값(SP)과 비교해 제어출력(CO)을 만들며, 최종제어요소가 조작변수(MV)를 변화시켜 공정에 작용하는 폐루프 구조이다.",
+      "statement": "기본 공정제어 루프는 센서와 트랜스미터가 공정변수(PV)를 측정하고 제어기가 설정값(SP)과 비교하여 제어출력(CO)을 생성하는 구조이다. 최종제어요소가 조작변수(MV)를 변화시켜 공정에 작용하며 측정 결과가 다시 제어기로 전달된다.",
       "importance": "must",
       "keywords": [
         "PV",
@@ -37,12 +37,12 @@
       "grading_notes": "단일·다중루프 구조 비교에 앞서 기본 process loop 구성요소와 신호 역할을 구분하는지 본다.",
       "source_basis": "Standard process-control feedback-loop architecture; expanded from the attached Topic Pack boundary evidence.",
       "anchor_id": "process_loop_signal_chain",
-      "claim": "기본 공정제어 루프는 공정변수(PV)를 센서·트랜스미터가 측정하고, 제어기가 설정값(SP)과 비교해 제어출력(CO)을 만들며, 최종제어요소가 조작변수(MV)를 변화시켜 공정에 작용하는 폐루프 구조이다.",
-      "description": "기본 공정제어 루프는 공정변수(PV)를 센서·트랜스미터가 측정하고, 제어기가 설정값(SP)과 비교해 제어출력(CO)을 만들며, 최종제어요소가 조작변수(MV)를 변화시켜 공정에 작용하는 폐루프 구조이다."
+      "claim": "기본 공정제어 루프는 센서와 트랜스미터가 공정변수(PV)를 측정하고 제어기가 설정값(SP)과 비교하여 제어출력(CO)을 생성하는 구조이다. 최종제어요소가 조작변수(MV)를 변화시켜 공정에 작용하며 측정 결과가 다시 제어기로 전달된다.",
+      "description": "기본 공정제어 루프는 센서와 트랜스미터가 공정변수(PV)를 측정하고 제어기가 설정값(SP)과 비교하여 제어출력(CO)을 생성하는 구조이다. 최종제어요소가 조작변수(MV)를 변화시켜 공정에 작용하며 측정 결과가 다시 제어기로 전달된다."
     },
     {
       "id": "single_loop_architecture",
-      "statement": "단일루프 제어는 하나의 주 제어변수에 대해 하나의 주요 feedback loop가 최종제어요소를 조작하는 가장 기본적인 공정제어 구조이며, 구조가 단순하고 유지보수가 용이하지만 측정 가능한 주요 외란을 선제적으로 보상하거나 내부의 더 빠른 동특성을 별도로 제어하지는 않는다.",
+      "statement": "단일루프 제어는 하나의 주 제어변수에 대한 주요 피드백 루프로 최종제어요소를 조작하는 기본 공정제어 구조이다. 구조가 단순하고 유지보수가 용이하나 측정 가능한 주요 외란을 선제 보상하거나 빠른 내부 동특성을 별도로 제어하지는 않는다.",
       "importance": "must",
       "keywords": [
         "single loop",
@@ -66,12 +66,12 @@
       "grading_notes": "다중루프를 쓰는 이유가 단일루프의 구조적 한계에서 자연스럽게 연결되는지 평가한다.",
       "source_basis": "Standard single-loop process-control architecture.",
       "anchor_id": "single_loop_architecture",
-      "claim": "단일루프 제어는 하나의 주 제어변수에 대해 하나의 주요 feedback loop가 최종제어요소를 조작하는 가장 기본적인 공정제어 구조이며, 구조가 단순하고 유지보수가 용이하지만 측정 가능한 주요 외란을 선제적으로 보상하거나 내부의 더 빠른 동특성을 별도로 제어하지는 않는다.",
-      "description": "단일루프 제어는 하나의 주 제어변수에 대해 하나의 주요 feedback loop가 최종제어요소를 조작하는 가장 기본적인 공정제어 구조이며, 구조가 단순하고 유지보수가 용이하지만 측정 가능한 주요 외란을 선제적으로 보상하거나 내부의 더 빠른 동특성을 별도로 제어하지는 않는다."
+      "claim": "단일루프 제어는 하나의 주 제어변수에 대한 주요 피드백 루프로 최종제어요소를 조작하는 기본 공정제어 구조이다. 구조가 단순하고 유지보수가 용이하나 측정 가능한 주요 외란을 선제 보상하거나 빠른 내부 동특성을 별도로 제어하지는 않는다.",
+      "description": "단일루프 제어는 하나의 주 제어변수에 대한 주요 피드백 루프로 최종제어요소를 조작하는 기본 공정제어 구조이다. 구조가 단순하고 유지보수가 용이하나 측정 가능한 주요 외란을 선제 보상하거나 빠른 내부 동특성을 별도로 제어하지는 않는다."
     },
     {
       "id": "cascade_structure",
-      "statement": "Cascade 제어는 primary(master) controller의 출력이 secondary(slave) controller의 설정값이 되고, secondary controller가 최종제어요소를 직접 조작하는 중첩 feedback 구조이다.",
+      "statement": "캐스케이드 제어는 주제어기(primary/master)의 출력이 부제어기(secondary/slave)의 설정값이 되고, 부제어기가 최종제어요소를 직접 조작하는 중첩 피드백 구조이다.",
       "importance": "must",
       "keywords": [
         "cascade",
@@ -96,12 +96,12 @@
       "grading_notes": "Cascade의 신호 연결 방향을 정확히 평가한다.",
       "source_basis": "Classical cascade-control architecture.",
       "anchor_id": "cascade_structure",
-      "claim": "Cascade 제어는 primary(master) controller의 출력이 secondary(slave) controller의 설정값이 되고, secondary controller가 최종제어요소를 직접 조작하는 중첩 feedback 구조이다.",
-      "description": "Cascade 제어는 primary(master) controller의 출력이 secondary(slave) controller의 설정값이 되고, secondary controller가 최종제어요소를 직접 조작하는 중첩 feedback 구조이다."
+      "claim": "캐스케이드 제어는 주제어기(primary/master)의 출력이 부제어기(secondary/slave)의 설정값이 되고, 부제어기가 최종제어요소를 직접 조작하는 중첩 피드백 구조이다.",
+      "description": "캐스케이드 제어는 주제어기(primary/master)의 출력이 부제어기(secondary/slave)의 설정값이 되고, 부제어기가 최종제어요소를 직접 조작하는 중첩 피드백 구조이다."
     },
     {
       "id": "cascade_secondary_faster",
-      "statement": "Cascade가 효과적이려면 secondary loop가 primary loop보다 충분히 빠르게 응답해야 하며, secondary loop의 동특성이 느리면 두 루프의 상호작용으로 오히려 응답이 악화될 수 있다. 특정 속도비를 모든 공정의 절대 기준으로 고정해서는 안 된다.",
+      "statement": "캐스케이드 제어가 효과적이려면 내부루프가 외부루프보다 충분히 빠르게 응답해야 한다. 내부루프가 느리면 두 루프의 상호작용으로 응답이 악화될 수 있으며 특정 응답속도비를 모든 공정의 절대 기준으로 적용하지 않는다.",
       "importance": "must",
       "keywords": [
         "secondary loop faster",
@@ -126,12 +126,12 @@
       "grading_notes": "내부루프의 속도 우선조건과 보편 수치 일반화를 구분한다.",
       "source_basis": "Classical cascade-control design principle.",
       "anchor_id": "cascade_secondary_faster",
-      "claim": "Cascade가 효과적이려면 secondary loop가 primary loop보다 충분히 빠르게 응답해야 하며, secondary loop의 동특성이 느리면 두 루프의 상호작용으로 오히려 응답이 악화될 수 있다. 특정 속도비를 모든 공정의 절대 기준으로 고정해서는 안 된다.",
-      "description": "Cascade가 효과적이려면 secondary loop가 primary loop보다 충분히 빠르게 응답해야 하며, secondary loop의 동특성이 느리면 두 루프의 상호작용으로 오히려 응답이 악화될 수 있다. 특정 속도비를 모든 공정의 절대 기준으로 고정해서는 안 된다."
+      "claim": "캐스케이드 제어가 효과적이려면 내부루프가 외부루프보다 충분히 빠르게 응답해야 한다. 내부루프가 느리면 두 루프의 상호작용으로 응답이 악화될 수 있으며 특정 응답속도비를 모든 공정의 절대 기준으로 적용하지 않는다.",
+      "description": "캐스케이드 제어가 효과적이려면 내부루프가 외부루프보다 충분히 빠르게 응답해야 한다. 내부루프가 느리면 두 루프의 상호작용으로 응답이 악화될 수 있으며 특정 응답속도비를 모든 공정의 절대 기준으로 적용하지 않는다."
     },
     {
       "id": "cascade_disturbance_condition",
-      "statement": "Cascade의 실질적 장점은 secondary PV가 조작경로의 주요 외란을 primary PV보다 먼저 감지하여 내부루프에서 보상할 수 있을 때 커진다. 단순히 측정변수를 하나 더 추가한다고 성능이 자동으로 개선되는 것은 아니다.",
+      "statement": "조작경로의 주요 외란을 내부루프의 측정변수가 외부루프의 측정변수보다 먼저 감지하고 내부루프에서 보상할 수 있을 때 캐스케이드의 이점이 커진다. 측정변수를 추가하는 것만으로 성능 개선이 보장되지 않는다.",
       "importance": "must",
       "keywords": [
         "disturbance",
@@ -152,12 +152,12 @@
       "grading_notes": "Cascade의 물리적 선정조건을 변수 추가 자체와 구분한다.",
       "source_basis": "Classical cascade disturbance-rejection rationale.",
       "anchor_id": "cascade_disturbance_condition",
-      "claim": "Cascade의 실질적 장점은 secondary PV가 조작경로의 주요 외란을 primary PV보다 먼저 감지하여 내부루프에서 보상할 수 있을 때 커진다. 단순히 측정변수를 하나 더 추가한다고 성능이 자동으로 개선되는 것은 아니다.",
-      "description": "Cascade의 실질적 장점은 secondary PV가 조작경로의 주요 외란을 primary PV보다 먼저 감지하여 내부루프에서 보상할 수 있을 때 커진다. 단순히 측정변수를 하나 더 추가한다고 성능이 자동으로 개선되는 것은 아니다."
+      "claim": "조작경로의 주요 외란을 내부루프의 측정변수가 외부루프의 측정변수보다 먼저 감지하고 내부루프에서 보상할 수 있을 때 캐스케이드의 이점이 커진다. 측정변수를 추가하는 것만으로 성능 개선이 보장되지 않는다.",
+      "description": "조작경로의 주요 외란을 내부루프의 측정변수가 외부루프의 측정변수보다 먼저 감지하고 내부루프에서 보상할 수 있을 때 캐스케이드의 이점이 커진다. 측정변수를 추가하는 것만으로 성능 개선이 보장되지 않는다."
     },
     {
       "id": "ratio_control_structure",
-      "statement": "Ratio 제어는 기준이 되는 wild/master stream과 조작되는 controlled stream 사이의 비를 유지하는 구조이며, 비의 정의를 명시하면 일반적으로 controlled-flow setpoint를 SP_c=R·F_w와 같이 생성해 secondary flow controller가 조작한다.",
+      "statement": "비율제어는 기준 유체흐름(wild/master stream)과 조작 유체흐름(controlled stream)의 비를 유지한다. 비율의 정의를 명시한 후 일반적으로 조작 유량 설정값을 SP_c=R·F_w로 생성하고 해당 유량제어기가 이를 추종하도록 한다.",
       "importance": "must",
       "keywords": [
         "ratio control",
@@ -182,8 +182,8 @@
       "grading_notes": "Ratio의 정의 방향과 setpoint 생성 관계를 평가한다.",
       "source_basis": "Standard ratio-control architecture.",
       "anchor_id": "ratio_control_structure",
-      "claim": "Ratio 제어는 기준이 되는 wild/master stream과 조작되는 controlled stream 사이의 비를 유지하는 구조이며, 비의 정의를 명시하면 일반적으로 controlled-flow setpoint를 SP_c=R·F_w와 같이 생성해 secondary flow controller가 조작한다.",
-      "description": "Ratio 제어는 기준이 되는 wild/master stream과 조작되는 controlled stream 사이의 비를 유지하는 구조이며, 비의 정의를 명시하면 일반적으로 controlled-flow setpoint를 SP_c=R·F_w와 같이 생성해 secondary flow controller가 조작한다."
+      "claim": "비율제어는 기준 유체흐름(wild/master stream)과 조작 유체흐름(controlled stream)의 비를 유지한다. 비율의 정의를 명시한 후 일반적으로 조작 유량 설정값을 SP_c=R·F_w로 생성하고 해당 유량제어기가 이를 추종하도록 한다.",
+      "description": "비율제어는 기준 유체흐름(wild/master stream)과 조작 유체흐름(controlled stream)의 비를 유지한다. 비율의 정의를 명시한 후 일반적으로 조작 유량 설정값을 SP_c=R·F_w로 생성하고 해당 유량제어기가 이를 추종하도록 한다."
     },
     {
       "id": "ratio_scaling_and_low_flow",
@@ -216,7 +216,7 @@
     },
     {
       "id": "feedforward_principle",
-      "statement": "Feedforward 제어는 측정 가능한 외란 d를 이용해 controlled variable이 변하기 전에 조작량을 보정하는 구조이다. 선형 모델 y=G_u u+G_d d에서 이상적 보상은 조건이 허용되면 G_ff=-G_d/G_u로 표현할 수 있으나 실제 구현은 안정성·인과성·properness·model uncertainty를 고려한 실현 가능한 근사여야 한다.",
+      "statement": "피드포워드 제어는 측정 가능한 외란 d를 이용하여 제어변수의 변화가 나타나기 전에 조작량을 보정한다. 선형 모델 y=G_u u+G_d d에서 조건이 허용되면 이상적인 보상기는 G_ff=−G_d/G_u이다. 실제 보상기는 안정성, 인과성, 프로퍼니스 및 모델 불확실성을 고려한 실현 가능한 근사로 설계한다.",
       "importance": "must",
       "keywords": [
         "feedforward",
@@ -243,8 +243,8 @@
       "grading_notes": "Feedforward의 선행성, 측정외란 필요성, 모델·실현성 조건을 평가한다.",
       "source_basis": "Classical model-based feedforward control.",
       "anchor_id": "feedforward_principle",
-      "claim": "Feedforward 제어는 측정 가능한 외란 d를 이용해 controlled variable이 변하기 전에 조작량을 보정하는 구조이다. 선형 모델 y=G_u u+G_d d에서 이상적 보상은 조건이 허용되면 G_ff=-G_d/G_u로 표현할 수 있으나 실제 구현은 안정성·인과성·properness·model uncertainty를 고려한 실현 가능한 근사여야 한다.",
-      "description": "Feedforward 제어는 측정 가능한 외란 d를 이용해 controlled variable이 변하기 전에 조작량을 보정하는 구조이다. 선형 모델 y=G_u u+G_d d에서 이상적 보상은 조건이 허용되면 G_ff=-G_d/G_u로 표현할 수 있으나 실제 구현은 안정성·인과성·properness·model uncertainty를 고려한 실현 가능한 근사여야 한다."
+      "claim": "피드포워드 제어는 측정 가능한 외란 d를 이용하여 제어변수의 변화가 나타나기 전에 조작량을 보정한다. 선형 모델 y=G_u u+G_d d에서 조건이 허용되면 이상적인 보상기는 G_ff=−G_d/G_u이다. 실제 보상기는 안정성, 인과성, 프로퍼니스 및 모델 불확실성을 고려한 실현 가능한 근사로 설계한다.",
+      "description": "피드포워드 제어는 측정 가능한 외란 d를 이용하여 제어변수의 변화가 나타나기 전에 조작량을 보정한다. 선형 모델 y=G_u u+G_d d에서 조건이 허용되면 이상적인 보상기는 G_ff=−G_d/G_u이다. 실제 보상기는 안정성, 인과성, 프로퍼니스 및 모델 불확실성을 고려한 실현 가능한 근사로 설계한다."
     },
     {
       "id": "feedforward_feedback_combination",
@@ -274,7 +274,7 @@
     },
     {
       "id": "override_selective_control",
-      "statement": "Override 또는 selective control은 정상 제어목표와 안전·제약 제한목표를 가진 복수 controller 신호 중 high/low selector 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 지배하게 하는 구조이다.",
+      "statement": "오버라이드 또는 선택제어는 정상 제어목표와 안전·운전 제약목표를 가진 여러 제어기의 출력 중 하이·로우 셀렉터 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 조작하는 구조이다.",
       "importance": "must",
       "keywords": [
         "override",
@@ -299,12 +299,12 @@
       "grading_notes": "selector의 목적과 high/low 선택의 조건성을 평가한다.",
       "source_basis": "Classical override/selective control architecture.",
       "anchor_id": "override_selective_control",
-      "claim": "Override 또는 selective control은 정상 제어목표와 안전·제약 제한목표를 가진 복수 controller 신호 중 high/low selector 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 지배하게 하는 구조이다.",
-      "description": "Override 또는 selective control은 정상 제어목표와 안전·제약 제한목표를 가진 복수 controller 신호 중 high/low selector 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 지배하게 하는 구조이다."
+      "claim": "오버라이드 또는 선택제어는 정상 제어목표와 안전·운전 제약목표를 가진 여러 제어기의 출력 중 하이·로우 셀렉터 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 조작하는 구조이다.",
+      "description": "오버라이드 또는 선택제어는 정상 제어목표와 안전·운전 제약목표를 가진 여러 제어기의 출력 중 하이·로우 셀렉터 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 조작하는 구조이다."
     },
     {
       "id": "override_tracking_antiwindup",
-      "statement": "Override에서 선택되지 않은 controller가 적분을 계속 누적하면 selector 전환 시 bump와 windup이 발생할 수 있으므로 external reset feedback, output tracking, anti-windup 또는 bumpless transfer를 설계해야 한다.",
+      "statement": "오버라이드 제어에서 선택되지 않은 제어기가 적분오차를 계속 누적하면 셀렉터 전환 시 출력 급변 및 와인드업이 발생할 수 있다. 외부 리셋 피드백, 출력 추적, 안티와인드업 또는 무충격 전환을 설계한다.",
       "importance": "important",
       "keywords": [
         "external reset feedback",
@@ -327,12 +327,12 @@
       "grading_notes": "selector logic만이 아니라 controller state 관리까지 평가한다.",
       "source_basis": "Standard selector/override implementation practice.",
       "anchor_id": "override_tracking_antiwindup",
-      "claim": "Override에서 선택되지 않은 controller가 적분을 계속 누적하면 selector 전환 시 bump와 windup이 발생할 수 있으므로 external reset feedback, output tracking, anti-windup 또는 bumpless transfer를 설계해야 한다.",
-      "description": "Override에서 선택되지 않은 controller가 적분을 계속 누적하면 selector 전환 시 bump와 windup이 발생할 수 있으므로 external reset feedback, output tracking, anti-windup 또는 bumpless transfer를 설계해야 한다."
+      "claim": "오버라이드 제어에서 선택되지 않은 제어기가 적분오차를 계속 누적하면 셀렉터 전환 시 출력 급변 및 와인드업이 발생할 수 있다. 외부 리셋 피드백, 출력 추적, 안티와인드업 또는 무충격 전환을 설계한다.",
+      "description": "오버라이드 제어에서 선택되지 않은 제어기가 적분오차를 계속 누적하면 셀렉터 전환 시 출력 급변 및 와인드업이 발생할 수 있다. 외부 리셋 피드백, 출력 추적, 안티와인드업 또는 무충격 전환을 설계한다."
     },
     {
       "id": "split_range_control",
-      "statement": "Split-range 제어는 하나의 controller output 범위를 둘 이상의 최종제어요소에 분할하여 각 요소가 서로 다른 출력구간에서 작동하도록 하는 구조이다. 예를 들어 heating과 cooling valve를 하나의 temperature controller가 서로 다른 범위에서 구동할 수 있다.",
+      "statement": "분할범위 제어는 하나의 제어출력 범위를 둘 이상의 최종제어요소에 배분하여 서로 다른 출력구간에서 작동시키는 구조이다. 예를 들어 하나의 온도제어기가 가열밸브와 냉각밸브를 서로 다른 출력구간에서 구동할 수 있다.",
       "importance": "must",
       "keywords": [
         "split range",
@@ -354,12 +354,12 @@
       "grading_notes": "Split-range와 override를 구분한다.",
       "source_basis": "Standard split-range control architecture.",
       "anchor_id": "split_range_control",
-      "claim": "Split-range 제어는 하나의 controller output 범위를 둘 이상의 최종제어요소에 분할하여 각 요소가 서로 다른 출력구간에서 작동하도록 하는 구조이다. 예를 들어 heating과 cooling valve를 하나의 temperature controller가 서로 다른 범위에서 구동할 수 있다.",
-      "description": "Split-range 제어는 하나의 controller output 범위를 둘 이상의 최종제어요소에 분할하여 각 요소가 서로 다른 출력구간에서 작동하도록 하는 구조이다. 예를 들어 heating과 cooling valve를 하나의 temperature controller가 서로 다른 범위에서 구동할 수 있다."
+      "claim": "분할범위 제어는 하나의 제어출력 범위를 둘 이상의 최종제어요소에 배분하여 서로 다른 출력구간에서 작동시키는 구조이다. 예를 들어 하나의 온도제어기가 가열밸브와 냉각밸브를 서로 다른 출력구간에서 구동할 수 있다.",
+      "description": "분할범위 제어는 하나의 제어출력 범위를 둘 이상의 최종제어요소에 배분하여 서로 다른 출력구간에서 작동시키는 구조이다. 예를 들어 하나의 온도제어기가 가열밸브와 냉각밸브를 서로 다른 출력구간에서 구동할 수 있다."
     },
     {
       "id": "split_range_transition_design",
-      "statement": "Split-range 전환부의 deadband, overlap, valve characteristic, fail action 및 installed gain 불연속은 hunting과 응답 불연속을 유발할 수 있으므로 combined installed response를 기준으로 split point와 overlap/deadband를 조정하고 현장에서 transition test를 수행해야 한다.",
+      "statement": "분할범위의 전환부에서 불감대, 중첩, 밸브 특성, 고장 시 동작 및 설치이득의 불연속은 헌팅과 응답 불연속을 유발할 수 있다. 결합된 설치특성을 기준으로 분할점과 중첩·불감대를 조정하고 현장 전환시험을 수행한다.",
       "importance": "important",
       "keywords": [
         "split point",
@@ -384,12 +384,12 @@
       "grading_notes": "밸브 자체 characteristic가 아니라 두 final element의 결합 응답을 본다.",
       "source_basis": "Standard split-range field implementation practice.",
       "anchor_id": "split_range_transition_design",
-      "claim": "Split-range 전환부의 deadband, overlap, valve characteristic, fail action 및 installed gain 불연속은 hunting과 응답 불연속을 유발할 수 있으므로 combined installed response를 기준으로 split point와 overlap/deadband를 조정하고 현장에서 transition test를 수행해야 한다.",
-      "description": "Split-range 전환부의 deadband, overlap, valve characteristic, fail action 및 installed gain 불연속은 hunting과 응답 불연속을 유발할 수 있으므로 combined installed response를 기준으로 split point와 overlap/deadband를 조정하고 현장에서 transition test를 수행해야 한다."
+      "claim": "분할범위의 전환부에서 불감대, 중첩, 밸브 특성, 고장 시 동작 및 설치이득의 불연속은 헌팅과 응답 불연속을 유발할 수 있다. 결합된 설치특성을 기준으로 분할점과 중첩·불감대를 조정하고 현장 전환시험을 수행한다.",
+      "description": "분할범위의 전환부에서 불감대, 중첩, 밸브 특성, 고장 시 동작 및 설치이득의 불연속은 헌팅과 응답 불연속을 유발할 수 있다. 결합된 설치특성을 기준으로 분할점과 중첩·불감대를 조정하고 현장 전환시험을 수행한다."
     },
     {
       "id": "architecture_selection_criteria",
-      "statement": "구조 선정은 외란의 측정 가능성·발생 위치, 내부 동특성의 속도, 유지해야 할 변수 간 관계, 안전·제약조건, 최종제어요소 수, loop interaction, 센서 신뢰도, 비용과 기존 DCS/PLC 기능을 함께 고려해야 한다.",
+      "statement": "공정제어 구조는 외란의 측정 가능성과 발생 위치, 내부 동특성의 속도, 유지해야 할 변수 간 관계, 안전·운전 제약, 최종제어요소 수, 루프 상호작용, 센서 신뢰도, 비용 및 기존 DCS/PLC 기능을 고려하여 선정한다.",
       "importance": "must",
       "keywords": [
         "selection criteria",
@@ -417,8 +417,8 @@
       "grading_notes": "구조 선택의 원인-구조-효과 연결을 평가한다.",
       "source_basis": "Standard process-control architecture selection logic.",
       "anchor_id": "architecture_selection_criteria",
-      "claim": "구조 선정은 외란의 측정 가능성·발생 위치, 내부 동특성의 속도, 유지해야 할 변수 간 관계, 안전·제약조건, 최종제어요소 수, loop interaction, 센서 신뢰도, 비용과 기존 DCS/PLC 기능을 함께 고려해야 한다.",
-      "description": "구조 선정은 외란의 측정 가능성·발생 위치, 내부 동특성의 속도, 유지해야 할 변수 간 관계, 안전·제약조건, 최종제어요소 수, loop interaction, 센서 신뢰도, 비용과 기존 DCS/PLC 기능을 함께 고려해야 한다."
+      "claim": "공정제어 구조는 외란의 측정 가능성과 발생 위치, 내부 동특성의 속도, 유지해야 할 변수 간 관계, 안전·운전 제약, 최종제어요소 수, 루프 상호작용, 센서 신뢰도, 비용 및 기존 DCS/PLC 기능을 고려하여 선정한다.",
+      "description": "공정제어 구조는 외란의 측정 가능성과 발생 위치, 내부 동특성의 속도, 유지해야 할 변수 간 관계, 안전·운전 제약, 최종제어요소 수, 루프 상호작용, 센서 신뢰도, 비용 및 기존 DCS/PLC 기능을 고려하여 선정한다."
     },
     {
       "id": "loop_interaction_coordination",
@@ -452,9 +452,9 @@
     {
       "id": "relation_control_offset_setpoint",
       "anchor_id": "relation_control_offset_setpoint",
-      "statement": "Relation 제어는 기준 측정변수에 지정한 차이값을 더하거나 빼서 종속 제어기의 설정값을 만들고 두 변수의 차이를 유지한다; 비율을 곱해 유지하는 Ratio 제어와 구분한다.",
-      "claim": "Relation 제어는 기준 측정변수에 지정한 차이값을 더하거나 빼서 종속 제어기의 설정값을 만들고 두 변수의 차이를 유지한다; 비율을 곱해 유지하는 Ratio 제어와 구분한다.",
-      "description": "Relation 제어는 기준 측정변수에 지정한 차이값을 더하거나 빼서 종속 제어기의 설정값을 만들고 두 변수의 차이를 유지한다; 비율을 곱해 유지하는 Ratio 제어와 구분한다.",
+      "statement": "관계제어는 기준 측정변수에 지정한 차이값을 더하거나 빼서 종속 제어기의 설정값을 생성하고 두 변수의 차이를 유지한다. 비율을 곱하여 유지하는 비율제어와 구분한다.",
+      "claim": "관계제어는 기준 측정변수에 지정한 차이값을 더하거나 빼서 종속 제어기의 설정값을 생성하고 두 변수의 차이를 유지한다. 비율을 곱하여 유지하는 비율제어와 구분한다.",
+      "description": "관계제어는 기준 측정변수에 지정한 차이값을 더하거나 빼서 종속 제어기의 설정값을 생성하고 두 변수의 차이를 유지한다. 비율을 곱하여 유지하는 비율제어와 구분한다.",
       "importance": "important",
       "keywords": ["relation control", "offset", "차이", "기준 PV", "종속 SP"],
       "core_terms": ["기준 PV", "offset", "종속 SP", "차이 유지"],
@@ -466,9 +466,9 @@
     {
       "id": "feedforward_dynamic_compensation_timing",
       "anchor_id": "feedforward_dynamic_compensation_timing",
-      "statement": "동적 Feedforward 보상은 측정 외란의 공정 영향 경로와 조작변수의 보상 경로 사이에 있는 지연·시정수 차이를 고려해 두 영향이 제어변수에서 가능한 한 같은 시점에 도달하도록 보상기의 lead-lag 또는 지연을 설계한다. 실현 불가능한 선행 동작을 요구해서는 안 된다.",
-      "claim": "동적 Feedforward 보상은 측정 외란의 공정 영향 경로와 조작변수의 보상 경로 사이에 있는 지연·시정수 차이를 고려해 두 영향이 제어변수에서 가능한 한 같은 시점에 도달하도록 보상기의 lead-lag 또는 지연을 설계한다. 실현 불가능한 선행 동작을 요구해서는 안 된다.",
-      "description": "동적 Feedforward 보상은 측정 외란의 공정 영향 경로와 조작변수의 보상 경로 사이에 있는 지연·시정수 차이를 고려해 두 영향이 제어변수에서 가능한 한 같은 시점에 도달하도록 보상기의 lead-lag 또는 지연을 설계한다. 실현 불가능한 선행 동작을 요구해서는 안 된다.",
+      "statement": "동적 피드포워드 보상은 측정 외란의 영향 경로와 조작변수의 보상 경로 사이의 지연 및 시정수 차이를 고려한다. 두 영향이 제어변수에 가능한 한 같은 시점에 도달하도록 진상·지상 보상이나 지연을 설계하되 실현 불가능한 선행 동작을 요구하지 않는다.",
+      "claim": "동적 피드포워드 보상은 측정 외란의 영향 경로와 조작변수의 보상 경로 사이의 지연 및 시정수 차이를 고려한다. 두 영향이 제어변수에 가능한 한 같은 시점에 도달하도록 진상·지상 보상이나 지연을 설계하되 실현 불가능한 선행 동작을 요구하지 않는다.",
+      "description": "동적 피드포워드 보상은 측정 외란의 영향 경로와 조작변수의 보상 경로 사이의 지연 및 시정수 차이를 고려한다. 두 영향이 제어변수에 가능한 한 같은 시점에 도달하도록 진상·지상 보상이나 지연을 설계하되 실현 불가능한 선행 동작을 요구하지 않는다.",
       "importance": "important",
       "keywords": ["dynamic feedforward", "lead-lag", "dead time", "외란 경로", "보상 경로"],
       "core_terms": ["외란·보상 경로의 동특성", "시점 정렬", "실현 가능성"],
@@ -480,9 +480,9 @@
     {
       "id": "limit_control_bound_signal",
       "anchor_id": "limit_control_bound_signal",
-      "statement": "Limit 제어는 설정값 또는 제어신호에 지정된 상·하한을 적용하며, 측정신호 선택이나 여러 제어기의 출력 선택과는 입력 위치·목적이 다르다.",
-      "claim": "Limit 제어는 설정값 또는 제어신호에 지정된 상·하한을 적용하며, 측정신호 선택이나 여러 제어기의 출력 선택과는 입력 위치·목적이 다르다.",
-      "description": "Limit 제어는 설정값 또는 제어신호에 지정된 상·하한을 적용하며, 측정신호 선택이나 여러 제어기의 출력 선택과는 입력 위치·목적이 다르다.",
+      "statement": "리미트 제어는 설정값 또는 제어신호에 지정된 상한과 하한을 적용한다. 측정신호 선택 및 여러 제어기의 출력 선택과는 입력 위치와 목적이 다르다.",
+      "claim": "리미트 제어는 설정값 또는 제어신호에 지정된 상한과 하한을 적용한다. 측정신호 선택 및 여러 제어기의 출력 선택과는 입력 위치와 목적이 다르다.",
+      "description": "리미트 제어는 설정값 또는 제어신호에 지정된 상한과 하한을 적용한다. 측정신호 선택 및 여러 제어기의 출력 선택과는 입력 위치와 목적이 다르다.",
       "importance": "important",
       "keywords": ["limit control", "상한", "하한", "SP", "CO"],
       "core_terms": ["signal limit", "상한 또는 하한", "SP 또는 CO"],
@@ -493,7 +493,7 @@
     },
     {
       "id": "field_implementation_validation",
-      "statement": "현장 제어기 구현의 동작은 제품별로 확인해야 한다. 예를 들어 Siemens PID_Compact V3는 자동·수동 운전 모드와 anti-windup을 제공하며, 출력 제한에 도달했을 때의 적분 동작과 설정 출력 한계는 제어 로직 구성에 의존한다. 이는 제품별 구현 예이며 모든 DCS/PLC 제어기에 동일한 기능·동작을 일반화하지 않는다.",
+      "statement": "현장 제어기의 구현 동작은 제품별로 확인한다. Siemens PID_Compact V3는 자동·수동 운전모드와 안티와인드업을 제공하며 출력 제한에 도달했을 때 적분동작과 설정 출력한계는 제어로직 구성에 의존한다. 해당 제품의 구현 사례를 모든 DCS/PLC 제어기에 일반화하지 않는다.",
       "importance": "must",
       "keywords": [
         "PID_Compact V3",
@@ -520,25 +520,25 @@
       "grading_notes": "제품별 제어기 기능과 운전 동작은 해당 플랫폼의 매뉴얼·설정에 따라 확인하며, 특정 제품 기능을 보편 규칙으로 확대하지 않는지 평가한다.",
       "source_basis": "Siemens SIMATIC PID_Compact V3 official product documentation; platform-specific example only.",
       "anchor_id": "field_implementation_validation",
-      "claim": "현장 제어기 구현의 동작은 제품별로 확인해야 한다. 예를 들어 Siemens PID_Compact V3는 자동·수동 운전 모드와 anti-windup을 제공하며, 출력 제한에 도달했을 때의 적분 동작과 설정 출력 한계는 제어 로직 구성에 의존한다. 이는 제품별 구현 예이며 모든 DCS/PLC 제어기에 동일한 기능·동작을 일반화하지 않는다.",
-      "description": "현장 제어기 구현의 동작은 제품별로 확인해야 한다. 예를 들어 Siemens PID_Compact V3는 자동·수동 운전 모드와 anti-windup을 제공하며, 출력 제한에 도달했을 때의 적분 동작과 설정 출력 한계는 제어 로직 구성에 의존한다. 이는 제품별 구현 예이며 모든 DCS/PLC 제어기에 동일한 기능·동작을 일반화하지 않는다."
+      "claim": "현장 제어기의 구현 동작은 제품별로 확인한다. Siemens PID_Compact V3는 자동·수동 운전모드와 안티와인드업을 제공하며 출력 제한에 도달했을 때 적분동작과 설정 출력한계는 제어로직 구성에 의존한다. 해당 제품의 구현 사례를 모든 DCS/PLC 제어기에 일반화하지 않는다.",
+      "description": "현장 제어기의 구현 동작은 제품별로 확인한다. Siemens PID_Compact V3는 자동·수동 운전모드와 안티와인드업을 제공하며 출력 제한에 도달했을 때 적분동작과 설정 출력한계는 제어로직 구성에 의존한다. 해당 제품의 구현 사례를 모든 DCS/PLC 제어기에 일반화하지 않는다."
     }
   ],
   "core_facts": [
-    "기본 공정제어 루프는 공정변수(PV)를 센서·트랜스미터가 측정하고, 제어기가 설정값(SP)과 비교해 제어출력(CO)을 만들며, 최종제어요소가 조작변수(MV)를 변화시켜 공정에 작용하는 폐루프 구조이다.",
-    "단일루프 제어는 하나의 주 제어변수에 대해 하나의 주요 feedback loop가 최종제어요소를 조작하는 가장 기본적인 공정제어 구조이며, 구조가 단순하고 유지보수가 용이하지만 측정 가능한 주요 외란을 선제적으로 보상하거나 내부의 더 빠른 동특성을 별도로 제어하지는 않는다.",
-    "Cascade 제어는 primary(master) controller의 출력이 secondary(slave) controller의 설정값이 되고, secondary controller가 최종제어요소를 직접 조작하는 중첩 feedback 구조이다.",
-    "Cascade가 효과적이려면 secondary loop가 primary loop보다 충분히 빠르게 응답해야 하며, secondary loop의 동특성이 느리면 두 루프의 상호작용으로 오히려 응답이 악화될 수 있다. 특정 속도비를 모든 공정의 절대 기준으로 고정해서는 안 된다.",
-    "Cascade의 실질적 장점은 secondary PV가 조작경로의 주요 외란을 primary PV보다 먼저 감지하여 내부루프에서 보상할 수 있을 때 커진다. 단순히 측정변수를 하나 더 추가한다고 성능이 자동으로 개선되는 것은 아니다.",
-    "Ratio 제어는 기준이 되는 wild/master stream과 조작되는 controlled stream 사이의 비를 유지하는 구조이며, 비의 정의를 명시하면 일반적으로 controlled-flow setpoint를 SP_c=R·F_w와 같이 생성해 secondary flow controller가 조작한다.",
+    "기본 공정제어 루프는 센서와 트랜스미터가 공정변수(PV)를 측정하고 제어기가 설정값(SP)과 비교하여 제어출력(CO)을 생성하는 구조이다. 최종제어요소가 조작변수(MV)를 변화시켜 공정에 작용하며 측정 결과가 다시 제어기로 전달된다.",
+    "단일루프 제어는 하나의 주 제어변수에 대한 주요 피드백 루프로 최종제어요소를 조작하는 기본 공정제어 구조이다. 구조가 단순하고 유지보수가 용이하나 측정 가능한 주요 외란을 선제 보상하거나 빠른 내부 동특성을 별도로 제어하지는 않는다.",
+    "캐스케이드 제어는 주제어기(primary/master)의 출력이 부제어기(secondary/slave)의 설정값이 되고, 부제어기가 최종제어요소를 직접 조작하는 중첩 피드백 구조이다.",
+    "캐스케이드 제어가 효과적이려면 내부루프가 외부루프보다 충분히 빠르게 응답해야 한다. 내부루프가 느리면 두 루프의 상호작용으로 응답이 악화될 수 있으며 특정 응답속도비를 모든 공정의 절대 기준으로 적용하지 않는다.",
+    "조작경로의 주요 외란을 내부루프의 측정변수가 외부루프의 측정변수보다 먼저 감지하고 내부루프에서 보상할 수 있을 때 캐스케이드의 이점이 커진다. 측정변수를 추가하는 것만으로 성능 개선이 보장되지 않는다.",
+    "비율제어는 기준 유체흐름(wild/master stream)과 조작 유체흐름(controlled stream)의 비를 유지한다. 비율의 정의를 명시한 후 일반적으로 조작 유량 설정값을 SP_c=R·F_w로 생성하고 해당 유량제어기가 이를 추종하도록 한다.",
     "Ratio 제어에서는 두 측정값의 단위·범위·밀도 또는 보정 기준을 일치시켜야 하며, wild stream이 매우 작거나 0에 가까운 영역에서는 나눗셈형 ratio 계산과 noise가 불안정해질 수 있어 low-flow logic, limit 또는 startup mode가 필요하다.",
-    "Feedforward 제어는 측정 가능한 외란 d를 이용해 controlled variable이 변하기 전에 조작량을 보정하는 구조이다. 선형 모델 y=G_u u+G_d d에서 이상적 보상은 조건이 허용되면 G_ff=-G_d/G_u로 표현할 수 있으나 실제 구현은 안정성·인과성·properness·model uncertainty를 고려한 실현 가능한 근사여야 한다.",
+    "피드포워드 제어는 측정 가능한 외란 d를 이용하여 제어변수의 변화가 나타나기 전에 조작량을 보정한다. 선형 모델 y=G_u u+G_d d에서 조건이 허용되면 이상적인 보상기는 G_ff=−G_d/G_u이다. 실제 보상기는 안정성, 인과성, 프로퍼니스 및 모델 불확실성을 고려한 실현 가능한 근사로 설계한다.",
     "Feedforward는 측정된 외란의 선제 보상에 강하지만 미측정 외란, 모델오차 및 장기 offset을 일반적으로 제거하지 못하므로 feedback과 결합해 feedforward가 선행 보상하고 feedback이 잔여오차를 보정하는 구조가 실무적으로 유리하다.",
-    "Override 또는 selective control은 정상 제어목표와 안전·제약 제한목표를 가진 복수 controller 신호 중 high/low selector 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 지배하게 하는 구조이다.",
-    "Override에서 선택되지 않은 controller가 적분을 계속 누적하면 selector 전환 시 bump와 windup이 발생할 수 있으므로 external reset feedback, output tracking, anti-windup 또는 bumpless transfer를 설계해야 한다.",
-    "Split-range 제어는 하나의 controller output 범위를 둘 이상의 최종제어요소에 분할하여 각 요소가 서로 다른 출력구간에서 작동하도록 하는 구조이다. 예를 들어 heating과 cooling valve를 하나의 temperature controller가 서로 다른 범위에서 구동할 수 있다.",
-    "Split-range 전환부의 deadband, overlap, valve characteristic, fail action 및 installed gain 불연속은 hunting과 응답 불연속을 유발할 수 있으므로 combined installed response를 기준으로 split point와 overlap/deadband를 조정하고 현장에서 transition test를 수행해야 한다.",
-    "구조 선정은 외란의 측정 가능성·발생 위치, 내부 동특성의 속도, 유지해야 할 변수 간 관계, 안전·제약조건, 최종제어요소 수, loop interaction, 센서 신뢰도, 비용과 기존 DCS/PLC 기능을 함께 고려해야 한다.",
+    "오버라이드 또는 선택제어는 정상 제어목표와 안전·운전 제약목표를 가진 여러 제어기의 출력 중 하이·로우 셀렉터 등으로 제한조건에 맞는 신호를 선택하여 하나의 최종제어요소를 조작하는 구조이다.",
+    "오버라이드 제어에서 선택되지 않은 제어기가 적분오차를 계속 누적하면 셀렉터 전환 시 출력 급변 및 와인드업이 발생할 수 있다. 외부 리셋 피드백, 출력 추적, 안티와인드업 또는 무충격 전환을 설계한다.",
+    "분할범위 제어는 하나의 제어출력 범위를 둘 이상의 최종제어요소에 배분하여 서로 다른 출력구간에서 작동시키는 구조이다. 예를 들어 하나의 온도제어기가 가열밸브와 냉각밸브를 서로 다른 출력구간에서 구동할 수 있다.",
+    "분할범위의 전환부에서 불감대, 중첩, 밸브 특성, 고장 시 동작 및 설치이득의 불연속은 헌팅과 응답 불연속을 유발할 수 있다. 결합된 설치특성을 기준으로 분할점과 중첩·불감대를 조정하고 현장 전환시험을 수행한다.",
+    "공정제어 구조는 외란의 측정 가능성과 발생 위치, 내부 동특성의 속도, 유지해야 할 변수 간 관계, 안전·운전 제약, 최종제어요소 수, 루프 상호작용, 센서 신뢰도, 비용 및 기존 DCS/PLC 기능을 고려하여 선정한다.",
     "다중루프에서는 controller 간 상호작용, shared actuator, saturation, signal direction 및 mode transition이 성능을 좌우하므로 각 loop의 역할과 authority를 분리하고 필요 시 decoupling 또는 상위 coordination을 검토해야 한다. 이 Topic의 중심은 classical loop architecture이며 MIMO/LQR/MPC 설계 자체는 별도 범위이다.",
     "현장 적용에서는 signal scaling, controller action, manual/auto와 remote/local mode, output tracking, anti-windup, saturation, sensor failure, valve fail action, startup/shutdown sequence, alarm·interlock 경계, trend/step/disturbance test, 기존 DCS/PLC block 가용성 및 변경비용을 검증해야 한다.",
     "Relation 제어는 기준 PV에 지정한 offset을 더하거나 빼서 종속 SP를 만들고 두 변수의 차이를 유지한다.",

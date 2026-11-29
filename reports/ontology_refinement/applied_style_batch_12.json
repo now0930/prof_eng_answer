@@ -1,0 +1,187 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "lqr_optimal_state_feedback_riccati_weighting_design",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_07.json",
+  "applied_anchor_ids": [
+    "state_lqr_design_objective_cost",
+    "state_lqr_weight_matrix_conditions",
+    "state_lqr_care_stabilizing_solution",
+    "state_lqr_optimal_gain_closed_loop",
+    "state_lqr_q_weight_state_tradeoff",
+    "state_lqr_r_weight_control_tradeoff",
+    "state_lqr_common_scaling_invariance",
+    "state_lqr_pole_placement_distinction",
+    "state_lqr_saturation_constraints_limit",
+    "state_lqr_continuous_discrete_riccati_distinction"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "state_lqr_existence_stabilizability_detectability",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "state_lqr_state_input_normalization_bryson",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "state_lqr_tracking_prefilter_lqi",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "state_lqr_robustness_observer_implementation_validation",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json": "4aed9109cbf6bdcb8eb3837fdfd3f13b3a3d9f3e",
+    "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json": "eef34621c1063ef026e07e289cd71ed2f767804d",
+    "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/model_answer.json": "6e9ff8ca78219272a115f32c00de01c4a8874f89",
+    "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/topic_importance.json": "79abe748223c5fd84dd65c53468e0ebf8c4359c8"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_design_objective_cost",
+      "before": "LQR은 상태편차와 제어입력 사용량의 상충관계를 J=∫(x^TQx+u^TRu)dt의 이차 비용함수로 정의하고 이를 최소화하는 상태피드백 이득을 구하는 최적제어 방법이다.",
+      "after": "LQR은 상태편차와 제어입력 사용량 사이의 상충관계를 이차 비용함수 J=∫(x^TQx+u^TRu)dt로 정의하고, 이를 최소화하는 상태피드백 이득을 구하는 최적제어 방법이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_weight_matrix_conditions",
+      "before": "기본 연속시간 LQR에서 Q는 대칭 양의 준정부호이고 R은 대칭 양의 정부호여야 하며, 각각 상태편차와 제어입력의 비용을 정의한다.",
+      "after": "기본 연속시간 LQR에서 Q는 대칭 양의 준정부호 행렬, R은 대칭 양의 정부호 행렬이며 각각 상태편차와 제어입력의 비용을 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_care_stabilizing_solution",
+      "before": "교차항이 없는 연속시간 무한시간 LQR의 CARE는 A^TP+PA-PBR^(-1)B^TP+Q=0이며, 제어에는 A-BR^(-1)B^TP를 안정하게 만드는 stabilizing solution P를 사용한다.",
+      "after": "교차항이 없는 연속시간 무한시간 LQR의 연속시간 대수 리카티 방정식(CARE)은 A^TP+PA−PBR^(-1)B^TP+Q=0이다. 제어에는 A−BR^(-1)B^TP를 안정하게 만드는 안정화 해 P를 사용한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_optimal_gain_closed_loop",
+      "before": "안정화 Riccati 해 P에서 K=R^(-1)B^TP를 계산하고 u=-Kx를 적용하면 폐루프 행렬은 A-BK가 되며 그 고유값이 LQR 폐루프 극점이다.",
+      "after": "리카티 방정식의 안정화 해 P로부터 K=R^(-1)B^TP를 구한다. u=−Kx를 적용하면 폐루프 상태행렬은 A−BK이며 그 고유값이 LQR 폐루프 극점이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_q_weight_state_tradeoff",
+      "before": "특정 상태의 Q 가중치를 상대적으로 높이면 그 상태편차 억제를 더 중시하는 최적해가 계산된다. 다만 Riccati 해와 폐루프 이득은 결합적으로 변하므로 모든 상태응답의 단조 개선을 보장하지 않는다. 제어입력, 포화, 측정·추정 잡음과 모델 불확실성에 대한 민감도는 별도로 검증한다.",
+      "after": "특정 상태의 Q 가중치를 상대적으로 높이면 해당 상태편차의 억제를 더 중시하는 최적해를 얻는다. 리카티 해와 폐루프 이득은 결합하여 변하므로 모든 상태응답이 단조롭게 개선되는 것은 아니다. 제어입력, 포화, 측정·추정 잡음 및 모델 불확실성에 대한 민감도를 별도로 검증한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_r_weight_control_tradeoff",
+      "before": "R을 상대적으로 증가시키면 제어입력 사용을 더 제한하고, 감소시키면 더 큰 입력을 허용해 빠른 응답을 유도할 수 있지만 포화와 미모델 동특성 문제가 커질 수 있다.",
+      "after": "R을 상대적으로 증가시키면 제어입력 사용을 더 제한한다. R을 감소시키면 더 큰 입력을 허용하여 빠른 응답을 유도할 수 있으나 포화 및 미모델링 동특성 문제가 증가할 수 있다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_common_scaling_invariance",
+      "before": "기본 무한시간 LQR에서 Q와 R을 동일한 양의 상수 gamma로 동시에 배율 조정하면 비용함수와 P의 스케일은 변하지만 최적 상태피드백 이득 K는 변하지 않는다.",
+      "after": "기본 무한시간 LQR에서 Q와 R을 동일한 양의 상수 gamma로 배율 조정하면 비용함수와 P의 크기는 달라지지만 최적 상태피드백 이득 K는 변하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_pole_placement_distinction",
+      "before": "극점 배치는 원하는 폐루프 극점을 직접 지정하지만 LQR은 Q와 R로 정의한 비용함수 최소화 결과로 폐루프 극점이 간접 결정된다.",
+      "after": "극점 배치법은 원하는 폐루프 극점을 직접 지정한다. LQR은 Q와 R로 정의한 비용함수의 최소화 결과로 폐루프 극점이 간접적으로 결정된다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_saturation_constraints_limit",
+      "before": "표준 LQR의 u^TRu 항은 제어입력 사용에 비용을 부과하지만 액추에이터의 hard saturation이나 상태·입력 상하한을 직접 제약조건으로 강제하지 않는다.",
+      "after": "표준 LQR의 u^TRu 항은 제어입력 사용에 비용을 부과한다. 그러나 구동기의 물리적 포화나 상태·입력의 상한 및 하한을 직접 제약조건으로 강제하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+      "anchor_id": "state_lqr_continuous_discrete_riccati_distinction",
+      "before": "연속시간 LQR은 CARE를 사용하고 이산시간 LQR은 DARE와 K_d=(R+B_d^TPB_d)^(-1)B_d^TPA_d를 사용하며, 두 해를 동일하게 취급해서는 안 된다.",
+      "after": "연속시간 LQR은 CARE를 사용하며 이산시간 LQR은 DARE 및 K_d=(R+B_d^TPB_d)^(-1)B_d^TPA_d를 사용한다. 두 리카티 해를 동일하게 취급하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_design_objective_cost",
+      "before": "LQR은 상태편차와 제어입력 사용량의 상충관계를 J=∫(x^TQx+u^TRu)dt의 이차 비용함수로 정의하고 이를 최소화하는 상태피드백 이득을 구하는 최적제어 방법이다.",
+      "after": "LQR은 상태편차와 제어입력 사용량 사이의 상충관계를 이차 비용함수 J=∫(x^TQx+u^TRu)dt로 정의하고, 이를 최소화하는 상태피드백 이득을 구하는 최적제어 방법이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_weight_matrix_conditions",
+      "before": "기본 연속시간 LQR에서 Q는 대칭 양의 준정부호이고 R은 대칭 양의 정부호여야 하며, 각각 상태편차와 제어입력의 비용을 정의한다.",
+      "after": "기본 연속시간 LQR에서 Q는 대칭 양의 준정부호 행렬, R은 대칭 양의 정부호 행렬이며 각각 상태편차와 제어입력의 비용을 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_care_stabilizing_solution",
+      "before": "교차항이 없는 연속시간 무한시간 LQR의 CARE는 A^TP+PA-PBR^(-1)B^TP+Q=0이며, 제어에는 A-BR^(-1)B^TP를 안정하게 만드는 stabilizing solution P를 사용한다.",
+      "after": "교차항이 없는 연속시간 무한시간 LQR의 연속시간 대수 리카티 방정식(CARE)은 A^TP+PA−PBR^(-1)B^TP+Q=0이다. 제어에는 A−BR^(-1)B^TP를 안정하게 만드는 안정화 해 P를 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_optimal_gain_closed_loop",
+      "before": "안정화 Riccati 해 P에서 K=R^(-1)B^TP를 계산하고 u=-Kx를 적용하면 폐루프 행렬은 A-BK가 되며 그 고유값이 LQR 폐루프 극점이다.",
+      "after": "리카티 방정식의 안정화 해 P로부터 K=R^(-1)B^TP를 구한다. u=−Kx를 적용하면 폐루프 상태행렬은 A−BK이며 그 고유값이 LQR 폐루프 극점이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_q_weight_state_tradeoff",
+      "before": "특정 상태의 Q 가중치를 상대적으로 높이면 그 상태편차 억제를 더 중시하는 최적해가 계산된다. 다만 Riccati 해와 폐루프 이득은 결합적으로 변하므로 모든 상태응답의 단조 개선을 보장하지 않는다. 제어입력, 포화, 측정·추정 잡음과 모델 불확실성에 대한 민감도는 별도로 검증한다.",
+      "after": "특정 상태의 Q 가중치를 상대적으로 높이면 해당 상태편차의 억제를 더 중시하는 최적해를 얻는다. 리카티 해와 폐루프 이득은 결합하여 변하므로 모든 상태응답이 단조롭게 개선되는 것은 아니다. 제어입력, 포화, 측정·추정 잡음 및 모델 불확실성에 대한 민감도를 별도로 검증한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_r_weight_control_tradeoff",
+      "before": "R을 상대적으로 증가시키면 제어입력 사용을 더 제한하고, 감소시키면 더 큰 입력을 허용해 빠른 응답을 유도할 수 있지만 포화와 미모델 동특성 문제가 커질 수 있다.",
+      "after": "R을 상대적으로 증가시키면 제어입력 사용을 더 제한한다. R을 감소시키면 더 큰 입력을 허용하여 빠른 응답을 유도할 수 있으나 포화 및 미모델링 동특성 문제가 증가할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_common_scaling_invariance",
+      "before": "기본 무한시간 LQR에서 Q와 R을 동일한 양의 상수 gamma로 동시에 배율 조정하면 비용함수와 P의 스케일은 변하지만 최적 상태피드백 이득 K는 변하지 않는다.",
+      "after": "기본 무한시간 LQR에서 Q와 R을 동일한 양의 상수 gamma로 배율 조정하면 비용함수와 P의 크기는 달라지지만 최적 상태피드백 이득 K는 변하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_pole_placement_distinction",
+      "before": "극점 배치는 원하는 폐루프 극점을 직접 지정하지만 LQR은 Q와 R로 정의한 비용함수 최소화 결과로 폐루프 극점이 간접 결정된다.",
+      "after": "극점 배치법은 원하는 폐루프 극점을 직접 지정한다. LQR은 Q와 R로 정의한 비용함수의 최소화 결과로 폐루프 극점이 간접적으로 결정된다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_saturation_constraints_limit",
+      "before": "표준 LQR의 u^TRu 항은 제어입력 사용에 비용을 부과하지만 액추에이터의 hard saturation이나 상태·입력 상하한을 직접 제약조건으로 강제하지 않는다.",
+      "after": "표준 LQR의 u^TRu 항은 제어입력 사용에 비용을 부과한다. 그러나 구동기의 물리적 포화나 상태·입력의 상한 및 하한을 직접 제약조건으로 강제하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+      "anchor_id": "state_lqr_continuous_discrete_riccati_distinction",
+      "before": "연속시간 LQR은 CARE를 사용하고 이산시간 LQR은 DARE와 K_d=(R+B_d^TPB_d)^(-1)B_d^TPA_d를 사용하며, 두 해를 동일하게 취급해서는 안 된다.",
+      "after": "연속시간 LQR은 CARE를 사용하며 이산시간 LQR은 DARE 및 K_d=(R+B_d^TPB_d)^(-1)B_d^TPA_d를 사용한다. 두 리카티 해를 동일하게 취급하지 않는다.",
+      "occurrences": 1
+    }
+  ]
+}

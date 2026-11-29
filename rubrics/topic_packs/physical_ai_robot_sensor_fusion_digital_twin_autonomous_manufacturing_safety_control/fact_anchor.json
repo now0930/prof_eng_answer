@@ -114,7 +114,7 @@
     {
       "id": "sensor_complementarity",
       "anchor_id": "sensor_complementarity",
-      "statement": "Camera, LiDAR, Radar, Encoder와 Force·Torque Sensor는 측정원리, 범위, 해상도, 지연과 환경민감도가 달라 상호 보완적으로 사용한다.",
+      "statement": "카메라, LiDAR, 레이더, 엔코더 및 힘·토크 센서는 측정원리, 범위, 해상도, 지연시간 및 환경 민감도가 다르므로 상호 보완적으로 사용한다.",
       "importance": "important",
       "keywords": [
         "camera",
@@ -128,7 +128,7 @@
         "measurement characteristics"
       ],
       "accepted_explanations": [
-        "Camera, LiDAR, Radar, Encoder와 Force·Torque Sensor는 측정원리, 범위, 해상도, 지연과 환경민감도가 달라 상호 보완적으로 사용한다.",
+        "카메라, LiDAR, 레이더, 엔코더 및 힘·토크 센서는 측정원리, 범위, 해상도, 지연시간 및 환경 민감도가 다르므로 상호 보완적으로 사용한다.",
         "sensor complementarity, measurement characteristics의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -141,8 +141,8 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Camera, LiDAR, Radar, Encoder와 Force·Torque Sensor는 측정원리, 범위, 해상도, 지연과 환경민감도가 달라 상호 보완적으로 사용한다.",
-      "description": "Camera, LiDAR, Radar, Encoder와 Force·Torque Sensor는 측정원리, 범위, 해상도, 지연과 환경민감도가 달라 상호 보완적으로 사용한다."
+      "claim": "카메라, LiDAR, 레이더, 엔코더 및 힘·토크 센서는 측정원리, 범위, 해상도, 지연시간 및 환경 민감도가 다르므로 상호 보완적으로 사용한다.",
+      "description": "카메라, LiDAR, 레이더, 엔코더 및 힘·토크 센서는 측정원리, 범위, 해상도, 지연시간 및 환경 민감도가 다르므로 상호 보완적으로 사용한다."
     },
     {
       "id": "timestamp_and_synchronization",
@@ -215,7 +215,7 @@
     {
       "id": "fusion_uncertainty",
       "anchor_id": "fusion_uncertainty",
-      "statement": "Sensor Fusion은 각 Sensor의 Bias, Noise, Covariance와 신뢰도를 반영해 상태와 불확실성을 추정하며 단순 평균이 항상 최적은 아니다.",
+      "statement": "센서융합은 센서별 편향, 잡음, 공분산 및 신뢰도를 반영하여 상태와 불확실성을 추정한다. 단순 평균이 항상 최적의 추정값을 제공하지는 않는다.",
       "importance": "must",
       "keywords": [
         "sensor fusion",
@@ -228,7 +228,7 @@
         "covariance"
       ],
       "accepted_explanations": [
-        "Sensor Fusion은 각 Sensor의 Bias, Noise, Covariance와 신뢰도를 반영해 상태와 불확실성을 추정하며 단순 평균이 항상 최적은 아니다.",
+        "센서융합은 센서별 편향, 잡음, 공분산 및 신뢰도를 반영하여 상태와 불확실성을 추정한다. 단순 평균이 항상 최적의 추정값을 제공하지는 않는다.",
         "uncertainty, covariance의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -241,13 +241,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Sensor Fusion은 각 Sensor의 Bias, Noise, Covariance와 신뢰도를 반영해 상태와 불확실성을 추정하며 단순 평균이 항상 최적은 아니다.",
-      "description": "Sensor Fusion은 각 Sensor의 Bias, Noise, Covariance와 신뢰도를 반영해 상태와 불확실성을 추정하며 단순 평균이 항상 최적은 아니다."
+      "claim": "센서융합은 센서별 편향, 잡음, 공분산 및 신뢰도를 반영하여 상태와 불확실성을 추정한다. 단순 평균이 항상 최적의 추정값을 제공하지는 않는다.",
+      "description": "센서융합은 센서별 편향, 잡음, 공분산 및 신뢰도를 반영하여 상태와 불확실성을 추정한다. 단순 평균이 항상 최적의 추정값을 제공하지는 않는다."
     },
     {
       "id": "common_cause_and_fault_detection",
       "anchor_id": "common_cause_and_fault_detection",
-      "statement": "Sensor를 여러 개 사용해도 공통전원, 공통시야, 동일 환경조건, Calibration 오류와 공통 Software 결함이 남을 수 있으므로 Residual, Plausibility와 상태진단이 필요하다.",
+      "statement": "여러 센서를 사용하더라도 공통전원, 공통시야, 동일 환경, 교정 오류 및 공통 소프트웨어 결함이 남을 수 있다. 잔차, 측정값 타당성 및 센서 상태를 진단한다.",
       "importance": "must",
       "keywords": [
         "common cause",
@@ -260,7 +260,7 @@
         "fault detection"
       ],
       "accepted_explanations": [
-        "Sensor를 여러 개 사용해도 공통전원, 공통시야, 동일 환경조건, Calibration 오류와 공통 Software 결함이 남을 수 있으므로 Residual, Plausibility와 상태진단이 필요하다.",
+        "여러 센서를 사용하더라도 공통전원, 공통시야, 동일 환경, 교정 오류 및 공통 소프트웨어 결함이 남을 수 있다. 잔차, 측정값 타당성 및 센서 상태를 진단한다.",
         "common cause, fault detection의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -273,13 +273,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Sensor를 여러 개 사용해도 공통전원, 공통시야, 동일 환경조건, Calibration 오류와 공통 Software 결함이 남을 수 있으므로 Residual, Plausibility와 상태진단이 필요하다.",
-      "description": "Sensor를 여러 개 사용해도 공통전원, 공통시야, 동일 환경조건, Calibration 오류와 공통 Software 결함이 남을 수 있으므로 Residual, Plausibility와 상태진단이 필요하다."
+      "claim": "여러 센서를 사용하더라도 공통전원, 공통시야, 동일 환경, 교정 오류 및 공통 소프트웨어 결함이 남을 수 있다. 잔차, 측정값 타당성 및 센서 상태를 진단한다.",
+      "description": "여러 센서를 사용하더라도 공통전원, 공통시야, 동일 환경, 교정 오류 및 공통 소프트웨어 결함이 남을 수 있다. 잔차, 측정값 타당성 및 센서 상태를 진단한다."
     },
     {
       "id": "state_estimation",
       "anchor_id": "state_estimation",
-      "statement": "State Estimation은 직접 측정할 수 없는 위치, 속도, 자세와 외력 등을 System Model과 Sensor 관측으로 추정하고 오차공분산을 함께 관리한다.",
+      "statement": "상태추정은 시스템 모델과 센서 관측을 이용하여 직접 측정할 수 없는 위치, 속도, 자세 및 외력 등을 추정하고 오차공분산을 함께 관리한다.",
       "importance": "important",
       "keywords": [
         "state estimation",
@@ -293,7 +293,7 @@
         "covariance"
       ],
       "accepted_explanations": [
-        "State Estimation은 직접 측정할 수 없는 위치, 속도, 자세와 외력 등을 System Model과 Sensor 관측으로 추정하고 오차공분산을 함께 관리한다.",
+        "상태추정은 시스템 모델과 센서 관측을 이용하여 직접 측정할 수 없는 위치, 속도, 자세 및 외력 등을 추정하고 오차공분산을 함께 관리한다.",
         "state estimation, covariance의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -306,8 +306,8 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "State Estimation은 직접 측정할 수 없는 위치, 속도, 자세와 외력 등을 System Model과 Sensor 관측으로 추정하고 오차공분산을 함께 관리한다.",
-      "description": "State Estimation은 직접 측정할 수 없는 위치, 속도, 자세와 외력 등을 System Model과 Sensor 관측으로 추정하고 오차공분산을 함께 관리한다."
+      "claim": "상태추정은 시스템 모델과 센서 관측을 이용하여 직접 측정할 수 없는 위치, 속도, 자세 및 외력 등을 추정하고 오차공분산을 함께 관리한다.",
+      "description": "상태추정은 시스템 모델과 센서 관측을 이용하여 직접 측정할 수 없는 위치, 속도, 자세 및 외력 등을 추정하고 오차공분산을 함께 관리한다."
     },
     {
       "id": "localization",
@@ -344,7 +344,7 @@
     {
       "id": "slam_relation",
       "anchor_id": "slam_relation",
-      "statement": "SLAM은 위치추정과 Map 생성을 상호 의존적으로 수행하지만 안전정지, 충돌회피와 Functional Safety를 단독으로 보장하지 않는다.",
+      "statement": "SLAM은 위치추정과 지도 생성을 상호 의존적으로 수행하는 방법이며 안전정지, 충돌회피 및 기능안전을 단독으로 보장하지 않는다.",
       "importance": "must",
       "keywords": [
         "SLAM",
@@ -357,7 +357,7 @@
         "mapping"
       ],
       "accepted_explanations": [
-        "SLAM은 위치추정과 Map 생성을 상호 의존적으로 수행하지만 안전정지, 충돌회피와 Functional Safety를 단독으로 보장하지 않는다.",
+        "SLAM은 위치추정과 지도 생성을 상호 의존적으로 수행하는 방법이며 안전정지, 충돌회피 및 기능안전을 단독으로 보장하지 않는다.",
         "SLAM, mapping의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -370,8 +370,8 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "SLAM은 위치추정과 Map 생성을 상호 의존적으로 수행하지만 안전정지, 충돌회피와 Functional Safety를 단독으로 보장하지 않는다.",
-      "description": "SLAM은 위치추정과 Map 생성을 상호 의존적으로 수행하지만 안전정지, 충돌회피와 Functional Safety를 단독으로 보장하지 않는다."
+      "claim": "SLAM은 위치추정과 지도 생성을 상호 의존적으로 수행하는 방법이며 안전정지, 충돌회피 및 기능안전을 단독으로 보장하지 않는다.",
+      "description": "SLAM은 위치추정과 지도 생성을 상호 의존적으로 수행하는 방법이며 안전정지, 충돌회피 및 기능안전을 단독으로 보장하지 않는다."
     },
     {
       "id": "observability_limits",
@@ -408,7 +408,7 @@
     {
       "id": "world_model",
       "anchor_id": "world_model",
-      "statement": "World Model은 Robot 주변의 객체, 자유공간, 작업상태, 관계와 불확실성을 표현하여 Planning과 Supervisory 판단에 제공한다.",
+      "statement": "월드모델(World Model)은 로봇 주변의 객체, 자유공간, 작업상태, 관계 및 불확실성을 표현하여 계획과 상위 수준의 판단에 제공한다.",
       "importance": "important",
       "keywords": [
         "world model",
@@ -422,7 +422,7 @@
         "environment representation"
       ],
       "accepted_explanations": [
-        "World Model은 Robot 주변의 객체, 자유공간, 작업상태, 관계와 불확실성을 표현하여 Planning과 Supervisory 판단에 제공한다.",
+        "월드모델(World Model)은 로봇 주변의 객체, 자유공간, 작업상태, 관계 및 불확실성을 표현하여 계획과 상위 수준의 판단에 제공한다.",
         "world model, environment representation의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -435,8 +435,8 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "World Model은 Robot 주변의 객체, 자유공간, 작업상태, 관계와 불확실성을 표현하여 Planning과 Supervisory 판단에 제공한다.",
-      "description": "World Model은 Robot 주변의 객체, 자유공간, 작업상태, 관계와 불확실성을 표현하여 Planning과 Supervisory 판단에 제공한다."
+      "claim": "월드모델(World Model)은 로봇 주변의 객체, 자유공간, 작업상태, 관계 및 불확실성을 표현하여 계획과 상위 수준의 판단에 제공한다.",
+      "description": "월드모델(World Model)은 로봇 주변의 객체, 자유공간, 작업상태, 관계 및 불확실성을 표현하여 계획과 상위 수준의 판단에 제공한다."
     },
     {
       "id": "digital_twin_definition",
@@ -509,7 +509,7 @@
     {
       "id": "digital_twin_synchronization",
       "anchor_id": "digital_twin_synchronization",
-      "statement": "Digital Twin은 실제 설비와의 Data Synchronization, Version, Timestamp, Latency와 상태정합성을 Monitoring해야 하며 Stale Twin은 잘못된 의사결정을 만들 수 있다.",
+      "statement": "디지털 트윈은 실제 설비와의 데이터 동기화, 버전, 타임스탬프, 지연시간 및 상태 일치성을 감시해야 한다. 갱신되지 않은 트윈은 잘못된 의사결정을 유발할 수 있다.",
       "importance": "must",
       "keywords": [
         "synchronization",
@@ -523,7 +523,7 @@
         "staleness"
       ],
       "accepted_explanations": [
-        "Digital Twin은 실제 설비와의 Data Synchronization, Version, Timestamp, Latency와 상태정합성을 Monitoring해야 하며 Stale Twin은 잘못된 의사결정을 만들 수 있다.",
+        "디지털 트윈은 실제 설비와의 데이터 동기화, 버전, 타임스탬프, 지연시간 및 상태 일치성을 감시해야 한다. 갱신되지 않은 트윈은 잘못된 의사결정을 유발할 수 있다.",
         "twin synchronization, staleness의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -536,13 +536,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Digital Twin은 실제 설비와의 Data Synchronization, Version, Timestamp, Latency와 상태정합성을 Monitoring해야 하며 Stale Twin은 잘못된 의사결정을 만들 수 있다.",
-      "description": "Digital Twin은 실제 설비와의 Data Synchronization, Version, Timestamp, Latency와 상태정합성을 Monitoring해야 하며 Stale Twin은 잘못된 의사결정을 만들 수 있다."
+      "claim": "디지털 트윈은 실제 설비와의 데이터 동기화, 버전, 타임스탬프, 지연시간 및 상태 일치성을 감시해야 한다. 갱신되지 않은 트윈은 잘못된 의사결정을 유발할 수 있다.",
+      "description": "디지털 트윈은 실제 설비와의 데이터 동기화, 버전, 타임스탬프, 지연시간 및 상태 일치성을 감시해야 한다. 갱신되지 않은 트윈은 잘못된 의사결정을 유발할 수 있다."
     },
     {
       "id": "simulation_scenario_coverage",
       "anchor_id": "simulation_scenario_coverage",
-      "statement": "Simulation 결과의 신뢰성은 intended use와 검증된 조건·영역에 연결된다. 검증 지점이나 검증 영역 밖으로 결과를 적용할 때는 별도의 공학적 정당화가 필요하며, 시뮬레이션 결과만으로 그 영역의 성능이 입증되는 것은 아니다.",
+      "statement": "시뮬레이션 결과의 신뢰성은 의도된 사용목적과 검증된 조건·영역에 연결된다. 검증 지점이나 영역 밖에 적용하려면 별도의 공학적 정당화가 필요하며 시뮬레이션 결과만으로 해당 영역의 성능이 입증되지는 않는다.",
       "importance": "must",
       "keywords": [
         "simulation",
@@ -555,7 +555,7 @@
         "scenario coverage"
       ],
       "accepted_explanations": [
-        "Simulation 결과의 신뢰성은 intended use와 검증된 조건·영역에 연결된다. 검증 지점이나 검증 영역 밖으로 결과를 적용할 때는 별도의 공학적 정당화가 필요하며, 시뮬레이션 결과만으로 그 영역의 성능이 입증되는 것은 아니다.",
+        "시뮬레이션 결과의 신뢰성은 의도된 사용목적과 검증된 조건·영역에 연결된다. 검증 지점이나 영역 밖에 적용하려면 별도의 공학적 정당화가 필요하며 시뮬레이션 결과만으로 해당 영역의 성능이 입증되지는 않는다.",
         "simulation, scenario coverage의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -568,13 +568,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Simulation 결과의 신뢰성은 intended use와 검증된 조건·영역에 연결된다. 검증 지점이나 검증 영역 밖으로 결과를 적용할 때는 별도의 공학적 정당화가 필요하며, 시뮬레이션 결과만으로 그 영역의 성능이 입증되는 것은 아니다.",
-      "description": "Simulation 결과의 신뢰성은 intended use와 검증된 조건·영역에 연결된다. 검증 지점이나 검증 영역 밖으로 결과를 적용할 때는 별도의 공학적 정당화가 필요하며, 시뮬레이션 결과만으로 그 영역의 성능이 입증되는 것은 아니다."
+      "claim": "시뮬레이션 결과의 신뢰성은 의도된 사용목적과 검증된 조건·영역에 연결된다. 검증 지점이나 영역 밖에 적용하려면 별도의 공학적 정당화가 필요하며 시뮬레이션 결과만으로 해당 영역의 성능이 입증되지는 않는다.",
+      "description": "시뮬레이션 결과의 신뢰성은 의도된 사용목적과 검증된 조건·영역에 연결된다. 검증 지점이나 영역 밖에 적용하려면 별도의 공학적 정당화가 필요하며 시뮬레이션 결과만으로 해당 영역의 성능이 입증되지는 않는다."
     },
     {
       "id": "synthetic_data_domain_gap",
       "anchor_id": "synthetic_data_domain_gap",
-      "statement": "Synthetic Data는 희귀상황과 위험상황을 보강할 수 있으나 Sensor Noise, Material, Lighting, Contact와 Human 행동의 Domain Gap을 실제 Data로 확인해야 한다.",
+      "statement": "합성데이터는 희귀·위험상황의 데이터를 보강할 수 있다. 센서 잡음, 재질, 조명, 접촉 및 사람의 행동에 대한 실제 환경과의 차이(domain gap)는 실제 데이터로 확인한다.",
       "importance": "must",
       "keywords": [
         "synthetic data",
@@ -588,7 +588,7 @@
         "domain gap"
       ],
       "accepted_explanations": [
-        "Synthetic Data는 희귀상황과 위험상황을 보강할 수 있으나 Sensor Noise, Material, Lighting, Contact와 Human 행동의 Domain Gap을 실제 Data로 확인해야 한다.",
+        "합성데이터는 희귀·위험상황의 데이터를 보강할 수 있다. 센서 잡음, 재질, 조명, 접촉 및 사람의 행동에 대한 실제 환경과의 차이(domain gap)는 실제 데이터로 확인한다.",
         "synthetic data, domain gap의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -601,13 +601,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Synthetic Data는 희귀상황과 위험상황을 보강할 수 있으나 Sensor Noise, Material, Lighting, Contact와 Human 행동의 Domain Gap을 실제 Data로 확인해야 한다.",
-      "description": "Synthetic Data는 희귀상황과 위험상황을 보강할 수 있으나 Sensor Noise, Material, Lighting, Contact와 Human 행동의 Domain Gap을 실제 Data로 확인해야 한다."
+      "claim": "합성데이터는 희귀·위험상황의 데이터를 보강할 수 있다. 센서 잡음, 재질, 조명, 접촉 및 사람의 행동에 대한 실제 환경과의 차이(domain gap)는 실제 데이터로 확인한다.",
+      "description": "합성데이터는 희귀·위험상황의 데이터를 보강할 수 있다. 센서 잡음, 재질, 조명, 접촉 및 사람의 행동에 대한 실제 환경과의 차이(domain gap)는 실제 데이터로 확인한다."
     },
     {
       "id": "robot_planning_hierarchy",
       "anchor_id": "robot_planning_hierarchy",
-      "statement": "Robot Planning은 Task·Motion·Trajectory 계획으로 목표와 제약을 결정하고 저수준 Control은 계획을 추종하므로 두 계층의 책임과 Interface를 구분한다.",
+      "statement": "로봇의 계획 계층은 작업, 운동 및 궤적 계획을 통해 목표와 제약을 결정하고 하위 제어 계층은 계획을 추종한다. 두 계층의 책임과 인터페이스를 구분한다.",
       "importance": "important",
       "keywords": [
         "task planning",
@@ -620,7 +620,7 @@
         "planning control boundary"
       ],
       "accepted_explanations": [
-        "Robot Planning은 Task·Motion·Trajectory 계획으로 목표와 제약을 결정하고 저수준 Control은 계획을 추종하므로 두 계층의 책임과 Interface를 구분한다.",
+        "로봇의 계획 계층은 작업, 운동 및 궤적 계획을 통해 목표와 제약을 결정하고 하위 제어 계층은 계획을 추종한다. 두 계층의 책임과 인터페이스를 구분한다.",
         "robot planning, planning control boundary의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -633,13 +633,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Robot Planning은 Task·Motion·Trajectory 계획으로 목표와 제약을 결정하고 저수준 Control은 계획을 추종하므로 두 계층의 책임과 Interface를 구분한다.",
-      "description": "Robot Planning은 Task·Motion·Trajectory 계획으로 목표와 제약을 결정하고 저수준 Control은 계획을 추종하므로 두 계층의 책임과 Interface를 구분한다."
+      "claim": "로봇의 계획 계층은 작업, 운동 및 궤적 계획을 통해 목표와 제약을 결정하고 하위 제어 계층은 계획을 추종한다. 두 계층의 책임과 인터페이스를 구분한다.",
+      "description": "로봇의 계획 계층은 작업, 운동 및 궤적 계획을 통해 목표와 제약을 결정하고 하위 제어 계층은 계획을 추종한다. 두 계층의 책임과 인터페이스를 구분한다."
     },
     {
       "id": "closed_loop_ai",
       "anchor_id": "closed_loop_ai",
-      "statement": "Closed-loop AI는 인식과 추론 결과를 Control Action으로 적용하고 물리결과를 다시 관측하므로 Model 오류, Delay와 Actuator 제한이 누적되는 Feedback Risk를 검토한다.",
+      "statement": "폐루프 AI는 인식과 추론 결과를 제어동작에 적용하고 그 물리적 결과를 다시 관측한다. 모델 오류, 지연 및 구동기 한계가 피드백 과정에서 누적되는 위험을 검토한다.",
       "importance": "must",
       "keywords": [
         "closed-loop AI",
@@ -653,7 +653,7 @@
         "feedback risk"
       ],
       "accepted_explanations": [
-        "Closed-loop AI는 인식과 추론 결과를 Control Action으로 적용하고 물리결과를 다시 관측하므로 Model 오류, Delay와 Actuator 제한이 누적되는 Feedback Risk를 검토한다.",
+        "폐루프 AI는 인식과 추론 결과를 제어동작에 적용하고 그 물리적 결과를 다시 관측한다. 모델 오류, 지연 및 구동기 한계가 피드백 과정에서 누적되는 위험을 검토한다.",
         "closed loop, feedback risk의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -666,13 +666,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Closed-loop AI는 인식과 추론 결과를 Control Action으로 적용하고 물리결과를 다시 관측하므로 Model 오류, Delay와 Actuator 제한이 누적되는 Feedback Risk를 검토한다.",
-      "description": "Closed-loop AI는 인식과 추론 결과를 Control Action으로 적용하고 물리결과를 다시 관측하므로 Model 오류, Delay와 Actuator 제한이 누적되는 Feedback Risk를 검토한다."
+      "claim": "폐루프 AI는 인식과 추론 결과를 제어동작에 적용하고 그 물리적 결과를 다시 관측한다. 모델 오류, 지연 및 구동기 한계가 피드백 과정에서 누적되는 위험을 검토한다.",
+      "description": "폐루프 AI는 인식과 추론 결과를 제어동작에 적용하고 그 물리적 결과를 다시 관측한다. 모델 오류, 지연 및 구동기 한계가 피드백 과정에서 누적되는 위험을 검토한다."
     },
     {
       "id": "edge_on_device_ai",
       "anchor_id": "edge_on_device_ai",
-      "statement": "Edge AI와 On-device AI는 Latency, 대역폭과 연결의존성을 줄일 수 있으나 Resource, Thermal, Version, Cybersecurity와 중앙 Monitoring 책임을 제거하지 않는다.",
+      "statement": "엣지 AI와 기기 내 AI는 지연시간, 통신 대역폭 사용량 및 연결 의존성을 줄일 수 있다. 다만 자원, 발열, 버전, 사이버 보안 및 중앙 감시 책임은 남는다.",
       "importance": "must",
       "keywords": [
         "edge AI",
@@ -686,7 +686,7 @@
         "resource constraint"
       ],
       "accepted_explanations": [
-        "Edge AI와 On-device AI는 Latency, 대역폭과 연결의존성을 줄일 수 있으나 Resource, Thermal, Version, Cybersecurity와 중앙 Monitoring 책임을 제거하지 않는다.",
+        "엣지 AI와 기기 내 AI는 지연시간, 통신 대역폭 사용량 및 연결 의존성을 줄일 수 있다. 다만 자원, 발열, 버전, 사이버 보안 및 중앙 감시 책임은 남는다.",
         "edge AI, resource constraint의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -699,8 +699,8 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Edge AI와 On-device AI는 Latency, 대역폭과 연결의존성을 줄일 수 있으나 Resource, Thermal, Version, Cybersecurity와 중앙 Monitoring 책임을 제거하지 않는다.",
-      "description": "Edge AI와 On-device AI는 Latency, 대역폭과 연결의존성을 줄일 수 있으나 Resource, Thermal, Version, Cybersecurity와 중앙 Monitoring 책임을 제거하지 않는다."
+      "claim": "엣지 AI와 기기 내 AI는 지연시간, 통신 대역폭 사용량 및 연결 의존성을 줄일 수 있다. 다만 자원, 발열, 버전, 사이버 보안 및 중앙 감시 책임은 남는다.",
+      "description": "엣지 AI와 기기 내 AI는 지연시간, 통신 대역폭 사용량 및 연결 의존성을 줄일 수 있다. 다만 자원, 발열, 버전, 사이버 보안 및 중앙 감시 책임은 남는다."
     },
     {
       "id": "latency_deadline_budget",
@@ -737,7 +737,7 @@
     {
       "id": "autonomous_manufacturing",
       "anchor_id": "autonomous_manufacturing",
-      "statement": "Autonomous Manufacturing은 상태인식, 계획, 실행, 품질확인과 재계획을 연결하되 생산목표보다 Safety Constraint와 승인된 운영범위를 우선한다.",
+      "statement": "자율제조는 상태인지, 계획, 실행, 품질확인 및 재계획을 연결하되 생산목표보다 안전제약과 승인된 운전범위를 우선한다.",
       "importance": "must",
       "keywords": [
         "autonomous manufacturing",
@@ -750,7 +750,7 @@
         "operating envelope"
       ],
       "accepted_explanations": [
-        "Autonomous Manufacturing은 상태인식, 계획, 실행, 품질확인과 재계획을 연결하되 생산목표보다 Safety Constraint와 승인된 운영범위를 우선한다.",
+        "자율제조는 상태인지, 계획, 실행, 품질확인 및 재계획을 연결하되 생산목표보다 안전제약과 승인된 운전범위를 우선한다.",
         "autonomous manufacturing, operating envelope의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -763,8 +763,8 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Autonomous Manufacturing은 상태인식, 계획, 실행, 품질확인과 재계획을 연결하되 생산목표보다 Safety Constraint와 승인된 운영범위를 우선한다.",
-      "description": "Autonomous Manufacturing은 상태인식, 계획, 실행, 품질확인과 재계획을 연결하되 생산목표보다 Safety Constraint와 승인된 운영범위를 우선한다."
+      "claim": "자율제조는 상태인지, 계획, 실행, 품질확인 및 재계획을 연결하되 생산목표보다 안전제약과 승인된 운전범위를 우선한다.",
+      "description": "자율제조는 상태인지, 계획, 실행, 품질확인 및 재계획을 연결하되 생산목표보다 안전제약과 승인된 운전범위를 우선한다."
     },
     {
       "id": "human_robot_collaboration",
@@ -835,7 +835,7 @@
     {
       "id": "safe_state_fallback_degraded_mode",
       "anchor_id": "safe_state_fallback_degraded_mode",
-      "statement": "Sensor, Model, Network 또는 Actuator 이상 시 Safe State, Fallback과 Degraded Mode를 위험분석으로 정의하고 전환조건과 복구조건을 검증한다.",
+      "statement": "센서, 모델, 네트워크 또는 구동기 이상 시의 안전상태, 대체수단 및 기능저하 모드는 위험분석으로 정의하고 전환·복구조건을 검증한다.",
       "importance": "must",
       "keywords": [
         "safe state",
@@ -848,7 +848,7 @@
         "fallback"
       ],
       "accepted_explanations": [
-        "Sensor, Model, Network 또는 Actuator 이상 시 Safe State, Fallback과 Degraded Mode를 위험분석으로 정의하고 전환조건과 복구조건을 검증한다.",
+        "센서, 모델, 네트워크 또는 구동기 이상 시의 안전상태, 대체수단 및 기능저하 모드는 위험분석으로 정의하고 전환·복구조건을 검증한다.",
         "safe state, fallback의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -861,13 +861,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Sensor, Model, Network 또는 Actuator 이상 시 Safe State, Fallback과 Degraded Mode를 위험분석으로 정의하고 전환조건과 복구조건을 검증한다.",
-      "description": "Sensor, Model, Network 또는 Actuator 이상 시 Safe State, Fallback과 Degraded Mode를 위험분석으로 정의하고 전환조건과 복구조건을 검증한다."
+      "claim": "센서, 모델, 네트워크 또는 구동기 이상 시의 안전상태, 대체수단 및 기능저하 모드는 위험분석으로 정의하고 전환·복구조건을 검증한다.",
+      "description": "센서, 모델, 네트워크 또는 구동기 이상 시의 안전상태, 대체수단 및 기능저하 모드는 위험분석으로 정의하고 전환·복구조건을 검증한다."
     },
     {
       "id": "supervisory_control_human_override",
       "anchor_id": "supervisory_control_human_override",
-      "statement": "Supervisory Control은 AI 명령의 권한, 한계, 상태와 이상을 감시하며 Human Override는 접근성, 우선권, 표시, 기록과 안전한 복구를 포함해야 한다.",
+      "statement": "상위 감시제어는 AI 명령의 권한, 한계, 상태 및 이상을 감시한다. 사람의 오버라이드 기능에는 접근성, 우선권, 표시, 기록 및 안전한 복구를 포함한다.",
       "importance": "must",
       "keywords": [
         "supervisory control",
@@ -880,7 +880,7 @@
         "human override"
       ],
       "accepted_explanations": [
-        "Supervisory Control은 AI 명령의 권한, 한계, 상태와 이상을 감시하며 Human Override는 접근성, 우선권, 표시, 기록과 안전한 복구를 포함해야 한다.",
+        "상위 감시제어는 AI 명령의 권한, 한계, 상태 및 이상을 감시한다. 사람의 오버라이드 기능에는 접근성, 우선권, 표시, 기록 및 안전한 복구를 포함한다.",
         "supervisory control, human override의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -893,13 +893,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Supervisory Control은 AI 명령의 권한, 한계, 상태와 이상을 감시하며 Human Override는 접근성, 우선권, 표시, 기록과 안전한 복구를 포함해야 한다.",
-      "description": "Supervisory Control은 AI 명령의 권한, 한계, 상태와 이상을 감시하며 Human Override는 접근성, 우선권, 표시, 기록과 안전한 복구를 포함해야 한다."
+      "claim": "상위 감시제어는 AI 명령의 권한, 한계, 상태 및 이상을 감시한다. 사람의 오버라이드 기능에는 접근성, 우선권, 표시, 기록 및 안전한 복구를 포함한다.",
+      "description": "상위 감시제어는 AI 명령의 권한, 한계, 상태 및 이상을 감시한다. 사람의 오버라이드 기능에는 접근성, 우선권, 표시, 기록 및 안전한 복구를 포함한다."
     },
     {
       "id": "functional_safety_separation",
       "anchor_id": "functional_safety_separation",
-      "statement": "AI Model의 Accuracy와 Robot Functional Safety는 서로 다른 증거이며 Safety Function은 위험분석, 독립성, 진단, 검증과 Lifecycle 관리로 입증한다.",
+      "statement": "AI 모델의 정확도와 로봇의 기능안전은 서로 다른 증적을 요구한다. 안전기능은 위험분석, 독립성, 진단, 검증 및 수명주기 관리로 입증한다.",
       "importance": "must",
       "keywords": [
         "functional safety",
@@ -912,7 +912,7 @@
         "independent safety evidence"
       ],
       "accepted_explanations": [
-        "AI Model의 Accuracy와 Robot Functional Safety는 서로 다른 증거이며 Safety Function은 위험분석, 독립성, 진단, 검증과 Lifecycle 관리로 입증한다.",
+        "AI 모델의 정확도와 로봇의 기능안전은 서로 다른 증적을 요구한다. 안전기능은 위험분석, 독립성, 진단, 검증 및 수명주기 관리로 입증한다.",
         "functional safety, independent safety evidence의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -925,13 +925,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "AI Model의 Accuracy와 Robot Functional Safety는 서로 다른 증거이며 Safety Function은 위험분석, 독립성, 진단, 검증과 Lifecycle 관리로 입증한다.",
-      "description": "AI Model의 Accuracy와 Robot Functional Safety는 서로 다른 증거이며 Safety Function은 위험분석, 독립성, 진단, 검증과 Lifecycle 관리로 입증한다."
+      "claim": "AI 모델의 정확도와 로봇의 기능안전은 서로 다른 증적을 요구한다. 안전기능은 위험분석, 독립성, 진단, 검증 및 수명주기 관리로 입증한다.",
+      "description": "AI 모델의 정확도와 로봇의 기능안전은 서로 다른 증적을 요구한다. 안전기능은 위험분석, 독립성, 진단, 검증 및 수명주기 관리로 입증한다."
     },
     {
       "id": "operational_design_domain_validation",
       "anchor_id": "operational_design_domain_validation",
-      "statement": "Physical AI는 속도, Payload, 조도, 바닥, 작업물, 사람행동과 Network 조건을 포함한 승인 운영범위를 정의하고 경계·희귀·고장 Scenario를 검증해야 한다.",
+      "statement": "Physical AI는 속도, 가반하중, 조도, 바닥, 작업물, 사람의 행동 및 네트워크 조건을 포함한 승인 운전범위를 정의하고 경계·희귀·고장 시나리오를 검증한다.",
       "importance": "must",
       "keywords": [
         "operating domain",
@@ -945,7 +945,7 @@
         "scenario validation"
       ],
       "accepted_explanations": [
-        "Physical AI는 속도, Payload, 조도, 바닥, 작업물, 사람행동과 Network 조건을 포함한 승인 운영범위를 정의하고 경계·희귀·고장 Scenario를 검증해야 한다.",
+        "Physical AI는 속도, 가반하중, 조도, 바닥, 작업물, 사람의 행동 및 네트워크 조건을 포함한 승인 운전범위를 정의하고 경계·희귀·고장 시나리오를 검증한다.",
         "operational design domain, scenario validation의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -958,13 +958,13 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "Physical AI는 속도, Payload, 조도, 바닥, 작업물, 사람행동과 Network 조건을 포함한 승인 운영범위를 정의하고 경계·희귀·고장 Scenario를 검증해야 한다.",
-      "description": "Physical AI는 속도, Payload, 조도, 바닥, 작업물, 사람행동과 Network 조건을 포함한 승인 운영범위를 정의하고 경계·희귀·고장 Scenario를 검증해야 한다."
+      "claim": "Physical AI는 속도, 가반하중, 조도, 바닥, 작업물, 사람의 행동 및 네트워크 조건을 포함한 승인 운전범위를 정의하고 경계·희귀·고장 시나리오를 검증한다.",
+      "description": "Physical AI는 속도, 가반하중, 조도, 바닥, 작업물, 사람의 행동 및 네트워크 조건을 포함한 승인 운전범위를 정의하고 경계·희귀·고장 시나리오를 검증한다."
     },
     {
       "id": "runtime_monitoring_change_control",
       "anchor_id": "runtime_monitoring_change_control",
-      "statement": "배포 후에는 Sensor Health, Calibration, Localization Confidence, Twin Error, Latency, Intervention과 Near-miss를 Monitoring하고 Model·Map·Tool·Safety Parameter 변경을 통제한다.",
+      "statement": "배포 후에는 센서 건전성, 교정상태, 위치추정 신뢰도, 트윈 오차, 지연시간, 개입 및 아차사고를 감시한다. 모델, 지도, 도구 및 안전 파라미터의 변경을 통제한다.",
       "importance": "must",
       "keywords": [
         "runtime monitoring",
@@ -978,7 +978,7 @@
         "change control"
       ],
       "accepted_explanations": [
-        "배포 후에는 Sensor Health, Calibration, Localization Confidence, Twin Error, Latency, Intervention과 Near-miss를 Monitoring하고 Model·Map·Tool·Safety Parameter 변경을 통제한다.",
+        "배포 후에는 센서 건전성, 교정상태, 위치추정 신뢰도, 트윈 오차, 지연시간, 개입 및 아차사고를 감시한다. 모델, 지도, 도구 및 안전 파라미터의 변경을 통제한다.",
         "runtime assurance, change control의 관계, 불확실성, 물리적 제약과 안전통제를 연결한다."
       ],
       "rejected_explanations": [
@@ -991,8 +991,8 @@
         "digital-twin and simulation validation principles",
         "functional-safety and runtime-assurance principles"
       ],
-      "claim": "배포 후에는 Sensor Health, Calibration, Localization Confidence, Twin Error, Latency, Intervention과 Near-miss를 Monitoring하고 Model·Map·Tool·Safety Parameter 변경을 통제한다.",
-      "description": "배포 후에는 Sensor Health, Calibration, Localization Confidence, Twin Error, Latency, Intervention과 Near-miss를 Monitoring하고 Model·Map·Tool·Safety Parameter 변경을 통제한다."
+      "claim": "배포 후에는 센서 건전성, 교정상태, 위치추정 신뢰도, 트윈 오차, 지연시간, 개입 및 아차사고를 감시한다. 모델, 지도, 도구 및 안전 파라미터의 변경을 통제한다.",
+      "description": "배포 후에는 센서 건전성, 교정상태, 위치추정 신뢰도, 트윈 오차, 지연시간, 개입 및 아차사고를 감시한다. 모델, 지도, 도구 및 안전 파라미터의 변경을 통제한다."
     }
   ],
   "fatal_wrong_claims": [

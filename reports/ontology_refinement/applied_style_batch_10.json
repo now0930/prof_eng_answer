@@ -1,0 +1,142 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "feedback_system_closed_loop_sensitivity_steady_state_error",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_07.json",
+  "applied_anchor_ids": [
+    "feedback_negative_loop_structure",
+    "feedback_closed_loop_transfer",
+    "feedback_sensitivity_functions",
+    "feedback_parameter_sensitivity",
+    "feedback_disturbance_noise_paths",
+    "feedback_steady_state_error_final_value",
+    "feedback_field_design_validation"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "feedback_system_type_error_constants",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "feedback_type_error_relationship",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "feedback_integral_action_tradeoff",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "feedback_stability_bandwidth_tradeoff",
+      "reason": "SPLIT_PROPOSAL"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json": "44a1141bc6268715f83ddd4862122863cecaed30",
+    "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json": "6dc2addefb2063d0e62a6ebee08180e70d4747fd",
+    "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/model_answer.json": "3b0da971da93fe6b1caec91704f73d5b13c1ca59",
+    "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/topic_importance.json": "ec50d9647ea4ff0e4f6d9afcd843045c611e9c92"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "anchor_id": "feedback_negative_loop_structure",
+      "before": "표준 음의 피드백 시스템은 기준입력 R(s), 오차 E(s)=R(s)-H(s)Y(s), 순방향 전달함수 G(s), 피드백 전달함수 H(s)로 구성되며 루프 전달함수는 L(s)=G(s)H(s)이다.",
+      "after": "표준 음의 피드백 시스템은 기준입력 R(s), 오차 E(s)=R(s)−H(s)Y(s), 순방향 전달함수 G(s), 피드백 전달함수 H(s)로 구성된다. 루프 전달함수는 L(s)=G(s)H(s)이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "anchor_id": "feedback_closed_loop_transfer",
+      "before": "표준 음의 피드백에서 기준입력에 대한 출력 전달함수는 Y(s)/R(s)=G(s)/[1+G(s)H(s)]이고 폐루프 특성방정식은 1+L(s)=0이다. 단위 피드백에서는 Y/R=L/(1+L)=T로 표현할 수 있다.",
+      "after": "표준 음의 피드백 시스템에서 기준입력에 대한 출력 전달함수는 Y(s)/R(s)=G(s)/[1+G(s)H(s)]이고 폐루프 특성방정식은 1+L(s)=0이다. 단위 피드백에서는 Y/R=L/(1+L)=T로 표현할 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "anchor_id": "feedback_sensitivity_functions",
+      "before": "민감도 함수는 S(s)=1/[1+L(s)], 상보 민감도 함수는 T(s)=L(s)/[1+L(s)]이며 S(s)+T(s)=1이다. S와 T는 같은 함수가 아니다.",
+      "after": "감도함수는 S(s)=1/[1+L(s)], 상보감도함수는 T(s)=L(s)/[1+L(s)]이며 S(s)+T(s)=1이다. 두 함수는 서로 다르다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "anchor_id": "feedback_parameter_sensitivity",
+      "before": "피드백 전달 H가 고정된 경우 순방향 전달 G의 상대 변화에 대한 폐루프 전달함수의 상대 민감도는 S(s)와 연결된다. |L|가 충분히 큰 주파수 영역에서는 |S|가 작아져 모델 변화의 영향이 감소할 수 있지만 모든 주파수에서 S를 임의로 작게 만들 수는 없다.",
+      "after": "피드백 전달함수 H가 고정되면 순방향 전달함수 G의 상대 변화에 대한 폐루프 전달함수의 상대 감도는 S(s)와 관련된다. |L|이 충분히 큰 주파수 영역에서는 |S|가 작아져 모델 변화의 영향을 줄일 수 있다. 모든 주파수에서 S를 임의로 작게 만들 수 있는 것은 아니다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "anchor_id": "feedback_disturbance_noise_paths",
+      "before": "단위 피드백의 표준 신호 위치에서 출력단 외란은 S를 통해 출력에 나타나고 측정 잡음은 -T를 통해 출력에 나타난다. 전달경로는 외란과 잡음의 주입 위치에 따라 달라지므로 신호 위치를 먼저 정의해야 한다.",
+      "after": "단위 피드백의 표준 신호 배치에서 출력단 외란은 S를 통해 출력에 전달되고 측정잡음은 −T를 통해 출력에 전달된다. 외란과 잡음의 전달경로는 주입 위치에 따라 달라지므로 신호의 위치를 먼저 정의한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "anchor_id": "feedback_steady_state_error_final_value",
+      "before": "정상상태 오차는 e_ss=lim[s→0]sE(s)로 계산할 수 있다. 단, 최종값이 존재하고 sE(s)의 모든 극이 개방 좌반평면에 있어야 한다. 우반평면 또는 허수축 극으로 발산하거나 지속 진동하면 최종값 정리를 적용하지 않는다.",
+      "after": "정상상태 오차는 e_ss=lim[s→0]sE(s)로 계산할 수 있다. 최종값이 존재하고 sE(s)의 모든 극점이 열린 좌반평면에 있어야 한다. 우반평면 또는 허수축 극점에 의해 응답이 발산하거나 지속진동하면 최종값 정리를 적용하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "anchor_id": "feedback_field_design_validation",
+      "before": "현장 설계에서는 센서 잡음과 필터, 샘플링 주기, 통신·공정 지연, 액추에이터 용량과 포화, anti-windup, set-point prefilter와 feedforward를 검토하고 Bode/Nyquist 안정여유, 시간응답, 외란응답 및 포화시험으로 검증한다.",
+      "after": "현장 설계에서는 센서 잡음과 필터, 샘플링 주기, 통신·공정 지연, 구동기 용량과 포화, 안티와인드업, 설정값 프리필터 및 피드포워드를 검토한다. Bode/Nyquist 안정여유, 시간응답, 외란응답 및 포화시험으로 설계를 검증한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json",
+      "anchor_id": "feedback_negative_loop_structure",
+      "before": "표준 음의 피드백 시스템은 기준입력 R(s), 오차 E(s)=R(s)-H(s)Y(s), 순방향 전달함수 G(s), 피드백 전달함수 H(s)로 구성되며 루프 전달함수는 L(s)=G(s)H(s)이다.",
+      "after": "표준 음의 피드백 시스템은 기준입력 R(s), 오차 E(s)=R(s)−H(s)Y(s), 순방향 전달함수 G(s), 피드백 전달함수 H(s)로 구성된다. 루프 전달함수는 L(s)=G(s)H(s)이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json",
+      "anchor_id": "feedback_closed_loop_transfer",
+      "before": "표준 음의 피드백에서 기준입력에 대한 출력 전달함수는 Y(s)/R(s)=G(s)/[1+G(s)H(s)]이고 폐루프 특성방정식은 1+L(s)=0이다. 단위 피드백에서는 Y/R=L/(1+L)=T로 표현할 수 있다.",
+      "after": "표준 음의 피드백 시스템에서 기준입력에 대한 출력 전달함수는 Y(s)/R(s)=G(s)/[1+G(s)H(s)]이고 폐루프 특성방정식은 1+L(s)=0이다. 단위 피드백에서는 Y/R=L/(1+L)=T로 표현할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json",
+      "anchor_id": "feedback_sensitivity_functions",
+      "before": "민감도 함수는 S(s)=1/[1+L(s)], 상보 민감도 함수는 T(s)=L(s)/[1+L(s)]이며 S(s)+T(s)=1이다. S와 T는 같은 함수가 아니다.",
+      "after": "감도함수는 S(s)=1/[1+L(s)], 상보감도함수는 T(s)=L(s)/[1+L(s)]이며 S(s)+T(s)=1이다. 두 함수는 서로 다르다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json",
+      "anchor_id": "feedback_parameter_sensitivity",
+      "before": "피드백 전달 H가 고정된 경우 순방향 전달 G의 상대 변화에 대한 폐루프 전달함수의 상대 민감도는 S(s)와 연결된다. |L|가 충분히 큰 주파수 영역에서는 |S|가 작아져 모델 변화의 영향이 감소할 수 있지만 모든 주파수에서 S를 임의로 작게 만들 수는 없다.",
+      "after": "피드백 전달함수 H가 고정되면 순방향 전달함수 G의 상대 변화에 대한 폐루프 전달함수의 상대 감도는 S(s)와 관련된다. |L|이 충분히 큰 주파수 영역에서는 |S|가 작아져 모델 변화의 영향을 줄일 수 있다. 모든 주파수에서 S를 임의로 작게 만들 수 있는 것은 아니다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json",
+      "anchor_id": "feedback_disturbance_noise_paths",
+      "before": "단위 피드백의 표준 신호 위치에서 출력단 외란은 S를 통해 출력에 나타나고 측정 잡음은 -T를 통해 출력에 나타난다. 전달경로는 외란과 잡음의 주입 위치에 따라 달라지므로 신호 위치를 먼저 정의해야 한다.",
+      "after": "단위 피드백의 표준 신호 배치에서 출력단 외란은 S를 통해 출력에 전달되고 측정잡음은 −T를 통해 출력에 전달된다. 외란과 잡음의 전달경로는 주입 위치에 따라 달라지므로 신호의 위치를 먼저 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json",
+      "anchor_id": "feedback_steady_state_error_final_value",
+      "before": "정상상태 오차는 e_ss=lim[s→0]sE(s)로 계산할 수 있다. 단, 최종값이 존재하고 sE(s)의 모든 극이 개방 좌반평면에 있어야 한다. 우반평면 또는 허수축 극으로 발산하거나 지속 진동하면 최종값 정리를 적용하지 않는다.",
+      "after": "정상상태 오차는 e_ss=lim[s→0]sE(s)로 계산할 수 있다. 최종값이 존재하고 sE(s)의 모든 극점이 열린 좌반평면에 있어야 한다. 우반평면 또는 허수축 극점에 의해 응답이 발산하거나 지속진동하면 최종값 정리를 적용하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json",
+      "anchor_id": "feedback_field_design_validation",
+      "before": "현장 설계에서는 센서 잡음과 필터, 샘플링 주기, 통신·공정 지연, 액추에이터 용량과 포화, anti-windup, set-point prefilter와 feedforward를 검토하고 Bode/Nyquist 안정여유, 시간응답, 외란응답 및 포화시험으로 검증한다.",
+      "after": "현장 설계에서는 센서 잡음과 필터, 샘플링 주기, 통신·공정 지연, 구동기 용량과 포화, 안티와인드업, 설정값 프리필터 및 피드포워드를 검토한다. Bode/Nyquist 안정여유, 시간응답, 외란응답 및 포화시험으로 설계를 검증한다.",
+      "occurrences": 1
+    }
+  ]
+}

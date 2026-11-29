@@ -1,0 +1,373 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+  "review_basis": "Direct before/after wording comparison; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_32.json",
+  "applied_anchor_ids": [
+    "iiwic_scope_chain",
+    "iiwic_document_hierarchy",
+    "iiwic_accessibility_maintainability",
+    "iiwic_environment_installation_protection",
+    "iiwic_cable_separation_execution",
+    "iiwic_wire_identification",
+    "iiwic_spare_core_treatment",
+    "iiwic_intrinsic_safety_segregation_execution",
+    "iiwic_impulse_line_general",
+    "iiwic_impulse_slope_service_specific",
+    "iiwic_liquid_service_principle",
+    "iiwic_gas_service_principle",
+    "iiwic_dp_pair_symmetry",
+    "iiwic_tubing_fittings_integrity",
+    "iiwic_root_manifold_drain_vent",
+    "iiwic_support_thermal_vibration",
+    "iiwic_cleanliness_pressure_boundary",
+    "iiwic_continuity_insulation_boundary",
+    "iiwic_punch_classification",
+    "iiwic_asbuilt_final_acceptance"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "iiwic_install_per_approved_drawings",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiwic_cable_route_mechanical_protection",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiwic_bend_radius_tension",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiwic_gland_entry_integrity",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiwic_terminal_quality",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiwic_shield_execution_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "iiwic_steam_service_principle",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "iiwic_installation_inspection_sequence",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiwic_fat_sat_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "iiwic_design_basis_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "iiwic_pid_document_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "iiwic_hazardous_area_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "iiwic_topic1_boundary",
+      "reason": "RELATION_REVIEW"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json": "a57e614f5d114d0c91b66065b669bfdd21726ce3",
+    "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json": "7d669b0f54c140a7aa6b5640094d37b7d83e2c05",
+    "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/model_answer.json": "69e212d8b19812cf2eeac112ad1ae2eab099347a",
+    "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/topic_importance.json": "6376885ba51d87512296c30c552a076c8f69b2e8"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_scope_chain",
+      "before": "계측설비 설치 품질은 설계도서·기기 요구사항을 현장 배치, 배선, cable entry/termination, impulse tubing, 식별·접근성, 검사기록과 as-built 상태로 구현하고 검증하는 end-to-end installation chain으로 평가한다.",
+      "after": "계측설비의 설치 품질은 설계도서와 기기 요구사항을 현장 배치, 배선, 케이블 인입·단말처리, 도압관, 식별·접근성, 검사기록 및 준공 상태로 구현하고 검증하는 전체 설치 과정으로 평가한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_document_hierarchy",
+      "before": "설치 작업은 적용 법규·인허가 요구, 프로젝트 Design Basis와 specification, 승인도면, vendor instruction, 적용 표준의 관계를 확인하고 충돌 시 임의 판단하지 않고 승인된 deviation 또는 clarification 절차로 해결한다.",
+      "after": "설치 작업은 적용 법규와 인허가 요구, 프로젝트 설계기준과 사양, 승인도면, 공급업체 지침 및 표준의 관계를 확인하고 충돌 시 승인된 예외 또는 질의 절차로 해결한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_accessibility_maintainability",
+      "before": "계기는 운전·교정·분리·배수·vent·점검이 가능한 접근성을 확보하고, 주변 구조물·배관·열원·진동원과의 간섭 및 정비공간을 확인한다.",
+      "after": "계기는 운전, 교정, 분리, 배수, 배기 및 점검이 가능한 접근성을 확보하고 주변 구조물, 배관, 열원, 진동원과의 간섭 및 정비공간을 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_environment_installation_protection",
+      "before": "Enclosure, cable gland, conduit/tubing entry와 sealing은 현장 물·먼지·부식·온도·진동 조건 및 승인된 보호등급/인증 조건을 훼손하지 않도록 설치한다.",
+      "after": "외함, 케이블 글랜드, 전선관·튜빙 인입부 및 밀봉은 물, 먼지, 부식, 온도, 진동 등 현장조건에 적합하게 설치하고 승인된 보호등급과 인증조건을 유지한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_cable_separation_execution",
+      "before": "전력·motor/VFD 회로와 저레벨 계장·통신 회로의 분리거리와 교차방식은 승인된 wiring/EMC 설계와 프로젝트 기준에 따라 현장에서 유지하며 임의로 동일 tray에 혼재시키지 않는다.",
+      "after": "전력·전동기·VFD 회로와 저레벨 계장·통신 회로의 분리거리와 교차방식은 승인된 배선·EMC 설계 및 프로젝트 기준에 따라 유지한다. 임의로 동일 트레이에 혼재시키지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_wire_identification",
+      "before": "Cable·core·terminal·junction box·instrument tag는 도면과 일치하도록 식별하고, 양단 식별과 변경 이력이 유지되어 loop tracing과 유지보수가 가능해야 한다.",
+      "after": "케이블, 심선, 단자, 접속함 및 계기 태그는 도면과 일치하도록 식별하며 양단 식별과 변경이력을 유지하여 루프 추적 및 유지보수가 가능하도록 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_spare_core_treatment",
+      "before": "Spare core와 사용하지 않는 conductor는 프로젝트 wiring philosophy에 따라 식별·절연·정리하여 노출 도체가 다른 terminal이나 enclosure와 우발 접촉하지 않게 한다.",
+      "after": "예비 심선과 미사용 도체는 프로젝트 배선 원칙에 따라 식별·절연·정리하여 다른 단자 또는 외함에 우발적으로 접촉하지 않도록 한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_intrinsic_safety_segregation_execution",
+      "before": "본질안전 회로 등 특별 분리·식별이 요구되는 회로는 승인된 hazardous-area/IS 설계와 적용 규정에 따라 cable route, terminal, gland와 segregation을 구현하며 설치자가 회로 분류를 임의 변경하지 않는다.",
+      "after": "본질안전 등 특별한 분리·식별이 필요한 회로는 승인된 위험장소·본질안전 설계와 적용 규정에 따라 케이블 경로, 단자, 글랜드 및 분리조건을 구현한다. 설치자가 회로 분류를 임의 변경하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_impulse_line_general",
+      "before": "Impulse tubing/line은 압력 전달 지연·오차·누설을 줄이도록 가능한 짧고 단순하게 배치하고 충분히 지지하며, pocket·고점/저점·열영향·진동·기계적 손상을 process service에 맞게 관리한다.",
+      "after": "도압관은 압력전달 지연, 오차 및 누설을 줄이도록 가능한 한 짧고 단순하게 배치하고 충분히 지지한다. 포켓, 고점·저점, 열영향, 진동 및 기계적 손상을 공정 유체 조건에 맞게 관리한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_impulse_slope_service_specific",
+      "before": "Impulse line의 slope와 transmitter elevation은 gas, liquid, steam 등 service와 condensate/gas pocket 거동에 따라 달라지므로 모든 service에 동일 방향의 slope를 적용해서는 안 된다.",
+      "after": "도압관의 기울기와 전송기 설치높이는 기체, 액체, 증기 등 적용 유체와 응축수·기포의 거동에 따라 달라진다. 모든 적용에 동일한 기울기 방향을 사용하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_liquid_service_principle",
+      "before": "Liquid pressure/DP service에서는 impulse path가 액으로 유지되고 trapped gas가 측정오차를 만들지 않도록 routing·venting·transmitter 위치를 service 조건에 맞게 구성한다.",
+      "after": "액체 압력·차압 측정에서는 도압관을 액체로 유지하고 갇힌 기체가 측정오차를 일으키지 않도록 배관경로, 배기 및 전송기 위치를 적용조건에 맞게 구성한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_gas_service_principle",
+      "before": "Gas service에서는 condensate가 impulse path에 고여 hydrostatic error를 만들지 않도록 condensate 배출 방향과 transmitter 위치를 process 조건에 맞게 구성한다.",
+      "after": "기체 압력 측정에서는 응축수가 도압관에 고여 정수두 오차를 일으키지 않도록 배수 방향과 전송기 위치를 공정조건에 맞게 구성한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_dp_pair_symmetry",
+      "before": "DP measurement의 high/low impulse paths는 불필요한 길이·elevation·thermal 차이를 최소화하고 동일 service condition을 유지하여 두 경로의 hydrostatic/dynamic bias가 과도하게 달라지지 않게 한다.",
+      "after": "차압 측정의 고압측·저압측 도압관은 불필요한 길이, 높이 및 온도 차이를 줄이고 동일한 적용조건을 유지하여 양측 경로의 정수두·동적 편향이 과도하게 달라지지 않도록 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_tubing_fittings_integrity",
+      "before": "Tubing과 fitting은 재질·size·pressure/temperature rating·process compatibility를 확인하고, 절단면 정리·청정도·올바른 fitting assembly로 leak와 particle ingress를 방지한다.",
+      "after": "튜빙과 피팅은 재질, 치수, 압력·온도 정격 및 공정유체 적합성을 확인한다. 절단면 정리, 청정도 유지 및 올바른 피팅 조립으로 누설과 이물질 유입을 방지한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_root_manifold_drain_vent",
+      "before": "Root valve, manifold, drain/vent point는 P&ID·hook-up drawing과 service 요구에 맞게 접근 가능하도록 설치하고 flow direction·port 기능·tagging이 현장 상태와 일치하는지 검사한다.",
+      "after": "루트밸브, 매니폴드, 배수·배기 지점은 P&ID, 설치 상세도 및 적용 요구에 맞추어 접근 가능하게 설치한다. 유동 방향, 포트 기능 및 태그가 현장 상태와 일치하는지 검사한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_support_thermal_vibration",
+      "before": "Impulse tubing과 field cable support는 진동 피로, 처짐, thermal expansion과 nozzle/instrument에 전달되는 기계적 load를 줄이도록 배치하며 rigid over-constraint도 피한다.",
+      "after": "도압관과 현장 케이블 지지대는 진동 피로, 처짐, 열팽창 및 노즐·계기에 전달되는 기계적 하중을 줄이도록 배치하고 과도한 강체 구속을 피한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_cleanliness_pressure_boundary",
+      "before": "공정과 연결되는 impulse tubing은 service에 필요한 청정도와 내부 이물 관리가 필요하며, pressure boundary의 누설 확인은 승인된 시험·검사 절차와 안전조건에 따라 수행한다.",
+      "after": "공정에 연결되는 도압관은 적용 유체에 필요한 청정도와 내부 이물질을 관리한다. 압력경계의 누설 확인은 승인된 시험·검사 절차 및 안전조건에 따른다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_continuity_insulation_boundary",
+      "before": "Cable continuity와 필요한 insulation/loop-related checks는 회로 특성 및 연결기기 허용조건을 확인한 승인 절차로 수행하며, 민감한 전자기기에 부적절한 시험전압을 임의 인가하지 않는다.",
+      "after": "케이블 연속성과 필요한 절연·루프 관련 검사는 회로 특성과 연결기기의 허용조건을 확인한 승인 절차에 따라 수행한다. 민감한 전자기기에 부적절한 시험전압을 임의 인가하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_punch_classification",
+      "before": "Inspection punch는 안전·기능·품질 영향과 commissioning 가능 여부를 기준으로 분류하고 책임자·조치·재검사·closure evidence를 남겨 단순 서명으로 미완료 항목을 종료하지 않는다.",
+      "after": "검사 미결사항(punch)은 안전, 기능, 품질 및 시운전 가능 여부에 미치는 영향에 따라 분류한다. 담당자, 조치, 재검사 및 종결 증적을 남기며 단순 서명으로 미완료 사항을 종료하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "anchor_id": "iiwic_asbuilt_final_acceptance",
+      "before": "최종 설치 수락은 현장 상태와 tag/terminal/cable/tubing record, punch closure 및 as-built가 일치해야 하며, 변경사항이 문서에 반영되지 않은 상태를 정상 completion으로 보지 않는다.",
+      "after": "최종 설치 수락 시에는 현장 상태와 태그·단자·케이블·튜빙 기록, 미결사항 종결 및 준공도서가 일치해야 한다. 변경사항이 문서에 반영되지 않은 상태를 정상 완료로 보지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_scope_chain",
+      "before": "계측설비 설치 품질은 설계도서·기기 요구사항을 현장 배치, 배선, cable entry/termination, impulse tubing, 식별·접근성, 검사기록과 as-built 상태로 구현하고 검증하는 end-to-end installation chain으로 평가한다.",
+      "after": "계측설비의 설치 품질은 설계도서와 기기 요구사항을 현장 배치, 배선, 케이블 인입·단말처리, 도압관, 식별·접근성, 검사기록 및 준공 상태로 구현하고 검증하는 전체 설치 과정으로 평가한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_document_hierarchy",
+      "before": "설치 작업은 적용 법규·인허가 요구, 프로젝트 Design Basis와 specification, 승인도면, vendor instruction, 적용 표준의 관계를 확인하고 충돌 시 임의 판단하지 않고 승인된 deviation 또는 clarification 절차로 해결한다.",
+      "after": "설치 작업은 적용 법규와 인허가 요구, 프로젝트 설계기준과 사양, 승인도면, 공급업체 지침 및 표준의 관계를 확인하고 충돌 시 승인된 예외 또는 질의 절차로 해결한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_accessibility_maintainability",
+      "before": "계기는 운전·교정·분리·배수·vent·점검이 가능한 접근성을 확보하고, 주변 구조물·배관·열원·진동원과의 간섭 및 정비공간을 확인한다.",
+      "after": "계기는 운전, 교정, 분리, 배수, 배기 및 점검이 가능한 접근성을 확보하고 주변 구조물, 배관, 열원, 진동원과의 간섭 및 정비공간을 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_environment_installation_protection",
+      "before": "Enclosure, cable gland, conduit/tubing entry와 sealing은 현장 물·먼지·부식·온도·진동 조건 및 승인된 보호등급/인증 조건을 훼손하지 않도록 설치한다.",
+      "after": "외함, 케이블 글랜드, 전선관·튜빙 인입부 및 밀봉은 물, 먼지, 부식, 온도, 진동 등 현장조건에 적합하게 설치하고 승인된 보호등급과 인증조건을 유지한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_cable_separation_execution",
+      "before": "전력·motor/VFD 회로와 저레벨 계장·통신 회로의 분리거리와 교차방식은 승인된 wiring/EMC 설계와 프로젝트 기준에 따라 현장에서 유지하며 임의로 동일 tray에 혼재시키지 않는다.",
+      "after": "전력·전동기·VFD 회로와 저레벨 계장·통신 회로의 분리거리와 교차방식은 승인된 배선·EMC 설계 및 프로젝트 기준에 따라 유지한다. 임의로 동일 트레이에 혼재시키지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_wire_identification",
+      "before": "Cable·core·terminal·junction box·instrument tag는 도면과 일치하도록 식별하고, 양단 식별과 변경 이력이 유지되어 loop tracing과 유지보수가 가능해야 한다.",
+      "after": "케이블, 심선, 단자, 접속함 및 계기 태그는 도면과 일치하도록 식별하며 양단 식별과 변경이력을 유지하여 루프 추적 및 유지보수가 가능하도록 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_spare_core_treatment",
+      "before": "Spare core와 사용하지 않는 conductor는 프로젝트 wiring philosophy에 따라 식별·절연·정리하여 노출 도체가 다른 terminal이나 enclosure와 우발 접촉하지 않게 한다.",
+      "after": "예비 심선과 미사용 도체는 프로젝트 배선 원칙에 따라 식별·절연·정리하여 다른 단자 또는 외함에 우발적으로 접촉하지 않도록 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_intrinsic_safety_segregation_execution",
+      "before": "본질안전 회로 등 특별 분리·식별이 요구되는 회로는 승인된 hazardous-area/IS 설계와 적용 규정에 따라 cable route, terminal, gland와 segregation을 구현하며 설치자가 회로 분류를 임의 변경하지 않는다.",
+      "after": "본질안전 등 특별한 분리·식별이 필요한 회로는 승인된 위험장소·본질안전 설계와 적용 규정에 따라 케이블 경로, 단자, 글랜드 및 분리조건을 구현한다. 설치자가 회로 분류를 임의 변경하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_impulse_line_general",
+      "before": "Impulse tubing/line은 압력 전달 지연·오차·누설을 줄이도록 가능한 짧고 단순하게 배치하고 충분히 지지하며, pocket·고점/저점·열영향·진동·기계적 손상을 process service에 맞게 관리한다.",
+      "after": "도압관은 압력전달 지연, 오차 및 누설을 줄이도록 가능한 한 짧고 단순하게 배치하고 충분히 지지한다. 포켓, 고점·저점, 열영향, 진동 및 기계적 손상을 공정 유체 조건에 맞게 관리한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_impulse_slope_service_specific",
+      "before": "Impulse line의 slope와 transmitter elevation은 gas, liquid, steam 등 service와 condensate/gas pocket 거동에 따라 달라지므로 모든 service에 동일 방향의 slope를 적용해서는 안 된다.",
+      "after": "도압관의 기울기와 전송기 설치높이는 기체, 액체, 증기 등 적용 유체와 응축수·기포의 거동에 따라 달라진다. 모든 적용에 동일한 기울기 방향을 사용하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_liquid_service_principle",
+      "before": "Liquid pressure/DP service에서는 impulse path가 액으로 유지되고 trapped gas가 측정오차를 만들지 않도록 routing·venting·transmitter 위치를 service 조건에 맞게 구성한다.",
+      "after": "액체 압력·차압 측정에서는 도압관을 액체로 유지하고 갇힌 기체가 측정오차를 일으키지 않도록 배관경로, 배기 및 전송기 위치를 적용조건에 맞게 구성한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_gas_service_principle",
+      "before": "Gas service에서는 condensate가 impulse path에 고여 hydrostatic error를 만들지 않도록 condensate 배출 방향과 transmitter 위치를 process 조건에 맞게 구성한다.",
+      "after": "기체 압력 측정에서는 응축수가 도압관에 고여 정수두 오차를 일으키지 않도록 배수 방향과 전송기 위치를 공정조건에 맞게 구성한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_dp_pair_symmetry",
+      "before": "DP measurement의 high/low impulse paths는 불필요한 길이·elevation·thermal 차이를 최소화하고 동일 service condition을 유지하여 두 경로의 hydrostatic/dynamic bias가 과도하게 달라지지 않게 한다.",
+      "after": "차압 측정의 고압측·저압측 도압관은 불필요한 길이, 높이 및 온도 차이를 줄이고 동일한 적용조건을 유지하여 양측 경로의 정수두·동적 편향이 과도하게 달라지지 않도록 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_tubing_fittings_integrity",
+      "before": "Tubing과 fitting은 재질·size·pressure/temperature rating·process compatibility를 확인하고, 절단면 정리·청정도·올바른 fitting assembly로 leak와 particle ingress를 방지한다.",
+      "after": "튜빙과 피팅은 재질, 치수, 압력·온도 정격 및 공정유체 적합성을 확인한다. 절단면 정리, 청정도 유지 및 올바른 피팅 조립으로 누설과 이물질 유입을 방지한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_root_manifold_drain_vent",
+      "before": "Root valve, manifold, drain/vent point는 P&ID·hook-up drawing과 service 요구에 맞게 접근 가능하도록 설치하고 flow direction·port 기능·tagging이 현장 상태와 일치하는지 검사한다.",
+      "after": "루트밸브, 매니폴드, 배수·배기 지점은 P&ID, 설치 상세도 및 적용 요구에 맞추어 접근 가능하게 설치한다. 유동 방향, 포트 기능 및 태그가 현장 상태와 일치하는지 검사한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_support_thermal_vibration",
+      "before": "Impulse tubing과 field cable support는 진동 피로, 처짐, thermal expansion과 nozzle/instrument에 전달되는 기계적 load를 줄이도록 배치하며 rigid over-constraint도 피한다.",
+      "after": "도압관과 현장 케이블 지지대는 진동 피로, 처짐, 열팽창 및 노즐·계기에 전달되는 기계적 하중을 줄이도록 배치하고 과도한 강체 구속을 피한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_cleanliness_pressure_boundary",
+      "before": "공정과 연결되는 impulse tubing은 service에 필요한 청정도와 내부 이물 관리가 필요하며, pressure boundary의 누설 확인은 승인된 시험·검사 절차와 안전조건에 따라 수행한다.",
+      "after": "공정에 연결되는 도압관은 적용 유체에 필요한 청정도와 내부 이물질을 관리한다. 압력경계의 누설 확인은 승인된 시험·검사 절차 및 안전조건에 따른다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_continuity_insulation_boundary",
+      "before": "Cable continuity와 필요한 insulation/loop-related checks는 회로 특성 및 연결기기 허용조건을 확인한 승인 절차로 수행하며, 민감한 전자기기에 부적절한 시험전압을 임의 인가하지 않는다.",
+      "after": "케이블 연속성과 필요한 절연·루프 관련 검사는 회로 특성과 연결기기의 허용조건을 확인한 승인 절차에 따라 수행한다. 민감한 전자기기에 부적절한 시험전압을 임의 인가하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_punch_classification",
+      "before": "Inspection punch는 안전·기능·품질 영향과 commissioning 가능 여부를 기준으로 분류하고 책임자·조치·재검사·closure evidence를 남겨 단순 서명으로 미완료 항목을 종료하지 않는다.",
+      "after": "검사 미결사항(punch)은 안전, 기능, 품질 및 시운전 가능 여부에 미치는 영향에 따라 분류한다. 담당자, 조치, 재검사 및 종결 증적을 남기며 단순 서명으로 미완료 사항을 종료하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+      "anchor_id": "iiwic_asbuilt_final_acceptance",
+      "before": "최종 설치 수락은 현장 상태와 tag/terminal/cable/tubing record, punch closure 및 as-built가 일치해야 하며, 변경사항이 문서에 반영되지 않은 상태를 정상 completion으로 보지 않는다.",
+      "after": "최종 설치 수락 시에는 현장 상태와 태그·단자·케이블·튜빙 기록, 미결사항 종결 및 준공도서가 일치해야 한다. 변경사항이 문서에 반영되지 않은 상태를 정상 완료로 보지 않는다.",
+      "occurrences": 1
+    }
+  ]
+}

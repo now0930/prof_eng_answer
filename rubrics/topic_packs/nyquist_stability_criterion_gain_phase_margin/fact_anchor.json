@@ -6,7 +6,7 @@
     {
       "id": "closed_loop_characteristic_equation",
       "anchor_id": "closed_loop_characteristic_equation",
-      "statement": "표준 음의 피드백에서 폐루프 특성방정식은 1+L(s)=0이다.",
+      "statement": "표준 음의 피드백 시스템의 폐루프 특성방정식은 1+L(s)=0이다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -41,7 +41,7 @@
     {
       "id": "nyquist_contour_and_mapping",
       "anchor_id": "nyquist_contour_and_mapping",
-      "statement": "Nyquist contour는 열린 우반평면을 둘러싸고 그 경로를 L(s) 평면에 사상한다.",
+      "statement": "Nyquist 경로(contour)는 열린 우반평면을 둘러싸며, 이 경로를 루프 전달함수 L(s)에 의해 복소평면에 사상한다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -76,7 +76,7 @@
     {
       "id": "argument_principle_pnz_relation",
       "anchor_id": "argument_principle_pnz_relation",
-      "statement": "순시계방향 선회를 양수로 정의하면 N_cw=Z-P이고 Z=P+N_cw이다.",
+      "statement": "순시계방향 선회수를 양수로 정의하면 N_cw=Z−P이며 Z=P+N_cw가 성립한다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -111,7 +111,7 @@
     {
       "id": "critical_point_minus_one",
       "anchor_id": "critical_point_minus_one",
-      "statement": "표준 음의 피드백 Nyquist 안정 판정의 임계점은 -1+j0이다.",
+      "statement": "표준 음의 피드백 시스템의 Nyquist 안정 판정에서 임계점은 −1+j0이다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -146,7 +146,7 @@
     {
       "id": "open_loop_rhp_poles_count",
       "anchor_id": "open_loop_rhp_poles_count",
-      "statement": "P는 L(s)의 열린 우반평면 극점 수이며 중복도를 포함해 계산한다.",
+      "statement": "P는 루프 전달함수 L(s)의 열린 우반평면 극점 수이며 중복도를 포함한다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -251,7 +251,7 @@
     {
       "id": "imaginary_axis_pole_indentation",
       "anchor_id": "imaginary_axis_pole_indentation",
-      "statement": "허수축 위 개루프 극점은 Nyquist contour가 극점을 통과하지 않도록 작은 반원으로 우회한다.",
+      "statement": "개루프 극점이 허수축 위에 있으면 Nyquist 경로가 해당 극점을 지나지 않도록 작은 반원으로 우회한다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -286,7 +286,7 @@
     {
       "id": "conjugate_symmetry",
       "anchor_id": "conjugate_symmetry",
-      "statement": "실계수 전달함수는 L(-jω)=L(jω)*이므로 음의 주파수 궤적이 실수축 대칭이다.",
+      "statement": "실계수 전달함수는 L(−jω)=L(jω)*를 만족하므로 음의 주파수 궤적은 양의 주파수 궤적과 실수축에 대해 대칭이다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -321,7 +321,7 @@
     {
       "id": "gain_margin_definition",
       "anchor_id": "gain_margin_definition",
-      "statement": "gain margin은 phase crossover frequency에서 GM=1/|L(jω_pc)|로 계산한다.",
+      "statement": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 계산한다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -426,7 +426,7 @@
     {
       "id": "time_delay_phase_effect",
       "anchor_id": "time_delay_phase_effect",
-      "statement": "순수 시간지연 e^(-sT)는 크기가 1이고 위상을 -ωT만큼 추가 지연시킨다.",
+      "statement": "순수 시간지연 e^(−sT)의 주파수응답 크기는 1이며 위상은 −ωT만큼 지연된다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -461,7 +461,7 @@
     {
       "id": "field_robustness_validation",
       "anchor_id": "field_robustness_validation",
-      "statement": "현장 이득은 Nyquist 임계경계에서 여유를 두고 운전점, 모델 오차, 지연, 잡음과 포화를 검증한다.",
+      "statement": "현장 이득은 Nyquist 안정 경계에서 여유를 두어 선정하며 운전점, 모델오차, 시간지연, 잡음 및 포화의 영향을 검증한다.",
       "importance": "must",
       "keywords": [
         "특성방정식",
@@ -496,20 +496,20 @@
     }
   ],
   "core_facts": [
-    "표준 음의 피드백에서 폐루프 특성방정식은 1+L(s)=0이다.",
-    "Nyquist contour는 열린 우반평면을 둘러싸고 그 경로를 L(s) 평면에 사상한다.",
-    "순시계방향 선회를 양수로 정의하면 N_cw=Z-P이고 Z=P+N_cw이다.",
-    "표준 음의 피드백 Nyquist 안정 판정의 임계점은 -1+j0이다.",
-    "P는 L(s)의 열린 우반평면 극점 수이며 중복도를 포함해 계산한다.",
+    "표준 음의 피드백 시스템의 폐루프 특성방정식은 1+L(s)=0이다.",
+    "Nyquist 경로(contour)는 열린 우반평면을 둘러싸며, 이 경로를 루프 전달함수 L(s)에 의해 복소평면에 사상한다.",
+    "순시계방향 선회수를 양수로 정의하면 N_cw=Z−P이며 Z=P+N_cw가 성립한다.",
+    "표준 음의 피드백 시스템의 Nyquist 안정 판정에서 임계점은 −1+j0이다.",
+    "P는 루프 전달함수 L(s)의 열린 우반평면 극점 수이며 중복도를 포함한다.",
     "Z는 1+L(s)의 열린 우반평면 영점 수이며 폐루프 우반평면 극점 수와 같다.",
     "P=0인 경우 폐루프 안정을 위해 -1점의 순선회수가 0이어야 한다.",
-    "허수축 위 개루프 극점은 Nyquist contour가 극점을 통과하지 않도록 작은 반원으로 우회한다.",
-    "실계수 전달함수는 L(-jω)=L(jω)*이므로 음의 주파수 궤적이 실수축 대칭이다.",
-    "gain margin은 phase crossover frequency에서 GM=1/|L(jω_pc)|로 계산한다.",
+    "개루프 극점이 허수축 위에 있으면 Nyquist 경로가 해당 극점을 지나지 않도록 작은 반원으로 우회한다.",
+    "실계수 전달함수는 L(−jω)=L(jω)*를 만족하므로 음의 주파수 궤적은 양의 주파수 궤적과 실수축에 대해 대칭이다.",
+    "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 계산한다.",
     "phase margin은 gain crossover frequency에서 PM=180°+∠L(jω_gc)로 계산한다.",
     "복수 gain·phase crossover가 존재하면 모두 평가하고 Nyquist 전체 선회수와 함께 안정성을 판단한다.",
-    "순수 시간지연 e^(-sT)는 크기가 1이고 위상을 -ωT만큼 추가 지연시킨다.",
-    "현장 이득은 Nyquist 임계경계에서 여유를 두고 운전점, 모델 오차, 지연, 잡음과 포화를 검증한다."
+    "순수 시간지연 e^(−sT)의 주파수응답 크기는 1이며 위상은 −ωT만큼 지연된다.",
+    "현장 이득은 Nyquist 안정 경계에서 여유를 두어 선정하며 운전점, 모델오차, 시간지연, 잡음 및 포화의 영향을 검증한다."
   ],
   "fatal_wrong_claims": [
     {

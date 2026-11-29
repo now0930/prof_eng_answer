@@ -124,20 +124,20 @@
       "rules": []
     },
     "truth_schema": [
-      "[state_space_model_and_dimensions] 연속시간 LTI 시스템은 x_dot=Ax+Bu, y=Cx+Du로 표현하며 상태·입력·출력과 A·B·C·D 행렬의 차원이 일치해야 한다.",
-      "[transfer_function_realization_relation] 영 초기조건에서 전달함수 행렬은 G(s)=C(sI-A)^(-1)B+D이며 동일한 전달함수에 여러 상태공간 realization이 존재할 수 있다.",
-      "[eigenvalue_pole_minimal_realization] A의 고유값은 내부 모드를 나타내며 최소 realization에서는 전달함수 극점과 일치하지만, 비최소 realization에는 전달함수에서 보이지 않는 내부 모드가 존재할 수 있다.",
+      "[state_space_model_and_dimensions] 연속시간 LTI 시스템은 x_dot=Ax+Bu, y=Cx+Du로 표현한다. 상태, 입력 및 출력 벡터와 A, B, C, D 행렬의 차원이 일치해야 한다.",
+      "[transfer_function_realization_relation] 영 초기조건에서 전달함수 행렬은 G(s)=C(sI−A)^(-1)B+D이다. 동일한 전달함수에 여러 상태공간 실현(realization)이 존재할 수 있다.",
+      "[eigenvalue_pole_minimal_realization] A의 고유값은 시스템의 내부 모드를 나타낸다. 최소 실현에서는 전달함수 극점과 일치하지만 비최소 실현에서는 전달함수에 나타나지 않는 내부 모드가 존재할 수 있다.",
       "[controllability_matrix_rank] 제어가능성 행렬 C_c=[B,AB,A^2B,...,A^(n-1)B]의 rank가 n이면 유한시간 입력으로 임의의 초기상태에서 임의의 최종상태로 이동할 수 있다.",
       "[pbh_controllability_stabilizability] PBH test는 각 고유값 λ에 대해 rank[λI-A,B]=n인지 확인하며, 완전 제어가능하지 않더라도 모든 불안정 모드가 제어가능하면 stabilizable하다.",
-      "[observability_matrix_rank] 관측가능성 행렬 O=[C;CA;CA^2;...;CA^(n-1)]의 rank가 n이면 유한시간 입력·출력 정보로 초기상태를 유일하게 복원할 수 있다.",
+      "[observability_matrix_rank] 가관측성 행렬 O=[C;CA;CA^2;...;CA^(n−1)]의 랭크가 n이면 유한시간의 입력·출력 정보로 초기상태를 유일하게 복원할 수 있다.",
       "[pbh_observability_detectability] PBH 관측가능성 test는 각 고유값 λ에 대해 rank[[λI-A];C]=n인지 확인하며, 모든 불안정 모드가 관측가능하면 detectable하다.",
-      "[state_feedback_closed_loop] u=-Kx+Nr를 적용하면 폐루프 상태행렬은 A-BK가 되고 폐루프 극점은 A-BK의 고유값으로 결정된다.",
-      "[pole_placement_conditions] 완전 제어가능한 시스템은 상태피드백으로 폐루프 극점을 임의 배치할 수 있으며 제어 불가능한 모드는 K로 이동시킬 수 없다.",
-      "[ackermann_and_numerical_limits] SISO 완전 제어가능 시스템에서 Ackermann 공식으로 K를 계산할 수 있지만 고차 또는 ill-conditioned 시스템에서는 수치적으로 민감할 수 있다.",
-      "[observer_error_dynamics] Luenberger observer의 관측오차 e=x-x_hat은 e_dot=(A-LC)e를 만족하며 관측기 극점은 A-LC의 고유값이다.",
-      "[separation_principle_conditions] LTI 시스템에서 controller와 observer가 각각 설계 가능하면 observer 기반 상태피드백의 극점은 A-BK와 A-LC의 극점 집합으로 분리된다.",
-      "[reference_tracking_integral_action] 상태피드백은 폐루프 극점을 변경하지만 정상상태 추종오차 0을 자동 보장하지 않으며 reference prefilter나 integral augmentation이 필요할 수 있다.",
-      "[implementation_tradeoffs_validation] 빠른 controller·observer pole은 응답속도를 높일 수 있지만 control effort, 포화, 잡음, peaking, sampling 및 모델 오차 민감도를 키울 수 있으므로 단계적 검증이 필요하다."
+      "[state_feedback_closed_loop] u=−Kx+Nr를 적용하면 폐루프 상태행렬은 A−BK이며 폐루프 극점은 A−BK의 고유값으로 결정된다.",
+      "[pole_placement_conditions] 완전 가제어 시스템에서는 상태피드백으로 폐루프 극점을 임의 배치할 수 있다. 제어 불가능한 모드는 K로 이동시킬 수 없다.",
+      "[ackermann_and_numerical_limits] SISO 완전 가제어 시스템에서는 Ackermann 공식으로 K를 계산할 수 있다. 고차 시스템 또는 수치적으로 조건이 나쁜 시스템에서는 계산이 민감해질 수 있다.",
+      "[observer_error_dynamics] Luenberger 관측기의 관측오차 e=x−x_hat은 e_dot=(A−LC)e를 만족한다. 관측기 극점은 A−LC의 고유값이다.",
+      "[separation_principle_conditions] LTI 시스템에서 제어기와 관측기를 각각 설계할 수 있으면 관측기 기반 상태피드백의 폐루프 극점은 A−BK의 극점 집합과 A−LC의 극점 집합으로 분리된다.",
+      "[reference_tracking_integral_action] 상태피드백은 폐루프 극점을 변경하지만 정상상태 추종오차 0을 자동으로 보장하지 않는다. 기준입력 프리필터 또는 적분상태 확장이 필요할 수 있다.",
+      "[implementation_tradeoffs_validation] 제어기와 관측기의 극점을 빠르게 배치하면 응답속도를 높일 수 있으나 제어입력, 포화, 잡음, 피킹(peaking), 샘플링 및 모델오차에 대한 민감도가 증가할 수 있으므로 단계적으로 검증한다."
     ],
     "fatal_conditions": [
       "[controllability_equals_stability] 제어가능성과 안정성은 동일하며 제어가능하면 open-loop 시스템은 반드시 안정하다.라고 명시적으로 주장하면 fatal이다. 올바른 규칙: controllability는 상태 이동 가능성이고 stability는 자유응답의 수렴 특성이므로 서로 다른 속성이다.",

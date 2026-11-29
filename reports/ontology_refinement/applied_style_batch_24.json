@@ -1,0 +1,60 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "instrument_signal_transmission_line_reflection_termination",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_10.json",
+  "applied_anchor_ids": [
+    "transmission_line_applicability",
+    "reflection_coefficient_relation",
+    "reflection_waveform_effects",
+    "termination_and_topology",
+    "waveform_diagnostic_procedure"
+  ],
+  "deferred": [],
+  "source_blobs": {
+    "rubrics/topic_packs/instrument_signal_transmission_line_reflection_termination/fact_anchor.json": "39282903892f374d974ee464172c1290951da8fd",
+    "rubrics/topic_packs/instrument_signal_transmission_line_reflection_termination/logic_check.json": "e299ed38c27f4802911c7777b77436f6295f9113",
+    "rubrics/topic_packs/instrument_signal_transmission_line_reflection_termination/model_answer.json": "2591b780f46a4ed575683f05e0aaf89642ae4964",
+    "rubrics/topic_packs/instrument_signal_transmission_line_reflection_termination/topic_importance.json": "7514d59eb85d36aac7305d33f8c29b4746e03925"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/instrument_signal_transmission_line_reflection_termination/fact_anchor.json",
+      "anchor_id": "transmission_line_applicability",
+      "before": "신호 상승시간이 선로의 왕복 전파지연과 비슷하거나 더 짧으면 선로 위치별 전압·전류 차이를 무시할 수 없어 전송선로로 다룬다.",
+      "after": "신호 상승시간이 선로의 왕복 전파지연과 비슷하거나 더 짧으면 선로 각 위치의 전압·전류 차이를 무시할 수 없으므로 전송선로로 해석한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrument_signal_transmission_line_reflection_termination/fact_anchor.json",
+      "anchor_id": "reflection_coefficient_relation",
+      "before": "부하 임피던스 ZL과 특성임피던스 Z0의 불연속에서 반사가 생기며 반사계수는 Γ=(ZL-Z0)/(ZL+Z0)이다.",
+      "after": "부하 임피던스 ZL과 특성임피던스 Z0가 불연속인 지점에서 반사가 발생하며 반사계수는 Γ=(ZL−Z0)/(ZL+Z0)이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrument_signal_transmission_line_reflection_termination/fact_anchor.json",
+      "anchor_id": "reflection_waveform_effects",
+      "before": "반사파는 원 신호와 중첩되어 ringing, overshoot, undershoot, threshold 재통과와 오검출을 일으킬 수 있다.",
+      "after": "반사파는 원 신호와 중첩되어 링잉, 오버슈트, 언더슈트, 임계값 재통과 및 오검출을 유발할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrument_signal_transmission_line_reflection_termination/fact_anchor.json",
+      "anchor_id": "termination_and_topology",
+      "before": "정합 종단과 연속된 topology는 반사를 줄이며 종단 값·위치·부하는 해당 physical-layer와 driver 허용조건으로 결정한다.",
+      "after": "정합 종단과 연속적인 선로 토폴로지는 반사를 줄인다. 종단값, 설치위치 및 부하는 해당 물리계층과 드라이버의 허용조건에 따라 결정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrument_signal_transmission_line_reflection_termination/fact_anchor.json",
+      "anchor_id": "waveform_diagnostic_procedure",
+      "before": "진단은 cable·connector·termination·branch를 확인하고 적절한 probe와 측정 위치에서 파형을 비교한 뒤 변경 전후를 재검증한다.",
+      "after": "진단 시 케이블, 커넥터, 종단 및 분기 상태를 확인하고 적절한 프로브와 측정 위치에서 파형을 비교한 뒤 변경 전후를 재검증한다.",
+      "occurrences": 1
+    }
+  ]
+}

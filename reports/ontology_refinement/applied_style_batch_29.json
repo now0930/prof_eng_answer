@@ -1,0 +1,439 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_12.json",
+  "applied_anchor_ids": [
+    "cv_flow_capacity_physical_meaning",
+    "cv_reference_definition_us_units",
+    "kv_reference_definition_metric_units",
+    "cv_kv_conversion_relation",
+    "unit_system_consistency",
+    "basic_nonchoked_liquid_flow_relation",
+    "required_coefficient_inverse_pressure_root",
+    "specific_gravity_direction",
+    "liquid_sizing_input_data",
+    "sizing_pressure_drop_definition",
+    "required_vs_rated_coefficient",
+    "body_size_vs_trim_capacity",
+    "minimum_normal_maximum_sizing_points",
+    "selected_characteristic_travel_mapping",
+    "normal_operating_travel_is_conditional",
+    "piping_geometry_factor_meaning",
+    "piping_factor_reduces_effective_capacity",
+    "piping_factor_geometry_dependency",
+    "viscosity_low_reynolds_trigger",
+    "valve_style_modifier_dependency",
+    "reynolds_factor_correction_direction",
+    "reynolds_correction_not_arbitrary_constant",
+    "reynolds_correction_iteration",
+    "corrected_required_vs_available_trim",
+    "oversized_valve_selection_consequence",
+    "undersized_valve_selection_consequence",
+    "vendor_hand_calculation_crosscheck"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "basic_equation_applicability_boundary",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "valve_reynolds_number_meaning",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "small_flow_trim_special_review",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "cavitation_flashing_choked_screening",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "complex_fluid_separate_method",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json": "e8e6008085a9b9a4a299383ada3184c21c4acdea",
+    "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json": "a5d3a1b46e71266a6054cbeebf4c2bbeb81b7c06",
+    "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/model_answer.json": "df903adbd40ffaf65f9e8469fb64933ce15fc9d6",
+    "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/topic_importance.json": "5ac012c64ee690a03d198fca4d812a83bf292e1d"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "cv_flow_capacity_physical_meaning",
+      "before": "Cv는 valve geometry와 유동 손실을 하나의 계수로 나타낸 유량 용량 지표이며 travel, valve opening ratio 또는 line size가 아니다.",
+      "after": "Cv는 밸브 형상과 유동 손실을 하나의 계수로 나타낸 유량 용량 지표이다. 밸브 행정, 개도율 또는 배관 크기와는 다르다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "cv_reference_definition_us_units",
+      "before": "일반적인 Cv 정의는 60°F 물이 밸브 전후 1 psi 차압에서 흐르는 US gpm 유량을 기준으로 한다.",
+      "after": "일반적인 Cv의 정의는 60°F의 물이 밸브 전후 1 psi의 차압에서 흐르는 유량(US gpm)을 기준으로 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "kv_reference_definition_metric_units",
+      "before": "Kv는 지정된 기준상태의 물이 밸브 전후 1 bar 차압에서 흐르는 m³/h 유량을 기준으로 하며 정확한 기준온도 wording은 적용 표준과 제조사 문서를 확인한다.",
+      "after": "Kv는 지정된 기준상태의 물이 밸브 전후 1 bar의 차압에서 흐르는 유량(m³/h)을 기준으로 한다. 정확한 기준온도 정의는 적용 표준과 제조사 자료를 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "cv_kv_conversion_relation",
+      "before": "Cv와 Kv는 서로 변환 가능하며 통상 Kv≈0.865Cv, Cv≈1.156Kv를 사용한다.",
+      "after": "Cv와 Kv는 서로 환산할 수 있으며 통상 Kv≈0.865Cv, Cv≈1.156Kv를 사용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "unit_system_consistency",
+      "before": "Cv 또는 Kv 계산에서는 flow, pressure drop, density term, coefficient와 vendor catalog의 단위계를 일치시켜야 한다.",
+      "after": "Cv 또는 Kv를 계산할 때 유량, 차압, 밀도 항, 계수 및 제조사 카탈로그의 단위계를 일치시킨다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "basic_nonchoked_liquid_flow_relation",
+      "before": "단상·비압축성·비초크·난류 액체에서는 유량이 flow coefficient와 sqrt(ΔP/ρr)에 비례한다.",
+      "after": "단상·비압축성·비초크 난류 액체에서는 유량이 유량계수 및 √(ΔP/ρr)에 비례한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "required_coefficient_inverse_pressure_root",
+      "before": "동일 유량과 density에서 required coefficient는 valve pressure drop의 제곱근에 반비례한다.",
+      "after": "유량과 밀도가 같으면 요구 유량계수는 밸브 차압의 제곱근에 반비례한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "specific_gravity_direction",
+      "before": "동일 유량과 pressure drop에서 specific gravity 또는 relative density가 증가하면 required coefficient도 증가한다.",
+      "after": "유량과 차압이 같으면 비중 또는 상대밀도가 증가할수록 요구 유량계수도 증가한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "liquid_sizing_input_data",
+      "before": "액체 sizing에는 minimum·normal·maximum flow, inlet·outlet pressure, temperature, density 또는 specific gravity, vapor pressure, critical pressure와 viscosity가 필요하다.",
+      "after": "액체 밸브 용량 산정에는 최소·정상·최대 유량, 입구·출구 압력, 온도, 밀도 또는 비중, 증기압, 임계압력 및 점도가 필요하다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "sizing_pressure_drop_definition",
+      "before": "Sizing pressure drop은 정의한 운전점의 valve inlet pressure와 outlet pressure 차이며 available system differential과 valve에 실제 배분되는 pressure drop을 구분한다.",
+      "after": "밸브 용량 산정용 차압은 해당 운전점의 밸브 입구압력과 출구압력의 차이다. 계통에서 이용할 수 있는 차압과 실제 밸브에 배분되는 차압을 구분한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "required_vs_rated_coefficient",
+      "before": "Required Cv 또는 Kv는 공정조건에서 필요한 용량이고 rated Cv 또는 Kv는 selected valve·trim이 제공하는 catalog capacity이며 두 값을 동일시하지 않는다.",
+      "after": "요구 Cv 또는 Kv는 공정조건에서 필요한 유량 용량이며 정격 Cv 또는 Kv는 선정한 밸브·트림의 카탈로그 용량이다. 두 값을 동일시하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "body_size_vs_trim_capacity",
+      "before": "Nominal body size와 trim flow capacity는 다른 개념이며 같은 body size에서도 reduced-capacity 또는 다른 trim으로 rated coefficient가 달라질 수 있다.",
+      "after": "밸브 몸체의 호칭 크기와 트림의 유량 용량은 서로 다른 개념이다. 같은 몸체에서도 저용량 트림 또는 다른 트림을 사용하면 정격 유량계수가 달라질 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "minimum_normal_maximum_sizing_points",
+      "before": "Minimum, normal과 maximum flow 조건에서 각각 required coefficient를 계산해야 한다.",
+      "after": "최소·정상·최대 유량 조건에서 각각 요구 유량계수를 계산한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "selected_characteristic_travel_mapping",
+      "before": "Required coefficient를 selected trim의 inherent characteristic와 rated coefficient에 대응시켜 operating travel을 추정한다.",
+      "after": "요구 유량계수를 선정한 트림의 고유특성과 정격 유량계수에 대응시켜 운전 개도를 추정한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "normal_operating_travel_is_conditional",
+      "before": "정상 운전 travel의 적정 범위는 valve type, characteristic, actuator·positioner resolution, process turndown과 project 기준에 따라 결정하며 하나의 opening band를 보편 기준으로 고정하지 않는다.",
+      "after": "적정 정상 운전 개도는 밸브 형식, 유량특성, 구동기·포지셔너의 분해능, 공정 턴다운비 및 프로젝트 기준에 따라 결정한다. 단일 개도 범위를 보편적인 기준으로 고정하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "piping_geometry_factor_meaning",
+      "before": "Fp는 밸브에 직접 연결된 reducer, expander, elbow 또는 tee 등의 부착 fitting이 effective flow capacity에 미치는 영향을 보정한다.",
+      "after": "배관 형상계수 Fp는 밸브에 직접 연결된 축소관, 확대관, 엘보 또는 티 등 부착 배관부속이 유효 유량 용량에 미치는 영향을 보정한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "piping_factor_reduces_effective_capacity",
+      "before": "Fp<1이면 부착 fitting을 포함한 assembly의 effective capacity가 bare valve capacity보다 작아진다.",
+      "after": "Fp<1이면 부착 배관부속을 포함한 조립체의 유효 용량은 밸브 단독 용량보다 작다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "piping_factor_geometry_dependency",
+      "before": "Fp는 valve size, pipe size, fitting type, reducer·expander geometry와 selected valve coefficient에 따라 달라질 수 있다.",
+      "after": "Fp는 밸브와 배관의 크기, 배관부속의 형식, 축소관·확대관의 형상 및 선정 밸브의 유량계수에 따라 달라질 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "viscosity_low_reynolds_trigger",
+      "before": "고점도, 저유량, 소형 trim 또는 작은 flow coefficient에서는 valve Reynolds number가 낮아져 난류식의 오차가 커질 수 있다.",
+      "after": "고점도, 저유량, 소형 트림 또는 작은 유량계수에서는 밸브 레이놀즈수가 낮아져 난류식의 오차가 커질 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "valve_style_modifier_dependency",
+      "before": "Valve Reynolds 계산과 FR 보정에는 valve style, trim geometry, flow passage와 pressure recovery 특성을 나타내는 계수가 포함될 수 있다.",
+      "after": "밸브 레이놀즈수 계산과 FR 보정에는 밸브 형식, 트림 및 유로 형상과 압력회복 특성을 나타내는 계수가 포함될 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "reynolds_factor_correction_direction",
+      "before": "비난류 조건에서 FR<1이면 동일 유량을 확보하기 위한 corrected required Cv 또는 Kv는 기본 난류식 결과보다 증가한다.",
+      "after": "비난류 조건에서 FR<1이면 같은 유량을 확보하는 데 필요한 보정 Cv 또는 Kv는 기본 난류식의 결과보다 커진다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "reynolds_correction_not_arbitrary_constant",
+      "before": "FR은 임의의 고정 상수가 아니며 valve Reynolds number, valve style과 적용 standard correlation으로 결정한다.",
+      "after": "FR은 임의의 고정 상수가 아니라 밸브 레이놀즈수, 밸브 형식 및 적용 표준의 상관식에 따라 결정한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "reynolds_correction_iteration",
+      "before": "Corrected coefficient, selected trim과 valve Reynolds number가 상호 의존하면 FR 계산을 반복하여 수렴시켜야 한다.",
+      "after": "보정 유량계수, 선정 트림 및 밸브 레이놀즈수가 서로 의존하면 FR을 반복 계산하여 수렴시킨다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "corrected_required_vs_available_trim",
+      "before": "Piping과 Reynolds 보정 후 corrected required coefficient를 selected trim의 available rated coefficient와 다시 비교한다.",
+      "after": "배관과 레이놀즈수 보정 후 요구 유량계수를 선정한 트림의 가용 정격계수와 다시 비교한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "oversized_valve_selection_consequence",
+      "before": "Selected rated capacity가 지나치게 크면 normal travel이 낮아지고 실제 resolution, installed gain과 control performance가 악화될 수 있다.",
+      "after": "선정한 정격 용량이 지나치게 크면 정상 운전 개도가 낮아져 실제 분해능, 설치이득 및 제어성능이 악화될 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "undersized_valve_selection_consequence",
+      "before": "Selected capacity가 부족하면 maximum flow를 확보하지 못하거나 과도한 pressure drop와 high travel operation이 발생할 수 있다.",
+      "after": "선정 용량이 부족하면 최대 유량을 확보하지 못하거나 과도한 차압 및 높은 개도에서의 운전이 발생할 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "vendor_hand_calculation_crosscheck",
+      "before": "액체 밸브 sizing 결과를 교차 검산할 때는 동일한 유량·압력 단위와 실제 밸브 차압, 액체 비중 및 적용 sizing equation을 사용한다. 기본식의 전제(난류·비기화 등)가 맞지 않거나 배관/점도 보정이 적용되면 해당 계수와 보정식을 포함하며, vendor 계산과의 차이는 입력·계산 basis를 확인하는 신호이지 단독으로 오류를 확정하지 않는다.",
+      "after": "액체 밸브 용량 산정 결과의 교차 검산에는 같은 유량·압력 단위, 실제 밸브 차압, 액체 비중 및 적용 산정식을 사용한다. 기본식의 난류·비기화 등 전제가 성립하지 않거나 배관·점도 보정이 적용되면 관련 계수와 보정식을 포함한다. 제조사 계산과 차이가 나면 입력과 계산 기준을 확인하며 차이만으로 오류를 확정하지 않는다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "cv_flow_capacity_physical_meaning",
+      "before": "Cv는 valve geometry와 유동 손실을 하나의 계수로 나타낸 유량 용량 지표이며 travel, valve opening ratio 또는 line size가 아니다.",
+      "after": "Cv는 밸브 형상과 유동 손실을 하나의 계수로 나타낸 유량 용량 지표이다. 밸브 행정, 개도율 또는 배관 크기와는 다르다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "cv_reference_definition_us_units",
+      "before": "일반적인 Cv 정의는 60°F 물이 밸브 전후 1 psi 차압에서 흐르는 US gpm 유량을 기준으로 한다.",
+      "after": "일반적인 Cv의 정의는 60°F의 물이 밸브 전후 1 psi의 차압에서 흐르는 유량(US gpm)을 기준으로 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "kv_reference_definition_metric_units",
+      "before": "Kv는 지정된 기준상태의 물이 밸브 전후 1 bar 차압에서 흐르는 m³/h 유량을 기준으로 하며 정확한 기준온도 wording은 적용 표준과 제조사 문서를 확인한다.",
+      "after": "Kv는 지정된 기준상태의 물이 밸브 전후 1 bar의 차압에서 흐르는 유량(m³/h)을 기준으로 한다. 정확한 기준온도 정의는 적용 표준과 제조사 자료를 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "cv_kv_conversion_relation",
+      "before": "Cv와 Kv는 서로 변환 가능하며 통상 Kv≈0.865Cv, Cv≈1.156Kv를 사용한다.",
+      "after": "Cv와 Kv는 서로 환산할 수 있으며 통상 Kv≈0.865Cv, Cv≈1.156Kv를 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "unit_system_consistency",
+      "before": "Cv 또는 Kv 계산에서는 flow, pressure drop, density term, coefficient와 vendor catalog의 단위계를 일치시켜야 한다.",
+      "after": "Cv 또는 Kv를 계산할 때 유량, 차압, 밀도 항, 계수 및 제조사 카탈로그의 단위계를 일치시킨다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "basic_nonchoked_liquid_flow_relation",
+      "before": "단상·비압축성·비초크·난류 액체에서는 유량이 flow coefficient와 sqrt(ΔP/ρr)에 비례한다.",
+      "after": "단상·비압축성·비초크 난류 액체에서는 유량이 유량계수 및 √(ΔP/ρr)에 비례한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "required_coefficient_inverse_pressure_root",
+      "before": "동일 유량과 density에서 required coefficient는 valve pressure drop의 제곱근에 반비례한다.",
+      "after": "유량과 밀도가 같으면 요구 유량계수는 밸브 차압의 제곱근에 반비례한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "specific_gravity_direction",
+      "before": "동일 유량과 pressure drop에서 specific gravity 또는 relative density가 증가하면 required coefficient도 증가한다.",
+      "after": "유량과 차압이 같으면 비중 또는 상대밀도가 증가할수록 요구 유량계수도 증가한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "liquid_sizing_input_data",
+      "before": "액체 sizing에는 minimum·normal·maximum flow, inlet·outlet pressure, temperature, density 또는 specific gravity, vapor pressure, critical pressure와 viscosity가 필요하다.",
+      "after": "액체 밸브 용량 산정에는 최소·정상·최대 유량, 입구·출구 압력, 온도, 밀도 또는 비중, 증기압, 임계압력 및 점도가 필요하다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "sizing_pressure_drop_definition",
+      "before": "Sizing pressure drop은 정의한 운전점의 valve inlet pressure와 outlet pressure 차이며 available system differential과 valve에 실제 배분되는 pressure drop을 구분한다.",
+      "after": "밸브 용량 산정용 차압은 해당 운전점의 밸브 입구압력과 출구압력의 차이다. 계통에서 이용할 수 있는 차압과 실제 밸브에 배분되는 차압을 구분한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "required_vs_rated_coefficient",
+      "before": "Required Cv 또는 Kv는 공정조건에서 필요한 용량이고 rated Cv 또는 Kv는 selected valve·trim이 제공하는 catalog capacity이며 두 값을 동일시하지 않는다.",
+      "after": "요구 Cv 또는 Kv는 공정조건에서 필요한 유량 용량이며 정격 Cv 또는 Kv는 선정한 밸브·트림의 카탈로그 용량이다. 두 값을 동일시하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "body_size_vs_trim_capacity",
+      "before": "Nominal body size와 trim flow capacity는 다른 개념이며 같은 body size에서도 reduced-capacity 또는 다른 trim으로 rated coefficient가 달라질 수 있다.",
+      "after": "밸브 몸체의 호칭 크기와 트림의 유량 용량은 서로 다른 개념이다. 같은 몸체에서도 저용량 트림 또는 다른 트림을 사용하면 정격 유량계수가 달라질 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "minimum_normal_maximum_sizing_points",
+      "before": "Minimum, normal과 maximum flow 조건에서 각각 required coefficient를 계산해야 한다.",
+      "after": "최소·정상·최대 유량 조건에서 각각 요구 유량계수를 계산한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "selected_characteristic_travel_mapping",
+      "before": "Required coefficient를 selected trim의 inherent characteristic와 rated coefficient에 대응시켜 operating travel을 추정한다.",
+      "after": "요구 유량계수를 선정한 트림의 고유특성과 정격 유량계수에 대응시켜 운전 개도를 추정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "normal_operating_travel_is_conditional",
+      "before": "정상 운전 travel의 적정 범위는 valve type, characteristic, actuator·positioner resolution, process turndown과 project 기준에 따라 결정하며 하나의 opening band를 보편 기준으로 고정하지 않는다.",
+      "after": "적정 정상 운전 개도는 밸브 형식, 유량특성, 구동기·포지셔너의 분해능, 공정 턴다운비 및 프로젝트 기준에 따라 결정한다. 단일 개도 범위를 보편적인 기준으로 고정하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "piping_geometry_factor_meaning",
+      "before": "Fp는 밸브에 직접 연결된 reducer, expander, elbow 또는 tee 등의 부착 fitting이 effective flow capacity에 미치는 영향을 보정한다.",
+      "after": "배관 형상계수 Fp는 밸브에 직접 연결된 축소관, 확대관, 엘보 또는 티 등 부착 배관부속이 유효 유량 용량에 미치는 영향을 보정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "piping_factor_reduces_effective_capacity",
+      "before": "Fp<1이면 부착 fitting을 포함한 assembly의 effective capacity가 bare valve capacity보다 작아진다.",
+      "after": "Fp<1이면 부착 배관부속을 포함한 조립체의 유효 용량은 밸브 단독 용량보다 작다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "piping_factor_geometry_dependency",
+      "before": "Fp는 valve size, pipe size, fitting type, reducer·expander geometry와 selected valve coefficient에 따라 달라질 수 있다.",
+      "after": "Fp는 밸브와 배관의 크기, 배관부속의 형식, 축소관·확대관의 형상 및 선정 밸브의 유량계수에 따라 달라질 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "viscosity_low_reynolds_trigger",
+      "before": "고점도, 저유량, 소형 trim 또는 작은 flow coefficient에서는 valve Reynolds number가 낮아져 난류식의 오차가 커질 수 있다.",
+      "after": "고점도, 저유량, 소형 트림 또는 작은 유량계수에서는 밸브 레이놀즈수가 낮아져 난류식의 오차가 커질 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "valve_style_modifier_dependency",
+      "before": "Valve Reynolds 계산과 FR 보정에는 valve style, trim geometry, flow passage와 pressure recovery 특성을 나타내는 계수가 포함될 수 있다.",
+      "after": "밸브 레이놀즈수 계산과 FR 보정에는 밸브 형식, 트림 및 유로 형상과 압력회복 특성을 나타내는 계수가 포함될 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "reynolds_factor_correction_direction",
+      "before": "비난류 조건에서 FR<1이면 동일 유량을 확보하기 위한 corrected required Cv 또는 Kv는 기본 난류식 결과보다 증가한다.",
+      "after": "비난류 조건에서 FR<1이면 같은 유량을 확보하는 데 필요한 보정 Cv 또는 Kv는 기본 난류식의 결과보다 커진다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "reynolds_correction_not_arbitrary_constant",
+      "before": "FR은 임의의 고정 상수가 아니며 valve Reynolds number, valve style과 적용 standard correlation으로 결정한다.",
+      "after": "FR은 임의의 고정 상수가 아니라 밸브 레이놀즈수, 밸브 형식 및 적용 표준의 상관식에 따라 결정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "reynolds_correction_iteration",
+      "before": "Corrected coefficient, selected trim과 valve Reynolds number가 상호 의존하면 FR 계산을 반복하여 수렴시켜야 한다.",
+      "after": "보정 유량계수, 선정 트림 및 밸브 레이놀즈수가 서로 의존하면 FR을 반복 계산하여 수렴시킨다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "corrected_required_vs_available_trim",
+      "before": "Piping과 Reynolds 보정 후 corrected required coefficient를 selected trim의 available rated coefficient와 다시 비교한다.",
+      "after": "배관과 레이놀즈수 보정 후 요구 유량계수를 선정한 트림의 가용 정격계수와 다시 비교한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "oversized_valve_selection_consequence",
+      "before": "Selected rated capacity가 지나치게 크면 normal travel이 낮아지고 실제 resolution, installed gain과 control performance가 악화될 수 있다.",
+      "after": "선정한 정격 용량이 지나치게 크면 정상 운전 개도가 낮아져 실제 분해능, 설치이득 및 제어성능이 악화될 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/logic_check.json",
+      "anchor_id": "undersized_valve_selection_consequence",
+      "before": "Selected capacity가 부족하면 maximum flow를 확보하지 못하거나 과도한 pressure drop와 high travel operation이 발생할 수 있다.",
+      "after": "선정 용량이 부족하면 최대 유량을 확보하지 못하거나 과도한 차압 및 높은 개도에서의 운전이 발생할 수 있다.",
+      "occurrences": 1
+    }
+  ]
+}

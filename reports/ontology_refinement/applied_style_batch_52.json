@@ -1,0 +1,304 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_23.json",
+  "applied_anchor_ids": [
+    "pid_definition_scope",
+    "pfd_pid_difference",
+    "pid_not_physical_layout",
+    "equipment_and_piping_representation",
+    "instrument_tag_function_letters",
+    "loop_number_identity",
+    "instrument_symbol_location_convention",
+    "signal_line_legend",
+    "measurement_loop_chain",
+    "alarm_trip_interlock_boundary",
+    "pid_loop_diagram_relation",
+    "pid_logic_diagram_relation",
+    "pid_instrument_index_io_relation",
+    "legend_project_convention_priority",
+    "design_review_cross_document_consistency",
+    "revision_moc_document_control",
+    "field_verification_asbuilt"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "pid_not_pid_controller",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "valve_function_distinction",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "feedback_control_loop_chain",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "control_valve_pid_representation",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "pid_control_narrative_relation",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "pid_line_list_spec_relation",
+      "reason": "KEEP"
+    },
+    {
+      "anchor_id": "pid_lifecycle_use",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json": "c536ee3264a9e409bd24c0ec04635dbc0b6ff545",
+    "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json": "e69bb58a9ee813bfa0f0c6dd4ccbf9b812d18e33",
+    "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/model_answer.json": "8cce413403ab857a05dd55af55549a6cb662505b",
+    "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/topic_importance.json": "74974e8518d092c376ff73e96497cc5e11d1d62c"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "pid_definition_scope",
+      "before": "P&ID(Piping and Instrumentation Diagram)는 공정 장비, 배관, 밸브, 계기와 주요 제어·신호 관계를 연계하여 설계·시공·운전 정보를 전달하는 배관계장도이다.",
+      "after": "P&ID(Piping and Instrumentation Diagram)는 공정 장비, 배관, 밸브, 계기 및 주요 제어·신호 관계를 표현하여 설계·시공·운전 정보를 전달하는 배관계장도이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "pfd_pid_difference",
+      "before": "PFD는 주요 공정흐름과 물질·에너지 관계를 중심으로 표현하고 P&ID는 배관 상세, 밸브, 계기와 제어 연결을 더 구체화하므로 목적과 상세도가 다르다.",
+      "after": "공정흐름도(PFD)는 주요 공정흐름과 물질·에너지 관계를 중심으로 표현하며 P&ID는 배관 상세, 밸브, 계기 및 제어 연결을 더 구체적으로 표현한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "pid_not_physical_layout",
+      "before": "P&ID는 일반적으로 실제 배관의 정확한 공간 배치·길이·축척을 표현하는 설치배치도가 아니며 물리적 위치는 layout·plot plan·piping drawing 등 별도 문서와 함께 확인한다.",
+      "after": "P&ID는 일반적으로 실제 배관의 정확한 공간 배치, 길이 또는 축척을 나타내는 설치배치도가 아니다. 물리적 위치는 배치도, 플롯플랜 및 배관도 등 관련 문서와 함께 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "equipment_and_piping_representation",
+      "before": "P&ID에는 주요 장비와 연결 배관, line identification, size·spec 또는 프로젝트가 정한 배관 속성, isolation·drain·vent 등 필요한 요소를 프로젝트 기준에 따라 표시한다.",
+      "after": "P&ID에는 주요 장비와 연결 배관, 배관 식별정보, 크기·사양 또는 프로젝트가 정의한 배관 속성, 격리·드레인·벤트 등 필요한 요소를 프로젝트 기준에 따라 표시한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "instrument_tag_function_letters",
+      "before": "계기 Tag는 문자와 번호 조합으로 측정변수와 기능 및 loop 식별을 표현하며 실제 문자 의미와 numbering rule은 적용 표준과 프로젝트 legend를 따라 해석한다.",
+      "after": "계기 태그는 문자와 번호의 조합으로 측정변수, 기능 및 루프 식별정보를 표현하며 문자 의미와 번호 규칙은 적용 표준 및 프로젝트 범례를 따른다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "loop_number_identity",
+      "before": "Loop number는 같은 제어·측정 기능에 속한 기기들을 연계하는 식별자로 사용할 수 있지만 번호 구성 방식은 프로젝트 numbering convention을 확인한다.",
+      "after": "루프 번호는 동일한 제어·측정 기능에 속한 기기들을 연결하는 식별자로 사용할 수 있으며 번호 구성은 프로젝트 규칙을 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "instrument_symbol_location_convention",
+      "before": "계기 원형 symbol과 내부·외부 선 표기는 field, panel, control room 등 위치 또는 접근성을 나타낼 수 있으나 정확한 의미는 해당 도면 legend와 적용 표준을 기준으로 판독한다.",
+      "after": "계기 원형 기호 및 내부·외부 선 표기는 현장, 패널, 제어실 등의 위치 또는 접근성을 나타낼 수 있다. 정확한 의미는 도면 범례와 적용 표준을 기준으로 판독한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "signal_line_legend",
+      "before": "실선·파선·점선 등 signal/connection line의 의미는 pneumatic, electrical, data, capillary 등 연결 형태를 표현할 수 있으나 선종만으로 보편적 의미를 단정하지 않고 legend를 확인한다.",
+      "after": "실선, 파선, 점선 등의 연결선은 공압, 전기, 데이터 및 모세관 등 연결 형태를 나타낼 수 있으나 선종만으로 보편적인 의미를 단정하지 않고 범례를 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "measurement_loop_chain",
+      "before": "측정 loop는 process tapping·sensor 또는 primary element·transmitter·indication/recording/controller 등 신호 흐름과 기능 관계를 P&ID에서 추적할 수 있어야 한다.",
+      "after": "측정 루프는 공정 취출부, 센서 또는 1차 검출요소, 트랜스미터, 지시·기록·제어기 등 신호흐름과 기능 관계를 P&ID에서 추적할 수 있어야 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "alarm_trip_interlock_boundary",
+      "before": "Alarm, trip, permissive, interlock은 P&ID에 기능적으로 표시될 수 있지만 sequence와 Boolean logic의 전체 상세는 Cause & Effect, logic diagram 또는 control narrative로 분리될 수 있다.",
+      "after": "경보, 트립, 퍼미시브 및 인터록은 P&ID에 기능적으로 표시할 수 있으나 세부 시퀀스와 불리언 논리는 원인결과표, 논리도 또는 제어 설명서에 별도로 표현할 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "pid_loop_diagram_relation",
+      "before": "Loop diagram은 한 계기 loop의 단자, 배선, cable, marshalling, I/O channel 등 연결 상세를 다루므로 P&ID의 기능적 연결과 상호 보완 관계에 있다.",
+      "after": "루프 결선도는 개별 계기 루프의 단자, 배선, 케이블, 마샬링 및 I/O 채널 등의 상세 연결을 표현하며 P&ID의 기능적 연결을 보완한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "pid_logic_diagram_relation",
+      "before": "Logic diagram은 permissive, interlock, trip, sequence 등 논리 조건과 상태 관계를 더 직접적으로 표현하므로 P&ID와 목적이 다르며 두 문서의 tag와 cause/effect가 일치해야 한다.",
+      "after": "논리도는 퍼미시브, 인터록, 트립 및 시퀀스의 논리조건과 상태 관계를 표현한다. P&ID와 목적이 다르며 두 문서의 태그 및 원인·결과 관계를 일치시킨다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "pid_instrument_index_io_relation",
+      "before": "P&ID의 instrument tag는 Instrument Index, I/O List, datasheet 등과 상호 추적 가능해야 하며 tag 누락·중복·service 불일치는 설계 검토 항목이다.",
+      "after": "P&ID의 계기 태그는 계기 목록, I/O 목록 및 데이터시트와 상호 추적 가능해야 한다. 태그 누락, 중복 및 서비스 불일치를 설계검토에서 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "legend_project_convention_priority",
+      "before": "기호·약어·line type·tag numbering은 국제 표준 원칙을 활용하더라도 프로젝트별 legend와 engineering specification이 실제 도면 판독의 직접 기준이 된다.",
+      "after": "기호, 약어, 선종 및 태그 번호는 국제 표준의 원칙을 활용하되 실제 도면은 승인된 프로젝트 범례와 엔지니어링 사양을 기준으로 판독한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "design_review_cross_document_consistency",
+      "before": "P&ID 설계검토는 PFD, equipment datasheet, Line List, Instrument Index, I/O List, Cause & Effect, control narrative 등 관련 문서와 tag·service·연결·fail action의 정합성을 교차 확인한다.",
+      "after": "P&ID 설계검토에서는 PFD, 장비 데이터시트, 배관 목록, 계기 목록, I/O 목록, 원인결과표 및 제어 설명서와 태그, 서비스, 연결 및 고장 시 동작을 교차 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "revision_moc_document_control",
+      "before": "운전 중 P&ID 변경은 현장 redline만 남기는 것으로 끝내지 않고 승인된 revision, 변경관리(MOC), 관련 문서 갱신과 as-built 반영으로 추적성을 유지해야 한다.",
+      "after": "운전 중 P&ID 변경은 현장 수정표시(redline)뿐 아니라 승인된 개정, 변경관리(MOC), 관련 문서 갱신 및 준공자료 반영으로 추적성을 유지한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+      "anchor_id": "field_verification_asbuilt",
+      "before": "시공·commissioning 단계에서는 P&ID와 실제 배관·valve·instrument tag·connection을 walkdown으로 확인하고 차이는 punch/redline과 승인 절차를 통해 as-built에 반영한다.",
+      "after": "시공·시운전 단계에서는 현장 순회점검(walkdown)으로 P&ID와 실제 배관, 밸브, 계기 태그 및 연결을 비교하고 차이를 미결항목·수정표시 및 승인 절차에 따라 준공자료에 반영한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "pid_definition_scope",
+      "before": "P&ID(Piping and Instrumentation Diagram)는 공정 장비, 배관, 밸브, 계기와 주요 제어·신호 관계를 연계하여 설계·시공·운전 정보를 전달하는 배관계장도이다.",
+      "after": "P&ID(Piping and Instrumentation Diagram)는 공정 장비, 배관, 밸브, 계기 및 주요 제어·신호 관계를 표현하여 설계·시공·운전 정보를 전달하는 배관계장도이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "pfd_pid_difference",
+      "before": "PFD는 주요 공정흐름과 물질·에너지 관계를 중심으로 표현하고 P&ID는 배관 상세, 밸브, 계기와 제어 연결을 더 구체화하므로 목적과 상세도가 다르다.",
+      "after": "공정흐름도(PFD)는 주요 공정흐름과 물질·에너지 관계를 중심으로 표현하며 P&ID는 배관 상세, 밸브, 계기 및 제어 연결을 더 구체적으로 표현한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "pid_not_physical_layout",
+      "before": "P&ID는 일반적으로 실제 배관의 정확한 공간 배치·길이·축척을 표현하는 설치배치도가 아니며 물리적 위치는 layout·plot plan·piping drawing 등 별도 문서와 함께 확인한다.",
+      "after": "P&ID는 일반적으로 실제 배관의 정확한 공간 배치, 길이 또는 축척을 나타내는 설치배치도가 아니다. 물리적 위치는 배치도, 플롯플랜 및 배관도 등 관련 문서와 함께 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "equipment_and_piping_representation",
+      "before": "P&ID에는 주요 장비와 연결 배관, line identification, size·spec 또는 프로젝트가 정한 배관 속성, isolation·drain·vent 등 필요한 요소를 프로젝트 기준에 따라 표시한다.",
+      "after": "P&ID에는 주요 장비와 연결 배관, 배관 식별정보, 크기·사양 또는 프로젝트가 정의한 배관 속성, 격리·드레인·벤트 등 필요한 요소를 프로젝트 기준에 따라 표시한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "instrument_tag_function_letters",
+      "before": "계기 Tag는 문자와 번호 조합으로 측정변수와 기능 및 loop 식별을 표현하며 실제 문자 의미와 numbering rule은 적용 표준과 프로젝트 legend를 따라 해석한다.",
+      "after": "계기 태그는 문자와 번호의 조합으로 측정변수, 기능 및 루프 식별정보를 표현하며 문자 의미와 번호 규칙은 적용 표준 및 프로젝트 범례를 따른다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "loop_number_identity",
+      "before": "Loop number는 같은 제어·측정 기능에 속한 기기들을 연계하는 식별자로 사용할 수 있지만 번호 구성 방식은 프로젝트 numbering convention을 확인한다.",
+      "after": "루프 번호는 동일한 제어·측정 기능에 속한 기기들을 연결하는 식별자로 사용할 수 있으며 번호 구성은 프로젝트 규칙을 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "instrument_symbol_location_convention",
+      "before": "계기 원형 symbol과 내부·외부 선 표기는 field, panel, control room 등 위치 또는 접근성을 나타낼 수 있으나 정확한 의미는 해당 도면 legend와 적용 표준을 기준으로 판독한다.",
+      "after": "계기 원형 기호 및 내부·외부 선 표기는 현장, 패널, 제어실 등의 위치 또는 접근성을 나타낼 수 있다. 정확한 의미는 도면 범례와 적용 표준을 기준으로 판독한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "signal_line_legend",
+      "before": "실선·파선·점선 등 signal/connection line의 의미는 pneumatic, electrical, data, capillary 등 연결 형태를 표현할 수 있으나 선종만으로 보편적 의미를 단정하지 않고 legend를 확인한다.",
+      "after": "실선, 파선, 점선 등의 연결선은 공압, 전기, 데이터 및 모세관 등 연결 형태를 나타낼 수 있으나 선종만으로 보편적인 의미를 단정하지 않고 범례를 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "measurement_loop_chain",
+      "before": "측정 loop는 process tapping·sensor 또는 primary element·transmitter·indication/recording/controller 등 신호 흐름과 기능 관계를 P&ID에서 추적할 수 있어야 한다.",
+      "after": "측정 루프는 공정 취출부, 센서 또는 1차 검출요소, 트랜스미터, 지시·기록·제어기 등 신호흐름과 기능 관계를 P&ID에서 추적할 수 있어야 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "alarm_trip_interlock_boundary",
+      "before": "Alarm, trip, permissive, interlock은 P&ID에 기능적으로 표시될 수 있지만 sequence와 Boolean logic의 전체 상세는 Cause & Effect, logic diagram 또는 control narrative로 분리될 수 있다.",
+      "after": "경보, 트립, 퍼미시브 및 인터록은 P&ID에 기능적으로 표시할 수 있으나 세부 시퀀스와 불리언 논리는 원인결과표, 논리도 또는 제어 설명서에 별도로 표현할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "pid_loop_diagram_relation",
+      "before": "Loop diagram은 한 계기 loop의 단자, 배선, cable, marshalling, I/O channel 등 연결 상세를 다루므로 P&ID의 기능적 연결과 상호 보완 관계에 있다.",
+      "after": "루프 결선도는 개별 계기 루프의 단자, 배선, 케이블, 마샬링 및 I/O 채널 등의 상세 연결을 표현하며 P&ID의 기능적 연결을 보완한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "pid_logic_diagram_relation",
+      "before": "Logic diagram은 permissive, interlock, trip, sequence 등 논리 조건과 상태 관계를 더 직접적으로 표현하므로 P&ID와 목적이 다르며 두 문서의 tag와 cause/effect가 일치해야 한다.",
+      "after": "논리도는 퍼미시브, 인터록, 트립 및 시퀀스의 논리조건과 상태 관계를 표현한다. P&ID와 목적이 다르며 두 문서의 태그 및 원인·결과 관계를 일치시킨다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "pid_instrument_index_io_relation",
+      "before": "P&ID의 instrument tag는 Instrument Index, I/O List, datasheet 등과 상호 추적 가능해야 하며 tag 누락·중복·service 불일치는 설계 검토 항목이다.",
+      "after": "P&ID의 계기 태그는 계기 목록, I/O 목록 및 데이터시트와 상호 추적 가능해야 한다. 태그 누락, 중복 및 서비스 불일치를 설계검토에서 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "legend_project_convention_priority",
+      "before": "기호·약어·line type·tag numbering은 국제 표준 원칙을 활용하더라도 프로젝트별 legend와 engineering specification이 실제 도면 판독의 직접 기준이 된다.",
+      "after": "기호, 약어, 선종 및 태그 번호는 국제 표준의 원칙을 활용하되 실제 도면은 승인된 프로젝트 범례와 엔지니어링 사양을 기준으로 판독한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "design_review_cross_document_consistency",
+      "before": "P&ID 설계검토는 PFD, equipment datasheet, Line List, Instrument Index, I/O List, Cause & Effect, control narrative 등 관련 문서와 tag·service·연결·fail action의 정합성을 교차 확인한다.",
+      "after": "P&ID 설계검토에서는 PFD, 장비 데이터시트, 배관 목록, 계기 목록, I/O 목록, 원인결과표 및 제어 설명서와 태그, 서비스, 연결 및 고장 시 동작을 교차 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "revision_moc_document_control",
+      "before": "운전 중 P&ID 변경은 현장 redline만 남기는 것으로 끝내지 않고 승인된 revision, 변경관리(MOC), 관련 문서 갱신과 as-built 반영으로 추적성을 유지해야 한다.",
+      "after": "운전 중 P&ID 변경은 현장 수정표시(redline)뿐 아니라 승인된 개정, 변경관리(MOC), 관련 문서 갱신 및 준공자료 반영으로 추적성을 유지한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+      "anchor_id": "field_verification_asbuilt",
+      "before": "시공·commissioning 단계에서는 P&ID와 실제 배관·valve·instrument tag·connection을 walkdown으로 확인하고 차이는 punch/redline과 승인 절차를 통해 as-built에 반영한다.",
+      "after": "시공·시운전 단계에서는 현장 순회점검(walkdown)으로 P&ID와 실제 배관, 밸브, 계기 태그 및 연결을 비교하고 차이를 미결항목·수정표시 및 승인 절차에 따라 준공자료에 반영한다.",
+      "occurrences": 1
+    }
+  ]
+}

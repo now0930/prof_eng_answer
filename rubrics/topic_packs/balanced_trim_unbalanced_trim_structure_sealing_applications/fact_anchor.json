@@ -38,7 +38,7 @@
     {
       "id": "trim_pressure_boundary_terms",
       "anchor_id": "trim_pressure_boundary_terms",
-      "statement": "Body, plug, cage, seat, stem, balance chamber와 seal의 pressure boundary를 구분한다.",
+      "statement": "밸브 몸체, 플러그, 케이지, 시트, 스템, 평형실 및 실의 압력경계를 구분한다.",
       "importance": "core",
       "keywords": [
         "trim pressure boundary",
@@ -55,7 +55,7 @@
         "밸런스 챔버"
       ],
       "accepted_explanations": [
-        "Body, plug, cage, seat, stem, balance chamber와 seal의 pressure boundary를 구분한다.",
+        "밸브 몸체, 플러그, 케이지, 시트, 스템, 평형실 및 실의 압력경계를 구분한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -63,13 +63,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Body, plug, cage, seat, stem, balance chamber와 seal의 pressure boundary를 구분한다.",
+      "claim": "밸브 몸체, 플러그, 케이지, 시트, 스템, 평형실 및 실의 압력경계를 구분한다.",
       "description": "trim_pressure_boundary_terms 계약을 평가한다."
     },
     {
       "id": "unbalanced_trim_direct_pressure_loading",
       "anchor_id": "unbalanced_trim_direct_pressure_loading",
-      "statement": "Unbalanced trim에서는 differential pressure의 net effect가 plug에 크게 상쇄되지 않고 작용한다.",
+      "statement": "불평형형 트림에서는 차압에 의한 순압력력이 플러그에 작용하며 그 힘이 크게 상쇄되지 않는다.",
       "importance": "core",
       "keywords": [
         "unbalanced trim",
@@ -85,7 +85,7 @@
         "플러그 힘"
       ],
       "accepted_explanations": [
-        "Unbalanced trim에서는 differential pressure의 net effect가 plug에 크게 상쇄되지 않고 작용한다.",
+        "불평형형 트림에서는 차압에 의한 순압력력이 플러그에 작용하며 그 힘이 크게 상쇄되지 않는다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -93,13 +93,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Unbalanced trim에서는 differential pressure의 net effect가 plug에 크게 상쇄되지 않고 작용한다.",
+      "claim": "불평형형 트림에서는 차압에 의한 순압력력이 플러그에 작용하며 그 힘이 크게 상쇄되지 않는다.",
       "description": "unbalanced_trim_direct_pressure_loading 계약을 평가한다."
     },
     {
       "id": "effective_unbalanced_area",
       "anchor_id": "effective_unbalanced_area",
-      "statement": "Effective unbalanced area는 pressure field가 net axial force를 만드는 equivalent projected area이다.",
+      "statement": "유효 불평형면적은 압력분포에 의해 순축방향력이 발생하는 관계를 나타낸 등가 투영면적이다.",
       "importance": "core",
       "keywords": [
         "effective unbalanced area",
@@ -115,7 +115,7 @@
         "등가 투영면적"
       ],
       "accepted_explanations": [
-        "Effective unbalanced area는 pressure field가 net axial force를 만드는 equivalent projected area이다.",
+        "유효 불평형면적은 압력분포에 의해 순축방향력이 발생하는 관계를 나타낸 등가 투영면적이다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -123,13 +123,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Effective unbalanced area는 pressure field가 net axial force를 만드는 equivalent projected area이다.",
+      "claim": "유효 불평형면적은 압력분포에 의해 순축방향력이 발생하는 관계를 나타낸 등가 투영면적이다.",
       "description": "effective_unbalanced_area 계약을 평가한다."
     },
     {
       "id": "nominal_seat_area_boundary",
       "anchor_id": "nominal_seat_area_boundary",
-      "statement": "Effective unbalanced area를 nominal seat area와 항상 동일하게 취급하지 않는다.",
+      "statement": "유효 불평형면적을 공칭 시트 면적과 항상 동일하게 취급하지 않는다.",
       "importance": "core",
       "keywords": [
         "nominal seat area boundary",
@@ -145,7 +145,7 @@
         "시트 보어"
       ],
       "accepted_explanations": [
-        "Effective unbalanced area를 nominal seat area와 항상 동일하게 취급하지 않는다.",
+        "유효 불평형면적을 공칭 시트 면적과 항상 동일하게 취급하지 않는다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -153,13 +153,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Effective unbalanced area를 nominal seat area와 항상 동일하게 취급하지 않는다.",
+      "claim": "유효 불평형면적을 공칭 시트 면적과 항상 동일하게 취급하지 않는다.",
       "description": "nominal_seat_area_boundary 계약을 평가한다."
     },
     {
       "id": "unbalanced_force_equation",
       "anchor_id": "unbalanced_force_equation",
-      "statement": "Unbalanced pressure-force magnitude의 기본 구조는 Fu=ΔP·Au이다.",
+      "statement": "불평형 압력력의 크기는 기본적으로 Fu=ΔP·Au의 형태로 나타낸다.",
       "importance": "core",
       "keywords": [
         "unbalanced force equation",
@@ -175,7 +175,7 @@
         "유효면적"
       ],
       "accepted_explanations": [
-        "Unbalanced pressure-force magnitude의 기본 구조는 Fu=ΔP·Au이다.",
+        "불평형 압력력의 크기는 기본적으로 Fu=ΔP·Au의 형태로 나타낸다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -183,13 +183,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Unbalanced pressure-force magnitude의 기본 구조는 Fu=ΔP·Au이다.",
+      "claim": "불평형 압력력의 크기는 기본적으로 Fu=ΔP·Au의 형태로 나타낸다.",
       "description": "unbalanced_force_equation 계약을 평가한다."
     },
     {
       "id": "force_direction_sign_convention",
       "anchor_id": "force_direction_sign_convention",
-      "statement": "Pressure force direction은 positive stem axis와 actual pressure geometry로 정의한다.",
+      "statement": "압력력의 방향은 스템축의 양의 방향과 실제 압력 작용면의 기하학적 구조에 따라 정의한다.",
       "importance": "core",
       "keywords": [
         "force direction sign convention",
@@ -205,7 +205,7 @@
         "실제 압력 형상"
       ],
       "accepted_explanations": [
-        "Pressure force direction은 positive stem axis와 actual pressure geometry로 정의한다.",
+        "압력력의 방향은 스템축의 양의 방향과 실제 압력 작용면의 기하학적 구조에 따라 정의한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -213,13 +213,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Pressure force direction은 positive stem axis와 actual pressure geometry로 정의한다.",
+      "claim": "압력력의 방향은 스템축의 양의 방향과 실제 압력 작용면의 기하학적 구조에 따라 정의한다.",
       "description": "force_direction_sign_convention 계약을 평가한다."
     },
     {
       "id": "balanced_trim_pressure_communication",
       "anchor_id": "balanced_trim_pressure_communication",
-      "statement": "Balanced trim은 plug 양측 또는 balance chamber 사이에 pressure communication path를 제공한다.",
+      "statement": "평형형 트림은 플러그 양측 또는 평형실 사이에 압력 전달경로를 형성한다.",
       "importance": "core",
       "keywords": [
         "balanced trim",
@@ -235,7 +235,7 @@
         "밸런스 챔버"
       ],
       "accepted_explanations": [
-        "Balanced trim은 plug 양측 또는 balance chamber 사이에 pressure communication path를 제공한다.",
+        "평형형 트림은 플러그 양측 또는 평형실 사이에 압력 전달경로를 형성한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -243,13 +243,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Balanced trim은 plug 양측 또는 balance chamber 사이에 pressure communication path를 제공한다.",
+      "claim": "평형형 트림은 플러그 양측 또는 평형실 사이에 압력 전달경로를 형성한다.",
       "description": "balanced_trim_pressure_communication 계약을 평가한다."
     },
     {
       "id": "balance_hole_passage_function",
       "anchor_id": "balance_hole_passage_function",
-      "statement": "Balance hole·passage는 pressure를 전달하여 net pressure force를 줄이는 기능을 수행한다.",
+      "statement": "평형공 또는 평형 통로는 압력을 전달하여 순압력력을 줄인다.",
       "importance": "core",
       "keywords": [
         "balance hole",
@@ -265,7 +265,7 @@
         "합력 저감"
       ],
       "accepted_explanations": [
-        "Balance hole·passage는 pressure를 전달하여 net pressure force를 줄이는 기능을 수행한다.",
+        "평형공 또는 평형 통로는 압력을 전달하여 순압력력을 줄인다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -273,13 +273,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Balance hole·passage는 pressure를 전달하여 net pressure force를 줄이는 기능을 수행한다.",
+      "claim": "평형공 또는 평형 통로는 압력을 전달하여 순압력력을 줄인다.",
       "description": "balance_hole_passage_function 계약을 평가한다."
     },
     {
       "id": "balanced_trim_residual_force",
       "anchor_id": "balanced_trim_residual_force",
-      "statement": "Balanced trim에도 residual effective area와 residual pressure force가 남을 수 있다.",
+      "statement": "평형형 트림에도 잔류 유효면적과 잔류 압력력이 존재할 수 있다.",
       "importance": "core",
       "keywords": [
         "balanced residual force",
@@ -295,7 +295,7 @@
         "실제 평형"
       ],
       "accepted_explanations": [
-        "Balanced trim에도 residual effective area와 residual pressure force가 남을 수 있다.",
+        "평형형 트림에도 잔류 유효면적과 잔류 압력력이 존재할 수 있다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -303,13 +303,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Balanced trim에도 residual effective area와 residual pressure force가 남을 수 있다.",
+      "claim": "평형형 트림에도 잔류 유효면적과 잔류 압력력이 존재할 수 있다.",
       "description": "balanced_trim_residual_force 계약을 평가한다."
     },
     {
       "id": "residual_effective_area",
       "anchor_id": "residual_effective_area",
-      "statement": "Residual force의 기본 구조는 Fr=ΔP·Ar이며 Ar은 manufacturer geometry에 의존한다.",
+      "statement": "잔류 압력력의 기본 관계는 Fr=ΔP·Ar이며 잔류 유효면적 Ar은 제조사별 구조에 따라 달라진다.",
       "importance": "core",
       "keywords": [
         "residual effective area",
@@ -325,7 +325,7 @@
         "잔류력"
       ],
       "accepted_explanations": [
-        "Residual force의 기본 구조는 Fr=ΔP·Ar이며 Ar은 manufacturer geometry에 의존한다.",
+        "잔류 압력력의 기본 관계는 Fr=ΔP·Ar이며 잔류 유효면적 Ar은 제조사별 구조에 따라 달라진다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -333,13 +333,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Residual force의 기본 구조는 Fr=ΔP·Ar이며 Ar은 manufacturer geometry에 의존한다.",
+      "claim": "잔류 압력력의 기본 관계는 Fr=ΔP·Ar이며 잔류 유효면적 Ar은 제조사별 구조에 따라 달라진다.",
       "description": "residual_effective_area 계약을 평가한다."
     },
     {
       "id": "ideal_full_balance_boundary",
       "anchor_id": "ideal_full_balance_boundary",
-      "statement": "Ar=0과 Fr=0은 ideal full-balance model이며 universal actual condition이 아니다.",
+      "statement": "Ar=0이고 Fr=0인 조건은 이상적인 완전 평형 모델이며 모든 실제 밸브에 성립하는 조건은 아니다.",
       "importance": "core",
       "keywords": [
         "ideal full balance",
@@ -355,7 +355,7 @@
         "실제 조건 아님"
       ],
       "accepted_explanations": [
-        "Ar=0과 Fr=0은 ideal full-balance model이며 universal actual condition이 아니다.",
+        "Ar=0이고 Fr=0인 조건은 이상적인 완전 평형 모델이며 모든 실제 밸브에 성립하는 조건은 아니다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -363,13 +363,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Ar=0과 Fr=0은 ideal full-balance model이며 universal actual condition이 아니다.",
+      "claim": "Ar=0이고 Fr=0인 조건은 이상적인 완전 평형 모델이며 모든 실제 밸브에 성립하는 조건은 아니다.",
       "description": "ideal_full_balance_boundary 계약을 평가한다."
     },
     {
       "id": "force_reduction_ratio_conditional",
       "anchor_id": "force_reduction_ratio_conditional",
-      "statement": "동일 ΔP와 static basis에서 |Fr|/|Fu|=Ar/Au를 조건부로 사용할 수 있다.",
+      "statement": "같은 차압과 정적 힘 해석조건에서는 |Fr|/|Fu|=Ar/Au의 관계를 조건부로 적용할 수 있다.",
       "importance": "core",
       "keywords": [
         "force reduction ratio",
@@ -385,7 +385,7 @@
         "정적 조건"
       ],
       "accepted_explanations": [
-        "동일 ΔP와 static basis에서 |Fr|/|Fu|=Ar/Au를 조건부로 사용할 수 있다.",
+        "같은 차압과 정적 힘 해석조건에서는 |Fr|/|Fu|=Ar/Au의 관계를 조건부로 적용할 수 있다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -393,13 +393,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "동일 ΔP와 static basis에서 |Fr|/|Fu|=Ar/Au를 조건부로 사용할 수 있다.",
+      "claim": "같은 차압과 정적 힘 해석조건에서는 |Fr|/|Fu|=Ar/Au의 관계를 조건부로 적용할 수 있다.",
       "description": "force_reduction_ratio_conditional 계약을 평가한다."
     },
     {
       "id": "cage_guided_balanced_plug_structure",
       "anchor_id": "cage_guided_balanced_plug_structure",
-      "statement": "Cage-guided balanced plug는 guiding, pressure chamber, seal support와 flow-area 기능을 결합할 수 있다.",
+      "statement": "케이지 가이드형 평형 플러그는 안내, 압력실, 실 지지 및 유로면적 조절 기능을 결합할 수 있다.",
       "importance": "core",
       "keywords": [
         "cage guided balanced plug",
@@ -415,7 +415,7 @@
         "씰 지지"
       ],
       "accepted_explanations": [
-        "Cage-guided balanced plug는 guiding, pressure chamber, seal support와 flow-area 기능을 결합할 수 있다.",
+        "케이지 가이드형 평형 플러그는 안내, 압력실, 실 지지 및 유로면적 조절 기능을 결합할 수 있다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -423,13 +423,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Cage-guided balanced plug는 guiding, pressure chamber, seal support와 flow-area 기능을 결합할 수 있다.",
+      "claim": "케이지 가이드형 평형 플러그는 안내, 압력실, 실 지지 및 유로면적 조절 기능을 결합할 수 있다.",
       "description": "cage_guided_balanced_plug_structure 계약을 평가한다."
     },
     {
       "id": "balance_seal_function",
       "anchor_id": "balance_seal_function",
-      "statement": "Balance seal은 balance chamber의 pressure boundary를 형성하며 seat seal과 구분된다.",
+      "statement": "평형 실(balance seal)은 평형실의 압력경계를 형성하며 시트 밀봉부와 구분된다.",
       "importance": "core",
       "keywords": [
         "balance seal function",
@@ -445,7 +445,7 @@
         "씰 링"
       ],
       "accepted_explanations": [
-        "Balance seal은 balance chamber의 pressure boundary를 형성하며 seat seal과 구분된다.",
+        "평형 실(balance seal)은 평형실의 압력경계를 형성하며 시트 밀봉부와 구분된다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -453,13 +453,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Balance seal은 balance chamber의 pressure boundary를 형성하며 seat seal과 구분된다.",
+      "claim": "평형 실(balance seal)은 평형실의 압력경계를 형성하며 시트 밀봉부와 구분된다.",
       "description": "balance_seal_function 계약을 평가한다."
     },
     {
       "id": "balance_seal_loading",
       "anchor_id": "balance_seal_loading",
-      "statement": "Balance seal loading은 differential pressure, preload, geometry, temperature와 wear에 의존한다.",
+      "statement": "평형 실의 하중은 차압, 초기 예압, 형상, 온도 및 마모에 따라 달라진다.",
       "importance": "core",
       "keywords": [
         "balance seal loading",
@@ -476,7 +476,7 @@
         "마모"
       ],
       "accepted_explanations": [
-        "Balance seal loading은 differential pressure, preload, geometry, temperature와 wear에 의존한다.",
+        "평형 실의 하중은 차압, 초기 예압, 형상, 온도 및 마모에 따라 달라진다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -484,13 +484,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Balance seal loading은 differential pressure, preload, geometry, temperature와 wear에 의존한다.",
+      "claim": "평형 실의 하중은 차압, 초기 예압, 형상, 온도 및 마모에 따라 달라진다.",
       "description": "balance_seal_loading 계약을 평가한다."
     },
     {
       "id": "balance_seal_friction",
       "anchor_id": "balance_seal_friction",
-      "statement": "Balance-seal friction은 plug motion을 반대하고 actuator-force input에 포함된다.",
+      "statement": "평형 실의 마찰력은 플러그의 움직임을 방해하므로 구동기 힘 산정에 반영한다.",
       "importance": "core",
       "keywords": [
         "balance seal friction",
@@ -506,7 +506,7 @@
         "씰 저항"
       ],
       "accepted_explanations": [
-        "Balance-seal friction은 plug motion을 반대하고 actuator-force input에 포함된다.",
+        "평형 실의 마찰력은 플러그의 움직임을 방해하므로 구동기 힘 산정에 반영한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -514,13 +514,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Balance-seal friction은 plug motion을 반대하고 actuator-force input에 포함된다.",
+      "claim": "평형 실의 마찰력은 플러그의 움직임을 방해하므로 구동기 힘 산정에 반영한다.",
       "description": "balance_seal_friction 계약을 평가한다."
     },
     {
       "id": "breakaway_running_friction_boundary",
       "anchor_id": "breakaway_running_friction_boundary",
-      "statement": "Breakaway friction과 running friction을 구분하고 고정 ratio로 일반화하지 않는다.",
+      "statement": "기동 마찰력과 운동 마찰력을 구분하며 두 힘의 비율을 단일 고정값으로 일반화하지 않는다.",
       "importance": "core",
       "keywords": [
         "breakaway friction",
@@ -536,7 +536,7 @@
         "고정비 금지"
       ],
       "accepted_explanations": [
-        "Breakaway friction과 running friction을 구분하고 고정 ratio로 일반화하지 않는다.",
+        "기동 마찰력과 운동 마찰력을 구분하며 두 힘의 비율을 단일 고정값으로 일반화하지 않는다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -544,13 +544,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Breakaway friction과 running friction을 구분하고 고정 ratio로 일반화하지 않는다.",
+      "claim": "기동 마찰력과 운동 마찰력을 구분하며 두 힘의 비율을 단일 고정값으로 일반화하지 않는다.",
       "description": "breakaway_running_friction_boundary 계약을 평가한다."
     },
     {
       "id": "balance_seal_leakage_path",
       "anchor_id": "balance_seal_leakage_path",
-      "statement": "Balance-seal leakage는 pressure chamber 사이의 internal leakage path이다.",
+      "statement": "평형 실의 누설은 압력실 사이의 내부 누설경로를 형성한다.",
       "importance": "core",
       "keywords": [
         "balance seal leakage",
@@ -566,7 +566,7 @@
         "내부 순환"
       ],
       "accepted_explanations": [
-        "Balance-seal leakage는 pressure chamber 사이의 internal leakage path이다.",
+        "평형 실의 누설은 압력실 사이의 내부 누설경로를 형성한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -574,13 +574,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Balance-seal leakage는 pressure chamber 사이의 internal leakage path이다.",
+      "claim": "평형 실의 누설은 압력실 사이의 내부 누설경로를 형성한다.",
       "description": "balance_seal_leakage_path 계약을 평가한다."
     },
     {
       "id": "seat_leakage_path_boundary",
       "anchor_id": "seat_leakage_path_boundary",
-      "statement": "Seat leakage는 closed seat boundary leakage이며 balance-seal leakage와 다른 rating basis를 갖는다.",
+      "statement": "시트 누설은 닫힌 시트의 경계를 통한 누설이며 평형 실 누설과는 다른 평가 기준을 갖는다.",
       "importance": "core",
       "keywords": [
         "seat leakage path",
@@ -596,7 +596,7 @@
         "차단 등급"
       ],
       "accepted_explanations": [
-        "Seat leakage는 closed seat boundary leakage이며 balance-seal leakage와 다른 rating basis를 갖는다.",
+        "시트 누설은 닫힌 시트의 경계를 통한 누설이며 평형 실 누설과는 다른 평가 기준을 갖는다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -604,13 +604,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Seat leakage는 closed seat boundary leakage이며 balance-seal leakage와 다른 rating basis를 갖는다.",
+      "claim": "시트 누설은 닫힌 시트의 경계를 통한 누설이며 평형 실 누설과는 다른 평가 기준을 갖는다.",
       "description": "seat_leakage_path_boundary 계약을 평가한다."
     },
     {
       "id": "pressure_equalization_transient",
       "anchor_id": "pressure_equalization_transient",
-      "statement": "Rapid stroke와 pressure transient에서는 balance chamber가 즉시 steady pressure에 도달하지 않을 수 있다.",
+      "statement": "급속한 밸브 행정과 압력 과도상태에서는 평형실이 정상상태 압력에 즉시 도달하지 않을 수 있다.",
       "importance": "core",
       "keywords": [
         "pressure equalization transient",
@@ -626,7 +626,7 @@
         "통로 전도도"
       ],
       "accepted_explanations": [
-        "Rapid stroke와 pressure transient에서는 balance chamber가 즉시 steady pressure에 도달하지 않을 수 있다.",
+        "급속한 밸브 행정과 압력 과도상태에서는 평형실이 정상상태 압력에 즉시 도달하지 않을 수 있다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -634,13 +634,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Rapid stroke와 pressure transient에서는 balance chamber가 즉시 steady pressure에 도달하지 않을 수 있다.",
+      "claim": "급속한 밸브 행정과 압력 과도상태에서는 평형실이 정상상태 압력에 즉시 도달하지 않을 수 있다.",
       "description": "pressure_equalization_transient 계약을 평가한다."
     },
     {
       "id": "passage_plugging_dynamic_imbalance",
       "anchor_id": "passage_plugging_dynamic_imbalance",
-      "statement": "Balance passage plugging은 pressure communication을 저해하여 residual force와 dynamic behavior를 변화시킬 수 있다.",
+      "statement": "평형 통로가 막히면 압력 전달이 저해되어 잔류 유체력과 밸브 동특성이 변할 수 있다.",
       "importance": "core",
       "keywords": [
         "balance passage plugging",
@@ -656,7 +656,7 @@
         "동적 불평형"
       ],
       "accepted_explanations": [
-        "Balance passage plugging은 pressure communication을 저해하여 residual force와 dynamic behavior를 변화시킬 수 있다.",
+        "평형 통로가 막히면 압력 전달이 저해되어 잔류 유체력과 밸브 동특성이 변할 수 있다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -664,13 +664,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Balance passage plugging은 pressure communication을 저해하여 residual force와 dynamic behavior를 변화시킬 수 있다.",
+      "claim": "평형 통로가 막히면 압력 전달이 저해되어 잔류 유체력과 밸브 동특성이 변할 수 있다.",
       "description": "passage_plugging_dynamic_imbalance 계약을 평가한다."
     },
     {
       "id": "flow_direction_geometry_dependency",
       "anchor_id": "flow_direction_geometry_dependency",
-      "statement": "Flow-to-open·flow-to-close의 force direction은 actual plug, seat, chamber와 pressure geometry로 확인한다.",
+      "statement": "유동에 의한 개방·폐쇄 방향의 힘은 실제 플러그, 시트, 평형실 및 압력 작용면의 구조를 확인하여 판단한다.",
       "importance": "core",
       "keywords": [
         "flow to open flow to close",
@@ -686,7 +686,7 @@
         "힘 방향"
       ],
       "accepted_explanations": [
-        "Flow-to-open·flow-to-close의 force direction은 actual plug, seat, chamber와 pressure geometry로 확인한다.",
+        "유동에 의한 개방·폐쇄 방향의 힘은 실제 플러그, 시트, 평형실 및 압력 작용면의 구조를 확인하여 판단한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -694,13 +694,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Flow-to-open·flow-to-close의 force direction은 actual plug, seat, chamber와 pressure geometry로 확인한다.",
+      "claim": "유동에 의한 개방·폐쇄 방향의 힘은 실제 플러그, 시트, 평형실 및 압력 작용면의 구조를 확인하여 판단한다.",
       "description": "flow_direction_geometry_dependency 계약을 평가한다."
     },
     {
       "id": "seat_load_shutoff_margin_boundary",
       "anchor_id": "seat_load_shutoff_margin_boundary",
-      "statement": "Seat load, residual pressure force, friction, spring force와 design margin을 별도 actuator inputs로 구분한다.",
+      "statement": "시트 하중, 잔류 압력력, 마찰력, 스프링력 및 설계 여유를 구동기 선정의 별도 입력으로 구분한다.",
       "importance": "core",
       "keywords": [
         "seat load",
@@ -717,7 +717,7 @@
         "입력 분리"
       ],
       "accepted_explanations": [
-        "Seat load, residual pressure force, friction, spring force와 design margin을 별도 actuator inputs로 구분한다.",
+        "시트 하중, 잔류 압력력, 마찰력, 스프링력 및 설계 여유를 구동기 선정의 별도 입력으로 구분한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -725,7 +725,7 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Seat load, residual pressure force, friction, spring force와 design margin을 별도 actuator inputs로 구분한다.",
+      "claim": "시트 하중, 잔류 압력력, 마찰력, 스프링력 및 설계 여유를 구동기 선정의 별도 입력으로 구분한다.",
       "description": "seat_load_shutoff_margin_boundary 계약을 평가한다."
     },
     {
@@ -912,7 +912,7 @@
     {
       "id": "clean_high_dp_large_size_application",
       "anchor_id": "clean_high_dp_large_size_application",
-      "statement": "Clean high-ΔP 또는 large-size service에서 balanced trim의 thrust-reduction 이점을 조건부로 평가한다.",
+      "statement": "청정 유체의 높은 차압 조건이나 대형 밸브 적용에서는 평형형 트림을 통한 추력 저감의 이점을 운전조건에 맞추어 평가한다.",
       "importance": "core",
       "keywords": [
         "clean high differential pressure",
@@ -928,7 +928,7 @@
         "추력 저감"
       ],
       "accepted_explanations": [
-        "Clean high-ΔP 또는 large-size service에서 balanced trim의 thrust-reduction 이점을 조건부로 평가한다.",
+        "청정 유체의 높은 차압 조건이나 대형 밸브 적용에서는 평형형 트림을 통한 추력 저감의 이점을 운전조건에 맞추어 평가한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -936,7 +936,7 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Clean high-ΔP 또는 large-size service에서 balanced trim의 thrust-reduction 이점을 조건부로 평가한다.",
+      "claim": "청정 유체의 높은 차압 조건이나 대형 밸브 적용에서는 평형형 트림을 통한 추력 저감의 이점을 운전조건에 맞추어 평가한다.",
       "description": "clean_high_dp_large_size_application 계약을 평가한다."
     },
     {
@@ -974,7 +974,7 @@
     {
       "id": "high_temperature_cryogenic_seal_limit",
       "anchor_id": "high_temperature_cryogenic_seal_limit",
-      "statement": "High-temperature와 cryogenic service에서는 seal material, clearance, friction과 leakage limit를 확인한다.",
+      "statement": "고온 및 극저온 조건에서는 밀봉재질, 간극, 마찰 및 누설 한계를 확인한다.",
       "importance": "core",
       "keywords": [
         "high temperature cryogenic",
@@ -991,7 +991,7 @@
         "누설"
       ],
       "accepted_explanations": [
-        "High-temperature와 cryogenic service에서는 seal material, clearance, friction과 leakage limit를 확인한다.",
+        "고온 및 극저온 조건에서는 밀봉재질, 간극, 마찰 및 누설 한계를 확인한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -999,13 +999,13 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "High-temperature와 cryogenic service에서는 seal material, clearance, friction과 leakage limit를 확인한다.",
+      "claim": "고온 및 극저온 조건에서는 밀봉재질, 간극, 마찰 및 누설 한계를 확인한다.",
       "description": "high_temperature_cryogenic_seal_limit 계약을 평가한다."
     },
     {
       "id": "fluid_compatibility_seal_degradation",
       "anchor_id": "fluid_compatibility_seal_degradation",
-      "statement": "탄성체 seal의 재료 적합성과 service 조건을 평가할 때 유체에 의한 팽윤·수축 및 물성 변화, 온도·압력·clearance에 따른 압출 위험, 가스 투과·감압 손상과 동적 마찰 마모를 실제 재료·구조에 해당하는 항목으로 확인한다. 이 고장 양상이 모든 seal 재료와 구조에 공통으로 적용된다고 일반화하지 않는다.",
+      "statement": "탄성체 실의 재료 적합성과 운전조건은 유체에 의한 팽윤·수축 및 물성 변화, 온도·압력·간극에 따른 압출 위험, 가스 투과·감압 손상 및 동적 마찰 마모 중 해당 재료와 구조에 관련된 항목으로 평가한다. 모든 밀봉재료와 구조에 같은 고장 양상이 나타난다고 일반화하지 않는다.",
       "importance": "important",
       "keywords": [
         "elastomer seal compatibility",
@@ -1031,7 +1031,7 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "탄성체 seal의 재료 적합성과 service 조건을 평가할 때 유체에 의한 팽윤·수축 및 물성 변화, 온도·압력·clearance에 따른 압출 위험, 가스 투과·감압 손상과 동적 마찰 마모를 실제 재료·구조에 해당하는 항목으로 확인한다. 이 고장 양상이 모든 seal 재료와 구조에 공통으로 적용된다고 일반화하지 않는다.",
+      "claim": "탄성체 실의 재료 적합성과 운전조건은 유체에 의한 팽윤·수축 및 물성 변화, 온도·압력·간극에 따른 압출 위험, 가스 투과·감압 손상 및 동적 마찰 마모 중 해당 재료와 구조에 관련된 항목으로 평가한다. 모든 밀봉재료와 구조에 같은 고장 양상이 나타난다고 일반화하지 않는다.",
       "description": "fluid_compatibility_seal_degradation 계약을 평가한다."
     },
     {
@@ -1069,7 +1069,7 @@
     {
       "id": "vendor_cutaway_force_table_crosscheck",
       "anchor_id": "vendor_cutaway_force_table_crosscheck",
-      "statement": "Vendor cutaway, effective-area·force table, seal limit와 maintenance data를 교차 검증한다.",
+      "statement": "제조사의 단면도, 유효면적·힘 자료, 밀봉 한계 및 정비자료를 교차 검증한다.",
       "importance": "core",
       "keywords": [
         "vendor cutaway",
@@ -1086,7 +1086,7 @@
         "교차검증"
       ],
       "accepted_explanations": [
-        "Vendor cutaway, effective-area·force table, seal limit와 maintenance data를 교차 검증한다.",
+        "제조사의 단면도, 유효면적·힘 자료, 밀봉 한계 및 정비자료를 교차 검증한다.",
         "Structure→pressure path→effective area→force→seal→application→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -1094,7 +1094,7 @@
       ],
       "grading_notes": "Pressure boundary, Fu·Fr, Au·Ar, seal friction·leakage와 service limitation을 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/balanced_trim_unbalanced_trim_structure_sealing_applications.md; Control Valve Handbook trim, cage-guided plug, pressure-balanced construction and actuator-force sections; Control Valve Primer balanced and unbalanced trim sections; Topic 1 force sizing, Topic 3 friction dynamics, Topic 4 body/trim structure and Topic 9 low-noise source packs; gemini_script/20260804_topic10_balanced_unbalanced_trim_requirements.md.",
-      "claim": "Vendor cutaway, effective-area·force table, seal limit와 maintenance data를 교차 검증한다.",
+      "claim": "제조사의 단면도, 유효면적·힘 자료, 밀봉 한계 및 정비자료를 교차 검증한다.",
       "description": "vendor_cutaway_force_table_crosscheck 계약을 평가한다."
     }
   ],
@@ -1420,40 +1420,40 @@
   "topic_label": "Balanced·Unbalanced Trim 구조·밀봉·적용",
   "core_facts": [
     "Balanced·unbalanced trim 평가는 structure, pressure path, effective area, residual force, sealing과 application을 통합한다.",
-    "Body, plug, cage, seat, stem, balance chamber와 seal의 pressure boundary를 구분한다.",
-    "Unbalanced trim에서는 differential pressure의 net effect가 plug에 크게 상쇄되지 않고 작용한다.",
-    "Effective unbalanced area는 pressure field가 net axial force를 만드는 equivalent projected area이다.",
-    "Effective unbalanced area를 nominal seat area와 항상 동일하게 취급하지 않는다.",
-    "Unbalanced pressure-force magnitude의 기본 구조는 Fu=ΔP·Au이다.",
-    "Pressure force direction은 positive stem axis와 actual pressure geometry로 정의한다.",
-    "Balanced trim은 plug 양측 또는 balance chamber 사이에 pressure communication path를 제공한다.",
-    "Balance hole·passage는 pressure를 전달하여 net pressure force를 줄이는 기능을 수행한다.",
-    "Balanced trim에도 residual effective area와 residual pressure force가 남을 수 있다.",
-    "Residual force의 기본 구조는 Fr=ΔP·Ar이며 Ar은 manufacturer geometry에 의존한다.",
-    "Ar=0과 Fr=0은 ideal full-balance model이며 universal actual condition이 아니다.",
-    "동일 ΔP와 static basis에서 |Fr|/|Fu|=Ar/Au를 조건부로 사용할 수 있다.",
-    "Cage-guided balanced plug는 guiding, pressure chamber, seal support와 flow-area 기능을 결합할 수 있다.",
-    "Balance seal은 balance chamber의 pressure boundary를 형성하며 seat seal과 구분된다.",
-    "Balance seal loading은 differential pressure, preload, geometry, temperature와 wear에 의존한다.",
-    "Balance-seal friction은 plug motion을 반대하고 actuator-force input에 포함된다.",
-    "Breakaway friction과 running friction을 구분하고 고정 ratio로 일반화하지 않는다.",
-    "Balance-seal leakage는 pressure chamber 사이의 internal leakage path이다.",
-    "Seat leakage는 closed seat boundary leakage이며 balance-seal leakage와 다른 rating basis를 갖는다.",
-    "Rapid stroke와 pressure transient에서는 balance chamber가 즉시 steady pressure에 도달하지 않을 수 있다.",
-    "Balance passage plugging은 pressure communication을 저해하여 residual force와 dynamic behavior를 변화시킬 수 있다.",
-    "Flow-to-open·flow-to-close의 force direction은 actual plug, seat, chamber와 pressure geometry로 확인한다.",
-    "Seat load, residual pressure force, friction, spring force와 design margin을 별도 actuator inputs로 구분한다.",
+    "밸브 몸체, 플러그, 케이지, 시트, 스템, 평형실 및 실의 압력경계를 구분한다.",
+    "불평형형 트림에서는 차압에 의한 순압력력이 플러그에 작용하며 그 힘이 크게 상쇄되지 않는다.",
+    "유효 불평형면적은 압력분포에 의해 순축방향력이 발생하는 관계를 나타낸 등가 투영면적이다.",
+    "유효 불평형면적을 공칭 시트 면적과 항상 동일하게 취급하지 않는다.",
+    "불평형 압력력의 크기는 기본적으로 Fu=ΔP·Au의 형태로 나타낸다.",
+    "압력력의 방향은 스템축의 양의 방향과 실제 압력 작용면의 기하학적 구조에 따라 정의한다.",
+    "평형형 트림은 플러그 양측 또는 평형실 사이에 압력 전달경로를 형성한다.",
+    "평형공 또는 평형 통로는 압력을 전달하여 순압력력을 줄인다.",
+    "평형형 트림에도 잔류 유효면적과 잔류 압력력이 존재할 수 있다.",
+    "잔류 압력력의 기본 관계는 Fr=ΔP·Ar이며 잔류 유효면적 Ar은 제조사별 구조에 따라 달라진다.",
+    "Ar=0이고 Fr=0인 조건은 이상적인 완전 평형 모델이며 모든 실제 밸브에 성립하는 조건은 아니다.",
+    "같은 차압과 정적 힘 해석조건에서는 |Fr|/|Fu|=Ar/Au의 관계를 조건부로 적용할 수 있다.",
+    "케이지 가이드형 평형 플러그는 안내, 압력실, 실 지지 및 유로면적 조절 기능을 결합할 수 있다.",
+    "평형 실(balance seal)은 평형실의 압력경계를 형성하며 시트 밀봉부와 구분된다.",
+    "평형 실의 하중은 차압, 초기 예압, 형상, 온도 및 마모에 따라 달라진다.",
+    "평형 실의 마찰력은 플러그의 움직임을 방해하므로 구동기 힘 산정에 반영한다.",
+    "기동 마찰력과 운동 마찰력을 구분하며 두 힘의 비율을 단일 고정값으로 일반화하지 않는다.",
+    "평형 실의 누설은 압력실 사이의 내부 누설경로를 형성한다.",
+    "시트 누설은 닫힌 시트의 경계를 통한 누설이며 평형 실 누설과는 다른 평가 기준을 갖는다.",
+    "급속한 밸브 행정과 압력 과도상태에서는 평형실이 정상상태 압력에 즉시 도달하지 않을 수 있다.",
+    "평형 통로가 막히면 압력 전달이 저해되어 잔류 유체력과 밸브 동특성이 변할 수 있다.",
+    "유동에 의한 개방·폐쇄 방향의 힘은 실제 플러그, 시트, 평형실 및 압력 작용면의 구조를 확인하여 판단한다.",
+    "시트 하중, 잔류 압력력, 마찰력, 스프링력 및 설계 여유를 구동기 선정의 별도 입력으로 구분한다.",
     "Quantitative actuator thrust와 fail-safe spring sizing은 Topic 1로 hand-off한다.",
     "Sliding-stem valve에서는 packing friction이 주요 마찰원이며 deadband의 원인이 될 수 있다. Deadband와 hysteresis는 기계적 응답 특성이고, stiction을 모든 지연·진동의 단일 원인으로 단정하지 않는다. 상세한 밸브 동특성 진단은 Topic 3에서 다룬다.",
     "General body, cage, guide와 actuator-type selection은 Topic 4가 소유한다.",
     "Balanced trim은 정적 유체 불평형력을 줄이는 기능이고, multi-stage 저소음 trim은 압력강하와 유동을 단계적으로 관리해 소음을 줄이는 별도 기능이다. 두 기능은 상호 배타적이지 않으며 한 밸브에 함께 적용될 수 있다. 상세 소음 설계는 Topic 9에서 다룬다.",
     "Seat leakage class, packing과 fugitive emissions 상세는 Topic 13으로 hand-off한다.",
     "Hardfacing, erosion-resistant material과 severe-service construction은 Topic 14로 hand-off한다.",
-    "Clean high-ΔP 또는 large-size service에서 balanced trim의 thrust-reduction 이점을 조건부로 평가한다.",
+    "청정 유체의 높은 차압 조건이나 대형 밸브 적용에서는 평형형 트림을 통한 추력 저감의 이점을 운전조건에 맞추어 평가한다.",
     "Dirty·slurry·particulate service에서는 passage plugging, seal wear와 maintainability를 검토한다.",
-    "High-temperature와 cryogenic service에서는 seal material, clearance, friction과 leakage limit를 확인한다.",
+    "고온 및 극저온 조건에서는 밀봉재질, 간극, 마찰 및 누설 한계를 확인한다.",
     "Seal swelling, hardening, extrusion, permeation과 wear를 fluid·temperature·pressure 조건으로 평가한다.",
     "Minimum·normal·maximum 및 startup·shutdown case별 pressure path, force와 seal loading을 검토한다.",
-    "Vendor cutaway, effective-area·force table, seal limit와 maintenance data를 교차 검증한다."
+    "제조사의 단면도, 유효면적·힘 자료, 밀봉 한계 및 정비자료를 교차 검증한다."
   ]
 }
