@@ -6,8 +6,8 @@ Baseline: `a4dccee12f185254bb9286c73a1f88c38d69daa2` (main). This branch is non-
 | --- | --- | --- |
 | 0 | Branch and plan | None for scope setup |
 | 1 | Mechanical screening: 89 topics / 2,096 unique topic+anchor identities; 1,214 flagged, 882 unflagged. All 457 historic candidate IDs located; 234 identical source blobs, 223 changed blobs. | Independent review of prose and current source text; changed blob does not prove changed statement. |
-| 2 | First pass covers all 89 topics / 2,096 anchors. Individual proposals cover 1,532 anchors in 71 topics (73.09% of anchors). | Remaining 564 anchors in 18 topics require individual review; verify equivalence, context, terminology and source mirrors before canonical application. |
-| 3 | Individual batches: 1,253 STYLE_ONLY, 62 SPLIT_PROPOSAL, 72 TECHNICAL_REVIEW, 3 DUPLICATE_CANDIDATE, 80 RELATION_REVIEW and 62 KEEP. | Evidence and scoring-group review, remaining topics and original fact IDs. |
+| 2 | First pass covers all 89 topics / 2,096 anchors. Individual proposals cover 1,558 anchors in 72 topics (74.33% of anchors). | Remaining 538 anchors in 17 topics require individual review; verify equivalence, context, terminology and source mirrors before canonical application. |
+| 3 | Individual batches: 1,276 STYLE_ONLY, 63 SPLIT_PROPOSAL, 73 TECHNICAL_REVIEW, 3 DUPLICATE_CANDIDATE, 81 RELATION_REVIEW and 62 KEEP. | Evidence and scoring-group review, remaining topics and original fact IDs. |
 | 4 | All 180 concept definitions/types and 38 predicate definitions/direction proposals; 15 concept alias and 11 predicate alias collisions; 19 composite/placeholder concepts flagged. | Review definitions, contract usage, migration and regression before runtime modifications. |
 | 5 | 21 dimension, 35 quantity, 6 formula relation candidates. | Engineering source review, domain semantics, expression parser and runtime tests. |
 | 6 | Additive offline tests for inventory, provenance and proposal reference integrity; PR #52 converted to draft. | Full regression at final review-ready PR; no claim of full semantic/accuracy validation. |
@@ -59,3 +59,10 @@ Use the existing content-update approval/source-hash/validation workflow for cha
 - 19 STYLE_ONLY, 2 SPLIT_PROPOSAL (Ex m/Ex t and certificate/control drawing/installation conditions), 1 TECHNICAL_REVIEW (Ex p configuration-specific requirements).
 - Cumulative: 71/89 topics and 1,532/2,096 anchors; 18 topics / 564 anchors remain. See `stage2_individual_review_progress.json`.
 - Next pending topic: hazardous environments in rail, power and building systems (26 anchors). No canonical changes, independent standards verification or full regression execution in this batch.
+
+## Individual review checkpoint (batch 27)
+
+- Reviewed all 26 rail/power/building hazardous-environment anchors against the original Topic Pack and Topic sheet.
+- 23 STYLE_ONLY, 1 SPLIT_PROPOSAL (permissive/interlock/trip), 1 TECHNICAL_REVIEW (power shutdown auxiliary functions and decay-heat scope), 1 RELATION_REVIEW (topic ownership metadata).
+- Cumulative: 72/89 topics and 1,558/2,096 anchors; 17 topics / 538 anchors remain. See `stage2_individual_review_progress.json`.
+- Next pending topic: Historian/MES/IT-OT integration (29 anchors). No canonical changes, independent technical source verification or full regression execution in this batch.
