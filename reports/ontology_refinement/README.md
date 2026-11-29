@@ -6,11 +6,11 @@ Baseline: `a4dccee12f185254bb9286c73a1f88c38d69daa2` (main). This branch is non-
 | --- | --- | --- |
 | 0 | Branch and plan | None for scope setup |
 | 1 | Mechanical screening: 89 topics / 2,096 unique topic+anchor identities; 1,214 flagged, 882 unflagged. All 457 historic candidate IDs located; 234 identical source blobs, 223 changed blobs. | Independent review of prose and current source text; changed blob does not prove changed statement. |
-| 2 | First pass covers all 89 topics / 2,096 anchors. Individual proposals cover 1,558 anchors in 72 topics (74.33% of anchors). | Remaining 538 anchors in 17 topics require individual review; verify equivalence, context, terminology and source mirrors before canonical application. |
-| 3 | Individual batches: 1,276 STYLE_ONLY, 63 SPLIT_PROPOSAL, 73 TECHNICAL_REVIEW, 3 DUPLICATE_CANDIDATE, 81 RELATION_REVIEW and 62 KEEP. | Evidence and scoring-group review, remaining topics and original fact IDs. |
+| 2 | Individual wording proposals complete: 89/89 topics, 2,096/2,096 anchors. | Review equivalence, technical evidence and source mirrors before canonical application. |
+| 3 | Individual batches: 1,702 STYLE_ONLY, 77 SPLIT_PROPOSAL, 139 TECHNICAL_REVIEW, 5 DUPLICATE_CANDIDATE, 111 RELATION_REVIEW and 62 KEEP. | Technical adjudication, atomic decomposition, ownership and scoring-group preservation remain. |
 | 4 | All 180 concept definitions/types and 38 predicate definitions/direction proposals; 15 concept alias and 11 predicate alias collisions; 19 composite/placeholder concepts flagged. | Review definitions, contract usage, migration and regression before runtime modifications. |
 | 5 | 21 dimension, 35 quantity, 6 formula relation candidates. | Engineering source review, domain semantics, expression parser and runtime tests. |
-| 6 | Additive offline tests for inventory, provenance and proposal reference integrity; PR #52 converted to draft. | Full regression at final review-ready PR; no claim of full semantic/accuracy validation. |
+| 6 | Additive offline tests include full individual coverage, exact source text and frozen-baseline blob checks; PR #52 is draft. | Run full regression at the final review-ready PR. No test execution or canonical approval asserted. |
 
 No modified files in canonical Topic Packs, generated banks, Registry, grading ontology runtime, scoring engine or protected tests at this checkpoint. All proposals explicitly have score_effect=none and status PROPOSED_NOT_APPLIED. The screening heuristics identify review cues, not defects. An unflagged row is not an approval.
 
@@ -66,3 +66,11 @@ Use the existing content-update approval/source-hash/validation workflow for cha
 - 23 STYLE_ONLY, 1 SPLIT_PROPOSAL (permissive/interlock/trip), 1 TECHNICAL_REVIEW (power shutdown auxiliary functions and decay-heat scope), 1 RELATION_REVIEW (topic ownership metadata).
 - Cumulative: 72/89 topics and 1,558/2,096 anchors; 17 topics / 538 anchors remain. See `stage2_individual_review_progress.json`.
 - Next pending topic: Historian/MES/IT-OT integration (29 anchors). No canonical changes, independent technical source verification or full regression execution in this batch.
+
+## Complete individual wording checkpoint (batches 28–35)
+
+All 17 remaining topics and 538 anchors now have individual source-pinned wording proposals. The cumulative reconciliation records 89 topics and 2,096 unique topic/anchor rows with zero pending. The current classification is 1,702 STYLE_ONLY, 77 SPLIT_PROPOSAL, 139 TECHNICAL_REVIEW, 5 DUPLICATE_CANDIDATE, 111 RELATION_REVIEW and 62 KEEP.
+
+The earlier automatic lexical draft and first-pass report are retained as historical artifacts, not competing authoritative proposals. The individual files are the review queue. The full inventory test now checks all proposal IDs, exact baseline statements, baseline Git blob hashes and counts, and reads immutable baseline objects via git show so future legitimate edits do not invalidate the historical evidence. It requires the baseline commit to be present (full history checkout). The test has been added but not executed here.
+
+Completion of individual proposal authoring is not completion of technical verification or canonical ontology migration. No source approval, generated-bank regeneration, scoring contract changes, merge, deployment or full regression pass is asserted. STYLE_ONLY is a proposed classification, not an automatic equivalence verdict. Existing source-specific review, source hash, approval and release rules remain in force. The 332 non-style/non-KEEP candidates require specific split, source, relation or duplicate resolution. The 1,702 style candidates require equivalence checks before managed application. The 62 KEEP candidates preserve current content, subject to existing source/score eligibility. PR #52 remains draft until the actual migration is ready for final regression.
