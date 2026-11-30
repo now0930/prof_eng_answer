@@ -7,7 +7,7 @@
     {
       "id": "rtd_temperature_measurement_chain",
       "anchor_id": "rtd_temperature_measurement_chain",
-      "statement": "RTD는 감온부에 전달된 공정온도를 금속소자의 저항 변화로 변환하는 수동형 온도센서이다. 외부 여기전류와 신호조절회로를 이용하여 전압을 검출하고 온도로 환산한다.",
+      "statement": "RTD는 공정온도를 감온부의 온도로 전달한 뒤 금속소자의 저항 변화로 변환하고, 외부 여기전류와 신호조절회로를 통해 전압과 표시온도로 검출하는 수동형 온도센서이다.",
       "importance": "must",
       "keywords": [
         "공정온도",
@@ -120,7 +120,7 @@
     {
       "id": "rtd_excitation_voltage_measurement",
       "anchor_id": "rtd_excitation_voltage_measurement",
-      "statement": "RTD에 외부 측정전류를 흘려 양단 전압 V_RTD=I_exc·R_RTD를 측정한다. 저항 R_RTD=V_RTD/I_exc를 구한 뒤 온도로 환산한다.",
+      "statement": "RTD는 외부 측정전류를 흘리고 V_RTD=I_exc·R_RTD를 측정하여 R_RTD=V_RTD/I_exc로 저항을 구한 뒤 온도로 환산한다.",
       "importance": "must",
       "keywords": [
         "I_exc",
@@ -334,7 +334,7 @@
     {
       "id": "rtd_calibration_tolerance_uncertainty",
       "anchor_id": "rtd_calibration_tolerance_uncertainty",
-      "statement": "RTD는 기준온도계와 안정된 온도원을 이용하여 다점교정한다. 측정불확도에는 센서 허용오차, 회로, 배선, 자기발열 및 설치오차의 영향을 반영한다.",
+      "statement": "RTD는 기준온도계와 안정된 온도원을 사용하여 다점교정하며, 센서 허용오차, 회로, 배선, 자기발열과 설치오차를 측정불확도에 반영한다.",
       "importance": "important",
       "keywords": [
         "다점교정",
