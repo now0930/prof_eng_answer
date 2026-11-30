@@ -9,8 +9,8 @@
   "counts": {
     "UNVERIFIED": 3,
     "PARTIALLY_SUPPORTED": 22,
-    "DERIVED_WITH_SCOPE": 7,
-    "SUPPORTED_WITH_SCOPE": 18
+    "DERIVED_WITH_SCOPE": 6,
+    "SUPPORTED_WITH_SCOPE": 19
   },
   "rows": [
     {
@@ -694,15 +694,32 @@
     {
       "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
       "anchor_id": "multiple_source_parallel_bypass_combination",
-      "statement": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+      "statement": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "DERIVED_WITH_SCOPE",
-      "source_locator": "OSHA Technical Manual §III, Ch.5",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Appendix B.3, Combining and Averaging Sound Levels, lines 1907–1919; logarithmic total formula. Formula applies to common reported level metric/receiver and incoherent source energies; do not combine mismatched pressure/power metrics.",
       "source_urls": [
         "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
       ],
-      "reason": "병렬 밸브 및 바이패스에 Appendix B를 적용하려면 동일 평가점에서 각 경로의 소음 기여를 구하고 비상관임을 전제한다. 압력파가 결합한 소음에 자동 적용할 수 없다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+          "anchor_id": "multiple_source_parallel_bypass_combination",
+          "statement": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "OSHA Technical Manual §III, Ch.5",
+          "source_urls": [
+            "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+          ],
+          "reason": "병렬 밸브 및 바이패스에 Appendix B를 적용하려면 동일 평가점에서 각 경로의 소음 기여를 구하고 비상관임을 전제한다. 압력파가 결합한 소음에 자동 적용할 수 없다.",
+          "approval": "NOT_APPROVED"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",

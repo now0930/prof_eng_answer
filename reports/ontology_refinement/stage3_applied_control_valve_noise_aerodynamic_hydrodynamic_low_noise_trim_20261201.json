@@ -1,0 +1,75 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim",
+  "anchor_count": 1,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "preserved_other_consumer_paths": [],
+  "rows": [
+    {
+      "topic_id": "control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim",
+      "anchor_id": "multiple_source_parallel_bypass_combination",
+      "before_statement": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+      "before_sha256": "825864453e3dbf563a4ee1ac608f9f9f84db07104c8e4c2e2a25a6530f51f688",
+      "after_statement": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
+      "after_sha256": "6a503df3daa0dfe0ac5dc167d91a8a8692c35e69d24709e36097f39d5a9d05d6",
+      "sources": [
+        {
+          "url": "https://www.osha.gov/otm/section-3-health-hazards/chapter-5",
+          "locator": "Appendix B.3, Combining and Averaging Sound Levels, lines 1907–1919; logarithmic total formula. Formula applies to common reported level metric/receiver and incoherent source energies; do not combine mismatched pressure/power metrics.",
+          "accessed_on": "2026-12-01"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "review_report_sha256": "f8c468082cdc6c66489709ffb1916c6896578e6ad8dca7194bab52a64382aea2",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[33]",
+          "before": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+          "after": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[33].statement",
+          "before": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+          "after": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[33].accepted_explanations[0]",
+          "before": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+          "after": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[33].claim",
+          "before": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+          "after": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[33]",
+          "before": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+          "after": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS; pre-existing warnings preserved",
+    "integration_topic_release": "PASS (--all, no promotion; generated snapshot restored)",
+    "full_pytest": "Pending final candidate comparison"
+  }
+}

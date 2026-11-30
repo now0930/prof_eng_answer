@@ -914,7 +914,7 @@
     {
       "id": "low_noise_trim_capacity_rangeability_tradeoff",
       "anchor_id": "low_noise_trim_capacity_rangeability_tradeoff",
-  "statement": "저소음 트림의 소음저감과 유량용량 관계는 설계별로 다르다. Emerson은 전통적인 복잡형 저소음 트림에서 더 높은 소음저감이 통상 더 낮은 유량용량 및 더 높은 비용과 동반될 수 있다고 설명하지만, WhisperFlo 및 Whisper NXG 사례처럼 용량을 높이면서 소음저감을 제공하는 제품도 제시한다. 따라서 보편적인 고정 tradeoff로 단정하지 말고 해당 밸브·트림의 제조사 용량·범위 및 소음자료로 선정한다.",
+      "statement": "저소음 트림의 소음저감과 유량용량 관계는 설계별로 다르다. Emerson은 전통적인 복잡형 저소음 트림에서 더 높은 소음저감이 통상 더 낮은 유량용량 및 더 높은 비용과 동반될 수 있다고 설명하지만, WhisperFlo 및 Whisper NXG 사례처럼 용량을 높이면서 소음저감을 제공하는 제품도 제시한다. 따라서 보편적인 고정 tradeoff로 단정하지 말고 해당 밸브·트림의 제조사 용량·범위 및 소음자료로 선정한다.",
       "importance": "core",
       "keywords": [
         "low noise trim tradeoff",
@@ -1005,7 +1005,7 @@
     {
       "id": "multiple_source_parallel_bypass_combination",
       "anchor_id": "multiple_source_parallel_bypass_combination",
-      "statement": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+      "statement": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
       "importance": "core",
       "keywords": [
         "parallel valve noise",
@@ -1021,7 +1021,7 @@
         "로그합산"
       ],
       "accepted_explanations": [
-        "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+        "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
         "정의, 발생 메커니즘, 적용조건, 전달경로와 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -1029,7 +1029,7 @@
       ],
       "grading_notes": "Acoustic quantity→source mechanism→transmission→prediction→mitigation→operating cases→field verification의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim.md; Control Valve Handbook aerodynamic-noise, hydrodynamic-noise and noise-abatement sections; Control Valve Primer valve-noise sections; Topic 7 gas-sizing and Topic 8 cavitation-flashing source packs; gemini_script/20260804_topic09_noise_requirements.md.",
-      "claim": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+      "claim": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
       "description": "multiple_source_parallel_bypass_combination 계약을 평가한다."
     },
     {
@@ -1521,7 +1521,7 @@
     "저소음 트림의 소음저감과 유량용량 관계는 설계별로 다르다. Emerson은 전통적인 복잡형 저소음 트림에서 더 높은 소음저감이 통상 더 낮은 유량용량 및 더 높은 비용과 동반될 수 있다고 설명하지만, WhisperFlo 및 Whisper NXG 사례처럼 용량을 높이면서 소음저감을 제공하는 제품도 제시한다. 따라서 보편적인 고정 tradeoff로 단정하지 말고 해당 밸브·트림의 제조사 용량·범위 및 소음자료로 선정한다.",
     "좁은 통로와 다단 트림은 막힘, 침식, 입자 통과성 및 정비성을 검토한다.",
     "Minimum·normal·maximum 및 startup·shutdown condition별로 noise를 예측한다.",
-    "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+    "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
     "현장 소음측정 시 측정위치, 주파수 가중, 운전조건 및 배경소음 보정 내용을 기록한다.",
     "예측값과 측정값의 차이는 입력조건, 유동상태, 배관, 관측점, 반사 및 배경소음의 순서로 진단한다.",
     "직업적 소음 노출한계는 적용 국가, 노출시간 및 회사 기준을 확인한다.",
