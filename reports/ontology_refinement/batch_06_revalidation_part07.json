@@ -7,9 +7,9 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "DERIVED_WITH_SCOPE": 25,
-    "SUPPORTED_WITH_SCOPE": 34,
-    "PARTIALLY_SUPPORTED": 41
+    "DERIVED_WITH_SCOPE": 24,
+    "SUPPORTED_WITH_SCOPE": 36,
+    "PARTIALLY_SUPPORTED": 40
   },
   "rows": [
     {
@@ -1232,15 +1232,32 @@
     {
       "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
       "anchor_id": "min_normal_max_transient_cases",
-      "statement": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+      "statement": "밸브 선정에서는 최소·정상·최대 정상 운전 및 해당 공정에 적용되는 기동 조건을 구분하여 용량과 허용 운전범위를 확인한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
-      "source_locator": "Fisher Control Valve Handbook",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Chapter 1 Rangeability, printed p.1-19/PDF p.26; wide-load/startup, normal and maximum conditions. Application-dependent scope.",
       "source_urls": [
-        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf"
       ],
-      "reason": "정의된 서비스 조건별 용량 산정을 확인했다. 기동·정지·세정 등의 일률적인 포함과 검증 방식을 확인하지 못했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "min_normal_max_transient_cases",
+          "statement": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "정의된 서비스 조건별 용량 산정을 확인했다. 기동·정지·세정 등의 일률적인 포함과 검증 방식을 확인하지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_control_valve_severe_service_high_low_flow_temperature_cryogenic_particles_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
@@ -1258,15 +1275,32 @@
     {
       "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
       "anchor_id": "operating_case_envelope",
-      "statement": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+      "statement": "가혹조건 밸브는 해당 적용에서 요구되는 최소·정상·최대 운전과 기동 등 과도조건의 유량·압력·온도를 확인하여 선정한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "DERIVED_WITH_SCOPE",
-      "source_locator": "Fisher Control Valve Handbook",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Chapter 1 Rangeability, printed p.1-19/PDF p.26, describes certain applications needing wide rangeability for wide load swings/startup, normal and maximum; Chapter 18 startup example printed pp.18-3–18-4/PDF pp.209–210.",
       "source_urls": [
-        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf"
       ],
-      "reason": "지정 서비스 조건을 위험 관련 시나리오에 반복 적용해 범위를 구성할 수 있다. 포함할 조건은 설계에서 선정한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "operating_case_envelope",
+          "statement": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "지정 서비스 조건을 위험 관련 시나리오에 반복 적용해 범위를 구성할 수 있다. 포함할 조건은 설계에서 선정한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_control_valve_severe_service_high_low_flow_temperature_cryogenic_particles_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
