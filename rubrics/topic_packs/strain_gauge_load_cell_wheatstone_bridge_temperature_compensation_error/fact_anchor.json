@@ -39,7 +39,7 @@
     {
       "id": "strain_gauge_factor_definition",
       "anchor_id": "strain_gauge_factor_definition",
-      "statement": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비이며 GF=(ΔR/R)/ε로 정의한다.",
+      "statement": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비로 GF=(ΔR/R)/ε로 정의한다.",
       "importance": "must",
       "keywords": [
         "게이지율",
@@ -65,13 +65,13 @@
       ],
       "grading_notes": "표현의 일치보다 물리적 원리, 식의 정의와 가정조건, 측정사슬 및 현장 적용의 정확성을 평가한다.",
       "source_basis": "docs/topic_sheets/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error.md",
-      "claim": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비이며 GF=(ΔR/R)/ε로 정의한다.",
+      "claim": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비로 GF=(ΔR/R)/ε로 정의한다.",
       "description": "여기서 ε=ΔL/L이며 무차원이다. 따라서 작은 변형률에서 ΔR/R≈GF·ε로 표현할 수 있다. 금속 스트레인 게이지의 게이지율은 기하학적 효과와 압저항 효과를 모두 포함한다."
     },
     {
       "id": "strain_poisson_transverse_effect",
       "anchor_id": "strain_poisson_transverse_effect",
-      "statement": "축방향 변형률에 따라 포아송비로 표현되는 횡방향 변형률이 발생한다. 이 효과는 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
+      "statement": "축방향 변형률은 포아송비에 따른 횡방향 변형률을 발생시키며, 이 효과가 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
       "importance": "must",
       "keywords": [
         "포아송비",
@@ -97,13 +97,13 @@
       ],
       "grading_notes": "표현의 일치보다 물리적 원리, 식의 정의와 가정조건, 측정사슬 및 현장 적용의 정확성을 평가한다.",
       "source_basis": "docs/topic_sheets/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error.md",
-      "claim": "축방향 변형률에 따라 포아송비로 표현되는 횡방향 변형률이 발생한다. 이 효과는 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
+      "claim": "축방향 변형률은 포아송비에 따른 횡방향 변형률을 발생시키며, 이 효과가 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
       "description": "선형 탄성범위에서 횡변형률은 εt=-ν·εl로 나타낸다. 금속 게이지의 상대 저항변화는 근사적으로 ΔR/R=(1+2ν)ε+Δρ/ρ로 설명할 수 있다."
     },
     {
       "id": "wheatstone_bridge_balance_output",
       "anchor_id": "wheatstone_bridge_balance_output",
-      "statement": "휘트스톤 브리지에서 네 저항의 비가 평형조건을 만족하면 차동출력은 0이다. 게이지 저항이 변하면 불평형 전압이 발생한다.",
+      "statement": "휘트스톤 브리지는 네 저항의 비가 평형조건을 만족할 때 차동 출력이 0이 되고, 게이지 저항 변화에 따라 불평형 전압이 발생한다.",
       "importance": "must",
       "keywords": [
         "Wheatstone bridge",
@@ -129,7 +129,7 @@
       ],
       "grading_notes": "표현의 일치보다 물리적 원리, 식의 정의와 가정조건, 측정사슬 및 현장 적용의 정확성을 평가한다.",
       "source_basis": "docs/topic_sheets/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error.md",
-      "claim": "휘트스톤 브리지에서 네 저항의 비가 평형조건을 만족하면 차동출력은 0이다. 게이지 저항이 변하면 불평형 전압이 발생한다.",
+      "claim": "휘트스톤 브리지는 네 저항의 비가 평형조건을 만족할 때 차동 출력이 0이 되고, 게이지 저항 변화에 따라 불평형 전압이 발생한다.",
       "description": "대표적인 평형조건은 R1/R2=R3/R4이다. 브리지 출력은 두 중간점 전압의 차이며, 작은 저항 변화에서는 변형률에 거의 비례하는 차동신호로 사용할 수 있다."
     },
     {
@@ -233,7 +233,7 @@
     {
       "id": "load_cell_force_strain_voltage_chain",
       "anchor_id": "load_cell_force_strain_voltage_chain",
-      "statement": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 변환하고 게이지의 저항 변화와 브리지 불평형 전압을 통해 전기신호로 변환한다.",
+      "statement": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 바꾸고, 게이지 저항변화와 브리지 불평형 전압을 거쳐 전기신호로 변환한다.",
       "importance": "must",
       "keywords": [
         "로드셀",
@@ -259,13 +259,13 @@
       ],
       "grading_notes": "표현의 일치보다 물리적 원리, 식의 정의와 가정조건, 측정사슬 및 현장 적용의 정확성을 평가한다.",
       "source_basis": "docs/topic_sheets/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error.md",
-      "claim": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 변환하고 게이지의 저항 변화와 브리지 불평형 전압을 통해 전기신호로 변환한다.",
+      "claim": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 바꾸고, 게이지 저항변화와 브리지 불평형 전압을 거쳐 전기신호로 변환한다.",
       "description": "측정사슬은 힘·하중→탄성체 응력→변형률→ΔR/R→브리지 출력의 순서이다. 탄성체는 정격하중에서 선형 탄성범위에 있도록 설계되며, 게이지 위치는 인장과 압축 변형이 크게 나타나는 곳에 선정한다."
     },
     {
       "id": "load_cell_excitation_ratiometric_output",
       "anchor_id": "load_cell_excitation_ratiometric_output",
-      "statement": "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
+      "statement": "로드셀의 브리지 출력은 여자전압에 비례하며 일반적으로 정격하중에서의 감도를 mV/V 단위로 표시한다.",
       "importance": "must",
       "keywords": [
         "여자전압",
@@ -291,13 +291,13 @@
       ],
       "grading_notes": "표현의 일치보다 물리적 원리, 식의 정의와 가정조건, 측정사슬 및 현장 적용의 정확성을 평가한다.",
       "source_basis": "docs/topic_sheets/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error.md",
-      "claim": "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
+      "claim": "로드셀의 브리지 출력은 여자전압에 비례하며 일반적으로 정격하중에서의 감도를 mV/V 단위로 표시한다.",
       "description": "예를 들어 정격감도 2 mV/V의 로드셀에 10 V를 인가하면 정격하중 출력은 이상적으로 약 20 mV이다. 여자전압을 ADC 기준과 공유하는 비율측정은 여자전압 변동의 영향을 줄일 수 있다."
     },
     {
       "id": "instrumentation_amplifier_adc_signal_chain",
       "anchor_id": "instrumentation_amplifier_adc_signal_chain",
-      "statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+      "statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기에서 증폭한 뒤 필터링하고 ADC로 변환한다.",
       "importance": "must",
       "keywords": [
         "계측증폭기",
@@ -325,7 +325,7 @@
       ],
       "grading_notes": "표현의 일치보다 물리적 원리, 식의 정의와 가정조건, 측정사슬 및 현장 적용의 정확성을 평가한다.",
       "source_basis": "docs/topic_sheets/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error.md",
-      "claim": "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+      "claim": "로드셀의 작은 차동 브리지 출력은 계측증폭기에서 증폭한 뒤 필터링하고 ADC로 변환한다.",
       "description": "계측증폭기는 높은 입력임피던스와 공통모드 제거비, 낮은 오프셋과 드리프트가 필요하다. 증폭이득은 정격 mV/V 출력과 ADC 입력범위를 고려하여 정하며, 영점 조정과 저역통과 필터를 함께 적용한다."
     },
     {
@@ -687,15 +687,15 @@
   "topic_label": "스트레인 게이지와 로드셀의 원리, 휘트스톤 브리지, 온도보상 및 오차",
   "core_facts": [
     "금속 스트레인 게이지는 피측정체의 변형을 길이, 단면적 및 비저항 변화에 따른 전기저항 변화로 변환한다.",
-    "게이지율은 기계적 변형률에 대한 상대 저항변화의 비이며 GF=(ΔR/R)/ε로 정의한다.",
-    "축방향 변형률에 따라 포아송비로 표현되는 횡방향 변형률이 발생한다. 이 효과는 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
-    "휘트스톤 브리지에서 네 저항의 비가 평형조건을 만족하면 차동출력은 0이다. 게이지 저항이 변하면 불평형 전압이 발생한다.",
+    "게이지율은 기계적 변형률에 대한 상대 저항변화의 비로 GF=(ΔR/R)/ε로 정의한다.",
+    "축방향 변형률은 포아송비에 따른 횡방향 변형률을 발생시키며, 이 효과가 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
+    "휘트스톤 브리지는 네 저항의 비가 평형조건을 만족할 때 차동 출력이 0이 되고, 게이지 저항 변화에 따라 불평형 전압이 발생한다.",
     "Quarter bridge는 한 개의 활성 게이지를 사용하며, 작은 변형률에서 출력 크기는 대략 Vo/Vex≈GF·ε/4이다.",
     "두 활성 게이지가 같은 크기의 반대 변형을 받아 출력이 합산되도록 결선하면, 작은 변형에서 한 활성 게이지를 쓰는 회로보다 감도가 높다. 활성 게이지 하나와 무변형 보상 게이지는 온도 영향 상쇄에 쓰이며 두 활성 게이지의 감도 증가를 만들지 않는다. 회로 명칭은 배치와 제조사 분류를 확인한다.",
     "Full bridge는 네 개의 활성 게이지를 사용하며, 인장과 압축 게이지를 출력이 합산되도록 배치하면 가장 높은 감도와 우수한 공통 온도보상을 얻을 수 있다.",
-    "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 변환하고 게이지의 저항 변화와 브리지 불평형 전압을 통해 전기신호로 변환한다.",
-    "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
-    "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+    "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 바꾸고, 게이지 저항변화와 브리지 불평형 전압을 거쳐 전기신호로 변환한다.",
+    "로드셀의 브리지 출력은 여자전압에 비례하며 일반적으로 정격하중에서의 감도를 mV/V 단위로 표시한다.",
+    "로드셀의 작은 차동 브리지 출력은 계측증폭기에서 증폭한 뒤 필터링하고 ADC로 변환한다.",
     "온도 변화는 게이지 저항, 접착층, 탄성체 열팽창과 탄성계수를 변화시켜 로드셀의 영점과 감도에 오차를 만든다.",
     "크리프, 히스테리시스, 비직선성과 반복성은 서로 다른 로드셀 성능오차이며 각각의 시험조건과 정의로 평가해야 한다.",
     "로드셀은 지정된 하중축과 지지조건에 맞게 설치한다. 편심하중, 측하중, 모멘트 및 과부하는 출력오차와 영구변형을 유발할 수 있다.",

@@ -7,7 +7,8 @@
     "retrieval_note": "Primary manufacturer technical guide text retrieved and read via PDF lines. Support is deliberately partial: the guide supplies broad measurement-system evidence, not proof of every detailed claim."
   },
   "counts": {
-    "PARTIALLY_SUPPORTED": 5,
+    "PARTIALLY_SUPPORTED": 3,
+    "UNVERIFIED": 2,
     "SUPPORTED_WITH_SCOPE": 2
   },
   "rows": [
@@ -29,32 +30,66 @@
     {
       "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
       "anchor_id": "instrumentation_amplifier_adc_signal_chain",
-      "statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+      "statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기에서 증폭한 뒤 필터링하고 ADC로 변환한다.",
       "prior_support": "PARTIALLY_SUPPORTED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "pp. 9–10, “Amplification,” lines 195–197",
       "source_urls": [
         "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
       ],
-      "reason": "The guide states strain-gage output is small and bridge signal conditioners typically amplify it; it also describes measurement-device acquisition. It does not prescribe the complete amplifier-filter-ADC order or mandate an instrumentation amplifier.",
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
       "approval": "NOT_APPROVED",
       "reviewer_model": "gpt-6-luna",
-      "accessed_on": "2026-11-30"
+      "accessed_on": "2026-11-30",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+          "anchor_id": "instrumentation_amplifier_adc_signal_chain",
+          "statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "pp. 9–10, “Amplification,” lines 195–197",
+          "source_urls": [
+            "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+          ],
+          "reason": "The guide states strain-gage output is small and bridge signal conditioners typically amplify it; it also describes measurement-device acquisition. It does not prescribe the complete amplifier-filter-ADC order or mandate an instrumentation amplifier.",
+          "approval": "NOT_APPROVED",
+          "reviewer_model": "gpt-6-luna",
+          "accessed_on": "2026-11-30"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
       "anchor_id": "load_cell_excitation_ratiometric_output",
-      "statement": "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
+      "statement": "로드셀의 브리지 출력은 여자전압에 비례하며 일반적으로 정격하중에서의 감도를 mV/V 단위로 표시한다.",
       "prior_support": "PARTIALLY_SUPPORTED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "p. 9, “Excitation” and “Amplification,” lines 192–197",
       "source_urls": [
         "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
       ],
-      "reason": "The guide states bridge-based sensors require constant voltage excitation and gives strain-gage bridge output in mV/V. It does not directly establish every load-cell rating convention or a strict ratiometric conversion architecture.",
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
       "approval": "NOT_APPROVED",
       "reviewer_model": "gpt-6-luna",
-      "accessed_on": "2026-11-30"
+      "accessed_on": "2026-11-30",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+          "anchor_id": "load_cell_excitation_ratiometric_output",
+          "statement": "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "p. 9, “Excitation” and “Amplification,” lines 192–197",
+          "source_urls": [
+            "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+          ],
+          "reason": "The guide states bridge-based sensors require constant voltage excitation and gives strain-gage bridge output in mV/V. It does not directly establish every load-cell rating convention or a strict ratiometric conversion architecture.",
+          "approval": "NOT_APPROVED",
+          "reviewer_model": "gpt-6-luna",
+          "accessed_on": "2026-11-30"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
