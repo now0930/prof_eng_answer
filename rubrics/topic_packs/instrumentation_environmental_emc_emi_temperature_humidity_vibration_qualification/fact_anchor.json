@@ -100,7 +100,7 @@
     {
       "id": "ieeq_emission_immunity_distinction",
       "anchor_id": "ieeq_emission_immunity_distinction",
-      "statement": "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+      "statement": "EMC qualification은 장비가 외부로 발생시키는 disturbance를 제한하는 emission과 외부 disturbance 하에서 기능을 유지하는 immunity를 구분하여 평가한다.",
       "importance": "core",
       "keywords": [
         "emission",
@@ -117,7 +117,7 @@
         "functional immunity"
       ],
       "accepted_explanations": [
-        "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+        "EMC qualification은 장비가 외부로 발생시키는 disturbance를 제한하는 emission과 외부 disturbance 하에서 기능을 유지하는 immunity를 구분하여 평가한다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -125,13 +125,13 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+      "claim": "EMC qualification은 장비가 외부로 발생시키는 disturbance를 제한하는 emission과 외부 disturbance 하에서 기능을 유지하는 immunity를 구분하여 평가한다.",
       "description": "ieeq_emission_immunity_distinction qualification 계약을 평가한다."
     },
     {
       "id": "ieeq_emc_test_categories",
       "anchor_id": "ieeq_emc_test_categories",
-      "statement": "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+      "statement": "EMC 시험은 적용 요구에 따라 conducted/radiated emission, radiated/conducted RF immunity, ESD, EFT/burst, surge 및 전원·자기장 관련 immunity 같은 시험군에서 필요한 항목을 선택하며 모든 장비에 모든 시험을 동일 level로 적용하지 않는다.",
       "importance": "core",
       "keywords": [
         "conducted emission",
@@ -148,7 +148,7 @@
         "applicable tests"
       ],
       "accepted_explanations": [
-        "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+        "EMC 시험은 적용 요구에 따라 conducted/radiated emission, radiated/conducted RF immunity, ESD, EFT/burst, surge 및 전원·자기장 관련 immunity 같은 시험군에서 필요한 항목을 선택하며 모든 장비에 모든 시험을 동일 level로 적용하지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -156,7 +156,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+      "claim": "EMC 시험은 적용 요구에 따라 conducted/radiated emission, radiated/conducted RF immunity, ESD, EFT/burst, surge 및 전원·자기장 관련 immunity 같은 시험군에서 필요한 항목을 선택하며 모든 장비에 모든 시험을 동일 level로 적용하지 않는다.",
       "description": "ieeq_emc_test_categories qualification 계약을 평가한다."
     },
     {
@@ -286,7 +286,7 @@
     {
       "id": "ieeq_acceptance_criteria_predefined",
       "anchor_id": "ieeq_acceptance_criteria_predefined",
-      "statement": "시험 전 합격기준에는 허용 기능저하, 자동복구 여부, 수동개입 허용 여부 및 시험 후 잔류 성능저하를 정의한다. 결과를 확인한 뒤 기준을 변경하지 않는다.",
+      "statement": "합격기준은 시험 전에 허용 가능한 기능저하, 자동 recovery 여부, 수동 intervention 허용 여부와 시험 후 residual degradation을 정의해야 하며 결과를 본 뒤 기준을 바꾸지 않는다.",
       "importance": "core",
       "keywords": [
         "acceptance criteria",
@@ -303,7 +303,7 @@
         "residual degradation"
       ],
       "accepted_explanations": [
-        "시험 전 합격기준에는 허용 기능저하, 자동복구 여부, 수동개입 허용 여부 및 시험 후 잔류 성능저하를 정의한다. 결과를 확인한 뒤 기준을 변경하지 않는다.",
+        "합격기준은 시험 전에 허용 가능한 기능저하, 자동 recovery 여부, 수동 intervention 허용 여부와 시험 후 residual degradation을 정의해야 하며 결과를 본 뒤 기준을 바꾸지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -311,7 +311,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "시험 전 합격기준에는 허용 기능저하, 자동복구 여부, 수동개입 허용 여부 및 시험 후 잔류 성능저하를 정의한다. 결과를 확인한 뒤 기준을 변경하지 않는다.",
+      "claim": "합격기준은 시험 전에 허용 가능한 기능저하, 자동 recovery 여부, 수동 intervention 허용 여부와 시험 후 residual degradation을 정의해야 하며 결과를 본 뒤 기준을 바꾸지 않는다.",
       "description": "ieeq_acceptance_criteria_predefined qualification 계약을 평가한다."
     },
     {
@@ -348,7 +348,7 @@
     {
       "id": "ieeq_temperature_transition_boundary",
       "anchor_id": "ieeq_temperature_transition_boundary",
-      "statement": "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+      "statement": "온도 환경시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 cycle이나 온도 변화율을 모든 계측기에 보편적으로 적용하지 않는다.",
       "importance": "core",
       "keywords": [
         "temperature cycle",
@@ -365,7 +365,7 @@
         "applicable requirement"
       ],
       "accepted_explanations": [
-        "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+        "온도 환경시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 cycle이나 온도 변화율을 모든 계측기에 보편적으로 적용하지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -373,7 +373,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+      "claim": "온도 환경시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 cycle이나 온도 변화율을 모든 계측기에 보편적으로 적용하지 않는다.",
       "description": "ieeq_temperature_transition_boundary qualification 계약을 평가한다."
     },
     {
@@ -410,7 +410,7 @@
     {
       "id": "ieeq_condensation_condition",
       "anchor_id": "ieeq_condensation_condition",
-      "statement": "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+      "statement": "Humidity qualification에서 condensation이 허용되는 시험인지 비응축 조건인지 구분해야 하며, 두 조건을 동일한 환경 stress로 취급하지 않는다.",
       "importance": "core",
       "keywords": [
         "condensation",
@@ -427,7 +427,7 @@
         "environmental stress"
       ],
       "accepted_explanations": [
-        "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+        "Humidity qualification에서 condensation이 허용되는 시험인지 비응축 조건인지 구분해야 하며, 두 조건을 동일한 환경 stress로 취급하지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -435,7 +435,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+      "claim": "Humidity qualification에서 condensation이 허용되는 시험인지 비응축 조건인지 구분해야 하며, 두 조건을 동일한 환경 stress로 취급하지 않는다.",
       "description": "ieeq_condensation_condition qualification 계약을 평가한다."
     },
     {
@@ -503,7 +503,7 @@
     {
       "id": "ieeq_vibration_mounting",
       "anchor_id": "ieeq_vibration_mounting",
-      "statement": "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+      "statement": "Vibration 시험의 fixture, mounting torque, orientation, cable restraint와 sensor location은 실제 설치조건을 대표해야 하며 fixture resonance나 과도한 cable support가 DUT 결과를 왜곡하지 않도록 한다.",
       "importance": "core",
       "keywords": [
         "vibration fixture",
@@ -520,7 +520,7 @@
         "fixture resonance"
       ],
       "accepted_explanations": [
-        "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+        "Vibration 시험의 fixture, mounting torque, orientation, cable restraint와 sensor location은 실제 설치조건을 대표해야 하며 fixture resonance나 과도한 cable support가 DUT 결과를 왜곡하지 않도록 한다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -528,7 +528,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+      "claim": "Vibration 시험의 fixture, mounting torque, orientation, cable restraint와 sensor location은 실제 설치조건을 대표해야 하며 fixture resonance나 과도한 cable support가 DUT 결과를 왜곡하지 않도록 한다.",
       "description": "ieeq_vibration_mounting qualification 계약을 평가한다."
     },
     {
@@ -906,7 +906,7 @@
     {
       "id": "ieeq_standard_edition_policy",
       "anchor_id": "ieeq_standard_edition_policy",
-      "statement": "EMC·환경시험의 표준 판본, 시험수준, 강도, 유지시간, 스윕 범위 및 합격등급은 적용 규정, 제품군 및 프로젝트 사양에 따라 결정한다. 근거 없이 특정값을 고정하지 않는다.",
+      "statement": "EMC·환경시험의 표준 edition, test level, severity, dwell time, sweep range와 acceptance class는 적용 규정·제품군·프로젝트 specification에서 결정되므로 출처 없이 특정 값을 고정하지 않는다.",
       "importance": "core",
       "keywords": [
         "standard edition",
@@ -923,7 +923,7 @@
         "acceptance class"
       ],
       "accepted_explanations": [
-        "EMC·환경시험의 표준 판본, 시험수준, 강도, 유지시간, 스윕 범위 및 합격등급은 적용 규정, 제품군 및 프로젝트 사양에 따라 결정한다. 근거 없이 특정값을 고정하지 않는다.",
+        "EMC·환경시험의 표준 edition, test level, severity, dwell time, sweep range와 acceptance class는 적용 규정·제품군·프로젝트 specification에서 결정되므로 출처 없이 특정 값을 고정하지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -931,7 +931,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "EMC·환경시험의 표준 판본, 시험수준, 강도, 유지시간, 스윕 범위 및 합격등급은 적용 규정, 제품군 및 프로젝트 사양에 따라 결정한다. 근거 없이 특정값을 고정하지 않는다.",
+      "claim": "EMC·환경시험의 표준 edition, test level, severity, dwell time, sweep range와 acceptance class는 적용 규정·제품군·프로젝트 specification에서 결정되므로 출처 없이 특정 값을 고정하지 않는다.",
       "description": "ieeq_standard_edition_policy qualification 계약을 평가한다."
     },
     {
@@ -1001,19 +1001,19 @@
     "계측기 환경 적격성 평가(qualification)는 사용환경과 요구사항을 정의하고 시험항목, 조건, 시험대상(DUT) 상태, 감시항목 및 합격기준을 정하는 데서 시작한다. 시험 전 기준선, 환경 스트레스 노출, 기능감시, 시험 후 검사, 고장분석·시정조치 및 재시험 증적으로 적합성을 입증한다.",
     "Qualification 시험조건은 적용 제품규격, 프로젝트 specification, 설치환경과 equipment intended use에서 추적되어야 하며 근거 없이 severity나 duration을 임의 선정하지 않는다.",
     "EMC는 장비가 허용 가능한 전자기 환경에서 과도한 방해를 발생시키지 않으면서 요구 기능을 수행하는 적합성 개념이고, EMI는 기능에 영향을 주는 전자기 간섭 현상을 의미하므로 두 용어를 동일 개념으로 취급하지 않는다.",
-    "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
-    "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+    "EMC qualification은 장비가 외부로 발생시키는 disturbance를 제한하는 emission과 외부 disturbance 하에서 기능을 유지하는 immunity를 구분하여 평가한다.",
+    "EMC 시험은 적용 요구에 따라 conducted/radiated emission, radiated/conducted RF immunity, ESD, EFT/burst, surge 및 전원·자기장 관련 immunity 같은 시험군에서 필요한 항목을 선택하며 모든 장비에 모든 시험을 동일 level로 적용하지 않는다.",
     "EMC 시험구성은 실제 사용조건을 대표하도록 DUT 전원, I/O, cable type/length, termination, enclosure, grounding/bonding과 auxiliary equipment를 정의하고 setup 변경을 기록한다.",
     "시험 중 DUT 운전모드는 실제 기능을 대표하고 방해 발생 또는 방해에 대한 취약성이 큰 상태를 포함하도록 선정한다. 유휴상태의 통과만으로 모든 운전모드를 대표하지 않는다.",
     "스트레스 노출 전에는 기능, 출력 정확도, 통신, 알람·상태, 절연 및 외관 등 필요한 기준선 정보를 기록하여 시험 중·후 변화와 비교한다.",
     "Immunity·온도·습도·진동 시험에서는 단순히 시험 종료 후 전원이 켜지는지만 확인하지 말고 시험 중 요구기능, output deviation, reset, communication loss, alarm과 recovery behavior를 감시한다.",
-    "시험 전 합격기준에는 허용 기능저하, 자동복구 여부, 수동개입 허용 여부 및 시험 후 잔류 성능저하를 정의한다. 결과를 확인한 뒤 기준을 변경하지 않는다.",
+    "합격기준은 시험 전에 허용 가능한 기능저하, 자동 recovery 여부, 수동 intervention 허용 여부와 시험 후 residual degradation을 정의해야 하며 결과를 본 뒤 기준을 바꾸지 않는다.",
     "온도 적격성 시험은 사용(비포장)과 운송·보관(포장) 조건, 통전 여부 및 발열 시편 여부를 구분해 냉·건열 시험을 선정한다. 온도 변화 자체의 영향은 IEC 60068-2-1/-2의 안정상태 시험과 별도 방법으로 평가한다.",
-    "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+    "온도 환경시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 cycle이나 온도 변화율을 모든 계측기에 보편적으로 적용하지 않는다.",
     "Humidity stress는 insulation resistance 저하, leakage, corrosion, condensation에 따른 short/creepage risk와 sensor/electronics drift 같은 failure mechanism을 유발할 수 있으므로 기능과 외관을 함께 평가한다.",
-    "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+    "Humidity qualification에서 condensation이 허용되는 시험인지 비응축 조건인지 구분해야 하며, 두 조건을 동일한 환경 stress로 취급하지 않는다.",
     "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다.",
-    "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+    "Vibration 시험의 fixture, mounting torque, orientation, cable restraint와 sensor location은 실제 설치조건을 대표해야 하며 fixture resonance나 과도한 cable support가 DUT 결과를 왜곡하지 않도록 한다.",
     "Vibration 중에는 intermittent contact, connector/terminal looseness, output noise, relay chatter, communication dropout과 structural resonance 징후를 기능감시 대상으로 포함한다.",
     "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
     "Qualification에 사용하는 chamber, field probe, accelerometer, power analyzer와 functional measurement instrument는 필요한 calibration/verification 상태와 measurement range를 확인하여 test evidence의 신뢰성을 확보한다.",
@@ -1024,7 +1024,7 @@
     "Cable tray, gland, physical wiring, tubing과 field installation inspection은 `instrumentation_installation_wiring_impulse_tubing_inspection_codes` Topic이 소유하며, 본 Topic은 qualification setup이 승인된 representative installation condition을 재현하는지를 평가한다.",
     "Hardware architecture, component selection, prototype·production verification의 전체 lifecycle은 `control_hardware_lifecycle_panel_architecture_component_selection_production_verification` Topic이 소유하며, 본 Topic은 그중 환경·EMC qualification evidence를 독립 소유한다.",
     "부품 tolerance, drift, aging, internal noise와 power variation의 component-level error chain은 `electronics_error_noise_drift_tolerance_aging_power_mitigation` Topic이 소유하며, 본 Topic은 환경 stress가 장비 기능에 미치는 qualification 결과를 소유한다.",
-    "EMC·환경시험의 표준 판본, 시험수준, 강도, 유지시간, 스윕 범위 및 합격등급은 적용 규정, 제품군 및 프로젝트 사양에 따라 결정한다. 근거 없이 특정값을 고정하지 않는다.",
+    "EMC·환경시험의 표준 edition, test level, severity, dwell time, sweep range와 acceptance class는 적용 규정·제품군·프로젝트 specification에서 결정되므로 출처 없이 특정 값을 고정하지 않는다.",
     "적격성 시험보고서에는 요구사항 ID, DUT 구성과 일련번호 또는 개정번호, 소프트웨어·펌웨어 버전, 시험구성, 장비, 조건, 편차, 원시·요약 결과, 고장·시정조치 및 최종 판정을 추적 가능하게 기록한다.",
     "Hardware, PCB, enclosure, cable/connector, firmware 또는 filter/bonding 변경이 qualification 결과에 영향을 줄 수 있으면 변경 영향평가를 통해 requalification 범위를 결정하고 이전 pass를 자동 승계하지 않는다."
   ],

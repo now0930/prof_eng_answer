@@ -1,0 +1,96 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+  "rows": [
+    {
+      "fact_id": "ieeq_emission_and_immunity_are_distinct_emc_evidence",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_emission_immunity_distinction",
+      "current_statement": "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+      "restored_statement": "EMC qualification은 장비가 외부로 발생시키는 disturbance를 제한하는 emission과 외부 disturbance 하에서 기능을 유지하는 immunity를 구분하여 평가한다."
+    },
+    {
+      "fact_id": "ieeq_emc_test_families_are_selected_by_applicable_requirement",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_emc_test_categories",
+      "current_statement": "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+      "restored_statement": "EMC 시험은 적용 요구에 따라 conducted/radiated emission, radiated/conducted RF immunity, ESD, EFT/burst, surge 및 전원·자기장 관련 immunity 같은 시험군에서 필요한 항목을 선택하며 모든 장비에 모든 시험을 동일 level로 적용하지 않는다."
+    },
+    {
+      "fact_id": "ieeq_qualification_acceptance_criteria_precede_test",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_acceptance_criteria_predefined",
+      "current_statement": "시험 전 합격기준에는 허용 기능저하, 자동복구 여부, 수동개입 허용 여부 및 시험 후 잔류 성능저하를 정의한다. 결과를 확인한 뒤 기준을 변경하지 않는다.",
+      "restored_statement": "합격기준은 시험 전에 허용 가능한 기능저하, 자동 recovery 여부, 수동 intervention 허용 여부와 시험 후 residual degradation을 정의해야 하며 결과를 본 뒤 기준을 바꾸지 않는다."
+    },
+    {
+      "fact_id": "ieeq_environmental_temperature_profile_is_tailored_not_universal",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_temperature_transition_boundary",
+      "current_statement": "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+      "restored_statement": "온도 환경시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 cycle이나 온도 변화율을 모든 계측기에 보편적으로 적용하지 않는다."
+    },
+    {
+      "fact_id": "ieeq_standard_applicability_and_levels_follow_product_requirements",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_standard_edition_policy",
+      "current_statement": "EMC·환경시험의 표준 판본, 시험수준, 강도, 유지시간, 스윕 범위 및 합격등급은 적용 규정, 제품군 및 프로젝트 사양에 따라 결정한다. 근거 없이 특정값을 고정하지 않는다.",
+      "restored_statement": "EMC·환경시험의 표준 edition, test level, severity, dwell time, sweep range와 acceptance class는 적용 규정·제품군·프로젝트 specification에서 결정되므로 출처 없이 특정 값을 고정하지 않는다."
+    },
+    {
+      "fact_id": "ieeq_humidity_test_condensation_condition_is_method_specific",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_condensation_condition",
+      "current_statement": "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+      "restored_statement": "Humidity qualification에서 condensation이 허용되는 시험인지 비응축 조건인지 구분해야 하며, 두 조건을 동일한 환경 stress로 취급하지 않는다."
+    },
+    {
+      "fact_id": "environmental_vibration_mounting_represents_normal_service",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_vibration_mounting",
+      "current_statement": "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+      "restored_statement": "Vibration 시험의 fixture, mounting torque, orientation, cable restraint와 sensor location은 실제 설치조건을 대표해야 하며 fixture resonance나 과도한 cable support가 DUT 결과를 왜곡하지 않도록 한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[3]",
+    "$.llm_profile.truth_schema[4]",
+    "$.llm_profile.truth_schema[9]",
+    "$.llm_profile.truth_schema[11]",
+    "$.llm_profile.truth_schema[29]",
+    "$.llm_profile.truth_schema[13]",
+    "$.llm_profile.truth_schema[16]",
+    "$.anchors[3].statement",
+    "$.anchors[3].accepted_explanations[0]",
+    "$.anchors[3].claim",
+    "$.core_facts[3]",
+    "$.anchors[4].statement",
+    "$.anchors[4].accepted_explanations[0]",
+    "$.anchors[4].claim",
+    "$.core_facts[4]",
+    "$.anchors[9].statement",
+    "$.anchors[9].accepted_explanations[0]",
+    "$.anchors[9].claim",
+    "$.core_facts[9]",
+    "$.anchors[11].statement",
+    "$.anchors[11].accepted_explanations[0]",
+    "$.anchors[11].claim",
+    "$.core_facts[11]",
+    "$.anchors[29].statement",
+    "$.anchors[29].accepted_explanations[0]",
+    "$.anchors[29].claim",
+    "$.core_facts[26]",
+    "$.anchors[13].statement",
+    "$.anchors[13].accepted_explanations[0]",
+    "$.anchors[13].claim",
+    "$.core_facts[13]",
+    "$.anchors[16].statement",
+    "$.anchors[16].accepted_explanations[0]",
+    "$.anchors[16].claim",
+    "$.core_facts[15]"
+  ],
+  "score_effect": "none"
+}

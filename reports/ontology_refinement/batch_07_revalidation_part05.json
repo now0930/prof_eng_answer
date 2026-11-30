@@ -7,9 +7,9 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "UNVERIFIED": 11,
-    "SUPPORTED_WITH_SCOPE": 11,
-    "PARTIALLY_SUPPORTED": 14,
+    "UNVERIFIED": 16,
+    "SUPPORTED_WITH_SCOPE": 7,
+    "PARTIALLY_SUPPORTED": 13,
     "DERIVED_WITH_SCOPE": 1
   },
   "rows": [
@@ -328,16 +328,32 @@
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
       "anchor_id": "ieeq_condensation_condition",
-      "statement": "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+      "statement": "Humidity qualification에서 condensation이 허용되는 시험인지 비응축 조건인지 구분해야 하며, 두 조건을 동일한 환경 stress로 취급하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 60068-2-30 cyclic damp heat and IEC 60068-2-78 steady damp heat",
       "source_urls": [
         "https://cdn.standards.iteh.ai/samples/iec/iec-60068-2-30-2025/47f7c7027dee4c17b4be867485a7d498/iec-60068-2-30-2025.pdf",
         "https://theiteh.com/catalog/standards/iec/8776bb60-b075-4c23-b5d7-29b8ac7785f9/iec-60068-2-78-2025"
       ],
-      "reason": "2-30의 결로가 가능한 순환 노출과 2-78의 비응축 정상상태 고습 시험 목적이 다르다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+          "anchor_id": "ieeq_condensation_condition",
+          "statement": "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 60068-2-30 cyclic damp heat and IEC 60068-2-78 steady damp heat",
+          "source_urls": [
+            "https://cdn.standards.iteh.ai/samples/iec/iec-60068-2-30-2025/47f7c7027dee4c17b4be867485a7d498/iec-60068-2-30-2025.pdf",
+            "https://theiteh.com/catalog/standards/iec/8776bb60-b075-4c23-b5d7-29b8ac7785f9/iec-60068-2-78-2025"
+          ],
+          "reason": "2-30의 결로가 가능한 순환 노출과 2-78의 비응축 정상상태 고습 시험 목적이 다르다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
@@ -356,30 +372,62 @@
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
       "anchor_id": "ieeq_emc_test_categories",
-      "statement": "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+      "statement": "EMC 시험은 적용 요구에 따라 conducted/radiated emission, radiated/conducted RF immunity, ESD, EFT/burst, surge 및 전원·자기장 관련 immunity 같은 시험군에서 필요한 항목을 선택하며 모든 장비에 모든 시험을 동일 level로 적용하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 61326-1:2020 scope and preview, emissions and immunity",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/62793",
         "https://ecommerce.sist.si/catalog/standards/iec/741107b1-6ac3-4db7-b1ef-1a15aa53953c/iec-61326-1-2020"
       ],
-      "reason": "측정·제어기기 환경 및 전원·신호 포트에 맞춰 방출과 RF·ESD·EFT·서지 등 내성 시험이 구분된다. 수준은 적용 표와 기능 요구를 확인한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+          "anchor_id": "ieeq_emc_test_categories",
+          "statement": "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 61326-1:2020 scope and preview, emissions and immunity",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/62793",
+            "https://ecommerce.sist.si/catalog/standards/iec/741107b1-6ac3-4db7-b1ef-1a15aa53953c/iec-61326-1-2020"
+          ],
+          "reason": "측정·제어기기 환경 및 전원·신호 포트에 맞춰 방출과 RF·ESD·EFT·서지 등 내성 시험이 구분된다. 수준은 적용 표와 기능 요구를 확인한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
       "anchor_id": "ieeq_emission_immunity_distinction",
-      "statement": "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+      "statement": "EMC qualification은 장비가 외부로 발생시키는 disturbance를 제한하는 emission과 외부 disturbance 하에서 기능을 유지하는 immunity를 구분하여 평가한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 61326-1:2020 scope and preview, emissions and immunity",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/62793",
         "https://ecommerce.sist.si/catalog/standards/iec/741107b1-6ac3-4db7-b1ef-1a15aa53953c/iec-61326-1-2020"
       ],
-      "reason": "방출 한계와 외부 교란에 대한 내성 및 성능기준을 독립 시험 항목으로 확인했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+          "anchor_id": "ieeq_emission_immunity_distinction",
+          "statement": "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 61326-1:2020 scope and preview, emissions and immunity",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/62793",
+            "https://ecommerce.sist.si/catalog/standards/iec/741107b1-6ac3-4db7-b1ef-1a15aa53953c/iec-61326-1-2020"
+          ],
+          "reason": "방출 한계와 외부 교란에 대한 내성 및 성능기준을 독립 시험 항목으로 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
@@ -442,9 +490,9 @@
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
       "anchor_id": "ieeq_temperature_transition_boundary",
-      "statement": "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+      "statement": "온도 환경시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 cycle이나 온도 변화율을 모든 계측기에 보편적으로 적용하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 60068-2-14:2023 temperature change and ETSI EN 300 019-2 environmental classes; MIL-STD-810 environmental engineering and IEC 60068 profiles",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/71503",
@@ -452,8 +500,26 @@
         "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
         "https://webstore.iec.ch/en/publication/544"
       ],
-      "reason": "운용·저장 환경 분류 및 특정 온도변화 조건에 맞춰 시험을 선택한다. 모든 계측기에 공통 시험변화율을 지정하지 않는다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+          "anchor_id": "ieeq_temperature_transition_boundary",
+          "statement": "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 60068-2-14:2023 temperature change and ETSI EN 300 019-2 environmental classes; MIL-STD-810 environmental engineering and IEC 60068 profiles",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/71503",
+            "https://standards.iteh.ai/catalog/standards/etsi/5bf55f81-1da2-4658-82e0-b8c396f3b0ad/etsi-en-300-019-2-1-v2-2-1-2014-10",
+            "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+            "https://webstore.iec.ch/en/publication/544"
+          ],
+          "reason": "운용·저장 환경 분류 및 특정 온도변화 조건에 맞춰 시험을 선택한다. 모든 계측기에 공통 시험변화율을 지정하지 않는다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
@@ -472,16 +538,32 @@
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
       "anchor_id": "ieeq_vibration_mounting",
-      "statement": "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+      "statement": "Vibration 시험의 fixture, mounting torque, orientation, cable restraint와 sensor location은 실제 설치조건을 대표해야 하며 fixture resonance나 과도한 cable support가 DUT 결과를 왜곡하지 않도록 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "MIL-STD-810 environmental engineering and IEC 60068 profiles",
       "source_urls": [
         "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
         "https://webstore.iec.ch/en/publication/544"
       ],
-      "reason": "진동 입력 및 실제 설치 조건을 대표하는 장착과 축 선정 근거는 있다. 모든 기기의 케이블 구속 및 토크·센서 위치 수치는 설치 시험 계획에 따른다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+          "anchor_id": "ieeq_vibration_mounting",
+          "statement": "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "MIL-STD-810 environmental engineering and IEC 60068 profiles",
+          "source_urls": [
+            "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+            "https://webstore.iec.ch/en/publication/544"
+          ],
+          "reason": "진동 입력 및 실제 설치 조건을 대표하는 장착과 축 선정 근거는 있다. 모든 기기의 케이블 구속 및 토크·센서 위치 수치는 설치 시험 계획에 따른다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
