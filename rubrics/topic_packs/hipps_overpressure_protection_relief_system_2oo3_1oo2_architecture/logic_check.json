@@ -33,13 +33,50 @@
     "authority": "deterministic_topic_contract",
     "score_effect": "downstream_deterministic_only",
     "facts": [
-      {"fact_id": "hipps_not_equivalent_to_relief", "subject": "hipps", "predicate": "equivalent_to", "object": "relief_system", "polarity": "negative"},
-      {"fact_id": "hipps_distinct_from_relief", "subject": "hipps", "predicate": "distinct_from", "object": "relief_system", "polarity": "positive"},
-      {"fact_id": "hipps_controls_overpressure_prevention", "subject": "hipps", "predicate": "controls", "object": "overpressure_prevention", "polarity": "positive"},
-      {"fact_id": "relief_controls_post_event_relief", "subject": "relief_system", "predicate": "controls", "object": "post_event_relief", "polarity": "positive"}
+      {
+        "fact_id": "hipps_not_equivalent_to_relief",
+        "subject": "hipps",
+        "predicate": "equivalent_to",
+        "object": "relief_system",
+        "polarity": "negative"
+      },
+      {
+        "fact_id": "hipps_distinct_from_relief",
+        "subject": "hipps",
+        "predicate": "distinct_from",
+        "object": "relief_system",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "hipps_controls_overpressure_prevention",
+        "subject": "hipps",
+        "predicate": "controls",
+        "object": "overpressure_prevention",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "relief_controls_post_event_relief",
+        "subject": "relief_system",
+        "predicate": "controls",
+        "object": "post_event_relief",
+        "polarity": "positive"
+      }
     ],
     "requirement_rules": [
-      {"requirement_id": "hipps_relief_role_boundary", "required_fact_ids": ["hipps_not_equivalent_to_relief", "hipps_distinct_from_relief", "hipps_controls_overpressure_prevention", "relief_controls_post_event_relief"], "minimum_match_count": 2, "allow_subject_mention_partial": true, "contradiction_classification": "fatal", "contradiction_rule_id": "hipps_equals_relief_valve", "contradiction_recommended_ceiling": 10.0}
+      {
+        "requirement_id": "hipps_relief_role_boundary",
+        "required_fact_ids": [
+          "hipps_not_equivalent_to_relief",
+          "hipps_distinct_from_relief",
+          "hipps_controls_overpressure_prevention",
+          "relief_controls_post_event_relief"
+        ],
+        "minimum_match_count": 2,
+        "allow_subject_mention_partial": true,
+        "contradiction_classification": "fatal",
+        "contradiction_rule_id": "hipps_equals_relief_valve",
+        "contradiction_recommended_ceiling": 10.0
+      }
     ],
     "invariant_bindings": []
   },
@@ -92,7 +129,7 @@
       "HIPPS 차단밸브는 전원·공압·유압 상실 시 요구 Safe State로 이동하도록 설계하되 저장에너지, Spring Return, Accumulator와 Failure Position의 실제 동작을 확인해야 한다.",
       "밸브 폐쇄 특성은 과도한 압력서지를 방지하면서 공정안전시간 내에 필요한 차단 성능을 확보하도록 검토한다.",
       "시트 누설, 차단등급, 배관 체적 및 하류 감압 조건을 고려하여 차단 후 잔류압력과 유입량을 제한할 수 있는지 평가한다.",
-      "HIPPS의 Achieved PFDavg는 Sensor, Logic Solver와 Final Element의 고장확률, 공통원인, 진단, Proof Test Interval·Coverage와 사람오류를 포함하여 전체 SIF로 계산한다.",
+      "저요구 모드 안전계장시스템의 PFD는 안전기능 수행에 필요한 시스템 요소와 유틸리티를 포함하여 평가한다. 평가 결과는 진단범위, 위험고장 검출 및 정기시험 간격·검출능력, 수리 조건에 의존하므로 해당 가정을 명시한다. 운전자 조치가 안전기능에 포함되면 그 조치의 신뢰성도 별도로 평가한다.",
       "목표 SIL과 달성 SIL을 구분하며 개별 구성기기의 인증이 전체 HIPPS의 SIL을 보장하지는 않는다.",
       "HIPPS를 독립보호계층으로 Credit하려면 Initiating Cause를 만드는 BPCS와 Sensor, Logic, Final Element, Utility 및 유지보수 측면의 독립성을 입증해야 한다.",
       "Relief System은 과압 시 유체를 방출하여 압력을 제한하는 완화형 보호수단이고 HIPPS는 유입을 차단하는 예방형 보호수단이므로 Discharge Capacity와 Isolation Integrity라는 서로 다른 설계축을 가진다.",
