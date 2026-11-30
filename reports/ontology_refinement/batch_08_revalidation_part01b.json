@@ -9,9 +9,9 @@
   "reviewer_model": "gpt-6-luna",
   "accessed_on": "2026-11-30",
   "counts": {
-    "PARTIALLY_SUPPORTED": 18,
+    "PARTIALLY_SUPPORTED": 16,
     "SUPPORTED_WITH_SCOPE": 5,
-    "UNVERIFIED": 9,
+    "UNVERIFIED": 11,
     "DERIVED_WITH_SCOPE": 2
   },
   "rows": [
@@ -388,28 +388,58 @@
     {
       "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
       "anchor_id": "higher_fl_low_recovery_selection",
-      "statement": "FL이 큰 저압력회복형 밸브 또는 트림은 동일한 공정조건에서 공동현상에 대한 저항성을 높일 수 있다.",
+      "statement": "Higher FL의 low-recovery valve·trim은 동일 process condition에서 cavitation resistance를 높일 수 있다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Ch.5 §5.14.1 p.128, lines 4271–4274, 4290.",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "Handbook says high-recovery valves are more cavitation-susceptible and describes pressure recovery, but does not directly prescribe larger FL as selection criterion.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+          "anchor_id": "higher_fl_low_recovery_selection",
+          "statement": "FL이 큰 저압력회복형 밸브 또는 트림은 동일한 공정조건에서 공동현상에 대한 저항성을 높일 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Ch.5 §5.14.1 p.128, lines 4271–4274, 4290.",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "Handbook says high-recovery valves are more cavitation-susceptible and describes pressure recovery, but does not directly prescribe larger FL as selection criterion.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
       "anchor_id": "liquid_choked_flow_capacity_limit",
-      "statement": "액체 초크 유동은 하류압력을 낮춰도 유량 증가가 제한되는 유량 용량의 한계이다.",
+      "statement": "Liquid choked flow는 downstream pressure 감소에 대한 flow 증가가 제한되는 capacity limit이다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Ch.5 §5.8.2 p.113, lines 3525–3530.",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "Once actual ΔP exceeds ΔPchoked, handbook uses ΔPchoked in sizing; this supports a sizing limit but not full physical flow-plateau definition.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+          "anchor_id": "liquid_choked_flow_capacity_limit",
+          "statement": "액체 초크 유동은 하류압력을 낮춰도 유량 증가가 제한되는 유량 용량의 한계이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Ch.5 §5.8.2 p.113, lines 3525–3530.",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "Once actual ΔP exceeds ΔPchoked, handbook uses ΔPchoked in sizing; this supports a sizing limit but not full physical flow-plateau definition.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
@@ -440,15 +470,30 @@
     {
       "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
       "anchor_id": "reduce_liquid_temperature_prevention",
-      "statement": "물의 액체–증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 같다면 Pvc·P2와 Pv 사이의 압력 여유가 증가할 수 있다. 이 사실만으로 공동현상, 플래싱 또는 손상 방지를 보장하지 않는다.",
+      "statement": "물의 액체-증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 동일하다면 Pvc·P2와 Pv 사이의 압력 여유가 커질 수 있지만, 이 사실만으로 캐비테이션·플래싱 또는 손상 방지를 보장하지 않는다.",
       "prior_support": "UNVERIFIED",
       "source_support": "UNVERIFIED",
       "source_locator": "Ch.5 §5.14.2 p.129, lines 4291–4294; further thermodynamic source needed.",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "Handbook says Pv depends on fluid and operating temperature but does not establish the water-specific inference or pressure-margin consequence.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+          "anchor_id": "reduce_liquid_temperature_prevention",
+          "statement": "물의 액체–증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 같다면 Pvc·P2와 Pv 사이의 압력 여유가 증가할 수 있다. 이 사실만으로 공동현상, 플래싱 또는 손상 방지를 보장하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "UNVERIFIED",
+          "source_locator": "Ch.5 §5.14.2 p.129, lines 4291–4294; further thermodynamic source needed.",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "Handbook says Pv depends on fluid and operating temperature but does not establish the water-specific inference or pressure-margin consequence.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",

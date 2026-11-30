@@ -1,0 +1,65 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "higher_fl_lower_recovery_may_reduce_cavitation_susceptibility",
+      "topic_id": "control_valve_cavitation_flashing_choked_flow_damage_prevention",
+      "anchor_id": "higher_fl_low_recovery_selection",
+      "statement_sha256": "ad2affc8fca148b860991fbf42fe3fecdc7875b203e46254c2a234f84eec9a61",
+      "topic_source_sha256": "781541252d5782e5762c5675092d1b448c2fb337128edfde7dde11e241c4259f",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "EMERSON-FISHER-HANDBOOK-6E"
+      ],
+      "changed_statement": "FL이 큰 저압력회복형 밸브 또는 트림은 동일한 공정조건에서 공동현상에 대한 저항성을 높일 수 있다.",
+      "restored_statement": "Higher FL의 low-recovery valve·trim은 동일 process condition에서 cavitation resistance를 높일 수 있다."
+    },
+    {
+      "fact_id": "liquid_valve_choked_flow_is_limited_maximum_capacity",
+      "topic_id": "control_valve_cavitation_flashing_choked_flow_damage_prevention",
+      "anchor_id": "liquid_choked_flow_capacity_limit",
+      "statement_sha256": "4c4debdcfae279456806835bf707bfa8c419957d62e15df70693cc171a08b9f7",
+      "topic_source_sha256": "781541252d5782e5762c5675092d1b448c2fb337128edfde7dde11e241c4259f",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "FISHER-CATALOG-12-2017"
+      ],
+      "changed_statement": "액체 초크 유동은 하류압력을 낮춰도 유량 증가가 제한되는 유량 용량의 한계이다.",
+      "restored_statement": "Liquid choked flow는 downstream pressure 감소에 대한 flow 증가가 제한되는 capacity limit이다."
+    },
+    {
+      "fact_id": "lower_temperature_reduces_water_vapor_pressure_at_fixed_composition",
+      "topic_id": "control_valve_cavitation_flashing_choked_flow_damage_prevention",
+      "anchor_id": "reduce_liquid_temperature_prevention",
+      "statement_sha256": "d579e3c3e3db62f71e03f1c86d0fcedc1b8011a4fce91a27f90c71abf3ff9644",
+      "topic_source_sha256": "781541252d5782e5762c5675092d1b448c2fb337128edfde7dde11e241c4259f",
+      "source_review": "reports/fact_anchor_water_vapor_pressure_promotion_20261104.md",
+      "source_authorities": [
+        "IAPWS-WATER-VAPOR-PRESSURE-FAQ"
+      ],
+      "changed_statement": "물의 액체–증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 같다면 Pvc·P2와 Pv 사이의 압력 여유가 증가할 수 있다. 이 사실만으로 공동현상, 플래싱 또는 손상 방지를 보장하지 않는다.",
+      "restored_statement": "물의 액체-증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 동일하다면 Pvc·P2와 Pv 사이의 압력 여유가 커질 수 있지만, 이 사실만으로 캐비테이션·플래싱 또는 손상 방지를 보장하지 않는다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[31]",
+    "$.llm_profile.truth_schema[16]",
+    "$.anchors[31].statement",
+    "$.anchors[31].accepted_explanations[0]",
+    "$.anchors[31].claim",
+    "$.core_facts[31]",
+    "$.anchors[16].statement",
+    "$.anchors[16].accepted_explanations[0]",
+    "$.anchors[16].claim",
+    "$.core_facts[16]",
+    "$.anchors[28].statement",
+    "$.anchors[28].claim"
+  ]
+}

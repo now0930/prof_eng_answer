@@ -487,7 +487,7 @@
     {
       "id": "liquid_choked_flow_capacity_limit",
       "anchor_id": "liquid_choked_flow_capacity_limit",
-      "statement": "액체 초크 유동은 하류압력을 낮춰도 유량 증가가 제한되는 유량 용량의 한계이다.",
+      "statement": "Liquid choked flow는 downstream pressure 감소에 대한 flow 증가가 제한되는 capacity limit이다.",
       "importance": "core",
       "keywords": [
         "liquid choked flow",
@@ -503,7 +503,7 @@
         "capacity limit"
       ],
       "accepted_explanations": [
-        "액체 초크 유동은 하류압력을 낮춰도 유량 증가가 제한되는 유량 용량의 한계이다.",
+        "Liquid choked flow는 downstream pressure 감소에 대한 flow 증가가 제한되는 capacity limit이다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -511,7 +511,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "액체 초크 유동은 하류압력을 낮춰도 유량 증가가 제한되는 유량 용량의 한계이다.",
+      "claim": "Liquid choked flow는 downstream pressure 감소에 대한 flow 증가가 제한되는 capacity limit이다.",
       "description": "liquid_choked_flow_capacity_limit 계약을 평가한다."
     },
     {
@@ -847,7 +847,7 @@
     {
       "id": "reduce_liquid_temperature_prevention",
       "anchor_id": "reduce_liquid_temperature_prevention",
-      "statement": "물의 액체–증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 같다면 Pvc·P2와 Pv 사이의 압력 여유가 증가할 수 있다. 이 사실만으로 공동현상, 플래싱 또는 손상 방지를 보장하지 않는다.",
+      "statement": "물의 액체-증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 동일하다면 Pvc·P2와 Pv 사이의 압력 여유가 커질 수 있지만, 이 사실만으로 캐비테이션·플래싱 또는 손상 방지를 보장하지 않는다.",
       "importance": "important",
       "keywords": [
         "reduce liquid temperature",
@@ -871,7 +871,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "IAPWS FAQs About Water and Steam, https://iapws.org/faqs/faq1, vapor-pressure/temperature table (water, liquid-vapor saturation; checked 2026-11-04); docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md. Pressure-margin implication assumes unchanged absolute pressure profile and composition; damage prevention is not established by this source alone.",
-      "claim": "물의 액체–증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 같다면 Pvc·P2와 Pv 사이의 압력 여유가 증가할 수 있다. 이 사실만으로 공동현상, 플래싱 또는 손상 방지를 보장하지 않는다.",
+      "claim": "물의 액체-증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 동일하다면 Pvc·P2와 Pv 사이의 압력 여유가 커질 수 있지만, 이 사실만으로 캐비테이션·플래싱 또는 손상 방지를 보장하지 않는다.",
       "description": "reduce_liquid_temperature_prevention 계약을 평가한다."
     },
     {
@@ -937,7 +937,7 @@
     {
       "id": "higher_fl_low_recovery_selection",
       "anchor_id": "higher_fl_low_recovery_selection",
-      "statement": "FL이 큰 저압력회복형 밸브 또는 트림은 동일한 공정조건에서 공동현상에 대한 저항성을 높일 수 있다.",
+      "statement": "Higher FL의 low-recovery valve·trim은 동일 process condition에서 cavitation resistance를 높일 수 있다.",
       "importance": "core",
       "keywords": [
         "higher FL",
@@ -953,7 +953,7 @@
         "선정"
       ],
       "accepted_explanations": [
-        "FL이 큰 저압력회복형 밸브 또는 트림은 동일한 공정조건에서 공동현상에 대한 저항성을 높일 수 있다.",
+        "Higher FL의 low-recovery valve·trim은 동일 process condition에서 cavitation resistance를 높일 수 있다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -961,7 +961,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "FL이 큰 저압력회복형 밸브 또는 트림은 동일한 공정조건에서 공동현상에 대한 저항성을 높일 수 있다.",
+      "claim": "Higher FL의 low-recovery valve·trim은 동일 process condition에서 cavitation resistance를 높일 수 있다.",
       "description": "higher_fl_low_recovery_selection 계약을 평가한다."
     },
     {
@@ -1417,7 +1417,7 @@
     "FLP는 밸브와 직접 연결된 배관부속을 포함한 조립체의 압력회복 특성을 나타낸다.",
     "일반적인 배관부속 포함 액체 초크 한계 차압은 (FLP/FP)²(P1−FF·Pv)의 형태로 나타낸다.",
     "액체 용량 산정에 사용하는 유효 차압 ΔPsizing은 실제 차압과 액체 초크 한계 차압 중 작은 값이다.",
-    "액체 초크 유동은 하류압력을 낮춰도 유량 증가가 제한되는 유량 용량의 한계이다.",
+    "Liquid choked flow는 downstream pressure 감소에 대한 flow 증가가 제한되는 capacity limit이다.",
     "액체 초크 유동은 유량이 정지하거나 0이 되는 상태가 아니다.",
     "Pvc<Pv이고 P2>Pv이면 vapor bubble이 형성된 뒤 downstream pressure recovery로 collapse하는 cavitation이다.",
     "Pvc<Pv이고 P2<Pv이면 증기가 하류까지 지속되는 플래싱(flashing)이다. P2=Pv는 포화 경계이며 이 등식만으로 지속 플래싱을 단정하지 않는다.",
@@ -1432,7 +1432,7 @@
     "Liquid temperature를 낮추면 Pv가 감소하여 cavitation·flashing margin을 늘릴 수 있다.",
     "밸브 전후의 전체 차압을 줄이면 베나 콘트랙타의 압력 저하와 액체 초크 유동의 가능성을 줄일 수 있다.",
     "직렬 제한부 또는 다단 트림으로 차압을 분할하면 각 단계의 국부압력이 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
-    "FL이 큰 저압력회복형 밸브 또는 트림은 동일한 공정조건에서 공동현상에 대한 저항성을 높일 수 있다.",
+    "Higher FL의 low-recovery valve·trim은 동일 process condition에서 cavitation resistance를 높일 수 있다.",
     "Flashing은 밸브 출구압력이 액체 증기압보다 낮아 기액 2상으로 남는 계통현상이며, 밸브가 이를 단독으로 방지할 수는 없다. 손상 저감설계에서는 적용 유량·압력·유체 조건을 고려하고, 하류 유속과 충돌을 줄이는 적절한 outlet/body geometry, 하류 배관조건과 침식이 발생하는 재질·표면을 적용상 검토한다. 손상 크기를 하나의 보편식이나 고정된 배관형상으로 단정하지 않는다.",
     "공동현상 방지 트림은 차압을 분할하여 공동현상을 억제한다. 이미 하류에 지속되는 플래싱 증기를 재응축하는 장치는 아니다.",
     "Vendor result는 Pv, Pc, FF, FL, FP, FLP, selected travel, pressure cases와 hand calculation으로 교차 검증한다.",
