@@ -1,0 +1,77 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+  "rows": [
+    {
+      "fact_id": "fault_tree_analysis_decomposes_defined_top_event_with_boolean_logic",
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "anchor_id": "fsrm_fta_top_event",
+      "current_statement": "고장나무분석(FTA)은 최상위 고장사건에서 시작하여 AND·OR 논리로 하위 원인 사건을 전개한다.",
+      "restored_statement": "FTA는 정의된 Top Event에서 시작하여 AND/OR Gate로 원인 고장조합을 하향 전개하는 실패논리 모델이다."
+    },
+    {
+      "fact_id": "low_demand_1oo1_pfdavg_is_proportional_to_du_rate_and_test_interval_under_full_test_assumptions",
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "anchor_id": "fsrm_one_oo_one_low_demand_approximation",
+      "current_statement": "일정한 미검출 위험고장률과 완전한 정기시험을 가정한 1oo1 저요구 구조에서는 PFDavg가 위험고장률 및 시험 간격에 비례한다.",
+      "restored_statement": "단순 저수요 1oo1 근사에서 검출되지 않은 일정 위험고장률과 완전 Proof Test를 가정하면 PFDavg는 위험고장률과 시험주기에 비례한다."
+    },
+    {
+      "fact_id": "rbd_represents_system_success_logic_through_functional_paths",
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "anchor_id": "fsrm_rbd_success_path",
+      "current_statement": "신뢰도 블록도(RBD)는 시스템의 기능 성공 경로를 직렬 또는 병렬 블록으로 표현한다.",
+      "restored_statement": "RBD는 시스템이 성공하기 위한 기능경로를 직렬·병렬 블록으로 표현하는 성공논리 모델이다."
+    },
+    {
+      "fact_id": "series_and_parallel_rbd_paths_encode_different_success_conditions",
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "anchor_id": "fsrm_rbd_series_parallel",
+      "current_statement": "직렬 성공 구조에서는 모든 필수 블록이 성공해야 하며, 병렬 성공 구조에서는 요구 기능을 수행할 수 있는 대체 경로를 표현한다.",
+      "restored_statement": "직렬 성공경로는 구성요소 하나의 실패가 기능실패로 이어지며, 병렬 성공경로는 요구된 성공조건을 만족하는 대체경로를 가진다."
+    },
+    {
+      "fact_id": "certified_subsystem_sil_does_not_automatically_establish_complete_sif_integrity",
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "anchor_id": "fsrm_component_certificate_limit",
+      "current_statement": "개별 기기의 SIL 인증만으로 전체 SIF의 달성 SIL을 확정할 수 없다.",
+      "restored_statement": "개별 구성요소 인증은 전체 SIF의 Achieved SIL을 자동 결정하지 않는다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[2]",
+    "$.llm_profile.truth_schema[10]",
+    "$.llm_profile.truth_schema[0]",
+    "$.llm_profile.truth_schema[1]",
+    "$.llm_profile.truth_schema[23]",
+    "$.anchors[2].statement",
+    "$.anchors[2].expected",
+    "$.anchors[2].accepted_explanations[0]",
+    "$.anchors[2].claim",
+    "$.anchors[2].description",
+    "$.anchors[10].statement",
+    "$.anchors[10].expected",
+    "$.anchors[10].accepted_explanations[0]",
+    "$.anchors[10].claim",
+    "$.anchors[10].description",
+    "$.anchors[0].statement",
+    "$.anchors[0].expected",
+    "$.anchors[0].accepted_explanations[0]",
+    "$.anchors[0].claim",
+    "$.anchors[0].description",
+    "$.anchors[1].statement",
+    "$.anchors[1].expected",
+    "$.anchors[1].accepted_explanations[0]",
+    "$.anchors[1].claim",
+    "$.anchors[1].description",
+    "$.anchors[23].statement",
+    "$.anchors[23].expected",
+    "$.anchors[23].accepted_explanations[0]",
+    "$.anchors[23].claim",
+    "$.anchors[23].description"
+  ],
+  "score_effect": "none"
+}
