@@ -8,8 +8,9 @@
   },
   "counts": {
     "SUPPORTED_WITH_SCOPE": 10,
-    "PARTIALLY_SUPPORTED": 7,
-    "DERIVED_WITH_SCOPE": 2
+    "PARTIALLY_SUPPORTED": 6,
+    "DERIVED_WITH_SCOPE": 2,
+    "UNVERIFIED": 1
   },
   "rows": [
     {
@@ -140,16 +141,32 @@
     {
       "path": "rubrics/topic_packs/optical_laser_photoelectric_noncontact_measurement_tof_triangulation/fact_anchor.json",
       "anchor_id": "multipath_mixed_pixel_error",
-      "statement": "AMCW ToF 거리 카메라에서 하나의 수광 픽셀이 직접 반환광과 다른 경로의 다중 반환광을 함께 받으면 위상 및 거리 추정에 다중경로 왜곡이 발생할 수 있다. 넓은 조명에서 투명체의 여러 장면점에서 반사된 광이 한 픽셀에 들어오면 잘못된 깊이 지도가 만들어질 수 있다. 해당 카메라 및 장면의 조건부 오차이며 모든 광학 ToF 센서나 표면에 같은 크기와 방향으로 일반화하지 않는다.",
+      "statement": "AMCW ToF range camera에서 한 receiving pixel이 direct return과 다른 경로의 global/multiple returns를 함께 받으면 위상·거리 추정에 multipath distortion이 생길 수 있다. 특히 넓은 조명 아래 투명체의 여러 장면점에서 온 반사가 한 pixel에 들어오는 경우 잘못된 depth map을 만들 수 있다. 이는 해당 ToF camera와 장면의 조건부 오차이며 모든 광학 ToF 센서나 모든 표면에서 같은 크기·방향으로 발생한다고 일반화하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "AMCW lidar phase response and multipath",
       "source_urls": [
         "https://www.mdpi.com/2072-4292/4/1/21",
         "https://opg.optica.org/viewmedia.cfm?seq=0&uri=ao-54-33-9654"
       ],
-      "reason": "같은 픽셀에 유입되는 다중경로 반환의 위상 간섭과 거리오차를 확인했다. 투명체 측정의 구체 장면은 별도 실험 근거가 필요하다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/optical_laser_photoelectric_noncontact_measurement_tof_triangulation/fact_anchor.json",
+          "anchor_id": "multipath_mixed_pixel_error",
+          "statement": "AMCW ToF 거리 카메라에서 하나의 수광 픽셀이 직접 반환광과 다른 경로의 다중 반환광을 함께 받으면 위상 및 거리 추정에 다중경로 왜곡이 발생할 수 있다. 넓은 조명에서 투명체의 여러 장면점에서 반사된 광이 한 픽셀에 들어오면 잘못된 깊이 지도가 만들어질 수 있다. 해당 카메라 및 장면의 조건부 오차이며 모든 광학 ToF 센서나 표면에 같은 크기와 방향으로 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "AMCW lidar phase response and multipath",
+          "source_urls": [
+            "https://www.mdpi.com/2072-4292/4/1/21",
+            "https://opg.optica.org/viewmedia.cfm?seq=0&uri=ao-54-33-9654"
+          ],
+          "reason": "같은 픽셀에 유입되는 다중경로 반환의 위상 간섭과 거리오차를 확인했다. 투명체 측정의 구체 장면은 별도 실험 근거가 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/optical_laser_photoelectric_noncontact_measurement_tof_triangulation/fact_anchor.json",
