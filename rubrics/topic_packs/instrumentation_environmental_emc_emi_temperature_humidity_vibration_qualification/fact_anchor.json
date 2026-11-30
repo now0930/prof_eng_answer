@@ -38,7 +38,7 @@
     {
       "id": "ieeq_requirement_traceability",
       "anchor_id": "ieeq_requirement_traceability",
-      "statement": "환경 적격성 시험조건은 적용 제품규격, 프로젝트 사양, 설치환경 및 장비의 의도된 사용목적에 추적되어야 한다. 근거 없이 시험 강도나 지속시간을 정하지 않는다.",
+      "statement": "Qualification 시험조건은 적용 제품규격, 프로젝트 specification, 설치환경과 equipment intended use에서 추적되어야 하며 근거 없이 severity나 duration을 임의 선정하지 않는다.",
       "importance": "core",
       "keywords": [
         "requirement traceability",
@@ -55,7 +55,7 @@
         "duration"
       ],
       "accepted_explanations": [
-        "환경 적격성 시험조건은 적용 제품규격, 프로젝트 사양, 설치환경 및 장비의 의도된 사용목적에 추적되어야 한다. 근거 없이 시험 강도나 지속시간을 정하지 않는다.",
+        "Qualification 시험조건은 적용 제품규격, 프로젝트 specification, 설치환경과 equipment intended use에서 추적되어야 하며 근거 없이 severity나 duration을 임의 선정하지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -63,7 +63,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "환경 적격성 시험조건은 적용 제품규격, 프로젝트 사양, 설치환경 및 장비의 의도된 사용목적에 추적되어야 한다. 근거 없이 시험 강도나 지속시간을 정하지 않는다.",
+      "claim": "Qualification 시험조건은 적용 제품규격, 프로젝트 specification, 설치환경과 equipment intended use에서 추적되어야 하며 근거 없이 severity나 duration을 임의 선정하지 않는다.",
       "description": "ieeq_requirement_traceability qualification 계약을 평가한다."
     },
     {
@@ -472,7 +472,7 @@
     {
       "id": "ieeq_vibration_sine_random",
       "anchor_id": "ieeq_vibration_sine_random",
-      "statement": "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+      "statement": "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다.",
       "importance": "core",
       "keywords": [
         "vibration qualification",
@@ -489,7 +489,7 @@
         "axis"
       ],
       "accepted_explanations": [
-        "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+        "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -497,7 +497,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+      "claim": "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다.",
       "description": "ieeq_vibration_sine_random qualification 계약을 평가한다."
     },
     {
@@ -627,7 +627,7 @@
     {
       "id": "ieeq_measurement_instrument_control",
       "anchor_id": "ieeq_measurement_instrument_control",
-      "statement": "챔버, 전자기장 프로브, 가속도계, 전력분석기 및 기능 측정기기의 교정·검증 상태와 측정범위를 확인하여 시험 증적의 신뢰성을 확보한다.",
+      "statement": "Qualification에 사용하는 chamber, field probe, accelerometer, power analyzer와 functional measurement instrument는 필요한 calibration/verification 상태와 measurement range를 확인하여 test evidence의 신뢰성을 확보한다.",
       "importance": "core",
       "keywords": [
         "test instrumentation",
@@ -644,7 +644,7 @@
         "accelerometer"
       ],
       "accepted_explanations": [
-        "챔버, 전자기장 프로브, 가속도계, 전력분석기 및 기능 측정기기의 교정·검증 상태와 측정범위를 확인하여 시험 증적의 신뢰성을 확보한다.",
+        "Qualification에 사용하는 chamber, field probe, accelerometer, power analyzer와 functional measurement instrument는 필요한 calibration/verification 상태와 measurement range를 확인하여 test evidence의 신뢰성을 확보한다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -652,7 +652,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "챔버, 전자기장 프로브, 가속도계, 전력분석기 및 기능 측정기기의 교정·검증 상태와 측정범위를 확인하여 시험 증적의 신뢰성을 확보한다.",
+      "claim": "Qualification에 사용하는 chamber, field probe, accelerometer, power analyzer와 functional measurement instrument는 필요한 calibration/verification 상태와 measurement range를 확인하여 test evidence의 신뢰성을 확보한다.",
       "description": "ieeq_measurement_instrument_control qualification 계약을 평가한다."
     },
     {
@@ -999,7 +999,7 @@
   ],
   "core_facts": [
     "계측기 환경 적격성 평가(qualification)는 사용환경과 요구사항을 정의하고 시험항목, 조건, 시험대상(DUT) 상태, 감시항목 및 합격기준을 정하는 데서 시작한다. 시험 전 기준선, 환경 스트레스 노출, 기능감시, 시험 후 검사, 고장분석·시정조치 및 재시험 증적으로 적합성을 입증한다.",
-    "환경 적격성 시험조건은 적용 제품규격, 프로젝트 사양, 설치환경 및 장비의 의도된 사용목적에 추적되어야 한다. 근거 없이 시험 강도나 지속시간을 정하지 않는다.",
+    "Qualification 시험조건은 적용 제품규격, 프로젝트 specification, 설치환경과 equipment intended use에서 추적되어야 하며 근거 없이 severity나 duration을 임의 선정하지 않는다.",
     "EMC는 장비가 허용 가능한 전자기 환경에서 과도한 방해를 발생시키지 않으면서 요구 기능을 수행하는 적합성 개념이고, EMI는 기능에 영향을 주는 전자기 간섭 현상을 의미하므로 두 용어를 동일 개념으로 취급하지 않는다.",
     "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
     "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
@@ -1012,11 +1012,11 @@
     "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
     "Humidity stress는 insulation resistance 저하, leakage, corrosion, condensation에 따른 short/creepage risk와 sensor/electronics drift 같은 failure mechanism을 유발할 수 있으므로 기능과 외관을 함께 평가한다.",
     "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
-    "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+    "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다.",
     "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
     "Vibration 중에는 intermittent contact, connector/terminal looseness, output noise, relay chatter, communication dropout과 structural resonance 징후를 기능감시 대상으로 포함한다.",
     "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
-    "챔버, 전자기장 프로브, 가속도계, 전력분석기 및 기능 측정기기의 교정·검증 상태와 측정범위를 확인하여 시험 증적의 신뢰성을 확보한다.",
+    "Qualification에 사용하는 chamber, field probe, accelerometer, power analyzer와 functional measurement instrument는 필요한 calibration/verification 상태와 measurement range를 확인하여 test evidence의 신뢰성을 확보한다.",
     "적격성 시험 실패 시 스트레스 수준·시간, DUT 운전모드, 파형·로그, 오류코드, 리셋·복구 상태 및 재현조건을 보존하여 근본원인 분석에 활용한다.",
     "고장분석은 스트레스 발생원, 결합경로 또는 물리적 메커니즘, 영향받은 회로·기능 및 관측 증상을 인과관계로 연결한다. 증상만으로 필터, 차폐 또는 감쇠재를 임의 추가하지 않는다.",
     "시정조치 후 변경 영향범위를 평가하고 실패 시험뿐 아니라 변경의 영향을 받을 수 있는 관련 적격성 시험을 위험도에 따라 재검증하여 종결 증적을 남긴다.",

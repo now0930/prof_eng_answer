@@ -1,0 +1,72 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "environmental_qualification_severity_traces_to_intended_use",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_requirement_traceability",
+      "statement_sha256": "589691908d324b4a819c7ac16ca19a7bd21744dc266b1e9110b5f45ae65dc2bd",
+      "topic_source_sha256": "186a0d1374975b9f641de7ae14c25f4bfb9b8758f190d8d5dde86784c0a32cfc",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "IEC_60068_1_2013_TEST_TAILORING_AND_INTENDED_CONDITIONS",
+        "IEC_60068_2_2_2025_SPECIMEN_USE_AND_TEST_REPORT_REQUIREMENTS"
+      ],
+      "changed_statement": "환경 적격성 시험조건은 적용 제품규격, 프로젝트 사양, 설치환경 및 장비의 의도된 사용목적에 추적되어야 한다. 근거 없이 시험 강도나 지속시간을 정하지 않는다.",
+      "restored_statement": "Qualification 시험조건은 적용 제품규격, 프로젝트 specification, 설치환경과 equipment intended use에서 추적되어야 하며 근거 없이 severity나 duration을 임의 선정하지 않는다."
+    },
+    {
+      "fact_id": "ieeq_emc_method_calibration_and_setup_are_standard_specific",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_measurement_instrument_control",
+      "statement_sha256": "e66af0a5e02cf06d583fcd7c3e87731d8679f141f07c90c94ddb3f3409856e7d",
+      "topic_source_sha256": "186a0d1374975b9f641de7ae14c25f4bfb9b8758f190d8d5dde86784c0a32cfc",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "IEC_61000_4_2_TEST_EQUIPMENT_CALIBRATION",
+        "NASA_COPV_TEST_INSTRUMENTATION_PLAN"
+      ],
+      "changed_statement": "챔버, 전자기장 프로브, 가속도계, 전력분석기 및 기능 측정기기의 교정·검증 상태와 측정범위를 확인하여 시험 증적의 신뢰성을 확보한다.",
+      "restored_statement": "Qualification에 사용하는 chamber, field probe, accelerometer, power analyzer와 functional measurement instrument는 필요한 calibration/verification 상태와 measurement range를 확인하여 test evidence의 신뢰성을 확보한다."
+    },
+    {
+      "fact_id": "ieeq_vibration_test_method_is_selected_from_environment",
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_vibration_sine_random",
+      "statement_sha256": "3b7ebd82d90929920971f2eb9fa3df575f9b8aa6cb689d81e068727b8d145961",
+      "topic_source_sha256": "186a0d1374975b9f641de7ae14c25f4bfb9b8758f190d8d5dde86784c0a32cfc",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "IEC_60068_3_8_VIBRATION_METHOD_SELECTION",
+        "IEC_60068_2_6_SINUSOIDAL_VIBRATION",
+        "IEC_60068_2_64_RANDOM_VIBRATION"
+      ],
+      "changed_statement": "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+      "restored_statement": "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[1]",
+    "$.llm_profile.truth_schema[20]",
+    "$.llm_profile.truth_schema[15]",
+    "$.anchors[1].statement",
+    "$.anchors[1].accepted_explanations[0]",
+    "$.anchors[1].claim",
+    "$.core_facts[1]",
+    "$.anchors[20].statement",
+    "$.anchors[20].accepted_explanations[0]",
+    "$.anchors[20].claim",
+    "$.core_facts[18]",
+    "$.anchors[15].statement",
+    "$.anchors[15].accepted_explanations[0]",
+    "$.anchors[15].claim",
+    "$.core_facts[14]"
+  ]
+}

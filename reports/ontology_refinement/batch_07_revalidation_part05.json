@@ -7,9 +7,10 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 20,
+    "SUPPORTED_WITH_SCOPE": 19,
     "DERIVED_WITH_SCOPE": 2,
-    "PARTIALLY_SUPPORTED": 15
+    "PARTIALLY_SUPPORTED": 15,
+    "UNVERIFIED": 1
   },
   "rows": [
     {
@@ -356,16 +357,32 @@
     {
       "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
       "anchor_id": "ieeq_vibration_sine_random",
-      "statement": "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+      "statement": "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "MIL-STD-810 environmental engineering and IEC 60068 profiles",
       "source_urls": [
         "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
         "https://webstore.iec.ch/en/publication/544"
       ],
-      "reason": "정현파와 운용환경에 맞춘 진동 시험 프로파일을 구별한다. 공진관찰, 랜덤, 내구 및 방향은 명시된 설치환경·요구에 연결한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+          "anchor_id": "ieeq_vibration_sine_random",
+          "statement": "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "MIL-STD-810 environmental engineering and IEC 60068 profiles",
+          "source_urls": [
+            "https://quicksearch.dla.mil/qsdocdetails.aspx?ident_number=35978&lang=en",
+            "https://webstore.iec.ch/en/publication/544"
+          ],
+          "reason": "정현파와 운용환경에 맞춘 진동 시험 프로파일을 구별한다. 공진관찰, 랜덤, 내구 및 방향은 명시된 설치환경·요구에 연결한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
