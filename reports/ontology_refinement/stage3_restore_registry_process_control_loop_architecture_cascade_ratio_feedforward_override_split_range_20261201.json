@@ -1,0 +1,42 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "process_control_loop_architecture_cascade_ratio_feedforward_override_split_range",
+  "rows": [
+    {
+      "fact_id": "relation_control_offset_setpoint",
+      "topic_id": "process_control_loop_architecture_cascade_ratio_feedforward_override_split_range",
+      "anchor_id": "relation_control_offset_setpoint",
+      "current_statement": "관계제어는 기준 측정변수에 지정한 차이값을 더하거나 빼서 종속 제어기의 설정값을 생성하고 두 변수의 차이를 유지한다. 비율을 곱하여 유지하는 비율제어와 구분한다.",
+      "restored_statement": "Relation 제어는 기준 측정변수에 지정한 차이값을 더하거나 빼서 종속 제어기의 설정값을 만들고 두 변수의 차이를 유지한다; 비율을 곱해 유지하는 Ratio 제어와 구분한다."
+    },
+    {
+      "fact_id": "feedforward_dynamic_compensation_timing",
+      "topic_id": "process_control_loop_architecture_cascade_ratio_feedforward_override_split_range",
+      "anchor_id": "feedforward_dynamic_compensation_timing",
+      "current_statement": "동적 피드포워드 보상은 측정 외란의 영향 경로와 조작변수의 보상 경로 사이의 지연 및 시정수 차이를 고려한다. 두 영향이 제어변수에 가능한 한 같은 시점에 도달하도록 진상·지상 보상이나 지연을 설계하되 실현 불가능한 선행 동작을 요구하지 않는다.",
+      "restored_statement": "동적 Feedforward 보상은 측정 외란의 공정 영향 경로와 조작변수의 보상 경로 사이에 있는 지연·시정수 차이를 고려해 두 영향이 제어변수에서 가능한 한 같은 시점에 도달하도록 보상기의 lead-lag 또는 지연을 설계한다. 실현 불가능한 선행 동작을 요구해서는 안 된다."
+    },
+    {
+      "fact_id": "limit_control_bound_signal",
+      "topic_id": "process_control_loop_architecture_cascade_ratio_feedforward_override_split_range",
+      "anchor_id": "limit_control_bound_signal",
+      "current_statement": "리미트 제어는 설정값 또는 제어신호에 지정된 상한과 하한을 적용한다. 측정신호 선택 및 여러 제어기의 출력 선택과는 입력 위치와 목적이 다르다.",
+      "restored_statement": "Limit 제어는 설정값 또는 제어신호에 지정된 상·하한을 적용하며, 측정신호 선택이나 여러 제어기의 출력 선택과는 입력 위치·목적이 다르다."
+    }
+  ],
+  "mirror_paths": [
+    "$.anchors[15].statement",
+    "$.anchors[15].claim",
+    "$.anchors[15].description",
+    "$.anchors[16].statement",
+    "$.anchors[16].claim",
+    "$.anchors[16].description",
+    "$.anchors[17].statement",
+    "$.anchors[17].claim",
+    "$.anchors[17].description"
+  ],
+  "score_effect": "none"
+}
