@@ -1,0 +1,35 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control",
+  "rows": [
+    {
+      "fact_id": "simulation_credibility_is_limited_to_intended_use_and_validated_domain",
+      "topic_id": "physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control",
+      "anchor_id": "simulation_scenario_coverage",
+      "current_statement": "시뮬레이션 결과의 신뢰성은 의도된 사용목적과 검증된 조건·영역에 연결된다. 검증 지점이나 영역 밖에 적용하려면 별도의 공학적 정당화가 필요하며 시뮬레이션 결과만으로 해당 영역의 성능이 입증되지는 않는다.",
+      "restored_statement": "Simulation 결과의 신뢰성은 intended use와 검증된 조건·영역에 연결된다. 검증 지점이나 검증 영역 밖으로 결과를 적용할 때는 별도의 공학적 정당화가 필요하며, 시뮬레이션 결과만으로 그 영역의 성능이 입증되는 것은 아니다."
+    },
+    {
+      "fact_id": "synthetic_robot_data_can_cover_rare_cases_but_requires_sim_to_real_validation",
+      "topic_id": "physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control",
+      "anchor_id": "synthetic_data_domain_gap",
+      "current_statement": "합성데이터는 희귀·위험상황의 데이터를 보강할 수 있다. 센서 잡음, 재질, 조명, 접촉 및 사람의 행동에 대한 실제 환경과의 차이(domain gap)는 실제 데이터로 확인한다.",
+      "restored_statement": "Synthetic Data는 희귀상황과 위험상황을 보강할 수 있으나 Sensor Noise, Material, Lighting, Contact와 Human 행동의 Domain Gap을 실제 Data로 확인해야 한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[17].statement",
+    "$.anchors[16].statement",
+    "$.anchors[16].accepted_explanations[0]",
+    "$.anchors[16].claim",
+    "$.anchors[16].description",
+    "$.anchors[17].statement",
+    "$.anchors[17].accepted_explanations[0]",
+    "$.anchors[17].claim",
+    "$.anchors[17].description"
+  ],
+  "score_effect": "none"
+}

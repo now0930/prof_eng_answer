@@ -8,8 +8,9 @@
   },
   "counts": {
     "PARTIALLY_SUPPORTED": 7,
-    "SUPPORTED_WITH_SCOPE": 8,
-    "DERIVED_WITH_SCOPE": 5
+    "SUPPORTED_WITH_SCOPE": 7,
+    "DERIVED_WITH_SCOPE": 4,
+    "UNVERIFIED": 2
   },
   "rows": [
     {
@@ -216,15 +217,30 @@
     {
       "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
       "anchor_id": "simulation_scenario_coverage",
-      "statement": "시뮬레이션 결과의 신뢰성은 의도된 사용목적과 검증된 조건·영역에 연결된다. 검증 지점이나 영역 밖에 적용하려면 별도의 공학적 정당화가 필요하며 시뮬레이션 결과만으로 해당 영역의 성능이 입증되지는 않는다.",
+      "statement": "Simulation 결과의 신뢰성은 intended use와 검증된 조건·영역에 연결된다. 검증 지점이나 검증 영역 밖으로 결과를 적용할 때는 별도의 공학적 정당화가 필요하며, 시뮬레이션 결과만으로 그 영역의 성능이 입증되는 것은 아니다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "NASA-STD-7009B, model and simulation credibility",
       "source_urls": [
         "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf"
       ],
-      "reason": "시뮬레이션의 사용목적과 검증 영역을 문서화한다. 영역 밖 결과는 별도의 타당화가 필요한 상태로 다룬다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+          "anchor_id": "simulation_scenario_coverage",
+          "statement": "시뮬레이션 결과의 신뢰성은 의도된 사용목적과 검증된 조건·영역에 연결된다. 검증 지점이나 영역 밖에 적용하려면 별도의 공학적 정당화가 필요하며 시뮬레이션 결과만으로 해당 영역의 성능이 입증되지는 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "NASA-STD-7009B, model and simulation credibility",
+          "source_urls": [
+            "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf"
+          ],
+          "reason": "시뮬레이션의 사용목적과 검증 영역을 문서화한다. 영역 밖 결과는 별도의 타당화가 필요한 상태로 다룬다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
@@ -259,16 +275,32 @@
     {
       "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
       "anchor_id": "synthetic_data_domain_gap",
-      "statement": "합성데이터는 희귀·위험상황의 데이터를 보강할 수 있다. 센서 잡음, 재질, 조명, 접촉 및 사람의 행동에 대한 실제 환경과의 차이(domain gap)는 실제 데이터로 확인한다.",
+      "statement": "Synthetic Data는 희귀상황과 위험상황을 보강할 수 있으나 Sensor Noise, Material, Lighting, Contact와 Human 행동의 Domain Gap을 실제 Data로 확인해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "DERIVED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Tobin et al., Domain Randomization / NASA-STD-7009B, model and simulation credibility",
       "source_urls": [
         "https://arxiv.org/abs/1703.06907",
         "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf"
       ],
-      "reason": "합성 환경의 시각·센서 조건 변동은 실세계 전이를 돕는다. 드문 상황과 접촉·인간행동까지 적용하려면 실제 조건의 대표성을 따로 검증한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+          "anchor_id": "synthetic_data_domain_gap",
+          "statement": "합성데이터는 희귀·위험상황의 데이터를 보강할 수 있다. 센서 잡음, 재질, 조명, 접촉 및 사람의 행동에 대한 실제 환경과의 차이(domain gap)는 실제 데이터로 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Tobin et al., Domain Randomization / NASA-STD-7009B, model and simulation credibility",
+          "source_urls": [
+            "https://arxiv.org/abs/1703.06907",
+            "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf"
+          ],
+          "reason": "합성 환경의 시각·센서 조건 변동은 실세계 전이를 돕는다. 드문 상황과 접촉·인간행동까지 적용하려면 실제 조건의 대표성을 따로 검증한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
