@@ -1,0 +1,58 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "calibration_as_found_as_left_and_oot_impact_assessment",
+      "topic_id": "control_system_operations_maintenance_calibration_inspection_spares_kpi",
+      "anchor_id": "calibration_as_found_as_left_oot",
+      "statement_sha256": "81d22ea513d3b9b2a4d70d69759404eebcfc92421dd7032397f1a1a1cc78607c",
+      "topic_source_sha256": "5a629a6504c9820a4ee095cf7afb3a2abf890d60d41fa118db76325f7aa9a79b",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "WIPP-WP10-AD3029-REV8",
+        "NIST-OWM-FIELD-STANDARDS-ASFOUND-ASLEFT",
+        "NIST-HB145-OOT-QUALITY-IMPACT"
+      ],
+      "changed_statement": "교정에서는 조정 전(as-found) 값과 조정·교정 후(as-left) 값을 구분하여 기록한다. 허용오차 이탈이 발견되면 영향기간과 관련 공정·품질 데이터의 유효성을 평가한다.",
+      "restored_statement": "교정에서는 조정 전 As-Found 값과 조정·교정 후 As-Left 값을 구분해 기록하고, 허용오차를 벗어난 Out-of-Tolerance가 발견되면 영향기간과 관련 공정·품질 데이터의 유효성을 평가해야 한다."
+    },
+    {
+      "fact_id": "maintenance_program_separates_routine_inspection_and_functional_checks",
+      "topic_id": "control_system_operations_maintenance_calibration_inspection_spares_kpi",
+      "anchor_id": "inspection_program_routine_functional_loop",
+      "statement_sha256": "c76e8b8ed61fcebedf889a85f2180a1a862d5e33039f4efb3cd467ad682f0a45",
+      "topic_source_sha256": "5a629a6504c9820a4ee095cf7afb3a2abf890d60d41fa118db76325f7aa9a79b",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "ISA_IEC_62382_LOOP_CHECK_SCOPE_2026",
+        "OSHA_1910_119_APP_C_MECHANICAL_INTEGRITY_INSPECTION_TEST_SCOPE",
+        "NASA_RCM_AUTOMATIC_VALVE_INSPECTION_AND_OPERATION_CHECK"
+      ],
+      "changed_statement": "점검계획은 외관, 전원, 배선, 접지, 배관, 누설 및 환경상태의 일상점검과 기능시험, 루프점검, 인터록·경보 시험 등의 기능검증을 목적과 위험에 따라 구분한다.",
+      "restored_statement": "점검 프로그램은 외관·전원·배선·접지·배관·누설·환경상태 같은 Routine Inspection과 기능시험, Loop Check, 인터록·알람 시험 등 기능검증을 목적과 위험에 따라 구분해 계획한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[8]",
+    "$.llm_profile.safe_conditions[8]",
+    "$.llm_profile.truth_schema[10]",
+    "$.llm_profile.safe_conditions[10]",
+    "$.anchors[8].statement",
+    "$.anchors[8].claim",
+    "$.anchors[8].description",
+    "$.safe_expressions[8]",
+    "$.core_facts[8]",
+    "$.anchors[10].statement",
+    "$.anchors[10].claim",
+    "$.anchors[10].description",
+    "$.safe_expressions[10]",
+    "$.core_facts[10]"
+  ]
+}
