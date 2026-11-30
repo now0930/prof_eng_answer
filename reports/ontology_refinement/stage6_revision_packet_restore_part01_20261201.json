@@ -1,0 +1,84 @@
+{
+  "schema_version": "ontology_refinement.stage6.review_packet_restore.v1",
+  "status": "RESTORED_EXACT_SNAPSHOT_TEXT_AWAITING_CI",
+  "date": "2026-12-01",
+  "parent": "08d3f03cb3f3a53d0e9462a744b2a35d3a1b7014",
+  "snapshot": "reports/fact_anchor_revision_chatgpt_review_80_20261110.csv",
+  "snapshot_blob": "856780247e7defe5235dc30de5bba5e002c1bec4",
+  "changes": [
+    {
+      "topic": "feedback_system_closed_loop_sensitivity_steady_state_error",
+      "anchor_id": "feedback_field_design_validation",
+      "before": "현장 설계에서는 센서 잡음과 필터, 샘플링 주기, 통신·공정 지연, 구동기 용량과 포화, 안티와인드업, 설정값 프리필터 및 피드포워드를 검토한다. Bode/Nyquist 안정여유, 시간응답, 외란응답 및 포화시험으로 설계를 검증한다.",
+      "after": "현장 설계에서는 센서 잡음과 필터, 샘플링 주기, 통신·공정 지연, 액추에이터 용량과 포화, anti-windup, set-point prefilter와 feedforward를 검토하고 Bode/Nyquist 안정여유, 시간응답, 외란응답 및 포화시험으로 검증한다.",
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "occurrences": 3,
+      "old_blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636"
+    },
+    {
+      "topic": "feedback_system_closed_loop_sensitivity_steady_state_error",
+      "anchor_id": "feedback_field_design_validation",
+      "before": "현장 설계에서는 센서 잡음과 필터, 샘플링 주기, 통신·공정 지연, 구동기 용량과 포화, 안티와인드업, 설정값 프리필터 및 피드포워드를 검토한다. Bode/Nyquist 안정여유, 시간응답, 외란응답 및 포화시험으로 설계를 검증한다.",
+      "after": "현장 설계에서는 센서 잡음과 필터, 샘플링 주기, 통신·공정 지연, 액추에이터 용량과 포화, anti-windup, set-point prefilter와 feedforward를 검토하고 Bode/Nyquist 안정여유, 시간응답, 외란응답 및 포화시험으로 검증한다.",
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json",
+      "occurrences": 1,
+      "old_blob": "6293d929b9cb5a1806ff07fbd9379b9bff63f891"
+    },
+    {
+      "topic": "industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle",
+      "anchor_id": "production_monitoring",
+      "before": "운영 중에는 입력 품질, 결측값, 범위, 지연시간, 예측분포, 성능, 오경보, 사용자 조치 및 시스템 건전성을 지속적으로 감시한다.",
+      "after": "운영 중에는 입력 품질, Missing, Range, Latency, Prediction 분포, 성능, False Alarm, 사용자 조치와 System Health를 지속 Monitoring한다.",
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "occurrences": 4,
+      "old_blob": "05a54b2c81849b381dc0ef232916313567dd7985"
+    },
+    {
+      "topic": "industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle",
+      "anchor_id": "representative_data",
+      "before": "학습데이터는 정상·고장 상태, 운전모드, 제품, 계절, 정비상태 및 센서 품질을 대표하도록 구성하고 수집 편향과 라벨 품질을 기록한다.",
+      "after": "Training Data는 정상·고장·운전모드·제품·계절·정비상태와 Sensor 품질을 대표해야 하며 수집 편향과 Label 품질을 기록해야 한다.",
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "occurrences": 4,
+      "old_blob": "05a54b2c81849b381dc0ef232916313567dd7985"
+    },
+    {
+      "topic": "industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle",
+      "anchor_id": "production_monitoring",
+      "before": "운영 중에는 입력 품질, 결측값, 범위, 지연시간, 예측분포, 성능, 오경보, 사용자 조치 및 시스템 건전성을 지속적으로 감시한다.",
+      "after": "운영 중에는 입력 품질, Missing, Range, Latency, Prediction 분포, 성능, False Alarm, 사용자 조치와 System Health를 지속 Monitoring한다.",
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "occurrences": 1,
+      "old_blob": "5db750da5c7aebab248ebb74dd396169a3cc18f3"
+    },
+    {
+      "topic": "industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle",
+      "anchor_id": "representative_data",
+      "before": "학습데이터는 정상·고장 상태, 운전모드, 제품, 계절, 정비상태 및 센서 품질을 대표하도록 구성하고 수집 편향과 라벨 품질을 기록한다.",
+      "after": "Training Data는 정상·고장·운전모드·제품·계절·정비상태와 Sensor 품질을 대표해야 하며 수집 편향과 Label 품질을 기록해야 한다.",
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "occurrences": 1,
+      "old_blob": "5db750da5c7aebab248ebb74dd396169a3cc18f3"
+    },
+    {
+      "topic": "nyquist_stability_criterion_gain_phase_margin",
+      "anchor_id": "field_robustness_validation",
+      "before": "현장 이득은 Nyquist 안정 경계에서 여유를 두어 선정하며 운전점, 모델오차, 시간지연, 잡음 및 포화의 영향을 검증한다.",
+      "after": "현장 이득은 Nyquist 임계경계에서 여유를 두고 운전점, 모델 오차, 지연, 잡음과 포화를 검증한다.",
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "occurrences": 2,
+      "old_blob": "22cdf0c0dce0c27fc167e39f91d2cf30dbc0dfe3"
+    },
+    {
+      "topic": "nyquist_stability_criterion_gain_phase_margin",
+      "anchor_id": "field_robustness_validation",
+      "before": "현장 이득은 Nyquist 안정 경계에서 여유를 두어 선정하며 운전점, 모델오차, 시간지연, 잡음 및 포화의 영향을 검증한다.",
+      "after": "현장 이득은 Nyquist 임계경계에서 여유를 두고 운전점, 모델 오차, 지연, 잡음과 포화를 검증한다.",
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+      "occurrences": 1,
+      "old_blob": "eee382f1218d7b153ba9a4c66b47665656d6be9d"
+    }
+  ],
+  "policy": "Only exact canonical statement and byte-exact text mirrors replaced; other fields preserved. Dated 80-row review packet, frozen completed reviews, HOLD/exclusions and approval untouched. Prior proposed changes deferred, not newly approved.",
+  "validation": "JSON parse and exact anchor match PASS; runtime NOT_RUN"
+}
