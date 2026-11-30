@@ -8,8 +8,9 @@
   },
   "counts": {
     "DERIVED_WITH_SCOPE": 5,
-    "SUPPORTED_WITH_SCOPE": 29,
-    "PARTIALLY_SUPPORTED": 10
+    "SUPPORTED_WITH_SCOPE": 28,
+    "PARTIALLY_SUPPORTED": 10,
+    "UNVERIFIED": 1
   },
   "rows": [
     {
@@ -602,16 +603,32 @@
     {
       "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
       "anchor_id": "resistive_sensor_ac_measurement",
-      "statement": "저항식 습도센서의 여자 방식은 소자 사양에 따른다. HDK는 HIS-08V를 포함한 HIS-08 계열의 저항식 소자에 교류 구동을 지정하고 직류 인가를 제한한다. 구동 파형, 주파수 및 판독회로는 해당 제품 지침을 확인한다.",
+      "statement": "저항식 습도 센서의 여자 방식은 소자 사양에 따른다. HDK는 HIS-08V가 포함된 HIS-08 계열 저항식 소자에 AC 구동을 지정하고 DC 인가를 제한한다. 구동 파형·주파수와 판독 회로는 해당 제품 지침을 확인한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "HDK HIS-08 product specifications and resistive humidity application manual",
       "source_urls": [
         "https://www.hdk.co.jp/en/wp-content/uploads/2025/05/spj_his_08_en_20260409.pdf",
         "https://www.hdk.co.jp/pdf/tece/appe_krh1901003.pdf"
       ],
-      "reason": "HIS-08 계열 AC 정격과 교류 구동 예시를 확인했다. DC를 인가하는 방식 또는 임의 주파수로 다른 소자에 적용할 근거는 아니다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+          "anchor_id": "resistive_sensor_ac_measurement",
+          "statement": "저항식 습도센서의 여자 방식은 소자 사양에 따른다. HDK는 HIS-08V를 포함한 HIS-08 계열의 저항식 소자에 교류 구동을 지정하고 직류 인가를 제한한다. 구동 파형, 주파수 및 판독회로는 해당 제품 지침을 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "HDK HIS-08 product specifications and resistive humidity application manual",
+          "source_urls": [
+            "https://www.hdk.co.jp/en/wp-content/uploads/2025/05/spj_his_08_en_20260409.pdf",
+            "https://www.hdk.co.jp/pdf/tece/appe_krh1901003.pdf"
+          ],
+          "reason": "HIS-08 계열 AC 정격과 교류 구동 예시를 확인했다. DC를 인가하는 방식 또는 임의 주파수로 다른 소자에 적용할 근거는 아니다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
