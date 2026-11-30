@@ -1,0 +1,36 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "globe_valve_flow_induced_axial_and_transverse_loads",
+      "topic_id": "control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe",
+      "anchor_id": "control_valve_dynamic_flow_force_momentum_side_load",
+      "statement_sha256": "c35f20252153f122cd4536e4b3f7d09910f9116cf176f8c94313bf1e4f39a475",
+      "topic_source_sha256": "564a48ddaaf5690a4b6bd3e76bd4860e828e5826ee06f8e5317b2dd499ec309a",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "EMERSON_FISHER_SOURCEBOOK_ACTUATOR_SIZING_DYNAMIC_FORCES",
+        "FERRARI_2009_GLOBE_VALVE_TRANSVERSE_LOAD_EXPERIMENT",
+        "CONTROL_VOLUME_LINEAR_MOMENTUM_BALANCE"
+      ],
+      "changed_statement": "밸브가 열린 상태에서는 압력분포 및 유체 운동량의 변화로 축방향 동적 유체력과 비대칭 측면하중이 발생할 수 있다.",
+      "restored_statement": "밸브가 열린 상태에서는 압력분포와 유체 운동량 변화로 축방향 동적 유체력과 비대칭 측면하중이 발생할 수 있다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[7]",
+    "$.llm_profile.safe_conditions[7]",
+    "$.anchors[7].statement",
+    "$.anchors[7].accepted_explanations[0]",
+    "$.anchors[7].claim",
+    "$.safe_expressions[7]",
+    "$.core_facts[7]"
+  ]
+}
