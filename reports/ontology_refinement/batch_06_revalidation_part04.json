@@ -7,8 +7,8 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "DERIVED_WITH_SCOPE": 4,
-    "SUPPORTED_WITH_SCOPE": 12,
+    "DERIVED_WITH_SCOPE": 3,
+    "SUPPORTED_WITH_SCOPE": 13,
     "PARTIALLY_SUPPORTED": 4,
     "UNVERIFIED": 3
   },
@@ -298,16 +298,33 @@
     {
       "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
       "anchor_id": "increase_downstream_pressure_prevention",
-      "statement": "Process에서 가능한 경우 downstream pressure를 높이면 bubble collapse risk를 줄이거나 vapor formation margin을 개선할 수 있다.",
+      "statement": "공정에서 허용되는 경우 하류압력을 충분히 높여 축류부의 최소압력이 해당 온도의 증기압 아래로 떨어지지 않도록 하면 밸브의 캐비테이션을 방지할 수 있다. 배압장치에는 캐비테이션이 옮겨갈 수 있고 운전조건이나 장치 마모로 효과가 달라지므로 밸브와 장치를 함께 검토한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "DERIVED_WITH_SCOPE",
-      "source_locator": "Fisher Control Valve Handbook §§5.14.1–5.14.3; Spirax Sarco, Cavitation and flashing",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Chapter 4, Cavitation Control Hardware Alternatives/System Design, printed pp.4-13–4-14/PDF pp.70–71; correctly sized backpressure device raises vena-contracta pressure above vapor pressure; same section warns it may cavitate, works only for one condition and wear lowers backpressure.",
       "source_urls": [
-        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
-        "https://www.spiraxsarco.com/learn-about-steam/control-hardware-electric-pneumatic-actuation/control-valve-sizing-for-water-systems?sc_lang=ja-JP"
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf"
       ],
-      "reason": "P1 및 유체 온도 등을 유지한 상태에서 P2를 높여 목부 최저압이 충분히 올라가면 기포 형성을 피할 수 있다. 이미 생성된 기포가 남아 있는 경우에는 압력 회복으로 붕괴할 수 있고 flashing에서 cavitation으로 바뀔 수 있어 P2 상승만으로 붕괴 위험 감소를 보장할 수 없다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+          "anchor_id": "increase_downstream_pressure_prevention",
+          "statement": "Process에서 가능한 경우 downstream pressure를 높이면 bubble collapse risk를 줄이거나 vapor formation margin을 개선할 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook §§5.14.1–5.14.3; Spirax Sarco, Cavitation and flashing",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.spiraxsarco.com/learn-about-steam/control-hardware-electric-pneumatic-actuation/control-valve-sizing-for-water-systems?sc_lang=ja-JP"
+          ],
+          "reason": "P1 및 유체 온도 등을 유지한 상태에서 P2를 높여 목부 최저압이 충분히 올라가면 기포 형성을 피할 수 있다. 이미 생성된 기포가 남아 있는 경우에는 압력 회복으로 붕괴할 수 있고 flashing에서 cavitation으로 바뀔 수 있어 P2 상승만으로 붕괴 위험 감소를 보장할 수 없다.",
+          "approval": "NOT_APPROVED"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_control_valve_cavitation_flashing_choked_flow_damage_prevention_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
