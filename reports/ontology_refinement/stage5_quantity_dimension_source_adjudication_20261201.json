@@ -1,0 +1,1352 @@
+{
+  "title": "Stage 5 original-book quantity, dimension and formula review",
+  "reviewed_commit": "05f6fac74280bae4a734b05acfd30dd6952a6d79",
+  "review_date": "2026-12-01",
+  "status": "SOURCE_REVIEW_AND_DIMENSION_CHECK_COMPLETE_NOT_APPLIED",
+  "stage5_exit": "NOT_COMPLETE",
+  "score_effect": "none",
+  "approval": "NOT_APPROVED",
+  "runtime_changes": false,
+  "source_blobs": {
+    "reports/ontology_refinement/stage5_quantity_relation_proposals.json": "3c7dfa19160e733606dec05c9aef28e3cab6b8c9",
+    "grading_ontology/dimensions.json": "b2b178699f7a6843af9a5d900b0bc1d92d618a71",
+    "grading_ontology/quantities.json": "06c64c708f3fc0102d178747058e92e167a8d9d2",
+    "grading_ontology/engineering_concepts.json": "b70a99c8cdc4e069d2dcf32c18a5efbdafa921ad",
+    "grading_ontology/relations.json": "b8e05fe0ddbf0cf5a6f8e2e28f3e4bae3f26e1d6"
+  },
+  "source_review": {
+    "method": "Reopened four exact Google Drive originals as readable text; used specific passages and printed locators. Dimensional checks derived independently from base-unit identities. Private file URLs and book extracts not committed.",
+    "books": [
+      "Kuphaldt, Lessons in Industrial Instrumentation v2.32",
+      "Smith & Simpson, The Safety Critical Systems Handbook, 4th ed.",
+      "Ogata, Modern Control Engineering, 5th ed.",
+      "Fraden, Handbook of Modern Sensors, 4th ed."
+    ]
+  },
+  "counts": {
+    "dimension_candidates": 21,
+    "quantity_candidates": 35,
+    "formula_candidates": 6,
+    "formula_direct_with_scope": 4,
+    "formula_derived_with_scope": 2,
+    "quantity_existing_concept_id_overlap": 3,
+    "quantity_normative_definition_hold": 1
+  },
+  "dimensions": [
+    {
+      "id": "time",
+      "exponents": {
+        "time": 1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "elapsed_time",
+          "si_unit": "s",
+          "derived_exponents": {
+            "time": 1
+          },
+          "matches": true
+        },
+        {
+          "quantity_id": "test_interval",
+          "si_unit": "s",
+          "derived_exponents": {
+            "time": 1
+          },
+          "matches": true
+        },
+        {
+          "quantity_id": "mean_repair_time",
+          "si_unit": "s",
+          "derived_exponents": {
+            "time": 1
+          },
+          "matches": true
+        },
+        {
+          "quantity_id": "time_constant",
+          "si_unit": "s",
+          "derived_exponents": {
+            "time": 1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "length",
+      "exponents": {
+        "length": 1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "length",
+          "si_unit": "m",
+          "derived_exponents": {
+            "length": 1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "area",
+      "exponents": {
+        "length": 2
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "area",
+          "si_unit": "m²",
+          "derived_exponents": {
+            "length": 2
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "volume",
+      "exponents": {
+        "length": 3
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "volume",
+          "si_unit": "m³",
+          "derived_exponents": {
+            "length": 3
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "mass",
+      "exponents": {
+        "mass": 1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "mass",
+          "si_unit": "kg",
+          "derived_exponents": {
+            "mass": 1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "velocity",
+      "exponents": {
+        "length": 1,
+        "time": -1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "local_velocity",
+          "si_unit": "m/s",
+          "derived_exponents": {
+            "length": 1,
+            "time": -1
+          },
+          "matches": true
+        },
+        {
+          "quantity_id": "mean_normal_velocity",
+          "si_unit": "m/s",
+          "derived_exponents": {
+            "length": 1,
+            "time": -1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "acceleration",
+      "exponents": {
+        "length": 1,
+        "time": -2
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "acceleration",
+          "si_unit": "m/s²",
+          "derived_exponents": {
+            "length": 1,
+            "time": -2
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "mass_density",
+      "exponents": {
+        "mass": 1,
+        "length": -3
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "density",
+          "si_unit": "kg/m³",
+          "derived_exponents": {
+            "mass": 1,
+            "length": -3
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "pressure",
+      "exponents": {
+        "mass": 1,
+        "length": -1,
+        "time": -2
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "pressure",
+          "si_unit": "Pa",
+          "derived_exponents": {
+            "mass": 1,
+            "length": -1,
+            "time": -2
+          },
+          "matches": true
+        },
+        {
+          "quantity_id": "differential_pressure",
+          "si_unit": "Pa",
+          "derived_exponents": {
+            "mass": 1,
+            "length": -1,
+            "time": -2
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "volumetric_flow_rate",
+      "exponents": {
+        "length": 3,
+        "time": -1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "volumetric_flow",
+          "si_unit": "m³/s",
+          "derived_exponents": {
+            "length": 3,
+            "time": -1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "mass_flow_rate",
+      "exponents": {
+        "mass": 1,
+        "time": -1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "mass_flow",
+          "si_unit": "kg/s",
+          "derived_exponents": {
+            "mass": 1,
+            "time": -1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "dynamic_viscosity",
+      "exponents": {
+        "mass": 1,
+        "length": -1,
+        "time": -1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "dynamic_viscosity",
+          "si_unit": "Pa·s",
+          "derived_exponents": {
+            "mass": 1,
+            "length": -1,
+            "time": -1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "temperature",
+      "exponents": {
+        "temperature": 1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "absolute_temperature",
+          "si_unit": "K",
+          "derived_exponents": {
+            "temperature": 1
+          },
+          "matches": true
+        },
+        {
+          "quantity_id": "temperature_difference",
+          "si_unit": "K",
+          "derived_exponents": {
+            "temperature": 1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Same exponent for temperature and temperature interval; affine conversion semantics differ."
+    },
+    {
+      "id": "electric_current",
+      "exponents": {
+        "current": 1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "electric_current",
+          "si_unit": "A",
+          "derived_exponents": {
+            "current": 1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "electric_voltage",
+      "exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -3,
+        "current": -1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "electric_voltage",
+          "si_unit": "V",
+          "derived_exponents": {
+            "mass": 1,
+            "length": 2,
+            "time": -3,
+            "current": -1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "electric_resistance",
+      "exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -3,
+        "current": -2
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "electric_resistance",
+          "si_unit": "Ω",
+          "derived_exponents": {
+            "mass": 1,
+            "length": 2,
+            "time": -3,
+            "current": -2
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "electric_capacitance",
+      "exponents": {
+        "mass": -1,
+        "length": -2,
+        "time": 4,
+        "current": 2
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "electric_capacitance",
+          "si_unit": "F",
+          "derived_exponents": {
+            "current": 2,
+            "time": 4,
+            "mass": -1,
+            "length": -2
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "force",
+      "exponents": {
+        "mass": 1,
+        "length": 1,
+        "time": -2
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "force",
+          "si_unit": "N",
+          "derived_exponents": {
+            "mass": 1,
+            "length": 1,
+            "time": -2
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "energy_or_torque",
+      "exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -2
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "torque",
+          "si_unit": "N·m",
+          "derived_exponents": {
+            "mass": 1,
+            "length": 2,
+            "time": -2
+          },
+          "matches": true
+        },
+        {
+          "quantity_id": "energy",
+          "si_unit": "J",
+          "derived_exponents": {
+            "mass": 1,
+            "length": 2,
+            "time": -2
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Shared exponent vector only; energy and torque retain distinct quantity kinds and units."
+    },
+    {
+      "id": "power",
+      "exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -3
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "power",
+          "si_unit": "W",
+          "derived_exponents": {
+            "mass": 1,
+            "length": 2,
+            "time": -3
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    },
+    {
+      "id": "inverse_temperature",
+      "exponents": {
+        "temperature": -1
+      },
+      "unit_derivation": [
+        {
+          "quantity_id": "temperature_coefficient_of_resistance",
+          "si_unit": "K⁻¹",
+          "derived_exponents": {
+            "temperature": -1
+          },
+          "matches": true
+        }
+      ],
+      "status": "DIMENSIONALLY_CONSISTENT_REVIEW_ONLY",
+      "note": "Exponent vector is derived from SI base/derived unit identities; not an assertion of physical interchangeability."
+    }
+  ],
+  "quantities": [
+    {
+      "id": "elapsed_time",
+      "dimension": "time",
+      "si_unit": "s",
+      "label_ko": "시간",
+      "derived_exponents": {
+        "time": 1
+      },
+      "source_locator": "Ogata, Modern Control Engineering, 5th ed., Ch.4 p.110; time in seconds in dynamic equation.",
+      "semantic_scope": "Duration, not timestamp or sampling frequency.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "test_interval",
+      "dimension": "time",
+      "si_unit": "s",
+      "label_ko": "시험주기",
+      "derived_exponents": {
+        "time": 1
+      },
+      "source_locator": "Smith & Simpson, The Safety Critical Systems Handbook, 4th ed., Ch.5 §5.2 introduction, proof-test interval T and mean downtime.",
+      "semantic_scope": "Distinguish periodic proof-test interval from diagnostic interval and repair duration.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "mean_repair_time",
+      "dimension": "time",
+      "si_unit": "s",
+      "label_ko": "평균 수리시간",
+      "derived_exponents": {
+        "time": 1
+      },
+      "source_locator": "Smith & Simpson, The Safety Critical Systems Handbook, 4th ed., Ch.5 §5.2 introduction, active MTTR plus logistic delays.",
+      "semantic_scope": "Active repair duration versus full mean downtime; define MTTR convention by source/model.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "length",
+      "dimension": "length",
+      "si_unit": "m",
+      "label_ko": "길이",
+      "derived_exponents": {
+        "length": 1
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "Length, not area or displacement sign convention.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "area",
+      "dimension": "area",
+      "si_unit": "m²",
+      "label_ko": "단면적",
+      "derived_exponents": {
+        "length": 2
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "Area of specified cross section, not arbitrary surface.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "volume",
+      "dimension": "volume",
+      "si_unit": "m³",
+      "label_ko": "체적",
+      "derived_exponents": {
+        "length": 3
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "Geometric volume, distinct from volumetric flow.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "mass",
+      "dimension": "mass",
+      "si_unit": "kg",
+      "label_ko": "질량",
+      "derived_exponents": {
+        "mass": 1
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "Mass, not weight/force.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "local_velocity",
+      "dimension": "velocity",
+      "si_unit": "m/s",
+      "label_ko": "국소 유속",
+      "derived_exponents": {
+        "length": 1,
+        "time": -1
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions. Kuphaldt, Lessons in Industrial Instrumentation v2.32, §22.4, pipe area and average velocity.",
+      "semantic_scope": "Local vector or normal component requires specified location/direction; not automatically average.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "mean_normal_velocity",
+      "dimension": "velocity",
+      "si_unit": "m/s",
+      "label_ko": "단면 평균 법선유속",
+      "derived_exponents": {
+        "length": 1,
+        "time": -1
+      },
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, §22.4, pp.1666–1667, Q=Av.",
+      "semantic_scope": "Signed area average of normal velocity; derived extension of average pipe velocity, not single local reading.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_WITH_EXPLICIT_SCOPE",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "acceleration",
+      "dimension": "acceleration",
+      "si_unit": "m/s²",
+      "label_ko": "가속도",
+      "derived_exponents": {
+        "length": 1,
+        "time": -2
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "Linear acceleration, not angular acceleration.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "density",
+      "dimension": "mass_density",
+      "si_unit": "kg/m³",
+      "label_ko": "밀도",
+      "derived_exponents": {
+        "mass": 1,
+        "length": -3
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions. Kuphaldt, Lessons in Industrial Instrumentation v2.32, §22.1, pp.1601–1602, mass density.",
+      "semantic_scope": "Mass per volume; distinguish specific gravity (dimensionless).",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "pressure",
+      "dimension": "pressure",
+      "si_unit": "Pa",
+      "label_ko": "압력",
+      "derived_exponents": {
+        "mass": 1,
+        "length": -1,
+        "time": -2
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "Specify absolute/gauge reference where relevant.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "differential_pressure",
+      "dimension": "pressure",
+      "si_unit": "Pa",
+      "label_ko": "차압",
+      "derived_exponents": {
+        "mass": 1,
+        "length": -1,
+        "time": -2
+      },
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, §22.1, pp.1601–1603, P1−P2.",
+      "semantic_scope": "Signed difference between specified pressures; no automatic equivalence to gauge/absolute pressure.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "volumetric_flow",
+      "dimension": "volumetric_flow_rate",
+      "si_unit": "m³/s",
+      "label_ko": "체적유량",
+      "derived_exponents": {
+        "length": 3,
+        "time": -1
+      },
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, §22.4, pp.1666–1667; Fraden Table A.3.",
+      "semantic_scope": "Volume per time at defined conditions, not standard-volume flow without reference state.",
+      "existing_concept_id_collision": true,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "mass_flow",
+      "dimension": "mass_flow_rate",
+      "si_unit": "kg/s",
+      "label_ko": "질량유량",
+      "derived_exponents": {
+        "mass": 1,
+        "time": -1
+      },
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, §22.1, pp.1601–1602; Fraden Table A.3.",
+      "semantic_scope": "Mass per time, not areal mass flux.",
+      "existing_concept_id_collision": true,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "dynamic_viscosity",
+      "dimension": "dynamic_viscosity",
+      "si_unit": "Pa·s",
+      "label_ko": "동점성계수가 아닌 점성계수",
+      "derived_exponents": {
+        "mass": 1,
+        "length": -1,
+        "time": -1
+      },
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, §§2.4.13–2.4.14, pp.67–68, absolute viscosity in Pa·s.",
+      "semantic_scope": "Use label 동적 점성계수(점성계수); distinguish kinematic viscosity m²/s.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_WITH_EXPLICIT_SCOPE",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "absolute_temperature",
+      "dimension": "temperature",
+      "si_unit": "K",
+      "label_ko": "열역학적 온도",
+      "derived_exponents": {
+        "temperature": 1
+      },
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, Ch.34 p.2788, ideal gas law T in K.",
+      "semantic_scope": "Absolute thermodynamic temperature; Celsius conversion has offset.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_WITH_EXPLICIT_SCOPE",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "temperature_difference",
+      "dimension": "temperature",
+      "si_unit": "K",
+      "label_ko": "온도차",
+      "derived_exponents": {
+        "temperature": 1
+      },
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, temperature difference conversion discussion (exact printed page not established).",
+      "semantic_scope": "Temperature interval uses K; numerical Celsius interval equals kelvin interval, no 273.15 offset.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_WITH_EXPLICIT_SCOPE",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "electric_current",
+      "dimension": "electric_current",
+      "si_unit": "A",
+      "label_ko": "전류",
+      "derived_exponents": {
+        "current": 1
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions. Kuphaldt, Lessons in Industrial Instrumentation v2.32, §21.3.4 p.1526, RTD excitation source.",
+      "semantic_scope": "A; specify actual element current, not unrelated supply current.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "electric_voltage",
+      "dimension": "electric_voltage",
+      "si_unit": "V",
+      "label_ko": "전압",
+      "derived_exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -3,
+        "current": -1
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions. Kuphaldt, Lessons in Industrial Instrumentation v2.32, §21.3.4 p.1526, RTD element voltage.",
+      "semantic_scope": "Potential difference across specified terminals.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "electric_resistance",
+      "dimension": "electric_resistance",
+      "si_unit": "Ω",
+      "label_ko": "전기저항",
+      "derived_exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -3,
+        "current": -2
+      },
+      "source_locator": "Fraden, §3.5, p.79, Eq.3.51; Kuphaldt, Lessons in Industrial Instrumentation v2.32, §21.3.4 p.1526.",
+      "semantic_scope": "Ohmic R=V/I for the specified element/operating point; not impedance magnitude in general.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "electric_capacitance",
+      "dimension": "electric_capacitance",
+      "si_unit": "F",
+      "label_ko": "정전용량",
+      "derived_exponents": {
+        "current": 2,
+        "time": 4,
+        "mass": -1,
+        "length": -2
+      },
+      "source_locator": "Fraden, §3.2 pp.60–61, C=q/V, farad; Appendix A.3.",
+      "semantic_scope": "Derived F=A·s/V gives current exponent +2. Do not rely on ambiguous extracted typography of Table A.3 (shows A3); derive from explicit C=q/V.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_WITH_EXPLICIT_SCOPE",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "force",
+      "dimension": "force",
+      "si_unit": "N",
+      "label_ko": "힘",
+      "derived_exponents": {
+        "mass": 1,
+        "length": 1,
+        "time": -2
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "N; vector/component, not pressure or torque.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "torque",
+      "dimension": "energy_or_torque",
+      "si_unit": "N·m",
+      "label_ko": "토크",
+      "derived_exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -2
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "N·m; axial moment, not energy despite equal dimensions.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "energy",
+      "dimension": "energy_or_torque",
+      "si_unit": "J",
+      "label_ko": "에너지",
+      "derived_exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -2
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "J; energy/work, not torque.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "power",
+      "dimension": "power",
+      "si_unit": "W",
+      "label_ko": "전력 또는 동력",
+      "derived_exponents": {
+        "mass": 1,
+        "length": 2,
+        "time": -3
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions. Kuphaldt, Lessons in Industrial Instrumentation v2.32, §21.3.6 p.1532, I²R.",
+      "semantic_scope": "W; energy transfer rate, specify electrical/mechanical/thermal domain; power density is different.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "frequency",
+      "dimension": "inverse_time",
+      "si_unit": "Hz",
+      "label_ko": "주파수",
+      "derived_exponents": {
+        "time": -1
+      },
+      "source_locator": "Fraden, Handbook of Modern Sensors, 4th ed., Appendix Tables A.3–A.4, pp.638–640; SI units and conversions.",
+      "semantic_scope": "Hz; cycles per second, not failure rate or angular frequency.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "angular_frequency",
+      "dimension": "inverse_time",
+      "si_unit": "rad/s",
+      "label_ko": "각주파수",
+      "derived_exponents": {
+        "time": -1
+      },
+      "source_locator": "Ogata, Modern Control Engineering, 5th ed., Ch.6 §6–8 p.335, natural frequency rad/sec; Fraden A.3.",
+      "semantic_scope": "rad/s, ω=2πf for cyclic frequency; angle convention retained.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_WITH_EXPLICIT_SCOPE",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "time_constant",
+      "dimension": "time",
+      "si_unit": "s",
+      "label_ko": "시간상수",
+      "derived_exponents": {
+        "time": 1
+      },
+      "source_locator": "Ogata, Modern Control Engineering, 5th ed., Ch.4 p.110, RC time constant.",
+      "semantic_scope": "Time parameter of a specified dynamic model; not arbitrary response duration.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "damping_ratio",
+      "dimension": "dimensionless",
+      "si_unit": "1",
+      "label_ko": "감쇠비",
+      "derived_exponents": {},
+      "source_locator": "Ogata, Modern Control Engineering, 5th ed., Ch.5 p.166, ζ=B/Bc.",
+      "semantic_scope": "Dimensionless ratio; not damping coefficient or probability.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "phase_angle",
+      "dimension": "dimensionless",
+      "si_unit": "rad",
+      "label_ko": "위상각",
+      "derived_exponents": {},
+      "source_locator": "Ogata, Modern Control Engineering, 5th ed., §7–7 pp.464–465, phase angle and phase margin; Fraden A.4 angle conversion.",
+      "semantic_scope": "Angle, rad or degree with conversion; not a general dimensionless scalar.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_DIMENSION_AND_UNIT",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "phase_margin",
+      "dimension": "dimensionless",
+      "si_unit": "rad",
+      "label_ko": "위상여유",
+      "derived_exponents": {},
+      "source_locator": "Ogata, Modern Control Engineering, 5th ed., §7–7 pp.464–465, 180° plus phase at gain crossover.",
+      "semantic_scope": "Angular stability margin, not phase angle at arbitrary frequency; conditional stability caveat.",
+      "existing_concept_id_collision": true,
+      "decision": "KEEP_WITH_EXPLICIT_SCOPE",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "risk_reduction_factor",
+      "dimension": "dimensionless",
+      "si_unit": "1",
+      "label_ko": "위험감소계수",
+      "derived_exponents": {},
+      "source_locator": "Smith & Simpson, The Safety Critical Systems Handbook, 4th ed., §2.1.2 pp.34–36 and Table 13.2 p.235.",
+      "semantic_scope": "Dimensionless ratio for matching scenario/boundaries; inverse PFD under low-demand credited layer model, not universal PFH inverse.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_WITH_EXPLICIT_SCOPE",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "temperature_coefficient_of_resistance",
+      "dimension": "inverse_temperature",
+      "si_unit": "K⁻¹",
+      "label_ko": "저항 온도계수",
+      "derived_exponents": {
+        "temperature": -1
+      },
+      "source_locator": "Fraden, §14.3 vicinity, Eq.14.21 explanation: α=(dR/dT)/R; §18.1 Eq.18.1 reference-temperature coefficient.",
+      "semantic_scope": "K⁻¹; specify reference/local derivative definition; not constant over arbitrary temperature range.",
+      "existing_concept_id_collision": false,
+      "decision": "KEEP_WITH_EXPLICIT_SCOPE",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "id": "diagnostic_coverage",
+      "dimension": "dimensionless",
+      "si_unit": "1",
+      "label_ko": "진단범위",
+      "derived_exponents": {},
+      "source_locator": "Smith & Simpson, The Safety Critical Systems Handbook, 4th ed., Ch.3 pp.64–65, Ch.5 p.113, Appendix 4 title.",
+      "semantic_scope": "Dimensionless fraction/percentage; distinguish diagnostic coverage, proof-test coverage and SFF. Exact dangerous-failure denominator/standard definition not independently verified; hold normative interpretation.",
+      "existing_concept_id_collision": false,
+      "decision": "DIMENSION_KEEP_NORMATIVE_DEFINITION_HOLD",
+      "aliases_applied": false,
+      "score_effect": "none",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "volumetric_flow_area_mean_normal_velocity",
+      "owner_topic": "flow_measurement_meter_principles_velocity_selection",
+      "anchor_ref": "flow_volumetric_rate_area_integral",
+      "equation": "Q = A * v_mean_normal",
+      "conditions": [
+        "단면 평균 법선유속의 정의"
+      ],
+      "check": "L^3/T = L^2 * L/T",
+      "current_anchor_blob": "b5c6b89d80da20f96ebe4322bf248068e7bd30e3",
+      "current_statement": "체적유량은 측정 단면에 수직인 국소 유속 성분의 면적 적분이며, 단면 평균유속을 사용하면 Q=A*v_bar이다.",
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, §22.4 pp.1666–1667, Q=Av.",
+      "source_decision": "SUPPORTED_WITH_SCOPE",
+      "condition_review": [
+        "A>0; specified cross-section and orientation",
+        "v_mean_normal=(1/A)∫A v·n dA; normal velocity signed",
+        "The local integral definition is a mathematical derivation, not a separately verified textbook quotation; uniform density is not required for volumetric-flow identity."
+      ],
+      "dimension_check": {
+        "lhs": {
+          "length": 3,
+          "time": -1
+        },
+        "rhs": {
+          "length": 3,
+          "time": -1
+        },
+        "matches": true
+      },
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "id": "mass_flow_density_volume",
+      "owner_topic": "flow_measurement_meter_principles_velocity_selection",
+      "anchor_ref": "flow_mass_rate_density_relation",
+      "equation": "m_dot = rho * Q",
+      "conditions": [
+        "측정 단면에서 밀도가 균일한 경우는 충분조건"
+      ],
+      "check": "M/T = M/L^3 * L^3/T",
+      "current_anchor_blob": "b5c6b89d80da20f96ebe4322bf248068e7bd30e3",
+      "current_statement": "질량유량은 단면의 밀도와 법선속도 분포를 적분하며, 균일한 밀도 조건에서만 m_dot=rho*Q로 단순화된다.",
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, §22.1 pp.1601–1602, W=ρQ and dimensional check.",
+      "source_decision": "SUPPORTED_WITH_SCOPE",
+      "condition_review": [
+        "ρ uniform on measurement cross-section is sufficient",
+        "general integral m_dot=∫Aρ(v·n)dA; nonuniform density needs weighted treatment, not arbitrary average",
+        "Current anchor says 'only' uniform density; do not expand canonical wording without approval."
+      ],
+      "dimension_check": {
+        "lhs": {
+          "mass": 1,
+          "time": -1
+        },
+        "rhs": {
+          "mass": 1,
+          "time": -1
+        },
+        "matches": true
+      },
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "id": "rtd_resistance",
+      "owner_topic": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+      "anchor_ref": "rtd_excitation_voltage_measurement",
+      "equation": "R_RTD = V_RTD / I_exc",
+      "conditions": [
+        "측정전류와 전압의 적용 조건 유지",
+        "I_exc != 0"
+      ],
+      "check": "V/A = ohm",
+      "current_anchor_blob": "ffcb817e75faaac7178184b855bdc32054a5924d",
+      "current_statement": "RTD에 외부 측정전류를 흘려 양단 전압 V_RTD=I_exc·R_RTD를 측정한다. 저항 R_RTD=V_RTD/I_exc를 구한 뒤 온도로 환산한다.",
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, §21.3.4 p.1526, Ohm's law for measured RTD voltage and known current; Fraden Eq.3.51.",
+      "source_decision": "SUPPORTED_WITH_SCOPE",
+      "condition_review": [
+        "I_exc≠0",
+        "V_RTD is actual sensing element voltage, with lead/offset errors corrected where needed",
+        "appropriate ohmic measurement and actual excitation current"
+      ],
+      "dimension_check": {
+        "lhs": {
+          "mass": 1,
+          "length": 2,
+          "time": -3,
+          "current": -2
+        },
+        "rhs": {
+          "mass": 1,
+          "length": 2,
+          "time": -3,
+          "current": -2
+        },
+        "matches": true
+      },
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "id": "rtd_self_heating",
+      "owner_topic": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+      "anchor_ref": "rtd_self_heating_thermal_error",
+      "equation": "P = I_exc^2 * R_RTD",
+      "conditions": [
+        "저항성 발열",
+        "발열량과 온도상승은 별도 열전달 관계"
+      ],
+      "check": "A^2 * ohm = W",
+      "current_anchor_blob": "ffcb817e75faaac7178184b855bdc32054a5924d",
+      "current_statement": "RTD에 흐르는 여기전류는 P=I_exc²R_RTD의 전력을 열로 발생시킨다. 발생한 열이 충분히 방출되지 않으면 감온부 온도가 실제 공정온도보다 높아져 자기발열 오차가 발생한다.",
+      "source_locator": "Kuphaldt, Lessons in Industrial Instrumentation v2.32, §21.3.6 p.1532, Joule heating P=I²R.",
+      "source_decision": "SUPPORTED_WITH_SCOPE",
+      "condition_review": [
+        "resistive element; instantaneous I²R, average power for pulsed excitation",
+        "thermal rise is separate from electrical power; depends on heat dissipation and time"
+      ],
+      "dimension_check": {
+        "lhs": {
+          "mass": 1,
+          "length": 2,
+          "time": -3
+        },
+        "rhs": {
+          "mass": 1,
+          "length": 2,
+          "time": -3
+        },
+        "matches": true
+      },
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "id": "required_rrf",
+      "owner_topic": "sil_target_determination_risk_reduction_and_lifecycle",
+      "anchor_ref": "required_rrf_relation",
+      "equation": "RRF_required = F_residual / F_tolerable",
+      "conditions": [
+        "F_residual > F_tolerable",
+        "동일 사건빈도 단위",
+        "F_tolerable > 0"
+      ],
+      "check": "(1/T)/(1/T) = 1",
+      "current_anchor_blob": "9321a2e314851322f7788b19898bee41bbbaa3dd",
+      "current_statement": "잔여 사건빈도 F_residual이 허용 사건빈도 F_tolerable보다 크면 SIF가 제공해야 할 최소 위험감소율은 RRF_required = F_residual / F_tolerable이다.",
+      "source_locator": "Smith & Simpson, The Safety Critical Systems Handbook, 4th ed., §2.1.2 pp.34–36; Table 13.2 p.235 example intermediate likelihood 4.4e−4/yr, tolerable 1e−6/yr, PFD requirement about 2.3e−3.",
+      "source_decision": "DERIVED_WITH_SCOPE",
+      "condition_review": [
+        "same scenario/consequence and frequency units",
+        "F_residual>F_tolerable>0",
+        "additional credited SIF layer with valid independence/conditional probability model",
+        "not a universal normative equation for all demand modes"
+      ],
+      "dimension_check": {
+        "lhs": {},
+        "rhs": {},
+        "matches": true
+      },
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "id": "target_pfd",
+      "owner_topic": "sil_target_determination_risk_reduction_and_lifecycle",
+      "anchor_ref": "target_pfd_relation",
+      "equation": "PFDavg_target <= F_tolerable / F_residual",
+      "conditions": [
+        "저요구 모드",
+        "동일 시나리오 및 빈도 단위",
+        "F_residual > 0"
+      ],
+      "check": "(1/T)/(1/T) = 1",
+      "current_anchor_blob": "9321a2e314851322f7788b19898bee41bbbaa3dd",
+      "current_statement": "저요구 모드에서 목표 평균 요구고장확률은 PFDavg_target <= 1 / RRF_required = F_tolerable / F_residual로 정한다. 빈도끼리의 비이므로 무차원이며 허용빈도와 기초빈도를 곱하지 않는다.",
+      "source_locator": "Smith & Simpson, The Safety Critical Systems Handbook, 4th ed., §2.1.2 pp.34–36; Table 13.2 p.235; §1.2 pp.7–8, low demand metric.",
+      "source_decision": "DERIVED_WITH_SCOPE",
+      "condition_review": [
+        "low-demand SIF, defined function boundary and scenario",
+        "F_residual>F_tolerable>0 for additional reduction; if target already met no extra reduction follows from this ratio alone",
+        "F_mitigated=F_residual×PFDavg under justified layer model, then solve inequality",
+        "no reuse for PFH/high-demand; normative exact text not verified"
+      ],
+      "dimension_check": {
+        "lhs": {},
+        "rhs": {},
+        "matches": true
+      },
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    }
+  ],
+  "required_followup": [
+    {
+      "issue": "Cross-namespace identity",
+      "ids": [
+        "volumetric_flow",
+        "mass_flow",
+        "phase_margin"
+      ],
+      "action": "Reuse existing semantic IDs after owner/alias compatibility review; extractor merges concept and quantity aliases by ID, do not duplicate score."
+    },
+    {
+      "issue": "Risk formula operands absent from proposed quantity additions",
+      "ids": [
+        "residual_frequency",
+        "tolerable_event_frequency",
+        "target_probability",
+        "required_rrf"
+      ],
+      "action": "Existing concept roles must be mapped to quantity kinds/dimensions without equating target vs actual PFD or initiating vs residual frequency. Preserve scenario-specific semantics; no new IDs admitted."
+    },
+    {
+      "issue": "Dimension equality insufficient",
+      "action": "Specify quantity-kind compatibility separately from exponent matching; frequency vs PFH, torque vs energy, angle vs probability and temperature vs interval cannot be equated solely by dimension."
+    },
+    {
+      "issue": "Source text typography",
+      "action": "Capacitance exponent derived from Fraden explicit C=q/V rather than extracted A.3 inconsistent current exponent."
+    }
+  ],
+  "validation": {
+    "dimension_rows_matching": 21,
+    "quantity_units_matching": 35,
+    "formula_dimensions_matching": 6,
+    "current_anchor_ids_found": 6,
+    "formula_owner_topics": 3,
+    "canonical_mutations": 0,
+    "alias_migration": "NOT_RUN",
+    "runtime_tests": "NOT_RUN",
+    "full_pytest": "NOT_RUN",
+    "release": "NOT_RUN"
+  },
+  "limitations": [
+    "Source and dimension review only, not independent normative approval. Diagnostic coverage denominator held; low-demand RRF/PFD inequality derived rather than quoted as a universal standard rule.",
+    "No new runtime quantities, dimensions, predicates, aliases, formulas or score units. Prior Stage 3 and 4 exit gates remain open.",
+    "No execution environment for repository regression; full formula-to-extractor integration and direction cases remain untested."
+  ]
+}
