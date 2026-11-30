@@ -43,6 +43,7 @@ _PROTECTED_LABELS = {
     "[문제]",
     "답안",
     "[답안]",
+    "답변",
     "배점",
     "주제",
 }
@@ -222,7 +223,7 @@ _QUESTION_LINE_MARKER = re.compile(
     flags=re.IGNORECASE,
 )
 _ANSWER_LINE_MARKER = re.compile(
-    r"^\s*(?:\[답안\]|답안(?:\s*[:：]|\s*$))\s*",
+    r"^\s*(?:\[답안\]|답안(?:\s*[:：]|\s*$)|답변\s*[:：])\s*",
     flags=re.IGNORECASE,
 )
 

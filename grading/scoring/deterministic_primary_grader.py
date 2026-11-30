@@ -34,7 +34,16 @@ MARKER = "DETERMINISTIC_GRADING_PRIMARY_V1"
 
 
 class DeterministicPrimaryError(RuntimeError):
-    pass
+    def __init__(
+        self,
+        message: str,
+        *,
+        failure_stage: str | None = None,
+        failure_context: dict[str, Any] | None = None,
+    ):
+        super().__init__(message)
+        self.failure_stage = failure_stage
+        self.failure_context = failure_context
 
 
 _OUTLINE_HEADING = re.compile(
@@ -208,7 +217,21 @@ def grade_deterministically(
         raise DeterministicPrimaryError("unsupported qualitative D/E provider")
     route = route_question_topics(question_text)
     if route["status"] != "ROUTED":
-        raise DeterministicPrimaryError("deterministic topic routing abstained")
+        diagnostic = route.get("diagnostic") or {}
+        raise DeterministicPrimaryError(
+            "deterministic topic routing abstained",
+            failure_stage="deterministic_topic_routing",
+            failure_context={
+                "routing_source": route.get("source"),
+                "hold_reason": diagnostic.get("reason") or route.get("source"),
+                "primary_topic_id": route.get("primary_topic_id"),
+                "candidate_topic_ids": [
+                    str(row.get("topic_id") or "")
+                    for row in route.get("candidates", [])
+                    if isinstance(row, dict) and row.get("topic_id")
+                ],
+            },
+        )
     extraction = extract_canonical_claim_evidence(
         answer_text,
         question_text=question_text,
