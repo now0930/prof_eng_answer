@@ -1,0 +1,71 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "beta_factor_model_partitions_total_rate_into_independent_and_common_cause_contributions",
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "anchor_id": "fsrm_beta_factor",
+      "statement_sha256": "87bab0b22c284cb88c55a95927fa90a2b0d768d8a09b3f187eae8fb614f9fd03",
+      "topic_source_sha256": "cb1aa6021a942e9c76b2e6b809495613364a413a92fe8ecf942ff1e1b978c4fd",
+      "source_review": "reports/fact_anchor_independent_review_safety_20_20261101.md",
+      "source_authorities": [
+        "NASA_PRA_GUIDE_BETA_FACTOR_MODEL"
+      ],
+      "changed_statement": "β 계수 모델은 위험고장률 중 공통원인에 의한 기여분을 표현하는 데 사용한다.",
+      "restored_statement": "β-factor 모델은 전체 위험고장률 중 공통원인 기여분을 단순화해 분리하는 대표 모델이다."
+    },
+    {
+      "fact_id": "minimal_cut_set_is_minimal_basic_event_combination_causing_top_event",
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "anchor_id": "fsrm_minimal_cut_set",
+      "statement_sha256": "76b36815c768d388d29a162b857a2ba21b3a471a7cdc3bb4c9b8f2d79f3b1e03",
+      "topic_source_sha256": "cb1aa6021a942e9c76b2e6b809495613364a413a92fe8ecf942ff1e1b978c4fd",
+      "source_review": "reports/fact_anchor_independent_review_safety_20_20261101.md",
+      "source_authorities": [
+        "NASA_FAULT_TREE_HANDBOOK_MINIMAL_CUT_SET"
+      ],
+      "changed_statement": "최소 절단집합(MCS)은 최상위 고장사건을 일으키는 기본사건의 조합으로, 그중 어떤 사건을 제거해도 동일한 절단집합이 성립하지 않는 집합이다.",
+      "restored_statement": "Minimal Cut Set은 Top Event를 발생시키는 최소 기본사건 조합이다."
+    },
+    {
+      "fact_id": "proof_testing_targets_dangerous_failures_not_found_by_online_diagnostics",
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "anchor_id": "fsrm_proof_test_purpose",
+      "statement_sha256": "9102bcb1648dd747e273e69e2f07a5d8979b335cb35c61f36b7b84357ce967e2",
+      "topic_source_sha256": "cb1aa6021a942e9c76b2e6b809495613364a413a92fe8ecf942ff1e1b978c4fd",
+      "source_review": "reports/fact_anchor_independent_review_safety_20_20261101.md",
+      "source_authorities": [
+        "HSE_SIS_DIAGNOSTIC_COVERAGE_VS_PROOF_TEST"
+      ],
+      "changed_statement": "정기시험은 온라인 진단으로 검출되지 않는 잠재적 위험고장을 발견하기 위해 수행한다.",
+      "restored_statement": "Proof Test는 Online Diagnostics가 검출하지 못한 잠복 위험고장을 발견하기 위해 수행한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[16]",
+    "$.llm_profile.truth_schema[3]",
+    "$.llm_profile.truth_schema[19]",
+    "$.anchors[16].statement",
+    "$.anchors[16].expected",
+    "$.anchors[16].accepted_explanations[0]",
+    "$.anchors[16].claim",
+    "$.anchors[16].description",
+    "$.anchors[3].statement",
+    "$.anchors[3].expected",
+    "$.anchors[3].accepted_explanations[0]",
+    "$.anchors[3].claim",
+    "$.anchors[3].description",
+    "$.anchors[19].statement",
+    "$.anchors[19].expected",
+    "$.anchors[19].accepted_explanations[0]",
+    "$.anchors[19].claim",
+    "$.anchors[19].description"
+  ]
+}

@@ -109,8 +109,8 @@
     {
       "id": "fsrm_minimal_cut_set",
       "anchor_id": "fsrm_minimal_cut_set",
-      "statement": "최소 절단집합(MCS)은 최상위 고장사건을 일으키는 기본사건의 조합으로, 그중 어떤 사건을 제거해도 동일한 절단집합이 성립하지 않는 집합이다.",
-      "expected": "최소 절단집합(MCS)은 최상위 고장사건을 일으키는 기본사건의 조합으로, 그중 어떤 사건을 제거해도 동일한 절단집합이 성립하지 않는 집합이다.",
+      "statement": "Minimal Cut Set은 Top Event를 발생시키는 최소 기본사건 조합이다.",
+      "expected": "Minimal Cut Set은 Top Event를 발생시키는 최소 기본사건 조합이다.",
       "importance": "important",
       "keywords": [
         "Minimal Cut Set",
@@ -125,7 +125,7 @@
         "최소절단집합"
       ],
       "accepted_explanations": [
-        "최소 절단집합(MCS)은 최상위 고장사건을 일으키는 기본사건의 조합으로, 그중 어떤 사건을 제거해도 동일한 절단집합이 성립하지 않는 집합이다.",
+        "Minimal Cut Set은 Top Event를 발생시키는 최소 기본사건 조합이다.",
         "용어를 다르게 표현하더라도 조건, 가정과 물리적 의미가 일치하면 정답으로 인정한다."
       ],
       "rejected_explanations": [
@@ -133,8 +133,8 @@
       ],
       "grading_notes": "기능안전 정량 신뢰도 모델의 정의, 입력변수, 적용조건, 상호 경계와 과대단정 여부를 평가한다.",
       "source_basis": "docs/topic_sheets/functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh.md",
-      "claim": "최소 절단집합(MCS)은 최상위 고장사건을 일으키는 기본사건의 조합으로, 그중 어떤 사건을 제거해도 동일한 절단집합이 성립하지 않는 집합이다.",
-      "description": "최소 절단집합(MCS)은 최상위 고장사건을 일으키는 기본사건의 조합으로, 그중 어떤 사건을 제거해도 동일한 절단집합이 성립하지 않는 집합이다.",
+      "claim": "Minimal Cut Set은 Top Event를 발생시키는 최소 기본사건 조합이다.",
+      "description": "Minimal Cut Set은 Top Event를 발생시키는 최소 기본사건 조합이다.",
       "required": false,
       "weight": 1.0
     },
@@ -547,8 +547,8 @@
     {
       "id": "fsrm_beta_factor",
       "anchor_id": "fsrm_beta_factor",
-      "statement": "β 계수 모델은 위험고장률 중 공통원인에 의한 기여분을 표현하는 데 사용한다.",
-      "expected": "β 계수 모델은 위험고장률 중 공통원인에 의한 기여분을 표현하는 데 사용한다.",
+      "statement": "β-factor 모델은 전체 위험고장률 중 공통원인 기여분을 단순화해 분리하는 대표 모델이다.",
+      "expected": "β-factor 모델은 전체 위험고장률 중 공통원인 기여분을 단순화해 분리하는 대표 모델이다.",
       "importance": "core",
       "keywords": [
         "beta factor",
@@ -563,7 +563,7 @@
         "dangerous failure rate"
       ],
       "accepted_explanations": [
-        "β 계수 모델은 위험고장률 중 공통원인에 의한 기여분을 표현하는 데 사용한다.",
+        "β-factor 모델은 전체 위험고장률 중 공통원인 기여분을 단순화해 분리하는 대표 모델이다.",
         "용어를 다르게 표현하더라도 조건, 가정과 물리적 의미가 일치하면 정답으로 인정한다."
       ],
       "rejected_explanations": [
@@ -571,8 +571,8 @@
       ],
       "grading_notes": "기능안전 정량 신뢰도 모델의 정의, 입력변수, 적용조건, 상호 경계와 과대단정 여부를 평가한다.",
       "source_basis": "docs/topic_sheets/functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh.md",
-      "claim": "β 계수 모델은 위험고장률 중 공통원인에 의한 기여분을 표현하는 데 사용한다.",
-      "description": "β 계수 모델은 위험고장률 중 공통원인에 의한 기여분을 표현하는 데 사용한다.",
+      "claim": "β-factor 모델은 전체 위험고장률 중 공통원인 기여분을 단순화해 분리하는 대표 모델이다.",
+      "description": "β-factor 모델은 전체 위험고장률 중 공통원인 기여분을 단순화해 분리하는 대표 모델이다.",
       "required": true,
       "weight": 1.3
     },
@@ -645,8 +645,8 @@
     {
       "id": "fsrm_proof_test_purpose",
       "anchor_id": "fsrm_proof_test_purpose",
-      "statement": "정기시험은 온라인 진단으로 검출되지 않는 잠재적 위험고장을 발견하기 위해 수행한다.",
-      "expected": "정기시험은 온라인 진단으로 검출되지 않는 잠재적 위험고장을 발견하기 위해 수행한다.",
+      "statement": "Proof Test는 Online Diagnostics가 검출하지 못한 잠복 위험고장을 발견하기 위해 수행한다.",
+      "expected": "Proof Test는 Online Diagnostics가 검출하지 못한 잠복 위험고장을 발견하기 위해 수행한다.",
       "importance": "core",
       "keywords": [
         "proof test",
@@ -661,7 +661,7 @@
         "잠복고장"
       ],
       "accepted_explanations": [
-        "정기시험은 온라인 진단으로 검출되지 않는 잠재적 위험고장을 발견하기 위해 수행한다.",
+        "Proof Test는 Online Diagnostics가 검출하지 못한 잠복 위험고장을 발견하기 위해 수행한다.",
         "용어를 다르게 표현하더라도 조건, 가정과 물리적 의미가 일치하면 정답으로 인정한다."
       ],
       "rejected_explanations": [
@@ -669,8 +669,8 @@
       ],
       "grading_notes": "기능안전 정량 신뢰도 모델의 정의, 입력변수, 적용조건, 상호 경계와 과대단정 여부를 평가한다.",
       "source_basis": "docs/topic_sheets/functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh.md",
-      "claim": "정기시험은 온라인 진단으로 검출되지 않는 잠재적 위험고장을 발견하기 위해 수행한다.",
-      "description": "정기시험은 온라인 진단으로 검출되지 않는 잠재적 위험고장을 발견하기 위해 수행한다.",
+      "claim": "Proof Test는 Online Diagnostics가 검출하지 못한 잠복 위험고장을 발견하기 위해 수행한다.",
+      "description": "Proof Test는 Online Diagnostics가 검출하지 못한 잠복 위험고장을 발견하기 위해 수행한다.",
       "required": true,
       "weight": 1.4
     },
