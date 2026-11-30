@@ -1,0 +1,84 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+  "rows": [
+    {
+      "fact_id": "smart_positioner_signed_travel_error_convention",
+      "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "anchor_id": "command_travel_error_signed",
+      "current_statement": "부호 있는 행정오차는 ex=xcmd−xmeas로 정의하고 일관된 부호 규약을 사용한다.",
+      "restored_statement": "Signed travel error는 ex=xcmd-xmeas로 정의하고 sign convention을 일관되게 유지한다."
+    },
+    {
+      "fact_id": "smart_positioner_up_down_travel_hysteresis_difference",
+      "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "anchor_id": "up_down_hysteresis_signature",
+      "current_statement": "같은 명령과 비교 가능한 조건에서 H(u)=|xup(u)−xdown(u)|로 증가·감소 방향의 히스테리시스를 계산한다.",
+      "restored_statement": "동일 command와 comparable condition에서 H(u)=|xup(u)-xdown(u)|로 upstroke·downstroke hysteresis를 계산한다."
+    },
+    {
+      "fact_id": "smart_positioner_context_conditioned_baseline_residual",
+      "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "anchor_id": "baseline_residual_context",
+      "current_statement": "운전 맥락을 반영한 기준자료와의 잔차는 rz=zcurrent−zbaseline(context)로 정의한다.",
+      "restored_statement": "Context-conditioned baseline residual은 rz=zcurrent-zbaseline(context)로 정의한다."
+    },
+    {
+      "fact_id": "smart_positioner_time_ordered_rate_of_change",
+      "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "anchor_id": "rate_of_change_time_domain",
+      "current_statement": "시간에 따른 변화율은 (z2−z1)/(t2−t1)로 나타내며 t2>t1 및 일관된 샘플링 구간을 적용한다.",
+      "restored_statement": "Rate of change는 (z2-z1)/(t2-t1)이며 t2>t1 domain과 consistent sampling window를 사용한다."
+    },
+    {
+      "fact_id": "smart_positioner_sampled_accumulated_travel_total_variation",
+      "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "anchor_id": "accumulated_travel_direction_reversal",
+      "current_statement": "누적 행정은 TAT=Σ|xk−xk-1|로 계산할 수 있으며 샘플링 및 정규화 기준을 기록한다.",
+      "restored_statement": "Accumulated travel은 TAT=Σ|xk-xk-1|로 계산할 수 있으며 sampling·normalization basis를 기록한다."
+    },
+    {
+      "fact_id": "smart_positioner_same_position_open_close_pressure_band",
+      "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "anchor_id": "actuator_pressure_open_close_band",
+      "current_statement": "같은 밸브 위치에서 개방 및 폐쇄 시의 구동기 압력 차이를 ΔPsig(x)=|Popen(x)−Pclose(x)|로 비교할 수 있다.",
+      "restored_statement": "동일 position에서 opening·closing actuator pressure band를 ΔPsig(x)=|Popen(x)-Pclose(x)|로 비교할 수 있다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[9]",
+    "$.llm_profile.truth_schema[11]",
+    "$.llm_profile.truth_schema[26]",
+    "$.llm_profile.truth_schema[28]",
+    "$.llm_profile.truth_schema[21]",
+    "$.llm_profile.truth_schema[12]",
+    "$.anchors[9].statement",
+    "$.anchors[9].accepted_explanations[0]",
+    "$.anchors[9].claim",
+    "$.core_facts[9]",
+    "$.anchors[11].statement",
+    "$.anchors[11].accepted_explanations[0]",
+    "$.anchors[11].claim",
+    "$.core_facts[11]",
+    "$.anchors[26].statement",
+    "$.anchors[26].accepted_explanations[0]",
+    "$.anchors[26].claim",
+    "$.core_facts[26]",
+    "$.anchors[28].statement",
+    "$.anchors[28].accepted_explanations[0]",
+    "$.anchors[28].claim",
+    "$.core_facts[28]",
+    "$.anchors[21].statement",
+    "$.anchors[21].accepted_explanations[0]",
+    "$.anchors[21].claim",
+    "$.core_facts[21]",
+    "$.anchors[12].statement",
+    "$.anchors[12].accepted_explanations[0]",
+    "$.anchors[12].claim",
+    "$.core_facts[12]"
+  ],
+  "score_effect": "none"
+}

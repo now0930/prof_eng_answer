@@ -286,7 +286,7 @@
     {
       "id": "command_travel_error_signed",
       "anchor_id": "command_travel_error_signed",
-      "statement": "부호 있는 행정오차는 ex=xcmd−xmeas로 정의하고 일관된 부호 규약을 사용한다.",
+      "statement": "Signed travel error는 ex=xcmd-xmeas로 정의하고 sign convention을 일관되게 유지한다.",
       "importance": "core",
       "keywords": [
         "signed travel error",
@@ -303,7 +303,7 @@
         "position error"
       ],
       "accepted_explanations": [
-        "부호 있는 행정오차는 ex=xcmd−xmeas로 정의하고 일관된 부호 규약을 사용한다.",
+        "Signed travel error는 ex=xcmd-xmeas로 정의하고 sign convention을 일관되게 유지한다.",
         "Diagnostic data chain→comparable as-left baseline→signature feature→context correction→multi-evidence isolation→maintenance priority→repair→as-left verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -311,7 +311,7 @@
       ],
       "grading_notes": "Online·offline, static·dynamic, baseline comparability, travel·pressure·air·time trend, confidence, false alarm, maintenance workflow와 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/smart_positioner_diagnostics_valve_signature_predictive_maintenance.md; Control Valve Handbook smart positioner, digital valve controller, diagnostic data, valve signature and maintenance sections; Control Valve Primer valve-positioner diagnostics and field-maintenance sections; Topic 1 actuator-force/friction, Topic 3 deadband-stiction-response, Topic 10 trim-seal friction and Topic 11 positioner-I/P-accessory-calibration source packs; Topic 13 leakage-packing, Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic12_smart_positioner_diagnostics_requirements.md.",
-      "claim": "부호 있는 행정오차는 ex=xcmd−xmeas로 정의하고 일관된 부호 규약을 사용한다.",
+      "claim": "Signed travel error는 ex=xcmd-xmeas로 정의하고 sign convention을 일관되게 유지한다.",
       "description": "command_travel_error_signed 계약을 평가한다."
     },
     {
@@ -348,7 +348,7 @@
     {
       "id": "up_down_hysteresis_signature",
       "anchor_id": "up_down_hysteresis_signature",
-      "statement": "같은 명령과 비교 가능한 조건에서 H(u)=|xup(u)−xdown(u)|로 증가·감소 방향의 히스테리시스를 계산한다.",
+      "statement": "동일 command와 comparable condition에서 H(u)=|xup(u)-xdown(u)|로 upstroke·downstroke hysteresis를 계산한다.",
       "importance": "core",
       "keywords": [
         "upstroke downstroke hysteresis",
@@ -365,7 +365,7 @@
         "travel loop"
       ],
       "accepted_explanations": [
-        "같은 명령과 비교 가능한 조건에서 H(u)=|xup(u)−xdown(u)|로 증가·감소 방향의 히스테리시스를 계산한다.",
+        "동일 command와 comparable condition에서 H(u)=|xup(u)-xdown(u)|로 upstroke·downstroke hysteresis를 계산한다.",
         "Diagnostic data chain→comparable as-left baseline→signature feature→context correction→multi-evidence isolation→maintenance priority→repair→as-left verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -373,13 +373,13 @@
       ],
       "grading_notes": "Online·offline, static·dynamic, baseline comparability, travel·pressure·air·time trend, confidence, false alarm, maintenance workflow와 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/smart_positioner_diagnostics_valve_signature_predictive_maintenance.md; Control Valve Handbook smart positioner, digital valve controller, diagnostic data, valve signature and maintenance sections; Control Valve Primer valve-positioner diagnostics and field-maintenance sections; Topic 1 actuator-force/friction, Topic 3 deadband-stiction-response, Topic 10 trim-seal friction and Topic 11 positioner-I/P-accessory-calibration source packs; Topic 13 leakage-packing, Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic12_smart_positioner_diagnostics_requirements.md.",
-      "claim": "같은 명령과 비교 가능한 조건에서 H(u)=|xup(u)−xdown(u)|로 증가·감소 방향의 히스테리시스를 계산한다.",
+      "claim": "동일 command와 comparable condition에서 H(u)=|xup(u)-xdown(u)|로 upstroke·downstroke hysteresis를 계산한다.",
       "description": "up_down_hysteresis_signature 계약을 평가한다."
     },
     {
       "id": "actuator_pressure_open_close_band",
       "anchor_id": "actuator_pressure_open_close_band",
-      "statement": "같은 밸브 위치에서 개방 및 폐쇄 시의 구동기 압력 차이를 ΔPsig(x)=|Popen(x)−Pclose(x)|로 비교할 수 있다.",
+      "statement": "동일 position에서 opening·closing actuator pressure band를 ΔPsig(x)=|Popen(x)-Pclose(x)|로 비교할 수 있다.",
       "importance": "core",
       "keywords": [
         "opening closing pressure band",
@@ -396,7 +396,7 @@
         "pressure difference"
       ],
       "accepted_explanations": [
-        "같은 밸브 위치에서 개방 및 폐쇄 시의 구동기 압력 차이를 ΔPsig(x)=|Popen(x)−Pclose(x)|로 비교할 수 있다.",
+        "동일 position에서 opening·closing actuator pressure band를 ΔPsig(x)=|Popen(x)-Pclose(x)|로 비교할 수 있다.",
         "Diagnostic data chain→comparable as-left baseline→signature feature→context correction→multi-evidence isolation→maintenance priority→repair→as-left verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -404,7 +404,7 @@
       ],
       "grading_notes": "Online·offline, static·dynamic, baseline comparability, travel·pressure·air·time trend, confidence, false alarm, maintenance workflow와 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/smart_positioner_diagnostics_valve_signature_predictive_maintenance.md; Control Valve Handbook smart positioner, digital valve controller, diagnostic data, valve signature and maintenance sections; Control Valve Primer valve-positioner diagnostics and field-maintenance sections; Topic 1 actuator-force/friction, Topic 3 deadband-stiction-response, Topic 10 trim-seal friction and Topic 11 positioner-I/P-accessory-calibration source packs; Topic 13 leakage-packing, Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic12_smart_positioner_diagnostics_requirements.md.",
-      "claim": "같은 밸브 위치에서 개방 및 폐쇄 시의 구동기 압력 차이를 ΔPsig(x)=|Popen(x)−Pclose(x)|로 비교할 수 있다.",
+      "claim": "동일 position에서 opening·closing actuator pressure band를 ΔPsig(x)=|Popen(x)-Pclose(x)|로 비교할 수 있다.",
       "description": "actuator_pressure_open_close_band 계약을 평가한다."
     },
     {
@@ -658,7 +658,7 @@
     {
       "id": "accumulated_travel_direction_reversal",
       "anchor_id": "accumulated_travel_direction_reversal",
-      "statement": "누적 행정은 TAT=Σ|xk−xk-1|로 계산할 수 있으며 샘플링 및 정규화 기준을 기록한다.",
+      "statement": "Accumulated travel은 TAT=Σ|xk-xk-1|로 계산할 수 있으며 sampling·normalization basis를 기록한다.",
       "importance": "important",
       "keywords": [
         "accumulated travel",
@@ -675,7 +675,7 @@
         "normalization"
       ],
       "accepted_explanations": [
-        "누적 행정은 TAT=Σ|xk−xk-1|로 계산할 수 있으며 샘플링 및 정규화 기준을 기록한다.",
+        "Accumulated travel은 TAT=Σ|xk-xk-1|로 계산할 수 있으며 sampling·normalization basis를 기록한다.",
         "Diagnostic data chain→comparable as-left baseline→signature feature→context correction→multi-evidence isolation→maintenance priority→repair→as-left verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -683,7 +683,7 @@
       ],
       "grading_notes": "Online·offline, static·dynamic, baseline comparability, travel·pressure·air·time trend, confidence, false alarm, maintenance workflow와 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/smart_positioner_diagnostics_valve_signature_predictive_maintenance.md; Control Valve Handbook smart positioner, digital valve controller, diagnostic data, valve signature and maintenance sections; Control Valve Primer valve-positioner diagnostics and field-maintenance sections; Topic 1 actuator-force/friction, Topic 3 deadband-stiction-response, Topic 10 trim-seal friction and Topic 11 positioner-I/P-accessory-calibration source packs; Topic 13 leakage-packing, Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic12_smart_positioner_diagnostics_requirements.md.",
-      "claim": "누적 행정은 TAT=Σ|xk−xk-1|로 계산할 수 있으며 샘플링 및 정규화 기준을 기록한다.",
+      "claim": "Accumulated travel은 TAT=Σ|xk-xk-1|로 계산할 수 있으며 sampling·normalization basis를 기록한다.",
       "description": "accumulated_travel_direction_reversal 계약을 평가한다."
     },
     {
@@ -813,7 +813,7 @@
     {
       "id": "baseline_residual_context",
       "anchor_id": "baseline_residual_context",
-      "statement": "운전 맥락을 반영한 기준자료와의 잔차는 rz=zcurrent−zbaseline(context)로 정의한다.",
+      "statement": "Context-conditioned baseline residual은 rz=zcurrent-zbaseline(context)로 정의한다.",
       "importance": "important",
       "keywords": [
         "context baseline residual",
@@ -830,7 +830,7 @@
         "reference feature"
       ],
       "accepted_explanations": [
-        "운전 맥락을 반영한 기준자료와의 잔차는 rz=zcurrent−zbaseline(context)로 정의한다.",
+        "Context-conditioned baseline residual은 rz=zcurrent-zbaseline(context)로 정의한다.",
         "Diagnostic data chain→comparable as-left baseline→signature feature→context correction→multi-evidence isolation→maintenance priority→repair→as-left verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -838,7 +838,7 @@
       ],
       "grading_notes": "Online·offline, static·dynamic, baseline comparability, travel·pressure·air·time trend, confidence, false alarm, maintenance workflow와 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/smart_positioner_diagnostics_valve_signature_predictive_maintenance.md; Control Valve Handbook smart positioner, digital valve controller, diagnostic data, valve signature and maintenance sections; Control Valve Primer valve-positioner diagnostics and field-maintenance sections; Topic 1 actuator-force/friction, Topic 3 deadband-stiction-response, Topic 10 trim-seal friction and Topic 11 positioner-I/P-accessory-calibration source packs; Topic 13 leakage-packing, Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic12_smart_positioner_diagnostics_requirements.md.",
-      "claim": "운전 맥락을 반영한 기준자료와의 잔차는 rz=zcurrent−zbaseline(context)로 정의한다.",
+      "claim": "Context-conditioned baseline residual은 rz=zcurrent-zbaseline(context)로 정의한다.",
       "description": "baseline_residual_context 계약을 평가한다."
     },
     {
@@ -875,7 +875,7 @@
     {
       "id": "rate_of_change_time_domain",
       "anchor_id": "rate_of_change_time_domain",
-      "statement": "시간에 따른 변화율은 (z2−z1)/(t2−t1)로 나타내며 t2>t1 및 일관된 샘플링 구간을 적용한다.",
+      "statement": "Rate of change는 (z2-z1)/(t2-t1)이며 t2>t1 domain과 consistent sampling window를 사용한다.",
       "importance": "important",
       "keywords": [
         "rate of change",
@@ -892,7 +892,7 @@
         "degradation slope"
       ],
       "accepted_explanations": [
-        "시간에 따른 변화율은 (z2−z1)/(t2−t1)로 나타내며 t2>t1 및 일관된 샘플링 구간을 적용한다.",
+        "Rate of change는 (z2-z1)/(t2-t1)이며 t2>t1 domain과 consistent sampling window를 사용한다.",
         "Diagnostic data chain→comparable as-left baseline→signature feature→context correction→multi-evidence isolation→maintenance priority→repair→as-left verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -900,7 +900,7 @@
       ],
       "grading_notes": "Online·offline, static·dynamic, baseline comparability, travel·pressure·air·time trend, confidence, false alarm, maintenance workflow와 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/smart_positioner_diagnostics_valve_signature_predictive_maintenance.md; Control Valve Handbook smart positioner, digital valve controller, diagnostic data, valve signature and maintenance sections; Control Valve Primer valve-positioner diagnostics and field-maintenance sections; Topic 1 actuator-force/friction, Topic 3 deadband-stiction-response, Topic 10 trim-seal friction and Topic 11 positioner-I/P-accessory-calibration source packs; Topic 13 leakage-packing, Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic12_smart_positioner_diagnostics_requirements.md.",
-      "claim": "시간에 따른 변화율은 (z2−z1)/(t2−t1)로 나타내며 t2>t1 및 일관된 샘플링 구간을 적용한다.",
+      "claim": "Rate of change는 (z2-z1)/(t2-t1)이며 t2>t1 domain과 consistent sampling window를 사용한다.",
       "description": "rate_of_change_time_domain 계약을 평가한다."
     },
     {
@@ -1763,10 +1763,10 @@
     "Available diagnostic variable, status code와 signature definition은 exact device manual과 vendor dictionary로 확인한다.",
     "Commissioning 또는 overhaul 후 정상 as-left 상태를 reference signature로 저장한다.",
     "기준자료 비교는 같은 밸브, 행정방향, 공급압력, 공정차압, 온도 및 시험모드에서 수행한다.",
-    "부호 있는 행정오차는 ex=xcmd−xmeas로 정의하고 일관된 부호 규약을 사용한다.",
+    "Signed travel error는 ex=xcmd-xmeas로 정의하고 sign convention을 일관되게 유지한다.",
     "Full-span travel error는 EFS=100(xcmd-xmeas)/(xmax-xmin)이며 xmax>xmin domain을 갖는다.",
-    "같은 명령과 비교 가능한 조건에서 H(u)=|xup(u)−xdown(u)|로 증가·감소 방향의 히스테리시스를 계산한다.",
-    "같은 밸브 위치에서 개방 및 폐쇄 시의 구동기 압력 차이를 ΔPsig(x)=|Popen(x)−Pclose(x)|로 비교할 수 있다.",
+    "동일 command와 comparable condition에서 H(u)=|xup(u)-xdown(u)|로 upstroke·downstroke hysteresis를 계산한다.",
+    "동일 position에서 opening·closing actuator pressure band를 ΔPsig(x)=|Popen(x)-Pclose(x)|로 비교할 수 있다.",
     "Fproxy≈Aeff·ΔPsig/2는 effective area와 opposing force가 적절히 가정될 때 friction proxy로 사용할 수 있다.",
     "공정차압, 유동방향, 유체온도 및 불평형력은 압력 시그니처와 행정응답의 해석에 영향을 주는 교란요인이다.",
     "공급압력 강하, 레귤레이터의 압력 저하(droop) 및 유로 제한은 구동기 압력과 행정시간 추세를 왜곡할 수 있다.",
@@ -1775,14 +1775,14 @@
     "공기 소비량과 공압 누설의 추세는 동일한 공급 및 명령 조건에서의 기준자료 차이로 평가한다.",
     "행정 피드백센서의 드리프트, 잡음, 신호 소실 및 교정오차를 기계적 마찰과 구분한다.",
     "사이클 계수에는 전체·부분 사이클, 방향 반전 및 계수 규칙의 정의가 필요하다.",
-    "누적 행정은 TAT=Σ|xk−xk-1|로 계산할 수 있으며 샘플링 및 정규화 기준을 기록한다.",
+    "Accumulated travel은 TAT=Σ|xk-xk-1|로 계산할 수 있으며 sampling·normalization basis를 기록한다.",
     "행정시간 추세는 방향, 명령범위, 공급조건, 공정부하 및 배기경로가 비교 가능한 조건에서 비교한다.",
     "시트 접촉, 끝점, 초과 행정 및 기계적 스토퍼의 변화는 시그니처 끝점의 형상과 압력응답에 나타날 수 있다.",
     "Packing, stem·shaft와 bearing resistance 변화는 hysteresis·pressure band·travel response를 함께 사용해 평가한다.",
     "Trim·balance-seal friction이 signature에 영향을 줄 수 있으나 구조와 물리 원인은 Topic 10 경계를 따른다.",
-    "운전 맥락을 반영한 기준자료와의 잔차는 rz=zcurrent−zbaseline(context)로 정의한다.",
+    "Context-conditioned baseline residual은 rz=zcurrent-zbaseline(context)로 정의한다.",
     "변화율(%)은 100(zcurrent−zbaseline)/|zbaseline|이며 기준값이 0이 아닌 경우에 사용한다.",
-    "시간에 따른 변화율은 (z2−z1)/(t2−t1)로 나타내며 t2>t1 및 일관된 샘플링 구간을 적용한다.",
+    "Rate of change는 (z2-z1)/(t2-t1)이며 t2>t1 domain과 consistent sampling window를 사용한다.",
     "경고 및 경보에는 임계값뿐 아니라 지속시간, 리셋 로직 및 경보 불감대를 함께 정의한다.",
     "근본원인 분리는 행정, 압력, 공급조건, 공기 사용량, 시간정보, 기기 상태 및 공정 맥락에 대한 복수 근거를 활용한다.",
     "진단결과에는 신뢰도, 데이터 품질 플래그 및 누락·무효 데이터의 처리방법을 포함한다.",
