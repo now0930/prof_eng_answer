@@ -192,7 +192,7 @@
     {
       "id": "valve_actuator_solenoid_architecture",
       "anchor_id": "valve_actuator_solenoid_architecture",
-      "statement": "ESD 밸브 조립체의 밸브, 트림, 구동기, 솔레노이드, 위치표시, 부속기기 및 유틸리티별 고장모드와 시험 가능성을 평가한다.",
+      "statement": "ESD valve package는 valve body와 trim, actuator, solenoid-operated valve, position indication, accessories와 utility interface로 구성될 수 있다. 각 component의 failure mode와 testability를 분리해 평가한다.",
       "importance": "core",
       "keywords": [
         "valve_actuator_solenoid_architecture",
@@ -200,7 +200,7 @@
         "valve actuator solenoid architecture final element safety",
         "SIF final-element architecture safe-state subsystem boundary",
         "ESD valve package 는 valve body 와 trim actuator solenoid-operated valve position",
-        "ESD 밸브 조립체의 밸브, 트림, 구동기, 솔레노이드, 위치표시, 부속기기 및 유틸리티별 고장모드와 시험 가능성을 평가한다.",
+        "ESD valve package는 valve body와 trim, actuator, solenoid-operated valve, position indication, accessories와 utility interface로 구성될 수 있다. 각 component의 failure mode와 testability를 분리해 평가한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test valve actuator solenoid architecture",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 valve actuator solenoid architecture"
       ],
@@ -210,12 +210,12 @@
         "valve actuator solenoid architecture final element safety",
         "SIF final-element architecture safe-state subsystem boundary",
         "ESD valve package 는 valve body 와 trim actuator solenoid-operated valve position",
-        "ESD 밸브 조립체의 밸브, 트림, 구동기, 솔레노이드, 위치표시, 부속기기 및 유틸리티별 고장모드와 시험 가능성을 평가한다.",
+        "ESD valve package는 valve body와 trim, actuator, solenoid-operated valve, position indication, accessories와 utility interface로 구성될 수 있다. 각 component의 failure mode와 testability를 분리해 평가한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test valve actuator solenoid architecture",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 valve actuator solenoid architecture"
       ],
       "accepted_explanations": [
-        "ESD 밸브 조립체의 밸브, 트림, 구동기, 솔레노이드, 위치표시, 부속기기 및 유틸리티별 고장모드와 시험 가능성을 평가한다.",
+        "ESD valve package는 valve body와 trim, actuator, solenoid-operated valve, position indication, accessories와 utility interface로 구성될 수 있다. 각 component의 failure mode와 testability를 분리해 평가한다.",
         "SRS→safe state→trip action→valve-actuator-solenoid-utility boundary를 연결한다."
       ],
       "rejected_explanations": [
@@ -223,7 +223,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "ESD 밸브 조립체의 밸브, 트림, 구동기, 솔레노이드, 위치표시, 부속기기 및 유틸리티별 고장모드와 시험 가능성을 평가한다.",
+      "claim": "ESD valve package는 valve body와 trim, actuator, solenoid-operated valve, position indication, accessories와 utility interface로 구성될 수 있다. 각 component의 failure mode와 testability를 분리해 평가한다.",
       "description": "valve_actuator_solenoid_architecture 계약을 평가한다."
     },
     {
@@ -377,7 +377,7 @@
     {
       "id": "hidden_stuck_failure",
       "anchor_id": "hidden_stuck_failure",
-      "statement": "장시간 움직이지 않는 밸브에는 부식, 침적, 스틱션, 마찰, 씰 열화 및 링크 고장이 잠재할 수 있으므로 진단과 정기시험을 통해 확인한다.",
+      "statement": "Valve가 정상 운전 위치에 장기간 머물면 corrosion, deposit, stiction, packing friction, actuator seal degradation와 linkage fault가 demand 전까지 숨을 수 있다. Hidden failure는 diagnostics와 proof test의 핵심 대상이다.",
       "importance": "core",
       "keywords": [
         "hidden_stuck_failure",
@@ -385,7 +385,7 @@
         "hidden stuck failure final element safety",
         "dangerous safe spurious hidden failure final element",
         "Valve 가 정상 운전 위치에 장기간 머물면 corrosion deposit stiction packing friction",
-        "장시간 움직이지 않는 밸브에는 부식, 침적, 스틱션, 마찰, 씰 열화 및 링크 고장이 잠재할 수 있으므로 진단과 정기시험을 통해 확인한다.",
+        "Valve가 정상 운전 위치에 장기간 머물면 corrosion, deposit, stiction, packing friction, actuator seal degradation와 linkage fault가 demand 전까지 숨을 수 있다. Hidden failure는 diagnostics와 proof test의 핵심 대상이다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test hidden stuck failure",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 hidden stuck failure"
       ],
@@ -395,12 +395,12 @@
         "hidden stuck failure final element safety",
         "dangerous safe spurious hidden failure final element",
         "Valve 가 정상 운전 위치에 장기간 머물면 corrosion deposit stiction packing friction",
-        "장시간 움직이지 않는 밸브에는 부식, 침적, 스틱션, 마찰, 씰 열화 및 링크 고장이 잠재할 수 있으므로 진단과 정기시험을 통해 확인한다.",
+        "Valve가 정상 운전 위치에 장기간 머물면 corrosion, deposit, stiction, packing friction, actuator seal degradation와 linkage fault가 demand 전까지 숨을 수 있다. Hidden failure는 diagnostics와 proof test의 핵심 대상이다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test hidden stuck failure",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 hidden stuck failure"
       ],
       "accepted_explanations": [
-        "장시간 움직이지 않는 밸브에는 부식, 침적, 스틱션, 마찰, 씰 열화 및 링크 고장이 잠재할 수 있으므로 진단과 정기시험을 통해 확인한다.",
+        "Valve가 정상 운전 위치에 장기간 머물면 corrosion, deposit, stiction, packing friction, actuator seal degradation와 linkage fault가 demand 전까지 숨을 수 있다. Hidden failure는 diagnostics와 proof test의 핵심 대상이다.",
         "Failure mode→detection status→process consequence→acceptance evidence를 연결한다."
       ],
       "rejected_explanations": [
@@ -408,7 +408,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "장시간 움직이지 않는 밸브에는 부식, 침적, 스틱션, 마찰, 씰 열화 및 링크 고장이 잠재할 수 있으므로 진단과 정기시험을 통해 확인한다.",
+      "claim": "Valve가 정상 운전 위치에 장기간 머물면 corrosion, deposit, stiction, packing friction, actuator seal degradation와 linkage fault가 demand 전까지 숨을 수 있다. Hidden failure는 diagnostics와 proof test의 핵심 대상이다.",
       "description": "hidden_stuck_failure 계약을 평가한다."
     },
     {
@@ -636,7 +636,7 @@
     {
       "id": "series_subsystem_pfd",
       "anchor_id": "series_subsystem_pfd",
-      "statement": "직렬 SIF의 PFDavg는 각 부분계통의 고장확률과 의존성을 고려하여 산정한다. 독립성 가정에 따른 정확식과 작은 고장확률에서의 근사식을 구분한다.",
+      "statement": "Sensor, logic solver와 final element가 모두 성공해야 하는 series SIF에서 subsystem PFD를 결합한다. Exact independent expression과 small-probability approximation을 구분하고 dependency를 별도 검토한다.",
       "importance": "core",
       "keywords": [
         "series_subsystem_pfd",
@@ -644,7 +644,7 @@
         "series subsystem pfd final element safety",
         "PFDavg PFH diagnostic coverage proof test coverage SIL budget",
         "Sensor logic solver 와 final element 가 모두 성공해야 하는 series SIF",
-        "직렬 SIF의 PFDavg는 각 부분계통의 고장확률과 의존성을 고려하여 산정한다. 독립성 가정에 따른 정확식과 작은 고장확률에서의 근사식을 구분한다.",
+        "Sensor, logic solver와 final element가 모두 성공해야 하는 series SIF에서 subsystem PFD를 결합한다. Exact independent expression과 small-probability approximation을 구분하고 dependency를 별도 검토한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test series subsystem pfd",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 series subsystem pfd"
       ],
@@ -654,12 +654,12 @@
         "series subsystem pfd final element safety",
         "PFDavg PFH diagnostic coverage proof test coverage SIL budget",
         "Sensor logic solver 와 final element 가 모두 성공해야 하는 series SIF",
-        "직렬 SIF의 PFDavg는 각 부분계통의 고장확률과 의존성을 고려하여 산정한다. 독립성 가정에 따른 정확식과 작은 고장확률에서의 근사식을 구분한다.",
+        "Sensor, logic solver와 final element가 모두 성공해야 하는 series SIF에서 subsystem PFD를 결합한다. Exact independent expression과 small-probability approximation을 구분하고 dependency를 별도 검토한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test series subsystem pfd",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 series subsystem pfd"
       ],
       "accepted_explanations": [
-        "직렬 SIF의 PFDavg는 각 부분계통의 고장확률과 의존성을 고려하여 산정한다. 독립성 가정에 따른 정확식과 작은 고장확률에서의 근사식을 구분한다.",
+        "Sensor, logic solver와 final element가 모두 성공해야 하는 series SIF에서 subsystem PFD를 결합한다. Exact independent expression과 small-probability approximation을 구분하고 dependency를 별도 검토한다.",
         "Demand mode→failure-rate partition→risk budget→coverage assumption을 연결한다."
       ],
       "rejected_explanations": [
@@ -667,7 +667,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "직렬 SIF의 PFDavg는 각 부분계통의 고장확률과 의존성을 고려하여 산정한다. 독립성 가정에 따른 정확식과 작은 고장확률에서의 근사식을 구분한다.",
+      "claim": "Sensor, logic solver와 final element가 모두 성공해야 하는 series SIF에서 subsystem PFD를 결합한다. Exact independent expression과 small-probability approximation을 구분하고 dependency를 별도 검토한다.",
       "description": "series_subsystem_pfd 계약을 평가한다."
     },
     {
@@ -747,7 +747,7 @@
     {
       "id": "proof_test_coverage_definition",
       "anchor_id": "proof_test_coverage_definition",
-      "statement": "정기시험 커버리지(PTC)는 온라인 진단으로 검출되지 않은 위험고장 중 해당 정기시험으로 검출할 수 있는 부분을 나타낸다. 고장모드와 시험 단계의 대응을 근거로 평가한다.",
+      "statement": "Proof Test Coverage(PTC)는 proof test가 otherwise undetected dangerous failure 중 검출 가능한 비율이다. Procedure 이름이 아니라 failure-mode-to-test-step mapping으로 근거를 제시한다.",
       "importance": "core",
       "keywords": [
         "proof_test_coverage_definition",
@@ -755,7 +755,7 @@
         "proof test coverage definition final element safety",
         "PFDavg PFH diagnostic coverage proof test coverage SIL budget",
         "Proof Test Coverage PTC 는 proof test 가 otherwise undetected dangerous failure",
-        "정기시험 커버리지(PTC)는 온라인 진단으로 검출되지 않은 위험고장 중 해당 정기시험으로 검출할 수 있는 부분을 나타낸다. 고장모드와 시험 단계의 대응을 근거로 평가한다.",
+        "Proof Test Coverage(PTC)는 proof test가 otherwise undetected dangerous failure 중 검출 가능한 비율이다. Procedure 이름이 아니라 failure-mode-to-test-step mapping으로 근거를 제시한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test proof test coverage definition",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 proof test coverage definition"
       ],
@@ -765,12 +765,12 @@
         "proof test coverage definition final element safety",
         "PFDavg PFH diagnostic coverage proof test coverage SIL budget",
         "Proof Test Coverage PTC 는 proof test 가 otherwise undetected dangerous failure",
-        "정기시험 커버리지(PTC)는 온라인 진단으로 검출되지 않은 위험고장 중 해당 정기시험으로 검출할 수 있는 부분을 나타낸다. 고장모드와 시험 단계의 대응을 근거로 평가한다.",
+        "Proof Test Coverage(PTC)는 proof test가 otherwise undetected dangerous failure 중 검출 가능한 비율이다. Procedure 이름이 아니라 failure-mode-to-test-step mapping으로 근거를 제시한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test proof test coverage definition",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 proof test coverage definition"
       ],
       "accepted_explanations": [
-        "정기시험 커버리지(PTC)는 온라인 진단으로 검출되지 않은 위험고장 중 해당 정기시험으로 검출할 수 있는 부분을 나타낸다. 고장모드와 시험 단계의 대응을 근거로 평가한다.",
+        "Proof Test Coverage(PTC)는 proof test가 otherwise undetected dangerous failure 중 검출 가능한 비율이다. Procedure 이름이 아니라 failure-mode-to-test-step mapping으로 근거를 제시한다.",
         "Demand mode→failure-rate partition→risk budget→coverage assumption을 연결한다."
       ],
       "rejected_explanations": [
@@ -778,7 +778,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "정기시험 커버리지(PTC)는 온라인 진단으로 검출되지 않은 위험고장 중 해당 정기시험으로 검출할 수 있는 부분을 나타낸다. 고장모드와 시험 단계의 대응을 근거로 평가한다.",
+      "claim": "Proof Test Coverage(PTC)는 proof test가 otherwise undetected dangerous failure 중 검출 가능한 비율이다. Procedure 이름이 아니라 failure-mode-to-test-step mapping으로 근거를 제시한다.",
       "description": "proof_test_coverage_definition 계약을 평가한다."
     },
     {
@@ -821,7 +821,7 @@
     {
       "id": "pst_detectable_failure_set",
       "anchor_id": "pst_detectable_failure_set",
-      "statement": "PST는 밸브 고착, 솔레노이드·구동기 경로 고장, 초기 이동 실패 및 위치 피드백 고장 중 시험 구조와 절차로 검출할 수 있는 일부를 확인한다.",
+      "statement": "PST는 일부 sticking, solenoid 또는 actuator path fault, movement 시작 실패와 selected position-feedback fault를 검출할 수 있다. 실제 detectable set은 architecture와 procedure에 따라 달라진다.",
       "importance": "core",
       "keywords": [
         "pst_detectable_failure_set",
@@ -829,7 +829,7 @@
         "pst detectable failure set final element safety",
         "partial stroke test full stroke proof test interval residual risk",
         "PST 는 일부 sticking solenoid 또는 actuator path fault movement 시작 실패와",
-        "PST는 밸브 고착, 솔레노이드·구동기 경로 고장, 초기 이동 실패 및 위치 피드백 고장 중 시험 구조와 절차로 검출할 수 있는 일부를 확인한다.",
+        "PST는 일부 sticking, solenoid 또는 actuator path fault, movement 시작 실패와 selected position-feedback fault를 검출할 수 있다. 실제 detectable set은 architecture와 procedure에 따라 달라진다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test pst detectable failure set",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 pst detectable failure set"
       ],
@@ -839,12 +839,12 @@
         "pst detectable failure set final element safety",
         "partial stroke test full stroke proof test interval residual risk",
         "PST 는 일부 sticking solenoid 또는 actuator path fault movement 시작 실패와",
-        "PST는 밸브 고착, 솔레노이드·구동기 경로 고장, 초기 이동 실패 및 위치 피드백 고장 중 시험 구조와 절차로 검출할 수 있는 일부를 확인한다.",
+        "PST는 일부 sticking, solenoid 또는 actuator path fault, movement 시작 실패와 selected position-feedback fault를 검출할 수 있다. 실제 detectable set은 architecture와 procedure에 따라 달라진다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test pst detectable failure set",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 pst detectable failure set"
       ],
       "accepted_explanations": [
-        "PST는 밸브 고착, 솔레노이드·구동기 경로 고장, 초기 이동 실패 및 위치 피드백 고장 중 시험 구조와 절차로 검출할 수 있는 일부를 확인한다.",
+        "PST는 일부 sticking, solenoid 또는 actuator path fault, movement 시작 실패와 selected position-feedback fault를 검출할 수 있다. 실제 detectable set은 architecture와 procedure에 따라 달라진다.",
         "Detectable failure set→test stimulus→coverage→residual risk→restoration을 연결한다."
       ],
       "rejected_explanations": [
@@ -852,7 +852,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "PST는 밸브 고착, 솔레노이드·구동기 경로 고장, 초기 이동 실패 및 위치 피드백 고장 중 시험 구조와 절차로 검출할 수 있는 일부를 확인한다.",
+      "claim": "PST는 일부 sticking, solenoid 또는 actuator path fault, movement 시작 실패와 selected position-feedback fault를 검출할 수 있다. 실제 detectable set은 architecture와 procedure에 따라 달라진다.",
       "description": "pst_detectable_failure_set 계약을 평가한다."
     },
     {
@@ -1709,7 +1709,7 @@
     {
       "id": "acceptance_criteria_and_srs_traceability",
       "anchor_id": "acceptance_criteria_and_srs_traceability",
-      "statement": "안전 방향, 트립시간, 최종 위치, 누설, 경보, 시험 커버리지 및 복구의 합격 기준을 SRS에 추적하며 시험 조건과 측정 불확도를 고려한다.",
+      "statement": "Safe direction, trip time, final position, leakage, diagnostic alarm, test coverage와 restoration criterion은 SRS requirement에 trace한다. Pass/fail은 측정 uncertainty와 test condition을 포함해 정의한다.",
       "importance": "core",
       "keywords": [
         "acceptance_criteria_and_srs_traceability",
@@ -1717,7 +1717,7 @@
         "acceptance criteria and srs traceability final element safety",
         "diagnostic credit FMEDA proof-test records MOC lifecycle",
         "Safe direction trip time final position leakage diagnostic alarm test coverage 와",
-        "안전 방향, 트립시간, 최종 위치, 누설, 경보, 시험 커버리지 및 복구의 합격 기준을 SRS에 추적하며 시험 조건과 측정 불확도를 고려한다.",
+        "Safe direction, trip time, final position, leakage, diagnostic alarm, test coverage와 restoration criterion은 SRS requirement에 trace한다. Pass/fail은 측정 uncertainty와 test condition을 포함해 정의한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test acceptance criteria and srs traceability",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 acceptance criteria and srs traceability"
       ],
@@ -1727,12 +1727,12 @@
         "acceptance criteria and srs traceability final element safety",
         "diagnostic credit FMEDA proof-test records MOC lifecycle",
         "Safe direction trip time final position leakage diagnostic alarm test coverage 와",
-        "안전 방향, 트립시간, 최종 위치, 누설, 경보, 시험 커버리지 및 복구의 합격 기준을 SRS에 추적하며 시험 조건과 측정 불확도를 고려한다.",
+        "Safe direction, trip time, final position, leakage, diagnostic alarm, test coverage와 restoration criterion은 SRS requirement에 trace한다. Pass/fail은 측정 uncertainty와 test condition을 포함해 정의한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test acceptance criteria and srs traceability",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 acceptance criteria and srs traceability"
       ],
       "accepted_explanations": [
-        "안전 방향, 트립시간, 최종 위치, 누설, 경보, 시험 커버리지 및 복구의 합격 기준을 SRS에 추적하며 시험 조건과 측정 불확도를 고려한다.",
+        "Safe direction, trip time, final position, leakage, diagnostic alarm, test coverage와 restoration criterion은 SRS requirement에 trace한다. Pass/fail은 측정 uncertainty와 test condition을 포함해 정의한다.",
         "Vendor assumption→field acceptance→records→maintenance→MOC→revalidation을 연결한다."
       ],
       "rejected_explanations": [
@@ -1740,7 +1740,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "안전 방향, 트립시간, 최종 위치, 누설, 경보, 시험 커버리지 및 복구의 합격 기준을 SRS에 추적하며 시험 조건과 측정 불확도를 고려한다.",
+      "claim": "Safe direction, trip time, final position, leakage, diagnostic alarm, test coverage와 restoration criterion은 SRS requirement에 trace한다. Pass/fail은 측정 uncertainty와 test condition을 포함해 정의한다.",
       "description": "acceptance_criteria_and_srs_traceability 계약을 평가한다."
     },
     {
@@ -2158,24 +2158,24 @@
     "Safe State는 fail-close 또는 fail-open이라는 장치 관행으로 고정하지 않는다. Hazard analysis, Safety Requirement Specification(SRS), process inventory, pressure, temperature와 downstream consequence에 따라 정의한다.",
     "De-energize-to-trip은 전원 또는 신호 상실 시 trip을 유도하는 설계 철학이다. 그러나 stored energy, spring direction, utility failure, vent path와 process hazard를 함께 확인해야 하며 모든 application에서 자동으로 safe하지 않다.",
     "최종제어요소 서브시스템의 경계는 SRS에 지정된 안전동작을 실제로 수행하는 장치와 그 동작에 필요한 인터페이스 및 유틸리티로 정한다. 격리와 감압은 안전동작의 예이며, 관련 구성요소나 의존성의 누락은 위험감소·응답시간·시험범위 평가에 영향을 줄 수 있다.",
-    "ESD 밸브 조립체의 밸브, 트림, 구동기, 솔레노이드, 위치표시, 부속기기 및 유틸리티별 고장모드와 시험 가능성을 평가한다.",
+    "ESD valve package는 valve body와 trim, actuator, solenoid-operated valve, position indication, accessories와 utility interface로 구성될 수 있다. 각 component의 failure mode와 testability를 분리해 평가한다.",
     "Instrument air, hydraulic pressure, electric power, vent, tubing, filter-regulator와 environmental condition은 final element의 공통 의존성이다. Shared utility는 independence와 common-cause 가정에 포함한다.",
     "트립 시에는 해당 구성의 논리 출력에서 최종제어요소 동작과 공정 효과까지 실제 경로를 추적한다. 공압식 밸브는 구성에 따라 출력 모듈 또는 릴레이, 솔레노이드, 액추에이터 및 밸브를 거친다. 신호 확인과 공정 안전상태 확인은 별도로 수행한다.",
     "최종제어요소의 위험고장에는 작동 실패, 잘못된 방향의 작동, 응답시간 초과, 격리 실패, 솔레노이드 고착, 구동기 누설 및 잠재적 기계 고착 등이 포함된다.",
     "Safe failure와 spurious trip은 위험감소 기능에는 보수적일 수 있지만 생산 중단과 secondary hazard를 유발할 수 있다. Dangerous failure와 별도로 분류하고 nuisance-trip consequence를 평가한다.",
-    "장시간 움직이지 않는 밸브에는 부식, 침적, 스틱션, 마찰, 씰 열화 및 링크 고장이 잠재할 수 있으므로 진단과 정기시험을 통해 확인한다.",
+    "Valve가 정상 운전 위치에 장기간 머물면 corrosion, deposit, stiction, packing friction, actuator seal degradation와 linkage fault가 demand 전까지 숨을 수 있다. Hidden failure는 diagnostics와 proof test의 핵심 대상이다.",
     "Seat leakage는 모든 SIF에서 동일하게 중요하지 않다. SRS가 tight isolation, inventory limitation 또는 fire escalation 방지를 요구할 때 leakage acceptance를 final-element safety requirement로 포함한다.",
     "Actuator thrust, torque, spring sizing와 breakaway margin은 Topic 1의 기계 설계 소유 범위이다. Topic 15에서는 worst-case utility와 process load에서 safe action과 response time이 달성되는지 acceptance evidence로 연결한다.",
     "공기, 전원 또는 신호 상실 시 기기의 동작 위치와 공정 위험성 평가에서 정의한 안전상태를 구분하고 SRS 및 원인결과표에 따라 검증한다.",
     "Failure rate는 dangerous detected, dangerous undetected, safe detected와 safe undetected 등 분석 목적에 맞게 구분한다. PFDavg 또는 PFH 계산에는 적용 mode와 diagnostic assumption에 맞는 rate만 사용한다.",
     "Low-demand SIF에서는 final element의 average probability of failure on demand(PFDavg) 기여를 평가한다. 단순식은 constant failure rate, low demand, specified proof-test interval과 coverage 가정에서만 사용한다.",
     "High-demand 또는 continuous-mode에서는 dangerous failure frequency per hour(PFH) 관점이 필요하다. Low-demand PFDavg 식을 demand mode 확인 없이 그대로 적용하지 않는다.",
-    "직렬 SIF의 PFDavg는 각 부분계통의 고장확률과 의존성을 고려하여 산정한다. 독립성 가정에 따른 정확식과 작은 고장확률에서의 근사식을 구분한다.",
+    "Sensor, logic solver와 final element가 모두 성공해야 하는 series SIF에서 subsystem PFD를 결합한다. Exact independent expression과 small-probability approximation을 구분하고 dependency를 별도 검토한다.",
     "SIL target을 component label로 대체하지 않는다. SIF 전체 PFDavg 또는 PFH budget에서 final element에 할당된 목표와 sensor·logic solver 기여를 함께 관리한다.",
     "Diagnostic Coverage(DC)는 관련 dangerous failure 중 online diagnostic으로 검출되는 비율의 개념이다. Diagnostic test의 detectable failure set, detection latency, response와 repair action을 명시한다.",
-    "정기시험 커버리지(PTC)는 온라인 진단으로 검출되지 않은 위험고장 중 해당 정기시험으로 검출할 수 있는 부분을 나타낸다. 고장모드와 시험 단계의 대응을 근거로 평가한다.",
+    "Proof Test Coverage(PTC)는 proof test가 otherwise undetected dangerous failure 중 검출 가능한 비율이다. Procedure 이름이 아니라 failure-mode-to-test-step mapping으로 근거를 제시한다.",
     "Partial Stroke Test(PST) coverage는 PST가 검출할 수 있는 dangerous failure subset에 대한 coverage이다. Vendor value는 valve type, stroke fraction, instrumentation, test logic와 mission profile 가정을 확인한다.",
-    "PST는 밸브 고착, 솔레노이드·구동기 경로 고장, 초기 이동 실패 및 위치 피드백 고장 중 시험 구조와 절차로 검출할 수 있는 일부를 확인한다.",
+    "PST는 일부 sticking, solenoid 또는 actuator path fault, movement 시작 실패와 selected position-feedback fault를 검출할 수 있다. 실제 detectable set은 architecture와 procedure에 따라 달라진다.",
     "PST는 full travel, end-stop, full isolation, full venting, seat leakage와 모든 travel-time failure를 검증하지 못할 수 있다. 따라서 Full Stroke Proof Test를 자동으로 대체하지 않는다.",
     "Proof-test 절차는 hidden dangerous failure 검출을 목표로 하며, 예상 trip 조건의 시험과 적절한 간격의 end-to-end 시험을 포함한다. SIF별 시험 범위는 SRS와 안전 절차에 맞춘다.",
     "PFDavg는 proof-test interval뿐 아니라 diagnostic interval, repair time, restoration time와 test scheduling에 영향을 받는다. Interval은 target risk reduction, coverage, failure data와 operational feasibility를 함께 고려한다.",
@@ -2199,7 +2199,7 @@
     "FMECA 또는 FMEDA 및 제조사 신뢰도 자료의 기기 형식, 운전환경, 유효수명, 진단·시험 커버리지 및 수리 가정을 확인한다. 인증서만으로 적용 적합성을 입증할 수 없다.",
     "Random hardware failure 계산과 별도로 specification, design, configuration, software, procedure와 human error의 systematic capability를 관리한다. PFDavg 수치만으로 systematic integrity를 증명할 수 없다.",
     "SIS modification은 변경관리와 안전기능·무결성 유지 verification으로 통제하고, maintenance spare는 불량·부적합 부품 격리와 유사부품 오교환 방지 절차로 관리한다.",
-    "안전 방향, 트립시간, 최종 위치, 누설, 경보, 시험 커버리지 및 복구의 합격 기준을 SRS에 추적하며 시험 조건과 측정 불확도를 고려한다.",
+    "Safe direction, trip time, final position, leakage, diagnostic alarm, test coverage와 restoration criterion은 SRS requirement에 trace한다. Pass/fail은 측정 uncertainty와 test condition을 포함해 정의한다.",
     "Demand, test, failure와 maintenance 결과를 failure-rate assumption, proof-test interval, procedure와 spare strategy에 feedback한다. 반복 failure와 degraded margin은 lifecycle revalidation과 corrective action으로 연결한다."
   ]
 }
