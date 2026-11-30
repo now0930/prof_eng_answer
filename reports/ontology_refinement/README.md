@@ -1,5 +1,7 @@
 # Ontology refinement: audit and review candidates
 
+Latest status (2026-11-30): [Stage 3 execution and remaining exit gates](stage3_execution_20261130.md). All 216 split/technical candidates and five duplicates have review recommendations; 23 HOLDs remain, with no canonical application or Stage 3 exit approval. The historical sections below describe their own checkpoints.
+
 Baseline: `a4dccee12f185254bb9286c73a1f88c38d69daa2` (main). This branch is non-scoring review work; no approval or canonical application is asserted.
 
 | Stage | Current result | Remaining |

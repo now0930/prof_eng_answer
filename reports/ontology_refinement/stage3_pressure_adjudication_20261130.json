@@ -1,0 +1,388 @@
+{
+  "title": "Stage 3 pressure-measurement content and split adjudication",
+  "reviewed_commit": "c0149de7e2f20b78b8276aadcc85b6d1b52f56d7",
+  "reviewer": "gpt-6-luna",
+  "review_date": "2026-11-30",
+  "review_status": "REVIEW_ONLY_NOT_APPROVED",
+  "score_effect": "none",
+  "total": 7,
+  "counts": {
+    "KEEP": 2,
+    "REVISE": 5
+  },
+  "rows": [
+    {
+      "topic_id": "pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error",
+      "anchor_id": "pressure_reference_abs_gauge_dp",
+      "source_path": "rubrics/topic_packs/pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error/fact_anchor.json",
+      "source_candidate_file": "reports/ontology_refinement/stage2_3_wording_batch_03.json",
+      "stage2_disposition": "SPLIT_PROPOSAL",
+      "stage2_before": "압력계측의 출발점은 기준압을 구분하는 것이다. 절대압은 진공을 기준으로 하고, 게이지압은 대기압을 기준으로 하며, 차압은 두 압력 포트의 차이를 측정한다.",
+      "stage2_proposed": "절대압은 완전 진공을, 게이지압은 대기압을 기준으로 한다. 차압은 두 압력 포트의 압력 차이다.",
+      "current_statement": "압력계측의 출발점은 기준압을 구분하는 것이다. 절대압은 진공을 기준으로 하고, 게이지압은 대기압을 기준으로 하며, 차압은 두 압력 포트의 차이를 측정한다.",
+      "current_statement_sha256": "f3345405bc616da855753ce07bc394d87a48780e76696206c256a1b842fa9027",
+      "review_recommendation": "KEEP",
+      "source_support": "SUPPORTED",
+      "reason": "WIKA defines pressure kinds by reference point: absolute uses absolute vacuum, gauge uses prevailing atmospheric pressure, and differential is p1-p2 from two pressures. “Two pressure ports” is typical hardware wording; preserve that a DP value is a difference, not absolute pressure.",
+      "component_mapping": [
+        {
+          "original_anchor_id": "pressure_reference_abs_gauge_dp",
+          "candidate_component": 1,
+          "candidate_wording": "절대압은 완전 진공을, 게이지압은 대기압을 기준으로 한다. 차압은 두 압력 포트의 압력 차이다.",
+          "runtime_anchor_id": "pressure_reference_abs_gauge_dp",
+          "score_group_owner": "pressure_reference_abs_gauge_dp",
+          "overlap_policy": "KEEP the three concepts under the existing anchor and comparison demand; no duplicated points across sensor types.",
+          "applied": false
+        }
+      ],
+      "conditions_or_limits": [
+        "absolute reference is ideal vacuum",
+        "gauge reference is ambient atmospheric pressure",
+        "differential is difference of two applied pressures"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wika.com/en-us/lp_differential_pressure.WIKA",
+          "locator": "“Types of pressure”; gauge and differential pressure definitions",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.wika.com/media/Brochures-and-flyers/EN-UM/br_rfhandbook_en_um.pdf",
+          "locator": "§1.4.6.1, p.25 (two chambers; Δp=p1−p2; sealed-vacuum chamber for absolute)",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        }
+      ],
+      "remaining_action": "Review only; no candidate wording applied. Preserve this bounded source-supported wording through any later authorized application.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "source_support_target": "exact proposed wording and its mapped components, with limits recorded above"
+    },
+    {
+      "topic_id": "pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error",
+      "anchor_id": "bourdon_error_protection",
+      "source_path": "rubrics/topic_packs/pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error/fact_anchor.json",
+      "source_candidate_file": "reports/ontology_refinement/stage2_3_wording_batch_03.json",
+      "stage2_disposition": "SPLIT_PROPOSAL",
+      "stage2_before": "Bourdon gauge는 탄성 hysteresis, 마찰·기구 backlash, 온도, 진동·맥동, 과압과 설치조건의 영향을 받을 수 있으므로 pulsation damper·snubber·siphon·remote mounting 등 필요한 보호방안을 검토한다.",
+      "stage2_proposed": "부르동관 압력계는 탄성 히스테리시스, 마찰, 기구부 백래시, 온도, 진동, 맥동, 과압 및 설치조건의 영향을 받을 수 있다. 적용조건에 따라 맥동 감쇠기, 스너버, 사이펀 또는 원격 설치 등의 보호방안을 검토한다.",
+      "current_statement": "Bourdon gauge는 탄성 hysteresis, 마찰·기구 backlash, 온도, 진동·맥동, 과압과 설치조건의 영향을 받을 수 있으므로 pulsation damper·snubber·siphon·remote mounting 등 필요한 보호방안을 검토한다.",
+      "current_statement_sha256": "6d7321da023f7963d59392861a76adb80131214d9d4cd3020708d290ce0adb59",
+      "review_recommendation": "REVISE",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "reason": "WIKA confirms Bourdon elastic deformation, movement mechanism, temperature/material effects, hysteresis, vibration/pulsation wear and limits for overload; liquid fill damps vibration and accessory protection depends on service. The exact bundle “friction/backlash” was not found in the retrieved WIKA/Emerson material. Split intrinsic indication effects from application protection and avoid listing every possible accessory as interchangeable; siphon protects against hot media, while snubber/restrictor targets pulsation/spikes.",
+      "component_mapping": [
+        {
+          "original_anchor_id": "bourdon_error_protection",
+          "candidate_component": 1,
+          "candidate_wording": "부르동관 압력계는 탄성 히스테리시스, 마찰, 기구부 백래시, 온도, 진동, 맥동, 과압 및 설치조건의 영향을 받을 수 있다. 적용조건에 따라 맥동 감쇠기, 스너버, 사이펀 또는 원격 설치 등의 보호방안을 검토한다.",
+          "runtime_anchor_id": "bourdon_error_protection",
+          "score_group_owner": "bourdon_error_protection",
+          "overlap_policy": "Existing anchor owns Bourdon indication errors and protection selection; preserve it as one bounded composite requirement rather than awarding separate repeated credits for each accessory.",
+          "applied": false
+        }
+      ],
+      "conditions_or_limits": [
+        "errors/remedies depend on instrument model and service",
+        "do not equate siphon, snubber and remote mounting functions",
+        "retain only directly supported friction/backlash subclaims after specific evidence"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.wika.com/en/knowhow/bourdon-tube-pressure-gauge-functional-principle/",
+          "locator": "Bourdon tube principle; elastic spring and movement",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.wika.com/media/Operating-instructions/Operating-instructions/Pressure/Pressure-gauges/oi_1000_6i_en_us.pdf",
+          "locator": "Installation; Operation; Over-Pressure Precautions; hysteresis note",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://blog.wika.com/us/knowhow/8-common-reasons-for-pressure-gauge-failure/",
+          "locator": "§ vibration and pressure spikes causes/remedies",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.wika.com/en-us/lp_differential_pressure.WIKA",
+          "locator": "FAQs; high-temperature accessory guidance",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        }
+      ],
+      "remaining_action": "Review only; no candidate wording applied. Revise the candidate to state the limits above before any later authorized application.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "source_support_target": "exact proposed wording and its mapped components, with limits recorded above"
+    },
+    {
+      "topic_id": "pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error",
+      "anchor_id": "diaphragm_sensor_vs_seal",
+      "source_path": "rubrics/topic_packs/pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error/fact_anchor.json",
+      "source_candidate_file": "reports/ontology_refinement/stage2_3_wording_batch_03.json",
+      "stage2_disposition": "SPLIT_PROPOSAL",
+      "stage2_before": "압력을 직접 감지하는 diaphragm sensing element와 공정유체를 계기에서 격리하는 diaphragm seal은 목적이 다르다. Seal은 fill fluid와 capillary를 포함할 수 있으며 자체로 모든 오차를 제거하지 않는다.",
+      "stage2_proposed": "압력 감지용 다이어프램은 압력을 직접 감지하며, 다이어프램 실(seal)은 공정유체를 계기로부터 격리한다. 실에는 충전액과 모세관이 포함될 수 있으며, 실을 적용한다고 모든 측정오차가 제거되는 것은 아니다.",
+      "current_statement": "압력을 직접 감지하는 diaphragm sensing element와 공정유체를 계기에서 격리하는 diaphragm seal은 목적이 다르다. Seal은 fill fluid와 capillary를 포함할 수 있으며 자체로 모든 오차를 제거하지 않는다.",
+      "current_statement_sha256": "750cc5d184f94fc030cd26a60450e65cdeaf32455f7f103c286599333c940aef",
+      "review_recommendation": "KEEP",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "reason": "WIKA IN 00.06 defines a diaphragm seal as separating the instrument from process medium and transmitting pressure through the flexible diaphragm and fill fluid, with capillary affecting system response. WIKA FAQ separately describes an internal/flush sensor diaphragm. This supports the function boundary. “Seal does not eliminate every error” is supported by the temperature, volume and elevation effects in the WIKA materials.",
+      "component_mapping": [
+        {
+          "original_anchor_id": "diaphragm_sensor_vs_seal",
+          "candidate_component": 1,
+          "candidate_wording": "압력 감지용 다이어프램은 압력을 직접 감지하며, 다이어프램 실(seal)은 공정유체를 계기로부터 격리한다. 실에는 충전액과 모세관이 포함될 수 있으며, 실을 적용한다고 모든 측정오차가 제거되는 것은 아니다.",
+          "runtime_anchor_id": "diaphragm_sensor_vs_seal",
+          "score_group_owner": "diaphragm_sensor_vs_seal",
+          "overlap_policy": "The sensing diaphragm and diaphragm seal are distinct functions, but both stay within this original anchor; no double scoring for isolation and signal transmission.",
+          "applied": false
+        }
+      ],
+      "conditions_or_limits": [
+        "direct pressure sensing element may itself be a diaphragm",
+        "seal includes filled closed system; capillary optional",
+        "head, fill-fluid temperature/volume and response effects remain"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wika.com/media/Technical-information/English/ds_in0006_en_co.pdf",
+          "locator": "Definition and Functionality, p.1",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www-prod.wika.com/en-us/faq.WIKA",
+          "locator": "FAQ: seal/instrument elevation, fill-fluid volume and response time",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        }
+      ],
+      "remaining_action": "Review only; no candidate wording applied. Preserve this bounded source-supported wording through any later authorized application.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "source_support_target": "exact proposed wording and its mapped components, with limits recorded above"
+    },
+    {
+      "topic_id": "pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error",
+      "anchor_id": "piezoresistive_static_capability",
+      "source_path": "rubrics/topic_packs/pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error/fact_anchor.json",
+      "source_candidate_file": "reports/ontology_refinement/stage2_3_wording_batch_03.json",
+      "stage2_disposition": "TECHNICAL_REVIEW",
+      "stage2_before": "Piezoresistive 방식은 외부 excitation과 signal conditioning이 필요하지만 정적 압력과 저주파 압력도 측정할 수 있다. 전하 누설 때문에 정적 측정이 어려운 piezoelectric sensor와 구분해야 한다.",
+      "stage2_proposed": "압저항식 센서는 외부 여기와 신호처리가 필요하지만 정압 및 저주파 압력도 측정할 수 있다. 일반적인 전하 출력형 압전센서는 전하 누설로 장시간 정압 측정에 불리하므로 구분한다.",
+      "current_statement": "Piezoresistive 방식은 외부 excitation과 signal conditioning이 필요하지만 정적 압력과 저주파 압력도 측정할 수 있다. 전하 누설 때문에 정적 측정이 어려운 piezoelectric sensor와 구분해야 한다.",
+      "current_statement_sha256": "68e1ca0fdba18f7c2947f9c2de5ab95cd22f6074bdfbb967562fde34451d268f",
+      "review_recommendation": "REVISE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "reason": "Emerson’s Engineer’s Guide describes a silicon piezoresistive Wheatstone bridge, pressure-driven resistance change, bridge excitation and that it is commonly used for static line pressure. WIKA handbook p.25 explains piezoelectric charge can leak through finite insulation resistance, limiting true static use. The proposed phrase “low-frequency pressure” is broader than the retrieved OEM text; qualify by sensor and conditioning time constant. “External excitation and signal conditioning” applies to a bridge sensor implementation, not every finished transmitter as a user requirement.",
+      "component_mapping": [
+        {
+          "original_anchor_id": "piezoresistive_static_capability",
+          "candidate_component": 1,
+          "candidate_wording": "압저항식 센서는 외부 여기와 신호처리가 필요하지만 정압 및 저주파 압력도 측정할 수 있다. 일반적인 전하 출력형 압전센서는 전하 누설로 장시간 정압 측정에 불리하므로 구분한다.",
+          "runtime_anchor_id": "piezoresistive_static_capability",
+          "score_group_owner": "piezoresistive_static_capability",
+          "overlap_policy": "Keep the sensing-principle contrast as one anchor; distinguish the bare bridge from a transmitter with integrated excitation/conditioning.",
+          "applied": false
+        }
+      ],
+      "conditions_or_limits": [
+        "bridge excitation for piezoresistive element",
+        "steady/static measurement capability is supported for the cited bridge technology",
+        "piezoelectric static limitation is typical charge leakage, not an absolute rule for all sensor/conditioning designs"
+      ],
+      "sources": [
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/marketing/products/dp-flow/documents/doc-rosemount-00805-0100-1041.pdf",
+          "locator": "§8.4 piezoresistive sensor, p.151",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.wika.com/media/Brochures-and-flyers/EN-UM/br_rfhandbook_en_um.pdf",
+          "locator": "§1.4.5.3 Piezoelectric effect, p.25",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        }
+      ],
+      "remaining_action": "Review only; no candidate wording applied. Revise the candidate to state the limits above before any later authorized application.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "source_support_target": "exact proposed wording and its mapped components, with limits recorded above"
+    },
+    {
+      "topic_id": "pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error",
+      "anchor_id": "overrange_working_burst_pressure",
+      "source_path": "rubrics/topic_packs/pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error/fact_anchor.json",
+      "source_candidate_file": "reports/ontology_refinement/stage2_3_wording_batch_03.json",
+      "stage2_disposition": "SPLIT_PROPOSAL",
+      "stage2_before": "측정 range와 maximum working pressure, overrange limit, proof/burst pressure는 서로 다른 개념이므로 정상 측정범위뿐 아니라 upset와 pressure spike에 대한 기계적 허용한계를 확인해야 한다.",
+      "stage2_proposed": "측정범위, 최대사용압력, 초과범위 한계, 내압시험압력 및 파열압력은 서로 다른 개념이다. 정상 측정범위뿐 아니라 이상 운전과 순간 압력상승에 대한 기계적 허용한계를 확인한다.",
+      "current_statement": "측정 range와 maximum working pressure, overrange limit, proof/burst pressure는 서로 다른 개념이므로 정상 측정범위뿐 아니라 upset와 pressure spike에 대한 기계적 허용한계를 확인해야 한다.",
+      "current_statement_sha256": "c3384157e9f82e5ec3ef709dcf22ea644a0fe65c8bb83cd910509b5364490edf",
+      "review_recommendation": "REVISE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "reason": "WIKA distinguishes rated/measuring range, overpressure/safe overload range and burst/destructive pressure, and notes definitions depend on product. Emerson Paine data illustrates operating range, proof pressure and burst pressure as separate specifications. Candidate’s use of “proof pressure” as categorically different is sensible for that data sheet but not universally standardized as a fourth independent limit; keep the spec-sheet check and clarify model-specific definitions.",
+      "component_mapping": [
+        {
+          "original_anchor_id": "overrange_working_burst_pressure",
+          "candidate_component": 1,
+          "candidate_wording": "측정범위, 최대사용압력, 초과범위 한계, 내압시험압력 및 파열압력은 서로 다른 개념이다. 정상 측정범위뿐 아니라 이상 운전과 순간 압력상승에 대한 기계적 허용한계를 확인한다.",
+          "runtime_anchor_id": "overrange_working_burst_pressure",
+          "score_group_owner": "overrange_working_burst_pressure",
+          "overlap_policy": "Single existing owner for mechanical pressure limits; do not generate separate duplicate score points for working, proof and burst terminology.",
+          "applied": false
+        }
+      ],
+      "conditions_or_limits": [
+        "follow exact model data-sheet definitions",
+        "proof pressure may be a specified test pressure rather than continuous working limit",
+        "consider normal range, transient peaks, permitted overload, destructive limit"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.wika.com/en/knowhow/what-does-maximum-operating-pressure-or-working-pressure-mean-with-pressure-sensors/",
+          "locator": "Measuring range, overload range and burst pressure definitions",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://blog.wika.com/us/products/pressure-products/avoid-damage-pressure-sensors-overload-spikes/",
+          "locator": "Rated range and safe overpressure range discussion",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://blog.wika.com/us/products/pressure-products/burst-pressure-what-it-is-and-why-wika-chooses-not-to-publish-it/",
+          "locator": "Full-scale/measuring range, working pressure and burst pressure",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-paine-420%E2%80%9022%E2%80%900010.pdf",
+          "locator": "Performance specifications: Operating Pressure Range; Proof Pressure; Burst Pressure",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        }
+      ],
+      "remaining_action": "Review only; no candidate wording applied. Revise the candidate to state the limits above before any later authorized application.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "source_support_target": "exact proposed wording and its mapped components, with limits recorded above"
+    },
+    {
+      "topic_id": "pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error",
+      "anchor_id": "accuracy_total_performance_terms",
+      "source_path": "rubrics/topic_packs/pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error/fact_anchor.json",
+      "source_candidate_file": "reports/ontology_refinement/stage2_3_wording_batch_03.json",
+      "stage2_disposition": "SPLIT_PROPOSAL",
+      "stage2_before": "압력계기의 reference accuracy는 linearity, hysteresis, repeatability 등의 일부 또는 조합일 수 있고 제조사 정의가 다를 수 있다. 실제 성능은 온도·static pressure·installation·stability 영향까지 포함한 total performance 관점으로 평가한다.",
+      "stage2_proposed": "압력계기의 기준 정확도(reference accuracy)는 직선성, 히스테리시스 및 반복성 등의 일부 또는 조합을 나타낼 수 있으며 제조사별 정의가 다를 수 있다. 실제 성능은 온도, 정압, 설치 및 안정성의 영향을 포함하여 종합적으로 평가한다.",
+      "current_statement": "압력계기의 reference accuracy는 linearity, hysteresis, repeatability 등의 일부 또는 조합일 수 있고 제조사 정의가 다를 수 있다. 실제 성능은 온도·static pressure·installation·stability 영향까지 포함한 total performance 관점으로 평가한다.",
+      "current_statement_sha256": "e55a5ea8e168803d7642b60e1d44cc7c5366d3b362822fd65946eb302cfc80a9",
+      "review_recommendation": "REVISE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "reason": "Emerson 3095 specifies reference accuracy including linearity, hysteresis and repeatability; 2088 lists the same combination, showing vendor/model-defined components. Emerson’s installed-performance note explicitly distinguishes installed performance from reference accuracy and accounts for ambient temperature and DP static-pressure effects. Stability is separately specified over time; current wording folds stability into “total performance,” which risks conflating drift with operating-condition uncertainty.",
+      "component_mapping": [
+        {
+          "original_anchor_id": "accuracy_total_performance_terms",
+          "candidate_component": 1,
+          "candidate_wording": "압력계기의 기준 정확도(reference accuracy)는 직선성, 히스테리시스 및 반복성 등의 일부 또는 조합을 나타낼 수 있으며 제조사별 정의가 다를 수 있다. 실제 성능은 온도, 정압, 설치 및 안정성의 영향을 포함하여 종합적으로 평가한다.",
+          "runtime_anchor_id": "accuracy_total_performance_terms",
+          "score_group_owner": "accuracy_total_performance_terms",
+          "overlap_policy": "Retain existing reference-accuracy/installed-performance owner; describe stability separately and avoid double counting those effects.",
+          "applied": false
+        }
+      ],
+      "conditions_or_limits": [
+        "reference accuracy components depend on manufacturer/model definition",
+        "installed performance includes conditions beyond reference accuracy",
+        "stability is a time-dependent specification; do not treat as interchangeable with accuracy"
+      ],
+      "sources": [
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/manual-rosemount-3095-multivariable-level-controller.pdf",
+          "locator": "Performance Specifications, p.6-4",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-2088-00813-0100-4690.pdf",
+          "locator": "Specifications, Performance specifications, p.11",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/dl-rmt-3051s-7432098.pdf",
+          "locator": "§2.1, p.2; §2.2 reference accuracy, temperature/static pressure effects and stability",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        }
+      ],
+      "remaining_action": "Review only; no candidate wording applied. Revise the candidate to state the limits above before any later authorized application.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "source_support_target": "exact proposed wording and its mapped components, with limits recorded above"
+    },
+    {
+      "topic_id": "pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error",
+      "anchor_id": "zero_span_drift_calibration",
+      "source_path": "rubrics/topic_packs/pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error/fact_anchor.json",
+      "source_candidate_file": "reports/ontology_refinement/stage2_3_wording_batch_03.json",
+      "stage2_disposition": "TECHNICAL_REVIEW",
+      "stage2_before": "Zero shift는 입력 0 또는 LRV 부근의 offset 변화이고 span shift는 sensitivity 또는 URV-LRV 관계의 변화다. 설치·온도·line pressure 영향이 있으면 제조사 절차에 따라 zero trim, sensor trim 또는 calibration을 구분해 수행한다.",
+      "stage2_proposed": "영점 이동은 입력 0 또는 LRV 부근의 오프셋 변화이며, 스팬 이동은 감도 또는 URV−LRV 관계의 변화이다. 설치, 온도 및 배관 정압의 영향을 보정할 때에는 제조사 절차에 따라 영점 조정, 센서 조정 및 교정을 구분한다.",
+      "current_statement": "Zero shift는 입력 0 또는 LRV 부근의 offset 변화이고 span shift는 sensitivity 또는 URV-LRV 관계의 변화다. 설치·온도·line pressure 영향이 있으면 제조사 절차에 따라 zero trim, sensor trim 또는 calibration을 구분해 수행한다.",
+      "current_statement_sha256": "3569ce213cf2ec5dc3a7de83792781b1bac00f9c17e3989dbcbc5aaac4ce3ae3",
+      "review_recommendation": "REVISE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "reason": "Emerson 4051S manual distinguishes zero trim as a one-point offset adjustment, lower/upper sensor trim as offset/range correction, and full calibration using standards. 3051S manual says gage sensors may use zero trim but absolute sensors require lower sensor trim; static-pressure zero effects may be non-systematic. The current proposal is broadly sound but should add this zero-based/gauge limitation and avoid implying all temperature/installation/static effects are corrected by a zero trim.",
+      "component_mapping": [
+        {
+          "original_anchor_id": "zero_span_drift_calibration",
+          "candidate_component": 1,
+          "candidate_wording": "영점 이동은 입력 0 또는 LRV 부근의 오프셋 변화이며, 스팬 이동은 감도 또는 URV−LRV 관계의 변화이다. 설치, 온도 및 배관 정압의 영향을 보정할 때에는 제조사 절차에 따라 영점 조정, 센서 조정 및 교정을 구분한다.",
+          "runtime_anchor_id": "zero_span_drift_calibration",
+          "score_group_owner": "zero_span_drift_calibration",
+          "overlap_policy": "Same anchor owns zero/span behavior and adjustment boundaries; keep calibration procedure model-specific, no separate scoring on trim vocabulary.",
+          "applied": false
+        }
+      ],
+      "conditions_or_limits": [
+        "zero trim is single-point offset adjustment and requires valid zero differential where applicable",
+        "upper/lower sensor trims adjust range/offset against standards",
+        "absolute-pressure transmitter is not zero-trimmed; lower sensor trim used for offset correction",
+        "static-pressure effects and remedy vary by model"
+      ],
+      "sources": [
+        {
+          "url": "https://www.emerson.com/en/measurement-instrumentation/catalog/pressure-measurement/4051s-manual",
+          "locator": "§6.3 Calibration overview; §6.4 Trimming pressure signal",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-3051s-00809-0100-4803.pdf",
+          "locator": "§4.3 Static Pressure Calibration, p.107",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/doc-rosemount-2051-00809-0100-4851.pdf",
+          "locator": "High Static Line Pressure Zero Correction, p.38",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_OEM_PUBLISHER_CONTENT"
+        }
+      ],
+      "remaining_action": "Review only; no candidate wording applied. Revise the candidate to state the limits above before any later authorized application.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "source_support_target": "exact proposed wording and its mapped components, with limits recorded above"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Engineering ontology refinement — staged plan and pilot review
 
+Latest position (2026-11-30): Stage 3 individual adjudication is complete for 216 split/technical candidates plus five duplicate candidates; 23 HOLD recommendations and managed approval/application/validation prevent formal exit. See [current execution evidence](../reports/ontology_refinement/stage3_execution_20261130.md) and [identity reconciliation](../reports/ontology_refinement/stage3_adjudication_progress.json). Earlier status statements below are historical.
+
 Baseline: main@a4dccee12f185254bb9286c73a1f88c38d69daa2
 Status: REVIEW_ONLY / NOT_APPROVED / score_effect=none / score_admission=DISABLED.
 

@@ -1,0 +1,189 @@
+{
+  "batch": 8,
+  "segment": 5,
+  "reviewed_commit": "c0149de7e2f20b78b8276aadcc85b6d1b52f56d7",
+  "reviewer": "gpt-6-luna",
+  "accessed_on": "2026-11-30",
+  "source": {
+    "title": "Emerson/Rosemount OEM manuals and technical notes; radar textbook chapter (Springer)",
+    "scope": "Only exact current anchor statements in the original 1,644-row source-revalidation queue that had no existing batch_* revalidation identity; source judgments do not approve proposed replacement wording."
+  },
+  "total": 11,
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 5,
+    "PARTIALLY_SUPPORTED": 6
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "anchor_id": "dp_level_remote_seal_structure",
+      "statement": "Remote Diaphragm Seal은 격리막과 액체 충전액으로 공정압력을 분리·전달하며, capillary형은 충전액을 통해 차압셀에 압력을 전달한다. 고온·부식·점착 공정의 계기를 공정매체로부터 격리하는 데 사용할 수 있지만, 충전액·온도·모세관 길이와 설치수두에 따른 오차와 응답 한계를 검토한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2.1–2.3, pp.9–11 (remote-seal structure, temperature effects and system performance)",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/dp-level/documents/doc-rosemount-dp-00809-0100-4002.pdf"
+      ],
+      "reason": "OEM remote-seal manual supports diaphragm/fill-fluid pressure transfer and capillary transmission, with explicit application and temperature/head performance limitations. Current wording’s broad application examples remain conditional; do not read it as universal suitability.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "anchor_id": "dp_level_interface_total_level_condition",
+      "statement": "계면 측정은 전체 액주높이 또는 고정 탭 간격, 각 탭의 침수상태와 두 유체의 운전밀도가 정의되어야 한다. 단일 하부압 측정에서 전체 레벨이 미지수로 변하면 계면을 유일하게 결정하기 어렵다. 두 탭 차압은 상부 탭이 경액에 잠겨 공통수두가 상쇄될 때 전체 액면 변동을 보상할 수 있다. 두꺼운 에멀전층은 명확한 두 층 모델의 한계이다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Introduction and Fig. 1 calculation/assumptions, p.1",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/pressure/documents/dl-rmt-level-transmitter-74330.pdf"
+      ],
+      "reason": "The opened OEM interface note supports total level at/above the low-pressure tap, fixed reference height/density and SG-based interface calculations. It does not directly verify the statement that two-tap DP cancels varying total level while the upper tap remains submerged, nor the thick-emulsion limitation. Preserve these as uncertain until a direct source is reviewed.",
+      "remaining_action": "Keep this ID PENDING_SOURCE_REVIEW for the unsupported condition; do not promote an improved proposal as proof of current wording.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "anchor_id": "dp_level_tank_geometry_volume_conversion",
+      "statement": "차압으로 산출한 level을 volume으로 바꾸려면 level-to-volume 관계에 탱크 geometry를 반영해야 한다. Rosemount 3051은 표준 tank geometry 또는 user-entered strapping table로 volume 출력을 구성한다. 수평 원통의 volume은 잠긴 원형 단면적에 따라 level에 비선형으로 변하고, 실제 형상이 표준 모델에 맞지 않으면 해당 탱크의 level-volume table을 사용한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2.6.4 Configuring for volume, p.28",
+      "source_urls": [
+        "https://www.instrumart.com/assets/Rosemount-3051-Pressure-Transmitter-Manual.pdf"
+      ],
+      "reason": "Rosemount 3051 OEM-authored manual supports standard tank geometry or user-entered strapping tables for volume output. The current statement’s horizontal-cylinder nonlinear volume relation is physically consistent, but the opened manual does not itself explicitly derive that geometry relation; do not expand into a scored formula claim.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "anchor_id": "dp_level_impulse_line_blockage_leak_bubble",
+      "statement": "Rosemount 3051 manual은 impulse piping의 오차원인으로 압력전달 오류, 누설, 마찰손실, 액체 배관의 trapped gas, 가스 배관의 액체, 양측 밀도 차이를 열거한다. 같은 manual은 충분한 관경으로 blockage·마찰을 피하고, 액체 배관의 gas vent, 침전 방지, 양측 같은 온도와 같은 head를 권고한다. 구체적인 drain·flush·equalize 절차는 서비스와 매니폴드 설계에 따른다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Level Controller Overview and Installation, Impulse Piping, p.2-15",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/manual-rosemount-3095-multivariable-level-controller.pdf"
+      ],
+      "reason": "OEM 3095 impulse-piping instructions support transfer errors from leaks, friction, gas in liquid lines and density differences and recommend adequate bore, venting and sediment prevention. Drain/flush/equalize steps remain service/manifold-specific as the current wording says.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "anchor_id": "dp_level_selection_against_radar_gwr",
+      "statement": "차압식 액면은 액주 정수압에서 높이를 환산하므로 유체 비중/밀도 변화가 정확도에 영향을 주며 보상이 필요할 수 있다. 비접촉 radar는 표면 echo를 이용하고 제조사 자료는 매질 밀도변화가 정확도에 영향을 주지 않는다고 설명하지만, echo와 설치조건은 별도 검토한다. GWR은 probe를 따라 진행한 펄스가 유전율 경계에서 반사되는 원리이므로 매질의 유전율과 probe/application 조건을 확인한다. 이 원리 차이만으로 보편적 우열을 단정하지 않는다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§2.4.1 Basic principle, p.28; §2.1 Measurement principle, p.9; §1.2.1 Principle of operation, p.2",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/marketing/products/level/documents/dl-rmt-00805-0100-1034.pdf",
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/dl-rmt-5408-non-contacting-radar-transmitter-202470.pdf",
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/dl-rmt-5300-level-transmitter-guided-wave-radar-78542.pdf"
+      ],
+      "reason": "OEM sources support DP hydrostatic conversion using specific gravity and GWR probe-guided pulse reflection affected by dielectric properties. The current blanket statement that non-contact radar accuracy is unaffected by media density is not verified by the opened Rosemount 5408 manual; source directly or qualify it before retaining.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "anchor_id": "radar_level_system_structure",
+      "statement": "레이더식 레벨계는 송신·주파수생성부, 안테나, 수신·혼합부, 거리신호처리부, 레벨환산부 및 출력부로 구성되며 펄스식과 FMCW식 모두 표면 반사에코를 이용한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§2.1 Measurement principle, p.9 (FMCW signal emission, reflected signal comparison, signal processing); Technology, p.11 (5900 FMCW and 5400 pulse methods)",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/dl-rmt-5408-non-contacting-radar-transmitter-202470.pdf",
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/tank-gauging-systems/documents/doc-systemdatasheet.pdf"
+      ],
+      "reason": "OEM sources support antenna/transmitter and the respective pulse/FMCW echo principles, but not the complete listed transmitter, frequency-generation, receive/mix, distance-processing, level-conversion and output chain as universal for all pulse and FMCW instruments.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "anchor_id": "radar_bandwidth_range_resolution",
+      "statement": "FMCW의 이상적 거리 분해능은 ΔR≈v_g/(2B)이다. 이는 두 인접 반사면을 분리하는 능력이며 단일 표면의 측정 정확도, 반복성 또는 FFT bin 간격과 동일하지 않다. 정확도는 S/N비, 주파수·위상 추정, 보간, 스윕 선형성, 교정과 설치조건의 영향을 함께 받는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§3 “Resolution, Separability, Accuracy and Unambiguity of a Radar”, range-resolution derivation",
+      "source_urls": [
+        "https://link.springer.com/chapter/10.1007/978-3-031-89118-2_3"
+      ],
+      "reason": "Textbook radar range-resolution relation supports ideal two-target separability as bandwidth dependent. Current wording adds specific distinctions from accuracy/repeatability/FFT-bin spacing and a list of error influences; those exact claims were not all independently substantiated by the opened OEM/manual sources and should remain scoped pending direct technical text.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "anchor_id": "radar_dielectric_constant_reflection",
+      "statement": "상대유전율은 경계면 반사계수와 에코강도에 영향을 주며 공기에서 비자성 유전체로 수직입사할 때 전기장 진폭 반사계수는 Γ=(1-√ε_r)/(1+√ε_r)이며, 그 크기는 |Γ|=(√ε_r-1)/(√ε_r+1)이다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§2.2.1 Dielectric constant, p.9",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/dl-rmt-5408-non-contacting-radar-transmitter-202470.pdf"
+      ],
+      "reason": "Rosemount 5408 manual supports dielectric constant influencing reflectivity/echo strength. The exact signed Fresnel amplitude coefficient and the absolute-value expression are not supported by that manual; current statement omits the lossless real-permittivity, nonmagnetic and normal-incidence assumptions needed for that form.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "anchor_id": "radar_frequency_antenna_tradeoff",
+      "statement": "같은 안테나 개구에서 높은 반송주파수는 좁은 빔과 소형 안테나 구현에 유리할 수 있다. 다만 FMCW 거리 분해능은 반송주파수 자체가 아니라 유효 변조 대역폭과 신호처리에 의해 결정되며 최대거리, 응축, 부착물, 공정창 및 비용을 함께 고려해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§Antenna selection, p.49",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/doc-rosemount-00813-0100-4408.pdf"
+      ],
+      "reason": "Rosemount 5408 manual supports larger antenna aperture yielding more gain and a smaller beam angle; it does not support the current claim that higher carrier frequency at fixed aperture necessarily narrows the beam or enables a smaller antenna. The carrier-frequency clause needs a source or qualification.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "anchor_id": "radar_pulse_fmcw_application_selection",
+      "statement": "펄스식은 왕복시간을, FMCW식은 스윕 기울기와 비트주파수를 이용하며 방식 선정은 거리, 분해능, 유전율, 공정조건, 설치공간, 기존설비 연계 및 비용을 기준으로 한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Technology / The FMCW method, p.11",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/de/measurement-instrumentation/technical/products/tank-gauging-systems/documents/doc-systemdatasheet.pdf"
+      ],
+      "reason": "Rosemount tank-gauging documentation supports pulse round-trip timing and FMCW frequency-difference ranging. The current selection-factor list is engineering guidance rather than an OEM universal algorithm; retain conditionally and do not treat it as a mandatory exhaustive ranking.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "anchor_id": "radar_upper_null_zone_overfill_coordination",
+      "statement": "Rosemount 5408에서 Upper Null Zone은 송신기 가까이의 에코를 무시하도록 설정되는 영역이며, 그 안에서는 level 측정이 수행되지 않는다. 따라서 이 모델의 Upper Range Value와 요구 측정범위는 manual에 따라 UNZ와 대조해 설정해야 한다. Petroleum storage tank overfill protection은 적용범위와 API Std 2350 category를 따른다. API 2350 범위의 Category 3은 ATG와 독립 LAHH sensor를 함께 사용하지만, 이를 모든 탱크·서비스의 보편 요구사항으로 확대하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7.5.3 Change the upper null zone, p.138; Figure 2, Definition of Overfill Protection System Categories, p.12",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/level/documents/dl-rmt-5408-non-contacting-radar-transmitter-202470.pdf",
+        "https://www.emerson.com/content/dam/emerson/es/measurement-instrumentation/technical/products/tank-gauging-systems/documents/dl-rmt-tank-gauging-81138.pdf"
+      ],
+      "reason": "Rosemount 5408 manual supports its model-specific UNZ behavior and range constraint. Emerson/API 2350 guidance supports a separate independent sensor for Category 3 within that standard’s applicability; current text preserves model and scope boundaries.",
+      "remaining_action": "This is a source judgment on the exact current statement above, not approval of the proposed rewrite. Preserve stated scope; unresolved clauses remain pending.",
+      "approval": "NOT_APPROVED",
+      "review_report": "reports/ontology_refinement/stage3_level_adjudication_20261130.json"
+    }
+  ],
+  "score_effect": "none",
+  "review_status": "REVIEW_ONLY_NOT_APPROVED"
+}
