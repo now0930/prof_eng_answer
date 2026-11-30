@@ -1,0 +1,24 @@
+{
+  "status": "FROZEN_SOURCE_RESTORED_FOR_EXISTING_CONTENT_REGRESSIONS",
+  "reason": "Fifteen observed existing content regressions check conditions and stable source vocabulary tied to approved Facts. Revert each complete unapproved wording edit to its frozen a4dc source; do not edit the tests, append keywords to new prose, alter approved Registry records, or refresh approval hashes.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "instrumentation_production_management_planning_quality_cost_resources",
+  "rows": [
+    {
+      "test": "test_production_energy_intensity_accounts_for_relevant_variables",
+      "fact_id": "production_energy_intensity_uses_enpi_baseline_and_relevant_variables",
+      "topic_id": "instrumentation_production_management_planning_quality_cost_resources",
+      "anchor_id": "production_energy_consumables_cost",
+      "current_statement": "에너지 성능 비교에서는 생산량, 제품 구성 및 운전시간 등 에너지 사용에 영향을 주는 변수를 확인하고 조직에 적합한 에너지성과지표(EnPI)와 기준선을 사용한다. 단순 제품당 에너지 비율은 관련 변수와 제품구성이 달라지면 비교를 왜곡할 수 있으므로 필요시 정규화한다.",
+      "restored_statement": "에너지 성능 비교에서는 생산량·제품 Mix·운전시간 등 실제 에너지사용에 영향을 주는 변수를 확인하고, 조직에 맞는 EnPI와 기준선으로 성능을 추적한다. 단순 에너지/제품 비율은 유용한 지표가 될 수 있지만 relevant variable과 제품구성이 달라지면 단독 비교가 왜곡될 수 있어 필요 시 정규화한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[20]",
+    "$.anchors[20].statement",
+    "$.anchors[20].claim",
+    "$.anchors[20].description"
+  ],
+  "score_effect": "none"
+}
