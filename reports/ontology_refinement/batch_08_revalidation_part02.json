@@ -7,10 +7,9 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "UNVERIFIED": 2,
-    "SUPPORTED_WITH_SCOPE": 3,
-    "PARTIALLY_SUPPORTED": 4,
-    "DERIVED_WITH_SCOPE": 1
+    "UNVERIFIED": 4,
+    "SUPPORTED_WITH_SCOPE": 2,
+    "PARTIALLY_SUPPORTED": 4
   },
   "rows": [
     {
@@ -91,30 +90,62 @@
     {
       "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
       "anchor_id": "hazop_lopa_ipl_specificity",
-      "statement": "보호수단은 분석 대상 시나리오에 대해 구체적인 위험감소 기능을 수행해야 한다. 일반적인 우수 설계나 교육만으로 IPL을 인정하지 않는다.",
+      "statement": "IPL은 분석한 원인–결과 scenario에 실제로 작동하는 구체적 보호기능이어야 하며 일반적인 좋은 설계나 교육만으로 자동 credit할 수 없다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "DERIVED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "ISA InTech, Creating a LOPA Project Report",
       "source_urls": [
         "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
       ],
-      "reason": "시나리오별 IPL 효과가 있는 개시사건에만 credit하고, 시나리오와 무관한 일반 설계·교육만으로는 기능별 위험감소를 입증할 수 없다는 점을 적용사례에서 도출. 정식 IPL 자격 판정은 선택한 LOPA 기준으로 수행해야 한다.",
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
       "approval": "NOT_APPROVED",
-      "remaining_action": "Document exactly which initiating events/consequences receive risk reduction; no generic design/education credit without demonstrated function."
+      "remaining_action": "Document exactly which initiating events/consequences receive risk reduction; no generic design/education credit without demonstrated function.",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+          "anchor_id": "hazop_lopa_ipl_specificity",
+          "statement": "보호수단은 분석 대상 시나리오에 대해 구체적인 위험감소 기능을 수행해야 한다. 일반적인 우수 설계나 교육만으로 IPL을 인정하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "ISA InTech, Creating a LOPA Project Report",
+          "source_urls": [
+            "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
+          ],
+          "reason": "시나리오별 IPL 효과가 있는 개시사건에만 credit하고, 시나리오와 무관한 일반 설계·교육만으로는 기능별 위험감소를 입증할 수 없다는 점을 적용사례에서 도출. 정식 IPL 자격 판정은 선택한 LOPA 기준으로 수행해야 한다.",
+          "approval": "NOT_APPROVED",
+          "remaining_action": "Document exactly which initiating events/consequences receive risk reduction; no generic design/education credit without demonstrated function."
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
       "anchor_id": "hazop_lopa_lopa_scenario_boundary",
-      "statement": "LOPA는 하나의 개시사건, 하나의 결과 종점 및 해당 운전조건으로 정의된 시나리오를 분석 단위로 한다.",
+      "statement": "LOPA는 하나의 initiating event, 하나의 consequence endpoint와 명확한 운전조건을 갖는 scenario 단위로 수행해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "ISA InTech, Creating a LOPA Project Report",
       "source_urls": [
         "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
       ],
-      "reason": "ISA 설명은 cause/consequence pair별 분석과 단일 cause/consequence로 분석하는 도구의 한계를 구체적으로 설명한다. 개별 시나리오 경계 및 여러 개시사건의 합산 요구는 LOPA 절차에 따라 정해야 한다.",
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
       "approval": "NOT_APPROVED",
-      "remaining_action": "Use the project LOPA procedure to define operating mode, initiating event and consequence endpoint; combine multiple causes only under its approved aggregation method."
+      "remaining_action": "Use the project LOPA procedure to define operating mode, initiating event and consequence endpoint; combine multiple causes only under its approved aggregation method.",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+          "anchor_id": "hazop_lopa_lopa_scenario_boundary",
+          "statement": "LOPA는 하나의 개시사건, 하나의 결과 종점 및 해당 운전조건으로 정의된 시나리오를 분석 단위로 한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "ISA InTech, Creating a LOPA Project Report",
+          "source_urls": [
+            "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
+          ],
+          "reason": "ISA 설명은 cause/consequence pair별 분석과 단일 cause/consequence로 분석하는 도구의 한계를 구체적으로 설명한다. 개별 시나리오 경계 및 여러 개시사건의 합산 요구는 LOPA 절차에 따라 정해야 한다.",
+          "approval": "NOT_APPROVED",
+          "remaining_action": "Use the project LOPA procedure to define operating mode, initiating event and consequence endpoint; combine multiple causes only under its approved aggregation method."
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",

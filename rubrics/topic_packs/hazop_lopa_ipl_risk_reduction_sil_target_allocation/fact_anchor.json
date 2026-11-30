@@ -36,7 +36,7 @@
     {
       "id": "hazop_lopa_lopa_scenario_boundary",
       "anchor_id": "hazop_lopa_lopa_scenario_boundary",
-      "statement": "LOPA는 하나의 개시사건, 하나의 결과 종점 및 해당 운전조건으로 정의된 시나리오를 분석 단위로 한다.",
+      "statement": "LOPA는 하나의 initiating event, 하나의 consequence endpoint와 명확한 운전조건을 갖는 scenario 단위로 수행해야 한다.",
       "importance": "core",
       "keywords": [
         "LOPA",
@@ -51,7 +51,7 @@
         "consequence"
       ],
       "accepted_explanations": [
-        "LOPA는 하나의 개시사건, 하나의 결과 종점 및 해당 운전조건으로 정의된 시나리오를 분석 단위로 한다.",
+        "LOPA는 하나의 initiating event, 하나의 consequence endpoint와 명확한 운전조건을 갖는 scenario 단위로 수행해야 한다.",
         "수식의 변수·조건·독립성 가정과 현장 수명주기 관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -59,8 +59,8 @@
       ],
       "grading_notes": "HAZOP에서 LOPA, IPL credit, residual risk, target SIL과 SIF/SRS 할당으로 이어지는 판단의 정확성과 실무 적용성을 평가한다.",
       "source_basis": "docs/topic_sheets/hazop_lopa_ipl_risk_reduction_sil_target_allocation.md",
-      "claim": "LOPA는 하나의 개시사건, 하나의 결과 종점 및 해당 운전조건으로 정의된 시나리오를 분석 단위로 한다.",
-      "description": "LOPA는 하나의 개시사건, 하나의 결과 종점 및 해당 운전조건으로 정의된 시나리오를 분석 단위로 한다."
+      "claim": "LOPA는 하나의 initiating event, 하나의 consequence endpoint와 명확한 운전조건을 갖는 scenario 단위로 수행해야 한다.",
+      "description": "LOPA는 하나의 initiating event, 하나의 consequence endpoint와 명확한 운전조건을 갖는 scenario 단위로 수행해야 한다."
     },
     {
       "id": "hazop_lopa_consequence_without_credited_protection",
@@ -152,7 +152,7 @@
     {
       "id": "hazop_lopa_lopa_frequency_equation",
       "anchor_id": "hazop_lopa_lopa_frequency_equation",
-      "statement": "잔여 사고빈도는 개시사건 빈도에 해당 조건부 수정인자와 인정된 독립보호계층의 PFD를 곱하여 산정한다.",
+      "statement": "LOPA의 residual scenario frequency는 initiating event frequency에 적용 가능한 조건부 수정인자와 독립보호계층의 PFD를 곱하여 산정한다.",
       "importance": "core",
       "keywords": [
         "residual frequency",
@@ -167,7 +167,7 @@
         "PFD"
       ],
       "accepted_explanations": [
-        "잔여 사고빈도는 개시사건 빈도에 해당 조건부 수정인자와 인정된 독립보호계층의 PFD를 곱하여 산정한다.",
+        "LOPA의 residual scenario frequency는 initiating event frequency에 적용 가능한 조건부 수정인자와 독립보호계층의 PFD를 곱하여 산정한다.",
         "수식의 변수·조건·독립성 가정과 현장 수명주기 관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -175,8 +175,8 @@
       ],
       "grading_notes": "HAZOP에서 LOPA, IPL credit, residual risk, target SIL과 SIF/SRS 할당으로 이어지는 판단의 정확성과 실무 적용성을 평가한다.",
       "source_basis": "docs/topic_sheets/hazop_lopa_ipl_risk_reduction_sil_target_allocation.md",
-      "claim": "잔여 사고빈도는 개시사건 빈도에 해당 조건부 수정인자와 인정된 독립보호계층의 PFD를 곱하여 산정한다.",
-      "description": "잔여 사고빈도는 개시사건 빈도에 해당 조건부 수정인자와 인정된 독립보호계층의 PFD를 곱하여 산정한다."
+      "claim": "LOPA의 residual scenario frequency는 initiating event frequency에 적용 가능한 조건부 수정인자와 독립보호계층의 PFD를 곱하여 산정한다.",
+      "description": "LOPA의 residual scenario frequency는 initiating event frequency에 적용 가능한 조건부 수정인자와 독립보호계층의 PFD를 곱하여 산정한다."
     },
     {
       "id": "hazop_lopa_tolerable_event_frequency",
@@ -268,7 +268,7 @@
     {
       "id": "hazop_lopa_ipl_specificity",
       "anchor_id": "hazop_lopa_ipl_specificity",
-      "statement": "보호수단은 분석 대상 시나리오에 대해 구체적인 위험감소 기능을 수행해야 한다. 일반적인 우수 설계나 교육만으로 IPL을 인정하지 않는다.",
+      "statement": "IPL은 분석한 원인–결과 scenario에 실제로 작동하는 구체적 보호기능이어야 하며 일반적인 좋은 설계나 교육만으로 자동 credit할 수 없다.",
       "importance": "core",
       "keywords": [
         "specificity",
@@ -283,7 +283,7 @@
         "credit"
       ],
       "accepted_explanations": [
-        "보호수단은 분석 대상 시나리오에 대해 구체적인 위험감소 기능을 수행해야 한다. 일반적인 우수 설계나 교육만으로 IPL을 인정하지 않는다.",
+        "IPL은 분석한 원인–결과 scenario에 실제로 작동하는 구체적 보호기능이어야 하며 일반적인 좋은 설계나 교육만으로 자동 credit할 수 없다.",
         "수식의 변수·조건·독립성 가정과 현장 수명주기 관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -291,8 +291,8 @@
       ],
       "grading_notes": "HAZOP에서 LOPA, IPL credit, residual risk, target SIL과 SIF/SRS 할당으로 이어지는 판단의 정확성과 실무 적용성을 평가한다.",
       "source_basis": "docs/topic_sheets/hazop_lopa_ipl_risk_reduction_sil_target_allocation.md",
-      "claim": "보호수단은 분석 대상 시나리오에 대해 구체적인 위험감소 기능을 수행해야 한다. 일반적인 우수 설계나 교육만으로 IPL을 인정하지 않는다.",
-      "description": "보호수단은 분석 대상 시나리오에 대해 구체적인 위험감소 기능을 수행해야 한다. 일반적인 우수 설계나 교육만으로 IPL을 인정하지 않는다."
+      "claim": "IPL은 분석한 원인–결과 scenario에 실제로 작동하는 구체적 보호기능이어야 하며 일반적인 좋은 설계나 교육만으로 자동 credit할 수 없다.",
+      "description": "IPL은 분석한 원인–결과 scenario에 실제로 작동하는 구체적 보호기능이어야 하며 일반적인 좋은 설계나 교육만으로 자동 credit할 수 없다."
     },
     {
       "id": "hazop_lopa_ipl_dependability_auditability",
