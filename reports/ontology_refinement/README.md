@@ -89,3 +89,13 @@ This checkpoint supersedes earlier statements that canonical source files are un
 - The ledger separates source support from candidate wording disposition, scope conditions and conceptual machine relations. None are approved, registered as machine facts, or admitted to scoring. Standards/manufacturer-specific claims remain pending where evidence is incomplete.
 - Next review units: prioritize source-backed condition boundaries (including RRF scenario/time basis), then resolve concept/predicate alias and direction conflicts before contract migration. Preserve existing Fact IDs, scoring groups, holds, and approval gates. No automatic approval/hash refresh or direct generated-file edits.
 - No runtime test or independent expert validation performed for this checkpoint; the original merge/release blockers remain. Do not mark technical review complete or merge this PR on the basis of this checkpoint.
+
+## Source revalidation reconciliation — 2026-11-30
+
+The branch is `develop/ontology-refinement` (there is no `develop` branch). At input commit `2023c2418abc35601954def83e050d784ed932ce`, the Batch 06/07 ledgers contain 558 unique judgments against the original 1,644-item queue. The historical remaining-300 queue is an intermediate checkpoint, not the current remaining-work list.
+
+Run `python3 scripts/reconcile_source_revalidation.py --output /tmp/source-revalidation-progress.json` to reproduce the current queue reconciliation. The committed `source_revalidation_progress.json` lists 1,086 pending identities. Counts: 294 SUPPORTED_WITH_SCOPE, 162 PARTIALLY_SUPPORTED, 97 DERIVED_WITH_SCOPE, 5 UNVERIFIED. All 558 ledger statements match the current Topic source text. Recorded judgments are not independent source verification, approval or scoring admission; partial, derived and unverified rows still need their stated follow-up. Earlier source-review formats are outside this queue reconciliation's scope.
+
+The reconciliation rejects duplicate/unknown IDs, changed statements, inconsistent counts, scoring-effect/approval changes and missing support locators (historical Drive locators are supported; UNVERIFIED may have no recovered locator). Seven additive tests cover the live ledger and synthetic failure cases. No canonical data, approval hashes, generated banks or grading contracts are changed by this continuation.
+
+Validation and merge blockers are recorded in `continuation_validation_20261130.md`. PR #52 stays Draft. Its earlier description of untouched canonical sources and 2,050 remaining proposals is obsolete; the existing draft-branch source edits and managed approval/regeneration work remain unresolved.
