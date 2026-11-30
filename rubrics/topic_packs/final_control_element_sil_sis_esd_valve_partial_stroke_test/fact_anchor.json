@@ -81,7 +81,7 @@
     {
       "id": "safe_state_process_hazard_basis",
       "anchor_id": "safe_state_process_hazard_basis",
-      "statement": "안전상태는 위험성 평가와 안전요구사항명세서(SRS)에 따라 정하며, 모든 밸브에 고장 시 닫힘 또는 열림을 일률적으로 적용하지 않는다.",
+      "statement": "Hazard analysis와 Safety Requirement Specification (SRS)은 process 위험에 맞는 보호시스템의 요구 동작과 safe state를 정하는 근거다. 따라서 valve의 fail-close 또는 fail-open을 보편적 safe state로 가정하지 않고 공정 요구와 대조한다.",
       "importance": "core",
       "keywords": [
         "safe_state_process_hazard_basis",
@@ -303,7 +303,7 @@
     {
       "id": "dangerous_failure_modes",
       "anchor_id": "dangerous_failure_modes",
-      "statement": "최종제어요소의 위험고장에는 작동 실패, 잘못된 방향의 작동, 응답시간 초과, 격리 실패, 솔레노이드 고착, 구동기 누설 및 잠재적 기계 고착 등이 포함된다.",
+      "statement": "Dangerous failure에는 demand 시 이동 불가, 잘못된 방향 이동, 요구 시간 초과, required isolation 미달, solenoid sticking, actuator leakage와 hidden mechanical seizure가 포함될 수 있다.",
       "importance": "core",
       "keywords": [
         "dangerous_failure_modes",
@@ -311,7 +311,7 @@
         "dangerous failure modes final element safety",
         "dangerous safe spurious hidden failure final element",
         "Dangerous failure 에는 demand 시 이동 불가 잘못된 방향 이동 요구 시간",
-        "최종제어요소의 위험고장에는 작동 실패, 잘못된 방향의 작동, 응답시간 초과, 격리 실패, 솔레노이드 고착, 구동기 누설 및 잠재적 기계 고착 등이 포함된다.",
+        "Dangerous failure에는 demand 시 이동 불가, 잘못된 방향 이동, 요구 시간 초과, required isolation 미달, solenoid sticking, actuator leakage와 hidden mechanical seizure가 포함될 수 있다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test dangerous failure modes",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 dangerous failure modes"
       ],
@@ -321,12 +321,12 @@
         "dangerous failure modes final element safety",
         "dangerous safe spurious hidden failure final element",
         "Dangerous failure 에는 demand 시 이동 불가 잘못된 방향 이동 요구 시간",
-        "최종제어요소의 위험고장에는 작동 실패, 잘못된 방향의 작동, 응답시간 초과, 격리 실패, 솔레노이드 고착, 구동기 누설 및 잠재적 기계 고착 등이 포함된다.",
+        "Dangerous failure에는 demand 시 이동 불가, 잘못된 방향 이동, 요구 시간 초과, required isolation 미달, solenoid sticking, actuator leakage와 hidden mechanical seizure가 포함될 수 있다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test dangerous failure modes",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 dangerous failure modes"
       ],
       "accepted_explanations": [
-        "최종제어요소의 위험고장에는 작동 실패, 잘못된 방향의 작동, 응답시간 초과, 격리 실패, 솔레노이드 고착, 구동기 누설 및 잠재적 기계 고착 등이 포함된다.",
+        "Dangerous failure에는 demand 시 이동 불가, 잘못된 방향 이동, 요구 시간 초과, required isolation 미달, solenoid sticking, actuator leakage와 hidden mechanical seizure가 포함될 수 있다.",
         "Failure mode→detection status→process consequence→acceptance evidence를 연결한다."
       ],
       "rejected_explanations": [
@@ -334,7 +334,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "최종제어요소의 위험고장에는 작동 실패, 잘못된 방향의 작동, 응답시간 초과, 격리 실패, 솔레노이드 고착, 구동기 누설 및 잠재적 기계 고착 등이 포함된다.",
+      "claim": "Dangerous failure에는 demand 시 이동 불가, 잘못된 방향 이동, 요구 시간 초과, required isolation 미달, solenoid sticking, actuator leakage와 hidden mechanical seizure가 포함될 수 있다.",
       "description": "dangerous_failure_modes 계약을 평가한다."
     },
     {
@@ -488,7 +488,7 @@
     {
       "id": "fail_action_vs_safe_state",
       "anchor_id": "fail_action_vs_safe_state",
-      "statement": "공기, 전원 또는 신호 상실 시 기기의 동작 위치와 공정 위험성 평가에서 정의한 안전상태를 구분하고 SRS 및 원인결과표에 따라 검증한다.",
+      "statement": "Fail action은 지정된 air, power 또는 신호 상실 시 장치의 동작·최종 상태(개방, 폐쇄, 유지 등)이고, Safe State는 hazard-based process requirement이다. 실제 공정 조건에서 안전상태 달성 여부를 SRS와 cause-and-effect로 확인한다.",
       "importance": "core",
       "keywords": [
         "fail_action_vs_safe_state",
@@ -496,7 +496,7 @@
         "fail action vs safe state final element safety",
         "dangerous safe spurious hidden failure final element",
         "Fail action 공급 또는 신호 상실 시 장치 동작 최종 상태",
-        "공기, 전원 또는 신호 상실 시 기기의 동작 위치와 공정 위험성 평가에서 정의한 안전상태를 구분하고 SRS 및 원인결과표에 따라 검증한다.",
+        "Fail action은 지정된 air, power 또는 신호 상실 시 장치의 동작·최종 상태(개방, 폐쇄, 유지 등)이고, Safe State는 hazard-based process requirement이다. 실제 공정 조건에서 안전상태 달성 여부를 SRS와 cause-and-effect로 확인한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test fail action vs safe state",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 fail action vs safe state"
       ],
@@ -506,12 +506,12 @@
         "fail action vs safe state final element safety",
         "dangerous safe spurious hidden failure final element",
         "Fail action 공급 또는 신호 상실 시 장치 동작 최종 상태",
-        "공기, 전원 또는 신호 상실 시 기기의 동작 위치와 공정 위험성 평가에서 정의한 안전상태를 구분하고 SRS 및 원인결과표에 따라 검증한다.",
+        "Fail action은 지정된 air, power 또는 신호 상실 시 장치의 동작·최종 상태(개방, 폐쇄, 유지 등)이고, Safe State는 hazard-based process requirement이다. 실제 공정 조건에서 안전상태 달성 여부를 SRS와 cause-and-effect로 확인한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test fail action vs safe state",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 fail action vs safe state"
       ],
       "accepted_explanations": [
-        "공기, 전원 또는 신호 상실 시 기기의 동작 위치와 공정 위험성 평가에서 정의한 안전상태를 구분하고 SRS 및 원인결과표에 따라 검증한다.",
+        "Fail action은 지정된 air, power 또는 신호 상실 시 장치의 동작·최종 상태(개방, 폐쇄, 유지 등)이고, Safe State는 hazard-based process requirement이다. 실제 공정 조건에서 안전상태 달성 여부를 SRS와 cause-and-effect로 확인한다.",
         "Failure mode→detection status→process consequence→acceptance evidence를 연결한다."
       ],
       "rejected_explanations": [
@@ -519,7 +519,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "공기, 전원 또는 신호 상실 시 기기의 동작 위치와 공정 위험성 평가에서 정의한 안전상태를 구분하고 SRS 및 원인결과표에 따라 검증한다.",
+      "claim": "Fail action은 지정된 air, power 또는 신호 상실 시 장치의 동작·최종 상태(개방, 폐쇄, 유지 등)이고, Safe State는 hazard-based process requirement이다. 실제 공정 조건에서 안전상태 달성 여부를 SRS와 cause-and-effect로 확인한다.",
       "description": "fail_action_vs_safe_state 계약을 평가한다."
     },
     {
@@ -1080,7 +1080,7 @@
     {
       "id": "component_response_time_sum",
       "anchor_id": "component_response_time_sum",
-      "statement": "순차적으로 작동하는 구성요소의 응답시간 합으로 전체 동작시간을 예비 평가할 수 있다. 동작 중첩이나 상호작용이 있으면 조립체의 실제 응답시간을 측정한다.",
+      "statement": "간단한 serial chain에서는 solenoid delay, actuator pressurization 또는 venting time과 valve travel time을 합산해 final-element response를 screen할 수 있다. Overlap 또는 dynamic interaction이 크면 measured package response를 우선한다.",
       "importance": "core",
       "keywords": [
         "component_response_time_sum",
@@ -1088,7 +1088,7 @@
         "component response time sum final element safety",
         "final-element response time process safety time worst-case trip",
         "간단한 serial chain 에서는 solenoid delay actuator pressurization 또는 venting time 과",
-        "순차적으로 작동하는 구성요소의 응답시간 합으로 전체 동작시간을 예비 평가할 수 있다. 동작 중첩이나 상호작용이 있으면 조립체의 실제 응답시간을 측정한다.",
+        "간단한 serial chain에서는 solenoid delay, actuator pressurization 또는 venting time과 valve travel time을 합산해 final-element response를 screen할 수 있다. Overlap 또는 dynamic interaction이 크면 measured package response를 우선한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test component response time sum",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 component response time sum"
       ],
@@ -1098,12 +1098,12 @@
         "component response time sum final element safety",
         "final-element response time process safety time worst-case trip",
         "간단한 serial chain 에서는 solenoid delay actuator pressurization 또는 venting time 과",
-        "순차적으로 작동하는 구성요소의 응답시간 합으로 전체 동작시간을 예비 평가할 수 있다. 동작 중첩이나 상호작용이 있으면 조립체의 실제 응답시간을 측정한다.",
+        "간단한 serial chain에서는 solenoid delay, actuator pressurization 또는 venting time과 valve travel time을 합산해 final-element response를 screen할 수 있다. Overlap 또는 dynamic interaction이 크면 measured package response를 우선한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test component response time sum",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 component response time sum"
       ],
       "accepted_explanations": [
-        "순차적으로 작동하는 구성요소의 응답시간 합으로 전체 동작시간을 예비 평가할 수 있다. 동작 중첩이나 상호작용이 있으면 조립체의 실제 응답시간을 측정한다.",
+        "간단한 serial chain에서는 solenoid delay, actuator pressurization 또는 venting time과 valve travel time을 합산해 final-element response를 screen할 수 있다. Overlap 또는 dynamic interaction이 크면 measured package response를 우선한다.",
         "Trip chain delay→worst-case condition→measured response→SRS margin을 연결한다."
       ],
       "rejected_explanations": [
@@ -1111,13 +1111,13 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "순차적으로 작동하는 구성요소의 응답시간 합으로 전체 동작시간을 예비 평가할 수 있다. 동작 중첩이나 상호작용이 있으면 조립체의 실제 응답시간을 측정한다.",
+      "claim": "간단한 serial chain에서는 solenoid delay, actuator pressurization 또는 venting time과 valve travel time을 합산해 final-element response를 screen할 수 있다. Overlap 또는 dynamic interaction이 크면 measured package response를 우선한다.",
       "description": "component_response_time_sum 계약을 평가한다."
     },
     {
       "id": "worst_case_trip_time",
       "anchor_id": "worst_case_trip_time",
-      "statement": "최종제어요소의 트립시간은 최소 유틸리티 조건, 최대 차압, 극한 온도, 노화·마찰 및 배관 조건 등 현실적인 최악 운전조건을 고려하여 평가한다.",
+      "statement": "Trip time acceptance는 normal workshop condition이 아니라 minimum utility pressure, maximum differential pressure, extreme temperature, aging friction와 actual tubing volume 등 worst credible condition을 반영한다.",
       "importance": "core",
       "keywords": [
         "worst_case_trip_time",
@@ -1125,7 +1125,7 @@
         "worst case trip time final element safety",
         "final-element response time process safety time worst-case trip",
         "Trip time acceptance 는 normal workshop condition 이 아니라 minimum utility pressure",
-        "최종제어요소의 트립시간은 최소 유틸리티 조건, 최대 차압, 극한 온도, 노화·마찰 및 배관 조건 등 현실적인 최악 운전조건을 고려하여 평가한다.",
+        "Trip time acceptance는 normal workshop condition이 아니라 minimum utility pressure, maximum differential pressure, extreme temperature, aging friction와 actual tubing volume 등 worst credible condition을 반영한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test worst case trip time",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 worst case trip time"
       ],
@@ -1135,12 +1135,12 @@
         "worst case trip time final element safety",
         "final-element response time process safety time worst-case trip",
         "Trip time acceptance 는 normal workshop condition 이 아니라 minimum utility pressure",
-        "최종제어요소의 트립시간은 최소 유틸리티 조건, 최대 차압, 극한 온도, 노화·마찰 및 배관 조건 등 현실적인 최악 운전조건을 고려하여 평가한다.",
+        "Trip time acceptance는 normal workshop condition이 아니라 minimum utility pressure, maximum differential pressure, extreme temperature, aging friction와 actual tubing volume 등 worst credible condition을 반영한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test worst case trip time",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 worst case trip time"
       ],
       "accepted_explanations": [
-        "최종제어요소의 트립시간은 최소 유틸리티 조건, 최대 차압, 극한 온도, 노화·마찰 및 배관 조건 등 현실적인 최악 운전조건을 고려하여 평가한다.",
+        "Trip time acceptance는 normal workshop condition이 아니라 minimum utility pressure, maximum differential pressure, extreme temperature, aging friction와 actual tubing volume 등 worst credible condition을 반영한다.",
         "Trip chain delay→worst-case condition→measured response→SRS margin을 연결한다."
       ],
       "rejected_explanations": [
@@ -1148,7 +1148,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "최종제어요소의 트립시간은 최소 유틸리티 조건, 최대 차압, 극한 온도, 노화·마찰 및 배관 조건 등 현실적인 최악 운전조건을 고려하여 평가한다.",
+      "claim": "Trip time acceptance는 normal workshop condition이 아니라 minimum utility pressure, maximum differential pressure, extreme temperature, aging friction와 actual tubing volume 등 worst credible condition을 반영한다.",
       "description": "worst_case_trip_time 계약을 평가한다."
     },
     {
@@ -1376,7 +1376,7 @@
     {
       "id": "shared_air_power_environment",
       "anchor_id": "shared_air_power_environment",
-      "statement": "공유 유틸리티, 환경, 정비 절차 및 작업자는 독립 채널 사이의 공통원인고장 요인이 될 수 있다.",
+      "statement": "공유 utility, 환경 노출 또는 공통 maintenance procedure/personnel은 protective system 간 독립성에 영향을 줄 수 있으므로 공통원인 실패 평가에서 고려한다.",
       "importance": "core",
       "keywords": [
         "shared_air_power_environment",
@@ -1413,7 +1413,7 @@
     {
       "id": "partial_stroke_test_risk_controls",
       "anchor_id": "partial_stroke_test_risk_controls",
-      "statement": "온라인 PST는 불필요한 트립, 공정 교란, 시트 손상 및 불완전한 복구를 방지하도록 행정 제한, 허용 조건, 속도 제한, 중단 조건, 통보 및 시험 후 확인을 설계한다.",
+      "statement": "Online PST는 spurious trip, process disturbance, seat damage와 incomplete restoration 위험을 가진다. Stroke limit, permissive, rate limit, abort logic, operator notification와 post-test confirmation을 설계한다.",
       "importance": "core",
       "keywords": [
         "partial_stroke_test_risk_controls",
@@ -1421,7 +1421,7 @@
         "partial stroke test risk controls final element safety",
         "bypass override restoration common cause redundancy PST risk",
         "Online PST 는 spurious trip process disturbance seat damage 와 incomplete restoration",
-        "온라인 PST는 불필요한 트립, 공정 교란, 시트 손상 및 불완전한 복구를 방지하도록 행정 제한, 허용 조건, 속도 제한, 중단 조건, 통보 및 시험 후 확인을 설계한다.",
+        "Online PST는 spurious trip, process disturbance, seat damage와 incomplete restoration 위험을 가진다. Stroke limit, permissive, rate limit, abort logic, operator notification와 post-test confirmation을 설계한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test partial stroke test risk controls",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 partial stroke test risk controls"
       ],
@@ -1431,12 +1431,12 @@
         "partial stroke test risk controls final element safety",
         "bypass override restoration common cause redundancy PST risk",
         "Online PST 는 spurious trip process disturbance seat damage 와 incomplete restoration",
-        "온라인 PST는 불필요한 트립, 공정 교란, 시트 손상 및 불완전한 복구를 방지하도록 행정 제한, 허용 조건, 속도 제한, 중단 조건, 통보 및 시험 후 확인을 설계한다.",
+        "Online PST는 spurious trip, process disturbance, seat damage와 incomplete restoration 위험을 가진다. Stroke limit, permissive, rate limit, abort logic, operator notification와 post-test confirmation을 설계한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test partial stroke test risk controls",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 partial stroke test risk controls"
       ],
       "accepted_explanations": [
-        "온라인 PST는 불필요한 트립, 공정 교란, 시트 손상 및 불완전한 복구를 방지하도록 행정 제한, 허용 조건, 속도 제한, 중단 조건, 통보 및 시험 후 확인을 설계한다.",
+        "Online PST는 spurious trip, process disturbance, seat damage와 incomplete restoration 위험을 가진다. Stroke limit, permissive, rate limit, abort logic, operator notification와 post-test confirmation을 설계한다.",
         "Temporary impairment와 common dependency를 authorization·alarm·restoration evidence로 관리한다."
       ],
       "rejected_explanations": [
@@ -1444,13 +1444,13 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "온라인 PST는 불필요한 트립, 공정 교란, 시트 손상 및 불완전한 복구를 방지하도록 행정 제한, 허용 조건, 속도 제한, 중단 조건, 통보 및 시험 후 확인을 설계한다.",
+      "claim": "Online PST는 spurious trip, process disturbance, seat damage와 incomplete restoration 위험을 가진다. Stroke limit, permissive, rate limit, abort logic, operator notification와 post-test confirmation을 설계한다.",
       "description": "partial_stroke_test_risk_controls 계약을 평가한다."
     },
     {
       "id": "pst_interval_and_online_demand_exposure",
       "anchor_id": "pst_interval_and_online_demand_exposure",
-      "statement": "PST 간격을 단축하면 해당 시험으로 검출 가능한 고장의 노출시간을 줄일 수 있으나 시험 유발 고장과 운전 부담도 고려해야 한다.",
+      "statement": "PST interval을 단축하면 selected hidden failures의 exposure를 줄일 수 있지만 test-induced failure와 operational burden이 증가할 수 있다. Coverage와 demand exposure를 함께 최적화한다.",
       "importance": "core",
       "keywords": [
         "pst_interval_and_online_demand_exposure",
@@ -1458,7 +1458,7 @@
         "pst interval and online demand exposure final element safety",
         "bypass override restoration common cause redundancy PST risk",
         "PST interval 을 단축하면 selected hidden failures 의 exposure 를 줄일 수",
-        "PST 간격을 단축하면 해당 시험으로 검출 가능한 고장의 노출시간을 줄일 수 있으나 시험 유발 고장과 운전 부담도 고려해야 한다.",
+        "PST interval을 단축하면 selected hidden failures의 exposure를 줄일 수 있지만 test-induced failure와 operational burden이 증가할 수 있다. Coverage와 demand exposure를 함께 최적화한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test pst interval and online demand exposure",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 pst interval and online demand exposure"
       ],
@@ -1468,12 +1468,12 @@
         "pst interval and online demand exposure final element safety",
         "bypass override restoration common cause redundancy PST risk",
         "PST interval 을 단축하면 selected hidden failures 의 exposure 를 줄일 수",
-        "PST 간격을 단축하면 해당 시험으로 검출 가능한 고장의 노출시간을 줄일 수 있으나 시험 유발 고장과 운전 부담도 고려해야 한다.",
+        "PST interval을 단축하면 selected hidden failures의 exposure를 줄일 수 있지만 test-induced failure와 operational burden이 증가할 수 있다. Coverage와 demand exposure를 함께 최적화한다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test pst interval and online demand exposure",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 pst interval and online demand exposure"
       ],
       "accepted_explanations": [
-        "PST 간격을 단축하면 해당 시험으로 검출 가능한 고장의 노출시간을 줄일 수 있으나 시험 유발 고장과 운전 부담도 고려해야 한다.",
+        "PST interval을 단축하면 selected hidden failures의 exposure를 줄일 수 있지만 test-induced failure와 operational burden이 증가할 수 있다. Coverage와 demand exposure를 함께 최적화한다.",
         "Temporary impairment와 common dependency를 authorization·alarm·restoration evidence로 관리한다."
       ],
       "rejected_explanations": [
@@ -1481,7 +1481,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "PST 간격을 단축하면 해당 시험으로 검출 가능한 고장의 노출시간을 줄일 수 있으나 시험 유발 고장과 운전 부담도 고려해야 한다.",
+      "claim": "PST interval을 단축하면 selected hidden failures의 exposure를 줄일 수 있지만 test-induced failure와 operational burden이 증가할 수 있다. Coverage와 demand exposure를 함께 최적화한다.",
       "description": "pst_interval_and_online_demand_exposure 계약을 평가한다."
     },
     {
@@ -1598,7 +1598,7 @@
     {
       "id": "fmeca_fmeda_vendor_data_assumptions",
       "anchor_id": "fmeca_fmeda_vendor_data_assumptions",
-      "statement": "FMECA 또는 FMEDA 및 제조사 신뢰도 자료의 기기 형식, 운전환경, 유효수명, 진단·시험 커버리지 및 수리 가정을 확인한다. 인증서만으로 적용 적합성을 입증할 수 없다.",
+      "statement": "FMECA 또는 FMEDA와 vendor failure data는 device type, service, environment, useful life, proof-test coverage, diagnostic configuration와 repair assumption을 확인한다. Certificate만으로 application suitability를 보증하지 않는다.",
       "importance": "core",
       "keywords": [
         "fmeca_fmeda_vendor_data_assumptions",
@@ -1606,7 +1606,7 @@
         "fmeca fmeda vendor data assumptions final element safety",
         "diagnostic credit FMEDA proof-test records MOC lifecycle",
         "FMECA 또는 FMEDA 와 vendor failure data 는 device type service environment",
-        "FMECA 또는 FMEDA 및 제조사 신뢰도 자료의 기기 형식, 운전환경, 유효수명, 진단·시험 커버리지 및 수리 가정을 확인한다. 인증서만으로 적용 적합성을 입증할 수 없다.",
+        "FMECA 또는 FMEDA와 vendor failure data는 device type, service, environment, useful life, proof-test coverage, diagnostic configuration와 repair assumption을 확인한다. Certificate만으로 application suitability를 보증하지 않는다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test fmeca fmeda vendor data assumptions",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 fmeca fmeda vendor data assumptions"
       ],
@@ -1616,12 +1616,12 @@
         "fmeca fmeda vendor data assumptions final element safety",
         "diagnostic credit FMEDA proof-test records MOC lifecycle",
         "FMECA 또는 FMEDA 와 vendor failure data 는 device type service environment",
-        "FMECA 또는 FMEDA 및 제조사 신뢰도 자료의 기기 형식, 운전환경, 유효수명, 진단·시험 커버리지 및 수리 가정을 확인한다. 인증서만으로 적용 적합성을 입증할 수 없다.",
+        "FMECA 또는 FMEDA와 vendor failure data는 device type, service, environment, useful life, proof-test coverage, diagnostic configuration와 repair assumption을 확인한다. Certificate만으로 application suitability를 보증하지 않는다.",
         "final_control_element_sil_sis_esd_valve_partial_stroke_test fmeca fmeda vendor data assumptions",
         "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험 fmeca fmeda vendor data assumptions"
       ],
       "accepted_explanations": [
-        "FMECA 또는 FMEDA 및 제조사 신뢰도 자료의 기기 형식, 운전환경, 유효수명, 진단·시험 커버리지 및 수리 가정을 확인한다. 인증서만으로 적용 적합성을 입증할 수 없다.",
+        "FMECA 또는 FMEDA와 vendor failure data는 device type, service, environment, useful life, proof-test coverage, diagnostic configuration와 repair assumption을 확인한다. Certificate만으로 application suitability를 보증하지 않는다.",
         "Vendor assumption→field acceptance→records→maintenance→MOC→revalidation을 연결한다."
       ],
       "rejected_explanations": [
@@ -1629,7 +1629,7 @@
       ],
       "grading_notes": "SIF boundary, safe-state requirement, failure mode, demand mode, coverage assumption, test evidence와 lifecycle hand-off를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/final_control_element_sil_sis_esd_valve_partial_stroke_test.md; IEC 61508·IEC 61511 functional-safety concepts and applicable SRS; Control Valve Handbook final-control-element, actuator, solenoid, shutdown-valve and proof-test sections; vendor FMEDA, proof-test and partial-stroke-test manuals subject to application assumptions; Topic 1 actuator force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 8 cavitation-flashing, Topic 10 trim balance, Topic 11 positioner accessories, Topic 12 diagnostics, Topic 13 leakage, Topic 14 severe service and Topic 16 lifecycle boundaries; gemini_script/20260806_topic15_final_element_sis_esd_pst_requirements.md.",
-      "claim": "FMECA 또는 FMEDA 및 제조사 신뢰도 자료의 기기 형식, 운전환경, 유효수명, 진단·시험 커버리지 및 수리 가정을 확인한다. 인증서만으로 적용 적합성을 입증할 수 없다.",
+      "claim": "FMECA 또는 FMEDA와 vendor failure data는 device type, service, environment, useful life, proof-test coverage, diagnostic configuration와 repair assumption을 확인한다. Certificate만으로 application suitability를 보증하지 않는다.",
       "description": "fmeca_fmeda_vendor_data_assumptions 계약을 평가한다."
     },
     {
@@ -1672,7 +1672,7 @@
     {
       "id": "maintenance_moc_spares",
       "anchor_id": "maintenance_moc_spares",
-      "statement": "SIS의 변경은 변경관리 절차에 따라 안전기능과 무결성에 미치는 영향을 평가하고 검증한다. 예비품의 적합성과 오사용 방지 또한 관리한다.",
+      "statement": "SIS modification은 무단·부적절한 변경을 방지하고 안전기능·무결성 유지 여부를 검증하는 변경관리 절차로 통제한다. 유지보수에서는 불량·부적합 spare를 분리하고 유사 부품의 오교환을 방지하도록 spares를 관리한다.",
       "importance": "core",
       "keywords": [
         "maintenance_moc_spares",
@@ -2161,12 +2161,12 @@
     "ESD valve package는 valve body와 trim, actuator, solenoid-operated valve, position indication, accessories와 utility interface로 구성될 수 있다. 각 component의 failure mode와 testability를 분리해 평가한다.",
     "Instrument air, hydraulic pressure, electric power, vent, tubing, filter-regulator와 environmental condition은 final element의 공통 의존성이다. Shared utility는 independence와 common-cause 가정에 포함한다.",
     "트립 시에는 해당 구성의 논리 출력에서 최종제어요소 동작과 공정 효과까지 실제 경로를 추적한다. 공압식 밸브는 구성에 따라 출력 모듈 또는 릴레이, 솔레노이드, 액추에이터 및 밸브를 거친다. 신호 확인과 공정 안전상태 확인은 별도로 수행한다.",
-    "최종제어요소의 위험고장에는 작동 실패, 잘못된 방향의 작동, 응답시간 초과, 격리 실패, 솔레노이드 고착, 구동기 누설 및 잠재적 기계 고착 등이 포함된다.",
+    "Dangerous failure에는 demand 시 이동 불가, 잘못된 방향 이동, 요구 시간 초과, required isolation 미달, solenoid sticking, actuator leakage와 hidden mechanical seizure가 포함될 수 있다.",
     "Safe failure와 spurious trip은 위험감소 기능에는 보수적일 수 있지만 생산 중단과 secondary hazard를 유발할 수 있다. Dangerous failure와 별도로 분류하고 nuisance-trip consequence를 평가한다.",
     "Valve가 정상 운전 위치에 장기간 머물면 corrosion, deposit, stiction, packing friction, actuator seal degradation와 linkage fault가 demand 전까지 숨을 수 있다. Hidden failure는 diagnostics와 proof test의 핵심 대상이다.",
     "Seat leakage는 모든 SIF에서 동일하게 중요하지 않다. SRS가 tight isolation, inventory limitation 또는 fire escalation 방지를 요구할 때 leakage acceptance를 final-element safety requirement로 포함한다.",
     "Actuator thrust, torque, spring sizing와 breakaway margin은 Topic 1의 기계 설계 소유 범위이다. Topic 15에서는 worst-case utility와 process load에서 safe action과 response time이 달성되는지 acceptance evidence로 연결한다.",
-    "공기, 전원 또는 신호 상실 시 기기의 동작 위치와 공정 위험성 평가에서 정의한 안전상태를 구분하고 SRS 및 원인결과표에 따라 검증한다.",
+    "Fail action은 지정된 air, power 또는 신호 상실 시 장치의 동작·최종 상태(개방, 폐쇄, 유지 등)이고, Safe State는 hazard-based process requirement이다. 실제 공정 조건에서 안전상태 달성 여부를 SRS와 cause-and-effect로 확인한다.",
     "Failure rate는 dangerous detected, dangerous undetected, safe detected와 safe undetected 등 분석 목적에 맞게 구분한다. PFDavg 또는 PFH 계산에는 적용 mode와 diagnostic assumption에 맞는 rate만 사용한다.",
     "Low-demand SIF에서는 final element의 average probability of failure on demand(PFDavg) 기여를 평가한다. 단순식은 constant failure rate, low demand, specified proof-test interval과 coverage 가정에서만 사용한다.",
     "High-demand 또는 continuous-mode에서는 dangerous failure frequency per hour(PFH) 관점이 필요하다. Low-demand PFDavg 식을 demand mode 확인 없이 그대로 적용하지 않는다.",
@@ -2182,8 +2182,8 @@
     "Imperfect proof test 후에도 검출되지 않는 dangerous failure가 남을 수 있다. Residual failure rate와 untested failure modes를 명시하고 실제 검출·복구 가능한 시험, 교체 또는 overhaul/mission time까지의 risk contribution을 평가한다. Full proof test도 coverage 100%를 자동으로 보장하지 않는다.",
     "Proof-test procedure는 precondition, bypass control, stimulus, expected response, acceptance criterion, restoration, independent verification와 record 항목을 포함해 반복 가능해야 한다.",
     "전체 SIF는 해당 위험 시나리오의 Process Safety Time(PST) 내에 요구 Safe State를 달성해야 한다. 최종제어요소의 응답시간이 SRS 또는 추적 가능한 설계 시간 예산에 별도로 할당된 경우 해당 할당값을 검증한다. 시간 여유는 최악의 공급 조건, 공정 부하, 온도, 마찰 및 통신 지연 등 관련 지연을 고려하여 평가한다.",
-    "순차적으로 작동하는 구성요소의 응답시간 합으로 전체 동작시간을 예비 평가할 수 있다. 동작 중첩이나 상호작용이 있으면 조립체의 실제 응답시간을 측정한다.",
-    "최종제어요소의 트립시간은 최소 유틸리티 조건, 최대 차압, 극한 온도, 노화·마찰 및 배관 조건 등 현실적인 최악 운전조건을 고려하여 평가한다.",
+    "간단한 serial chain에서는 solenoid delay, actuator pressurization 또는 venting time과 valve travel time을 합산해 final-element response를 screen할 수 있다. Overlap 또는 dynamic interaction이 크면 measured package response를 우선한다.",
+    "Trip time acceptance는 normal workshop condition이 아니라 minimum utility pressure, maximum differential pressure, extreme temperature, aging friction와 actual tubing volume 등 worst credible condition을 반영한다.",
     "Test는 normal energized state와 de-energized trip path, output module fault, loss of utility와 restoration path를 구분한다. 단일 manual stroke로 전체 trip path가 검증되었다고 판단하지 않는다.",
     "Bypass, override와 inhibit는 SIF의 risk reduction을 일시적으로 감소시킨다. Authorization, time limit, compensating measure, alarm, operator communication와 removal criterion을 관리한다.",
     "유지보수 중 SIS bypass가 불가피하면 절차로 동등한 안전수준을 확보하고, 임시 방벽·작업허가를 고려하며 유지보수 중 운전제한을 정한다.",
@@ -2191,12 +2191,12 @@
     "Redundant final elements의 common-cause failure는 beta-factor 등 적용 가능한 방법으로 평가할 수 있다. Beta 값은 universal constant가 아니며 installation, environment, maintenance와 shared utility 근거가 필요하다.",
     "1oo2 또는 2oo3 architecture의 위험감소 credit은 physical, electrical, pneumatic, environmental 및 maintenance 의존성과 common cause failure를 반영한 모델과 근거로 평가한다. 단순한 valve 수 증가만으로 independence를 증명할 수 없으며 완전 독립을 가정하지 않고 적용 표준의 별도 독립성 요구도 확인한다.",
     "공유 utility, 환경 노출 및 공통 maintenance procedure/personnel은 protective systems 간 독립성에 영향을 줄 수 있어 common-cause assessment에서 고려한다.",
-    "온라인 PST는 불필요한 트립, 공정 교란, 시트 손상 및 불완전한 복구를 방지하도록 행정 제한, 허용 조건, 속도 제한, 중단 조건, 통보 및 시험 후 확인을 설계한다.",
-    "PST 간격을 단축하면 해당 시험으로 검출 가능한 고장의 노출시간을 줄일 수 있으나 시험 유발 고장과 운전 부담도 고려해야 한다.",
+    "Online PST는 spurious trip, process disturbance, seat damage와 incomplete restoration 위험을 가진다. Stroke limit, permissive, rate limit, abort logic, operator notification와 post-test confirmation을 설계한다.",
+    "PST interval을 단축하면 selected hidden failures의 exposure를 줄일 수 있지만 test-induced failure와 operational burden이 증가할 수 있다. Coverage와 demand exposure를 함께 최적화한다.",
     "온라인 진단·actuator monitoring은 일부 fault를 검출할 수 있으나, 특정 진단 신호만으로 모든 dangerous failure를 검출한다고 일반화하지 않는다.",
     "Valve signature와 predictive diagnostics의 일반 원리는 Topic 12가 소유한다. Topic 15에서는 SIF final element에 credit을 부여할 수 있는지와 proof-test evidence로 사용할 수 있는지를 제한적으로 평가한다.",
     "Proof-test record에는 asset identity, SIF tag, procedure revision, test date, as-found result, failure mode, repair, as-left result, bypass duration, restoration verification와 reviewer를 추적 가능하게 기록한다.",
-    "FMECA 또는 FMEDA 및 제조사 신뢰도 자료의 기기 형식, 운전환경, 유효수명, 진단·시험 커버리지 및 수리 가정을 확인한다. 인증서만으로 적용 적합성을 입증할 수 없다.",
+    "FMECA 또는 FMEDA와 vendor failure data는 device type, service, environment, useful life, proof-test coverage, diagnostic configuration와 repair assumption을 확인한다. Certificate만으로 application suitability를 보증하지 않는다.",
     "Random hardware failure 계산과 별도로 specification, design, configuration, software, procedure와 human error의 systematic capability를 관리한다. PFDavg 수치만으로 systematic integrity를 증명할 수 없다.",
     "SIS modification은 변경관리와 안전기능·무결성 유지 verification으로 통제하고, maintenance spare는 불량·부적합 부품 격리와 유사부품 오교환 방지 절차로 관리한다.",
     "Safe direction, trip time, final position, leakage, diagnostic alarm, test coverage와 restoration criterion은 SRS requirement에 trace한다. Pass/fail은 측정 uncertainty와 test condition을 포함해 정의한다.",
