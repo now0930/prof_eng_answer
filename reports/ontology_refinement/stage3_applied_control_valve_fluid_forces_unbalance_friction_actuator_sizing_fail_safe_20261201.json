@@ -1,0 +1,87 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe",
+  "anchor_count": 1,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "preserved_other_consumer_paths": [],
+  "rows": [
+    {
+      "topic_id": "control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe",
+      "anchor_id": "control_valve_pneumatic_actuator_force_effective_area",
+      "before_statement": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+      "before_sha256": "3fee2bb31ea4a32ceb10cf37c90a983867c1021bb6bc9f95d4f97338d64399f9",
+      "after_statement": "공압식 다이어프램 또는 피스톤 구동기의 압력에 의한 힘 성분은 유효 압력차 Δp와 유효면적 A의 곱 F_p=Δp·A로 나타낸다. 실제 순추력은 스프링력, 마찰력 및 밸브의 유체력을 함께 고려하여 평가한다.",
+      "after_sha256": "81bbb9364e2ab964d1bbb21799cfd6c223b1be60b42a42653a4521e1c82ecc86",
+      "sources": [
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+          "locator": "Chapter 2, Actuator Force Calculations, printed p.2-9/PDF p.39; actuator sizing includes spring net force and piston area × minimum supply pressure; Chapter 2 preceding section lists packing friction/additional loads.",
+          "accessed_on": "2026-12-01"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "review_report_sha256": "f8c468082cdc6c66489709ffb1916c6896578e6ad8dca7194bab52a64382aea2",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[13]",
+          "before": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+          "after": "공압식 다이어프램 또는 피스톤 구동기의 압력에 의한 힘 성분은 유효 압력차 Δp와 유효면적 A의 곱 F_p=Δp·A로 나타낸다. 실제 순추력은 스프링력, 마찰력 및 밸브의 유체력을 함께 고려하여 평가한다.",
+          "source_path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json"
+        },
+        {
+          "json_path": "$.llm_profile.safe_conditions[13]",
+          "before": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+          "after": "공압식 다이어프램 또는 피스톤 구동기의 압력에 의한 힘 성분은 유효 압력차 Δp와 유효면적 A의 곱 F_p=Δp·A로 나타낸다. 실제 순추력은 스프링력, 마찰력 및 밸브의 유체력을 함께 고려하여 평가한다.",
+          "source_path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[13].statement",
+          "before": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+          "after": "공압식 다이어프램 또는 피스톤 구동기의 압력에 의한 힘 성분은 유효 압력차 Δp와 유효면적 A의 곱 F_p=Δp·A로 나타낸다. 실제 순추력은 스프링력, 마찰력 및 밸브의 유체력을 함께 고려하여 평가한다.",
+          "source_path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[13].accepted_explanations[0]",
+          "before": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+          "after": "공압식 다이어프램 또는 피스톤 구동기의 압력에 의한 힘 성분은 유효 압력차 Δp와 유효면적 A의 곱 F_p=Δp·A로 나타낸다. 실제 순추력은 스프링력, 마찰력 및 밸브의 유체력을 함께 고려하여 평가한다.",
+          "source_path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[13].claim",
+          "before": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+          "after": "공압식 다이어프램 또는 피스톤 구동기의 압력에 의한 힘 성분은 유효 압력차 Δp와 유효면적 A의 곱 F_p=Δp·A로 나타낸다. 실제 순추력은 스프링력, 마찰력 및 밸브의 유체력을 함께 고려하여 평가한다.",
+          "source_path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json"
+        },
+        {
+          "json_path": "$.safe_expressions[13]",
+          "before": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+          "after": "공압식 다이어프램 또는 피스톤 구동기의 압력에 의한 힘 성분은 유효 압력차 Δp와 유효면적 A의 곱 F_p=Δp·A로 나타낸다. 실제 순추력은 스프링력, 마찰력 및 밸브의 유체력을 함께 고려하여 평가한다.",
+          "source_path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[13]",
+          "before": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+          "after": "공압식 다이어프램 또는 피스톤 구동기의 압력에 의한 힘 성분은 유효 압력차 Δp와 유효면적 A의 곱 F_p=Δp·A로 나타낸다. 실제 순추력은 스프링력, 마찰력 및 밸브의 유체력을 함께 고려하여 평가한다.",
+          "source_path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS; pre-existing warnings preserved",
+    "integration_topic_release": "PASS (--all, no promotion; generated snapshot restored)",
+    "full_pytest": "Pending final candidate comparison"
+  }
+}
