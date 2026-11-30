@@ -336,7 +336,7 @@
     {
       "id": "xT_valve_style_trim_travel_dependency",
       "anchor_id": "xT_valve_style_trim_travel_dependency",
-      "statement": "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "statement": "xT는 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
       "importance": "core",
       "keywords": [
         "xT dependency",
@@ -352,7 +352,7 @@
         "개도 의존성"
       ],
       "accepted_explanations": [
-        "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+        "xT는 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
         "변수, 단위, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -360,7 +360,7 @@
       ],
       "grading_notes": "Flow basis→absolute P·T→gas property→x→Fγ→xT/xTP→Y→required coefficient→selected travel iteration의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_gas_sizing_choked_flow_critical_pressure_ratio.md; Control Valve Handbook Chapter 5; Control Valve Primer Chapter 5; gemini_script/20260804_topic07_gas_sizing_requirements.md.",
-      "claim": "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "claim": "xT는 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
       "description": "xT_valve_style_trim_travel_dependency 계약을 평가한다."
     },
     {
@@ -636,7 +636,7 @@
     {
       "id": "choked_flow_physical_meaning",
       "anchor_id": "choked_flow_physical_meaning",
-      "statement": "초크 유동은 밸브 내부 제한부에서 압축성 유동의 한계에 도달하여 하류압력 감소에 대한 질량유량의 감도가 크게 감소한 상태이다.",
+      "statement": "Choked flow는 valve 내부 제한부에서 compressible-flow limit에 도달하여 downstream pressure 감소에 대한 mass-flow 민감도가 크게 줄어든 상태이다.",
       "importance": "core",
       "keywords": [
         "choked flow",
@@ -652,7 +652,7 @@
         "하류압력 민감도"
       ],
       "accepted_explanations": [
-        "초크 유동은 밸브 내부 제한부에서 압축성 유동의 한계에 도달하여 하류압력 감소에 대한 질량유량의 감도가 크게 감소한 상태이다.",
+        "Choked flow는 valve 내부 제한부에서 compressible-flow limit에 도달하여 downstream pressure 감소에 대한 mass-flow 민감도가 크게 줄어든 상태이다.",
         "변수, 단위, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -660,7 +660,7 @@
       ],
       "grading_notes": "Flow basis→absolute P·T→gas property→x→Fγ→xT/xTP→Y→required coefficient→selected travel iteration의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_gas_sizing_choked_flow_critical_pressure_ratio.md; Control Valve Handbook Chapter 5; Control Valve Primer Chapter 5; gemini_script/20260804_topic07_gas_sizing_requirements.md.",
-      "claim": "초크 유동은 밸브 내부 제한부에서 압축성 유동의 한계에 도달하여 하류압력 감소에 대한 질량유량의 감도가 크게 감소한 상태이다.",
+      "claim": "Choked flow는 valve 내부 제한부에서 compressible-flow limit에 도달하여 downstream pressure 감소에 대한 mass-flow 민감도가 크게 줄어든 상태이다.",
       "description": "choked_flow_physical_meaning 계약을 평가한다."
     },
     {
@@ -1335,7 +1335,7 @@
     "압축성계수 Z1은 입구조건에서 실제 기체가 이상기체 관계를 벗어나는 정도를 보정한다.",
     "비열비 보정계수 Fγ는 기체 비열비가 초크 한계 및 팽창특성에 미치는 영향을 보정한다.",
     "압력강하비 계수 xT는 밸브 단독의 초크 유동 압력비 특성을 나타내는 제조사 계수이다.",
-    "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+    "xT는 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
     "가스 용량 산정의 배관 형상계수 FP는 직접 연결된 축소관, 확대관 및 기타 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
     "xTP는 부착 배관부속의 영향을 반영한 압력강하비 계수이다.",
     "적용 산정법의 조건에서 부착 배관부속의 영향이 없으면 일반적으로 FP=1, xTP=xT로 취급할 수 있다.",
@@ -1345,7 +1345,7 @@
     "일반적인 비초크 조건에서는 Y=1−xsizing/(3FγxT) 또는 부착 배관부속을 반영한 xTP 형태의 식을 사용한다.",
     "일반적인 표준 산정 관계에서 팽창계수 Y는 1 이하이며 초크 한계에서 2/3에 도달한다.",
     "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
-    "초크 유동은 밸브 내부 제한부에서 압축성 유동의 한계에 도달하여 하류압력 감소에 대한 질량유량의 감도가 크게 감소한 상태이다.",
+    "Choked flow는 valve 내부 제한부에서 compressible-flow limit에 도달하여 downstream pressure 감소에 대한 mass-flow 민감도가 크게 줄어든 상태이다.",
     "초크 유동은 유량이 정지하거나 0이 되는 현상이 아니다.",
     "초크 한계 이후 동일한 상류조건과 밸브 상태에서 하류압력을 더 낮춰도 유량이 무한히 증가하지 않는다.",
     "표준체적유량 기준의 가스 산정식은 FP·C·P1·Y와 √(xsizing/(M·T1·Z1)) 또는 이에 대응하는 가스 비중 항의 구조를 가진다.",

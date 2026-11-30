@@ -7,8 +7,8 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "UNVERIFIED": 2,
-    "PARTIALLY_SUPPORTED": 23,
+    "UNVERIFIED": 3,
+    "PARTIALLY_SUPPORTED": 22,
     "DERIVED_WITH_SCOPE": 7,
     "SUPPORTED_WITH_SCOPE": 18
   },
@@ -453,15 +453,30 @@
     {
       "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
       "anchor_id": "xT_valve_style_trim_travel_dependency",
-      "statement": "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "statement": "xT는 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "§§5.9.4, 5.10.2의 밸브 형식 및 개도별 xT 차이를 확인했다. 해당 트림 및 역방향 유동의 수치는 제조사 시험자료가 필요하다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "xT_valve_style_trim_travel_dependency",
+          "statement": "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "§§5.9.4, 5.10.2의 밸브 형식 및 개도별 xT 차이를 확인했다. 해당 트림 및 역방향 유동의 수치는 제조사 시험자료가 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
