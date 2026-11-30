@@ -1,0 +1,57 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "control_valve_types_globe_rotary_body_actuator_selection",
+  "anchor_count": 1,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "preserved_other_consumer_paths": [],
+  "rows": [
+    {
+      "topic_id": "control_valve_types_globe_rotary_body_actuator_selection",
+      "anchor_id": "hydraulic_actuator_force_and_stored_energy_fail_safe",
+      "before_statement": "Hydraulic actuator는 pump 또는 hydraulic power unit, control valve와 cylinder의 유압으로 큰 force와 높은 stiffness를 제공하지만 누유·오염·배관 유지관리가 필요하며, 에너지원 상실 시 accumulator와 dump 회로 등 저장에너지 경로로 안전 위치를 구현한다.",
+      "before_sha256": "76ba05d0cb6dfbdcd8b49b46be16246ce7bcb847b38febc1017ef589f722dd6b",
+      "after_statement": "유압 구동기는 펌프·유압동력부·매니폴드와 유압 작동부로 밸브를 구동하며, 복동식 또는 스프링 복귀식으로 구성될 수 있다. 에너지원 상실 시 동작은 회로와 구동기 구성에 따라 달라지므로 지정 안전위치를 확인한다.",
+      "after_sha256": "b1a1d8d034cd20d9836b0bf74dfab69cfd57df1aa25447eed34d4fec4115d45a",
+      "sources": [
+        {
+          "url": "https://media.rotork.com/api/public/content/pub021-008-001109-downloadoriginal-rtkimportasset2a6e2f.pdf?v=2d063cd1",
+          "locator": "Rotork F730E §§1.1–1.2, printed pp.3–4/PDF pp.3–4; integrated power unit/manifold, double-acting or spring-return forms. Bettis EHO §4.8, printed p.30/PDF p.32: pump/reservoir/cylinder and spring returns to fail-safe position.",
+          "accessed_on": "2026-12-01"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "review_report_sha256": "f8c468082cdc6c66489709ffb1916c6896578e6ad8dca7194bab52a64382aea2",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.anchors[28].statement",
+          "before": "Hydraulic actuator는 pump 또는 hydraulic power unit, control valve와 cylinder의 유압으로 큰 force와 높은 stiffness를 제공하지만 누유·오염·배관 유지관리가 필요하며, 에너지원 상실 시 accumulator와 dump 회로 등 저장에너지 경로로 안전 위치를 구현한다.",
+          "after": "유압 구동기는 펌프·유압동력부·매니폴드와 유압 작동부로 밸브를 구동하며, 복동식 또는 스프링 복귀식으로 구성될 수 있다. 에너지원 상실 시 동작은 회로와 구동기 구성에 따라 달라지므로 지정 안전위치를 확인한다.",
+          "source_path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[28]",
+          "before": "Hydraulic actuator는 pump 또는 hydraulic power unit, control valve와 cylinder의 유압으로 큰 force와 높은 stiffness를 제공하지만 누유·오염·배관 유지관리가 필요하며, 에너지원 상실 시 accumulator와 dump 회로 등 저장에너지 경로로 안전 위치를 구현한다.",
+          "after": "유압 구동기는 펌프·유압동력부·매니폴드와 유압 작동부로 밸브를 구동하며, 복동식 또는 스프링 복귀식으로 구성될 수 있다. 에너지원 상실 시 동작은 회로와 구동기 구성에 따라 달라지므로 지정 안전위치를 확인한다.",
+          "source_path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS; pre-existing warnings preserved",
+    "integration_topic_release": "PASS (--all, no promotion; generated snapshot restored)",
+    "full_pytest": "Pending final candidate comparison"
+  }
+}
