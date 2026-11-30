@@ -7,25 +7,43 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "PARTIALLY_SUPPORTED": 5,
-    "SUPPORTED_WITH_SCOPE": 4,
+    "UNVERIFIED": 2,
+    "SUPPORTED_WITH_SCOPE": 3,
+    "PARTIALLY_SUPPORTED": 4,
     "DERIVED_WITH_SCOPE": 1
   },
   "rows": [
     {
       "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
       "anchor_id": "hazop_lopa_alarm_operator_ipl",
-      "statement": "경보와 운전원 대응을 IPL로 인정하려면 독립된 검출, 명확한 경보, 충분한 대응시간, 검증된 절차와 훈련 및 성능 근거가 필요하다.",
+      "statement": "Alarm과 operator response를 IPL로 credit하려면 독립된 감지, 명확한 경보, 충분한 진단·조치시간, 훈련된 절차와 성능검증이 필요하다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "ISA InTech, At the intersection of alarms and safety systems; ISA InTech, Creating a LOPA Project Report",
       "source_urls": [
         "https://www.isa.org/intech-home/2018/january-february/features/at-the-intersection-of-alarms-and-safety-systems",
         "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
       ],
-      "reason": "ISA 설명은 경보를 IPL로 인정할 수 있음을 보이며, 관련 LOPA 예시는 절차·훈련·응답시간·관리 상태를 조건으로 든다. 다만 독립 검출과 해당 현장의 충분한 대응시간은 개별 검증사항이며 보편 단일 기준으로 입증되지 않아 조건부 부분 지지.",
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
       "approval": "NOT_APPROVED",
-      "remaining_action": "Confirm site-specific alarm independence, annunciation, response-time margin, procedures/training, and alarm-management performance; apply no universal response-time threshold."
+      "remaining_action": "Confirm site-specific alarm independence, annunciation, response-time margin, procedures/training, and alarm-management performance; apply no universal response-time threshold.",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+          "anchor_id": "hazop_lopa_alarm_operator_ipl",
+          "statement": "경보와 운전원 대응을 IPL로 인정하려면 독립된 검출, 명확한 경보, 충분한 대응시간, 검증된 절차와 훈련 및 성능 근거가 필요하다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "ISA InTech, At the intersection of alarms and safety systems; ISA InTech, Creating a LOPA Project Report",
+          "source_urls": [
+            "https://www.isa.org/intech-home/2018/january-february/features/at-the-intersection-of-alarms-and-safety-systems",
+            "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
+          ],
+          "reason": "ISA 설명은 경보를 IPL로 인정할 수 있음을 보이며, 관련 LOPA 예시는 절차·훈련·응답시간·관리 상태를 조건으로 든다. 다만 독립 검출과 해당 현장의 충분한 대응시간은 개별 검증사항이며 보편 단일 기준으로 입증되지 않아 조건부 부분 지지.",
+          "approval": "NOT_APPROVED",
+          "remaining_action": "Confirm site-specific alarm independence, annunciation, response-time margin, procedures/training, and alarm-management performance; apply no universal response-time threshold."
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
@@ -115,17 +133,34 @@
     {
       "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
       "anchor_id": "hazop_lopa_sif_allocation_boundary",
-      "statement": "SIF는 센서, 로직 솔버, 최종제어요소와 함께 트립 설정값, 안전상태, 응답시간 및 공정안전시간을 정의한다.",
+      "statement": "SIF 할당 시 Sensor, Logic Solver, Final Element, trip setpoint, safe state, response time와 process safety time의 전체 기능경계를 정의해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC, IEC 61508 & Functional Safety explainer (SIF loop diagram); ISA-TR84.00.02-2022 preview",
       "source_urls": [
         "https://assets.iec.ch/public/acos/IEC%2061508%20%26%20Functional%20Safety-2022.pdf",
         "https://www.isa.org/getmedia/7aa120c2-2a4e-4967-b883-f25ae3210e1c/tr_840002_preview.pdf"
       ],
-      "reason": "IEC 자료는 safety function loop를 sensor, logic solver, final element로 표현하고 ISA 기술보고서 preview는 SIF 기능요구 입력을 규정한다. 설정값·안전상태·응답시간의 구체 값은 위험분석/SRS 및 해당 기능 요구에서 결정한다.",
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
       "approval": "NOT_APPROVED",
-      "remaining_action": "Define setpoint, safe state, process safety time and allowable response time in the SRS for the specific scenario."
+      "remaining_action": "Define setpoint, safe state, process safety time and allowable response time in the SRS for the specific scenario.",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+          "anchor_id": "hazop_lopa_sif_allocation_boundary",
+          "statement": "SIF는 센서, 로직 솔버, 최종제어요소와 함께 트립 설정값, 안전상태, 응답시간 및 공정안전시간을 정의한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC, IEC 61508 & Functional Safety explainer (SIF loop diagram); ISA-TR84.00.02-2022 preview",
+          "source_urls": [
+            "https://assets.iec.ch/public/acos/IEC%2061508%20%26%20Functional%20Safety-2022.pdf",
+            "https://www.isa.org/getmedia/7aa120c2-2a4e-4967-b883-f25ae3210e1c/tr_840002_preview.pdf"
+          ],
+          "reason": "IEC 자료는 safety function loop를 sensor, logic solver, final element로 표현하고 ISA 기술보고서 preview는 SIF 기능요구 입력을 규정한다. 설정값·안전상태·응답시간의 구체 값은 위험분석/SRS 및 해당 기능 요구에서 결정한다.",
+          "approval": "NOT_APPROVED",
+          "remaining_action": "Define setpoint, safe state, process safety time and allowable response time in the SRS for the specific scenario."
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
