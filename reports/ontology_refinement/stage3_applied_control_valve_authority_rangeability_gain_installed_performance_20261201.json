@@ -1,0 +1,116 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "control_valve_authority_rangeability_gain_installed_performance",
+  "anchor_count": 2,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "preserved_other_consumer_paths": [],
+  "rows": [
+    {
+      "topic_id": "control_valve_authority_rangeability_gain_installed_performance",
+      "anchor_id": "loop_gain_component_product",
+      "before_statement": "루프의 정적 민감도는 controller, actuator·positioner, installed valve, process와 measurement gain의 결합으로 해석할 수 있다.",
+      "before_sha256": "d3f041e69074ba5cfbe45e48f849f9ff2a085acb2c6103a574576b26de57f0d6",
+      "after_statement": "루프의 정적 이득은 같은 운전점에서 선형화한 제어기, 구동기·포지셔너, 설치 밸브, 공정 및 계측부의 직렬 이득을 결합하여 해석한다. 동특성을 평가할 때에는 정적 이득만이 아니라 해당 전달함수와 주파수 의존성을 구분한다.",
+      "after_sha256": "d4b34f59c6902528db3c4d65a929de63d8fae3e31958dda16c209d0c9b20209b",
+      "sources": [
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/control-valve-sourcebook-refining-en.pdf",
+          "locator": "Glossary, Loop Gain, printed p.5-114/PDF p.113; defines series combined gain and requires static vs dynamic-at-frequency distinction.",
+          "accessed_on": "2026-12-01"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "review_report_sha256": "f8c468082cdc6c66489709ffb1916c6896578e6ad8dca7194bab52a64382aea2",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[14]",
+          "before": "루프의 정적 민감도는 controller, actuator·positioner, installed valve, process와 measurement gain의 결합으로 해석할 수 있다.",
+          "after": "루프의 정적 이득은 같은 운전점에서 선형화한 제어기, 구동기·포지셔너, 설치 밸브, 공정 및 계측부의 직렬 이득을 결합하여 해석한다. 동특성을 평가할 때에는 정적 이득만이 아니라 해당 전달함수와 주파수 의존성을 구분한다.",
+          "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[14].statement",
+          "before": "루프의 정적 민감도는 controller, actuator·positioner, installed valve, process와 measurement gain의 결합으로 해석할 수 있다.",
+          "after": "루프의 정적 이득은 같은 운전점에서 선형화한 제어기, 구동기·포지셔너, 설치 밸브, 공정 및 계측부의 직렬 이득을 결합하여 해석한다. 동특성을 평가할 때에는 정적 이득만이 아니라 해당 전달함수와 주파수 의존성을 구분한다.",
+          "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[14].claim",
+          "before": "루프의 정적 민감도는 controller, actuator·positioner, installed valve, process와 measurement gain의 결합으로 해석할 수 있다.",
+          "after": "루프의 정적 이득은 같은 운전점에서 선형화한 제어기, 구동기·포지셔너, 설치 밸브, 공정 및 계측부의 직렬 이득을 결합하여 해석한다. 동특성을 평가할 때에는 정적 이득만이 아니라 해당 전달함수와 주파수 의존성을 구분한다.",
+          "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[14]",
+          "before": "루프의 정적 민감도는 controller, actuator·positioner, installed valve, process와 measurement gain의 결합으로 해석할 수 있다.",
+          "after": "루프의 정적 이득은 같은 운전점에서 선형화한 제어기, 구동기·포지셔너, 설치 밸브, 공정 및 계측부의 직렬 이득을 결합하여 해석한다. 동특성을 평가할 때에는 정적 이득만이 아니라 해당 전달함수와 주파수 의존성을 구분한다.",
+          "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_valve_authority_rangeability_gain_installed_performance",
+      "anchor_id": "oversizing_reduces_effective_valve_drop",
+      "before_statement": "같은 유량에서 과도하게 큰 유량 용량은 밸브 저항과 밸브 압력강하를 낮출 수 있으며 그 결과 Authority와 설치 특성이 불리해질 수 있다.",
+      "before_sha256": "8c416f1688c770cbe63c122e4136806f9bf4e7f9220cc1b2a2c61cf97576fdf3",
+      "after_statement": "같은 유량·유체에서 밸브의 유효 유량계수가 커지면 비초크 난류 근사에서 밸브 차압은 작아진다. 그러나 실제 밸브 차압은 개도와 펌프·배관의 운전점에 따라 정해지므로 정격 용량 증가만으로 운전 중 차압 감소를 단정하지 않는다. 과대 선정은 작은 개도 부근의 제어성과 설치특성을 불리하게 할 수 있다.",
+      "after_sha256": "7424bc9fff5842321ac60b1e2630bf2eecdacb6f2f69aa03abc435eaa6189984",
+      "sources": [
+        {
+          "url": "https://www.spiraxsarco.com/learn-about-steam/control-hardware-electric-pneumatic-actuation/control-valve-sizing-for-water-systems",
+          "locator": "Two-port valve sizing, “When selecting a two-port control valve,” lines 135–151: oversized valve has little pressure drop fully open; pump/system operating point changes with valve position; oversized valve can impair stable control.",
+          "accessed_on": "2026-12-01"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "review_report_sha256": "f8c468082cdc6c66489709ffb1916c6896578e6ad8dca7194bab52a64382aea2",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[7]",
+          "before": "같은 유량에서 과도하게 큰 유량 용량은 밸브 저항과 밸브 압력강하를 낮출 수 있으며 그 결과 Authority와 설치 특성이 불리해질 수 있다.",
+          "after": "같은 유량·유체에서 밸브의 유효 유량계수가 커지면 비초크 난류 근사에서 밸브 차압은 작아진다. 그러나 실제 밸브 차압은 개도와 펌프·배관의 운전점에 따라 정해지므로 정격 용량 증가만으로 운전 중 차압 감소를 단정하지 않는다. 과대 선정은 작은 개도 부근의 제어성과 설치특성을 불리하게 할 수 있다.",
+          "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[7].statement",
+          "before": "같은 유량에서 과도하게 큰 유량 용량은 밸브 저항과 밸브 압력강하를 낮출 수 있으며 그 결과 Authority와 설치 특성이 불리해질 수 있다.",
+          "after": "같은 유량·유체에서 밸브의 유효 유량계수가 커지면 비초크 난류 근사에서 밸브 차압은 작아진다. 그러나 실제 밸브 차압은 개도와 펌프·배관의 운전점에 따라 정해지므로 정격 용량 증가만으로 운전 중 차압 감소를 단정하지 않는다. 과대 선정은 작은 개도 부근의 제어성과 설치특성을 불리하게 할 수 있다.",
+          "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[7].claim",
+          "before": "같은 유량에서 과도하게 큰 유량 용량은 밸브 저항과 밸브 압력강하를 낮출 수 있으며 그 결과 Authority와 설치 특성이 불리해질 수 있다.",
+          "after": "같은 유량·유체에서 밸브의 유효 유량계수가 커지면 비초크 난류 근사에서 밸브 차압은 작아진다. 그러나 실제 밸브 차압은 개도와 펌프·배관의 운전점에 따라 정해지므로 정격 용량 증가만으로 운전 중 차압 감소를 단정하지 않는다. 과대 선정은 작은 개도 부근의 제어성과 설치특성을 불리하게 할 수 있다.",
+          "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[7]",
+          "before": "같은 유량에서 과도하게 큰 유량 용량은 밸브 저항과 밸브 압력강하를 낮출 수 있으며 그 결과 Authority와 설치 특성이 불리해질 수 있다.",
+          "after": "같은 유량·유체에서 밸브의 유효 유량계수가 커지면 비초크 난류 근사에서 밸브 차압은 작아진다. 그러나 실제 밸브 차압은 개도와 펌프·배관의 운전점에 따라 정해지므로 정격 용량 증가만으로 운전 중 차압 감소를 단정하지 않는다. 과대 선정은 작은 개도 부근의 제어성과 설치특성을 불리하게 할 수 있다.",
+          "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS; pre-existing warnings preserved",
+    "integration_topic_release": "PASS (--all, no promotion; generated snapshot restored)",
+    "full_pytest": "Pending final candidate comparison"
+  }
+}
