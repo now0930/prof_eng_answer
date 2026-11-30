@@ -530,7 +530,7 @@
     {
       "id": "hazop_lopa_no_additional_sif_when_ratio_below_one",
       "anchor_id": "hazop_lopa_no_additional_sif_when_ratio_below_one",
-      "statement": "요구 위험감소계수가 1 이하이면 해당 비교 기준만으로는 추가 SIF가 요구되지 않는다. 다른 시나리오와 ALARP 등의 요구는 별도로 검토한다.",
+      "statement": "정의된 LOPA scenario에서 요구 위험감소 비율이 1 이하이면 해당 빈도 기준만으로는 추가 SIF 위험감소 요구가 발생하지 않는다. 다만 다른 scenario와 ALARP에 따른 추가 조치 검토는 별개다.",
       "importance": "important",
       "keywords": [
         "1 이하",
@@ -678,7 +678,7 @@
     {
       "id": "hazop_lopa_srs_handoff",
       "anchor_id": "hazop_lopa_srs_handoff",
-      "statement": "분석 결과의 원인, 측정변수, 트립 조건, 안전상태, 목표 SIL, 응답시간, 정기시험, 바이패스, 복귀 및 운전모드 요구를 SRS에 반영한다.",
+      "statement": "LOPA 결과는 원인·감지변수·trip 조건·safe state·목표 SIL·응답시간·proof test·bypass·reset·운전모드를 포함하는 SRS 입력으로 인계되어야 한다.",
       "importance": "core",
       "keywords": [
         "SRS",
@@ -695,7 +695,7 @@
         "bypass"
       ],
       "accepted_explanations": [
-        "분석 결과의 원인, 측정변수, 트립 조건, 안전상태, 목표 SIL, 응답시간, 정기시험, 바이패스, 복귀 및 운전모드 요구를 SRS에 반영한다.",
+        "LOPA 결과는 원인·감지변수·trip 조건·safe state·목표 SIL·응답시간·proof test·bypass·reset·운전모드를 포함하는 SRS 입력으로 인계되어야 한다.",
         "수식의 변수·조건·독립성 가정과 현장 수명주기 관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -703,8 +703,8 @@
       ],
       "grading_notes": "HAZOP에서 LOPA, IPL credit, residual risk, target SIL과 SIF/SRS 할당으로 이어지는 판단의 정확성과 실무 적용성을 평가한다.",
       "source_basis": "docs/topic_sheets/hazop_lopa_ipl_risk_reduction_sil_target_allocation.md",
-      "claim": "분석 결과의 원인, 측정변수, 트립 조건, 안전상태, 목표 SIL, 응답시간, 정기시험, 바이패스, 복귀 및 운전모드 요구를 SRS에 반영한다.",
-      "description": "분석 결과의 원인, 측정변수, 트립 조건, 안전상태, 목표 SIL, 응답시간, 정기시험, 바이패스, 복귀 및 운전모드 요구를 SRS에 반영한다."
+      "claim": "LOPA 결과는 원인·감지변수·trip 조건·safe state·목표 SIL·응답시간·proof test·bypass·reset·운전모드를 포함하는 SRS 입력으로 인계되어야 한다.",
+      "description": "LOPA 결과는 원인·감지변수·trip 조건·safe state·목표 SIL·응답시간·proof test·bypass·reset·운전모드를 포함하는 SRS 입력으로 인계되어야 한다."
     },
     {
       "id": "hazop_lopa_scenario_aggregation_moc",

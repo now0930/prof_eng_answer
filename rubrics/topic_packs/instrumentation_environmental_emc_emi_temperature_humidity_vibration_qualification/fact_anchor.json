@@ -7,7 +7,7 @@
     {
       "id": "ieeq_scope_chain",
       "anchor_id": "ieeq_scope_chain",
-      "statement": "계측기 환경 적격성 평가(qualification)는 사용환경과 요구사항을 정의하고 시험항목, 조건, 시험대상(DUT) 상태, 감시항목 및 합격기준을 정하는 데서 시작한다. 시험 전 기준선, 환경 스트레스 노출, 기능감시, 시험 후 검사, 고장분석·시정조치 및 재시험 증적으로 적합성을 입증한다.",
+      "statement": "계측기 환경 Qualification은 사용환경과 적용 요구를 정의하고 시험항목·조건·DUT 상태·감시항목·합격기준을 정한 뒤 pre-test baseline→stress exposure→functional monitoring→post-test inspection→failure analysis/corrective action→re-test evidence로 적합성을 입증하는 과정이다.",
       "importance": "core",
       "keywords": [
         "environmental qualification",
@@ -24,7 +24,7 @@
         "re-test"
       ],
       "accepted_explanations": [
-        "계측기 환경 적격성 평가(qualification)는 사용환경과 요구사항을 정의하고 시험항목, 조건, 시험대상(DUT) 상태, 감시항목 및 합격기준을 정하는 데서 시작한다. 시험 전 기준선, 환경 스트레스 노출, 기능감시, 시험 후 검사, 고장분석·시정조치 및 재시험 증적으로 적합성을 입증한다.",
+        "계측기 환경 Qualification은 사용환경과 적용 요구를 정의하고 시험항목·조건·DUT 상태·감시항목·합격기준을 정한 뒤 pre-test baseline→stress exposure→functional monitoring→post-test inspection→failure analysis/corrective action→re-test evidence로 적합성을 입증하는 과정이다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -32,7 +32,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "계측기 환경 적격성 평가(qualification)는 사용환경과 요구사항을 정의하고 시험항목, 조건, 시험대상(DUT) 상태, 감시항목 및 합격기준을 정하는 데서 시작한다. 시험 전 기준선, 환경 스트레스 노출, 기능감시, 시험 후 검사, 고장분석·시정조치 및 재시험 증적으로 적합성을 입증한다.",
+      "claim": "계측기 환경 Qualification은 사용환경과 적용 요구를 정의하고 시험항목·조건·DUT 상태·감시항목·합격기준을 정한 뒤 pre-test baseline→stress exposure→functional monitoring→post-test inspection→failure analysis/corrective action→re-test evidence로 적합성을 입증하는 과정이다.",
       "description": "ieeq_scope_chain qualification 계약을 평가한다."
     },
     {
@@ -193,7 +193,7 @@
     {
       "id": "ieeq_operating_mode_worst_case",
       "anchor_id": "ieeq_operating_mode_worst_case",
-      "statement": "시험 중 DUT 운전모드는 실제 기능을 대표하고 방해 발생 또는 방해에 대한 취약성이 큰 상태를 포함하도록 선정한다. 유휴상태의 통과만으로 모든 운전모드를 대표하지 않는다.",
+      "statement": "Qualification 중 DUT operating mode는 실제 기능을 대표하고 disturbance 발생 또는 susceptibility가 큰 상태를 포함하도록 선정하며, idle 상태 한 가지의 통과만으로 모든 운전모드를 대표한다고 보지 않는다.",
       "importance": "core",
       "keywords": [
         "operating mode",
@@ -210,7 +210,7 @@
         "functional mode"
       ],
       "accepted_explanations": [
-        "시험 중 DUT 운전모드는 실제 기능을 대표하고 방해 발생 또는 방해에 대한 취약성이 큰 상태를 포함하도록 선정한다. 유휴상태의 통과만으로 모든 운전모드를 대표하지 않는다.",
+        "Qualification 중 DUT operating mode는 실제 기능을 대표하고 disturbance 발생 또는 susceptibility가 큰 상태를 포함하도록 선정하며, idle 상태 한 가지의 통과만으로 모든 운전모드를 대표한다고 보지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -218,13 +218,13 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "시험 중 DUT 운전모드는 실제 기능을 대표하고 방해 발생 또는 방해에 대한 취약성이 큰 상태를 포함하도록 선정한다. 유휴상태의 통과만으로 모든 운전모드를 대표하지 않는다.",
+      "claim": "Qualification 중 DUT operating mode는 실제 기능을 대표하고 disturbance 발생 또는 susceptibility가 큰 상태를 포함하도록 선정하며, idle 상태 한 가지의 통과만으로 모든 운전모드를 대표한다고 보지 않는다.",
       "description": "ieeq_operating_mode_worst_case qualification 계약을 평가한다."
     },
     {
       "id": "ieeq_pretest_baseline",
       "anchor_id": "ieeq_pretest_baseline",
-      "statement": "스트레스 노출 전에는 기능, 출력 정확도, 통신, 알람·상태, 절연 및 외관 등 필요한 기준선 정보를 기록하여 시험 중·후 변화와 비교한다.",
+      "statement": "Stress 적용 전에는 기능, output accuracy, communication, alarm/status, insulation/visual condition 등 필요한 baseline을 기록하여 시험 중·후 변화와 비교할 기준을 확보한다.",
       "importance": "core",
       "keywords": [
         "pre-test baseline",
@@ -241,7 +241,7 @@
         "visual inspection"
       ],
       "accepted_explanations": [
-        "스트레스 노출 전에는 기능, 출력 정확도, 통신, 알람·상태, 절연 및 외관 등 필요한 기준선 정보를 기록하여 시험 중·후 변화와 비교한다.",
+        "Stress 적용 전에는 기능, output accuracy, communication, alarm/status, insulation/visual condition 등 필요한 baseline을 기록하여 시험 중·후 변화와 비교할 기준을 확보한다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -249,7 +249,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "스트레스 노출 전에는 기능, 출력 정확도, 통신, 알람·상태, 절연 및 외관 등 필요한 기준선 정보를 기록하여 시험 중·후 변화와 비교한다.",
+      "claim": "Stress 적용 전에는 기능, output accuracy, communication, alarm/status, insulation/visual condition 등 필요한 baseline을 기록하여 시험 중·후 변화와 비교할 기준을 확보한다.",
       "description": "ieeq_pretest_baseline qualification 계약을 평가한다."
     },
     {
@@ -441,7 +441,7 @@
     {
       "id": "ieeq_humidity_recovery_check",
       "anchor_id": "ieeq_humidity_recovery_check",
-      "statement": "습도 노출 후에는 요구된 회복시간과 표면상태를 고려하여 기능, 절연 및 부식 증거를 확인한다. 건조 후 정상복귀만으로 시험 중 일시적 고장을 무시하지 않는다.",
+      "statement": "습도 노출 후에는 요구된 recovery period와 표면상태를 고려하여 기능·insulation·corrosion evidence를 확인하며 건조 후 정상복귀만으로 시험 중 일시 failure를 무시하지 않는다.",
       "importance": "important",
       "keywords": [
         "humidity recovery",
@@ -458,7 +458,7 @@
         "temporary failure"
       ],
       "accepted_explanations": [
-        "습도 노출 후에는 요구된 회복시간과 표면상태를 고려하여 기능, 절연 및 부식 증거를 확인한다. 건조 후 정상복귀만으로 시험 중 일시적 고장을 무시하지 않는다.",
+        "습도 노출 후에는 요구된 recovery period와 표면상태를 고려하여 기능·insulation·corrosion evidence를 확인하며 건조 후 정상복귀만으로 시험 중 일시 failure를 무시하지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -466,7 +466,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "습도 노출 후에는 요구된 회복시간과 표면상태를 고려하여 기능, 절연 및 부식 증거를 확인한다. 건조 후 정상복귀만으로 시험 중 일시적 고장을 무시하지 않는다.",
+      "claim": "습도 노출 후에는 요구된 recovery period와 표면상태를 고려하여 기능·insulation·corrosion evidence를 확인하며 건조 후 정상복귀만으로 시험 중 일시 failure를 무시하지 않는다.",
       "description": "ieeq_humidity_recovery_check qualification 계약을 평가한다."
     },
     {
@@ -565,7 +565,7 @@
     {
       "id": "ieeq_post_vibration_inspection",
       "anchor_id": "ieeq_post_vibration_inspection",
-      "statement": "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
+      "statement": "Vibration 후에는 fastener/connector loosening, crack, fretting, cable/PCB/support damage와 calibration shift를 확인하여 단순 functional pass만으로 기계적 손상을 누락하지 않는다.",
       "importance": "core",
       "keywords": [
         "post vibration inspection",
@@ -582,7 +582,7 @@
         "calibration shift"
       ],
       "accepted_explanations": [
-        "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
+        "Vibration 후에는 fastener/connector loosening, crack, fretting, cable/PCB/support damage와 calibration shift를 확인하여 단순 functional pass만으로 기계적 손상을 누락하지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -590,13 +590,13 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
+      "claim": "Vibration 후에는 fastener/connector loosening, crack, fretting, cable/PCB/support damage와 calibration shift를 확인하여 단순 functional pass만으로 기계적 손상을 누락하지 않는다.",
       "description": "ieeq_post_vibration_inspection qualification 계약을 평가한다."
     },
     {
       "id": "ieeq_combined_environment_interaction",
       "anchor_id": "ieeq_combined_environment_interaction",
-      "statement": "온도, 습도, 진동 및 EMC 스트레스는 현장에서 상호 영향을 줄 수 있다. 시험순서, 사전처리 및 이전 스트레스의 누적 영향을 기록하고 필요한 경우 요구사항에 따른 복합·순차 검증을 고려한다.",
+      "statement": "온도·습도·진동·EMC stress는 실제 현장에서 상호 영향을 줄 수 있으므로 qualification 결과 해석 시 test sequence, preconditioning과 이전 stress의 누적 영향을 기록하고 필요 시 requirement 기반 combined/sequential verification을 고려한다.",
       "importance": "important",
       "keywords": [
         "combined environment",
@@ -613,7 +613,7 @@
         "sequential test"
       ],
       "accepted_explanations": [
-        "온도, 습도, 진동 및 EMC 스트레스는 현장에서 상호 영향을 줄 수 있다. 시험순서, 사전처리 및 이전 스트레스의 누적 영향을 기록하고 필요한 경우 요구사항에 따른 복합·순차 검증을 고려한다.",
+        "온도·습도·진동·EMC stress는 실제 현장에서 상호 영향을 줄 수 있으므로 qualification 결과 해석 시 test sequence, preconditioning과 이전 stress의 누적 영향을 기록하고 필요 시 requirement 기반 combined/sequential verification을 고려한다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -621,7 +621,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "온도, 습도, 진동 및 EMC 스트레스는 현장에서 상호 영향을 줄 수 있다. 시험순서, 사전처리 및 이전 스트레스의 누적 영향을 기록하고 필요한 경우 요구사항에 따른 복합·순차 검증을 고려한다.",
+      "claim": "온도·습도·진동·EMC stress는 실제 현장에서 상호 영향을 줄 수 있으므로 qualification 결과 해석 시 test sequence, preconditioning과 이전 stress의 누적 영향을 기록하고 필요 시 requirement 기반 combined/sequential verification을 고려한다.",
       "description": "ieeq_combined_environment_interaction qualification 계약을 평가한다."
     },
     {
@@ -689,7 +689,7 @@
     {
       "id": "ieeq_failure_evidence_capture",
       "anchor_id": "ieeq_failure_evidence_capture",
-      "statement": "적격성 시험 실패 시 스트레스 수준·시간, DUT 운전모드, 파형·로그, 오류코드, 리셋·복구 상태 및 재현조건을 보존하여 근본원인 분석에 활용한다.",
+      "statement": "Qualification failure 시에는 stress level/time, DUT mode, waveform/log, error code, reset/recovery 상태와 재현조건을 보존하여 root cause analysis가 가능한 evidence를 확보한다.",
       "importance": "core",
       "keywords": [
         "failure evidence",
@@ -706,7 +706,7 @@
         "reproduction"
       ],
       "accepted_explanations": [
-        "적격성 시험 실패 시 스트레스 수준·시간, DUT 운전모드, 파형·로그, 오류코드, 리셋·복구 상태 및 재현조건을 보존하여 근본원인 분석에 활용한다.",
+        "Qualification failure 시에는 stress level/time, DUT mode, waveform/log, error code, reset/recovery 상태와 재현조건을 보존하여 root cause analysis가 가능한 evidence를 확보한다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -714,13 +714,13 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "적격성 시험 실패 시 스트레스 수준·시간, DUT 운전모드, 파형·로그, 오류코드, 리셋·복구 상태 및 재현조건을 보존하여 근본원인 분석에 활용한다.",
+      "claim": "Qualification failure 시에는 stress level/time, DUT mode, waveform/log, error code, reset/recovery 상태와 재현조건을 보존하여 root cause analysis가 가능한 evidence를 확보한다.",
       "description": "ieeq_failure_evidence_capture qualification 계약을 평가한다."
     },
     {
       "id": "ieeq_failure_root_cause",
       "anchor_id": "ieeq_failure_root_cause",
-      "statement": "고장분석은 스트레스 발생원, 결합경로 또는 물리적 메커니즘, 영향받은 회로·기능 및 관측 증상을 인과관계로 연결한다. 증상만으로 필터, 차폐 또는 감쇠재를 임의 추가하지 않는다.",
+      "statement": "Failure 분석은 source/stress→coupling or physical mechanism→affected circuit/function→observed symptom의 인과 chain으로 수행하고 증상만 보고 filter, shield, damping 재료를 임의 추가하지 않는다.",
       "importance": "core",
       "keywords": [
         "root cause",
@@ -737,7 +737,7 @@
         "corrective action"
       ],
       "accepted_explanations": [
-        "고장분석은 스트레스 발생원, 결합경로 또는 물리적 메커니즘, 영향받은 회로·기능 및 관측 증상을 인과관계로 연결한다. 증상만으로 필터, 차폐 또는 감쇠재를 임의 추가하지 않는다.",
+        "Failure 분석은 source/stress→coupling or physical mechanism→affected circuit/function→observed symptom의 인과 chain으로 수행하고 증상만 보고 filter, shield, damping 재료를 임의 추가하지 않는다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -745,13 +745,13 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "고장분석은 스트레스 발생원, 결합경로 또는 물리적 메커니즘, 영향받은 회로·기능 및 관측 증상을 인과관계로 연결한다. 증상만으로 필터, 차폐 또는 감쇠재를 임의 추가하지 않는다.",
+      "claim": "Failure 분석은 source/stress→coupling or physical mechanism→affected circuit/function→observed symptom의 인과 chain으로 수행하고 증상만 보고 filter, shield, damping 재료를 임의 추가하지 않는다.",
       "description": "ieeq_failure_root_cause qualification 계약을 평가한다."
     },
     {
       "id": "ieeq_corrective_action_retest",
       "anchor_id": "ieeq_corrective_action_retest",
-      "statement": "시정조치 후 변경 영향범위를 평가하고 실패 시험뿐 아니라 변경의 영향을 받을 수 있는 관련 적격성 시험을 위험도에 따라 재검증하여 종결 증적을 남긴다.",
+      "statement": "Corrective action 후에는 변경 영향 범위를 확인하고 실패 시험의 재시험뿐 아니라 변경으로 영향을 받을 수 있는 관련 qualification을 risk 기반으로 재검증하여 closure evidence를 남긴다.",
       "importance": "core",
       "keywords": [
         "corrective action",
@@ -768,7 +768,7 @@
         "closure evidence"
       ],
       "accepted_explanations": [
-        "시정조치 후 변경 영향범위를 평가하고 실패 시험뿐 아니라 변경의 영향을 받을 수 있는 관련 적격성 시험을 위험도에 따라 재검증하여 종결 증적을 남긴다.",
+        "Corrective action 후에는 변경 영향 범위를 확인하고 실패 시험의 재시험뿐 아니라 변경으로 영향을 받을 수 있는 관련 qualification을 risk 기반으로 재검증하여 closure evidence를 남긴다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -776,7 +776,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "시정조치 후 변경 영향범위를 평가하고 실패 시험뿐 아니라 변경의 영향을 받을 수 있는 관련 적격성 시험을 위험도에 따라 재검증하여 종결 증적을 남긴다.",
+      "claim": "Corrective action 후에는 변경 영향 범위를 확인하고 실패 시험의 재시험뿐 아니라 변경으로 영향을 받을 수 있는 관련 qualification을 risk 기반으로 재검증하여 closure evidence를 남긴다.",
       "description": "ieeq_corrective_action_retest qualification 계약을 평가한다."
     },
     {
@@ -937,7 +937,7 @@
     {
       "id": "ieeq_traceable_report",
       "anchor_id": "ieeq_traceable_report",
-      "statement": "적격성 시험보고서에는 요구사항 ID, DUT 구성과 일련번호 또는 개정번호, 소프트웨어·펌웨어 버전, 시험구성, 장비, 조건, 편차, 원시·요약 결과, 고장·시정조치 및 최종 판정을 추적 가능하게 기록한다.",
+      "statement": "Qualification report는 requirement ID, DUT configuration/serial or revision, software/firmware version, setup, test equipment, conditions, deviations, raw/summary result, failure/corrective action과 final disposition을 추적 가능하게 남긴다.",
       "importance": "core",
       "keywords": [
         "qualification report",
@@ -954,7 +954,7 @@
         "final disposition"
       ],
       "accepted_explanations": [
-        "적격성 시험보고서에는 요구사항 ID, DUT 구성과 일련번호 또는 개정번호, 소프트웨어·펌웨어 버전, 시험구성, 장비, 조건, 편차, 원시·요약 결과, 고장·시정조치 및 최종 판정을 추적 가능하게 기록한다.",
+        "Qualification report는 requirement ID, DUT configuration/serial or revision, software/firmware version, setup, test equipment, conditions, deviations, raw/summary result, failure/corrective action과 final disposition을 추적 가능하게 남긴다.",
         "Requirement→test setup/DUT mode→stress exposure→in-test monitoring→acceptance evidence→failure analysis/corrective action→re-test로 설명한다."
       ],
       "rejected_explanations": [
@@ -962,7 +962,7 @@
       ],
       "grading_notes": "시험 목적, stress mechanism, DUT 상태, 합격기준, evidence와 ownership boundary를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification.md; repository exam-scope criterion IC-2027-W-3-10; instrumentation environmental and EMC qualification engineering fundamentals. Specific standard editions, severity levels, dwell times and test levels are not hard-coded; they must be taken from the applicable product/project/regulatory requirement. Historical frequency is not asserted.",
-      "claim": "적격성 시험보고서에는 요구사항 ID, DUT 구성과 일련번호 또는 개정번호, 소프트웨어·펌웨어 버전, 시험구성, 장비, 조건, 편차, 원시·요약 결과, 고장·시정조치 및 최종 판정을 추적 가능하게 기록한다.",
+      "claim": "Qualification report는 requirement ID, DUT configuration/serial or revision, software/firmware version, setup, test equipment, conditions, deviations, raw/summary result, failure/corrective action과 final disposition을 추적 가능하게 남긴다.",
       "description": "ieeq_traceable_report qualification 계약을 평가한다."
     },
     {
@@ -998,14 +998,14 @@
     }
   ],
   "core_facts": [
-    "계측기 환경 적격성 평가(qualification)는 사용환경과 요구사항을 정의하고 시험항목, 조건, 시험대상(DUT) 상태, 감시항목 및 합격기준을 정하는 데서 시작한다. 시험 전 기준선, 환경 스트레스 노출, 기능감시, 시험 후 검사, 고장분석·시정조치 및 재시험 증적으로 적합성을 입증한다.",
+    "계측기 환경 Qualification은 사용환경과 적용 요구를 정의하고 시험항목·조건·DUT 상태·감시항목·합격기준을 정한 뒤 pre-test baseline→stress exposure→functional monitoring→post-test inspection→failure analysis/corrective action→re-test evidence로 적합성을 입증하는 과정이다.",
     "Qualification 시험조건은 적용 제품규격, 프로젝트 specification, 설치환경과 equipment intended use에서 추적되어야 하며 근거 없이 severity나 duration을 임의 선정하지 않는다.",
     "EMC는 장비가 허용 가능한 전자기 환경에서 과도한 방해를 발생시키지 않으면서 요구 기능을 수행하는 적합성 개념이고, EMI는 기능에 영향을 주는 전자기 간섭 현상을 의미하므로 두 용어를 동일 개념으로 취급하지 않는다.",
     "EMC qualification은 장비가 외부로 발생시키는 disturbance를 제한하는 emission과 외부 disturbance 하에서 기능을 유지하는 immunity를 구분하여 평가한다.",
     "EMC 시험은 적용 요구에 따라 conducted/radiated emission, radiated/conducted RF immunity, ESD, EFT/burst, surge 및 전원·자기장 관련 immunity 같은 시험군에서 필요한 항목을 선택하며 모든 장비에 모든 시험을 동일 level로 적용하지 않는다.",
     "EMC 시험구성은 실제 사용조건을 대표하도록 DUT 전원, I/O, cable type/length, termination, enclosure, grounding/bonding과 auxiliary equipment를 정의하고 setup 변경을 기록한다.",
-    "시험 중 DUT 운전모드는 실제 기능을 대표하고 방해 발생 또는 방해에 대한 취약성이 큰 상태를 포함하도록 선정한다. 유휴상태의 통과만으로 모든 운전모드를 대표하지 않는다.",
-    "스트레스 노출 전에는 기능, 출력 정확도, 통신, 알람·상태, 절연 및 외관 등 필요한 기준선 정보를 기록하여 시험 중·후 변화와 비교한다.",
+    "Qualification 중 DUT operating mode는 실제 기능을 대표하고 disturbance 발생 또는 susceptibility가 큰 상태를 포함하도록 선정하며, idle 상태 한 가지의 통과만으로 모든 운전모드를 대표한다고 보지 않는다.",
+    "Stress 적용 전에는 기능, output accuracy, communication, alarm/status, insulation/visual condition 등 필요한 baseline을 기록하여 시험 중·후 변화와 비교할 기준을 확보한다.",
     "Immunity·온도·습도·진동 시험에서는 단순히 시험 종료 후 전원이 켜지는지만 확인하지 말고 시험 중 요구기능, output deviation, reset, communication loss, alarm과 recovery behavior를 감시한다.",
     "합격기준은 시험 전에 허용 가능한 기능저하, 자동 recovery 여부, 수동 intervention 허용 여부와 시험 후 residual degradation을 정의해야 하며 결과를 본 뒤 기준을 바꾸지 않는다.",
     "온도 적격성 시험은 사용(비포장)과 운송·보관(포장) 조건, 통전 여부 및 발열 시편 여부를 구분해 냉·건열 시험을 선정한다. 온도 변화 자체의 영향은 IEC 60068-2-1/-2의 안정상태 시험과 별도 방법으로 평가한다.",
@@ -1015,17 +1015,17 @@
     "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다.",
     "Vibration 시험의 fixture, mounting torque, orientation, cable restraint와 sensor location은 실제 설치조건을 대표해야 하며 fixture resonance나 과도한 cable support가 DUT 결과를 왜곡하지 않도록 한다.",
     "Vibration 중에는 intermittent contact, connector/terminal looseness, output noise, relay chatter, communication dropout과 structural resonance 징후를 기능감시 대상으로 포함한다.",
-    "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
+    "Vibration 후에는 fastener/connector loosening, crack, fretting, cable/PCB/support damage와 calibration shift를 확인하여 단순 functional pass만으로 기계적 손상을 누락하지 않는다.",
     "Qualification에 사용하는 chamber, field probe, accelerometer, power analyzer와 functional measurement instrument는 필요한 calibration/verification 상태와 measurement range를 확인하여 test evidence의 신뢰성을 확보한다.",
-    "적격성 시험 실패 시 스트레스 수준·시간, DUT 운전모드, 파형·로그, 오류코드, 리셋·복구 상태 및 재현조건을 보존하여 근본원인 분석에 활용한다.",
-    "고장분석은 스트레스 발생원, 결합경로 또는 물리적 메커니즘, 영향받은 회로·기능 및 관측 증상을 인과관계로 연결한다. 증상만으로 필터, 차폐 또는 감쇠재를 임의 추가하지 않는다.",
-    "시정조치 후 변경 영향범위를 평가하고 실패 시험뿐 아니라 변경의 영향을 받을 수 있는 관련 적격성 시험을 위험도에 따라 재검증하여 종결 증적을 남긴다.",
+    "Qualification failure 시에는 stress level/time, DUT mode, waveform/log, error code, reset/recovery 상태와 재현조건을 보존하여 root cause analysis가 가능한 evidence를 확보한다.",
+    "Failure 분석은 source/stress→coupling or physical mechanism→affected circuit/function→observed symptom의 인과 chain으로 수행하고 증상만 보고 filter, shield, damping 재료를 임의 추가하지 않는다.",
+    "Corrective action 후에는 변경 영향 범위를 확인하고 실패 시험의 재시험뿐 아니라 변경으로 영향을 받을 수 있는 관련 qualification을 risk 기반으로 재검증하여 closure evidence를 남긴다.",
     "Qualification은 정의된 laboratory/test 조건에서 적합성을 입증하는 활동이고, 실제 plant의 EMI noise·ground loop 진단은 `instrumentation_power_grounding_shielding_ups_ground_loop_emc` Topic이 소유하므로 두 활동을 동일 절차로 취급하지 않는다.",
     "Cable tray, gland, physical wiring, tubing과 field installation inspection은 `instrumentation_installation_wiring_impulse_tubing_inspection_codes` Topic이 소유하며, 본 Topic은 qualification setup이 승인된 representative installation condition을 재현하는지를 평가한다.",
     "Hardware architecture, component selection, prototype·production verification의 전체 lifecycle은 `control_hardware_lifecycle_panel_architecture_component_selection_production_verification` Topic이 소유하며, 본 Topic은 그중 환경·EMC qualification evidence를 독립 소유한다.",
     "부품 tolerance, drift, aging, internal noise와 power variation의 component-level error chain은 `electronics_error_noise_drift_tolerance_aging_power_mitigation` Topic이 소유하며, 본 Topic은 환경 stress가 장비 기능에 미치는 qualification 결과를 소유한다.",
     "EMC·환경시험의 표준 edition, test level, severity, dwell time, sweep range와 acceptance class는 적용 규정·제품군·프로젝트 specification에서 결정되므로 출처 없이 특정 값을 고정하지 않는다.",
-    "적격성 시험보고서에는 요구사항 ID, DUT 구성과 일련번호 또는 개정번호, 소프트웨어·펌웨어 버전, 시험구성, 장비, 조건, 편차, 원시·요약 결과, 고장·시정조치 및 최종 판정을 추적 가능하게 기록한다.",
+    "Qualification report는 requirement ID, DUT configuration/serial or revision, software/firmware version, setup, test equipment, conditions, deviations, raw/summary result, failure/corrective action과 final disposition을 추적 가능하게 남긴다.",
     "Hardware, PCB, enclosure, cable/connector, firmware 또는 filter/bonding 변경이 qualification 결과에 영향을 줄 수 있으면 변경 영향평가를 통해 requalification 범위를 결정하고 이전 pass를 자동 승계하지 않는다."
   ],
   "fatal_wrong_claims": [

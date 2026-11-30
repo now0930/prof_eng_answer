@@ -6,7 +6,7 @@
     {
       "id": "closed_loop_pole_gain_relationship",
       "anchor_id": "closed_loop_pole_gain_relationship",
-      "statement": "근궤적은 폐루프 특성방정식 1+KG(s)H(s)=0의 근이 이득 K에 따라 이동하는 경로이다.",
+      "statement": "근궤적은 폐루프 특성방정식 1+KG(s)H(s)=0의 근이 이득 K에 따라 이동하는 경로다.",
       "importance": "must",
       "keywords": [
         "폐루프 극점",
@@ -84,7 +84,7 @@
     {
       "id": "real_axis_segment_rule",
       "anchor_id": "real_axis_segment_rule",
-      "statement": "표준 양의 이득 근궤적에서 시험점 오른쪽의 실수 개루프 극점과 영점의 총수가 홀수인 실수축 구간이 근궤적에 속한다.",
+      "statement": "시험점 오른쪽의 실수 개루프 극점과 영점 총수가 홀수인 실수축 구간만 근궤적이다.",
       "importance": "must",
       "keywords": [
         "실수축",
@@ -166,7 +166,7 @@
     {
       "id": "breakaway_break_in_points",
       "anchor_id": "breakaway_break_in_points",
-      "statement": "이탈점과 진입점 후보는 K(s)=−1/[G(s)H(s)]에 대해 dK(s)/ds=0을 풀어 구한 뒤 근궤적 조건에 맞는지 검증한다.",
+      "statement": "이탈점과 진입점 후보는 K(s)=-1/[G(s)H(s)]에서 dK(s)/ds=0으로 구하고 유효성을 검증한다.",
       "importance": "must",
       "keywords": [
         "이탈점",
@@ -192,7 +192,7 @@
     {
       "id": "departure_and_arrival_angles",
       "anchor_id": "departure_and_arrival_angles",
-      "statement": "복소극점의 출발각과 복소영점의 도착각은 대상 극점 또는 영점을 제외한 나머지 극점과 영점의 각도 기여를 이용하여 계산한다.",
+      "statement": "복소극 출발각과 복소영점 도착각은 대상 특이점을 제외한 나머지 극점과 영점의 각도 기여로 계산한다.",
       "importance": "must",
       "keywords": [
         "출발각",
@@ -220,7 +220,7 @@
     {
       "id": "imaginary_axis_crossing",
       "anchor_id": "imaginary_axis_crossing",
-      "statement": "허수축 교차점과 임계 이득은 s=jω를 대입하거나 Routh 경계조건을 적용하여 구하고 안정 경계로 해석한다.",
+      "statement": "허수축 교차점과 임계 이득은 s=jω 대입 또는 Routh 경계조건으로 구하며 안정 경계로 해석한다.",
       "importance": "must",
       "keywords": [
         "허수축",
@@ -248,7 +248,7 @@
     {
       "id": "gain_from_magnitude_condition",
       "anchor_id": "gain_from_magnitude_condition",
-      "statement": "근궤적 위 설계점의 이득은 크기조건 K|G(s)H(s)|=1에서 K=1/|G(s)H(s)|로 계산한다.",
+      "statement": "설계점의 이득은 K|G(s)H(s)|=1에서 K=1/|G(s)H(s)|로 계산한다.",
       "importance": "must",
       "keywords": [
         "크기조건",
@@ -272,7 +272,7 @@
     {
       "id": "angle_condition",
       "anchor_id": "angle_condition",
-      "statement": "표준 음의 피드백에서 양의 이득에 대한 근궤적은 각도조건 ∠G(s)H(s)=(2q+1)180°를 만족한다.",
+      "statement": "표준 음의 피드백의 양의 이득 근궤적은 ∠G(s)H(s)=(2q+1)180°를 만족한다.",
       "importance": "must",
       "keywords": [
         "각도조건",
@@ -296,7 +296,7 @@
     {
       "id": "dominant_pole_design",
       "anchor_id": "dominant_pole_design",
-      "statement": "목표 감쇠비와 정착시간을 이용하여 지배극을 정하고 비지배극의 영향을 확인한 뒤 이득 또는 보상기를 결정한다.",
+      "statement": "목표 감쇠비와 정착시간으로 우세극을 정하고 비우세극의 영향을 확인해 이득 또는 보상기를 결정한다.",
       "importance": "must",
       "keywords": [
         "우세극",
@@ -352,7 +352,7 @@
     {
       "id": "compensator_design_application",
       "anchor_id": "compensator_design_application",
-      "statement": "목표 극점이 기존 근궤적 위에 없으면 진상, 지상, 진상–지상 또는 PID 보상으로 근궤적을 변경하고 현장 적용 제약을 검증한다.",
+      "statement": "목표점이 기존 근궤적 위에 없으면 lead, lag, lead-lag 또는 PID로 근궤적을 변경하고 현장 제약을 검증한다.",
       "importance": "must",
       "keywords": [
         "보상기",
@@ -381,20 +381,20 @@
     }
   ],
   "core_facts": [
-    "근궤적은 폐루프 특성방정식 1+KG(s)H(s)=0의 근이 이득 K에 따라 이동하는 경로이다.",
+    "근궤적은 폐루프 특성방정식 1+KG(s)H(s)=0의 근이 이득 K에 따라 이동하는 경로다.",
     "표준 양의 이득 근궤적은 K가 0에서 무한대로 변할 때 폐루프 극점이 복소평면에 그리는 궤적이다.",
     "n개 가지는 개루프 극점에서 시작하고 m개 유한 개루프 영점과 n-m개 무한대 영점으로 끝난다.",
-    "표준 양의 이득 근궤적에서 시험점 오른쪽의 실수 개루프 극점과 영점의 총수가 홀수인 실수축 구간이 근궤적에 속한다.",
+    "시험점 오른쪽의 실수 개루프 극점과 영점 총수가 홀수인 실수축 구간만 근궤적이다.",
     "점근선 수는 n-m이고 각도는 θ_a=(2q+1)180°/(n-m)이다.",
     "점근선 중심은 σ_a=(Σp_i-Σz_i)/(n-m)로 계산한다.",
-    "이탈점과 진입점 후보는 K(s)=−1/[G(s)H(s)]에 대해 dK(s)/ds=0을 풀어 구한 뒤 근궤적 조건에 맞는지 검증한다.",
-    "복소극점의 출발각과 복소영점의 도착각은 대상 극점 또는 영점을 제외한 나머지 극점과 영점의 각도 기여를 이용하여 계산한다.",
-    "허수축 교차점과 임계 이득은 s=jω를 대입하거나 Routh 경계조건을 적용하여 구하고 안정 경계로 해석한다.",
-    "근궤적 위 설계점의 이득은 크기조건 K|G(s)H(s)|=1에서 K=1/|G(s)H(s)|로 계산한다.",
-    "표준 음의 피드백에서 양의 이득에 대한 근궤적은 각도조건 ∠G(s)H(s)=(2q+1)180°를 만족한다.",
-    "목표 감쇠비와 정착시간을 이용하여 지배극을 정하고 비지배극의 영향을 확인한 뒤 이득 또는 보상기를 결정한다.",
+    "이탈점과 진입점 후보는 K(s)=-1/[G(s)H(s)]에서 dK(s)/ds=0으로 구하고 유효성을 검증한다.",
+    "복소극 출발각과 복소영점 도착각은 대상 특이점을 제외한 나머지 극점과 영점의 각도 기여로 계산한다.",
+    "허수축 교차점과 임계 이득은 s=jω 대입 또는 Routh 경계조건으로 구하며 안정 경계로 해석한다.",
+    "설계점의 이득은 K|G(s)H(s)|=1에서 K=1/|G(s)H(s)|로 계산한다.",
+    "표준 음의 피드백의 양의 이득 근궤적은 ∠G(s)H(s)=(2q+1)180°를 만족한다.",
+    "목표 감쇠비와 정착시간으로 우세극을 정하고 비우세극의 영향을 확인해 이득 또는 보상기를 결정한다.",
     "복소 우세극 s=-ζω_n±jω_n√(1-ζ²)는 감쇠비, 정착시간, 오버슈트와 연결된다.",
-    "목표 극점이 기존 근궤적 위에 없으면 진상, 지상, 진상–지상 또는 PID 보상으로 근궤적을 변경하고 현장 적용 제약을 검증한다."
+    "목표점이 기존 근궤적 위에 없으면 lead, lag, lead-lag 또는 PID로 근궤적을 변경하고 현장 제약을 검증한다."
   ],
   "fatal_wrong_claims": [
     {

@@ -7,7 +7,7 @@
     {
       "id": "liquid_pressure_profile_scope",
       "anchor_id": "liquid_pressure_profile_scope",
-      "statement": "액체 제어밸브의 공동현상, 플래싱 및 초크 유동을 해석하려면 P1, Pvc, P2, Pv 및 Pc의 압력관계를 확인한다.",
+      "statement": "Liquid control valve의 cavitation·flashing·choked-flow 해석은 P1, Pvc, P2, Pv와 Pc의 pressure relation에서 시작한다.",
       "importance": "core",
       "keywords": [
         "liquid pressure profile",
@@ -23,7 +23,7 @@
         "Pc"
       ],
       "accepted_explanations": [
-        "액체 제어밸브의 공동현상, 플래싱 및 초크 유동을 해석하려면 P1, Pvc, P2, Pv 및 Pc의 압력관계를 확인한다.",
+        "Liquid control valve의 cavitation·flashing·choked-flow 해석은 P1, Pvc, P2, Pv와 Pc의 pressure relation에서 시작한다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -31,13 +31,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "액체 제어밸브의 공동현상, 플래싱 및 초크 유동을 해석하려면 P1, Pvc, P2, Pv 및 Pc의 압력관계를 확인한다.",
+      "claim": "Liquid control valve의 cavitation·flashing·choked-flow 해석은 P1, Pvc, P2, Pv와 Pc의 pressure relation에서 시작한다.",
       "description": "liquid_pressure_profile_scope 계약을 평가한다."
     },
     {
       "id": "absolute_pressure_basis_liquid_phase_change",
       "anchor_id": "absolute_pressure_basis_liquid_phase_change",
-      "statement": "P1, P2, Pvc, Pv 및 Pc는 동일한 압력단위의 절대압력으로 나타낸다.",
+      "statement": "P1, P2, Pvc, Pv와 Pc는 absolute pressure와 동일 pressure unit을 사용한다.",
       "importance": "core",
       "keywords": [
         "absolute pressure",
@@ -53,7 +53,7 @@
         "Pv·Pc"
       ],
       "accepted_explanations": [
-        "P1, P2, Pvc, Pv 및 Pc는 동일한 압력단위의 절대압력으로 나타낸다.",
+        "P1, P2, Pvc, Pv와 Pc는 absolute pressure와 동일 pressure unit을 사용한다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -61,13 +61,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "P1, P2, Pvc, Pv 및 Pc는 동일한 압력단위의 절대압력으로 나타낸다.",
+      "claim": "P1, P2, Pvc, Pv와 Pc는 absolute pressure와 동일 pressure unit을 사용한다.",
       "description": "absolute_pressure_basis_liquid_phase_change 계약을 평가한다."
     },
     {
       "id": "vapor_pressure_operating_temperature",
       "anchor_id": "vapor_pressure_operating_temperature",
-      "statement": "Pv는 운전온도에서 액체의 증기압이며 온도가 변하면 다시 확인한다.",
+      "statement": "Pv는 operating temperature에서의 liquid vapor pressure이며 temperature가 변하면 다시 확인한다.",
       "importance": "core",
       "keywords": [
         "vapor pressure Pv",
@@ -83,7 +83,7 @@
         "액체 물성"
       ],
       "accepted_explanations": [
-        "Pv는 운전온도에서 액체의 증기압이며 온도가 변하면 다시 확인한다.",
+        "Pv는 operating temperature에서의 liquid vapor pressure이며 temperature가 변하면 다시 확인한다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -91,13 +91,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "Pv는 운전온도에서 액체의 증기압이며 온도가 변하면 다시 확인한다.",
+      "claim": "Pv는 operating temperature에서의 liquid vapor pressure이며 temperature가 변하면 다시 확인한다.",
       "description": "vapor_pressure_operating_temperature 계약을 평가한다."
     },
     {
       "id": "thermodynamic_critical_pressure_meaning",
       "anchor_id": "thermodynamic_critical_pressure_meaning",
-      "statement": "Pc는 액체의 열역학적 임계압력이며 밸브의 압력회복계수가 아니다.",
+      "statement": "Pc는 liquid의 thermodynamic critical pressure이며 valve pressure-recovery coefficient가 아니다.",
       "importance": "core",
       "keywords": [
         "critical pressure Pc",
@@ -113,7 +113,7 @@
         "Pc"
       ],
       "accepted_explanations": [
-        "Pc는 액체의 열역학적 임계압력이며 밸브의 압력회복계수가 아니다.",
+        "Pc는 liquid의 thermodynamic critical pressure이며 valve pressure-recovery coefficient가 아니다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -121,13 +121,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "Pc는 액체의 열역학적 임계압력이며 밸브의 압력회복계수가 아니다.",
+      "claim": "Pc는 liquid의 thermodynamic critical pressure이며 valve pressure-recovery coefficient가 아니다.",
       "description": "thermodynamic_critical_pressure_meaning 계약을 평가한다."
     },
     {
       "id": "vena_contracta_minimum_pressure",
       "anchor_id": "vena_contracta_minimum_pressure",
-      "statement": "밸브의 제한부를 통과하는 액체의 국부 최저압력은 베나 콘트랙타 부근의 압력 Pvc로 나타낸다.",
+      "statement": "Valve restriction을 통과한 liquid의 minimum local pressure는 vena contracta 부근의 Pvc로 표현한다.",
       "importance": "core",
       "keywords": [
         "vena contracta",
@@ -143,7 +143,7 @@
         "Pvc"
       ],
       "accepted_explanations": [
-        "밸브의 제한부를 통과하는 액체의 국부 최저압력은 베나 콘트랙타 부근의 압력 Pvc로 나타낸다.",
+        "Valve restriction을 통과한 liquid의 minimum local pressure는 vena contracta 부근의 Pvc로 표현한다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -151,13 +151,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "밸브의 제한부를 통과하는 액체의 국부 최저압력은 베나 콘트랙타 부근의 압력 Pvc로 나타낸다.",
+      "claim": "Valve restriction을 통과한 liquid의 minimum local pressure는 vena contracta 부근의 Pvc로 표현한다.",
       "description": "vena_contracta_minimum_pressure 계약을 평가한다."
     },
     {
       "id": "vapor_formation_condition",
       "anchor_id": "vapor_formation_condition",
-      "statement": "Pvc가 Pv보다 낮으면 국부적으로 증기가 발생할 수 있다.",
+      "statement": "Pvc가 Pv보다 낮으면 local vapor formation이 시작될 수 있다.",
       "importance": "core",
       "keywords": [
         "Pvc below Pv",
@@ -173,7 +173,7 @@
         "국부압력"
       ],
       "accepted_explanations": [
-        "Pvc가 Pv보다 낮으면 국부적으로 증기가 발생할 수 있다.",
+        "Pvc가 Pv보다 낮으면 local vapor formation이 시작될 수 있다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -181,13 +181,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "Pvc가 Pv보다 낮으면 국부적으로 증기가 발생할 수 있다.",
+      "claim": "Pvc가 Pv보다 낮으면 local vapor formation이 시작될 수 있다.",
       "description": "vapor_formation_condition 계약을 평가한다."
     },
     {
       "id": "downstream_pressure_recovery",
       "anchor_id": "downstream_pressure_recovery",
-      "statement": "베나 콘트랙타 이후에는 운동에너지의 일부가 정압으로 회복되어 압력이 P2까지 상승한다.",
+      "statement": "Vena contracta 이후 일부 kinetic energy가 static pressure로 회복되어 pressure가 P2까지 상승한다.",
       "importance": "core",
       "keywords": [
         "downstream pressure recovery",
@@ -203,7 +203,7 @@
         "Pvc→P2"
       ],
       "accepted_explanations": [
-        "베나 콘트랙타 이후에는 운동에너지의 일부가 정압으로 회복되어 압력이 P2까지 상승한다.",
+        "Vena contracta 이후 일부 kinetic energy가 static pressure로 회복되어 pressure가 P2까지 상승한다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -211,13 +211,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "베나 콘트랙타 이후에는 운동에너지의 일부가 정압으로 회복되어 압력이 P2까지 상승한다.",
+      "claim": "Vena contracta 이후 일부 kinetic energy가 static pressure로 회복되어 pressure가 P2까지 상승한다.",
       "description": "downstream_pressure_recovery 계약을 평가한다."
     },
     {
       "id": "pressure_recovery_factor_fl_meaning",
       "anchor_id": "pressure_recovery_factor_fl_meaning",
-      "statement": "FL은 밸브 단독의 압력회복 특성을 나타내는 제조사 계수이다.",
+      "statement": "FL은 bare valve의 pressure-recovery 특성을 나타내는 manufacturer coefficient이다.",
       "importance": "core",
       "keywords": [
         "pressure recovery factor FL",
@@ -233,7 +233,7 @@
         "제조사 계수"
       ],
       "accepted_explanations": [
-        "FL은 밸브 단독의 압력회복 특성을 나타내는 제조사 계수이다.",
+        "FL은 bare valve의 pressure-recovery 특성을 나타내는 manufacturer coefficient이다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -241,13 +241,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "FL은 밸브 단독의 압력회복 특성을 나타내는 제조사 계수이다.",
+      "claim": "FL은 bare valve의 pressure-recovery 특성을 나타내는 manufacturer coefficient이다.",
       "description": "pressure_recovery_factor_fl_meaning 계약을 평가한다."
     },
     {
       "id": "fl_direction_and_cavitation_susceptibility",
       "anchor_id": "fl_direction_and_cavitation_susceptibility",
-      "statement": "낮은 FL은 큰 압력회복 및 낮은 Pvc를 의미할 수 있으므로 공동현상 발생 가능성을 증가시킬 수 있다.",
+      "statement": "낮은 FL은 큰 pressure recovery와 더 낮은 Pvc를 의미할 수 있으므로 cavitation susceptibility를 높일 수 있다.",
       "importance": "core",
       "keywords": [
         "low FL",
@@ -263,7 +263,7 @@
         "캐비테이션 민감도"
       ],
       "accepted_explanations": [
-        "낮은 FL은 큰 압력회복 및 낮은 Pvc를 의미할 수 있으므로 공동현상 발생 가능성을 증가시킬 수 있다.",
+        "낮은 FL은 큰 pressure recovery와 더 낮은 Pvc를 의미할 수 있으므로 cavitation susceptibility를 높일 수 있다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -271,13 +271,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "낮은 FL은 큰 압력회복 및 낮은 Pvc를 의미할 수 있으므로 공동현상 발생 가능성을 증가시킬 수 있다.",
+      "claim": "낮은 FL은 큰 pressure recovery와 더 낮은 Pvc를 의미할 수 있으므로 cavitation susceptibility를 높일 수 있다.",
       "description": "fl_direction_and_cavitation_susceptibility 계약을 평가한다."
     },
     {
       "id": "fl_style_trim_travel_dependency",
       "anchor_id": "fl_style_trim_travel_dependency",
-      "statement": "FL은 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "statement": "FL은 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
       "importance": "core",
       "keywords": [
         "FL dependency",
@@ -293,7 +293,7 @@
         "개도 의존성"
       ],
       "accepted_explanations": [
-        "FL은 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+        "FL은 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -301,13 +301,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "FL은 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "claim": "FL은 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
       "description": "fl_style_trim_travel_dependency 계약을 평가한다."
     },
     {
       "id": "critical_pressure_ratio_factor_ff",
       "anchor_id": "critical_pressure_ratio_factor_ff",
-      "statement": "일반적인 관계에서 FF는 Pv/Pc의 함수이며 열역학적 임계압력의 영향을 보정한다.",
+      "statement": "Common relation의 FF는 Pv/Pc 함수이며 thermodynamic critical-pressure effect를 보정한다.",
       "importance": "core",
       "keywords": [
         "liquid critical pressure ratio factor FF",
@@ -323,7 +323,7 @@
         "액체 계수"
       ],
       "accepted_explanations": [
-        "일반적인 관계에서 FF는 Pv/Pc의 함수이며 열역학적 임계압력의 영향을 보정한다.",
+        "Common relation의 FF는 Pv/Pc 함수이며 thermodynamic critical-pressure effect를 보정한다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -331,13 +331,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "일반적인 관계에서 FF는 Pv/Pc의 함수이며 열역학적 임계압력의 영향을 보정한다.",
+      "claim": "Common relation의 FF는 Pv/Pc 함수이며 thermodynamic critical-pressure effect를 보정한다.",
       "description": "critical_pressure_ratio_factor_ff 계약을 평가한다."
     },
     {
       "id": "bare_valve_liquid_choked_limit",
       "anchor_id": "bare_valve_liquid_choked_limit",
-      "statement": "일반적인 밸브 단독의 액체 초크 한계 차압은 FL²(P1−FF·Pv)의 형태로 나타낸다.",
+      "statement": "Common bare-valve liquid choked pressure-drop limit는 FL²(P1-FF·Pv) 구조를 갖는다.",
       "importance": "core",
       "keywords": [
         "bare valve choked limit",
@@ -353,7 +353,7 @@
         "bare valve"
       ],
       "accepted_explanations": [
-        "일반적인 밸브 단독의 액체 초크 한계 차압은 FL²(P1−FF·Pv)의 형태로 나타낸다.",
+        "Common bare-valve liquid choked pressure-drop limit는 FL²(P1-FF·Pv) 구조를 갖는다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -361,13 +361,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "일반적인 밸브 단독의 액체 초크 한계 차압은 FL²(P1−FF·Pv)의 형태로 나타낸다.",
+      "claim": "Common bare-valve liquid choked pressure-drop limit는 FL²(P1-FF·Pv) 구조를 갖는다.",
       "description": "bare_valve_liquid_choked_limit 계약을 평가한다."
     },
     {
       "id": "piping_geometry_factor_fp_liquid",
       "anchor_id": "piping_geometry_factor_fp_liquid",
-      "statement": "액체 밸브 용량 산정의 FP는 밸브에 직접 연결된 축소관, 확대관 및 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
+      "statement": "Liquid sizing의 FP는 directly attached reducer·expander와 fitting이 assembly capacity에 미치는 영향을 보정한다.",
       "importance": "core",
       "keywords": [
         "piping geometry factor FP",
@@ -383,7 +383,7 @@
         "피팅 보정"
       ],
       "accepted_explanations": [
-        "액체 밸브 용량 산정의 FP는 밸브에 직접 연결된 축소관, 확대관 및 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
+        "Liquid sizing의 FP는 directly attached reducer·expander와 fitting이 assembly capacity에 미치는 영향을 보정한다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -391,13 +391,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "액체 밸브 용량 산정의 FP는 밸브에 직접 연결된 축소관, 확대관 및 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
+      "claim": "Liquid sizing의 FP는 directly attached reducer·expander와 fitting이 assembly capacity에 미치는 영향을 보정한다.",
       "description": "piping_geometry_factor_fp_liquid 계약을 평가한다."
     },
     {
       "id": "combined_recovery_factor_flp",
       "anchor_id": "combined_recovery_factor_flp",
-      "statement": "FLP는 밸브와 직접 연결된 배관부속을 포함한 조립체의 압력회복 특성을 나타낸다.",
+      "statement": "FLP는 valve와 directly attached fittings의 combined pressure-recovery 특성을 나타낸다.",
       "importance": "core",
       "keywords": [
         "combined recovery factor FLP",
@@ -413,7 +413,7 @@
         "액체"
       ],
       "accepted_explanations": [
-        "FLP는 밸브와 직접 연결된 배관부속을 포함한 조립체의 압력회복 특성을 나타낸다.",
+        "FLP는 valve와 directly attached fittings의 combined pressure-recovery 특성을 나타낸다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -421,13 +421,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "FLP는 밸브와 직접 연결된 배관부속을 포함한 조립체의 압력회복 특성을 나타낸다.",
+      "claim": "FLP는 valve와 directly attached fittings의 combined pressure-recovery 특성을 나타낸다.",
       "description": "combined_recovery_factor_flp 계약을 평가한다."
     },
     {
       "id": "fitting_adjusted_liquid_choked_limit",
       "anchor_id": "fitting_adjusted_liquid_choked_limit",
-      "statement": "일반적인 배관부속 포함 액체 초크 한계 차압은 (FLP/FP)²(P1−FF·Pv)의 형태로 나타낸다.",
+      "statement": "Common fitting-adjusted liquid choked limit는 (FLP/FP)²(P1-FF·Pv) 구조를 갖는다.",
       "importance": "core",
       "keywords": [
         "fitting adjusted choked limit",
@@ -443,7 +443,7 @@
         "assembly"
       ],
       "accepted_explanations": [
-        "일반적인 배관부속 포함 액체 초크 한계 차압은 (FLP/FP)²(P1−FF·Pv)의 형태로 나타낸다.",
+        "Common fitting-adjusted liquid choked limit는 (FLP/FP)²(P1-FF·Pv) 구조를 갖는다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -451,13 +451,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "일반적인 배관부속 포함 액체 초크 한계 차압은 (FLP/FP)²(P1−FF·Pv)의 형태로 나타낸다.",
+      "claim": "Common fitting-adjusted liquid choked limit는 (FLP/FP)²(P1-FF·Pv) 구조를 갖는다.",
       "description": "fitting_adjusted_liquid_choked_limit 계약을 평가한다."
     },
     {
       "id": "effective_liquid_sizing_pressure_drop",
       "anchor_id": "effective_liquid_sizing_pressure_drop",
-      "statement": "액체 용량 산정에 사용하는 유효 차압 ΔPsizing은 실제 차압과 액체 초크 한계 차압 중 작은 값이다.",
+      "statement": "Liquid sizing의 ΔPsizing은 actual pressure drop과 liquid choked limit 중 작은 값이다.",
       "importance": "core",
       "keywords": [
         "effective sizing pressure drop",
@@ -473,7 +473,7 @@
         "초크한계"
       ],
       "accepted_explanations": [
-        "액체 용량 산정에 사용하는 유효 차압 ΔPsizing은 실제 차압과 액체 초크 한계 차압 중 작은 값이다.",
+        "Liquid sizing의 ΔPsizing은 actual pressure drop과 liquid choked limit 중 작은 값이다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -481,7 +481,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "액체 용량 산정에 사용하는 유효 차압 ΔPsizing은 실제 차압과 액체 초크 한계 차압 중 작은 값이다.",
+      "claim": "Liquid sizing의 ΔPsizing은 actual pressure drop과 liquid choked limit 중 작은 값이다.",
       "description": "effective_liquid_sizing_pressure_drop 계약을 평가한다."
     },
     {
@@ -517,7 +517,7 @@
     {
       "id": "liquid_choked_flow_not_zero",
       "anchor_id": "liquid_choked_flow_not_zero",
-      "statement": "액체 초크 유동은 유량이 정지하거나 0이 되는 상태가 아니다.",
+      "statement": "Liquid choked flow는 유량이 정지하거나 0이 되는 상태가 아니다.",
       "importance": "core",
       "keywords": [
         "choked flow not zero",
@@ -533,7 +533,7 @@
         "capacity"
       ],
       "accepted_explanations": [
-        "액체 초크 유동은 유량이 정지하거나 0이 되는 상태가 아니다.",
+        "Liquid choked flow는 유량이 정지하거나 0이 되는 상태가 아니다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -541,7 +541,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "액체 초크 유동은 유량이 정지하거나 0이 되는 상태가 아니다.",
+      "claim": "Liquid choked flow는 유량이 정지하거나 0이 되는 상태가 아니다.",
       "description": "liquid_choked_flow_not_zero 계약을 평가한다."
     },
     {
@@ -577,7 +577,7 @@
     {
       "id": "flashing_classification",
       "anchor_id": "flashing_classification",
-      "statement": "Pvc<Pv이고 P2<Pv이면 증기가 하류까지 지속되는 플래싱(flashing)이다. P2=Pv는 포화 경계이며 이 등식만으로 지속 플래싱을 단정하지 않는다.",
+      "statement": "Pvc<Pv이고 P2<Pv이면 vapor가 downstream까지 지속되는 flashing이다. P2=Pv는 포화 경계이며 그 등식만으로 지속 flashing을 단정하지 않는다.",
       "importance": "core",
       "keywords": [
         "flashing classification",
@@ -593,7 +593,7 @@
         "2상 유동"
       ],
       "accepted_explanations": [
-        "Pvc<Pv이고 P2<Pv이면 증기가 하류까지 지속되는 플래싱(flashing)이다. P2=Pv는 포화 경계이며 이 등식만으로 지속 플래싱을 단정하지 않는다.",
+        "Pvc<Pv이고 P2<Pv이면 vapor가 downstream까지 지속되는 flashing이다. P2=Pv는 포화 경계이며 그 등식만으로 지속 flashing을 단정하지 않는다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -601,7 +601,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "Pvc<Pv이고 P2<Pv이면 증기가 하류까지 지속되는 플래싱(flashing)이다. P2=Pv는 포화 경계이며 이 등식만으로 지속 플래싱을 단정하지 않는다.",
+      "claim": "Pvc<Pv이고 P2<Pv이면 vapor가 downstream까지 지속되는 flashing이다. P2=Pv는 포화 경계이며 그 등식만으로 지속 flashing을 단정하지 않는다.",
       "description": "flashing_classification 계약을 평가한다."
     },
     {
@@ -637,7 +637,7 @@
     {
       "id": "cavitation_flashing_difference",
       "anchor_id": "cavitation_flashing_difference",
-      "statement": "공동현상은 압력회복에 따른 기포 붕괴가, 플래싱은 하류에서 지속되는 증기 유동이 핵심이다.",
+      "statement": "Cavitation은 pressure recovery에 의한 bubble collapse가 핵심이고 flashing은 persistent downstream vapor flow가 핵심이다.",
       "importance": "core",
       "keywords": [
         "cavitation flashing difference",
@@ -653,7 +653,7 @@
         "하류 상"
       ],
       "accepted_explanations": [
-        "공동현상은 압력회복에 따른 기포 붕괴가, 플래싱은 하류에서 지속되는 증기 유동이 핵심이다.",
+        "Cavitation은 pressure recovery에 의한 bubble collapse가 핵심이고 flashing은 persistent downstream vapor flow가 핵심이다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -661,13 +661,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "공동현상은 압력회복에 따른 기포 붕괴가, 플래싱은 하류에서 지속되는 증기 유동이 핵심이다.",
+      "claim": "Cavitation은 pressure recovery에 의한 bubble collapse가 핵심이고 flashing은 persistent downstream vapor flow가 핵심이다.",
       "description": "cavitation_flashing_difference 계약을 평가한다."
     },
     {
       "id": "cavitation_inception_development_damage_levels",
       "anchor_id": "cavitation_inception_development_damage_levels",
-      "statement": "초기, 발달 및 손상성 공동현상은 운전조건과 제조사의 평가 기준에 따라 구분하며 하나의 보편적인 임계값으로 고정하지 않는다.",
+      "statement": "Incipient, developed와 damaging cavitation은 service와 vendor 기준에 따라 조건부로 구분하며 하나의 universal threshold로 고정하지 않는다.",
       "importance": "important",
       "keywords": [
         "incipient cavitation",
@@ -683,7 +683,7 @@
         "조건부 기준"
       ],
       "accepted_explanations": [
-        "초기, 발달 및 손상성 공동현상은 운전조건과 제조사의 평가 기준에 따라 구분하며 하나의 보편적인 임계값으로 고정하지 않는다.",
+        "Incipient, developed와 damaging cavitation은 service와 vendor 기준에 따라 조건부로 구분하며 하나의 universal threshold로 고정하지 않는다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -691,7 +691,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "초기, 발달 및 손상성 공동현상은 운전조건과 제조사의 평가 기준에 따라 구분하며 하나의 보편적인 임계값으로 고정하지 않는다.",
+      "claim": "Incipient, developed와 damaging cavitation은 service와 vendor 기준에 따라 조건부로 구분하며 하나의 universal threshold로 고정하지 않는다.",
       "description": "cavitation_inception_development_damage_levels 계약을 평가한다."
     },
     {
@@ -757,7 +757,7 @@
     {
       "id": "choked_vapor_damage_axes_separated",
       "anchor_id": "choked_vapor_damage_axes_separated",
-      "statement": "초크 유동 여부, 증기 발생 여부 및 물리적 손상 정도는 서로 다른 판단 기준이다.",
+      "statement": "Choked 여부, vapor formation 여부와 physical damage severity는 서로 다른 판정축이다.",
       "importance": "core",
       "keywords": [
         "axis separation",
@@ -773,7 +773,7 @@
         "손상도"
       ],
       "accepted_explanations": [
-        "초크 유동 여부, 증기 발생 여부 및 물리적 손상 정도는 서로 다른 판단 기준이다.",
+        "Choked 여부, vapor formation 여부와 physical damage severity는 서로 다른 판정축이다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -781,13 +781,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "초크 유동 여부, 증기 발생 여부 및 물리적 손상 정도는 서로 다른 판단 기준이다.",
+      "claim": "Choked 여부, vapor formation 여부와 physical damage severity는 서로 다른 판정축이다.",
       "description": "choked_vapor_damage_axes_separated 계약을 평가한다."
     },
     {
       "id": "liquid_phase_change_operating_cases",
       "anchor_id": "liquid_phase_change_operating_cases",
-      "statement": "액체 제어밸브의 상변화 검토는 설계에서 정의한 최소·정상·최대 및 기타 운전조건별 유량, 압력 및 온도를 적용한다. 기동·정지 조건은 해당 운전이 설계범위에 포함되고 상변화 또는 용량 산정에 영향을 줄 때 평가하며 모든 변수 조합을 근거 없이 의무화하지 않는다.",
+      "statement": "액상 제어밸브의 phase-change 검토는 설계에 정의된 minimum·normal·maximum 및 기타 운전조건별 flow·pressure·temperature를 사용한다. Startup·shutdown case는 해당 운전이 설계범위에 포함되고 상변화 또는 밸브 sizing에 영향을 줄 때 포함하며, 근거 없이 모든 변수 조합을 의무화하지 않는다.",
       "importance": "core",
       "keywords": [
         "minimum normal maximum",
@@ -811,13 +811,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "액체 제어밸브의 상변화 검토는 설계에서 정의한 최소·정상·최대 및 기타 운전조건별 유량, 압력 및 온도를 적용한다. 기동·정지 조건은 해당 운전이 설계범위에 포함되고 상변화 또는 용량 산정에 영향을 줄 때 평가하며 모든 변수 조합을 근거 없이 의무화하지 않는다.",
+      "claim": "액상 제어밸브의 phase-change 검토는 설계에 정의된 minimum·normal·maximum 및 기타 운전조건별 flow·pressure·temperature를 사용한다. Startup·shutdown case는 해당 운전이 설계범위에 포함되고 상변화 또는 밸브 sizing에 영향을 줄 때 포함하며, 근거 없이 모든 변수 조합을 의무화하지 않는다.",
       "description": "liquid_phase_change_operating_cases 계약을 평가한다."
     },
     {
       "id": "increase_downstream_pressure_prevention",
       "anchor_id": "increase_downstream_pressure_prevention",
-      "statement": "공정에서 허용되는 경우 하류압력을 충분히 높여 축류부의 최소압력이 해당 온도의 증기압 아래로 떨어지지 않도록 하면 밸브의 캐비테이션을 방지할 수 있다. 배압장치에는 캐비테이션이 옮겨갈 수 있고 운전조건이나 장치 마모로 효과가 달라지므로 밸브와 장치를 함께 검토한다.",
+      "statement": "Process에서 가능한 경우 downstream pressure를 높이면 bubble collapse risk를 줄이거나 vapor formation margin을 개선할 수 있다.",
       "importance": "important",
       "keywords": [
         "increase downstream pressure",
@@ -833,7 +833,7 @@
         "증기화 여유"
       ],
       "accepted_explanations": [
-        "공정에서 허용되는 경우 하류압력을 충분히 높여 축류부의 최소압력이 해당 온도의 증기압 아래로 떨어지지 않도록 하면 밸브의 캐비테이션을 방지할 수 있다. 배압장치에는 캐비테이션이 옮겨갈 수 있고 운전조건이나 장치 마모로 효과가 달라지므로 밸브와 장치를 함께 검토한다.",
+        "Process에서 가능한 경우 downstream pressure를 높이면 bubble collapse risk를 줄이거나 vapor formation margin을 개선할 수 있다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -841,7 +841,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "공정에서 허용되는 경우 하류압력을 충분히 높여 축류부의 최소압력이 해당 온도의 증기압 아래로 떨어지지 않도록 하면 밸브의 캐비테이션을 방지할 수 있다. 배압장치에는 캐비테이션이 옮겨갈 수 있고 운전조건이나 장치 마모로 효과가 달라지므로 밸브와 장치를 함께 검토한다.",
+      "claim": "Process에서 가능한 경우 downstream pressure를 높이면 bubble collapse risk를 줄이거나 vapor formation margin을 개선할 수 있다.",
       "description": "increase_downstream_pressure_prevention 계약을 평가한다."
     },
     {
@@ -877,7 +877,7 @@
     {
       "id": "reduce_total_pressure_drop_prevention",
       "anchor_id": "reduce_total_pressure_drop_prevention",
-      "statement": "밸브 전후의 전체 차압을 줄이면 베나 콘트랙타의 압력 저하와 액체 초크 유동의 가능성을 줄일 수 있다.",
+      "statement": "Valve across total pressure drop을 줄이면 vena-contracta pressure 저하와 liquid choked 가능성을 줄일 수 있다.",
       "importance": "important",
       "keywords": [
         "reduce total pressure drop",
@@ -893,7 +893,7 @@
         "공정 변경"
       ],
       "accepted_explanations": [
-        "밸브 전후의 전체 차압을 줄이면 베나 콘트랙타의 압력 저하와 액체 초크 유동의 가능성을 줄일 수 있다.",
+        "Valve across total pressure drop을 줄이면 vena-contracta pressure 저하와 liquid choked 가능성을 줄일 수 있다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -901,13 +901,13 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "밸브 전후의 전체 차압을 줄이면 베나 콘트랙타의 압력 저하와 액체 초크 유동의 가능성을 줄일 수 있다.",
+      "claim": "Valve across total pressure drop을 줄이면 vena-contracta pressure 저하와 liquid choked 가능성을 줄일 수 있다.",
       "description": "reduce_total_pressure_drop_prevention 계약을 평가한다."
     },
     {
       "id": "pressure_drop_staging_prevention",
       "anchor_id": "pressure_drop_staging_prevention",
-      "statement": "직렬 제한부 또는 다단 트림으로 차압을 분할하면 각 단계의 국부압력이 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
+      "statement": "Series restriction 또는 multi-stage trim으로 pressure drop을 분할하면 각 stage의 local pressure가 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
       "importance": "core",
       "keywords": [
         "pressure drop staging",
@@ -923,7 +923,7 @@
         "국부압력"
       ],
       "accepted_explanations": [
-        "직렬 제한부 또는 다단 트림으로 차압을 분할하면 각 단계의 국부압력이 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
+        "Series restriction 또는 multi-stage trim으로 pressure drop을 분할하면 각 stage의 local pressure가 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -931,7 +931,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "직렬 제한부 또는 다단 트림으로 차압을 분할하면 각 단계의 국부압력이 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
+      "claim": "Series restriction 또는 multi-stage trim으로 pressure drop을 분할하면 각 stage의 local pressure가 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
       "description": "pressure_drop_staging_prevention 계약을 평가한다."
     },
     {
@@ -997,7 +997,7 @@
     {
       "id": "anti_cavitation_trim_not_flashing_cure",
       "anchor_id": "anti_cavitation_trim_not_flashing_cure",
-      "statement": "공동현상 방지 트림은 차압을 분할하여 공동현상을 억제한다. 이미 하류에 지속되는 플래싱 증기를 재응축하는 장치는 아니다.",
+      "statement": "Anti-cavitation trim은 pressure drop을 분할해 cavitation을 억제하지만 이미 지속되는 flashing vapor를 재응축하는 장치가 아니다.",
       "importance": "core",
       "keywords": [
         "anti cavitation trim",
@@ -1013,7 +1013,7 @@
         "다단 감압"
       ],
       "accepted_explanations": [
-        "공동현상 방지 트림은 차압을 분할하여 공동현상을 억제한다. 이미 하류에 지속되는 플래싱 증기를 재응축하는 장치는 아니다.",
+        "Anti-cavitation trim은 pressure drop을 분할해 cavitation을 억제하지만 이미 지속되는 flashing vapor를 재응축하는 장치가 아니다.",
         "Pressure profile, absolute pressure basis, 적용조건과 인접 Topic 경계를 함께 설명한다."
       ],
       "rejected_explanations": [
@@ -1021,7 +1021,7 @@
       ],
       "grading_notes": "P1→Pvc→P2→Pv·Pc→FF→FL·FP·FLP→liquid choked limit→cavitation·flashing classification→damage→prevention의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_cavitation_flashing_choked_flow_damage_prevention.md; Control Valve Handbook liquid sizing and cavitation/flashing sections; Control Valve Primer cavitation and flashing sections; gemini_script/20260804_topic08_cavitation_flashing_requirements.md.",
-      "claim": "공동현상 방지 트림은 차압을 분할하여 공동현상을 억제한다. 이미 하류에 지속되는 플래싱 증기를 재응축하는 장치는 아니다.",
+      "claim": "Anti-cavitation trim은 pressure drop을 분할해 cavitation을 억제하지만 이미 지속되는 flashing vapor를 재응축하는 장치가 아니다.",
       "description": "anti_cavitation_trim_not_flashing_cure 계약을 평가한다."
     },
     {
@@ -1401,40 +1401,40 @@
   ],
   "topic_label": "액체 캐비테이션·플래싱·초크 유동",
   "core_facts": [
-    "액체 제어밸브의 공동현상, 플래싱 및 초크 유동을 해석하려면 P1, Pvc, P2, Pv 및 Pc의 압력관계를 확인한다.",
-    "P1, P2, Pvc, Pv 및 Pc는 동일한 압력단위의 절대압력으로 나타낸다.",
-    "Pv는 운전온도에서 액체의 증기압이며 온도가 변하면 다시 확인한다.",
-    "Pc는 액체의 열역학적 임계압력이며 밸브의 압력회복계수가 아니다.",
-    "밸브의 제한부를 통과하는 액체의 국부 최저압력은 베나 콘트랙타 부근의 압력 Pvc로 나타낸다.",
-    "Pvc가 Pv보다 낮으면 국부적으로 증기가 발생할 수 있다.",
-    "베나 콘트랙타 이후에는 운동에너지의 일부가 정압으로 회복되어 압력이 P2까지 상승한다.",
-    "FL은 밸브 단독의 압력회복 특성을 나타내는 제조사 계수이다.",
-    "낮은 FL은 큰 압력회복 및 낮은 Pvc를 의미할 수 있으므로 공동현상 발생 가능성을 증가시킬 수 있다.",
-    "FL은 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
-    "일반적인 관계에서 FF는 Pv/Pc의 함수이며 열역학적 임계압력의 영향을 보정한다.",
-    "일반적인 밸브 단독의 액체 초크 한계 차압은 FL²(P1−FF·Pv)의 형태로 나타낸다.",
-    "액체 밸브 용량 산정의 FP는 밸브에 직접 연결된 축소관, 확대관 및 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
-    "FLP는 밸브와 직접 연결된 배관부속을 포함한 조립체의 압력회복 특성을 나타낸다.",
-    "일반적인 배관부속 포함 액체 초크 한계 차압은 (FLP/FP)²(P1−FF·Pv)의 형태로 나타낸다.",
-    "액체 용량 산정에 사용하는 유효 차압 ΔPsizing은 실제 차압과 액체 초크 한계 차압 중 작은 값이다.",
+    "Liquid control valve의 cavitation·flashing·choked-flow 해석은 P1, Pvc, P2, Pv와 Pc의 pressure relation에서 시작한다.",
+    "P1, P2, Pvc, Pv와 Pc는 absolute pressure와 동일 pressure unit을 사용한다.",
+    "Pv는 operating temperature에서의 liquid vapor pressure이며 temperature가 변하면 다시 확인한다.",
+    "Pc는 liquid의 thermodynamic critical pressure이며 valve pressure-recovery coefficient가 아니다.",
+    "Valve restriction을 통과한 liquid의 minimum local pressure는 vena contracta 부근의 Pvc로 표현한다.",
+    "Pvc가 Pv보다 낮으면 local vapor formation이 시작될 수 있다.",
+    "Vena contracta 이후 일부 kinetic energy가 static pressure로 회복되어 pressure가 P2까지 상승한다.",
+    "FL은 bare valve의 pressure-recovery 특성을 나타내는 manufacturer coefficient이다.",
+    "낮은 FL은 큰 pressure recovery와 더 낮은 Pvc를 의미할 수 있으므로 cavitation susceptibility를 높일 수 있다.",
+    "FL은 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
+    "Common relation의 FF는 Pv/Pc 함수이며 thermodynamic critical-pressure effect를 보정한다.",
+    "Common bare-valve liquid choked pressure-drop limit는 FL²(P1-FF·Pv) 구조를 갖는다.",
+    "Liquid sizing의 FP는 directly attached reducer·expander와 fitting이 assembly capacity에 미치는 영향을 보정한다.",
+    "FLP는 valve와 directly attached fittings의 combined pressure-recovery 특성을 나타낸다.",
+    "Common fitting-adjusted liquid choked limit는 (FLP/FP)²(P1-FF·Pv) 구조를 갖는다.",
+    "Liquid sizing의 ΔPsizing은 actual pressure drop과 liquid choked limit 중 작은 값이다.",
     "Liquid choked flow는 downstream pressure 감소에 대한 flow 증가가 제한되는 capacity limit이다.",
-    "액체 초크 유동은 유량이 정지하거나 0이 되는 상태가 아니다.",
+    "Liquid choked flow는 유량이 정지하거나 0이 되는 상태가 아니다.",
     "Pvc<Pv이고 P2>Pv이면 vapor bubble이 형성된 뒤 downstream pressure recovery로 collapse하는 cavitation이다.",
-    "Pvc<Pv이고 P2<Pv이면 증기가 하류까지 지속되는 플래싱(flashing)이다. P2=Pv는 포화 경계이며 이 등식만으로 지속 플래싱을 단정하지 않는다.",
+    "Pvc<Pv이고 P2<Pv이면 vapor가 downstream까지 지속되는 flashing이다. P2=Pv는 포화 경계이며 그 등식만으로 지속 flashing을 단정하지 않는다.",
     "Cavitation과 flashing은 모두 Pvc<Pv에서 local vapor formation이 시작된다는 공통점이 있다.",
-    "공동현상은 압력회복에 따른 기포 붕괴가, 플래싱은 하류에서 지속되는 증기 유동이 핵심이다.",
-    "초기, 발달 및 손상성 공동현상은 운전조건과 제조사의 평가 기준에 따라 구분하며 하나의 보편적인 임계값으로 고정하지 않는다.",
+    "Cavitation은 pressure recovery에 의한 bubble collapse가 핵심이고 flashing은 persistent downstream vapor flow가 핵심이다.",
+    "Incipient, developed와 damaging cavitation은 service와 vendor 기준에 따라 조건부로 구분하며 하나의 universal threshold로 고정하지 않는다.",
     "Cavitation bubble collapse는 local microjet와 shock pressure를 만들어 pitting, vibration, erosion과 trim·body damage를 유발할 수 있다.",
     "Flashing은 persistent two-phase high-velocity jet와 liquid-droplet impact에 의해 downstream erosion을 유발할 수 있다.",
-    "초크 유동 여부, 증기 발생 여부 및 물리적 손상 정도는 서로 다른 판단 기준이다.",
+    "Choked 여부, vapor formation 여부와 physical damage severity는 서로 다른 판정축이다.",
     "Minimum·normal·maximum 및 startup·shutdown의 pressure와 temperature case를 각각 검토한다.",
-    "공정에서 허용되는 경우 하류압력을 충분히 높여 축류부의 최소압력이 해당 온도의 증기압 아래로 떨어지지 않도록 하면 밸브의 캐비테이션을 방지할 수 있다. 배압장치에는 캐비테이션이 옮겨갈 수 있고 운전조건이나 장치 마모로 효과가 달라지므로 밸브와 장치를 함께 검토한다.",
+    "Process에서 가능한 경우 downstream pressure를 높이면 bubble collapse risk를 줄이거나 vapor formation margin을 개선할 수 있다.",
     "Liquid temperature를 낮추면 Pv가 감소하여 cavitation·flashing margin을 늘릴 수 있다.",
-    "밸브 전후의 전체 차압을 줄이면 베나 콘트랙타의 압력 저하와 액체 초크 유동의 가능성을 줄일 수 있다.",
-    "직렬 제한부 또는 다단 트림으로 차압을 분할하면 각 단계의 국부압력이 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
+    "Valve across total pressure drop을 줄이면 vena-contracta pressure 저하와 liquid choked 가능성을 줄일 수 있다.",
+    "Series restriction 또는 multi-stage trim으로 pressure drop을 분할하면 각 stage의 local pressure가 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
     "Higher FL의 low-recovery valve·trim은 동일 process condition에서 cavitation resistance를 높일 수 있다.",
     "Flashing은 밸브 출구압력이 액체 증기압보다 낮아 기액 2상으로 남는 계통현상이며, 밸브가 이를 단독으로 방지할 수는 없다. 손상 저감설계에서는 적용 유량·압력·유체 조건을 고려하고, 하류 유속과 충돌을 줄이는 적절한 outlet/body geometry, 하류 배관조건과 침식이 발생하는 재질·표면을 적용상 검토한다. 손상 크기를 하나의 보편식이나 고정된 배관형상으로 단정하지 않는다.",
-    "공동현상 방지 트림은 차압을 분할하여 공동현상을 억제한다. 이미 하류에 지속되는 플래싱 증기를 재응축하는 장치는 아니다.",
+    "Anti-cavitation trim은 pressure drop을 분할해 cavitation을 억제하지만 이미 지속되는 flashing vapor를 재응축하는 장치가 아니다.",
     "Vendor result는 Pv, Pc, FF, FL, FP, FLP, selected travel, pressure cases와 hand calculation으로 교차 검증한다.",
     "Hydrodynamic-noise prediction은 Topic 9, hardfacing alloy와 severe-service material 상세는 Topic 14가 소유한다."
   ]

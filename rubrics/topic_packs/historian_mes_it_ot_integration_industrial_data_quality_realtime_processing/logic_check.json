@@ -27,8 +27,8 @@
     "truth_schema": [
       {
         "id": "historian_time_series_role",
-        "claim": "Historian은 공정과 설비의 시계열 데이터를 장기간 수집·압축·조회하며 데이터 품질과 시간정보를 함께 보존하는 운영 데이터 기반이다.",
-        "description": "Historian은 공정과 설비의 시계열 데이터를 장기간 수집·압축·조회하며 데이터 품질과 시간정보를 함께 보존하는 운영 데이터 기반이다.",
+        "claim": "Historian은 공정·설비의 시계열 데이터를 장기간 수집·압축·조회하고 품질·시간 정보를 함께 보존하는 운영 데이터 기반이다.",
+        "description": "Historian은 공정·설비의 시계열 데이터를 장기간 수집·압축·조회하고 품질·시간 정보를 함께 보존하는 운영 데이터 기반이다.",
         "keywords": [
           "historian",
           "time series",
@@ -60,8 +60,8 @@
       },
       {
         "id": "mes_execution_role",
-        "claim": "MES는 생산지시를 현장 작업으로 전개하고 작업, 생산실적, 품질, 자원, 공정상태 및 생산이력(Genealogy)을 관리하는 제조운영 계층이다.",
-        "description": "MES는 생산지시를 현장 작업으로 전개하고 작업, 생산실적, 품질, 자원, 공정상태 및 생산이력(Genealogy)을 관리하는 제조운영 계층이다.",
+        "claim": "MES는 생산지시를 현장 실행으로 전개하고 작업·실적·품질·자원·공정상태와 Genealogy를 관리하는 제조운영 계층이다.",
+        "description": "MES는 생산지시를 현장 실행으로 전개하고 작업·실적·품질·자원·공정상태와 Genealogy를 관리하는 제조운영 계층이다.",
         "keywords": [
           "MES",
           "production execution",
@@ -93,8 +93,8 @@
       },
       {
         "id": "isa95_hierarchy_interface",
-        "claim": "ISA-95는 기업과 제조운영·제어 계층의 기능, 정보객체 및 인터페이스 경계를 정의하는 참조모델이며 단일 통신 프로토콜이 아니다.",
-        "description": "ISA-95는 기업과 제조운영·제어 계층의 기능, 정보객체 및 인터페이스 경계를 정의하는 참조모델이며 단일 통신 프로토콜이 아니다.",
+        "claim": "ISA-95는 기업과 제조운영·제어 계층의 기능, 정보객체와 인터페이스 경계를 정리하는 참조모델이지 단일 통신 Protocol이 아니다.",
+        "description": "ISA-95는 기업과 제조운영·제어 계층의 기능, 정보객체와 인터페이스 경계를 정리하는 참조모델이지 단일 통신 Protocol이 아니다.",
         "keywords": [
           "ISA-95",
           "hierarchy",
@@ -160,8 +160,8 @@
       },
       {
         "id": "time_sync_alignment",
-        "claim": "여러 설비에서 발생한 사건의 인과관계와 순서를 비교하려면 시계 동기화, 시간대, 오프셋, 드리프트 및 시간 정렬을 관리한다.",
-        "description": "여러 설비에서 발생한 사건의 인과관계와 순서를 비교하려면 시계 동기화, 시간대, 오프셋, 드리프트 및 시간 정렬을 관리한다.",
+        "claim": "다중 설비 데이터의 인과관계와 순서를 비교하려면 Clock 동기화, 시간대·Offset·Drift 관리와 Time alignment가 필요하다.",
+        "description": "다중 설비 데이터의 인과관계와 순서를 비교하려면 Clock 동기화, 시간대·Offset·Drift 관리와 Time alignment가 필요하다.",
         "keywords": [
           "time synchronization",
           "clock drift",
@@ -176,8 +176,8 @@
       },
       {
         "id": "quality_code_semantics",
-        "claim": "품질코드는 Good·Bad·Uncertain 등의 품질과 원인·상태 정보를 데이터값과 함께 전달한다. 시스템 간 품질코드의 의미를 대응시켜야 한다.",
-        "description": "품질코드는 Good·Bad·Uncertain 등의 품질과 원인·상태 정보를 데이터값과 함께 전달한다. 시스템 간 품질코드의 의미를 대응시켜야 한다.",
+        "claim": "Quality Code는 Good·Bad·Uncertain과 원인·상태 정보를 데이터 값과 함께 전달하며 시스템 간 의미 매핑이 필요하다.",
+        "description": "Quality Code는 Good·Bad·Uncertain과 원인·상태 정보를 데이터 값과 함께 전달하며 시스템 간 의미 매핑이 필요하다.",
         "keywords": [
           "quality code",
           "good",
@@ -226,8 +226,8 @@
       },
       {
         "id": "timeliness_latency_metric",
-        "claim": "데이터 적시성은 사건 발생부터 소비 시스템에서 데이터를 사용할 수 있을 때까지의 지연과 변동을 업무 요구사항과 비교하여 평가한다.",
-        "description": "데이터 적시성은 사건 발생부터 소비 시스템에서 데이터를 사용할 수 있을 때까지의 지연과 변동을 업무 요구사항과 비교하여 평가한다.",
+        "claim": "데이터 적시성은 Event 발생부터 소비 시스템에서 사용 가능해질 때까지의 지연과 변동을 업무 요구와 비교해 평가한다.",
+        "description": "데이터 적시성은 Event 발생부터 소비 시스템에서 사용 가능해질 때까지의 지연과 변동을 업무 요구와 비교해 평가한다.",
         "keywords": [
           "timeliness",
           "latency",
@@ -242,8 +242,8 @@
       },
       {
         "id": "store_and_forward_recovery",
-        "claim": "저장 후 전달(store-and-forward)은 통신 단절 중 데이터를 로컬 버퍼에 보관하고 복구 후 재전송하는 방식이다. 버퍼 용량, 순서, 중복, 만료 및 재전송 속도를 설계한다.",
-        "description": "저장 후 전달(store-and-forward)은 통신 단절 중 데이터를 로컬 버퍼에 보관하고 복구 후 재전송하는 방식이다. 버퍼 용량, 순서, 중복, 만료 및 재전송 속도를 설계한다.",
+        "claim": "Store-and-forward는 통신 단절 중 데이터를 Local Buffer에 보관하고 복구 후 재전송하지만 용량, 순서, 중복, 만료와 재전송 속도를 설계해야 한다.",
+        "description": "Store-and-forward는 통신 단절 중 데이터를 Local Buffer에 보관하고 복구 후 재전송하지만 용량, 순서, 중복, 만료와 재전송 속도를 설계해야 한다.",
         "keywords": [
           "store and forward",
           "buffer",
@@ -259,8 +259,8 @@
       },
       {
         "id": "streaming_event_processing",
-        "claim": "스트리밍 처리는 연속 데이터와 이벤트를 도착 즉시 또는 짧은 시간창 단위로 처리한다. 사건 발생시각, 순서가 뒤바뀐 데이터 및 지연 도착 데이터의 처리 정책을 정의한다.",
-        "description": "스트리밍 처리는 연속 데이터와 이벤트를 도착 즉시 또는 짧은 시간창 단위로 처리한다. 사건 발생시각, 순서가 뒤바뀐 데이터 및 지연 도착 데이터의 처리 정책을 정의한다.",
+        "claim": "Streaming 처리는 연속 데이터와 Event를 도착 즉시 또는 작은 Window 단위로 처리하며 Event Time, 순서 뒤바뀜과 Late Data 정책을 가져야 한다.",
+        "description": "Streaming 처리는 연속 데이터와 Event를 도착 즉시 또는 작은 Window 단위로 처리하며 Event Time, 순서 뒤바뀜과 Late Data 정책을 가져야 한다.",
         "keywords": [
           "streaming",
           "window",
@@ -276,8 +276,8 @@
       },
       {
         "id": "compression_deadband_tradeoff",
-        "claim": "압축과 데드밴드는 저장량과 통신량을 줄이지만 작은 변화, 짧은 이벤트 및 분석 재현성을 손상시킬 수 있다. 사용 목적에 따라 허용 한계와 예외를 설정한다.",
-        "description": "압축과 데드밴드는 저장량과 통신량을 줄이지만 작은 변화, 짧은 이벤트 및 분석 재현성을 손상시킬 수 있다. 사용 목적에 따라 허용 한계와 예외를 설정한다.",
+        "claim": "Compression과 Deadband는 저장량·통신량을 줄이지만 작은 변화, 짧은 Event와 분석 재현성을 손상할 수 있어 목적별 한계와 예외를 설정한다.",
+        "description": "Compression과 Deadband는 저장량·통신량을 줄이지만 작은 변화, 짧은 Event와 분석 재현성을 손상할 수 있어 목적별 한계와 예외를 설정한다.",
         "keywords": [
           "compression",
           "deadband",
@@ -292,8 +292,8 @@
       },
       {
         "id": "quality_event_preservation",
-        "claim": "측정값 변화가 작더라도 품질 변경, 상태전이, 알람·이벤트 및 배치 경계는 데드밴드와 압축 처리에서 별도로 보존한다.",
-        "description": "측정값 변화가 작더라도 품질 변경, 상태전이, 알람·이벤트 및 배치 경계는 데드밴드와 압축 처리에서 별도로 보존한다.",
+        "claim": "값 변화가 작아도 Quality 변경, 상태 전이, Alarm·Event와 Batch 경계는 Deadband와 Compression에서 별도 보존해야 한다.",
+        "description": "값 변화가 작아도 Quality 변경, 상태 전이, Alarm·Event와 Batch 경계는 Deadband와 Compression에서 별도 보존해야 한다.",
         "keywords": [
           "quality transition",
           "state change",
@@ -308,8 +308,8 @@
       },
       {
         "id": "metadata_context_role",
-        "claim": "메타데이터와 맥락정보는 태그의 단위, 설비, 위치, 측정점, 공정단계, 제품, 배치 및 교정 상태를 연결하여 데이터에 의미를 부여한다.",
-        "description": "메타데이터와 맥락정보는 태그의 단위, 설비, 위치, 측정점, 공정단계, 제품, 배치 및 교정 상태를 연결하여 데이터에 의미를 부여한다.",
+        "claim": "Metadata와 Context는 Tag의 단위, 설비, 위치, 측정점, 공정단계, 제품, Batch와 Calibration 상태를 연결해 데이터 의미를 만든다.",
+        "description": "Metadata와 Context는 Tag의 단위, 설비, 위치, 측정점, 공정단계, 제품, Batch와 Calibration 상태를 연결해 데이터 의미를 만든다.",
         "keywords": [
           "metadata",
           "context",
@@ -325,8 +325,8 @@
       },
       {
         "id": "tag_naming_namespace",
-        "claim": "태그 명명 규칙과 이름공간은 식별자의 중복과 충돌을 줄인다. 이름에 모든 의미를 담기보다 메타데이터와 정보모델을 연결한다.",
-        "description": "태그 명명 규칙과 이름공간은 식별자의 중복과 충돌을 줄인다. 이름에 모든 의미를 담기보다 메타데이터와 정보모델을 연결한다.",
+        "claim": "Tag Naming과 Namespace는 중복과 충돌을 줄이는 식별체계이며 이름만으로 전체 의미를 표현하려 하지 말고 Metadata와 Information Model에 연결한다.",
+        "description": "Tag Naming과 Namespace는 중복과 충돌을 줄이는 식별체계이며 이름만으로 전체 의미를 표현하려 하지 말고 Metadata와 Information Model에 연결한다.",
         "keywords": [
           "tag naming",
           "namespace",
@@ -341,8 +341,8 @@
       },
       {
         "id": "information_model_semantics",
-        "claim": "정보모델은 설비, 공정, 제품, 상태 및 이들의 관계를 구조화하여 서로 다른 시스템이 같은 의미로 데이터를 해석할 수 있게 한다.",
-        "description": "정보모델은 설비, 공정, 제품, 상태 및 이들의 관계를 구조화하여 서로 다른 시스템이 같은 의미로 데이터를 해석할 수 있게 한다.",
+        "claim": "Information Model은 Asset·공정·제품·상태와 관계를 구조화하여 서로 다른 시스템이 같은 의미로 데이터를 해석하도록 한다.",
+        "description": "Information Model은 Asset·공정·제품·상태와 관계를 구조화하여 서로 다른 시스템이 같은 의미로 데이터를 해석하도록 한다.",
         "keywords": [
           "information model",
           "asset model",
@@ -357,8 +357,8 @@
       },
       {
         "id": "master_data_consistency",
-        "claim": "설비, 품목, 공정, 레시피, 작업장 및 단위 등 기준정보의 식별자와 버전을 시스템 간 일관되게 관리한다.",
-        "description": "설비, 품목, 공정, 레시피, 작업장 및 단위 등 기준정보의 식별자와 버전을 시스템 간 일관되게 관리한다.",
+        "claim": "설비, 품목, 공정, Recipe, 작업장과 단위 같은 Master Data의 식별자와 Version을 시스템 간 일관되게 관리해야 한다.",
+        "description": "설비, 품목, 공정, Recipe, 작업장과 단위 같은 Master Data의 식별자와 Version을 시스템 간 일관되게 관리해야 한다.",
         "keywords": [
           "master data",
           "identifier",
@@ -389,8 +389,8 @@
       },
       {
         "id": "retention_lifecycle",
-        "claim": "데이터 보존 정책에서는 원시값, 압축값, 이벤트 및 감사 데이터별 보존기간, 법규·업무 요구사항, 비용, 삭제 및 장기보관을 구분한다.",
-        "description": "데이터 보존 정책에서는 원시값, 압축값, 이벤트 및 감사 데이터별 보존기간, 법규·업무 요구사항, 비용, 삭제 및 장기보관을 구분한다.",
+        "claim": "Retention 정책은 원시값·압축값·Event·Audit 데이터별 보존기간, 법규·업무 요구, 비용, 삭제와 Archive를 구분한다.",
+        "description": "Retention 정책은 원시값·압축값·Event·Audit 데이터별 보존기간, 법규·업무 요구, 비용, 삭제와 Archive를 구분한다.",
         "keywords": [
           "retention",
           "archive",
@@ -406,8 +406,8 @@
       },
       {
         "id": "traceability_audit",
-        "claim": "추적성은 원천, 변환, 품질판정, 전송, 저장, 사용 및 변경이력을 연결하여 결과를 재현하고 감사할 수 있게 한다.",
-        "description": "추적성은 원천, 변환, 품질판정, 전송, 저장, 사용 및 변경이력을 연결하여 결과를 재현하고 감사할 수 있게 한다.",
+        "claim": "Traceability는 원천, 변환, 품질판정, 전송, 저장, 소비와 변경이력을 연결해 결과의 재현과 Audit을 가능하게 한다.",
+        "description": "Traceability는 원천, 변환, 품질판정, 전송, 저장, 소비와 변경이력을 연결해 결과의 재현과 Audit을 가능하게 한다.",
         "keywords": [
           "traceability",
           "lineage",
@@ -422,8 +422,8 @@
       },
       {
         "id": "batch_genealogy",
-        "claim": "배치 생산이력은 원자재 로트, 설비, 레시피와 버전, 작업·공정조건, 품질결과 및 완제품 로트의 관계를 시간정보와 식별자로 연결한다.",
-        "description": "배치 생산이력은 원자재 로트, 설비, 레시피와 버전, 작업·공정조건, 품질결과 및 완제품 로트의 관계를 시간정보와 식별자로 연결한다.",
+        "claim": "Batch Genealogy는 원자재 Lot, 설비, Recipe·Version, 작업·공정조건, 품질결과와 완제품 Lot의 관계를 시간과 식별자로 연결한다.",
+        "description": "Batch Genealogy는 원자재 Lot, 설비, Recipe·Version, 작업·공정조건, 품질결과와 완제품 Lot의 관계를 시간과 식별자로 연결한다.",
         "keywords": [
           "batch genealogy",
           "lot",
@@ -439,8 +439,8 @@
       },
       {
         "id": "acquisition_sampling_semantics",
-        "claim": "데이터 수집에서는 스캔 주기, 샘플링, 예외·보고 정책, 스케일링, 단위 및 품질을 함께 정의한다. 수집속도만으로 평가하지 않는다.",
-        "description": "데이터 수집에서는 스캔 주기, 샘플링, 예외·보고 정책, 스케일링, 단위 및 품질을 함께 정의한다. 수집속도만으로 평가하지 않는다.",
+        "claim": "Data Acquisition은 Scan 주기, Sampling, Exception·Report 정책, Scaling, 단위와 품질을 함께 정의해야 하며 단순 수집속도만의 문제가 아니다.",
+        "description": "Data Acquisition은 Scan 주기, Sampling, Exception·Report 정책, Scaling, 단위와 품질을 함께 정의해야 하며 단순 수집속도만의 문제가 아니다.",
         "keywords": [
           "data acquisition",
           "sampling",
@@ -472,8 +472,8 @@
       },
       {
         "id": "realtime_fit_for_purpose",
-        "claim": "실시간 처리란 지연이 없는 처리가 아니라 업무·제어 목적에 적합한 유한한 처리기한, 지연 예산 및 결정성 요구를 충족하는 처리이다.",
-        "description": "실시간 처리란 지연이 없는 처리가 아니라 업무·제어 목적에 적합한 유한한 처리기한, 지연 예산 및 결정성 요구를 충족하는 처리이다.",
+        "claim": "실시간 처리는 지연이 0이라는 뜻이 아니라 업무·제어 목적에 맞는 유한한 Deadline, 지연 예산과 결정성 수준을 만족하는 것이다.",
+        "description": "실시간 처리는 지연이 0이라는 뜻이 아니라 업무·제어 목적에 맞는 유한한 Deadline, 지연 예산과 결정성 수준을 만족하는 것이다.",
         "keywords": [
           "real-time",
           "deadline",
