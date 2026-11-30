@@ -1,0 +1,37 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "common_cause_failure_shared_cause_multichannel_examples",
+      "topic_id": "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability",
+      "anchor_id": "sw01_common_cause_failure",
+      "statement_sha256": "e8593f9cbe3a3abe1ab7552f3e9ea43368bfb534ae579a0da1d8716d71ebb007",
+      "topic_source_sha256": "fa46342fde2620b98994501d9f8fb735e2d109e0ce8d6406a7397d6cec2f4196",
+      "source_review": "reports/fact_anchor_independent_review_remaining_23_20261101.md",
+      "source_authorities": [
+        "NRC_AL_98_04_COMMON_CAUSE_EVENT_DEFINITION",
+        "NRC_RIS_99_03_CCF_COUPLING_FACTOR_EXAMPLES",
+        "NRC_NUREG_1793_CHAPTER_19_SOFTWARE_COMMON_MODE",
+        "NRC_ITEM_A30_REDUNDANT_DC_POWER_INDEPENDENCE"
+      ],
+      "changed_statement": "공통원인고장(CCF)은 하나의 공유 원인으로 여러 채널이 함께 고장나는 현상이다. 동일 설계결함, 공통전원, 환경, 소프트웨어 및 유지보수 오류 등이 원인이 될 수 있다.",
+      "restored_statement": "Common Cause Failure는 공유 원인 하나가 다중 채널을 함께 고장내는 현상으로 동일 설계결함, 공통전원, 환경, 소프트웨어, 유지보수 오류가 원인이 될 수 있다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[21]",
+    "$.anchors[21].statement",
+    "$.anchors[21].grading_notes",
+    "$.anchors[21].source_basis",
+    "$.anchors[21].claim",
+    "$.anchors[21].description",
+    "$.core_facts[21]"
+  ]
+}

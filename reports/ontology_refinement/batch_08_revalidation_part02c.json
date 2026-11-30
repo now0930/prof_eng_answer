@@ -10,7 +10,8 @@
   "accessed_on": "2026-11-30",
   "counts": {
     "PARTIALLY_SUPPORTED": 18,
-    "SUPPORTED_WITH_SCOPE": 8
+    "SUPPORTED_WITH_SCOPE": 7,
+    "UNVERIFIED": 1
   },
   "rows": [
     {
@@ -88,16 +89,32 @@
     {
       "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
       "anchor_id": "sw01_common_cause_failure",
-      "statement": "공통원인고장(CCF)은 하나의 공유 원인으로 여러 채널이 함께 고장나는 현상이다. 동일 설계결함, 공통전원, 환경, 소프트웨어 및 유지보수 오류 등이 원인이 될 수 있다.",
+      "statement": "Common Cause Failure는 공유 원인 하나가 다중 채널을 함께 고장내는 현상으로 동일 설계결함, 공통전원, 환경, 소프트웨어, 유지보수 오류가 원인이 될 수 있다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "NASA NPR 8715.3 Requirement 31877",
       "source_urls": [
         "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_8715_0003_&page_name=ALL"
       ],
-      "reason": "NASA safety manual explicitly cautions that redundancy must have verifiable requirements ensuring common-cause failures do not invalidate failure tolerance. Specific sources include shared design, power, environment and maintenance; verify actual common dependencies for the architecture.",
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
       "remaining_action": "Complete common-cause review of shared power, environment, software, design, maintenance and communication for each claimed redundant channel.",
-      "approval": "NOT_APPROVED"
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+          "anchor_id": "sw01_common_cause_failure",
+          "statement": "공통원인고장(CCF)은 하나의 공유 원인으로 여러 채널이 함께 고장나는 현상이다. 동일 설계결함, 공통전원, 환경, 소프트웨어 및 유지보수 오류 등이 원인이 될 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "NASA NPR 8715.3 Requirement 31877",
+          "source_urls": [
+            "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_8715_0003_&page_name=ALL"
+          ],
+          "reason": "NASA safety manual explicitly cautions that redundancy must have verifiable requirements ensuring common-cause failures do not invalidate failure tolerance. Specific sources include shared design, power, environment and maintenance; verify actual common dependencies for the architecture.",
+          "remaining_action": "Complete common-cause review of shared power, environment, software, design, maintenance and communication for each claimed redundant channel.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
