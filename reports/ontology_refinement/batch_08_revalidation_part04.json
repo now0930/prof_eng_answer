@@ -9,8 +9,8 @@
   },
   "total": 9,
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 3,
-    "PARTIALLY_SUPPORTED": 6
+    "SUPPORTED_WITH_SCOPE": 4,
+    "PARTIALLY_SUPPORTED": 5
   },
   "rows": [
     {
@@ -31,17 +31,36 @@
     {
       "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
       "anchor_id": "thermocouple_extension_compensating_wire_polarity",
-      "statement": "연장도선은 지정된 온도 범위에서 해당 열전대와 동일하거나 유사한 열기전력 특성을 갖도록 제작한다. 보상도선은 특정 제한 온도 범위에서 원 열전대의 열기전력 특성을 근사하는 별도 합금일 수 있다. 둘 다 단순 저저항 전선이 아니다. 종류, 극성, 허용온도, 접속 위치와 커넥터 재질을 확인해야 한다. 극성이 반대로 연결되면 온도 변화 방향이 반대로 나타나거나 큰 측정오차가 발생한다.",
+      "statement": "연장도선과 보상도선은 지정 온도범위에서 해당 열전대쌍의 열기전력 특성을 유지하거나 근사하도록 선택한다. 소선·연장도선 접속부는 등온으로 유지하고 형식·극성·커넥터 및 사용온도 조건을 확인한다.",
       "prior_support": "PARTIALLY_SUPPORTED",
-      "source_support": "PARTIALLY_SUPPORTED",
-      "source_locator": "§4.3; §5.6",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§4.3 extension/compensating leads; §4.4 connectors; §5.6; pp.41–42 discussion of extension-wire gradients and isothermal junctions",
       "source_urls": [
         "https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part1.pdf/d23088f8-3bab-bacc-0cae-7358eb2666b4"
       ],
-      "reason": "도선 특성과 제한 온도범위는 확인했다. 극성 반전 시 지시값 변화는 접속 위치와 온도분포에 따라 달라져 일률적인 반대 방향 주장은 보류한다.",
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
       "remaining_action": "극성 반전의 일반화 문장은 실제 회로별 열기전력 합으로 검증할 때까지 HOLD; 도선 선택과 극성 진단은 기존 ID 아래 구분.",
       "approval": "NOT_APPROVED",
-      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+          "anchor_id": "thermocouple_extension_compensating_wire_polarity",
+          "statement": "연장도선은 지정된 온도 범위에서 해당 열전대와 동일하거나 유사한 열기전력 특성을 갖도록 제작한다. 보상도선은 특정 제한 온도 범위에서 원 열전대의 열기전력 특성을 근사하는 별도 합금일 수 있다. 둘 다 단순 저저항 전선이 아니다. 종류, 극성, 허용온도, 접속 위치와 커넥터 재질을 확인해야 한다. 극성이 반대로 연결되면 온도 변화 방향이 반대로 나타나거나 큰 측정오차가 발생한다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "§4.3; §5.6",
+          "source_urls": [
+            "https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part1.pdf/d23088f8-3bab-bacc-0cae-7358eb2666b4"
+          ],
+          "reason": "도선 특성과 제한 온도범위는 확인했다. 극성 반전 시 지시값 변화는 접속 위치와 온도분포에 따라 달라져 일률적인 반대 방향 주장은 보류한다.",
+          "remaining_action": "극성 반전의 일반화 문장은 실제 회로별 열기전력 합으로 검증할 때까지 HOLD; 도선 선택과 극성 진단은 기존 ID 아래 구분.",
+          "approval": "NOT_APPROVED",
+          "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_thermocouple_temperature_sensor_seebeck_reference_junction_compensation_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",

@@ -7,7 +7,8 @@
     "retrieval_note": "Primary manufacturer technical guide text retrieved and read via PDF lines. Support is deliberately partial: the guide supplies broad measurement-system evidence, not proof of every detailed claim."
   },
   "counts": {
-    "PARTIALLY_SUPPORTED": 7
+    "PARTIALLY_SUPPORTED": 5,
+    "SUPPORTED_WITH_SCOPE": 2
   },
   "rows": [
     {
@@ -88,32 +89,72 @@
     {
       "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
       "anchor_id": "thermocouple_reference_junction_compensation",
-      "statement": "현대의 냉접점 보상은 기준접점을 실제 0°C로 유지하는 방식만을 의미하지 않는다. 일반적으로 입력 단자 주변의 온도를 별도 센서로 측정하고, 해당 기준접점 온도에 대응하는 열기전력을 계산하여 측정 열기전력과 결합한 뒤 측정접점 온도로 환산한다. CJC 센서 위치, 단자대의 등온성, 내부 온도구배와 보상 알고리즘은 오차에 영향을 준다.",
+      "statement": "측정 단자의 기준접점 온도를 측정하여 해당 열전대 형식의 기준 열기전력을 측정 전압에 더한 뒤 온도로 역변환한다. 보상 센서와 기준접점의 온도 불일치 및 열적 추종 오차는 보상 오차를 일으킨다.",
       "prior_support": "PARTIALLY_SUPPORTED",
-      "source_support": "PARTIALLY_SUPPORTED",
-      "source_locator": "p. 6, “Cold-Junction Compensation (CJC),” lines 135–138; p. 7, lines 144–146",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§4.6; §4.7.1 equations (8)–(9); §5.5; Cold Junction Compensation; Figure 7 and text on CJC sensor temperature tracking and isothermal placement",
       "source_urls": [
-        "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+        "https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part1.pdf/d23088f8-3bab-bacc-0cae-7358eb2666b4",
+        "https://www.analog.com/en/resources/app-notes/an-28f.html"
       ],
-      "reason": "The source explains the parasitic junction at instrument terminals and the need for a reference/cold-junction measurement. It does not establish the full stated modern algorithm, sensor placement, isothermal terminal requirement, or temperature-gradient error.",
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
       "approval": "NOT_APPROVED",
       "reviewer_model": "gpt-6-luna",
-      "accessed_on": "2026-11-30"
+      "accessed_on": "2026-11-30",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+          "anchor_id": "thermocouple_reference_junction_compensation",
+          "statement": "현대의 냉접점 보상은 기준접점을 실제 0°C로 유지하는 방식만을 의미하지 않는다. 일반적으로 입력 단자 주변의 온도를 별도 센서로 측정하고, 해당 기준접점 온도에 대응하는 열기전력을 계산하여 측정 열기전력과 결합한 뒤 측정접점 온도로 환산한다. CJC 센서 위치, 단자대의 등온성, 내부 온도구배와 보상 알고리즘은 오차에 영향을 준다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "p. 6, “Cold-Junction Compensation (CJC),” lines 135–138; p. 7, lines 144–146",
+          "source_urls": [
+            "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+          ],
+          "reason": "The source explains the parasitic junction at instrument terminals and the need for a reference/cold-junction measurement. It does not establish the full stated modern algorithm, sensor placement, isothermal terminal requirement, or temperature-gradient error.",
+          "approval": "NOT_APPROVED",
+          "reviewer_model": "gpt-6-luna",
+          "accessed_on": "2026-11-30"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_thermocouple_temperature_sensor_seebeck_reference_junction_compensation_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
       "anchor_id": "thermocouple_signal_conditioning_noise_grounding",
-      "statement": "열전대 출력은 보통 mV 수준이므로 증폭기 입력 offset, 공통모드 전압, EMI, 접지전위차와 절연저하의 영향을 받기 쉽다. 신호처리기는 다음 기능을 수행할 수 있다. 저수준 차동전압 측정 냉접점 온도 측정 열전대 종류별 선형화 단선 감지 필터링 절연 4–20 mA 또는 digital signal 변환 차폐와 접지는 설치환경과 주파수 특성을 고려하여 적용해야 한다.",
+      "statement": "열전대의 낮은 전압을 측정할 때 오프셋, 공통모드와 EMI 및 접지경로 영향을 고려한다. 필요한 신호처리 기능은 형식별 보상·선형화와 필터·진단·절연·출력 형식을 포함하여 해당 회로 요구에 맞게 선택한다.",
       "prior_support": "PARTIALLY_SUPPORTED",
-      "source_support": "PARTIALLY_SUPPORTED",
-      "source_locator": "pp. 2–3, “Filtering” and “Isolation,” lines 22–29; p. 6, “Amplification,” lines 124–130",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Signal Conditioning Issues; Cold Junction Compensation; Amplifier Selection; Signal Conditioning Issues on common-mode, noise, filtering and isolation; §3B47 data sheet pp.1–3, example of CJC, linearization, filtering, isolation, open-input indication and standardized outputs; product-specific example only",
       "source_urls": [
-        "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+        "https://www.analog.com/en/resources/app-notes/an-28f.html",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/3b47.pdf"
       ],
-      "reason": "The source supports low-level thermocouple signal amplification, cable-coupled noise concerns, filtering and isolation. It does not support all listed offset/common-mode/EMI/ground-potential/insulation failure mechanisms or universal shielding/grounding advice.",
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
       "approval": "NOT_APPROVED",
       "reviewer_model": "gpt-6-luna",
-      "accessed_on": "2026-11-30"
+      "accessed_on": "2026-11-30",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+          "anchor_id": "thermocouple_signal_conditioning_noise_grounding",
+          "statement": "열전대 출력은 보통 mV 수준이므로 증폭기 입력 offset, 공통모드 전압, EMI, 접지전위차와 절연저하의 영향을 받기 쉽다. 신호처리기는 다음 기능을 수행할 수 있다. 저수준 차동전압 측정 냉접점 온도 측정 열전대 종류별 선형화 단선 감지 필터링 절연 4–20 mA 또는 digital signal 변환 차폐와 접지는 설치환경과 주파수 특성을 고려하여 적용해야 한다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "pp. 2–3, “Filtering” and “Isolation,” lines 22–29; p. 6, “Amplification,” lines 124–130",
+          "source_urls": [
+            "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+          ],
+          "reason": "The source supports low-level thermocouple signal amplification, cable-coupled noise concerns, filtering and isolation. It does not support all listed offset/common-mode/EMI/ground-potential/insulation failure mechanisms or universal shielding/grounding advice.",
+          "approval": "NOT_APPROVED",
+          "reviewer_model": "gpt-6-luna",
+          "accessed_on": "2026-11-30"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_thermocouple_temperature_sensor_seebeck_reference_junction_compensation_20261201.json"
     }
   ],
   "score_effect": "none",

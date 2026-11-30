@@ -1,0 +1,964 @@
+{
+  "title": "Stage 3 temperature and OT source-revision review",
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "review_date": "2026-12-01",
+  "status": "DRAFT_SOURCE_REVISION_REVIEW_ONLY",
+  "source_report": "reports/ontology_refinement/stage3_independent_review_20261130.json",
+  "requested_model": "gpt-6-luna (requested low-cost AI reviewer under repository policy; not used by this agent)",
+  "actual_model": "GPT-6 Codex agent; exact runtime model identifier not exposed",
+  "human_review": false,
+  "review_method": "directly reopened primary publisher sources and compared each exact candidate component wording",
+  "review_status_counts": {
+    "APPROVE_DRAFT_SOURCE_REVISION": 16,
+    "HOLD": 0
+  },
+  "score_effect": "none",
+  "canonical_changes": false,
+  "protected_exclusions_changed": false,
+  "rows": [
+    {
+      "topic_id": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+      "anchor_id": "thermocouple_temperature_measurement_chain",
+      "before_statement": "열전대 측정은 공정 온도를 측정접점의 온도로 전달하고, 측정접점과 기준접점의 온도차에 대응하는 열기전력을 측정한 뒤, 기준접점 보상과 열전대 종류별 선형화를 수행하여 온도로 환산하는 과정이다. 답안은 센서, 접점, 배선, 기준접점 센서, 신호처리기와 지시값까지의 측정 체인을 연결해야 한다.",
+      "before_sha256": "f3d432421111628badf6ba553a09835a9198b5978ebf2227ea04a2e894ec9eeb",
+      "after_statement_exact_component_wording_joined": "균질한 열전대에서 측정 전압과 알려진 기준접점 온도를 해당 형식의 기준함수에 적용하여 측정접점 온도를 구한다. 실제 공정온도와 측정접점 온도의 차이는 설치·열전달 오차로 별도 평가한다.",
+      "after_sha256": "f80477ac4c0625f48f6921cabcf35aae320fddce9ab9d89ccdc49f9c84fe1600",
+      "sources": [
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part1.pdf/d23088f8-3bab-bacc-0cae-7358eb2666b4",
+          "locator": "§2 equations (3)–(5); §4.7.1 equation (8); §5.8 (immersion and heat leaks)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Turns the answer-chain instruction into a physical conversion statement and separates process-to-junction thermal error; the answer demand remains a question-contract matter.",
+      "essential_conditions_preserved_or_added": [
+        "homogeneous thermocouple materials in temperature gradients",
+        "known/isothermal reference junction and input terminals",
+        "use the correct type reference function within its validated range",
+        "keep process-to-measuring-junction thermal transfer error separate"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "thermocouple_temperature_measurement_chain",
+          "candidate_component": 1,
+          "candidate_wording": "균질한 열전대에서 측정 전압과 알려진 기준접점 온도를 해당 형식의 기준함수에 적용하여 측정접점 온도를 구한다.",
+          "runtime_anchor_id": "thermocouple_temperature_measurement_chain",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "thermocouple_temperature_measurement_chain",
+          "candidate_component": 2,
+          "candidate_wording": "실제 공정온도와 측정접점 온도의 차이는 설치·열전달 오차로 별도 평가한다.",
+          "runtime_anchor_id": "thermocouple_temperature_measurement_chain",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "thermocouple_temperature_measurement_chain"
+        ],
+        "runtime_anchor_ids": [
+          "thermocouple_temperature_measurement_chain"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "BIPM Part 1 §2 equations (3)–(5), §4.7.1 equation (8), and §5.8 support the bounded EMF/reference-junction conversion and separate installation heat-transfer error. Candidate components preserve the same anchor owner. The original answer-chain demand is a question demand; retain it in the Question Contract rather than treating the component split as approval of a new scoring requirement."
+    },
+    {
+      "topic_id": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+      "anchor_id": "thermocouple_seebeck_effect_dissimilar_conductors",
+      "before_statement": "서로 다른 두 도체로 폐회로를 구성하고 두 접점에 온도차가 존재하면 열기전력이 발생한다. 열전대의 출력은 단순히 금속 하나의 온도에서 발생하는 전압이 아니라, 재료 조합과 접점 온도의 함수이다. Seebeck 계수는 재료와 온도에 따라 달라지므로 열전대 출력은 전체 범위에서 완전한 직선이 아니다.",
+      "before_sha256": "d643455f9fee97a0c9da7d2416799e0a7bcf175b8909ada5c7f82fee62795c51",
+      "after_statement_exact_component_wording_joined": "균질한 서로 다른 열전대 소선의 온도구배에 의해 단자 열기전력이 생기며 고입력임피던스 계기로 측정한다. 열기전력은 두 재료의 온도의존 제벡 계수 차를 적분하여 구하므로 전 범위에서 일정 감도로 선형화할 수 없다.",
+      "after_sha256": "8e4bdfa952fedd6bbef7040c89ab0c4b1a1a54ce1c7592c5b690989dd4be7d7f",
+      "sources": [
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part1.pdf/d23088f8-3bab-bacc-0cae-7358eb2666b4",
+          "locator": "§2 equations (1)–(6); §4.7.3 digital voltmeters (open-circuit voltage measurement)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Replaces the closed-loop-current implication with homogeneous wire gradients and open-circuit voltage measurement; retains temperature-dependent pair Seebeck relation and nonlinear response.",
+      "essential_conditions_preserved_or_added": [
+        "distinguish open-circuit voltage from closed-circuit current",
+        "homogeneous wire assumption; inhomogeneity is a separate error source",
+        "temperature-dependent pair Seebeck coefficient/reference function"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "thermocouple_seebeck_effect_dissimilar_conductors",
+          "candidate_component": 1,
+          "candidate_wording": "균질한 서로 다른 열전대 소선의 온도구배에 의해 단자 열기전력이 생기며 고입력임피던스 계기로 측정한다.",
+          "runtime_anchor_id": "thermocouple_seebeck_effect_dissimilar_conductors",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "thermocouple_seebeck_effect_dissimilar_conductors",
+          "candidate_component": 2,
+          "candidate_wording": "열기전력은 두 재료의 온도의존 제벡 계수 차를 적분하여 구하므로 전 범위에서 일정 감도로 선형화할 수 없다.",
+          "runtime_anchor_id": "thermocouple_seebeck_effect_dissimilar_conductors",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "thermocouple_seebeck_effect_dissimilar_conductors"
+        ],
+        "runtime_anchor_ids": [
+          "thermocouple_seebeck_effect_dissimilar_conductors"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "BIPM Part 1 §2 equations (1)–(5) supports thermoelectric voltage as an integral of temperature-dependent Seebeck coefficients and the material-pair distinction. The candidate correctly scopes homogeneous wires and distinguishes open-circuit voltage from loop current; both components map to the same anchor."
+    },
+    {
+      "topic_id": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+      "anchor_id": "thermocouple_reference_junction_compensation",
+      "before_statement": "현대의 냉접점 보상은 기준접점을 실제 0°C로 유지하는 방식만을 의미하지 않는다. 일반적으로 입력 단자 주변의 온도를 별도 센서로 측정하고, 해당 기준접점 온도에 대응하는 열기전력을 계산하여 측정 열기전력과 결합한 뒤 측정접점 온도로 환산한다. CJC 센서 위치, 단자대의 등온성, 내부 온도구배와 보상 알고리즘은 오차에 영향을 준다.",
+      "before_sha256": "d148e5b1f2437e8c807d0dff230adf5ce1d08685e71cae600680afd5caf500c6",
+      "after_statement_exact_component_wording_joined": "측정 단자의 기준접점 온도를 측정하여 해당 열전대 형식의 기준 열기전력을 측정 전압에 더한 뒤 온도로 역변환한다. 보상 센서와 기준접점의 온도 불일치 및 열적 추종 오차는 보상 오차를 일으킨다.",
+      "after_sha256": "01fe9974daa402e97a976e5b70da57f7caaf48aab59343be58a39c3d30f6484d",
+      "sources": [
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part1.pdf/d23088f8-3bab-bacc-0cae-7358eb2666b4",
+          "locator": "§4.6; §4.7.1 equations (8)–(9); §5.5",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.analog.com/en/resources/app-notes/an-28f.html",
+          "locator": "Cold Junction Compensation; Figure 7 and text on CJC sensor temperature tracking and isothermal placement",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Specifies voltage-domain reference-function correction and makes reference sensor/junction temperature mismatch an error source.",
+      "essential_conditions_preserved_or_added": [
+        "voltage signs/polarity must follow the selected thermocouple type and wiring",
+        "CJC sensor and reference terminals must be isothermal and thermally tracking",
+        "same thermocouple-type reference function/algorithm"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "thermocouple_reference_junction_compensation",
+          "candidate_component": 1,
+          "candidate_wording": "측정 단자의 기준접점 온도를 측정하여 해당 열전대 형식의 기준 열기전력을 측정 전압에 더한 뒤 온도로 역변환한다.",
+          "runtime_anchor_id": "thermocouple_reference_junction_compensation",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "thermocouple_reference_junction_compensation",
+          "candidate_component": 2,
+          "candidate_wording": "보상 센서와 기준접점의 온도 불일치 및 열적 추종 오차는 보상 오차를 일으킨다.",
+          "runtime_anchor_id": "thermocouple_reference_junction_compensation",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "thermocouple_reference_junction_compensation"
+        ],
+        "runtime_anchor_ids": [
+          "thermocouple_reference_junction_compensation"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "BIPM Part 1 §4.7.1 and §5.5 plus ADI AN-28 cold-junction/isothermal-placement discussion support measured reference-junction compensation and terminal temperature mismatch error. The candidate correctly names sign/polarity and isothermal conditions; same owner."
+    },
+    {
+      "topic_id": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+      "anchor_id": "thermocouple_extension_compensating_wire_polarity",
+      "before_statement": "연장도선은 지정된 온도 범위에서 해당 열전대와 동일하거나 유사한 열기전력 특성을 갖도록 제작한다. 보상도선은 특정 제한 온도 범위에서 원 열전대의 열기전력 특성을 근사하는 별도 합금일 수 있다. 둘 다 단순 저저항 전선이 아니다. 종류, 극성, 허용온도, 접속 위치와 커넥터 재질을 확인해야 한다. 극성이 반대로 연결되면 온도 변화 방향이 반대로 나타나거나 큰 측정오차가 발생한다.",
+      "before_sha256": "198c1d0656aed1306d73f80bdd617ab7d7a660ae5bd04e06fd75f61b2207f9d3",
+      "after_statement_exact_component_wording_joined": "연장도선과 보상도선은 지정 온도범위에서 해당 열전대쌍의 열기전력 특성을 유지하거나 근사하도록 선택한다. 소선·연장도선 접속부는 등온으로 유지하고 형식·극성·커넥터 및 사용온도 조건을 확인한다.",
+      "after_sha256": "aa6a3a92033a5dc1ec8ce2762f942c7735724bfceaeb74272d33deaca8d2e762",
+      "sources": [
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part1.pdf/d23088f8-3bab-bacc-0cae-7358eb2666b4",
+          "locator": "§4.3 extension/compensating leads; §4.4 connectors; §5.6; pp.41–42 discussion of extension-wire gradients and isothermal junctions",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Scopes extension/compensating wire behavior by designated range and adds isothermal connection and correct type/polarity checks; omits deterministic reversal-error direction.",
+      "essential_conditions_preserved_or_added": [
+        "wire type and its permitted temperature range",
+        "keep dissimilar junctions and extension-wire terminations isothermal",
+        "a polarity-reversal effect depends on reversed segment and junction temperatures"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "thermocouple_extension_compensating_wire_polarity",
+          "candidate_component": 1,
+          "candidate_wording": "연장도선과 보상도선은 지정 온도범위에서 해당 열전대쌍의 열기전력 특성을 유지하거나 근사하도록 선택한다.",
+          "runtime_anchor_id": "thermocouple_extension_compensating_wire_polarity",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "thermocouple_extension_compensating_wire_polarity",
+          "candidate_component": 2,
+          "candidate_wording": "소선·연장도선 접속부는 등온으로 유지하고 형식·극성·커넥터 및 사용온도 조건을 확인한다.",
+          "runtime_anchor_id": "thermocouple_extension_compensating_wire_polarity",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "thermocouple_extension_compensating_wire_polarity"
+        ],
+        "runtime_anchor_ids": [
+          "thermocouple_extension_compensating_wire_polarity"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "BIPM Part 1 §4.3 and §5.6 support extension/compensating lead distinctions, limitations, polarity and connection effects. The candidate removes the overbroad deterministic error-size claim and adds isothermal-junction conditions. Same anchor; support remains conditional on designated type/temperature range."
+    },
+    {
+      "topic_id": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+      "anchor_id": "thermocouple_signal_conditioning_noise_grounding",
+      "before_statement": "열전대 출력은 보통 mV 수준이므로 증폭기 입력 offset, 공통모드 전압, EMI, 접지전위차와 절연저하의 영향을 받기 쉽다. 신호처리기는 다음 기능을 수행할 수 있다. 저수준 차동전압 측정 냉접점 온도 측정 열전대 종류별 선형화 단선 감지 필터링 절연 4–20 mA 또는 digital signal 변환 차폐와 접지는 설치환경과 주파수 특성을 고려하여 적용해야 한다.",
+      "before_sha256": "90c668c2a41e35002b7ffe9fdb8ec4b08377a0c3e3d66b02f36ee3e3b44d8af6",
+      "after_statement_exact_component_wording_joined": "열전대의 낮은 전압을 측정할 때 오프셋, 공통모드와 EMI 및 접지경로 영향을 고려한다. 필요한 신호처리 기능은 형식별 보상·선형화와 필터·진단·절연·출력 형식을 포함하여 해당 회로 요구에 맞게 선택한다.",
+      "after_sha256": "643a56c77d5f60e9e4d5f1b4dbc80ff51dcc38bc6ba737739045c70b5c8a9779",
+      "sources": [
+        {
+          "url": "https://www.analog.com/en/resources/app-notes/an-28f.html",
+          "locator": "Signal Conditioning Issues; Cold Junction Compensation; Amplifier Selection; Signal Conditioning Issues on common-mode, noise, filtering and isolation",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/3b47.pdf",
+          "locator": "§3B47 data sheet pp.1–3, example of CJC, linearization, filtering, isolation, open-input indication and standardized outputs; product-specific example only",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Qualifies conditioning features as selectable for the actual circuit; retains low-level, common-mode/noise, grounding-path considerations.",
+      "essential_conditions_preserved_or_added": [
+        "listed functions are options, not built-in requirements for every device",
+        "shielding/grounding depends on the actual circuit, frequency, and environment",
+        "ADI 3B47 datasheet is an obsolete product example, not a general feature guarantee"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "thermocouple_signal_conditioning_noise_grounding",
+          "candidate_component": 1,
+          "candidate_wording": "열전대의 낮은 전압을 측정할 때 오프셋, 공통모드와 EMI 및 접지경로 영향을 고려한다.",
+          "runtime_anchor_id": "thermocouple_signal_conditioning_noise_grounding",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "thermocouple_signal_conditioning_noise_grounding",
+          "candidate_component": 2,
+          "candidate_wording": "필요한 신호처리 기능은 형식별 보상·선형화와 필터·진단·절연·출력 형식을 포함하여 해당 회로 요구에 맞게 선택한다.",
+          "runtime_anchor_id": "thermocouple_signal_conditioning_noise_grounding",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "thermocouple_signal_conditioning_noise_grounding"
+        ],
+        "runtime_anchor_ids": [
+          "thermocouple_signal_conditioning_noise_grounding"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "ADI AN-28 supports low-level thermocouple conditioning and error sources; the cited device sheet is only an example, not a general feature guarantee. The proposal correctly changes the feature list to selectable circuit functions and retains the original anchor owner."
+    },
+    {
+      "topic_id": "thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization",
+      "anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching",
+      "before_statement": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+      "before_sha256": "d7ed4c36cf9bc0d7978fa5ed878956a7ff80e0c86f5e1dd40e2513199b203ac8",
+      "after_statement_exact_component_wording_joined": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+      "after_sha256": "0e8836c9f8fde0be286ccf5a57ad33a8e6871e4ad30036d4d920dd0622418f69",
+      "sources": [
+        {
+          "url": "https://www.tdk-electronics.tdk.com/download/539056/d78540dfe0589d2bd90cabef477c90b9/pdf-general-technical-information.pdf",
+          "locator": "§2 Definition; §3 Structure and function, pp.2–3/Figs.2–3 (PTC region followed by decrease outside coefficient region)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Limits positive resistance coefficient to the operating region and distinguishes switching transition behavior from global monotonicity.",
+      "essential_conditions_preserved_or_added": [
+        "specific PTC material and operating range",
+        "distinguish ordinary positive-coefficient behavior from ceramic switching PTC",
+        "do not infer full-temperature-range monotonic increase"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching",
+          "candidate_component": 1,
+          "candidate_wording": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다.",
+          "runtime_anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching",
+          "candidate_component": 2,
+          "candidate_wording": "세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+          "runtime_anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "thermistor_ptc_positive_temperature_coefficient_switching"
+        ],
+        "runtime_anchor_ids": [
+          "thermistor_ptc_positive_temperature_coefficient_switching"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "TDK technical information §2–3 and Fig. 2 support the PTC behavior over its operating/switching region and show that resistance is not globally monotonic over all temperatures. The originally cited TDK URL was not the accessible copy in this review; the publisher-hosted matching technical PDF was reopened at https://www.tdk-electronics.tdk.com/download/539056/d78540dfe0589d2bd90cabef477c90b9/pdf-general-technical-information.pdf. Candidate stays within the same anchor."
+    },
+    {
+      "topic_id": "thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization",
+      "anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe",
+      "before_statement": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+      "before_sha256": "af80bce570743bf41bf5a0150b34fbc25bfe8d3fb5e87576a2f7a66996b407c4",
+      "after_statement_exact_component_wording_joined": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+      "after_sha256": "7c631743a8b3b9f884e53a1f46cbc58a2de3828d9157c1c61740d99d9cac93a8",
+      "sources": [
+        {
+          "url": "https://www.ti.com/lit/ds/symlink/ads124s08.pdf",
+          "locator": "ADS124S06/S08 datasheet Rev C §9.3.9.3, printed p.52; §9.3.10 Status Register (device-specific burnout current source tests and ambiguous fault signatures)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Changes universal fault-identification and fail-safe claim into device/circuit-specific diagnostic capability and application-defined safety response.",
+      "essential_conditions_preserved_or_added": [
+        "the cited TI behavior is specific to ADS124S0x burnout-current diagnostics",
+        "full-scale is not unique to open circuit (may also mean overload/reference absent); near zero can indicate short and can be ambiguous",
+        "test currents can corrupt precision readings; disable for precision measurement",
+        "safety response requires the actual SRS/device design"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe",
+          "candidate_component": 1,
+          "candidate_wording": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다.",
+          "runtime_anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe",
+          "candidate_component": 2,
+          "candidate_wording": "검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+          "runtime_anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "thermistor_fault_diagnostics_open_short_range_fail_safe"
+        ],
+        "runtime_anchor_ids": [
+          "thermistor_fault_diagnostics_open_short_range_fail_safe"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "TI ADS124S08 §9.3.9.3 supports device-specific burnout-current diagnostics, not a universal requirement that every thermistor system distinguish every failure or implement a particular safe response. Candidate removes that universal mandate and makes detection and safety response requirements application/device-specific. Same anchor; device-specific source scope is explicit."
+    },
+    {
+      "topic_id": "temperature_measurement_error_heat_transfer",
+      "anchor_id": "temperature_heat_resistance_model",
+      "before_statement": "전도 열저항, 대류 열저항, 복사 열저항을 이용하면 측정온도가 대상 온도와 주변 온도 사이에서 열저항 분배에 의해 결정되는 것으로 해석할 수 있다.",
+      "before_sha256": "ec7005b0e68664f57af9a99669d5a46ebd66ab69874af3663abef13f76ae408f",
+      "after_statement_exact_component_wording_joined": "정상상태에서 내부 발열이 없는 센서는 연결된 대상·주변과의 전도·대류·복사 열수지로 온도를 계산한다. 복사 등가 열전달계수는 온도에 의존하므로 일정 열저항망은 선정 운전점의 가정 또는 선형화 범위에서 사용한다.",
+      "after_sha256": "e17e5099c9cf94d9e3ae74257195fe95e7c550f5f4bfb05dbd22bc25daff1b86",
+      "sources": [
+        {
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf",
+          "locator": "HT-02 conduction §2, Equivalent Resistance Method pp.8–10; convection pp.18–21; radiation pp.26–29 including T⁴ law",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf",
+          "locator": "§4.1 self-heating; applicability caveat for internal dissipation",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Adds steady-state/no-internal-heating conditions and treats radiation coefficient as temperature-dependent, using a selected operating-point approximation.",
+      "essential_conditions_preserved_or_added": [
+        "steady state and lumped-temperature model appropriate",
+        "exclude internal/self heating unless explicitly modeled",
+        "include geometry, emissivity and absolute temperatures for radiation",
+        "temperature-dependent radiation coefficient is only approximated/linearized at a selected operating point"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "temperature_heat_resistance_model",
+          "candidate_component": 1,
+          "candidate_wording": "정상상태에서 내부 발열이 없는 센서는 연결된 대상·주변과의 전도·대류·복사 열수지로 온도를 계산한다.",
+          "runtime_anchor_id": "temperature_heat_resistance_model",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "temperature_heat_resistance_model",
+          "candidate_component": 2,
+          "candidate_wording": "복사 등가 열전달계수는 온도에 의존하므로 일정 열저항망은 선정 운전점의 가정 또는 선형화 범위에서 사용한다.",
+          "runtime_anchor_id": "temperature_heat_resistance_model",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "temperature_measurement_error_heat_transfer",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "temperature_heat_resistance_model"
+        ],
+        "runtime_anchor_ids": [
+          "temperature_heat_resistance_model"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "DOE Handbook HT-02 conduction/convection/radiation sections support the heat-transfer modes; BIPM IPRT §4.1 covers self-heating. The candidate explicitly limits a lumped resistance analogy to steady state/no internal heat and linearizes temperature-dependent radiation at an operating point. Same owner."
+    },
+    {
+      "topic_id": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+      "anchor_id": "rtd_metal_resistance_temperature_principle",
+      "before_statement": "RTD는 R=ρl/A에서 금속 비저항 ρ가 온도에 따라 변하는 성질을 주된 변환원리로 이용하며, 백금은 안정성·재현성·내식성이 우수하여 널리 사용된다.",
+      "before_sha256": "327526c1223ecba38a55b3943d2311c2e31e594b6d00590db7f13e9b2f8e8460",
+      "after_statement_exact_component_wording_joined": "금속 RTD는 금속 저항의 온도의존성을 이용한다. 균일 도체에서는 R=ρl/A로 비저항과 기하 영향을 구분한다. 백금 RTD의 적합성은 센서 구조, 스트레인, 온도 및 화학환경 조건에서 평가한다.",
+      "after_sha256": "6ae571df993dc03a6425a75dcd54756e31ccc9b5653c08ccea941f1833d3dbbd",
+      "sources": [
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf",
+          "locator": "§2.1 Resistance and resistivity; §§2.2 and 2.5.2–2.5.5 construction, range and environment; §4 performance limitations",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "States metal resistance-temperature mechanism and uniform-conductor geometry relation separately; removes categorical platinum suitability claim.",
+      "essential_conditions_preserved_or_added": [
+        "R=ρl/A assumes uniform conductor geometry/material",
+        "separate resistivity temperature change from thermal expansion/geometry change",
+        "platinum stability/chemical suitability depends on structure, temperature and environment"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "rtd_metal_resistance_temperature_principle",
+          "candidate_component": 1,
+          "candidate_wording": "금속 RTD는 금속 저항의 온도의존성을 이용한다. 균일 도체에서는 R=ρl/A로 비저항과 기하 영향을 구분한다.",
+          "runtime_anchor_id": "rtd_metal_resistance_temperature_principle",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "rtd_metal_resistance_temperature_principle",
+          "candidate_component": 2,
+          "candidate_wording": "백금 RTD의 적합성은 센서 구조, 스트레인, 온도 및 화학환경 조건에서 평가한다.",
+          "runtime_anchor_id": "rtd_metal_resistance_temperature_principle",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "rtd_metal_resistance_temperature_principle"
+        ],
+        "runtime_anchor_ids": [
+          "rtd_metal_resistance_temperature_principle"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "BIPM IPRT §§1–2 and §4 support metal resistivity temperature dependence, construction effects and platinum stability. The current statement overgeneralizes corrosion resistance; the candidate removes that categorical property claim, separates the uniform-conductor R=ρl/A model, and makes suitability dependent on sensor construction and chemical environment. Same anchor owner."
+    },
+    {
+      "topic_id": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+      "anchor_id": "rtd_pt100_reference_resistance_alpha_standard",
+      "before_statement": "Pt100은 0℃에서 공칭저항이 100 Ω인 백금 RTD이며, 대표 산업용 표준 특성의 평균 온도계수 α는 약 0.00385/℃이다.",
+      "before_sha256": "fffd7952f4feb5aaefcdcb3c6922576647214f02ae5fc198de8133ebd61f7d1a",
+      "after_statement_exact_component_wording_joined": "Pt100은 0°C에서 공칭저항 100Ω인 백금 저항온도계이다. 대표 IEC 계열 특성의 0–100°C 평균 α는 약 0.00385/°C이며 실제 적용 계수·허용오차는 해당 센서/규격으로 확인한다.",
+      "after_sha256": "dc7850183d45d090f2d9eb3d9d033cf11b159ee2b258aeba3ac5fae40df055c3",
+      "sources": [
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf",
+          "locator": "§1 Pt100; §2.4 and §2.4.2; Appendix A §§A1.1–A1.3 defining mean α over 0–100 °C and IEC curve",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.minco.com/resource-center/rtd-temperature-vs-resistance-table/",
+          "locator": "Platinum RTD table rows PA/PB/PD/PE/PM, base resistance and TCR; manufacturer table shows non-IEC curves as well",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Separates Pt100 nominal 0 °C value from representative IEC-style mean α; directs implementation tolerance to the applicable sensor/standard.",
+      "essential_conditions_preserved_or_added": [
+        "Pt100 nominal resistance is at 0 °C; do not treat it as an individual calibrated value",
+        "α is the average normalized resistance coefficient over 0–100 °C, not instantaneous dR/dT",
+        "0.00385 is representative of IEC-style curve only; other platinum curves exist"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "rtd_pt100_reference_resistance_alpha_standard",
+          "candidate_component": 1,
+          "candidate_wording": "Pt100은 0°C에서 공칭저항 100Ω인 백금 저항온도계이다.",
+          "runtime_anchor_id": "rtd_pt100_reference_resistance_alpha_standard",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "rtd_pt100_reference_resistance_alpha_standard",
+          "candidate_component": 2,
+          "candidate_wording": "대표 IEC 계열 특성의 0–100°C 평균 α는 약 0.00385/°C이며 실제 적용 계수·허용오차는 해당 센서/규격으로 확인한다.",
+          "runtime_anchor_id": "rtd_pt100_reference_resistance_alpha_standard",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "rtd_pt100_reference_resistance_alpha_standard"
+        ],
+        "runtime_anchor_ids": [
+          "rtd_pt100_reference_resistance_alpha_standard"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "BIPM IPRT §§1, 2.4 and 2.4.2 supports Pt100 nominal resistance and the IEC-style resistance ratio/sensitivity; Minco table shows other platinum TCR curves also exist. Proposal qualifies α as representative 0–100 °C average and directs the user to the applicable sensor/standard. Same owner."
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_ids_ips_monitoring",
+      "before_statement": "NIST SP 800-82 Rev. 3은 네트워크 모니터링에서 IDS·IPS와 행동 이상탐지 도구가 비정상·의심 트래픽 경보를 지원하고, OT의 정상 통신 기준선과 센서 시험·튜닝이 중요하다고 설명한다. 센서의 장애 동작(fail-safe/fail-open)과 OT 성능영향도 배치 전에 고려한다.",
+      "before_sha256": "938ae5583b8a943e08920bf1dde270931b06f9ce75b9c9607b51a81bc6cc5a0a",
+      "after_statement_exact_component_wording_joined": "IDS·IPS·행동 이상탐지는 정상 통신 기준선과 대조하여 의심 트래픽 경보를 지원한다. 배치 전 네트워크 센서의 고장 동작, 시험·튜닝 및 OT 성능 영향을 검토한다.",
+      "after_sha256": "788d8b2722113e0fdbfce8c1d9c1f3a6e06e520279a8732f3ab82d565b9d1349",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.3.2.1 Network Monitoring, printed pp.128–130/PDF pp.145–147 (normal-state baseline, IDS/IPS alerts, sensor test/tuning, OT impact, failure behavior)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Bounds monitoring to OT network behavior and alert interpretation; adds test/tuning, performance impact, and device failure-mode review.",
+      "essential_conditions_preserved_or_added": [
+        "OT network; baseline and alerts require context/interpretation",
+        "test and tune sensors before deployment; consider performance/safety impact",
+        "choose/assess sensor fail-open/fail-safe behavior; do not imply process safety response is set by IDS/IPS"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "sw09_ids_ips_monitoring",
+          "candidate_component": 1,
+          "candidate_wording": "IDS·IPS·행동 이상탐지는 정상 통신 기준선과 대조하여 의심 트래픽 경보를 지원한다.",
+          "runtime_anchor_id": "sw09_ids_ips_monitoring",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "sw09_ids_ips_monitoring",
+          "candidate_component": 2,
+          "candidate_wording": "배치 전 네트워크 센서의 고장 동작, 시험·튜닝 및 OT 성능 영향을 검토한다.",
+          "runtime_anchor_id": "sw09_ids_ips_monitoring",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "sw09_ids_ips_monitoring"
+        ],
+        "runtime_anchor_ids": [
+          "sw09_ids_ips_monitoring"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "NIST SP 800-82r3 §6.3.2.1, printed pp.129–130/PDF pp.146–147, supports monitoring/tuning and network sensor fail-safe/fail-open consideration. Candidate precisely states network-sensor failure mode and separates it from process safety response. Same anchor."
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_authorization",
+      "before_statement": "NIST SP 800-82 Rev. 3은 논리적 접근통제가 시스템·데이터·네트워크 접근을 제한하며 ACL은 허용·거부 규칙, RBAC는 role·hierarchy·constraint, ABAC는 subject·object attribute에 따른 접근결정을 지원한다고 설명한다.",
+      "before_sha256": "cd7e50e29e4b1e0448a8635b8c47168a97dbcc27a717999e1d4ebd4cb26450c2",
+      "after_statement_exact_component_wording_joined": "논리적 접근통제는 시스템·데이터·네트워크의 접근을 제한한다. ACL은 허용·거부 규칙, RBAC는 역할·계층·제약, ABAC는 주체·객체 속성에 따른 접근결정을 표현한다.",
+      "after_sha256": "c19fbd7bc13b9fcd820f850e267d0be3389f9427b5f783e53a6906f8ce8196d0",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.2.1.1 Logical Access Controls, printed pp.98–99/PDF pp.114–115 (logical controls; ACL, RBAC roles/hierarchies/constraints, ABAC attributes)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Summarizes logical access controls and distinguishes ACL rules, RBAC roles/hierarchies/constraints, and ABAC attributes.",
+      "essential_conditions_preserved_or_added": [
+        "ACL/RBAC/ABAC are distinct approaches, not interchangeable",
+        "RBAC roles/hierarchies/constraints; ABAC decisions depend on subject/object attributes",
+        "NIST guidance, applied according to OT criticality and operating requirements"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "sw09_authorization",
+          "candidate_component": 1,
+          "candidate_wording": "논리적 접근통제는 시스템·데이터·네트워크의 접근을 제한한다.",
+          "runtime_anchor_id": "sw09_authorization",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "sw09_authorization",
+          "candidate_component": 2,
+          "candidate_wording": "ACL은 허용·거부 규칙, RBAC는 역할·계층·제약, ABAC는 주체·객체 속성에 따른 접근결정을 표현한다.",
+          "runtime_anchor_id": "sw09_authorization",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "sw09_authorization"
+        ],
+        "runtime_anchor_ids": [
+          "sw09_authorization"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "NIST SP 800-82r3 §6.2.1.1, printed pp.98–99/PDF pp.115–116, directly describes logical access controls and ACL/RBAC/ABAC. Candidate expresses the models as a compact comparison without implying they are interchangeable. Same anchor; no double credit indicated."
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_vulnerability_management",
+      "before_statement": "NIST SP 800-82 Rev. 3은 취약점 식별에 자동·수동 기법과 수동·능동 스캔을 사용할 수 있다고 설명한다. 스캔은 새 취약점 포착을 위해 지속 수행할 수 있으나, OT 구성요소·통신에 미칠 영향을 오프라인 사전시험 등으로 평가한 뒤 운영환경 적용 여부를 결정한다.",
+      "before_sha256": "df2c630cec26678876095b9a2fc9283058bfbf5cc9ae38779385144b460cbc92",
+      "after_statement_exact_component_wording_joined": "취약점 관리는 자동·수작업 절차와 수동형 감시·능동형 스캔을 구별한다. 능동 스캔은 대상에 직접 질의하므로 OT 영향 사전시험과 운전조건에 따른 배치 판단이 필요하다.",
+      "after_sha256": "b093666378f7e772c10d9b7d3870ca1fcee303de373a9fdd1c580aa18f02e1dd",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.3.2.4 Vulnerability Scanning, printed pp.133–134; Appendix E.2.2–E.2.3, printed pp.209–210 (manual/passive/active distinctions, active scan risks and planned outage)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Separates manual, passive, and active identification methods and adds OT testing/impact planning for active scans.",
+      "essential_conditions_preserved_or_added": [
+        "distinguish manual process, passive scan and active scan; passive cannot discover silent devices",
+        "active probes can affect sensitive OT; test before production and schedule according to risk/operation",
+        "do not interpret as blanket permission or obligation for active scanning"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "sw09_vulnerability_management",
+          "candidate_component": 1,
+          "candidate_wording": "취약점 관리는 자동·수작업 절차와 수동형 감시·능동형 스캔을 구별한다.",
+          "runtime_anchor_id": "sw09_vulnerability_management",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "sw09_vulnerability_management",
+          "candidate_component": 2,
+          "candidate_wording": "능동 스캔은 대상에 직접 질의하므로 OT 영향 사전시험과 운전조건에 따른 배치 판단이 필요하다.",
+          "runtime_anchor_id": "sw09_vulnerability_management",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "sw09_vulnerability_management"
+        ],
+        "runtime_anchor_ids": [
+          "sw09_vulnerability_management"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "NIST SP 800-82r3 §6.3.2/§6.3.2.5, printed pp.128–133, and Appendix E.2, printed pp.208–209, support differing vulnerability identification/scanning methods and evaluating OT impact before active scans. Candidate correctly distinguishes manual process from passive scan and active scan, avoiding a blanket permission for continuous active scanning. Same anchor."
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_supplier_assurance",
+      "before_statement": "NIST SP 800-82 Rev. 3은 vendor OT hardware·software·firmware의 authenticity를 확인할 serial number, checksum, digital certificate·signature 등 식별정보를 기록·추적하고, OEM 또는 authorized reseller 경로를 고려하며 공급자를 지속적으로 평가·검토하도록 권고한다.",
+      "before_sha256": "3e7f2aca44efc9b2c75eb9465f387b36598527290eab0518a7b7796996440c3d",
+      "after_statement_exact_component_wording_joined": "NIST는 식별정보·구매경로·공급자 평가를 함께 추적하는 공급망 위험관리를 권고한다. 체크섬/해시는 신뢰한 기준과의 무결성 비교에 사용하며 서명/인증서의 신원 확인과 구별한다.",
+      "after_sha256": "a4cb304ffe27af4fee106c8b548a4ba7e5a5238e5ab4bb0526a77dc9d9f6a8db",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.1.5 Supply Chain Risk Management, printed p.96/PDF p.112; Appendix E.3.3–E.3.4, printed p.211/PDF p.227 (supplier/provenance tracking, file hashes, signatures)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Separates supplier provenance and assurance from file integrity and signature claims; keeps NIST recommendations scoped as risk-management guidance.",
+      "essential_conditions_preserved_or_added": [
+        "NIST uses recommendations (“should consider”), not universal legal mandate",
+        "serial/checksum/certificate/signature provenance checks depend on trusted reference and supply-chain context",
+        "hashing supports integrity comparison; signature/certificate has signer/authenticity role"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "sw09_supplier_assurance",
+          "candidate_component": 1,
+          "candidate_wording": "NIST는 식별정보·구매경로·공급자 평가를 함께 추적하는 공급망 위험관리를 권고한다.",
+          "runtime_anchor_id": "sw09_supplier_assurance",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "sw09_supplier_assurance",
+          "candidate_component": 2,
+          "candidate_wording": "체크섬/해시는 신뢰한 기준과의 무결성 비교에 사용하며 서명/인증서의 신원 확인과 구별한다.",
+          "runtime_anchor_id": "sw09_supplier_assurance",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "sw09_supplier_assurance"
+        ],
+        "runtime_anchor_ids": [
+          "sw09_supplier_assurance"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "NIST SP 800-82r3 §6.1.5, printed p.96/PDF p.113, lines 4079–4086, explicitly supports serials/checksums/certificates/signatures, OEM or authorized third-party reseller consideration, and continuing supplier reviews. The candidate correctly distinguishes integrity comparison against a trusted baseline from signature/certificate identity assurance. Same anchor."
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_trusted_recovery",
+      "before_statement": "Trusted recovery를 위한 NIST SP 800-82 Rev. 3의 OT 복구 권고는 사이버 사고에 손상된 자산·서비스를 사고 전 상태로 되돌리고, 관련 system state·data·configuration·program을 정기 백업하며 복구계획을 조직에 적절한 주기로 시험하도록 한다.",
+      "before_sha256": "5ddb9b8ccd198fa0593b04e35ffd767031fadf2dd424411b15057fa87ebb7034",
+      "after_statement_exact_component_wording_joined": "NIST는 사고로 손상된 OT 자산·서비스의 복구를 위해 관련 상태·자료·구성·프로그램의 백업과 복원 절차를 권고한다. 복구 목표는 안전을 우선하며 조직에 적합한 간격으로 계획을 시험한다.",
+      "after_sha256": "577e7c0746b5bc5238735c4bafa76d84bf334f87c2a26e1cfe9c5d0bba93169e",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§3.3.9 Recovery and Restoration, printed pp.42–43/PDF pp.59–60; §5.1.1 OT safety priority; §6.2.4.5 response/recovery plans and testing, printed pp.130–132",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Focuses recovery on OT assets/services, safety-first priority, and organization-suitable plan testing.",
+      "essential_conditions_preserved_or_added": [
+        "recovery plan is organization- and service-specific; safety priority precedes availability/integrity/confidentiality in OT",
+        "restore only validated/known-good data/configuration; backup presence alone does not certify cleanliness",
+        "test plans/restore procedures in a way compatible with operational and safety constraints"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "sw09_trusted_recovery",
+          "candidate_component": 1,
+          "candidate_wording": "NIST는 사고로 손상된 OT 자산·서비스의 복구를 위해 관련 상태·자료·구성·프로그램의 백업과 복원 절차를 권고한다.",
+          "runtime_anchor_id": "sw09_trusted_recovery",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "sw09_trusted_recovery",
+          "candidate_component": 2,
+          "candidate_wording": "복구 목표는 안전을 우선하며 조직에 적합한 간격으로 계획을 시험한다.",
+          "runtime_anchor_id": "sw09_trusted_recovery",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "sw09_trusted_recovery"
+        ],
+        "runtime_anchor_ids": [
+          "sw09_trusted_recovery"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "NIST SP 800-82r3 §3.3.9 printed pp.42–43/PDF pp.59–60 plus §6.5.1/Appendix E.3 supports restoration and backing up relevant OT state/data/configuration/programs. The proposal adds safety priority and suitable plan testing, which are bounded organizational recommendations; its conditions correctly reject assuming any pre-incident image is clean. Same anchor."
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_backup_recovery_security",
+      "before_statement": "NIST SP 800-82 Rev. 3은 위험기반 OT backup plan에 백업 대상 파일, 주기, 복제본 수, 위치(예: offline 또는 off-site)와 보존기간을 정하도록 설명하며, immutable storage는 read-only 방식의 데이터 무결성 보강 선택지로 제시한다.",
+      "before_sha256": "958c0c010d9ab048b7184b8e188a8e4069d03bff8fea2c3302b21a72141db982",
+      "after_statement_exact_component_wording_joined": "백업 계획은 위험에 따라 대상·주기·복제본·위치·보존기간을 정한다. 불변 저장의 구현과 위협모델을 확인하여 백업의 변경 방지와 복원 가능성을 평가한다.",
+      "after_sha256": "c68d92f9c6e518451e0093b9c36c3e19bd77b56d5517c5a6d1f1850c7e4b9372",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.2.4.3 Backups, printed pp.112–113/PDF pp.127–129; Appendix E.3.1–E.3.4, printed pp.210–211/PDF pp.226–227 (risk-based plan, immutable/read-only storage, hash integrity, signatures)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "meaning_changes": "Adds risk-based backup planning and treats immutability as an additional control whose implementation and restore capability must be evaluated.",
+      "essential_conditions_preserved_or_added": [
+        "risk-based target, schedule, copies, location and retention",
+        "read-only immutable storage offers additional integrity but is not a universal guarantee against all privileged/admin bypass",
+        "test restoration and assess the actual threat model/implementation"
+      ],
+      "component_mapping": [
+        {
+          "original_anchor_id": "sw09_backup_recovery_security",
+          "candidate_component": 1,
+          "candidate_wording": "백업 계획은 위험에 따라 대상·주기·복제본·위치·보존기간을 정한다.",
+          "runtime_anchor_id": "sw09_backup_recovery_security",
+          "applied": false
+        },
+        {
+          "original_anchor_id": "sw09_backup_recovery_security",
+          "candidate_component": 2,
+          "candidate_wording": "불변 저장의 구현과 위협모델을 확인하여 백업의 변경 방지와 복원 가능성을 평가한다.",
+          "runtime_anchor_id": "sw09_backup_recovery_security",
+          "applied": false
+        }
+      ],
+      "ownership_scope_mirror": {
+        "topic_owner": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+        "old_anchor_id_preserved": true,
+        "original_anchor_ids": [
+          "sw09_backup_recovery_security"
+        ],
+        "runtime_anchor_ids": [
+          "sw09_backup_recovery_security"
+        ],
+        "score_owner_and_score_group": "preserve existing owner/group and scope; this report proposes no reassignment, split credit, or duplicate credit",
+        "question_contract_scope": "unchanged; source revision does not edit Question Contract or question-demand requirements"
+      },
+      "protected_exclusions": "unchanged; no exclusion IDs or overlays were modified",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "decision_scope": "source wording revision candidate only; not Topic approval, not Fact Anchor eligibility/score admission, not canonical application",
+      "approval": "NOT_APPROVED_FOR_CANONICAL_USE",
+      "score_effect": "none",
+      "applied": false,
+      "review_finding": "NIST SP 800-82r3 Appendix E.3.1–E.3.4, printed pp.210–211/PDF pp.227–228, supports risk-based backup contents/frequency/copies/location/retention, read-only immutable storage, and separate hash/signature integrity functions. Candidate correctly avoids implying read-only alone prevents all admin bypass and keeps threat model/restore validation in scope. Same anchor."
+    }
+  ],
+  "limitations": [
+    "Approval means the exact proposed sentence may proceed as a draft source revision under the existing workflow; it does not approve a whole Topic or admit scoring facts.",
+    "Conditions and limits are part of the approved wording envelope. Product-specific/example evidence must not be generalized beyond its row.",
+    "Source coverage was checked at listed locators; human review and normal source-hash, approval, validation and release gates remain unchanged."
+  ]
+}
