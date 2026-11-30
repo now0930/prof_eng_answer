@@ -4,13 +4,13 @@ Status: **IN_PROGRESS**. This checkpoint supersedes the 2026-11-30 execution sum
 
 ## Actual source work
 
-- Twenty-three independently reviewed draft source replacements remain applied: ten temperature statements and thirteen valve/actuator/HIPPS statements, preserving existing Anchor IDs, ownership, scoring metadata and question contracts. Their intended text mirrors were updated. Independent source review reports and per-Topic application reports are committed.
+- Twenty-two independently reviewed draft source replacements remain applied: ten temperature statements and twelve valve/actuator/HIPPS statements, preserving existing Anchor IDs, ownership, scoring metadata and question contracts. Their intended text mirrors were updated. The later expanded gas-flow candidate was restored to its promotion-pinned statement after three focused checks exposed the protected-source mismatch; its explicit four Registry conditions remain intact and the expanded source-backed proposal stays in review. Independent source review reports and per-Topic application reports are committed.
 - An attempted six-row OT wording update introduced six Registry/Topic identity regressions. It was reverted; the six tests passed again. The attempted review/application and regression finding remain in history. The approved Registry was not changed to conceal the mismatch.
 - Eight protected HOLD statements were restored to their exact pinned source snapshots. All 103 candidate-HOLD identities/hashes now reconcile; no HOLD was released or hash refreshed.
 - Sixty-seven previously promoted statements with drift were restored to their existing pinned wording. Six managed Topics were restored to complete, byte-exact source snapshots matching their existing approvals. Neither approval/status metadata nor approval hashes were edited.
 - Existing Registry regressions identified source/Registry wording drift. Another 303 exact Registry/frozen-source matches and fifteen complete prior wording snapshots were restored, with per-Topic audit reports. Counts overlap; they must not be added as a unique inventory total. Existing tests, Registry records and grading policy remain unchanged.
 
-Against input commit `187129a15d6f753b781f855f70edfb4e91937017`, 433 distinct statements differ in 61 Topics: 23 reviewed replacements and 410 restorations to protected or previously approved snapshots. The inventory still has 89 Topics and 2,096 Anchor identities; no new scoring unit was introduced. Earlier draft prose/review history is preserved in Git and versioned ledger records.
+Against input commit `187129a15d6f753b781f855f70edfb4e91937017`, 432 distinct statements differ in 61 Topics: 22 reviewed replacements and 410 restorations to protected or previously approved snapshots. The inventory still has 89 Topics and 2,096 Anchor identities; no new scoring unit was introduced. Earlier draft prose/review history is preserved in Git and versioned ledger records.
 
 ## Evidence and publication
 

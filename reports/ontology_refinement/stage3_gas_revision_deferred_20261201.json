@@ -1,0 +1,18 @@
+{
+  "status": "RESTORED_PROMOTION_PIN_EXPANDED_CANDIDATE_DEFERRED",
+  "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+  "anchor_id": "subcritical_flow_behavior",
+  "reason": "The expanded wording has primary-source support but changes an existing promotion-pinned statement. A draft wording review does not authorize refreshing the protected source review/promotion/Registry transition. Restore the existing exact statement; its four existing Registry relation conditions retain fixed upstream/model and non-choked scope. Keep the expanded candidate in the independent review report for a separately reviewed transition.",
+  "restored_statement": "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
+  "restored_statement_sha256": "c16849185d556447f6b16e040d71da60f79c5be9320816887198a5287b3142e6",
+  "discarded_applied_draft_statement": "입구 절대압력·온도, 가스 물성, 밸브 개도와 유량계수 및 배관 구성이 일정한 비초크 기체 유동에서 하류압력이 낮아지면 차압비 x=(p1−p2)/p1가 증가하고 팽창계수 Y는 감소한다. 이 조건에서 초크 경계 전까지 유량은 증가하며 초크 이후의 관계와 구분한다.",
+  "new_registry_or_pin_changes": false,
+  "retained_registry_conditions": [
+    "upstream_conditions_gas_properties_valve_state_and_relevant_coefficients_are_held_constant",
+    "the_flow_remains_subcritical_below_x_choked",
+    "the_standard_compressible_sizing_relation_q_is_proportional_to_y_times_sqrt_x_is_used",
+    "claim_does_not_extend_past_choking_or_to_other_two_phase_and_nonstandard_models"
+  ],
+  "candidate_review_report": "stage3_gas_fact_revision_review_20261201.json",
+  "score_effect": "none"
+}
