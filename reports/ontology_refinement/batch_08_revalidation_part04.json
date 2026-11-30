@@ -9,8 +9,8 @@
   },
   "total": 9,
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 4,
-    "PARTIALLY_SUPPORTED": 5
+    "SUPPORTED_WITH_SCOPE": 6,
+    "PARTIALLY_SUPPORTED": 3
   },
   "rows": [
     {
@@ -97,32 +97,70 @@
     {
       "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
       "anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching",
-      "statement": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+      "statement": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
       "prior_support": "PARTIALLY_SUPPORTED",
-      "source_support": "PARTIALLY_SUPPORTED",
-      "source_locator": "§2 Definition; §3 Structure and function, pp.2–3/Fig.2",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2 Definition; §3 Structure and function, pp.2–3/Figs.2–3 (PTC region followed by decrease outside coefficient region)",
       "source_urls": [
-        "https://www.tdk-electronics.tdk.com/download/185994/9efbad830a63f945a08e9836dcc81cda/pdf-general-technical-information.pdf"
+        "https://www.tdk-electronics.tdk.com/download/539056/d78540dfe0589d2bd90cabef477c90b9/pdf-general-technical-information.pdf"
       ],
-      "reason": "TDK는 양의 계수 구간 뒤 저항이 다시 감소할 수 있음을 명시한다. 원문을 전체 온도범위의 단조 증가로 읽으면 잘못이다.",
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
       "remaining_action": "원문 범위 한정을 실제 소스에 적용하려면 전체 Topic 검토·승인 필요; 신규 ID/점수 없이 후보 유지.",
       "approval": "NOT_APPROVED",
-      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+          "anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching",
+          "statement": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "§2 Definition; §3 Structure and function, pp.2–3/Fig.2",
+          "source_urls": [
+            "https://www.tdk-electronics.tdk.com/download/185994/9efbad830a63f945a08e9836dcc81cda/pdf-general-technical-information.pdf"
+          ],
+          "reason": "TDK는 양의 계수 구간 뒤 저항이 다시 감소할 수 있음을 명시한다. 원문을 전체 온도범위의 단조 증가로 읽으면 잘못이다.",
+          "remaining_action": "원문 범위 한정을 실제 소스에 적용하려면 전체 Topic 검토·승인 필요; 신규 ID/점수 없이 후보 유지.",
+          "approval": "NOT_APPROVED",
+          "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
       "anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe",
-      "statement": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+      "statement": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
-      "source_locator": "SBAS660C §9.3.9.3 Burn-Out Current Sources, printed p.52",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ADS124S06/S08 datasheet Rev C §9.3.9.3, printed p.52; §9.3.10 Status Register (device-specific burnout current source tests and ambiguous fault signatures)",
       "source_urls": [
         "https://www.ti.com/lit/ds/symlink/ads124s08.pdf"
       ],
-      "reason": "ADC 포화는 단선뿐 아니라 과입력·기준전압 부재에서도 발생한다. 모든 서미스터 입력에서 원인을 자동 구별한다는 요구는 성립하지 않는다.",
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
       "remaining_action": "해당 thermistor 회로·진단율·안전상태가 없으므로 보편 의무 수준 승인은 HOLD. TI 사례는 모든 장치의 진단 성능 증거가 아님.",
       "approval": "NOT_APPROVED",
-      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+          "anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe",
+          "statement": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "SBAS660C §9.3.9.3 Burn-Out Current Sources, printed p.52",
+          "source_urls": [
+            "https://www.ti.com/lit/ds/symlink/ads124s08.pdf"
+          ],
+          "reason": "ADC 포화는 단선뿐 아니라 과입력·기준전압 부재에서도 발생한다. 모든 서미스터 입력에서 원인을 자동 구별한다는 요구는 성립하지 않는다.",
+          "remaining_action": "해당 thermistor 회로·진단율·안전상태가 없으므로 보편 의무 수준 승인은 HOLD. TI 사례는 모든 장치의 진단 성능 증거가 아님.",
+          "approval": "NOT_APPROVED",
+          "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/temperature_measurement_error_heat_transfer/fact_anchor.json",

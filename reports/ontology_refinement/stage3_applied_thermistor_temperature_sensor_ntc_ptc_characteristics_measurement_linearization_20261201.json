@@ -1,0 +1,154 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization",
+  "anchor_count": 2,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "rows": [
+    {
+      "topic_id": "thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization",
+      "anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching",
+      "before_statement": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+      "before_sha256": "d7ed4c36cf9bc0d7978fa5ed878956a7ff80e0c86f5e1dd40e2513199b203ac8",
+      "after_statement": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+      "after_sha256": "0e8836c9f8fde0be286ccf5a57ad33a8e6871e4ad30036d4d920dd0622418f69",
+      "sources": [
+        {
+          "url": "https://www.tdk-electronics.tdk.com/download/539056/d78540dfe0589d2bd90cabef477c90b9/pdf-general-technical-information.pdf",
+          "locator": "§2 Definition; §3 Structure and function, pp.2–3/Figs.2–3 (PTC region followed by decrease outside coefficient region)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[5]",
+          "before": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+          "after": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json"
+        },
+        {
+          "json_path": "$.llm_profile.safe_conditions[5]",
+          "before": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+          "after": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[5].statement",
+          "before": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+          "after": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[5].accepted_explanations[0]",
+          "before": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+          "after": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[5].claim",
+          "before": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+          "after": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        },
+        {
+          "json_path": "$.safe_expressions[5]",
+          "before": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+          "after": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[5]",
+          "before": "PTC Thermistor는 온도가 상승하면 저항이 증가하며, 재료에 따라 특정 전이온도 부근에서 저항이 급격히 증가하는 스위칭 특성을 이용한다.",
+          "after": "PTC 서미스터는 지정된 동작 구간에서 온도 상승에 따라 저항이 증가하는 특성을 이용한다. 세라믹 스위칭 PTC는 기준 전이온도 부근의 급격한 저항 증가를 이용하며 전 구간 단조 증가는 보장되지 않는다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        }
+      ]
+    },
+    {
+      "topic_id": "thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization",
+      "anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe",
+      "before_statement": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+      "before_sha256": "af80bce570743bf41bf5a0150b34fbc25bfe8d3fb5e87576a2f7a66996b407c4",
+      "after_statement": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+      "after_sha256": "7c631743a8b3b9f884e53a1f46cbc58a2de3828d9157c1c61740d99d9cac93a8",
+      "sources": [
+        {
+          "url": "https://www.ti.com/lit/ds/symlink/ads124s08.pdf",
+          "locator": "ADS124S06/S08 datasheet Rev C §9.3.9.3, printed p.52; §9.3.10 Status Register (device-specific burnout current source tests and ambiguous fault signatures)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[13]",
+          "before": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+          "after": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json"
+        },
+        {
+          "json_path": "$.llm_profile.safe_conditions[13]",
+          "before": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+          "after": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[13].statement",
+          "before": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+          "after": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[13].accepted_explanations[0]",
+          "before": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+          "after": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[13].claim",
+          "before": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+          "after": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        },
+        {
+          "json_path": "$.safe_expressions[13]",
+          "before": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+          "after": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[13]",
+          "before": "Thermistor 입력은 단선, 단락, 범위이탈과 ADC 포화 상태를 구분하고 안전한 고장대응을 수행해야 한다.",
+          "after": "서미스터 입력의 고장 진단은 회로와 ADC의 시험 자극·상태정보를 이용하여 가능한 원인을 구분한다. 검출 범위와 고장 시 대응은 해당 장치 및 안전기능의 요구사항으로 정한다.",
+          "source_path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS (existing warnings preserved)",
+    "integration_release": "BLOCKED: identical six managed approval-hash blockers as before this continuation",
+    "full_pytest": "Pending final candidate comparison",
+    "promotion": "NOT_RUN"
+  }
+}
