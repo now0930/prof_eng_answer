@@ -7,10 +7,10 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "UNVERIFIED": 6,
+    "UNVERIFIED": 9,
     "PARTIALLY_SUPPORTED": 21,
     "DERIVED_WITH_SCOPE": 6,
-    "SUPPORTED_WITH_SCOPE": 17
+    "SUPPORTED_WITH_SCOPE": 14
   },
   "rows": [
     {
@@ -472,30 +472,62 @@
     {
       "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
       "anchor_id": "standard_volume_formula_structure",
-      "statement": "표준체적유량 기준의 가스 산정식은 FP·C·P1·Y와 √(xsizing/(M·T1·Z1)) 또는 이에 대응하는 가스 비중 항의 구조를 가진다.",
+      "statement": "Standard-volume gas equation은 FP·C·P1·Y와 sqrt(xsizing/(M·T1·Z1)) 또는 대응 gas-specific-gravity term의 구조를 갖는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
         "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
       ],
-      "reason": "§5.9.3 표준체적유량·압축성식에서 FP·Cv·P1·Y와 √(xsizing/(M·T1·Z1))의 구조를 확인했다. 표준 상태 및 단위 상수는 별도 적용한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "standard_volume_formula_structure",
+          "statement": "표준체적유량 기준의 가스 산정식은 FP·C·P1·Y와 √(xsizing/(M·T1·Z1)) 또는 이에 대응하는 가스 비중 항의 구조를 가진다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+          ],
+          "reason": "§5.9.3 표준체적유량·압축성식에서 FP·Cv·P1·Y와 √(xsizing/(M·T1·Z1))의 구조를 확인했다. 표준 상태 및 단위 상수는 별도 적용한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
       "anchor_id": "valve_pressure_drop_ratio_factor_meaning",
-      "statement": "압력강하비 계수 xT는 밸브 단독의 초크 유동 압력비 특성을 나타내는 제조사 계수이다.",
+      "statement": "xT는 bare valve의 choked-flow pressure-ratio 특성을 나타내는 manufacturer coefficient이다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
         "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
       ],
-      "reason": "§§5.9.1–5.9.2 및 기호표에서 xT는 부속 미포함 밸브의 초크 압력강하비 특성이다. 실제 기체의 한계에는 비열비 보정이 적용된다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "valve_pressure_drop_ratio_factor_meaning",
+          "statement": "압력강하비 계수 xT는 밸브 단독의 초크 유동 압력비 특성을 나타내는 제조사 계수이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+          ],
+          "reason": "§§5.9.1–5.9.2 및 기호표에서 xT는 부속 미포함 밸브의 초크 압력강하비 특성이다. 실제 기체의 한계에는 비열비 보정이 적용된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
@@ -528,16 +560,32 @@
     {
       "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
       "anchor_id": "xTP_fitting_adjusted_factor",
-      "statement": "xTP는 부착 배관부속의 영향을 반영한 압력강하비 계수이다.",
+      "statement": "xTP는 attached fittings의 영향을 포함한 pressure-drop-ratio factor이다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
         "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
       ],
-      "reason": "§5.9.1의 xTP는 직결 부속을 포함해 조정한 초크 특성의 압력강하비 계수다. 실제 초크 한계는 Fγ xTP로 산정한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "xTP_fitting_adjusted_factor",
+          "statement": "xTP는 부착 배관부속의 영향을 반영한 압력강하비 계수이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+          ],
+          "reason": "§5.9.1의 xTP는 직결 부속을 포함해 조정한 초크 특성의 압력강하비 계수다. 실제 초크 한계는 Fγ xTP로 산정한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
