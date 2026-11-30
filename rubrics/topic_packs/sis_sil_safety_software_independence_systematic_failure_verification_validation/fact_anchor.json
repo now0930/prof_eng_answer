@@ -146,7 +146,7 @@
     {
       "id": "application_program_role",
       "anchor_id": "application_program_role",
-      "statement": "안전 응용 프로그램은 안전 PLC의 안전 관련 논리를 구현한다. 프로그램 논리가 안전기능 명세를 정확하고 빠짐없이 구현하는지 검증한다.",
+      "statement": "Safety Application Program은 Safety PLC의 안전 관련 로직을 구현하며, 프로그램 로직이 안전 기능 명세를 올바르고 빠짐없이 구현하는지 검증해야 한다.",
       "importance": "core",
       "keywords": [
         "application program",
@@ -167,8 +167,8 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "안전 응용 프로그램은 안전 PLC의 안전 관련 논리를 구현한다. 프로그램 논리가 안전기능 명세를 정확하고 빠짐없이 구현하는지 검증한다.",
-      "description": "안전 응용 프로그램은 안전 PLC의 안전 관련 논리를 구현한다. 프로그램 논리가 안전기능 명세를 정확하고 빠짐없이 구현하는지 검증한다."
+      "claim": "Safety Application Program은 Safety PLC의 안전 관련 로직을 구현하며, 프로그램 로직이 안전 기능 명세를 올바르고 빠짐없이 구현하는지 검증해야 한다.",
+      "description": "Safety Application Program은 Safety PLC의 안전 관련 로직을 구현하며, 프로그램 로직이 안전 기능 명세를 올바르고 빠짐없이 구현하는지 검증해야 한다."
     },
     {
       "id": "software_safety_lifecycle",
@@ -254,7 +254,7 @@
     {
       "id": "systematic_not_simple_rate",
       "anchor_id": "systematic_not_simple_rate",
-      "statement": "소프트웨어의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다.",
+      "statement": "Software의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다.",
       "importance": "core",
       "keywords": [
         "systematic capability",
@@ -267,7 +267,7 @@
         "software failure rate"
       ],
       "accepted_explanations": [
-        "소프트웨어의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다.",
+        "Software의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다.",
         "정의, 적용조건, 수명주기 단계와 인접 개념의 관계를 인과적으로 설명한다."
       ],
       "rejected_explanations": [
@@ -275,13 +275,13 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "소프트웨어의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다.",
-      "description": "소프트웨어의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다."
+      "claim": "Software의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다.",
+      "description": "Software의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다."
     },
     {
       "id": "verification_definition",
       "anchor_id": "verification_definition",
-      "statement": "검증(Verification)은 각 단계의 산출물이 해당 단계의 입력 요구사항을 충족하는지 확인하는 활동이다.",
+      "statement": "Verification은 각 단계 산출물이 그 단계의 입력 요구를 만족하는지 확인한다.",
       "importance": "core",
       "keywords": [
         "verification",
@@ -294,7 +294,7 @@
         "requirements"
       ],
       "accepted_explanations": [
-        "검증(Verification)은 각 단계의 산출물이 해당 단계의 입력 요구사항을 충족하는지 확인하는 활동이다.",
+        "Verification은 각 단계 산출물이 그 단계의 입력 요구를 만족하는지 확인한다.",
         "정의, 적용조건, 수명주기 단계와 인접 개념의 관계를 인과적으로 설명한다."
       ],
       "rejected_explanations": [
@@ -302,8 +302,8 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "검증(Verification)은 각 단계의 산출물이 해당 단계의 입력 요구사항을 충족하는지 확인하는 활동이다.",
-      "description": "검증(Verification)은 각 단계의 산출물이 해당 단계의 입력 요구사항을 충족하는지 확인하는 활동이다."
+      "claim": "Verification은 각 단계 산출물이 그 단계의 입력 요구를 만족하는지 확인한다.",
+      "description": "Verification은 각 단계 산출물이 그 단계의 입력 요구를 만족하는지 확인한다."
     },
     {
       "id": "validation_definition",
@@ -416,7 +416,7 @@
     {
       "id": "separation_shared_resources",
       "anchor_id": "separation_shared_resources",
-      "statement": "BPCS와 SIS를 분리하더라도 센서, 전원, 네트워크, 엔지니어링 도구 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다.",
+      "statement": "BPCS와 SIS를 분리해도 Sensor, 전원, Network, Engineering Tool 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다.",
       "importance": "core",
       "keywords": [
         "BPCS",
@@ -431,7 +431,7 @@
         "shared resource"
       ],
       "accepted_explanations": [
-        "BPCS와 SIS를 분리하더라도 센서, 전원, 네트워크, 엔지니어링 도구 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다.",
+        "BPCS와 SIS를 분리해도 Sensor, 전원, Network, Engineering Tool 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다.",
         "정의, 적용조건, 수명주기 단계와 인접 개념의 관계를 인과적으로 설명한다."
       ],
       "rejected_explanations": [
@@ -439,13 +439,13 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "BPCS와 SIS를 분리하더라도 센서, 전원, 네트워크, 엔지니어링 도구 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다.",
-      "description": "BPCS와 SIS를 분리하더라도 센서, 전원, 네트워크, 엔지니어링 도구 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다."
+      "claim": "BPCS와 SIS를 분리해도 Sensor, 전원, Network, Engineering Tool 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다.",
+      "description": "BPCS와 SIS를 분리해도 Sensor, 전원, Network, Engineering Tool 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다."
     },
     {
       "id": "common_cause_dependency",
       "anchor_id": "common_cause_dependency",
-      "statement": "공통원인과 종속성은 채널 간 독립성 가정을 훼손하므로 정량·정성 평가에서 별도로 고려한다.",
+      "statement": "공통원인과 종속성은 독립 채널 가정을 훼손하므로 정량·정성 평가에서 별도 고려한다.",
       "importance": "core",
       "keywords": [
         "common cause",
@@ -458,7 +458,7 @@
         "beta factor"
       ],
       "accepted_explanations": [
-        "공통원인과 종속성은 채널 간 독립성 가정을 훼손하므로 정량·정성 평가에서 별도로 고려한다.",
+        "공통원인과 종속성은 독립 채널 가정을 훼손하므로 정량·정성 평가에서 별도 고려한다.",
         "정의, 적용조건, 수명주기 단계와 인접 개념의 관계를 인과적으로 설명한다."
       ],
       "rejected_explanations": [
@@ -466,13 +466,13 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "공통원인과 종속성은 채널 간 독립성 가정을 훼손하므로 정량·정성 평가에서 별도로 고려한다.",
-      "description": "공통원인과 종속성은 채널 간 독립성 가정을 훼손하므로 정량·정성 평가에서 별도로 고려한다."
+      "claim": "공통원인과 종속성은 독립 채널 가정을 훼손하므로 정량·정성 평가에서 별도 고려한다.",
+      "description": "공통원인과 종속성은 독립 채널 가정을 훼손하므로 정량·정성 평가에서 별도 고려한다."
     },
     {
       "id": "diversity_tradeoff",
       "anchor_id": "diversity_tradeoff",
-      "statement": "서로 다른 기술과 기능을 사용하는 다양성은 공통모드 고장을 줄이는 수단이지만 제거를 보장하지 않는다. 구현 복잡성 증가 등 절충요소를 평가하고 단순한 기술적 해법을 우선 검토한다.",
+      "statement": "다양한 기술·기능을 사용하는 것은 common-mode failure를 줄이는 한 수단이지만 제거를 보장하지 않는다. 복잡성 증가를 포함한 구현 trade-off를 함께 평가하고, 단순한 기술적 해법을 우선 검토한다.",
       "importance": "core",
       "keywords": [
         "diversity",
@@ -493,8 +493,8 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "서로 다른 기술과 기능을 사용하는 다양성은 공통모드 고장을 줄이는 수단이지만 제거를 보장하지 않는다. 구현 복잡성 증가 등 절충요소를 평가하고 단순한 기술적 해법을 우선 검토한다.",
-      "description": "서로 다른 기술과 기능을 사용하는 다양성은 공통모드 고장을 줄이는 수단이지만 제거를 보장하지 않는다. 구현 복잡성 증가 등 절충요소를 평가하고 단순한 기술적 해법을 우선 검토한다."
+      "claim": "다양한 기술·기능을 사용하는 것은 common-mode failure를 줄이는 한 수단이지만 제거를 보장하지 않는다. 복잡성 증가를 포함한 구현 trade-off를 함께 평가하고, 단순한 기술적 해법을 우선 검토한다.",
+      "description": "다양한 기술·기능을 사용하는 것은 common-mode failure를 줄이는 한 수단이지만 제거를 보장하지 않는다. 복잡성 증가를 포함한 구현 trade-off를 함께 평가하고, 단순한 기술적 해법을 우선 검토한다."
     },
     {
       "id": "certified_product_scope",
@@ -634,7 +634,7 @@
     {
       "id": "bidirectional_traceability",
       "anchor_id": "bidirectional_traceability",
-      "statement": "안전 수명주기 기록에서는 위험요인·위험도 분석, 안전요구사항, 안전기능 할당, 설계 및 검증 간 추적성을 유지한다.",
+      "statement": "안전수명주기 기록에서 Hazard/Risk 분석, 안전 요구사항, 안전기능 할당, 설계와 Verification 간 추적성을 유지한다.",
       "importance": "core",
       "keywords": [
         "traceability",
@@ -655,8 +655,8 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "안전 수명주기 기록에서는 위험요인·위험도 분석, 안전요구사항, 안전기능 할당, 설계 및 검증 간 추적성을 유지한다.",
-      "description": "안전 수명주기 기록에서는 위험요인·위험도 분석, 안전요구사항, 안전기능 할당, 설계 및 검증 간 추적성을 유지한다."
+      "claim": "안전수명주기 기록에서 Hazard/Risk 분석, 안전 요구사항, 안전기능 할당, 설계와 Verification 간 추적성을 유지한다.",
+      "description": "안전수명주기 기록에서 Hazard/Risk 분석, 안전 요구사항, 안전기능 할당, 설계와 Verification 간 추적성을 유지한다."
     },
     {
       "id": "modification_revalidation",
@@ -717,7 +717,7 @@
     {
       "id": "audit_role",
       "anchor_id": "audit_role",
-      "statement": "기능안전 감사(Functional Safety Audit)는 수명주기 활동과 관리체계가 계획에 따라 수행되는지 확인하는 활동이다.",
+      "statement": "Functional Safety Audit은 수명주기 활동과 관리체계가 계획대로 수행되는지 확인한다.",
       "importance": "important",
       "keywords": [
         "audit",
@@ -730,7 +730,7 @@
         "lifecycle"
       ],
       "accepted_explanations": [
-        "기능안전 감사(Functional Safety Audit)는 수명주기 활동과 관리체계가 계획에 따라 수행되는지 확인하는 활동이다.",
+        "Functional Safety Audit은 수명주기 활동과 관리체계가 계획대로 수행되는지 확인한다.",
         "정의, 적용조건, 수명주기 단계와 인접 개념의 관계를 인과적으로 설명한다."
       ],
       "rejected_explanations": [
@@ -738,13 +738,13 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "기능안전 감사(Functional Safety Audit)는 수명주기 활동과 관리체계가 계획에 따라 수행되는지 확인하는 활동이다.",
-      "description": "기능안전 감사(Functional Safety Audit)는 수명주기 활동과 관리체계가 계획에 따라 수행되는지 확인하는 활동이다."
+      "claim": "Functional Safety Audit은 수명주기 활동과 관리체계가 계획대로 수행되는지 확인한다.",
+      "description": "Functional Safety Audit은 수명주기 활동과 관리체계가 계획대로 수행되는지 확인한다."
     },
     {
       "id": "competence_management",
       "anchor_id": "competence_management",
-      "statement": "역량(Competence)은 역할별 교육, 경험, 책임 및 평가 근거에 따라 관리한다.",
+      "statement": "Competence는 역할별 교육, 경험, 책임과 평가 근거로 관리한다.",
       "importance": "core",
       "keywords": [
         "competence",
@@ -757,7 +757,7 @@
         "training"
       ],
       "accepted_explanations": [
-        "역량(Competence)은 역할별 교육, 경험, 책임 및 평가 근거에 따라 관리한다.",
+        "Competence는 역할별 교육, 경험, 책임과 평가 근거로 관리한다.",
         "정의, 적용조건, 수명주기 단계와 인접 개념의 관계를 인과적으로 설명한다."
       ],
       "rejected_explanations": [
@@ -765,8 +765,8 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "역량(Competence)은 역할별 교육, 경험, 책임 및 평가 근거에 따라 관리한다.",
-      "description": "역량(Competence)은 역할별 교육, 경험, 책임 및 평가 근거에 따라 관리한다."
+      "claim": "Competence는 역할별 교육, 경험, 책임과 평가 근거로 관리한다.",
+      "description": "Competence는 역할별 교육, 경험, 책임과 평가 근거로 관리한다."
     },
     {
       "id": "pfd_pfh_mode_boundary",
@@ -859,7 +859,7 @@
     {
       "id": "random_hardware_failure__unit_test_not_random_hardware_integrity",
       "anchor_id": "random_hardware_failure__unit_test_not_random_hardware_integrity",
-      "statement": "단위시험은 소프트웨어 모듈의 요구사항 대비 결함을 검출하는 검증 활동이다. 확률적 고장률, PFDavg 및 PFH로 평가하는 랜덤 하드웨어 무결성을 입증하지 않는다.",
+      "statement": "단위시험(Unit Testing)은 소프트웨어 모듈의 요구사항 대비 결함을 검출하는 검증 활동이며, 확률적 고장률·PFDavg·PFH로 평가하는 Random Hardware Integrity를 입증하지 않는다.",
       "importance": "core",
       "keywords": [
         "단위시험과_random_hardware_integrity의_차이__unit_test_not_random_hardware_integrity",
@@ -881,7 +881,7 @@
       ],
       "grading_notes": "기능안전 용어의 소유관계, 적용조건, 전 수명주기 증거와 과장 없는 한계 설명을 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "단위시험은 소프트웨어 모듈의 요구사항 대비 결함을 검출하는 검증 활동이다. 확률적 고장률, PFDavg 및 PFH로 평가하는 랜덤 하드웨어 무결성을 입증하지 않는다.",
+      "claim": "단위시험(Unit Testing)은 소프트웨어 모듈의 요구사항 대비 결함을 검출하는 검증 활동이며, 확률적 고장률·PFDavg·PFH로 평가하는 Random Hardware Integrity를 입증하지 않는다.",
       "description": "단위시험은 소프트웨어 결함 검출 활동이며 확률적 하드웨어 무결성 입증과 구분한다."
     },
     {
@@ -915,7 +915,7 @@
     {
       "id": "sis_mcdc_structural_coverage_boundary__vmodel_does_not_guarantee_sil",
       "anchor_id": "sis_mcdc_structural_coverage_boundary__vmodel_does_not_guarantee_sil",
-      "statement": "V-Model은 요구사항과 단위·통합·시스템 시험의 대응을 체계화하는 검증 구조이다. 적용 자체만으로 SIF의 목표 SIL 달성을 보장하지 않으며 전체 SIF의 설계, 검증 및 운영 증거가 필요하다.",
+      "statement": "V-Model은 요구사항과 단위·통합·시스템 시험의 대응을 조직하는 검증 구조이지만, 적용 자체만으로 SIF의 목표 SIL 달성을 보장하지 않는다. SIL 달성에는 전체 SIF의 설계·검증·운영 증거가 필요하다.",
       "importance": "core",
       "keywords": [
         "v_model이_sil_달성을_보장하는지_설명__vmodel_does_not_guarantee_sil",
@@ -941,7 +941,7 @@
       ],
       "grading_notes": "전용 MC/DC Topic과 기존 Software Lifecycle 또는 Safety Lifecycle의 ownership 경계를 평가한다.",
       "source_basis": "docs/topic_sheets/sis_sil_safety_software_independence_systematic_failure_verification_validation.md",
-      "claim": "V-Model은 요구사항과 단위·통합·시스템 시험의 대응을 체계화하는 검증 구조이다. 적용 자체만으로 SIF의 목표 SIL 달성을 보장하지 않으며 전체 SIF의 설계, 검증 및 운영 증거가 필요하다.",
+      "claim": "V-Model은 요구사항과 단위·통합·시스템 시험의 대응을 조직하는 검증 구조이지만, 적용 자체만으로 SIF의 목표 SIL 달성을 보장하지 않는다. SIL 달성에는 전체 SIF의 설계·검증·운영 증거가 필요하다.",
       "description": "V-Model은 검증 구조이며 SIF 전체의 목표 SIL 달성을 단독으로 입증하지 않는다."
     }
   ],
@@ -1232,34 +1232,34 @@
     "안전계장기능(SIF)은 센서, 로직솔버, 최종제어요소 및 관련 지원요소를 포함한 전체 안전기능 경로로 평가한다.",
     "위험요인 및 위험도 분석 결과를 보호계층 할당과 안전요구사항 명세(SRS)의 기능·무결성 요구로 연결한다.",
     "SRS는 안전기능 요구와 안전무결성 요구를 구분하여 규정한다. 요구사항이 상세하고 명확할수록 설계자의 해석 여지와 오류 가능성을 줄일 수 있다.",
-    "안전 응용 프로그램은 안전 PLC의 안전 관련 논리를 구현한다. 프로그램 논리가 안전기능 명세를 정확하고 빠짐없이 구현하는지 검증한다.",
+    "Safety Application Program은 Safety PLC의 안전 관련 로직을 구현하며, 프로그램 로직이 안전 기능 명세를 올바르고 빠짐없이 구현하는지 검증해야 한다.",
     "Safety Software는 명세, 설계, 구현, 통합, Verification, Validation, 운전지원 및 변경의 수명주기로 관리한다.",
     "Random Hardware Failure는 시간에 따른 물리적 열화에서 발생하는 확률적 고장이다.",
     "Systematic Failure는 특정 조건에서 반복 재현될 수 있는 요구, 설계, Software, Tool, 설치 또는 변경 결함이다.",
-    "소프트웨어의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다.",
-    "검증(Verification)은 각 단계의 산출물이 해당 단계의 입력 요구사항을 충족하는지 확인하는 활동이다.",
+    "Software의 체계적 고장은 단순한 일정 고장률 계산만으로 충분히 통제할 수 없다.",
+    "Verification은 각 단계 산출물이 그 단계의 입력 요구를 만족하는지 확인한다.",
     "Validation은 통합된 SIS가 의도된 운전환경에서 SRS를 만족하는지 확인한다.",
     "Safety-related control system validation에는 FAT가 포함될 수 있으며, 이는 모든 Hardware와 Software가 설치된 뒤 수행하는 Overall Safety Validation과 구분되는 단계다.",
     "Proof Test는 진단으로 발견되지 않은 위험 고장을 검출하고 기능을 복원하기 위한 주기 시험이며 Software Validation을 대체하지 않는다.",
     "Functional Safety Assessment는 프로젝트팀과 독립된 인원이 증거를 바탕으로 기능안전 달성 여부를 판단하는 기술 평가다.",
-    "BPCS와 SIS를 분리하더라도 센서, 전원, 네트워크, 엔지니어링 도구 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다.",
-    "공통원인과 종속성은 채널 간 독립성 가정을 훼손하므로 정량·정성 평가에서 별도로 고려한다.",
-    "서로 다른 기술과 기능을 사용하는 다양성은 공통모드 고장을 줄이는 수단이지만 제거를 보장하지 않는다. 구현 복잡성 증가 등 절충요소를 평가하고 단순한 기술적 해법을 우선 검토한다.",
+    "BPCS와 SIS를 분리해도 Sensor, 전원, Network, Engineering Tool 또는 유지보수 절차를 공유하면 공통원인이 남을 수 있다.",
+    "공통원인과 종속성은 독립 채널 가정을 훼손하므로 정량·정성 평가에서 별도 고려한다.",
+    "다양한 기술·기능을 사용하는 것은 common-mode failure를 줄이는 한 수단이지만 제거를 보장하지 않는다. 복잡성 증가를 포함한 구현 trade-off를 함께 평가하고, 단순한 기술적 해법을 우선 검토한다.",
     "인증 제품은 인증 범위, Systematic Capability, Architecture 조건과 Safety Manual 제한을 만족할 때만 증거가 된다.",
     "Safety Manual의 가정, 사용조건, Diagnostic, Proof Test 및 제한사항은 SIF 설계에 반영해야 한다.",
     "Proven in Use는 식별된 Version, 대표성 있는 환경, 충분한 운전이력과 결함기록을 요구한다.",
     "Tool Qualification은 Tool 오류의 Safety 영향과 후속 단계의 오류 검출 가능성을 근거로 정한다.",
     "Siemens Safety Integrated의 재사용 F-block은 시험·승인된 block signature와 사용 instruction version을 기록하고, 재사용 시 일치 여부를 확인한다. 기록된 instruction version이 달라지면 기능 차이를 검토하고 block을 재시험·재승인한다. 이 절차를 모든 제조사 library의 보편 규칙으로 확대하지 않는다.",
-    "안전 수명주기 기록에서는 위험요인·위험도 분석, 안전요구사항, 안전기능 할당, 설계 및 검증 간 추적성을 유지한다.",
+    "안전수명주기 기록에서 Hazard/Risk 분석, 안전 요구사항, 안전기능 할당, 설계와 Verification 간 추적성을 유지한다.",
     "SIS 변경은 무단·성급한 변경을 방지하는 관리절차로 통제한다. 유능한 인원이 설계·구현하고 안전 검증을 통해 안전기능과 무결성의 유지 여부를 확인한다.",
     "Override는 승인·보안·기록·감시·검토·Reset 절차로 관리한다. 유지보수 중 Bypass가 불가피하면 임시 방벽이나 작업허가 등으로 동등한 안전수준을 확보하고, 작업 뒤 복구와 시험을 수행한다.",
-    "기능안전 감사(Functional Safety Audit)는 수명주기 활동과 관리체계가 계획에 따라 수행되는지 확인하는 활동이다.",
-    "역량(Competence)은 역할별 교육, 경험, 책임 및 평가 근거에 따라 관리한다.",
+    "Functional Safety Audit은 수명주기 활동과 관리체계가 계획대로 수행되는지 확인한다.",
+    "Competence는 역할별 교육, 경험, 책임과 평가 근거로 관리한다.",
     "PFDavg는 저요구 모드, PFH는 고요구·연속 모드의 목표 고장척도이며 서로 임의 교환하지 않는다.",
     "PFD 근사 계산은 Demand Mode, 진단, Proof Test, Repair, 공통원인과 독립성 가정을 명시한다.",
     "SW-05는 SIL 안전수명주기와 Safety V&V의 적용근거를 소유하되 MC/DC 독립 영향 Test Pair, Coverage Gap, Dead·Deactivated Code와 Compiler·Coverage Tool 증거의 상세는 전용 MC/DC Topic으로 이관한다.",
-    "단위시험은 소프트웨어 모듈의 요구사항 대비 결함을 검출하는 검증 활동이다. 확률적 고장률, PFDavg 및 PFH로 평가하는 랜덤 하드웨어 무결성을 입증하지 않는다.",
+    "단위시험(Unit Testing)은 소프트웨어 모듈의 요구사항 대비 결함을 검출하는 검증 활동이며, 확률적 고장률·PFDavg·PFH로 평가하는 Random Hardware Integrity를 입증하지 않는다.",
     "MISRA는 안전 관련 소프트웨어의 코딩 지침이며 규칙 준수 여부는 정적 분석 등으로 확인한다. MISRA 자체를 동적 단위시험 도구로 분류하지 않는다.",
-    "V-Model은 요구사항과 단위·통합·시스템 시험의 대응을 체계화하는 검증 구조이다. 적용 자체만으로 SIF의 목표 SIL 달성을 보장하지 않으며 전체 SIF의 설계, 검증 및 운영 증거가 필요하다."
+    "V-Model은 요구사항과 단위·통합·시스템 시험의 대응을 조직하는 검증 구조이지만, 적용 자체만으로 SIF의 목표 SIL 달성을 보장하지 않는다. SIL 달성에는 전체 SIF의 설계·검증·운영 증거가 필요하다."
   ]
 }
