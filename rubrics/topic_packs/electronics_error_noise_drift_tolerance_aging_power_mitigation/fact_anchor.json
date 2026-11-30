@@ -133,7 +133,7 @@
     {
       "id": "eem_linearity_error",
       "anchor_id": "eem_linearity_error",
-      "statement": "직선성 오차는 오프셋과 이득오차를 제거한 후에도 실제 전달특성이 정의된 이상 특성에서 벗어나는 정도이며 단순 영점·스팬 교정으로 완전히 제거되지 않을 수 있다.",
+      "statement": "Linearity error는 offset과 gain을 제거한 뒤에도 실제 transfer가 이상적인 직선 또는 정의된 특성에서 벗어나는 성분으로, 단순 zero/span calibration만으로 완전히 제거되지 않을 수 있다.",
       "importance": "core",
       "keywords": [
         "linearity error",
@@ -150,7 +150,7 @@
         "nonlinearity"
       ],
       "accepted_explanations": [
-        "직선성 오차는 오프셋과 이득오차를 제거한 후에도 실제 전달특성이 정의된 이상 특성에서 벗어나는 정도이며 단순 영점·스팬 교정으로 완전히 제거되지 않을 수 있다.",
+        "Linearity error는 offset과 gain을 제거한 뒤에도 실제 transfer가 이상적인 직선 또는 정의된 특성에서 벗어나는 성분으로, 단순 zero/span calibration만으로 완전히 제거되지 않을 수 있다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -158,7 +158,7 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "직선성 오차는 오프셋과 이득오차를 제거한 후에도 실제 전달특성이 정의된 이상 특성에서 벗어나는 정도이며 단순 영점·스팬 교정으로 완전히 제거되지 않을 수 있다.",
+      "claim": "Linearity error는 offset과 gain을 제거한 뒤에도 실제 transfer가 이상적인 직선 또는 정의된 특성에서 벗어나는 성분으로, 단순 zero/span calibration만으로 완전히 제거되지 않을 수 있다.",
       "description": "eem_linearity_error 전자오차 계약을 평가한다."
     },
     {
@@ -195,7 +195,7 @@
     {
       "id": "eem_noise_bandwidth",
       "anchor_id": "eem_noise_bandwidth",
-      "statement": "잡음의 영향은 스펙트럼 밀도와 측정 대역폭에 의존한다. 대역폭을 줄이면 적분 잡음을 감소시킬 수 있으나 응답시간 및 동적 신호 보존과의 상충관계를 검토한다.",
+      "statement": "Noise의 영향은 spectral density뿐 아니라 측정 bandwidth에 의존하므로 bandwidth를 줄이면 적분 noise를 낮출 수 있지만 response time과 dynamic signal 보존 사이의 trade-off를 고려해야 한다.",
       "importance": "core",
       "keywords": [
         "noise bandwidth",
@@ -212,7 +212,7 @@
         "trade off"
       ],
       "accepted_explanations": [
-        "잡음의 영향은 스펙트럼 밀도와 측정 대역폭에 의존한다. 대역폭을 줄이면 적분 잡음을 감소시킬 수 있으나 응답시간 및 동적 신호 보존과의 상충관계를 검토한다.",
+        "Noise의 영향은 spectral density뿐 아니라 측정 bandwidth에 의존하므로 bandwidth를 줄이면 적분 noise를 낮출 수 있지만 response time과 dynamic signal 보존 사이의 trade-off를 고려해야 한다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -220,13 +220,13 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "잡음의 영향은 스펙트럼 밀도와 측정 대역폭에 의존한다. 대역폭을 줄이면 적분 잡음을 감소시킬 수 있으나 응답시간 및 동적 신호 보존과의 상충관계를 검토한다.",
+      "claim": "Noise의 영향은 spectral density뿐 아니라 측정 bandwidth에 의존하므로 bandwidth를 줄이면 적분 noise를 낮출 수 있지만 response time과 dynamic signal 보존 사이의 trade-off를 고려해야 한다.",
       "description": "eem_noise_bandwidth 전자오차 계약을 평가한다."
     },
     {
       "id": "eem_snr_dynamic_range",
       "anchor_id": "eem_snr_dynamic_range",
-      "statement": "신호대잡음비와 동적범위는 작은 유효신호를 잡음으로부터 구분할 수 있는지 평가하는 지표이다. ADC 비트 수를 늘리는 것만으로 아날로그 입력단의 잡음 바닥이 낮아지지는 않는다.",
+      "statement": "Signal-to-noise ratio와 dynamic range는 작은 유효신호가 전자 noise floor에 묻히지 않는지 평가하는 지표이며 단순 ADC bit 수만 높인다고 front-end noise floor가 자동으로 낮아지는 것은 아니다.",
       "importance": "core",
       "keywords": [
         "SNR",
@@ -243,7 +243,7 @@
         "front end"
       ],
       "accepted_explanations": [
-        "신호대잡음비와 동적범위는 작은 유효신호를 잡음으로부터 구분할 수 있는지 평가하는 지표이다. ADC 비트 수를 늘리는 것만으로 아날로그 입력단의 잡음 바닥이 낮아지지는 않는다.",
+        "Signal-to-noise ratio와 dynamic range는 작은 유효신호가 전자 noise floor에 묻히지 않는지 평가하는 지표이며 단순 ADC bit 수만 높인다고 front-end noise floor가 자동으로 낮아지는 것은 아니다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -251,27 +251,27 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "신호대잡음비와 동적범위는 작은 유효신호를 잡음으로부터 구분할 수 있는지 평가하는 지표이다. ADC 비트 수를 늘리는 것만으로 아날로그 입력단의 잡음 바닥이 낮아지지는 않는다.",
+      "claim": "Signal-to-noise ratio와 dynamic range는 작은 유효신호가 전자 noise floor에 묻히지 않는지 평가하는 지표이며 단순 ADC bit 수만 높인다고 front-end noise floor가 자동으로 낮아지는 것은 아니다.",
       "description": "eem_snr_dynamic_range 전자오차 계약을 평가한다."
     },
     {
       "id": "eem_drift_definition",
       "anchor_id": "eem_drift_definition",
-  "statement": "VIM의 계측학적 의미에서 instrumental drift는 측정량이나 인식된 영향량 변화 때문이 아니라 계측기의 계량특성 변화 때문에 지시값이 시간에 따라 연속 또는 점진적으로 변하는 현상이다. 전자부품 자료가 온도에 따른 offset 변화를 ‘drift’로 표기할 수도 있으므로, 검토 시 시간변화와 온도·전원 등 영향량 의존성을 구분하고 각 사양의 조건을 함께 밝혀야 한다.",
+      "statement": "VIM의 계측학적 의미에서 instrumental drift는 측정량이나 인식된 영향량 변화 때문이 아니라 계측기의 계량특성 변화 때문에 지시값이 시간에 따라 연속 또는 점진적으로 변하는 현상이다. 전자부품 자료가 온도에 따른 offset 변화를 ‘drift’로 표기할 수도 있으므로, 검토 시 시간변화와 온도·전원 등 영향량 의존성을 구분하고 각 사양의 조건을 함께 밝혀야 한다.",
       "importance": "core",
       "keywords": [
         "drift",
-    "시간 변화",
-    "영향량",
-    "계량특성",
-    "offset",
-    "온도 의존성"
+        "시간 변화",
+        "영향량",
+        "계량특성",
+        "offset",
+        "온도 의존성"
       ],
       "core_terms": [
         "drift",
-    "시간에 따른 지시값 변화",
-    "측정량 변화와 영향량 변화의 구별",
-    "부품별 drift 표기 조건"
+        "시간에 따른 지시값 변화",
+        "측정량 변화와 영향량 변화의 구별",
+        "부품별 drift 표기 조건"
       ],
       "accepted_explanations": [
         "Drift는 temperature, supply, self-heating, operating condition 또는 시간 변화에 따라 offset, gain, reference 등이 천천히 변하는 현상으로 고정 manufacturing tolerance와 구분해야 한다.",
@@ -319,7 +319,7 @@
     {
       "id": "eem_tolerance_definition",
       "anchor_id": "eem_tolerance_definition",
-      "statement": "허용오차는 부품의 공칭값 주변에 허용되는 편차를 뜻하며 동일 부품의 운전시간 또는 온도 변화에 따른 특성 변화와 구분한다.",
+      "statement": "Tolerance는 제조 시점의 component nominal value 주변 허용 편차 또는 분포를 의미하며, drift처럼 동일 component가 운전 중 시간·온도에 따라 변하는 현상과 동일하지 않다.",
       "importance": "core",
       "keywords": [
         "tolerance",
@@ -336,7 +336,7 @@
         "component variation"
       ],
       "accepted_explanations": [
-        "허용오차는 부품의 공칭값 주변에 허용되는 편차를 뜻하며 동일 부품의 운전시간 또는 온도 변화에 따른 특성 변화와 구분한다.",
+        "Tolerance는 제조 시점의 component nominal value 주변 허용 편차 또는 분포를 의미하며, drift처럼 동일 component가 운전 중 시간·온도에 따라 변하는 현상과 동일하지 않다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -344,13 +344,13 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "허용오차는 부품의 공칭값 주변에 허용되는 편차를 뜻하며 동일 부품의 운전시간 또는 온도 변화에 따른 특성 변화와 구분한다.",
+      "claim": "Tolerance는 제조 시점의 component nominal value 주변 허용 편차 또는 분포를 의미하며, drift처럼 동일 component가 운전 중 시간·온도에 따라 변하는 현상과 동일하지 않다.",
       "description": "eem_tolerance_definition 전자오차 계약을 평가한다."
     },
     {
       "id": "eem_tolerance_propagation",
       "anchor_id": "eem_tolerance_propagation",
-      "statement": "부품 허용오차가 출력에 미치는 영향은 회로 민감도에 따라 전파된다. 최악조건 또는 적절한 통계적 방법으로 오차 예산을 구성하고 주요 기여항을 식별한다.",
+      "statement": "여러 component tolerance가 output에 미치는 영향은 circuit sensitivity를 따라 전파되므로 worst-case 또는 통계적 방법으로 error budget을 구성하고 dominant contributor를 식별해야 한다.",
       "importance": "core",
       "keywords": [
         "tolerance propagation",
@@ -367,7 +367,7 @@
         "dominant contributor"
       ],
       "accepted_explanations": [
-        "부품 허용오차가 출력에 미치는 영향은 회로 민감도에 따라 전파된다. 최악조건 또는 적절한 통계적 방법으로 오차 예산을 구성하고 주요 기여항을 식별한다.",
+        "여러 component tolerance가 output에 미치는 영향은 circuit sensitivity를 따라 전파되므로 worst-case 또는 통계적 방법으로 error budget을 구성하고 dominant contributor를 식별해야 한다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -375,13 +375,13 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "부품 허용오차가 출력에 미치는 영향은 회로 민감도에 따라 전파된다. 최악조건 또는 적절한 통계적 방법으로 오차 예산을 구성하고 주요 기여항을 식별한다.",
+      "claim": "여러 component tolerance가 output에 미치는 영향은 circuit sensitivity를 따라 전파되므로 worst-case 또는 통계적 방법으로 error budget을 구성하고 dominant contributor를 식별해야 한다.",
       "description": "eem_tolerance_propagation 전자오차 계약을 평가한다."
     },
     {
       "id": "eem_aging_definition",
       "anchor_id": "eem_aging_definition",
-      "statement": "노화는 사용·보관기간과 스트레스 이력에 따라 부품의 특성이 시간에 걸쳐 변화하는 현상이며 초기 허용오차와 단기 온도 특성을 충족하더라도 장기 교정 안정성을 저하시킬 수 있다.",
+      "statement": "Aging은 장기 사용·보관·stress 이력에 따라 component parameter가 시간에 걸쳐 변화하는 현상으로 초기 tolerance와 단기 temperature drift를 통과한 후에도 장기 calibration stability를 악화시킬 수 있다.",
       "importance": "core",
       "keywords": [
         "aging",
@@ -398,7 +398,7 @@
         "parameter change"
       ],
       "accepted_explanations": [
-        "노화는 사용·보관기간과 스트레스 이력에 따라 부품의 특성이 시간에 걸쳐 변화하는 현상이며 초기 허용오차와 단기 온도 특성을 충족하더라도 장기 교정 안정성을 저하시킬 수 있다.",
+        "Aging은 장기 사용·보관·stress 이력에 따라 component parameter가 시간에 걸쳐 변화하는 현상으로 초기 tolerance와 단기 temperature drift를 통과한 후에도 장기 calibration stability를 악화시킬 수 있다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -406,29 +406,29 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "노화는 사용·보관기간과 스트레스 이력에 따라 부품의 특성이 시간에 걸쳐 변화하는 현상이며 초기 허용오차와 단기 온도 특성을 충족하더라도 장기 교정 안정성을 저하시킬 수 있다.",
+      "claim": "Aging은 장기 사용·보관·stress 이력에 따라 component parameter가 시간에 걸쳐 변화하는 현상으로 초기 tolerance와 단기 temperature drift를 통과한 후에도 장기 calibration stability를 악화시킬 수 있다.",
       "description": "eem_aging_definition 전자오차 계약을 평가한다."
     },
     {
       "id": "eem_aging_reliability_boundary",
       "anchor_id": "eem_aging_reliability_boundary",
-  "statement": "Voltage-reference의 장기 출력 drift는 부품이 즉시 기능고장하지 않더라도 시스템 accuracy를 제한할 수 있다. 따라서 장기 parametric drift를 catastrophic failure와 구분하고, 실제 정확도 요구·부품 안정성·환경에 따라 부품 선정과 교정/유지관리 필요성을 판단하되 보편적인 교정주기를 단정하지 않는다.",
+      "statement": "Voltage-reference의 장기 출력 drift는 부품이 즉시 기능고장하지 않더라도 시스템 accuracy를 제한할 수 있다. 따라서 장기 parametric drift를 catastrophic failure와 구분하고, 실제 정확도 요구·부품 안정성·환경에 따라 부품 선정과 교정/유지관리 필요성을 판단하되 보편적인 교정주기를 단정하지 않는다.",
       "importance": "important",
       "keywords": [
-    "voltage-reference long-term drift",
-    "parametric degradation",
-    "accuracy limit",
-    "catastrophic failure",
-    "calibration interval"
+        "voltage-reference long-term drift",
+        "parametric degradation",
+        "accuracy limit",
+        "catastrophic failure",
+        "calibration interval"
       ],
       "core_terms": [
-    "장기 출력 변화",
-    "시스템 정확도 제한",
-    "부품 안정성",
-    "적용별 유지관리"
+        "장기 출력 변화",
+        "시스템 정확도 제한",
+        "부품 안정성",
+        "적용별 유지관리"
       ],
       "accepted_explanations": [
-    "Voltage-reference의 장기 출력 drift는 부품이 즉시 기능고장하지 않더라도 시스템 accuracy를 제한할 수 있다. 따라서 장기 parametric drift를 catastrophic failure와 구분하고, 실제 정확도 요구·부품 안정성·환경에 따라 부품 선정과 교정/유지관리 필요성을 판단하되 보편적인 교정주기를 단정하지 않는다.",
+        "Voltage-reference의 장기 출력 drift는 부품이 즉시 기능고장하지 않더라도 시스템 accuracy를 제한할 수 있다. 따라서 장기 parametric drift를 catastrophic failure와 구분하고, 실제 정확도 요구·부품 안정성·환경에 따라 부품 선정과 교정/유지관리 필요성을 판단하되 보편적인 교정주기를 단정하지 않는다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -442,7 +442,7 @@
     {
       "id": "eem_power_supply_sensitivity",
       "anchor_id": "eem_power_supply_sensitivity",
-      "statement": "국부 전원 변동, 리플, 레귤레이터 잡음 및 접지·기준전위 변화는 증폭기, 기준전압, ADC 및 센서 여자 경로를 통해 출력에 전달될 수 있다. 전원 민감도와 제거 특성을 오차 경로별로 평가한다.",
+      "statement": "Local electronics의 supply variation, ripple, regulator noise 또는 ground/reference movement는 amplifier, reference, ADC와 sensor excitation을 통해 출력에 전달될 수 있으므로 supply sensitivity와 rejection을 error path로 평가해야 한다.",
       "importance": "core",
       "keywords": [
         "power supply variation",
@@ -459,7 +459,7 @@
         "supply sensitivity"
       ],
       "accepted_explanations": [
-        "국부 전원 변동, 리플, 레귤레이터 잡음 및 접지·기준전위 변화는 증폭기, 기준전압, ADC 및 센서 여자 경로를 통해 출력에 전달될 수 있다. 전원 민감도와 제거 특성을 오차 경로별로 평가한다.",
+        "Local electronics의 supply variation, ripple, regulator noise 또는 ground/reference movement는 amplifier, reference, ADC와 sensor excitation을 통해 출력에 전달될 수 있으므로 supply sensitivity와 rejection을 error path로 평가해야 한다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -467,7 +467,7 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "국부 전원 변동, 리플, 레귤레이터 잡음 및 접지·기준전위 변화는 증폭기, 기준전압, ADC 및 센서 여자 경로를 통해 출력에 전달될 수 있다. 전원 민감도와 제거 특성을 오차 경로별로 평가한다.",
+      "claim": "Local electronics의 supply variation, ripple, regulator noise 또는 ground/reference movement는 amplifier, reference, ADC와 sensor excitation을 통해 출력에 전달될 수 있으므로 supply sensitivity와 rejection을 error path로 평가해야 한다.",
       "description": "eem_power_supply_sensitivity 전자오차 계약을 평가한다."
     },
     {
@@ -535,7 +535,7 @@
     {
       "id": "eem_adc_quantization",
       "anchor_id": "eem_adc_quantization",
-      "statement": "ADC 양자화는 연속 입력을 유한한 코드로 표현할 때 발생하는 이산화 성분이다. 분해능과 관련되지만 오프셋, 이득, INL/DNL, 기준전압 오차 및 잡음을 포함한 전체 정확도와 동일하지 않다.",
+      "statement": "ADC quantization은 연속 입력을 유한 code로 표현하면서 생기는 discretization 성분이며 resolution을 결정하는 요소 중 하나지만 offset, gain, INL/DNL, reference error, noise를 포함한 전체 accuracy와 동일하지 않다.",
       "importance": "core",
       "keywords": [
         "ADC quantization",
@@ -552,7 +552,7 @@
         "DNL"
       ],
       "accepted_explanations": [
-        "ADC 양자화는 연속 입력을 유한한 코드로 표현할 때 발생하는 이산화 성분이다. 분해능과 관련되지만 오프셋, 이득, INL/DNL, 기준전압 오차 및 잡음을 포함한 전체 정확도와 동일하지 않다.",
+        "ADC quantization은 연속 입력을 유한 code로 표현하면서 생기는 discretization 성분이며 resolution을 결정하는 요소 중 하나지만 offset, gain, INL/DNL, reference error, noise를 포함한 전체 accuracy와 동일하지 않다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -560,13 +560,13 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "ADC 양자화는 연속 입력을 유한한 코드로 표현할 때 발생하는 이산화 성분이다. 분해능과 관련되지만 오프셋, 이득, INL/DNL, 기준전압 오차 및 잡음을 포함한 전체 정확도와 동일하지 않다.",
+      "claim": "ADC quantization은 연속 입력을 유한 code로 표현하면서 생기는 discretization 성분이며 resolution을 결정하는 요소 중 하나지만 offset, gain, INL/DNL, reference error, noise를 포함한 전체 accuracy와 동일하지 않다.",
       "description": "eem_adc_quantization 전자오차 계약을 평가한다."
     },
     {
       "id": "eem_adc_resolution_accuracy",
       "anchor_id": "eem_adc_resolution_accuracy",
-      "statement": "ADC 분해능은 구분 가능한 코드 간격 또는 비트 수와 관련되며 정확도는 실제 변환값이 참값에 가까운 정도와 관련된다. 높은 분해능이 높은 정확도를 보장하지 않는다.",
+      "statement": "ADC resolution은 구분 가능한 code step의 크기 또는 bit 수와 관련되고 accuracy는 실제 변환값이 true value에 얼마나 가까운지를 포함하므로 고해상도 ADC가 반드시 고정확도를 의미하지 않는다.",
       "importance": "core",
       "keywords": [
         "ADC resolution",
@@ -583,7 +583,7 @@
         "true value"
       ],
       "accepted_explanations": [
-        "ADC 분해능은 구분 가능한 코드 간격 또는 비트 수와 관련되며 정확도는 실제 변환값이 참값에 가까운 정도와 관련된다. 높은 분해능이 높은 정확도를 보장하지 않는다.",
+        "ADC resolution은 구분 가능한 code step의 크기 또는 bit 수와 관련되고 accuracy는 실제 변환값이 true value에 얼마나 가까운지를 포함하므로 고해상도 ADC가 반드시 고정확도를 의미하지 않는다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -591,7 +591,7 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "ADC 분해능은 구분 가능한 코드 간격 또는 비트 수와 관련되며 정확도는 실제 변환값이 참값에 가까운 정도와 관련된다. 높은 분해능이 높은 정확도를 보장하지 않는다.",
+      "claim": "ADC resolution은 구분 가능한 code step의 크기 또는 bit 수와 관련되고 accuracy는 실제 변환값이 true value에 얼마나 가까운지를 포함하므로 고해상도 ADC가 반드시 고정확도를 의미하지 않는다.",
       "description": "eem_adc_resolution_accuracy 전자오차 계약을 평가한다."
     },
     {
@@ -659,7 +659,7 @@
     {
       "id": "eem_filter_not_offset_fix",
       "anchor_id": "eem_filter_not_offset_fix",
-      "statement": "필터는 무작위 또는 대역 외 잡음을 줄일 수 있으나 일정 오프셋, 이득오차 및 결정론적 기준전압 오차를 자동으로 보정하지는 않는다.",
+      "statement": "Filter는 random 또는 out-of-band noise 저감에는 유효하지만 steady offset, gain error, deterministic reference error를 원인 제거 없이 자동 보정하지 못하므로 오차 유형별 대책을 구분해야 한다.",
       "importance": "core",
       "keywords": [
         "filter limitation",
@@ -676,7 +676,7 @@
         "deterministic"
       ],
       "accepted_explanations": [
-        "필터는 무작위 또는 대역 외 잡음을 줄일 수 있으나 일정 오프셋, 이득오차 및 결정론적 기준전압 오차를 자동으로 보정하지는 않는다.",
+        "Filter는 random 또는 out-of-band noise 저감에는 유효하지만 steady offset, gain error, deterministic reference error를 원인 제거 없이 자동 보정하지 못하므로 오차 유형별 대책을 구분해야 한다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -684,7 +684,7 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "필터는 무작위 또는 대역 외 잡음을 줄일 수 있으나 일정 오프셋, 이득오차 및 결정론적 기준전압 오차를 자동으로 보정하지는 않는다.",
+      "claim": "Filter는 random 또는 out-of-band noise 저감에는 유효하지만 steady offset, gain error, deterministic reference error를 원인 제거 없이 자동 보정하지 못하므로 오차 유형별 대책을 구분해야 한다.",
       "description": "eem_filter_not_offset_fix 전자오차 계약을 평가한다."
     },
     {
@@ -721,7 +721,7 @@
     {
       "id": "eem_calibration_interval",
       "anchor_id": "eem_calibration_interval",
-      "statement": "교정주기는 안정성 이력, 드리프트율, 요구 불확도, 환경, 사용 중요도 및 유지보수 비용을 고려하여 정하며 모든 전자기기에 동일한 주기를 적용하지 않는다.",
+      "statement": "Calibration interval은 stability history, drift rate, required uncertainty, environment, usage criticality와 maintenance cost를 근거로 정해야 하며 모든 전자기기에 동일한 고정 주기를 적용할 수 없다.",
       "importance": "core",
       "keywords": [
         "calibration interval",
@@ -738,7 +738,7 @@
         "maintenance cost"
       ],
       "accepted_explanations": [
-        "교정주기는 안정성 이력, 드리프트율, 요구 불확도, 환경, 사용 중요도 및 유지보수 비용을 고려하여 정하며 모든 전자기기에 동일한 주기를 적용하지 않는다.",
+        "Calibration interval은 stability history, drift rate, required uncertainty, environment, usage criticality와 maintenance cost를 근거로 정해야 하며 모든 전자기기에 동일한 고정 주기를 적용할 수 없다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -746,29 +746,29 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "교정주기는 안정성 이력, 드리프트율, 요구 불확도, 환경, 사용 중요도 및 유지보수 비용을 고려하여 정하며 모든 전자기기에 동일한 주기를 적용하지 않는다.",
+      "claim": "Calibration interval은 stability history, drift rate, required uncertainty, environment, usage criticality와 maintenance cost를 근거로 정해야 하며 모든 전자기기에 동일한 고정 주기를 적용할 수 없다.",
       "description": "eem_calibration_interval 전자오차 계약을 평가한다."
     },
     {
       "id": "eem_auto_zero_ratiometric",
       "anchor_id": "eem_auto_zero_ratiometric",
-  "statement": "Auto-zero/chopper 증폭기는 특정 설계에서 offset과 offset drift를 낮출 수 있지만 chopping 주파수 성분의 switching artifact를 만들 수 있다. Ratiometric 측정은 센서 출력과 ADC 기준에 공통으로 작용하는 excitation/reference 변동을 적절한 비율 구조에서 상쇄할 수 있으나, Vsupply와 Vref가 다르면 별도 오차가 생길 수 있다. Differential amplifier의 matched resistor network는 저항비·온도추종을 통해 CMRR을 개선할 수 있다. 각 방법은 적용 회로와 신호 대역·오차항을 확인해 선택한다.",
+      "statement": "Auto-zero/chopper 증폭기는 특정 설계에서 offset과 offset drift를 낮출 수 있지만 chopping 주파수 성분의 switching artifact를 만들 수 있다. Ratiometric 측정은 센서 출력과 ADC 기준에 공통으로 작용하는 excitation/reference 변동을 적절한 비율 구조에서 상쇄할 수 있으나, Vsupply와 Vref가 다르면 별도 오차가 생길 수 있다. Differential amplifier의 matched resistor network는 저항비·온도추종을 통해 CMRR을 개선할 수 있다. 각 방법은 적용 회로와 신호 대역·오차항을 확인해 선택한다.",
       "importance": "important",
       "keywords": [
-    "auto-zero offset drift",
-    "chopping artifact",
-    "ratiometric excitation/reference cancellation",
-    "Vsupply Vref mismatch",
-    "matched resistor CMRR"
+        "auto-zero offset drift",
+        "chopping artifact",
+        "ratiometric excitation/reference cancellation",
+        "Vsupply Vref mismatch",
+        "matched resistor CMRR"
       ],
       "core_terms": [
-    "auto-zero",
-    "공통 excitation 변동 상쇄 조건",
-    "Vref와 Vsupply 불일치 오차",
-    "저항비 matching과 CMRR"
+        "auto-zero",
+        "공통 excitation 변동 상쇄 조건",
+        "Vref와 Vsupply 불일치 오차",
+        "저항비 matching과 CMRR"
       ],
       "accepted_explanations": [
-    "Auto-zero/chopper 증폭기는 특정 설계에서 offset과 offset drift를 낮출 수 있지만 chopping 주파수 성분의 switching artifact를 만들 수 있다. Ratiometric 측정은 센서 출력과 ADC 기준에 공통으로 작용하는 excitation/reference 변동을 적절한 비율 구조에서 상쇄할 수 있으나, Vsupply와 Vref가 다르면 별도 오차가 생길 수 있다. Differential amplifier의 matched resistor network는 저항비·온도추종을 통해 CMRR을 개선할 수 있다. 각 방법은 적용 회로와 신호 대역·오차항을 확인해 선택한다.",
+        "Auto-zero/chopper 증폭기는 특정 설계에서 offset과 offset drift를 낮출 수 있지만 chopping 주파수 성분의 switching artifact를 만들 수 있다. Ratiometric 측정은 센서 출력과 ADC 기준에 공통으로 작용하는 excitation/reference 변동을 적절한 비율 구조에서 상쇄할 수 있으나, Vsupply와 Vref가 다르면 별도 오차가 생길 수 있다. Differential amplifier의 matched resistor network는 저항비·온도추종을 통해 CMRR을 개선할 수 있다. 각 방법은 적용 회로와 신호 대역·오차항을 확인해 선택한다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -782,7 +782,7 @@
     {
       "id": "eem_layout_local_mitigation",
       "anchor_id": "eem_layout_local_mitigation",
-  "statement": "PCB 수준의 noise mitigation은 회로 토폴로지에 맞는 부품 배치·return-current 경로 관리·저임피던스 전원/ground와 적절한 decoupling을 통해 coupling과 supply ripple을 줄이는 방식으로 설계한다. Analog/digital partition이나 ground split은 모든 보드에 일률 적용하지 않고 전류·신호경로·기기 권고를 확인한다. 고임피던스 입력은 누설이 유의한 조건에서 청결·절연과 적절한 guard 구조를 검토한다.",
+      "statement": "PCB 수준의 noise mitigation은 회로 토폴로지에 맞는 부품 배치·return-current 경로 관리·저임피던스 전원/ground와 적절한 decoupling을 통해 coupling과 supply ripple을 줄이는 방식으로 설계한다. Analog/digital partition이나 ground split은 모든 보드에 일률 적용하지 않고 전류·신호경로·기기 권고를 확인한다. 고임피던스 입력은 누설이 유의한 조건에서 청결·절연과 적절한 guard 구조를 검토한다.",
       "importance": "core",
       "keywords": [
         "PCB layout",
@@ -799,7 +799,7 @@
         "reference routing"
       ],
       "accepted_explanations": [
-    "PCB 수준의 noise mitigation은 회로 토폴로지에 맞는 부품 배치·return-current 경로 관리·저임피던스 전원/ground와 적절한 decoupling을 통해 coupling과 supply ripple을 줄이는 방식으로 설계한다. Analog/digital partition이나 ground split은 모든 보드에 일률 적용하지 않고 전류·신호경로·기기 권고를 확인한다. 고임피던스 입력은 누설이 유의한 조건에서 청결·절연과 적절한 guard 구조를 검토한다.",
+        "PCB 수준의 noise mitigation은 회로 토폴로지에 맞는 부품 배치·return-current 경로 관리·저임피던스 전원/ground와 적절한 decoupling을 통해 coupling과 supply ripple을 줄이는 방식으로 설계한다. Analog/digital partition이나 ground split은 모든 보드에 일률 적용하지 않고 전류·신호경로·기기 권고를 확인한다. 고임피던스 입력은 누설이 유의한 조건에서 청결·절연과 적절한 guard 구조를 검토한다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -807,7 +807,7 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-  "claim": "PCB 수준의 noise mitigation은 회로 토폴로지에 맞는 부품 배치·return-current 경로 관리·저임피던스 전원/ground와 적절한 decoupling을 통해 coupling과 supply ripple을 줄이는 방식으로 설계한다. Analog/digital partition이나 ground split은 모든 보드에 일률 적용하지 않고 전류·신호경로·기기 권고를 확인한다. 고임피던스 입력은 누설이 유의한 조건에서 청결·절연과 적절한 guard 구조를 검토한다.",
+      "claim": "PCB 수준의 noise mitigation은 회로 토폴로지에 맞는 부품 배치·return-current 경로 관리·저임피던스 전원/ground와 적절한 decoupling을 통해 coupling과 supply ripple을 줄이는 방식으로 설계한다. Analog/digital partition이나 ground split은 모든 보드에 일률 적용하지 않고 전류·신호경로·기기 권고를 확인한다. 고임피던스 입력은 누설이 유의한 조건에서 청결·절연과 적절한 guard 구조를 검토한다.",
       "description": "eem_layout_local_mitigation 전자오차 계약을 평가한다."
     },
     {
@@ -968,7 +968,7 @@
     {
       "id": "eem_error_budget",
       "anchor_id": "eem_error_budget",
-      "statement": "오차 예산은 오프셋, 이득, 직선성, 허용오차, 온도 드리프트, 잡음, 기준원, ADC 및 전원 민감도 등의 기여항을 동일한 입력 환산 또는 출력 환산 기준으로 변환하여 전체 오차와 주요 원인을 평가한다.",
+      "statement": "Error budget은 offset, gain, linearity, tolerance, temperature drift, noise, reference, ADC와 power sensitivity 등 contributor를 동일한 input-referred 또는 output-referred 기준으로 환산하여 total error와 dominant source를 평가한다.",
       "importance": "core",
       "keywords": [
         "error budget",
@@ -985,7 +985,7 @@
         "total error"
       ],
       "accepted_explanations": [
-        "오차 예산은 오프셋, 이득, 직선성, 허용오차, 온도 드리프트, 잡음, 기준원, ADC 및 전원 민감도 등의 기여항을 동일한 입력 환산 또는 출력 환산 기준으로 변환하여 전체 오차와 주요 원인을 평가한다.",
+        "Error budget은 offset, gain, linearity, tolerance, temperature drift, noise, reference, ADC와 power sensitivity 등 contributor를 동일한 input-referred 또는 output-referred 기준으로 환산하여 total error와 dominant source를 평가한다.",
         "오차 source→전자회로 전달/민감도→output error→원인별 mitigation→residual verification의 chain으로 설명한다."
       ],
       "rejected_explanations": [
@@ -993,7 +993,7 @@
       ],
       "grading_notes": "전자오차 유형을 구분하고 회로·reference·ADC·power path를 통해 어떻게 전파되는지와 대책의 한계를 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-      "claim": "오차 예산은 오프셋, 이득, 직선성, 허용오차, 온도 드리프트, 잡음, 기준원, ADC 및 전원 민감도 등의 기여항을 동일한 입력 환산 또는 출력 환산 기준으로 변환하여 전체 오차와 주요 원인을 평가한다.",
+      "claim": "Error budget은 offset, gain, linearity, tolerance, temperature drift, noise, reference, ADC와 power sensitivity 등 contributor를 동일한 input-referred 또는 output-referred 기준으로 환산하여 total error와 dominant source를 평가한다.",
       "description": "eem_error_budget 전자오차 계약을 평가한다."
     },
     {
@@ -1030,7 +1030,7 @@
     {
       "id": "eem_diagnosis_chain",
       "anchor_id": "eem_diagnosis_chain",
-  "statement": "아날로그 계측에서 예상과 다른 오프셋 또는 잡음이 보이면 원인을 곧바로 특정 오차로 단정하지 않는다. DAQ 입력 단자의 실제 신호를 독립 계측기로 확인하고, 입력 설정·배선·센서·샘플링 조건 및 교정 상태를 점검해 신호원과 계측 경로의 문제를 단계적으로 분리한다. 구체적인 점검 항목과 허용 기준은 장치와 측정 조건에 따른다.",
+      "statement": "아날로그 계측에서 예상과 다른 오프셋 또는 잡음이 보이면 원인을 곧바로 특정 오차로 단정하지 않는다. DAQ 입력 단자의 실제 신호를 독립 계측기로 확인하고, 입력 설정·배선·센서·샘플링 조건 및 교정 상태를 점검해 신호원과 계측 경로의 문제를 단계적으로 분리한다. 구체적인 점검 항목과 허용 기준은 장치와 측정 조건에 따른다.",
       "importance": "important",
       "keywords": [
         "diagnosis",
@@ -1047,15 +1047,15 @@
         "channel correlation"
       ],
       "accepted_explanations": [
-    "아날로그 계측에서 예상과 다른 오프셋 또는 잡음이 보이면 원인을 곧바로 특정 오차로 단정하지 않는다. DAQ 입력 단자의 실제 신호를 독립 계측기로 확인하고, 입력 설정·배선·센서·샘플링 조건 및 교정 상태를 점검해 신호원과 계측 경로의 문제를 단계적으로 분리한다. 구체적인 점검 항목과 허용 기준은 장치와 측정 조건에 따른다.",
-    "실제 입력부터 독립적으로 확인하고, DAQ 설정·배선·샘플링·센서·교정 상태를 차례로 점검하여 원인 구간을 분리한다."
+        "아날로그 계측에서 예상과 다른 오프셋 또는 잡음이 보이면 원인을 곧바로 특정 오차로 단정하지 않는다. DAQ 입력 단자의 실제 신호를 독립 계측기로 확인하고, 입력 설정·배선·센서·샘플링 조건 및 교정 상태를 점검해 신호원과 계측 경로의 문제를 단계적으로 분리한다. 구체적인 점검 항목과 허용 기준은 장치와 측정 조건에 따른다.",
+        "실제 입력부터 독립적으로 확인하고, DAQ 설정·배선·샘플링·센서·교정 상태를 차례로 점검하여 원인 구간을 분리한다."
       ],
       "rejected_explanations": [
         "Noise, offset, drift, tolerance와 aging을 같은 의미로 사용하거나 filtering/calibration 하나로 모든 오차가 제거된다고 단정한다."
       ],
-  "grading_notes": "측정 이상을 성급히 원인 단정하지 않고 입력 신호와 계측 경로를 분리 확인하는 진단 접근을 설명하는지 평가한다. 특정 제조사 장치의 점검 순서나 수치 기준을 보편 규칙으로 강요하지 않는다.",
+      "grading_notes": "측정 이상을 성급히 원인 단정하지 않고 입력 신호와 계측 경로를 분리 확인하는 진단 접근을 설명하는지 평가한다. 특정 제조사 장치의 점검 순서나 수치 기준을 보편 규칙으로 강요하지 않는다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-  "claim": "아날로그 계측에서 예상과 다른 오프셋 또는 잡음이 보이면 원인을 곧바로 특정 오차로 단정하지 않는다. DAQ 입력 단자의 실제 신호를 독립 계측기로 확인하고, 입력 설정·배선·센서·샘플링 조건 및 교정 상태를 점검해 신호원과 계측 경로의 문제를 단계적으로 분리한다. 구체적인 점검 항목과 허용 기준은 장치와 측정 조건에 따른다.",
+      "claim": "아날로그 계측에서 예상과 다른 오프셋 또는 잡음이 보이면 원인을 곧바로 특정 오차로 단정하지 않는다. DAQ 입력 단자의 실제 신호를 독립 계측기로 확인하고, 입력 설정·배선·센서·샘플링 조건 및 교정 상태를 점검해 신호원과 계측 경로의 문제를 단계적으로 분리한다. 구체적인 점검 항목과 허용 기준은 장치와 측정 조건에 따른다.",
       "description": "eem_diagnosis_chain 전자오차 계약을 평가한다."
     },
     {
@@ -1092,7 +1092,7 @@
     {
       "id": "eem_residual_verification",
       "anchor_id": "eem_residual_verification",
-  "statement": "측정시스템을 특성화하거나 요구사항 적합성을 확인할 때에는 표준값과 지시값을 비교하고, 적용되는 영향량·운전조건과 분해능·반복성을 함께 고려해야 한다. 보정·개선 후 잔류 성능의 검증 범위와 측정불확도 기록 방식은 시스템의 용도와 적용 기준에 맞춰 정한다.",
+      "statement": "측정시스템을 특성화하거나 요구사항 적합성을 확인할 때에는 표준값과 지시값을 비교하고, 적용되는 영향량·운전조건과 분해능·반복성을 함께 고려해야 한다. 보정·개선 후 잔류 성능의 검증 범위와 측정불확도 기록 방식은 시스템의 용도와 적용 기준에 맞춰 정한다.",
       "importance": "core",
       "keywords": [
         "residual error",
@@ -1109,15 +1109,15 @@
         "requirement"
       ],
       "accepted_explanations": [
-    "측정시스템을 특성화하거나 요구사항 적합성을 확인할 때에는 표준값과 지시값을 비교하고, 적용되는 영향량·운전조건과 분해능·반복성을 함께 고려해야 한다. 보정·개선 후 잔류 성능의 검증 범위와 측정불확도 기록 방식은 시스템의 용도와 적용 기준에 맞춰 정한다.",
-    "적용 조건을 정하고 기준값과의 비교, 반복성 및 관련 불확도를 이용해 요구 성능을 확인하며, 구체적인 시험 항목은 용도에 따라 정한다."
+        "측정시스템을 특성화하거나 요구사항 적합성을 확인할 때에는 표준값과 지시값을 비교하고, 적용되는 영향량·운전조건과 분해능·반복성을 함께 고려해야 한다. 보정·개선 후 잔류 성능의 검증 범위와 측정불확도 기록 방식은 시스템의 용도와 적용 기준에 맞춰 정한다.",
+        "적용 조건을 정하고 기준값과의 비교, 반복성 및 관련 불확도를 이용해 요구 성능을 확인하며, 구체적인 시험 항목은 용도에 따라 정한다."
       ],
       "rejected_explanations": [
         "Noise, offset, drift, tolerance와 aging을 같은 의미로 사용하거나 filtering/calibration 하나로 모든 오차가 제거된다고 단정한다."
       ],
-  "grading_notes": "측정시스템의 intended use에 맞춰 기준값 비교와 영향량·운전조건·분해능·반복성 및 관련 불확도를 고려하는지 평가한다. 모든 장치에 zero/span·온도·전원·장기추세 시험을 일괄 요구하지 않는다.",
+      "grading_notes": "측정시스템의 intended use에 맞춰 기준값 비교와 영향량·운전조건·분해능·반복성 및 관련 불확도를 고려하는지 평가한다. 모든 장치에 zero/span·온도·전원·장기추세 시험을 일괄 요구하지 않는다.",
       "source_basis": "docs/topic_sheets/electronics_error_noise_drift_tolerance_aging_power_mitigation.md; repository exam-scope criterion IC-2027-W-1-4; cross-cutting instrumentation electronics error mechanisms covering offset, gain, linearity, random noise, drift, component tolerance, aging, local power/reference sensitivity, ADC quantization and practical mitigation. Plant grounding/EMC diagnosis, environmental qualification execution, hardware lifecycle governance and sensor-specific sensing principles remain adjacent-topic ownership. No universal numeric PSRR, drift, tolerance, filter cutoff, calibration interval or historical frequency is asserted.",
-  "claim": "측정시스템을 특성화하거나 요구사항 적합성을 확인할 때에는 표준값과 지시값을 비교하고, 적용되는 영향량·운전조건과 분해능·반복성을 함께 고려해야 한다. 보정·개선 후 잔류 성능의 검증 범위와 측정불확도 기록 방식은 시스템의 용도와 적용 기준에 맞춰 정한다.",
+      "claim": "측정시스템을 특성화하거나 요구사항 적합성을 확인할 때에는 표준값과 지시값을 비교하고, 적용되는 영향량·운전조건과 분해능·반복성을 함께 고려해야 한다. 보정·개선 후 잔류 성능의 검증 범위와 측정불확도 기록 방식은 시스템의 용도와 적용 기준에 맞춰 정한다.",
       "description": "eem_residual_verification 전자오차 계약을 평가한다."
     }
   ],
@@ -1126,31 +1126,31 @@
     "전자오차는 반복 가능한 systematic error와 확률적 random error, 조건 또는 시간에 따라 변하는 drift 계열로 구분해야 하며 서로 다른 오차를 하나의 'noise'로 묶으면 원인과 대책을 잘못 선택할 수 있다.",
     "Offset error는 입력이 기준값 또는 zero일 때 출력에 일정하게 더해지는 bias 성분으로, 증폭기 input offset, bias current에 의한 voltage drop, reference mismatch와 같은 회로원인으로 발생할 수 있다.",
     "Gain error는 이상적인 transfer slope와 실제 slope의 차이로 입력 크기에 비례해 오차가 커지며 resistor ratio, amplifier gain accuracy, reference scale과 ADC full-scale path가 원인이 될 수 있다.",
-    "직선성 오차는 오프셋과 이득오차를 제거한 후에도 실제 전달특성이 정의된 이상 특성에서 벗어나는 정도이며 단순 영점·스팬 교정으로 완전히 제거되지 않을 수 있다.",
+    "Linearity error는 offset과 gain을 제거한 뒤에도 실제 transfer가 이상적인 직선 또는 정의된 특성에서 벗어나는 성분으로, 단순 zero/span calibration만으로 완전히 제거되지 않을 수 있다.",
     "Random noise는 순간값이 불규칙하게 변하는 확률적 성분이며 thermal noise, shot noise, amplifier/input noise, reference noise, conversion noise와 외부 결합 성분이 측정 bandwidth 안으로 들어오면 분산과 repeatability를 악화시킨다.",
-    "잡음의 영향은 스펙트럼 밀도와 측정 대역폭에 의존한다. 대역폭을 줄이면 적분 잡음을 감소시킬 수 있으나 응답시간 및 동적 신호 보존과의 상충관계를 검토한다.",
-    "신호대잡음비와 동적범위는 작은 유효신호를 잡음으로부터 구분할 수 있는지 평가하는 지표이다. ADC 비트 수를 늘리는 것만으로 아날로그 입력단의 잡음 바닥이 낮아지지는 않는다.",
+    "Noise의 영향은 spectral density뿐 아니라 측정 bandwidth에 의존하므로 bandwidth를 줄이면 적분 noise를 낮출 수 있지만 response time과 dynamic signal 보존 사이의 trade-off를 고려해야 한다.",
+    "Signal-to-noise ratio와 dynamic range는 작은 유효신호가 전자 noise floor에 묻히지 않는지 평가하는 지표이며 단순 ADC bit 수만 높인다고 front-end noise floor가 자동으로 낮아지는 것은 아니다.",
     "VIM의 계측학적 의미에서 instrumental drift는 측정량이나 인식된 영향량 변화 때문이 아니라 계측기의 계량특성 변화 때문에 지시값이 시간에 따라 연속 또는 점진적으로 변하는 현상이다. 전자부품 자료가 온도에 따른 offset 변화를 ‘drift’로 표기할 수도 있으므로, 검토 시 시간변화와 온도·전원 등 영향량 의존성을 구분하고 각 사양의 조건을 함께 밝혀야 한다.",
     "Temperature coefficient는 온도 변화에 따른 component parameter 또는 circuit output 변화 민감도를 나타내며 resistor ratio, reference, amplifier offset/gain과 sensor-interface network의 temperature drift가 전체 error budget에 누적될 수 있다.",
-    "허용오차는 부품의 공칭값 주변에 허용되는 편차를 뜻하며 동일 부품의 운전시간 또는 온도 변화에 따른 특성 변화와 구분한다.",
-    "부품 허용오차가 출력에 미치는 영향은 회로 민감도에 따라 전파된다. 최악조건 또는 적절한 통계적 방법으로 오차 예산을 구성하고 주요 기여항을 식별한다.",
-    "노화는 사용·보관기간과 스트레스 이력에 따라 부품의 특성이 시간에 걸쳐 변화하는 현상이며 초기 허용오차와 단기 온도 특성을 충족하더라도 장기 교정 안정성을 저하시킬 수 있다.",
-    "국부 전원 변동, 리플, 레귤레이터 잡음 및 접지·기준전위 변화는 증폭기, 기준전압, ADC 및 센서 여자 경로를 통해 출력에 전달될 수 있다. 전원 민감도와 제거 특성을 오차 경로별로 평가한다.",
+    "Tolerance는 제조 시점의 component nominal value 주변 허용 편차 또는 분포를 의미하며, drift처럼 동일 component가 운전 중 시간·온도에 따라 변하는 현상과 동일하지 않다.",
+    "여러 component tolerance가 output에 미치는 영향은 circuit sensitivity를 따라 전파되므로 worst-case 또는 통계적 방법으로 error budget을 구성하고 dominant contributor를 식별해야 한다.",
+    "Aging은 장기 사용·보관·stress 이력에 따라 component parameter가 시간에 걸쳐 변화하는 현상으로 초기 tolerance와 단기 temperature drift를 통과한 후에도 장기 calibration stability를 악화시킬 수 있다.",
+    "Local electronics의 supply variation, ripple, regulator noise 또는 ground/reference movement는 amplifier, reference, ADC와 sensor excitation을 통해 출력에 전달될 수 있으므로 supply sensitivity와 rejection을 error path로 평가해야 한다.",
     "PSRR은 power-supply 변화가 회로 output 또는 input-referred error로 전달되는 정도를 나타내는 지표이며 주파수와 operating condition에 따라 달라질 수 있어 하나의 고정 수치만으로 모든 조건의 supply 영향이 제거된다고 볼 수 없다.",
     "Voltage/current reference의 initial accuracy, temperature coefficient, noise, load sensitivity와 aging은 gain/scale error와 drift의 공통원인이 될 수 있어 ADC reference와 excitation reference를 독립적인 error contributor로 관리한다.",
-    "ADC 양자화는 연속 입력을 유한한 코드로 표현할 때 발생하는 이산화 성분이다. 분해능과 관련되지만 오프셋, 이득, INL/DNL, 기준전압 오차 및 잡음을 포함한 전체 정확도와 동일하지 않다.",
-    "ADC 분해능은 구분 가능한 코드 간격 또는 비트 수와 관련되며 정확도는 실제 변환값이 참값에 가까운 정도와 관련된다. 높은 분해능이 높은 정확도를 보장하지 않는다.",
+    "ADC quantization은 연속 입력을 유한 code로 표현하면서 생기는 discretization 성분이며 resolution을 결정하는 요소 중 하나지만 offset, gain, INL/DNL, reference error, noise를 포함한 전체 accuracy와 동일하지 않다.",
+    "ADC resolution은 구분 가능한 code step의 크기 또는 bit 수와 관련되고 accuracy는 실제 변환값이 true value에 얼마나 가까운지를 포함하므로 고해상도 ADC가 반드시 고정확도를 의미하지 않는다.",
     "Analog/digital filtering은 관심 대역 밖 noise를 줄일 수 있지만 cutoff와 order를 과도하게 제한하면 response delay, phase distortion 또는 유효 transient 손실이 생길 수 있어 signal bandwidth 기준으로 설계해야 한다.",
-    "필터는 무작위 또는 대역 외 잡음을 줄일 수 있으나 일정 오프셋, 이득오차 및 결정론적 기준전압 오차를 자동으로 보정하지는 않는다.",
+    "Filter는 random 또는 out-of-band noise 저감에는 유효하지만 steady offset, gain error, deterministic reference error를 원인 제거 없이 자동 보정하지 못하므로 오차 유형별 대책을 구분해야 한다.",
     "Calibration은 traceable reference와 비교하여 반복 가능한 offset/gain/scale error를 추정·보정하는 데 유효하지만 random noise, future drift와 aging을 영구 제거하는 수단은 아니다.",
-    "교정주기는 안정성 이력, 드리프트율, 요구 불확도, 환경, 사용 중요도 및 유지보수 비용을 고려하여 정하며 모든 전자기기에 동일한 주기를 적용하지 않는다.",
+    "Calibration interval은 stability history, drift rate, required uncertainty, environment, usage criticality와 maintenance cost를 근거로 정해야 하며 모든 전자기기에 동일한 고정 주기를 적용할 수 없다.",
     "PCB 수준의 noise mitigation은 회로 토폴로지에 맞는 부품 배치·return-current 경로 관리·저임피던스 전원/ground와 적절한 decoupling을 통해 coupling과 supply ripple을 줄이는 방식으로 설계한다. Analog/digital partition이나 ground split은 모든 보드에 일률 적용하지 않고 전류·신호경로·기기 권고를 확인한다. 고임피던스 입력은 누설이 유의한 조건에서 청결·절연과 적절한 guard 구조를 검토한다.",
     "Facility/panel grounding topology, shield termination, ground-loop mechanism, cable coupling과 field EMC troubleshooting은 `instrumentation_power_grounding_shielding_ups_ground_loop_emc` Topic이 소유하며, 본 Topic은 PCB/local electronics 내부 error contributor와 local mitigation을 소유한다.",
     "Temperature·humidity·vibration·EMC qualification의 test setup, stress severity, monitoring과 qualification evidence는 `instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification` Topic이 소유하며, 본 Topic은 temperature/drift/aging 등이 전자오차를 만드는 mechanism을 소유한다.",
     "Hardware architecture, component-selection governance, design verification, manufacturing과 production verification은 `control_hardware_lifecycle_panel_architecture_component_selection_production_verification` Topic이 소유하며, 본 Topic은 그 설계결정에 필요한 electronic error mechanism과 error budget을 소유한다.",
     "RTD, thermocouple, strain gauge/load cell, LVDT/RVDT, piezoelectric sensor 등 각 센서의 sensing principle과 sensor-specific compensation은 해당 센서 Topic이 소유하며, 본 Topic은 여러 센서 interface에 공통으로 나타나는 electronics error chain을 다룬다.",
     "Accuracy, precision, repeatability, uncertainty와 calibration traceability의 일반 정의는 metrology/calibration Topic의 범위이고, 본 Topic은 그 결과에 기여하는 circuit-level offset/gain/noise/drift/tolerance/aging source를 구체적으로 분석한다.",
-    "오차 예산은 오프셋, 이득, 직선성, 허용오차, 온도 드리프트, 잡음, 기준원, ADC 및 전원 민감도 등의 기여항을 동일한 입력 환산 또는 출력 환산 기준으로 변환하여 전체 오차와 주요 원인을 평가한다.",
+    "Error budget은 offset, gain, linearity, tolerance, temperature drift, noise, reference, ADC와 power sensitivity 등 contributor를 동일한 input-referred 또는 output-referred 기준으로 환산하여 total error와 dominant source를 평가한다.",
     "서로 완전히 상관된 deterministic limit는 worst-case 합산이 보수적일 수 있고 독립적인 random contributor는 RSS와 같은 통계적 결합이 적절할 수 있으므로 오차의 상관성과 분포를 확인하지 않고 모든 항을 동일 방식으로 합산하지 않는다.",
     "대책은 source reduction→coupling/sensitivity reduction→signal conditioning/filtering→calibration/compensation→monitoring/recalibration 순으로 원인과 비용을 고려해 조합하며 하나의 대책이 모든 error mechanism을 제거한다고 가정하지 않는다.",
     "대책 적용 후에는 zero/span, noise level, temperature/supply sensitivity, repeatability와 장기 trend를 다시 측정해 residual error가 requirement와 error budget을 만족하는지 검증해야 한다."
