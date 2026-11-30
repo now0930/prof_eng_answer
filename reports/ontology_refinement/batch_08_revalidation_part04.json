@@ -9,8 +9,8 @@
   },
   "total": 9,
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 7,
-    "PARTIALLY_SUPPORTED": 2
+    "SUPPORTED_WITH_SCOPE": 8,
+    "PARTIALLY_SUPPORTED": 1
   },
   "rows": [
     {
@@ -218,17 +218,36 @@
     {
       "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json",
       "anchor_id": "rtd_metal_resistance_temperature_principle",
-      "statement": "RTD는 R=ρl/A에서 금속 비저항 ρ가 온도에 따라 변하는 성질을 주된 변환원리로 이용하며, 백금은 안정성·재현성·내식성이 우수하여 널리 사용된다.",
+      "statement": "금속 RTD는 금속 저항의 온도의존성을 이용한다. 균일 도체에서는 R=ρl/A로 비저항과 기하 영향을 구분한다. 백금 RTD의 적합성은 센서 구조, 스트레인, 온도 및 화학환경 조건에서 평가한다.",
       "prior_support": "PARTIALLY_SUPPORTED",
-      "source_support": "PARTIALLY_SUPPORTED",
-      "source_locator": "§1; §2 construction; §4 limitations and stability",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§2.1 Resistance and resistivity; §§2.2 and 2.5.2–2.5.5 construction, range and environment; §4 performance limitations",
       "source_urls": [
         "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf"
       ],
-      "reason": "저항의 온도의존성과 백금 센서의 실제 한계는 확인했다. 백금의 내식성·안정성을 모든 구조/환경에 무조건 확대하면 안 된다.",
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
       "remaining_action": "안정·재현·내식성의 무조건 비교 승인은 보류. 기존 ID 아래 원리와 재료 선정 설명을 구분.",
       "approval": "NOT_APPROVED",
-      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json",
+          "anchor_id": "rtd_metal_resistance_temperature_principle",
+          "statement": "RTD는 R=ρl/A에서 금속 비저항 ρ가 온도에 따라 변하는 성질을 주된 변환원리로 이용하며, 백금은 안정성·재현성·내식성이 우수하여 널리 사용된다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "§1; §2 construction; §4 limitations and stability",
+          "source_urls": [
+            "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf"
+          ],
+          "reason": "저항의 온도의존성과 백금 센서의 실제 한계는 확인했다. 백금의 내식성·안정성을 모든 구조/환경에 무조건 확대하면 안 된다.",
+          "remaining_action": "안정·재현·내식성의 무조건 비교 승인은 보류. 기존 ID 아래 원리와 재료 선정 설명을 구분.",
+          "approval": "NOT_APPROVED",
+          "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_rtd_temperature_sensor_principle_pt100_wiring_compensation_20261201.json"
     }
   ],
   "score_effect": "none",
