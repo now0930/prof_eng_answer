@@ -7,9 +7,10 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 20,
+    "SUPPORTED_WITH_SCOPE": 15,
     "DERIVED_WITH_SCOPE": 7,
-    "PARTIALLY_SUPPORTED": 6
+    "PARTIALLY_SUPPORTED": 6,
+    "UNVERIFIED": 5
   },
   "rows": [
     {
@@ -61,16 +62,32 @@
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
       "anchor_id": "chronological_group_split",
-      "statement": "산업 시계열에서는 시간순 분할과 설비·배치·제품 단위 그룹 분할을 이용하여 동일 사건이나 미래정보가 학습 집합과 시험 집합에 혼입되지 않도록 한다.",
+      "statement": "산업 시계열은 시간순 분할과 설비·Batch·제품 단위 Group 분할을 적용하여 동일 Episode와 미래정보가 Train과 Test에 섞이지 않게 해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "scikit-learn Common Pitfalls and TimeSeriesSplit",
       "source_urls": [
         "https://scikit-learn.org/stable/common_pitfalls",
         "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
       ],
-      "reason": "시간분할은 미래 데이터로 학습하는 문제를 막도록 설계된다. 같은 설비·배치·사건이 양쪽에 있으면 일반화 범위를 왜곡할 수 있어 그룹 경계도 검증 설계에 반영한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "chronological_group_split",
+          "statement": "산업 시계열에서는 시간순 분할과 설비·배치·제품 단위 그룹 분할을 이용하여 동일 사건이나 미래정보가 학습 집합과 시험 집합에 혼입되지 않도록 한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "scikit-learn Common Pitfalls and TimeSeriesSplit",
+          "source_urls": [
+            "https://scikit-learn.org/stable/common_pitfalls",
+            "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+          ],
+          "reason": "시간분할은 미래 데이터로 학습하는 문제를 막도록 설계된다. 같은 설비·배치·사건이 양쪽에 있으면 일반화 범위를 왜곡할 수 있어 그룹 경계도 검증 설계에 반영한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
@@ -91,16 +108,32 @@
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
       "anchor_id": "confusion_matrix",
-      "statement": "이진 분류의 혼동행렬은 결과를 TP, FP, TN 및 FN으로 구분하여 오경보와 미검출을 별도로 해석할 수 있게 한다.",
+      "statement": "Binary Classification은 TP, FP, TN, FN의 Confusion Matrix로 결과를 구분하여 오경보와 미검출을 별도로 해석해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Google ML Crash Course classification, confusion and metrics",
       "source_urls": [
         "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
         "https://developers.google.com/machine-learning/glossary/fundamentals"
       ],
-      "reason": "혼동행렬이 예측과 실제의 조합으로 TP·FP·TN·FN을 나눈다. FP와 FN은 각각 오경보 및 미검출에 대응한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "confusion_matrix",
+          "statement": "이진 분류의 혼동행렬은 결과를 TP, FP, TN 및 FN으로 구분하여 오경보와 미검출을 별도로 해석할 수 있게 한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Google ML Crash Course classification, confusion and metrics",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+            "https://developers.google.com/machine-learning/glossary/fundamentals"
+          ],
+          "reason": "혼동행렬이 예측과 실제의 조합으로 TP·FP·TN·FN을 나눈다. FP와 FN은 각각 오경보 및 미검출에 대응한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
@@ -119,16 +152,32 @@
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
       "anchor_id": "f1_metric",
-      "statement": "F1 점수는 정밀도와 재현율의 조화평균으로 두 지표의 균형을 요약한다. 비용 및 운전조건의 평가를 단독으로 대체하지 않는다.",
+      "statement": "F1 Score는 Precision과 Recall의 조화평균으로 두 지표의 균형을 요약하지만 비용과 운전조건을 단독으로 대체하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Google ML Crash Course classification, confusion and metrics",
       "source_urls": [
         "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
         "https://developers.google.com/machine-learning/glossary/fundamentals"
       ],
-      "reason": "F1=2PR/(P+R)로 정밀도·재현율의 조화평균이다. 위험, 확인 비용이나 운전부하에 대한 개별 손실을 반영하지 않는다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "f1_metric",
+          "statement": "F1 점수는 정밀도와 재현율의 조화평균으로 두 지표의 균형을 요약한다. 비용 및 운전조건의 평가를 단독으로 대체하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Google ML Crash Course classification, confusion and metrics",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+            "https://developers.google.com/machine-learning/glossary/fundamentals"
+          ],
+          "reason": "F1=2PR/(P+R)로 정밀도·재현율의 조화평균이다. 위험, 확인 비용이나 운전부하에 대한 개별 손실을 반영하지 않는다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
@@ -191,16 +240,32 @@
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
       "anchor_id": "recall_metric",
-      "statement": "재현율(recall)은 실제 양성 사례 중 모델이 양성으로 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+      "statement": "Recall은 실제 Positive 중 모델이 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Google ML Crash Course classification, confusion and metrics",
       "source_urls": [
         "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
         "https://developers.google.com/machine-learning/glossary/fundamentals"
       ],
-      "reason": "recall은 TP/(TP+FN)이며 실제 양성에서 미검출을 별도로 추적할 수 있다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "recall_metric",
+          "statement": "재현율(recall)은 실제 양성 사례 중 모델이 양성으로 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Google ML Crash Course classification, confusion and metrics",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+            "https://developers.google.com/machine-learning/glossary/fundamentals"
+          ],
+          "reason": "recall은 TP/(TP+FN)이며 실제 양성에서 미검출을 별도로 추적할 수 있다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
@@ -247,9 +312,9 @@
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
       "anchor_id": "train_validation_test_separation",
-      "statement": "학습 집합은 파라미터 학습에, 검증 집합은 모델과 하이퍼파라미터 선택에, 시험 집합은 최종 일반화 성능 평가에 사용한다.",
+      "statement": "Training Set은 Parameter 학습에, Validation Set은 Model과 Hyperparameter 선택에, Test Set은 최종 일반화 성능 확인에 사용하며 역할을 분리한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Google ML Crash Course and Glossary, ML fundamentals; scikit-learn Common Pitfalls and TimeSeriesSplit",
       "source_urls": [
         "https://developers.google.com/machine-learning/crash-course",
@@ -257,8 +322,26 @@
         "https://scikit-learn.org/stable/common_pitfalls",
         "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
       ],
-      "reason": "학습·검증·최종 시험의 역할을 구분한다. 시험 데이터는 모델 선택과 전처리 적합에 사용하지 않아야 한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "train_validation_test_separation",
+          "statement": "학습 집합은 파라미터 학습에, 검증 집합은 모델과 하이퍼파라미터 선택에, 시험 집합은 최종 일반화 성능 평가에 사용한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Google ML Crash Course and Glossary, ML fundamentals; scikit-learn Common Pitfalls and TimeSeriesSplit",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course",
+            "https://developers.google.com/machine-learning/glossary",
+            "https://scikit-learn.org/stable/common_pitfalls",
+            "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+          ],
+          "reason": "학습·검증·최종 시험의 역할을 구분한다. 시험 데이터는 모델 선택과 전처리 적합에 사용하지 않아야 한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",

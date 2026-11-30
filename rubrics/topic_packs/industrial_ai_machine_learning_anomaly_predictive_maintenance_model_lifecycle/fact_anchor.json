@@ -327,7 +327,7 @@
     {
       "id": "train_validation_test_separation",
       "anchor_id": "train_validation_test_separation",
-      "statement": "학습 집합은 파라미터 학습에, 검증 집합은 모델과 하이퍼파라미터 선택에, 시험 집합은 최종 일반화 성능 평가에 사용한다.",
+      "statement": "Training Set은 Parameter 학습에, Validation Set은 Model과 Hyperparameter 선택에, Test Set은 최종 일반화 성능 확인에 사용하며 역할을 분리한다.",
       "importance": "must",
       "keywords": [
         "training set",
@@ -340,7 +340,7 @@
         "separation"
       ],
       "accepted_explanations": [
-        "학습 집합은 파라미터 학습에, 검증 집합은 모델과 하이퍼파라미터 선택에, 시험 집합은 최종 일반화 성능 평가에 사용한다.",
+        "Training Set은 Parameter 학습에, Validation Set은 Model과 Hyperparameter 선택에, Test Set은 최종 일반화 성능 확인에 사용하며 역할을 분리한다.",
         "train validation test, separation의 관계와 적용조건을 현장 의사결정에 연결한다."
       ],
       "rejected_explanations": [
@@ -353,13 +353,13 @@
         "time-series validation and model-governance principles",
         "project-specific operating context and risk controls"
       ],
-      "claim": "학습 집합은 파라미터 학습에, 검증 집합은 모델과 하이퍼파라미터 선택에, 시험 집합은 최종 일반화 성능 평가에 사용한다.",
-      "description": "학습 집합은 파라미터 학습에, 검증 집합은 모델과 하이퍼파라미터 선택에, 시험 집합은 최종 일반화 성능 평가에 사용한다."
+      "claim": "Training Set은 Parameter 학습에, Validation Set은 Model과 Hyperparameter 선택에, Test Set은 최종 일반화 성능 확인에 사용하며 역할을 분리한다.",
+      "description": "Training Set은 Parameter 학습에, Validation Set은 Model과 Hyperparameter 선택에, Test Set은 최종 일반화 성능 확인에 사용하며 역할을 분리한다."
     },
     {
       "id": "chronological_group_split",
       "anchor_id": "chronological_group_split",
-      "statement": "산업 시계열에서는 시간순 분할과 설비·배치·제품 단위 그룹 분할을 이용하여 동일 사건이나 미래정보가 학습 집합과 시험 집합에 혼입되지 않도록 한다.",
+      "statement": "산업 시계열은 시간순 분할과 설비·Batch·제품 단위 Group 분할을 적용하여 동일 Episode와 미래정보가 Train과 Test에 섞이지 않게 해야 한다.",
       "importance": "must",
       "keywords": [
         "chronological split",
@@ -372,7 +372,7 @@
         "group split"
       ],
       "accepted_explanations": [
-        "산업 시계열에서는 시간순 분할과 설비·배치·제품 단위 그룹 분할을 이용하여 동일 사건이나 미래정보가 학습 집합과 시험 집합에 혼입되지 않도록 한다.",
+        "산업 시계열은 시간순 분할과 설비·Batch·제품 단위 Group 분할을 적용하여 동일 Episode와 미래정보가 Train과 Test에 섞이지 않게 해야 한다.",
         "time split, group split의 관계와 적용조건을 현장 의사결정에 연결한다."
       ],
       "rejected_explanations": [
@@ -385,8 +385,8 @@
         "time-series validation and model-governance principles",
         "project-specific operating context and risk controls"
       ],
-      "claim": "산업 시계열에서는 시간순 분할과 설비·배치·제품 단위 그룹 분할을 이용하여 동일 사건이나 미래정보가 학습 집합과 시험 집합에 혼입되지 않도록 한다.",
-      "description": "산업 시계열에서는 시간순 분할과 설비·배치·제품 단위 그룹 분할을 이용하여 동일 사건이나 미래정보가 학습 집합과 시험 집합에 혼입되지 않도록 한다."
+      "claim": "산업 시계열은 시간순 분할과 설비·Batch·제품 단위 Group 분할을 적용하여 동일 Episode와 미래정보가 Train과 Test에 섞이지 않게 해야 한다.",
+      "description": "산업 시계열은 시간순 분할과 설비·Batch·제품 단위 Group 분할을 적용하여 동일 Episode와 미래정보가 Train과 Test에 섞이지 않게 해야 한다."
     },
     {
       "id": "data_leakage",
@@ -455,7 +455,7 @@
     {
       "id": "confusion_matrix",
       "anchor_id": "confusion_matrix",
-      "statement": "이진 분류의 혼동행렬은 결과를 TP, FP, TN 및 FN으로 구분하여 오경보와 미검출을 별도로 해석할 수 있게 한다.",
+      "statement": "Binary Classification은 TP, FP, TN, FN의 Confusion Matrix로 결과를 구분하여 오경보와 미검출을 별도로 해석해야 한다.",
       "importance": "important",
       "keywords": [
         "TP",
@@ -470,7 +470,7 @@
         "false negative"
       ],
       "accepted_explanations": [
-        "이진 분류의 혼동행렬은 결과를 TP, FP, TN 및 FN으로 구분하여 오경보와 미검출을 별도로 해석할 수 있게 한다.",
+        "Binary Classification은 TP, FP, TN, FN의 Confusion Matrix로 결과를 구분하여 오경보와 미검출을 별도로 해석해야 한다.",
         "confusion matrix, false positive, false negative의 관계와 적용조건을 현장 의사결정에 연결한다."
       ],
       "rejected_explanations": [
@@ -483,8 +483,8 @@
         "time-series validation and model-governance principles",
         "project-specific operating context and risk controls"
       ],
-      "claim": "이진 분류의 혼동행렬은 결과를 TP, FP, TN 및 FN으로 구분하여 오경보와 미검출을 별도로 해석할 수 있게 한다.",
-      "description": "이진 분류의 혼동행렬은 결과를 TP, FP, TN 및 FN으로 구분하여 오경보와 미검출을 별도로 해석할 수 있게 한다."
+      "claim": "Binary Classification은 TP, FP, TN, FN의 Confusion Matrix로 결과를 구분하여 오경보와 미검출을 별도로 해석해야 한다.",
+      "description": "Binary Classification은 TP, FP, TN, FN의 Confusion Matrix로 결과를 구분하여 오경보와 미검출을 별도로 해석해야 한다."
     },
     {
       "id": "precision_metric",
@@ -521,7 +521,7 @@
     {
       "id": "recall_metric",
       "anchor_id": "recall_metric",
-      "statement": "재현율(recall)은 실제 양성 사례 중 모델이 양성으로 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+      "statement": "Recall은 실제 Positive 중 모델이 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
       "importance": "important",
       "keywords": [
         "recall",
@@ -534,7 +534,7 @@
         "false negative"
       ],
       "accepted_explanations": [
-        "재현율(recall)은 실제 양성 사례 중 모델이 양성으로 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+        "Recall은 실제 Positive 중 모델이 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
         "recall, false negative의 관계와 적용조건을 현장 의사결정에 연결한다."
       ],
       "rejected_explanations": [
@@ -547,13 +547,13 @@
         "time-series validation and model-governance principles",
         "project-specific operating context and risk controls"
       ],
-      "claim": "재현율(recall)은 실제 양성 사례 중 모델이 양성으로 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
-      "description": "재현율(recall)은 실제 양성 사례 중 모델이 양성으로 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다."
+      "claim": "Recall은 실제 Positive 중 모델이 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+      "description": "Recall은 실제 Positive 중 모델이 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다."
     },
     {
       "id": "f1_metric",
       "anchor_id": "f1_metric",
-      "statement": "F1 점수는 정밀도와 재현율의 조화평균으로 두 지표의 균형을 요약한다. 비용 및 운전조건의 평가를 단독으로 대체하지 않는다.",
+      "statement": "F1 Score는 Precision과 Recall의 조화평균으로 두 지표의 균형을 요약하지만 비용과 운전조건을 단독으로 대체하지 않는다.",
       "importance": "important",
       "keywords": [
         "F1",
@@ -566,7 +566,7 @@
         "harmonic mean"
       ],
       "accepted_explanations": [
-        "F1 점수는 정밀도와 재현율의 조화평균으로 두 지표의 균형을 요약한다. 비용 및 운전조건의 평가를 단독으로 대체하지 않는다.",
+        "F1 Score는 Precision과 Recall의 조화평균으로 두 지표의 균형을 요약하지만 비용과 운전조건을 단독으로 대체하지 않는다.",
         "F1, harmonic mean의 관계와 적용조건을 현장 의사결정에 연결한다."
       ],
       "rejected_explanations": [
@@ -579,8 +579,8 @@
         "time-series validation and model-governance principles",
         "project-specific operating context and risk controls"
       ],
-      "claim": "F1 점수는 정밀도와 재현율의 조화평균으로 두 지표의 균형을 요약한다. 비용 및 운전조건의 평가를 단독으로 대체하지 않는다.",
-      "description": "F1 점수는 정밀도와 재현율의 조화평균으로 두 지표의 균형을 요약한다. 비용 및 운전조건의 평가를 단독으로 대체하지 않는다."
+      "claim": "F1 Score는 Precision과 Recall의 조화평균으로 두 지표의 균형을 요약하지만 비용과 운전조건을 단독으로 대체하지 않는다.",
+      "description": "F1 Score는 Precision과 Recall의 조화평균으로 두 지표의 균형을 요약하지만 비용과 운전조건을 단독으로 대체하지 않는다."
     },
     {
       "id": "false_alarm_miss_tradeoff",
