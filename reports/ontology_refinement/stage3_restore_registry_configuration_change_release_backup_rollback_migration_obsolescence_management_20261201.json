@@ -1,0 +1,23 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "configuration_change_release_backup_rollback_migration_obsolescence_management",
+  "rows": [
+    {
+      "fact_id": "sw06_restore_and_rollback_are_distinct_recovery_concepts",
+      "topic_id": "configuration_change_release_backup_rollback_migration_obsolescence_management",
+      "anchor_id": "sw06_restore_rollback_distinction",
+      "current_statement": "복원(restore)은 백업 사본으로부터 데이터, 설정 또는 시스템 상태를 복구하는 행위이다. 롤백(rollback)은 변경의 문제를 해소하기 위해 이전 승인 형상이나 안정 상태로 되돌리는 절차이다. 복원이 롤백 수단이 될 수 있으나 두 용어는 동의어가 아니며 적용 방법은 복구대상과 변경·복구 절차에 따른다.",
+      "restored_statement": "Restore는 백업 사본에서 데이터·설정 또는 시스템 상태를 복구하는 행위다. Rollback은 변경의 문제를 해소하기 위해 이전의 승인 형상이나 안정 상태로 변경을 되돌리는 절차다. Rollback을 위해 backup restore를 사용할 수 있지만 두 용어는 동의어가 아니며, 적용 방식은 복구대상과 변경·복구 절차에 따른다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[16]",
+    "$.anchors[16].statement",
+    "$.anchors[16].claim",
+    "$.core_facts[16]"
+  ],
+  "score_effect": "none"
+}
