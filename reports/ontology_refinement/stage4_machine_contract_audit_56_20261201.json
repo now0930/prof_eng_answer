@@ -1,0 +1,245 @@
+{
+  "reviewed_commit": "27b420b1ba4164fe81670560d3e3be67da411890",
+  "offset": 56,
+  "inventory_total": 89,
+  "registry_blobs": {
+    "engineering_concepts": "b70a99c8cdc4e069d2dcf32c18a5efbdafa921ad",
+    "quantities": "06c64c708f3fc0102d178747058e92e167a8d9d2",
+    "canonical_predicates": "0737a003975423ba58fafd1b1384ab7080a4d2e5",
+    "engineering_invariants": "9befc7138a590d4d73112679edfa037fa24f6416"
+  },
+  "rows": [
+    {
+      "topic_id": "open_channel_weir_flume_head_discharge_submergence_selection",
+      "blob": "12dfc89e882e9e94e13c61907aa6faf7f40261e2",
+      "contract": true,
+      "fact_count": 3,
+      "requirement_count": 3,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "rectangular_weir_three_halves_relation",
+          "subject": "rectangular_weir",
+          "predicate": "proportional_to",
+          "object": "head_three_halves",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "v_notch_weir_five_halves_relation",
+          "subject": "v_notch_weir",
+          "predicate": "proportional_to",
+          "object": "head_five_halves",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "flume_requires_submergence_correction",
+          "subject": "open_channel_flume",
+          "predicate": "requires",
+          "object": "submergence_correction",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "open_channel_weir_flume_head_discharge_submergence_selection_anchor_02",
+          "required_fact_ids": [
+            "rectangular_weir_three_halves_relation"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "open_channel_weir_flume_head_discharge_submergence_selection_anchor_03",
+          "required_fact_ids": [
+            "v_notch_weir_five_halves_relation"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "open_channel_weir_flume_head_discharge_submergence_selection_anchor_04",
+          "required_fact_ids": [
+            "flume_requires_submergence_correction"
+          ],
+          "minimum_match_count": 1
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "optical_laser_photoelectric_noncontact_measurement_tof_triangulation",
+      "blob": "a6bc5e0a0d698e2f52eca932528bc3c4aa730aeb",
+      "contract": false
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "blob": "280c3999134af4fc9b1b10fd33cacdc1c5570ba6",
+      "contract": false
+    },
+    {
+      "topic_id": "passive_sensor_resistive_capacitive_inductive_transduction",
+      "blob": "ca33db965cbbada2429aff678e05fb1c52912bf5",
+      "contract": false
+    },
+    {
+      "topic_id": "physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control",
+      "blob": "1202eff64d7c4df3074b778a54bb5491c4e108b1",
+      "contract": false
+    },
+    {
+      "topic_id": "pid_controller_tuning_sequence_gain_effects",
+      "blob": "83e79b7aa80a9f0923f765a53556e6d20b6ffd33",
+      "contract": false
+    },
+    {
+      "topic_id": "pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative",
+      "blob": "ba57bc7424b366b5d248ab533300c5ce94168d62",
+      "contract": false
+    },
+    {
+      "topic_id": "piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration",
+      "blob": "def173fb643afcf3de6bce9a6daac06ff64a4f98",
+      "contract": false
+    },
+    {
+      "topic_id": "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability",
+      "blob": "b0cf2d7cf3895c011d1fd2aa7a69b4d5126aa488",
+      "contract": true,
+      "fact_count": 3,
+      "requirement_count": 1,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "plc_qualified_by_sequence_control",
+          "subject": "plc",
+          "predicate": "qualified_by",
+          "object": "discrete_sequence_control",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "dcs_qualified_by_process_control",
+          "subject": "dcs",
+          "predicate": "qualified_by",
+          "object": "continuous_process_control",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "scada_qualified_by_supervision",
+          "subject": "scada",
+          "predicate": "qualified_by",
+          "object": "supervisory_monitoring",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "control_architecture_role_boundary",
+          "required_fact_ids": [
+            "plc_qualified_by_sequence_control",
+            "dcs_qualified_by_process_control",
+            "scada_qualified_by_supervision"
+          ],
+          "minimum_match_count": 2,
+          "allow_subject_mention_partial": true,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "sw01_fatal_plc_dcs_role_reversal",
+          "contradiction_recommended_ceiling": 10
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "power_electronics_converters_motor_drive_control",
+      "blob": "6a52849ff5fe8180ab37cfd6cc4a699171bb80aa",
+      "contract": true,
+      "fact_count": 4,
+      "requirement_count": 2,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "rectifier_outputs_direct_current",
+          "subject": "rectifier",
+          "predicate": "outputs",
+          "object": "direct_current",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "rectifier_not_ac_output",
+          "subject": "rectifier",
+          "predicate": "outputs",
+          "object": "alternating_current",
+          "polarity": "negative"
+        },
+        {
+          "fact_id": "inverter_outputs_alternating_current",
+          "subject": "inverter",
+          "predicate": "outputs",
+          "object": "alternating_current",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "inverter_not_dc_output",
+          "subject": "inverter",
+          "predicate": "outputs",
+          "object": "direct_current",
+          "polarity": "negative"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "rectifier_output_direction",
+          "required_fact_ids": [
+            "rectifier_outputs_direct_current",
+            "rectifier_not_ac_output"
+          ],
+          "minimum_match_count": 1,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "converter_rectifier_direction_fatal",
+          "contradiction_recommended_ceiling": 12
+        },
+        {
+          "requirement_id": "inverter_output_direction",
+          "required_fact_ids": [
+            "inverter_outputs_alternating_current",
+            "inverter_not_dc_output"
+          ],
+          "minimum_match_count": 1,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "converter_inverter_direction_fatal",
+          "contradiction_recommended_ceiling": 12
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error",
+      "blob": "22a5fce9598650b19b89b50179122b817c782a32",
+      "contract": false
+    },
+    {
+      "topic_id": "pressure_transmitter_force_balance_null_detection",
+      "blob": "15d84194a34a9015e7bec473209a48d863b74948",
+      "contract": false
+    },
+    {
+      "topic_id": "process_control_loop_architecture_cascade_ratio_feedforward_override_split_range",
+      "blob": "4b24d21d06c39ce21635e2c242dec6f2df677bc8",
+      "contract": false
+    },
+    {
+      "topic_id": "radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error",
+      "blob": "2b846b12978ac1b4cc3618949880138f5170b8b6",
+      "contract": false
+    }
+  ],
+  "status": "STATIC_AUDIT_ONLY",
+  "score_effect": "none",
+  "tests": "NOT_RUN"
+}
