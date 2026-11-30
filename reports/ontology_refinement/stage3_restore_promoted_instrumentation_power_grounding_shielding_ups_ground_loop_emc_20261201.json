@@ -1,0 +1,92 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "ipgse_grounding_topology_is_current_path_and_system_specific",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_single_multi_point_conditional",
+      "statement_sha256": "b2e9160aeae2374d90219c4d1dc8675c8ed2706cd517f87754c694e6e31db943",
+      "topic_source_sha256": "69eeb1a0917adeebd2e6dbab1234108e18d7318a21bf787232858e54f0880dd7",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "ADI_STAYING_WELL_GROUNDED_CURRENT_PATH_AND_FREQUENCY",
+        "NI_MEASUREMENT_GROUNDING_CONFIGURATION_DEPENDENCE"
+      ],
+      "changed_statement": "단일점 접지와 다중점 접지는 주파수, 시스템 규모, 공통모드 전류 및 구조에 따라 선정하며 한 방식이 모든 계장시스템에서 우월하지는 않다.",
+      "restored_statement": "Single-point와 multi-point grounding은 주파수, 시스템 규모, 공통모드 전류와 구조에 따라 선택하며 어느 한 방식이 모든 계장 시스템에 항상 우월하지 않다."
+    },
+    {
+      "fact_id": "ipgse_protective_earth_and_signal_reference_ground_distinction",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_pe_signal_reference_boundary",
+      "statement_sha256": "e90d13602f39c121964985d41767d2ed635850c83220ded8a6c8ab6b8f357502",
+      "topic_source_sha256": "69eeb1a0917adeebd2e6dbab1234108e18d7318a21bf787232858e54f0880dd7",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "OSHA_ELECTRICAL_EQUIPMENT_GROUNDING_FAULT_CURRENT_PATH",
+        "NI_CHASSIS_EARTH_SIGNAL_GROUND_TERMINOLOGY"
+      ],
+      "changed_statement": "보호접지(PE)는 감전 방지 및 고장전류 경로를 위한 접지이고 신호접지는 계측 기준전위를 위한 접지이다. 잡음 저감을 이유로 보호접지를 임의 해제하지 않는다.",
+      "restored_statement": "보호접지(PE)는 감전·고장전류 안전 경로이고 signal/reference ground는 계측 기준전위이므로 목적을 구분하며, 잡음 저감을 이유로 보호접지를 임의 해제해서는 안 된다."
+    },
+    {
+      "fact_id": "ipgse_ups_continuity_and_galvanic_isolation_is_configuration_specific",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_ups_function_boundary",
+      "statement_sha256": "88f6457de42f91563a4a961a07aeb1e2d9edd08e63154edfa38e588d94a831ba",
+      "topic_source_sha256": "69eeb1a0917adeebd2e6dbab1234108e18d7318a21bf787232858e54f0880dd7",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "SCHNEIDER_UPS_FUNCTION_AND_POWER_DISTURBANCE_SCOPE",
+        "VERTIV_POWERUPS_6000_OPTIONAL_GALVANIC_ISOLATION"
+      ],
+      "changed_statement": "UPS는 정전 또는 전압 이상 시 요구 시간 동안 중요 계장 부하에 전원을 공급하는 장치이며 모든 EMC, 서지 및 갈바닉 절연 문제를 자동으로 해결하지는 않는다.",
+      "restored_statement": "UPS의 주 기능은 정전·전압이상 시 요구된 시간 동안 중요 계장 부하에 전원을 유지하는 것이며 모든 EMC, surge 또는 galvanic-isolation 문제를 자동으로 제거하는 장치는 아니다."
+    },
+    {
+      "fact_id": "ipgse_ups_sizing_checks_load_power_dynamics_runtime_and_battery_conditions",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_ups_sizing_factors",
+      "statement_sha256": "d6e7afd82a9df8bd46feff003026866a6ae5a8cd7f31fb22e539e1ba25f859c8",
+      "topic_source_sha256": "69eeb1a0917adeebd2e6dbab1234108e18d7318a21bf787232858e54f0880dd7",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "EATON_UPS_W_VA_RUNTIME_REDUNDANCY",
+        "FUJI_UPS_BATTERY_AGING_TEMPERATURE_AUTONOMY",
+        "SCHNEIDER_UPS_CREST_FACTOR_AND_INRUSH",
+        "SCHNEIDER_UPS_EFFICIENCY_DEFINITION"
+      ],
+      "changed_statement": "UPS 선정에는 유효전력(W), 피상전력(VA), 역률, 효율, 돌입전류·파고 특성, 백업시간, 이중화, 배터리 노화 및 환경에 따른 디레이팅을 고려한다.",
+      "restored_statement": "UPS 선정은 실제 W와 VA, power factor, efficiency, inrush/crest 특성, autonomy time, redundancy, battery aging과 환경 derating을 함께 고려한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[3]",
+    "$.llm_profile.truth_schema[1]",
+    "$.llm_profile.truth_schema[17]",
+    "$.llm_profile.truth_schema[18]",
+    "$.anchors[3].statement",
+    "$.anchors[3].accepted_explanations[0]",
+    "$.anchors[3].claim",
+    "$.core_facts[3]",
+    "$.anchors[1].statement",
+    "$.anchors[1].accepted_explanations[0]",
+    "$.anchors[1].claim",
+    "$.core_facts[1]",
+    "$.anchors[17].statement",
+    "$.anchors[17].accepted_explanations[0]",
+    "$.anchors[17].claim",
+    "$.core_facts[12]",
+    "$.anchors[18].statement",
+    "$.anchors[18].accepted_explanations[0]",
+    "$.anchors[18].claim",
+    "$.core_facts[13]"
+  ]
+}

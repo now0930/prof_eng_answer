@@ -7,10 +7,10 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 19,
+    "SUPPORTED_WITH_SCOPE": 18,
     "DERIVED_WITH_SCOPE": 2,
-    "PARTIALLY_SUPPORTED": 15,
-    "UNVERIFIED": 1
+    "PARTIALLY_SUPPORTED": 14,
+    "UNVERIFIED": 3
   },
   "rows": [
     {
@@ -523,9 +523,9 @@
     {
       "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
       "anchor_id": "ipgse_ups_function_boundary",
-      "statement": "UPS는 정전 또는 전압 이상 시 요구 시간 동안 중요 계장 부하에 전원을 공급하는 장치이며 모든 EMC, 서지 및 갈바닉 절연 문제를 자동으로 해결하지는 않는다.",
+      "statement": "UPS의 주 기능은 정전·전압이상 시 요구된 시간 동안 중요 계장 부하에 전원을 유지하는 것이며 모든 EMC, surge 또는 galvanic-isolation 문제를 자동으로 제거하는 장치는 아니다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Eaton UPS sizing guide and UPS FAQ; Schneider Galaxy VS installation / Easy UPS earthing principles",
       "source_urls": [
         "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/ups-sizing-guide.html",
@@ -533,15 +533,33 @@
         "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
         "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
       ],
-      "reason": "UPS가 공급 이상 때 중요 부하의 전력을 유지하는 역할임을 확인했다. 접지·서지·절연 효과는 토폴로지와 명시된 보호장치마다 다르다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+          "anchor_id": "ipgse_ups_function_boundary",
+          "statement": "UPS는 정전 또는 전압 이상 시 요구 시간 동안 중요 계장 부하에 전원을 공급하는 장치이며 모든 EMC, 서지 및 갈바닉 절연 문제를 자동으로 해결하지는 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Eaton UPS sizing guide and UPS FAQ; Schneider Galaxy VS installation / Easy UPS earthing principles",
+          "source_urls": [
+            "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/ups-sizing-guide.html",
+            "https://origin-login.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/uninterruptible-power-supply-faq.html",
+            "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
+            "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
+          ],
+          "reason": "UPS가 공급 이상 때 중요 부하의 전력을 유지하는 역할임을 확인했다. 접지·서지·절연 효과는 토폴로지와 명시된 보호장치마다 다르다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
       "anchor_id": "ipgse_ups_sizing_factors",
-      "statement": "UPS 선정에는 유효전력(W), 피상전력(VA), 역률, 효율, 돌입전류·파고 특성, 백업시간, 이중화, 배터리 노화 및 환경에 따른 디레이팅을 고려한다.",
+      "statement": "UPS 선정은 실제 W와 VA, power factor, efficiency, inrush/crest 특성, autonomy time, redundancy, battery aging과 환경 derating을 함께 고려한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Eaton UPS sizing guide and UPS FAQ; Schneider Galaxy VS installation / Easy UPS earthing principles",
       "source_urls": [
         "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/ups-sizing-guide.html",
@@ -549,8 +567,26 @@
         "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
         "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
       ],
-      "reason": "W·VA·역률, 가용 백업 시간과 부하 및 환경 조건의 선정 근거를 확인했다. 특정 crest factor·돌입·노화 정격의 공통 수치는 없다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+          "anchor_id": "ipgse_ups_sizing_factors",
+          "statement": "UPS 선정에는 유효전력(W), 피상전력(VA), 역률, 효율, 돌입전류·파고 특성, 백업시간, 이중화, 배터리 노화 및 환경에 따른 디레이팅을 고려한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Eaton UPS sizing guide and UPS FAQ; Schneider Galaxy VS installation / Easy UPS earthing principles",
+          "source_urls": [
+            "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/ups-sizing-guide.html",
+            "https://origin-login.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/uninterruptible-power-supply-faq.html",
+            "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
+            "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
+          ],
+          "reason": "W·VA·역률, 가용 백업 시간과 부하 및 환경 조건의 선정 근거를 확인했다. 특정 crest factor·돌입·노화 정격의 공통 수치는 없다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     }
   ],
   "score_effect": "none",

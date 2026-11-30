@@ -37,7 +37,7 @@
     {
       "id": "ipgse_pe_signal_reference_boundary",
       "anchor_id": "ipgse_pe_signal_reference_boundary",
-      "statement": "보호접지(PE)는 감전 방지 및 고장전류 경로를 위한 접지이고 신호접지는 계측 기준전위를 위한 접지이다. 잡음 저감을 이유로 보호접지를 임의 해제하지 않는다.",
+      "statement": "보호접지(PE)는 감전·고장전류 안전 경로이고 signal/reference ground는 계측 기준전위이므로 목적을 구분하며, 잡음 저감을 이유로 보호접지를 임의 해제해서는 안 된다.",
       "importance": "core",
       "keywords": [
         "protective earth",
@@ -54,7 +54,7 @@
         "reference potential"
       ],
       "accepted_explanations": [
-        "보호접지(PE)는 감전 방지 및 고장전류 경로를 위한 접지이고 신호접지는 계측 기준전위를 위한 접지이다. 잡음 저감을 이유로 보호접지를 임의 해제하지 않는다.",
+        "보호접지(PE)는 감전·고장전류 안전 경로이고 signal/reference ground는 계측 기준전위이므로 목적을 구분하며, 잡음 저감을 이유로 보호접지를 임의 해제해서는 안 된다.",
         "전원·기준전위→접지·본딩→차폐·결합경로→ground-loop/EMI evidence→UPS·EMC 대책→현장 재검증의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -62,7 +62,7 @@
       ],
       "grading_notes": "원인, coupling path, 안전 경계, 현장 확인과 대책 후 검증을 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_power_grounding_shielding_ups_ground_loop_emc.md; repository exam-scope criterion IC-2027-W-2-6; instrumentation power, grounding, bonding, shielding, ground-loop, UPS and EMC engineering fundamentals. Historical frequency is not asserted.",
-      "claim": "보호접지(PE)는 감전 방지 및 고장전류 경로를 위한 접지이고 신호접지는 계측 기준전위를 위한 접지이다. 잡음 저감을 이유로 보호접지를 임의 해제하지 않는다.",
+      "claim": "보호접지(PE)는 감전·고장전류 안전 경로이고 signal/reference ground는 계측 기준전위이므로 목적을 구분하며, 잡음 저감을 이유로 보호접지를 임의 해제해서는 안 된다.",
       "description": "ipgse_pe_signal_reference_boundary 계약을 평가한다."
     },
     {
@@ -99,7 +99,7 @@
     {
       "id": "ipgse_single_multi_point_conditional",
       "anchor_id": "ipgse_single_multi_point_conditional",
-      "statement": "단일점 접지와 다중점 접지는 주파수, 시스템 규모, 공통모드 전류 및 구조에 따라 선정하며 한 방식이 모든 계장시스템에서 우월하지는 않다.",
+      "statement": "Single-point와 multi-point grounding은 주파수, 시스템 규모, 공통모드 전류와 구조에 따라 선택하며 어느 한 방식이 모든 계장 시스템에 항상 우월하지 않다.",
       "importance": "core",
       "keywords": [
         "single point grounding",
@@ -116,7 +116,7 @@
         "ground topology"
       ],
       "accepted_explanations": [
-        "단일점 접지와 다중점 접지는 주파수, 시스템 규모, 공통모드 전류 및 구조에 따라 선정하며 한 방식이 모든 계장시스템에서 우월하지는 않다.",
+        "Single-point와 multi-point grounding은 주파수, 시스템 규모, 공통모드 전류와 구조에 따라 선택하며 어느 한 방식이 모든 계장 시스템에 항상 우월하지 않다.",
         "전원·기준전위→접지·본딩→차폐·결합경로→ground-loop/EMI evidence→UPS·EMC 대책→현장 재검증의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -124,7 +124,7 @@
       ],
       "grading_notes": "원인, coupling path, 안전 경계, 현장 확인과 대책 후 검증을 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_power_grounding_shielding_ups_ground_loop_emc.md; repository exam-scope criterion IC-2027-W-2-6; instrumentation power, grounding, bonding, shielding, ground-loop, UPS and EMC engineering fundamentals. Historical frequency is not asserted.",
-      "claim": "단일점 접지와 다중점 접지는 주파수, 시스템 규모, 공통모드 전류 및 구조에 따라 선정하며 한 방식이 모든 계장시스템에서 우월하지는 않다.",
+      "claim": "Single-point와 multi-point grounding은 주파수, 시스템 규모, 공통모드 전류와 구조에 따라 선택하며 어느 한 방식이 모든 계장 시스템에 항상 우월하지 않다.",
       "description": "ipgse_single_multi_point_conditional 계약을 평가한다."
     },
     {
@@ -533,7 +533,7 @@
     {
       "id": "ipgse_ups_function_boundary",
       "anchor_id": "ipgse_ups_function_boundary",
-      "statement": "UPS는 정전 또는 전압 이상 시 요구 시간 동안 중요 계장 부하에 전원을 공급하는 장치이며 모든 EMC, 서지 및 갈바닉 절연 문제를 자동으로 해결하지는 않는다.",
+      "statement": "UPS의 주 기능은 정전·전압이상 시 요구된 시간 동안 중요 계장 부하에 전원을 유지하는 것이며 모든 EMC, surge 또는 galvanic-isolation 문제를 자동으로 제거하는 장치는 아니다.",
       "importance": "core",
       "keywords": [
         "UPS ride through",
@@ -550,7 +550,7 @@
         "galvanic isolation boundary"
       ],
       "accepted_explanations": [
-        "UPS는 정전 또는 전압 이상 시 요구 시간 동안 중요 계장 부하에 전원을 공급하는 장치이며 모든 EMC, 서지 및 갈바닉 절연 문제를 자동으로 해결하지는 않는다.",
+        "UPS의 주 기능은 정전·전압이상 시 요구된 시간 동안 중요 계장 부하에 전원을 유지하는 것이며 모든 EMC, surge 또는 galvanic-isolation 문제를 자동으로 제거하는 장치는 아니다.",
         "전원·기준전위→접지·본딩→차폐·결합경로→ground-loop/EMI evidence→UPS·EMC 대책→현장 재검증의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -558,13 +558,13 @@
       ],
       "grading_notes": "원인, coupling path, 안전 경계, 현장 확인과 대책 후 검증을 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_power_grounding_shielding_ups_ground_loop_emc.md; repository exam-scope criterion IC-2027-W-2-6; instrumentation power, grounding, bonding, shielding, ground-loop, UPS and EMC engineering fundamentals. Historical frequency is not asserted.",
-      "claim": "UPS는 정전 또는 전압 이상 시 요구 시간 동안 중요 계장 부하에 전원을 공급하는 장치이며 모든 EMC, 서지 및 갈바닉 절연 문제를 자동으로 해결하지는 않는다.",
+      "claim": "UPS의 주 기능은 정전·전압이상 시 요구된 시간 동안 중요 계장 부하에 전원을 유지하는 것이며 모든 EMC, surge 또는 galvanic-isolation 문제를 자동으로 제거하는 장치는 아니다.",
       "description": "ipgse_ups_function_boundary 계약을 평가한다."
     },
     {
       "id": "ipgse_ups_sizing_factors",
       "anchor_id": "ipgse_ups_sizing_factors",
-      "statement": "UPS 선정에는 유효전력(W), 피상전력(VA), 역률, 효율, 돌입전류·파고 특성, 백업시간, 이중화, 배터리 노화 및 환경에 따른 디레이팅을 고려한다.",
+      "statement": "UPS 선정은 실제 W와 VA, power factor, efficiency, inrush/crest 특성, autonomy time, redundancy, battery aging과 환경 derating을 함께 고려한다.",
       "importance": "core",
       "keywords": [
         "UPS sizing",
@@ -581,7 +581,7 @@
         "battery aging"
       ],
       "accepted_explanations": [
-        "UPS 선정에는 유효전력(W), 피상전력(VA), 역률, 효율, 돌입전류·파고 특성, 백업시간, 이중화, 배터리 노화 및 환경에 따른 디레이팅을 고려한다.",
+        "UPS 선정은 실제 W와 VA, power factor, efficiency, inrush/crest 특성, autonomy time, redundancy, battery aging과 환경 derating을 함께 고려한다.",
         "전원·기준전위→접지·본딩→차폐·결합경로→ground-loop/EMI evidence→UPS·EMC 대책→현장 재검증의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -589,7 +589,7 @@
       ],
       "grading_notes": "원인, coupling path, 안전 경계, 현장 확인과 대책 후 검증을 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/instrumentation_power_grounding_shielding_ups_ground_loop_emc.md; repository exam-scope criterion IC-2027-W-2-6; instrumentation power, grounding, bonding, shielding, ground-loop, UPS and EMC engineering fundamentals. Historical frequency is not asserted.",
-      "claim": "UPS 선정에는 유효전력(W), 피상전력(VA), 역률, 효율, 돌입전류·파고 특성, 백업시간, 이중화, 배터리 노화 및 환경에 따른 디레이팅을 고려한다.",
+      "claim": "UPS 선정은 실제 W와 VA, power factor, efficiency, inrush/crest 특성, autonomy time, redundancy, battery aging과 환경 derating을 함께 고려한다.",
       "description": "ipgse_ups_sizing_factors 계약을 평가한다."
     },
     {
@@ -903,9 +903,9 @@
   ],
   "core_facts": [
     "계장 신호 건전성은 전원 품질, 기준전위, 접지·본딩, 차폐, 배선 결합경로, UPS와 EMC 대책을 하나의 원인-경로-피해기기 체인으로 진단해야 한다.",
-    "보호접지(PE)는 감전 방지 및 고장전류 경로를 위한 접지이고 신호접지는 계측 기준전위를 위한 접지이다. 잡음 저감을 이유로 보호접지를 임의 해제하지 않는다.",
+    "보호접지(PE)는 감전·고장전류 안전 경로이고 signal/reference ground는 계측 기준전위이므로 목적을 구분하며, 잡음 저감을 이유로 보호접지를 임의 해제해서는 안 된다.",
     "본딩은 설비 간 전위차와 공통 임피던스를 줄이는 수단이며 고주파에서는 도체의 저항뿐 아니라 인덕턴스와 접속 길이·형상이 중요하다.",
-    "단일점 접지와 다중점 접지는 주파수, 시스템 규모, 공통모드 전류 및 구조에 따라 선정하며 한 방식이 모든 계장시스템에서 우월하지는 않다.",
+    "Single-point와 multi-point grounding은 주파수, 시스템 규모, 공통모드 전류와 구조에 따라 선택하며 어느 한 방식이 모든 계장 시스템에 항상 우월하지 않다.",
     "Ground loop는 둘 이상의 도전성 귀로가 형성되고 지점 간 전위차가 존재할 때 순환전류가 흘러 신호 기준전위를 교란하는 현상으로 해석한다.",
     "접지루프 대책은 불필요한 신호 귀로를 줄이고 절연, 차동입력 및 적절한 차폐 종단을 적용하되 보호접지를 제거하지 않는다.",
     "계장 잡음은 차동모드와 공통모드 성분을 구분하며 차동입력의 공통모드 제거비(CMRR), 절연, 필터 및 본딩의 효과는 결합 모드에 따라 달라진다.",
@@ -914,8 +914,8 @@
     "EMI는 conducted, radiated, capacitive, inductive, common-impedance coupling으로 유입될 수 있으므로 source-path-victim 관점에서 경로를 식별한다.",
     "EMC 대책은 간섭원 저감, 결합경로의 차단·감쇠 및 피해 기기의 내성 향상을 조합하여 적용하며 단일 필터나 접지 변경으로 모든 문제가 해결된다고 가정하지 않는다.",
     "계장 전원 진단은 nominal voltage만 보지 않고 sag, swell, interruption, transient, harmonic/noise, frequency와 전원 source transfer 조건을 증상 시간대와 연계한다.",
-    "UPS는 정전 또는 전압 이상 시 요구 시간 동안 중요 계장 부하에 전원을 공급하는 장치이며 모든 EMC, 서지 및 갈바닉 절연 문제를 자동으로 해결하지는 않는다.",
-    "UPS 선정에는 유효전력(W), 피상전력(VA), 역률, 효율, 돌입전류·파고 특성, 백업시간, 이중화, 배터리 노화 및 환경에 따른 디레이팅을 고려한다.",
+    "UPS의 주 기능은 정전·전압이상 시 요구된 시간 동안 중요 계장 부하에 전원을 유지하는 것이며 모든 EMC, surge 또는 galvanic-isolation 문제를 자동으로 제거하는 장치는 아니다.",
+    "UPS 선정은 실제 W와 VA, power factor, efficiency, inrush/crest 특성, autonomy time, redundancy, battery aging과 환경 derating을 함께 고려한다.",
     "UPS의 정상·배터리·바이패스 운전 및 전환 시 중성선과 접지 기준이 설비의 접지 체계와 일치하는지 확인한다. 회로구조를 확인하지 않고 중성선을 임의 결선하지 않는다.",
     "Ground-loop와 common-mode 진단에서는 측정기의 기준점과 입력 정격을 먼저 확인하고 적절한 차동 측정 수단을 사용하여 측정 자체가 새로운 접지 경로나 위험을 만들지 않게 한다.",
     "현장 진단은 symptom 재현·영향 범위 확인→전원/기준전위/공통모드 측정→coupling source와 path 분리→한 변수씩 대책 적용→운전 조건에서 재검증 순으로 수행한다.",
