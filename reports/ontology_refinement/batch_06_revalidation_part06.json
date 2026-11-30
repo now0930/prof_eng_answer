@@ -7,8 +7,8 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "UNVERIFIED": 1,
-    "PARTIALLY_SUPPORTED": 24,
+    "UNVERIFIED": 2,
+    "PARTIALLY_SUPPORTED": 23,
     "DERIVED_WITH_SCOPE": 7,
     "SUPPORTED_WITH_SCOPE": 18
   },
@@ -315,16 +315,32 @@
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
       "anchor_id": "reversal_test_deadband_hysteresis",
-      "statement": "IEC 60534-4의 불감대 시험은 약 25%, 50%, 75% 정격 행정 위치에서 입력방향을 반전하여 스템·축의 운동을 반전시키는 데 필요한 작동신호 변화를 측정한다. 불감대와 히스테리시스는 표준에서 별도로 정의하며 정해진 시험 구성의 결과가 모든 실제 공정 부하 성능을 직접 보증하는 것은 아니다.",
+      "statement": "IEC 60534-4의 dead-band test는 약 25%, 50%, 75% rated travel 위치에서 입력 방향을 반전시켜 stem/shaft 움직임을 반전시키는 데 필요한 operating-signal 변화를 측정한다. 표준은 dead band와 hysteresis를 별도 정의하므로 두 값을 같은 용어로 취급하지 않는다. 이는 정해진 시험 구성의 시험이며 모든 process-loaded 성능을 직접 보증하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 60534-4:2021 §5.4 preview and official scope; Fisher Control Valve Handbook",
       "source_urls": [
         "https://cdn.standards.iteh.ai/sist-preview/21844/8d7a1475d9d342ac98b6f11dccf39e5a/IEC-60534-4-2021.pdf",
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "IEC의 검사 및 시험 범위와 입출력 반전 시 불감대 개념은 확인했다. 해당 IEC 판의 25/50/75% 시험점 및 히스테리시스 정의 원문은 확보한 발췌로 대조하지 못했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact protected HOLD source snapshot; no HOLD release or technical approval. The prior judgment concerns the later edited wording and is retained in previous_reviews; the restored wording remains unverified and excluded.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "reversal_test_deadband_hysteresis",
+          "statement": "IEC 60534-4의 불감대 시험은 약 25%, 50%, 75% 정격 행정 위치에서 입력방향을 반전하여 스템·축의 운동을 반전시키는 데 필요한 작동신호 변화를 측정한다. 불감대와 히스테리시스는 표준에서 별도로 정의하며 정해진 시험 구성의 결과가 모든 실제 공정 부하 성능을 직접 보증하는 것은 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "IEC 60534-4:2021 §5.4 preview and official scope; Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://cdn.standards.iteh.ai/sist-preview/21844/8d7a1475d9d342ac98b6f11dccf39e5a/IEC-60534-4-2021.pdf",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "IEC의 검사 및 시험 범위와 입출력 반전 시 불감대 개념은 확인했다. 해당 IEC 판의 25/50/75% 시험점 및 히스테리시스 정의 원문은 확보한 발췌로 대조하지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",

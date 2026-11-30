@@ -1,0 +1,24 @@
+{
+  "status": "PROTECTED_SOURCE_RESTORED_HOLD_UNCHANGED",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the immutable held-statement hash. Restore the exact matching historical statement rather than refreshing the manifest or admitting it to scoring.",
+  "manifest_sha256": "e252054e2b99fd93857544990ffd99a9ac8bd6a8c5b598471abc47eb44f153a6",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "reversal_test_deadband_hysteresis",
+      "statement_sha256": "4abe4c1b9488715d6c2da7eb03fe531cc17fc8945f8433ae6fe18af38ac4e605",
+      "reason": "candidate_source_review_pending",
+      "changed_statement": "IEC 60534-4의 불감대 시험은 약 25%, 50%, 75% 정격 행정 위치에서 입력방향을 반전하여 스템·축의 운동을 반전시키는 데 필요한 작동신호 변화를 측정한다. 불감대와 히스테리시스는 표준에서 별도로 정의하며 정해진 시험 구성의 결과가 모든 실제 공정 부하 성능을 직접 보증하는 것은 아니다.",
+      "restored_statement": "IEC 60534-4의 dead-band test는 약 25%, 50%, 75% rated travel 위치에서 입력 방향을 반전시켜 stem/shaft 움직임을 반전시키는 데 필요한 operating-signal 변화를 측정한다. 표준은 dead band와 hysteresis를 별도 정의하므로 두 값을 같은 용어로 취급하지 않는다. 이는 정해진 시험 구성의 시험이며 모든 process-loaded 성능을 직접 보증하지 않는다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.anchors[14].statement",
+    "$.anchors[14].claim"
+  ]
+}
