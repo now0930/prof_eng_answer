@@ -1,0 +1,32 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "bode_decibel_and_log_frequency_properties",
+      "topic_id": "bode_frequency_response_stability_margin_bandwidth",
+      "anchor_id": "log_frequency_and_decibel",
+      "statement_sha256": "7a6a27ca9379092683afac6f584c7be2d22ec64baaa0579baf1496d241913ece",
+      "topic_source_sha256": "a647d5bad2d73a100d832f00d3739424b55d213a770aeb79cf7dd66bc94a09df",
+      "source_review": "reports/fact_anchor_independent_review_remaining_23_20261101.md",
+      "source_authorities": [
+        "MATHWORKS-BODE-DOCUMENTATION",
+        "logarithm_product_identity"
+      ],
+      "changed_statement": "Bode 크기선도는 로그 주파수축에서 진폭비를 20log10|L(jω)|로 표현한다. 전달함수의 곱은 dB 크기의 합과 위상의 합으로 나타낸다.",
+      "restored_statement": "Bode 크기선도는 로그 주파수축에서 20log10|L(jω)|로 진폭비를 표현하며, 전달함수 곱은 dB 크기와 위상의 합으로 나타낸다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[1]",
+    "$.anchors[1].statement",
+    "$.anchors[1].accepted_explanations[0]",
+    "$.core_facts[1]"
+  ]
+}
