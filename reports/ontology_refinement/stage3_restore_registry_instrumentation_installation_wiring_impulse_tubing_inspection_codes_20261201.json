@@ -1,0 +1,70 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+  "rows": [
+    {
+      "fact_id": "impulse_lines_should_be_short_and_avoid_pressure_transfer_errors",
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_impulse_line_general",
+      "current_statement": "도압관은 압력전달 지연, 오차 및 누설을 줄이도록 가능한 한 짧고 단순하게 배치하고 충분히 지지한다. 포켓, 고점·저점, 열영향, 진동 및 기계적 손상을 공정 유체 조건에 맞게 관리한다.",
+      "restored_statement": "Impulse tubing/line은 압력 전달 지연·오차·누설을 줄이도록 가능한 짧고 단순하게 배치하고 충분히 지지하며, pocket·고점/저점·열영향·진동·기계적 손상을 process service에 맞게 관리한다."
+    },
+    {
+      "fact_id": "impulse_line_slope_and_transmitter_position_are_phase_dependent",
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_impulse_slope_service_specific",
+      "current_statement": "도압관의 기울기와 전송기 설치높이는 기체, 액체, 증기 등 적용 유체와 응축수·기포의 거동에 따라 달라진다. 모든 적용에 동일한 기울기 방향을 사용하지 않는다.",
+      "restored_statement": "Impulse line의 slope와 transmitter elevation은 gas, liquid, steam 등 service와 condensate/gas pocket 거동에 따라 달라지므로 모든 service에 동일 방향의 slope를 적용해서는 안 된다."
+    },
+    {
+      "fact_id": "liquid_impulse_lines_must_manage_trapped_gas_and_liquid_head",
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_liquid_service_principle",
+      "current_statement": "액체 압력·차압 측정에서는 도압관을 액체로 유지하고 갇힌 기체가 측정오차를 일으키지 않도록 배관경로, 배기 및 전송기 위치를 적용조건에 맞게 구성한다.",
+      "restored_statement": "Liquid pressure/DP service에서는 impulse path가 액으로 유지되고 trapped gas가 측정오차를 만들지 않도록 routing·venting·transmitter 위치를 service 조건에 맞게 구성한다."
+    },
+    {
+      "fact_id": "gas_impulse_lines_should_drain_condensate_away_from_low_points",
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_gas_service_principle",
+      "current_statement": "기체 압력 측정에서는 응축수가 도압관에 고여 정수두 오차를 일으키지 않도록 배수 방향과 전송기 위치를 공정조건에 맞게 구성한다.",
+      "restored_statement": "Gas service에서는 condensate가 impulse path에 고여 hydrostatic error를 만들지 않도록 condensate 배출 방향과 transmitter 위치를 process 조건에 맞게 구성한다."
+    },
+    {
+      "fact_id": "hazardous_area_intrinsic_safety_installation_follows_ex_design_and_regulation",
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_intrinsic_safety_segregation_execution",
+      "current_statement": "본질안전 등 특별한 분리·식별이 필요한 회로는 승인된 위험장소·본질안전 설계와 적용 규정에 따라 케이블 경로, 단자, 글랜드 및 분리조건을 구현한다. 설치자가 회로 분류를 임의 변경하지 않는다.",
+      "restored_statement": "본질안전 회로 등 특별 분리·식별이 요구되는 회로는 승인된 hazardous-area/IS 설계와 적용 규정에 따라 cable route, terminal, gland와 segregation을 구현하며 설치자가 회로 분류를 임의 변경하지 않는다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[14]",
+    "$.llm_profile.truth_schema[15]",
+    "$.llm_profile.truth_schema[16]",
+    "$.llm_profile.truth_schema[17]",
+    "$.llm_profile.truth_schema[13]",
+    "$.anchors[14].statement",
+    "$.anchors[14].accepted_explanations[0]",
+    "$.anchors[14].claim",
+    "$.core_facts[12]",
+    "$.anchors[15].statement",
+    "$.anchors[15].accepted_explanations[0]",
+    "$.anchors[15].claim",
+    "$.core_facts[13]",
+    "$.anchors[16].statement",
+    "$.anchors[16].accepted_explanations[0]",
+    "$.anchors[16].claim",
+    "$.anchors[17].statement",
+    "$.anchors[17].accepted_explanations[0]",
+    "$.anchors[17].claim",
+    "$.anchors[13].statement",
+    "$.anchors[13].accepted_explanations[0]",
+    "$.anchors[13].claim",
+    "$.core_facts[11]"
+  ],
+  "score_effect": "none"
+}

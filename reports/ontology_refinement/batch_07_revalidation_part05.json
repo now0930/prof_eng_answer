@@ -7,8 +7,8 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "UNVERIFIED": 18,
-    "SUPPORTED_WITH_SCOPE": 5,
+    "UNVERIFIED": 19,
+    "SUPPORTED_WITH_SCOPE": 4,
     "PARTIALLY_SUPPORTED": 13,
     "DERIVED_WITH_SCOPE": 1
   },
@@ -656,16 +656,32 @@
     {
       "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
       "anchor_id": "iiwic_intrinsic_safety_segregation_execution",
-      "statement": "본질안전 등 특별한 분리·식별이 필요한 회로는 승인된 위험장소·본질안전 설계와 적용 규정에 따라 케이블 경로, 단자, 글랜드 및 분리조건을 구현한다. 설치자가 회로 분류를 임의 변경하지 않는다.",
+      "statement": "본질안전 회로 등 특별 분리·식별이 요구되는 회로는 승인된 hazardous-area/IS 설계와 적용 규정에 따라 cable route, terminal, gland와 segregation을 구현하며 설치자가 회로 분류를 임의 변경하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 60079-14:2024 scope; Siemens A5E51029836A Ex control drawing",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/66049",
         "https://support.industry.siemens.com/cs/attachments/109806304/Control_drawing_ET_200SP_HA_Ex.pdf"
       ],
-      "reason": "본질안전 제어도면의 승인 회로, 연결 및 분리 제한과 Ex 전기설치 범위를 확인했다. 분류 및 연결 변경은 재검토 대상이다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+          "anchor_id": "iiwic_intrinsic_safety_segregation_execution",
+          "statement": "본질안전 등 특별한 분리·식별이 필요한 회로는 승인된 위험장소·본질안전 설계와 적용 규정에 따라 케이블 경로, 단자, 글랜드 및 분리조건을 구현한다. 설치자가 회로 분류를 임의 변경하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 60079-14:2024 scope; Siemens A5E51029836A Ex control drawing",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/66049",
+            "https://support.industry.siemens.com/cs/attachments/109806304/Control_drawing_ET_200SP_HA_Ex.pdf"
+          ],
+          "reason": "본질안전 제어도면의 승인 회로, 연결 및 분리 제한과 Ex 전기설치 범위를 확인했다. 분류 및 연결 변경은 재검토 대상이다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
