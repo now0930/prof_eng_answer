@@ -1,0 +1,120 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+  "rows": [
+    {
+      "fact_id": "qubit_state_uses_complex_amplitudes_and_measurement_yields_classical_bit",
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_qubit_vs_classical_bit",
+      "current_statement": "고전 비트는 0 또는 1의 상태를 사용한다. 큐비트는 복소확률진폭으로 표현되는 양자상태를 가지며, 측정하면 고전적인 결과를 얻는다.",
+      "restored_statement": "Classical bit는 측정 가능한 0 또는 1 상태를 사용하지만 qubit는 복소확률진폭으로 표현되는 양자상태를 가지며 측정 결과는 고전적 outcome으로 얻어진다."
+    },
+    {
+      "fact_id": "quantum_superposition_is_coherent_state_not_classical_random_mixture",
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_superposition_role",
+      "current_statement": "중첩은 여러 기저상태를 확률진폭의 선형결합으로 표현한 양자상태이다. 계산에 활용하려면 양자 게이트와 간섭을 통해 원하는 결과의 측정확률을 높이도록 연산을 구성한다.",
+      "restored_statement": "Superposition은 여러 basis state의 amplitude가 결합된 양자상태 표현이며 계산상 유용성은 이후 gate와 interference가 원하는 outcome의 확률을 증폭하도록 구성될 때 나타난다."
+    },
+    {
+      "fact_id": "relative_phase_controls_constructive_and_destructive_quantum_interference",
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_interference_role",
+      "current_statement": "양자 간섭은 계산 경로에 대응하는 확률진폭의 보강과 상쇄를 이용하여 원하는 결과의 측정확률을 변화시키는 원리이다.",
+      "restored_statement": "Quantum interference는 계산경로의 amplitude가 강화 또는 상쇄되도록 설계해 원하는 결과의 측정확률을 변화시키는 핵심 메커니즘이다."
+    },
+    {
+      "fact_id": "gate_model_applies_quantum_operations_before_classical_measurement",
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_gate_model",
+      "current_statement": "게이트 기반 양자컴퓨팅은 초기화된 큐비트에 일련의 양자 게이트를 적용하고 측정하는 회로모델이다. 범용 양자 알고리즘의 표현을 지향한다.",
+      "restored_statement": "Gate-based quantum computing은 초기화된 qubit에 quantum gate sequence를 적용하고 측정하는 회로모델로서 범용 알고리즘 표현을 지향한다."
+    },
+    {
+      "fact_id": "quantum_hardware_noise_includes_gate_readout_and_decoherence_effects",
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_noise_decoherence",
+      "current_statement": "실제 양자 하드웨어는 게이트 오류, 판독 오류 및 결어긋남(decoherence) 등의 영향을 받는다. 회로 깊이, 충실도, 반복성 및 오류 완화·오류 정정 요구는 적용성에 직접 영향을 준다.",
+      "restored_statement": "실제 quantum hardware는 gate·readout error, decoherence 등 noise 영향을 받으므로 circuit depth와 fidelity, 반복성, error mitigation 또는 correction 요구가 적용성에 직접 영향을 준다."
+    },
+    {
+      "fact_id": "quantum_annealing_is_energy_landscape_approach_distinct_from_gate_model",
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_annealing_boundary",
+      "current_statement": "양자 어닐링은 주로 최적화 문제를 에너지 지형의 낮은 에너지 상태 탐색으로 변환하여 처리하는 방법이다. 게이트 기반 양자컴퓨팅과는 하드웨어 및 알고리즘 모델이 다르다.",
+      "restored_statement": "Quantum annealing은 주로 최적화 문제를 energy landscape의 낮은 상태 탐색으로 매핑하는 접근이며 gate-based quantum computing과 동일한 하드웨어·알고리즘 모델이 아니다."
+    },
+    {
+      "fact_id": "quantum_measurement_shots_and_classical_aggregation_belong_in_end_to_end_accuracy_and_latency",
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_output_sampling_bottleneck",
+      "current_statement": "양자 프로세서의 출력은 측정과 표본추출을 통해 고전적인 값으로 해석된다. 요구 신뢰수준, 반복 측정 횟수(shot 수) 및 후처리 비용을 전체 처리 지연시간과 정확도 평가에 반영한다.",
+      "restored_statement": "Quantum processor의 결과는 measurement와 sampling을 거쳐 고전적 값으로 해석되므로 필요한 confidence와 shot 수, 후처리 비용을 end-to-end latency와 정확도 평가에 포함해야 한다."
+    },
+    {
+      "fact_id": "quantum_hybrid_workflow_assigns_classical_and_quantum_subtasks",
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_hybrid_quantum_classical",
+      "current_statement": "하이브리드 양자-고전 계산 구조에서는 고전 컴퓨터가 문제 전처리, 데이터 관리, 외부 최적화 반복 및 결과 검증을 담당하고 양자 프로세서는 일부 하위 문제를 처리한다. 산업 적용성 평가에서는 이러한 전체 계산 구조를 검토할 수 있다.",
+      "restored_statement": "산업 적용에서는 문제 전처리·데이터관리·최적화 outer loop·검증을 classical system이 담당하고 quantum processor가 일부 subproblem을 처리하는 hybrid quantum-classical 구조가 현실적인 평가 단위가 될 수 있다."
+    },
+    {
+      "fact_id": "quantum_sensing_is_measurement_and_quantum_computing_is_computation",
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_quantum_sensing_boundary",
+      "current_statement": "양자 센싱은 양자상태의 민감도를 이용하는 측정기술이며, 양자컴퓨팅은 양자상태를 이용하는 계산기술이다. 관련 기술이라는 공통점은 있으나 동일한 기술은 아니다.",
+      "restored_statement": "Quantum sensing은 quantum state의 민감도를 이용하는 측정기술 영역이고 quantum computing은 계산처리 영역이므로 관련 신기술이라는 공통점이 있어도 동일 기술로 취급하지 않는다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[1]",
+    "$.llm_profile.truth_schema[2]",
+    "$.llm_profile.truth_schema[5]",
+    "$.llm_profile.truth_schema[6]",
+    "$.llm_profile.truth_schema[15]",
+    "$.llm_profile.truth_schema[7]",
+    "$.llm_profile.truth_schema[14]",
+    "$.llm_profile.truth_schema[8]",
+    "$.llm_profile.truth_schema[20]",
+    "$.anchors[1].statement",
+    "$.anchors[1].claim",
+    "$.anchors[1].description",
+    "$.core_facts[1]",
+    "$.anchors[2].statement",
+    "$.anchors[2].claim",
+    "$.anchors[2].description",
+    "$.core_facts[2]",
+    "$.anchors[5].statement",
+    "$.anchors[5].claim",
+    "$.anchors[5].description",
+    "$.core_facts[5]",
+    "$.anchors[6].statement",
+    "$.anchors[6].claim",
+    "$.anchors[6].description",
+    "$.core_facts[6]",
+    "$.anchors[15].statement",
+    "$.anchors[15].claim",
+    "$.anchors[15].description",
+    "$.core_facts[15]",
+    "$.anchors[7].statement",
+    "$.anchors[7].claim",
+    "$.anchors[7].description",
+    "$.core_facts[7]",
+    "$.anchors[14].statement",
+    "$.anchors[14].claim",
+    "$.anchors[14].description",
+    "$.core_facts[14]",
+    "$.anchors[8].statement",
+    "$.anchors[8].claim",
+    "$.anchors[8].description",
+    "$.core_facts[8]",
+    "$.anchors[20].statement",
+    "$.anchors[20].claim",
+    "$.anchors[20].description",
+    "$.core_facts[20]"
+  ],
+  "score_effect": "none"
+}
