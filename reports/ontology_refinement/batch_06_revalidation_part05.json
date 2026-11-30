@@ -7,63 +7,125 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "PARTIALLY_SUPPORTED": 4,
-    "SUPPORTED_WITH_SCOPE": 13,
+    "UNVERIFIED": 4,
+    "SUPPORTED_WITH_SCOPE": 11,
+    "PARTIALLY_SUPPORTED": 2,
     "DERIVED_WITH_SCOPE": 1
   },
   "rows": [
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
       "anchor_id": "improvement_verify_same_test_and_process_result",
-      "statement": "IEC 60534-9은 응답시험의 밸브, 구동기 및 포지셔너 구성과 결과에 영향을 주는 조건을 기록하고 기준시험, 소신호 계단시험, 응답시간 시험 및 측정변수를 정한다. 개선 전후 비교에서는 해당 구성과 시험조건의 비교 가능성을 유지한다. 실제 PV 변동성, 품질, 에너지 및 공기 소비량은 공정별로 선정할 성능지표이며 모든 현장에 대한 표준의 공통 의무 목록이 아니다.",
+      "statement": "IEC 60534-9은 응답시험의 valve·actuator·positioner 구성과 결과에 영향을 주는 조건을 기록하고, baseline·small-step·response-time 시험 및 측정 변수를 정한다. 개선 전후 비교에서는 해당 configuration과 시험조건을 비교 가능하게 유지해야 한다. 실제 PV variability·품질·에너지·air consumption은 공정별로 선정할 application KPI이며, 표준이 모든 현장에 공통으로 요구하는 목록은 아니다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 60534-9:2007, official scope; Fisher Handbook §2.1.3",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/2477",
         "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "IEC 공개 범위에서 개루프 계단응답의 시험·측정·보고를 확인했다. Fisher는 흐름 조건에서 밸브 입력과 공정변수 변화를 함께 비교한다. IEC의 개별 시험조건 및 기록항목 목록 전체는 공개 범위로 확인되지 않았다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "improvement_verify_same_test_and_process_result",
+          "statement": "IEC 60534-9은 응답시험의 밸브, 구동기 및 포지셔너 구성과 결과에 영향을 주는 조건을 기록하고 기준시험, 소신호 계단시험, 응답시간 시험 및 측정변수를 정한다. 개선 전후 비교에서는 해당 구성과 시험조건의 비교 가능성을 유지한다. 실제 PV 변동성, 품질, 에너지 및 공기 소비량은 공정별로 선정할 성능지표이며 모든 현장에 대한 표준의 공통 의무 목록이 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "IEC 60534-9:2007, official scope; Fisher Handbook §2.1.3",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/2477",
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "IEC 공개 범위에서 개루프 계단응답의 시험·측정·보고를 확인했다. Fisher는 흐름 조건에서 밸브 입력과 공정변수 변화를 함께 비교한다. IEC의 개별 시험조건 및 기록항목 목록 전체는 공개 범위로 확인되지 않았다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
       "anchor_id": "oscillation_requires_differential_diagnosis",
-      "statement": "Emerson/Fisher Control Valve Handbook은 헌팅을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하며 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 제어시스템 또는 포지셔너의 불안정에 의해 구동기 부하압력이 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나이며 모든 현장 진동의 원인을 확정하지 않는다.",
+      "statement": "Emerson/Fisher Control Valve Handbook은 hunting을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하고, 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 control system 또는 valve positioner의 불안정으로 actuator loading pressure가 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나를 제시하며 모든 현장 진동의 원인을 확정하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Handbook Ch. 1, Hunting",
       "source_urls": [
         "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "외부 자극이 사라진 뒤에도 지속되는 유의한 진동을 안정한계 근처 운전의 징후로 설명한다. 밸브 적용에서는 구동기 부하압력 진동이 가능한 관측 양상이다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "oscillation_requires_differential_diagnosis",
+          "statement": "Emerson/Fisher Control Valve Handbook은 헌팅을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하며 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 제어시스템 또는 포지셔너의 불안정에 의해 구동기 부하압력이 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나이며 모든 현장 진동의 원인을 확정하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Handbook Ch. 1, Hunting",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "외부 자극이 사라진 뒤에도 지속되는 유의한 진동을 안정한계 근처 운전의 징후로 설명한다. 밸브 적용에서는 구동기 부하압력 진동이 가능한 관측 양상이다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
       "anchor_id": "pneumatic_supply_tubing_spool_capacity",
-      "statement": "Fisher FIELDVUE DVC6200 SIS의 공압 연결과 용량 요구는 릴레이 구성에 따라 다르다. 제조사는 Low Bleed Relay에 3/8 in 배관을, High Cv Relay에는 포트 연결부 크기 이상의 배관을 권장하며 릴레이별 출력 용량과 허용 공급압력을 별도로 규정한다. 해당 제품 사양을 모든 포지셔너의 배관 길이·내경과 응답시간 관계로 일반화하지 않는다.",
+      "statement": "Fisher FIELDVUE DVC6200 SIS의 공압 연결·용량 요구는 relay 구성별로 다르다. 제조사는 Low Bleed Relay에 3/8 in tubing을 권장하고, High Cv relay에는 port connection size 이상 tubing을 권장하며, relay별 출력용량과 허용 공급압력도 별도로 규정한다. 이 제품별 사양만으로 모든 positioner의 배관 길이·내경과 응답시간 관계를 일반화하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher FIELDVUE DVC6200 SIS, Specifications, Connections",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
       ],
-      "reason": "Low Bleed Relay의 3/8 in 튜빙 권고와 High Cv 구성별 포트 규격 차이를 확인했다. 확보한 원문 위치에서 High Cv 배관 최소 크기 권고와 릴레이별 압력·출력 용량 조건을 모두 대조하지 못했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "pneumatic_supply_tubing_spool_capacity",
+          "statement": "Fisher FIELDVUE DVC6200 SIS의 공압 연결과 용량 요구는 릴레이 구성에 따라 다르다. 제조사는 Low Bleed Relay에 3/8 in 배관을, High Cv Relay에는 포트 연결부 크기 이상의 배관을 권장하며 릴레이별 출력 용량과 허용 공급압력을 별도로 규정한다. 해당 제품 사양을 모든 포지셔너의 배관 길이·내경과 응답시간 관계로 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher FIELDVUE DVC6200 SIS, Specifications, Connections",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+          ],
+          "reason": "Low Bleed Relay의 3/8 in 튜빙 권고와 High Cv 구성별 포트 규격 차이를 확인했다. 확보한 원문 위치에서 High Cv 배관 최소 크기 권고와 릴레이별 압력·출력 용량 조건을 모두 대조하지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
       "anchor_id": "positioner_gain_speed_stability_tradeoff",
-      "statement": "Fisher FIELDVUE DVC6200 SIS의 행정 튜닝 설정은 C에서 가장 느리고 M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 응답속도를 낮추고 둔하면 높이도록 안내한다. 사전 설정값은 초기값이며 실제 밸브와 구동기의 응답을 확인하여 조정한다. 모든 포지셔너의 이득과 공기 소비량 관계를 일반화하지 않는다.",
+      "statement": "Fisher FIELDVUE DVC6200 SIS의 travel tuning set은 C에서 가장 느린 응답, M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 response를 낮추고 sluggish하면 response를 높이도록 안내하며, 사전 설정값은 초기값이므로 실제 valve·actuator 응답을 확인해 조정해야 한다. 이는 해당 제품의 튜닝 지침이며 모든 positioner의 gain–air-consumption 관계를 일반화하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher FIELDVUE DVC6200 SIS, Detailed Setup, Travel Tuning",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
       ],
-      "reason": "C는 가장 느린, M은 가장 빠른 사전 이득 설정이다. 제조사 설명은 설정값을 실제 밸브·구동기 조립체의 안정성과 응답에 맞춰 선택하는 제품별 절차다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "positioner_gain_speed_stability_tradeoff",
+          "statement": "Fisher FIELDVUE DVC6200 SIS의 행정 튜닝 설정은 C에서 가장 느리고 M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 응답속도를 낮추고 둔하면 높이도록 안내한다. 사전 설정값은 초기값이며 실제 밸브와 구동기의 응답을 확인하여 조정한다. 모든 포지셔너의 이득과 공기 소비량 관계를 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher FIELDVUE DVC6200 SIS, Detailed Setup, Travel Tuning",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+          ],
+          "reason": "C는 가장 느린, M은 가장 빠른 사전 이득 설정이다. 제조사 설명은 설정값을 실제 밸브·구동기 조립체의 안정성과 응답에 맞춰 선택하는 제품별 절차다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",

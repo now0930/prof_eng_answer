@@ -7,10 +7,10 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "UNVERIFIED": 3,
-    "PARTIALLY_SUPPORTED": 22,
+    "UNVERIFIED": 6,
+    "PARTIALLY_SUPPORTED": 21,
     "DERIVED_WITH_SCOPE": 6,
-    "SUPPORTED_WITH_SCOPE": 19
+    "SUPPORTED_WITH_SCOPE": 17
   },
   "rows": [
     {
@@ -274,29 +274,60 @@
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
       "anchor_id": "opening_closing_response_asymmetry",
-      "statement": "Emerson/Fisher Control Valve Handbook Figure 2.4는 Valve A에 같은 크기의 계단입력을 가하여 개방 및 폐쇄 응답시간을 각각 측정한다. 2% 계단입력의 예에서 Td는 각각 0.25 s와 0.50 s, T63은 0.34 s와 0.74 s이다. 해당 사례에서는 응답방향을 구분하여 보고하며 수치를 보편적인 비대칭 크기 또는 원인으로 일반화하지 않는다.",
+      "statement": "Emerson/Fisher Control Valve Handbook Figure 2.4는 Valve A의 같은 크기 step에서 opening과 closing 응답시간을 각각 측정하며, 2% step의 예에서는 Td가 각각 0.25 s와 0.50 s, T63이 0.34 s와 0.74 s로 다르다. 따라서 이 사례에서는 응답방향을 구분해 보고해야 한다. 수치는 해당 valve assembly와 시험조건의 예이며 보편적 비대칭 크기나 원인을 뜻하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook, Ch.2 Figure 2.4",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "Ch.2 Figure 2.4의 Valve A 2% 개방 및 폐쇄에서 Td 0.25/0.50 s와 T63 0.34/0.74 s를 확인했다. 특정 조립체의 계단응답이다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "opening_closing_response_asymmetry",
+          "statement": "Emerson/Fisher Control Valve Handbook Figure 2.4는 Valve A에 같은 크기의 계단입력을 가하여 개방 및 폐쇄 응답시간을 각각 측정한다. 2% 계단입력의 예에서 Td는 각각 0.25 s와 0.50 s, T63은 0.34 s와 0.74 s이다. 해당 사례에서는 응답방향을 구분하여 보고하며 수치를 보편적인 비대칭 크기 또는 원인으로 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook, Ch.2 Figure 2.4",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "Ch.2 Figure 2.4의 Valve A 2% 개방 및 폐쇄에서 Td 0.25/0.50 s와 T63 0.34/0.74 s를 확인했다. 특정 조립체의 계단응답이다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
       "anchor_id": "positioner_cannot_remove_mechanical_backlash",
-      "statement": "Fisher 3660 포지셔너는 피드백 레버와 레인지 스프링으로 스템 움직임을 되돌려 공압 출력을 조절한다. Fisher 1052 구동기는 클램프형 축 레버 및 단일 피벗 링크로 구동기와 밸브 사이의 유실운동을 줄인다. 포지셔너 피드백·조정과 기계적 링크 유실운동은 서로 다른 문제이며 해당 자료가 포지셔너 조정으로 유격을 물리적으로 제거할 수 있다고 설명하는 것은 아니다. 이는 문서화된 Fisher 구성의 사례이다.",
+      "statement": "Fisher 3660 positioner는 feedback lever와 range spring으로 stem 움직임을 positioner에 되돌려 pressure 출력을 조절한다. 별도로 Fisher 1052 actuator는 clamped shaft lever와 single-pivot linkage로 actuator–valve lost motion을 줄인다. 따라서 positioner feedback/tuning과 기계적 linkage lost motion은 서로 다른 문제이며, 해당 자료는 positioner 조정이 유격을 물리적으로 제거한다고 말하지 않는다. 이 설명은 문서화된 Fisher 구성에 한정된다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher 3660/3661 D101402X012 feedback assembly; Fisher 1052 Key Features",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101402x012.pdf",
         "https://www.emerson.com/en/final-control/products/fisher-1051-and-1052"
       ],
-      "reason": "3660의 피드백 레버·레인지 스프링과 1052의 클램프형 레버·단일 연결부를 확인했다. 피드백과 기계적 유실운동 저감 수단은 각 구성에 따로 존재한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "positioner_cannot_remove_mechanical_backlash",
+          "statement": "Fisher 3660 포지셔너는 피드백 레버와 레인지 스프링으로 스템 움직임을 되돌려 공압 출력을 조절한다. Fisher 1052 구동기는 클램프형 축 레버 및 단일 피벗 링크로 구동기와 밸브 사이의 유실운동을 줄인다. 포지셔너 피드백·조정과 기계적 링크 유실운동은 서로 다른 문제이며 해당 자료가 포지셔너 조정으로 유격을 물리적으로 제거할 수 있다고 설명하는 것은 아니다. 이는 문서화된 Fisher 구성의 사례이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher 3660/3661 D101402X012 feedback assembly; Fisher 1052 Key Features",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101402x012.pdf",
+            "https://www.emerson.com/en/final-control/products/fisher-1051-and-1052"
+          ],
+          "reason": "3660의 피드백 레버·레인지 스프링과 1052의 클램프형 레버·단일 연결부를 확인했다. 피드백과 기계적 유실운동 저감 수단은 각 구성에 따로 존재한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
@@ -345,16 +376,32 @@
     {
       "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
       "anchor_id": "step_sensitivity_not_resolution_only",
-      "statement": "IEC 60534-9은 밸브 분해능을 동일한 방향의 입력에서 출력 움직임이 관찰되는 최소 입력 계단 크기로 정의한다. 계측기 분해능은 밸브 분해능의 1/3 이하(권장 1/10 이하)로 별도 제시한다. 계측기의 신호 분해능과 밸브 자체의 최소 이동 특성을 동일시하지 않는다.",
+      "statement": "IEC 60534-9은 valve resolution을 같은 방향 입력에서 출력 움직임이 관찰되는 최소 입력 step으로 정의하고, instrument resolution은 valve resolution의 1/3 이하(권장 1/10 이하)로 구별해 제시한다. 따라서 측정기 신호 분해능과 밸브 자체의 step-movement 특성을 같은 값으로 취급하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 60534-9:2007 official scope; Fisher Control Valve Handbook",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/2477",
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "계단입력 응답 시험 범위와 밸브 분해능을 따로 평가해야 한다는 개념을 확인했다. 장비 분해능 1/3 및 권장 1/10의 IEC 본문 수치는 직접 확인하지 못했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "step_sensitivity_not_resolution_only",
+          "statement": "IEC 60534-9은 밸브 분해능을 동일한 방향의 입력에서 출력 움직임이 관찰되는 최소 입력 계단 크기로 정의한다. 계측기 분해능은 밸브 분해능의 1/3 이하(권장 1/10 이하)로 별도 제시한다. 계측기의 신호 분해능과 밸브 자체의 최소 이동 특성을 동일시하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "IEC 60534-9:2007 official scope; Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/2477",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "계단입력 응답 시험 범위와 밸브 분해능을 따로 평가해야 한다는 개념을 확인했다. 장비 분해능 1/3 및 권장 1/10의 IEC 본문 수치는 직접 확인하지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
