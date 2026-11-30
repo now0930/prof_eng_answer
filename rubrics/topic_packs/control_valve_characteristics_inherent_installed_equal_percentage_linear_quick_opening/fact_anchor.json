@@ -100,7 +100,7 @@
     {
       "id": "control_valve_normalized_travel_relative_capacity",
       "anchor_id": "control_valve_normalized_travel_relative_capacity",
-      "statement": "유량특성곡선은 일반적으로 정규화 개도 x=l/l_rated와 상대 유량계수 y=Cv/Cv_rated의 관계로 비교한다.",
+      "statement": "유량특성곡선은 일반적으로 normalized travel x=l/l_rated와 relative capacity y=Cv/Cv_rated의 관계로 비교한다.",
       "importance": "important",
       "keywords": [
         "normalized travel",
@@ -125,7 +125,7 @@
       ],
       "grading_notes": "표현 일치보다 기준조건, 곡선 의미, pressure-drop redistribution과 조건부 선정의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening.md; control-valve manufacturer flow-characteristic guidance; process-control valve application handbooks.",
-      "claim": "유량특성곡선은 일반적으로 정규화 개도 x=l/l_rated와 상대 유량계수 y=Cv/Cv_rated의 관계로 비교한다.",
+      "claim": "유량특성곡선은 일반적으로 normalized travel x=l/l_rated와 relative capacity y=Cv/Cv_rated의 관계로 비교한다.",
       "description": "Linear, Equal Percentage와 Quick Opening 곡선을 같은 기준으로 비교하게 한다."
     },
     {
@@ -379,7 +379,7 @@
     {
       "id": "control_valve_system_resistance_flow_squared_relation",
       "anchor_id": "control_valve_system_resistance_flow_squared_relation",
-      "statement": "난류영역의 일반적인 배관 및 기기 마찰손실은 정성적으로 ΔPsystem≈KQ²로 증가하여 유량 증가 시 밸브에 배분되는 차압을 변화시킨다.",
+      "statement": "난류 영역의 일반적인 pipe와 equipment friction loss는 정성적으로 ΔPsystem≈KQ²로 증가하여 flow 증가 시 valve에 남는 differential pressure를 변화시킨다.",
       "importance": "important",
       "keywords": [
         "ΔPsystem≈KQ²",
@@ -404,7 +404,7 @@
       ],
       "grading_notes": "표현 일치보다 기준조건, 곡선 의미, pressure-drop redistribution과 조건부 선정의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening.md; control-valve manufacturer flow-characteristic guidance; process-control valve application handbooks.",
-      "claim": "난류영역의 일반적인 배관 및 기기 마찰손실은 정성적으로 ΔPsystem≈KQ²로 증가하여 유량 증가 시 밸브에 배분되는 차압을 변화시킨다.",
+      "claim": "난류 영역의 일반적인 pipe와 equipment friction loss는 정성적으로 ΔPsystem≈KQ²로 증가하여 flow 증가 시 valve에 남는 differential pressure를 변화시킨다.",
       "description": "system resistance가 high-travel capacity를 압축하는 이유를 제공한다."
     },
     {
@@ -658,7 +658,7 @@
     {
       "id": "control_valve_commissioning_characteristic_verification",
       "anchor_id": "control_valve_commissioning_characteristic_verification",
-  "statement": "현장에서 설치 유량특성과 이득을 평가할 때에는 밸브 조립체 입력, 실제 개도 및 유량을 운전범위에서 비교하고 변화하는 압력강하를 함께 고려한다. 명령에 따른 밸브 행정 확인만으로는 설치 상태의 개도–유량 관계가 입증되지 않는다. 현장 평가는 시운전·성능확인 범위, 공정안전 및 계측 가능성에 따라 계획하며 모든 시운전에 전체 유량곡선 시험이 요구되는 것은 아니다.",
+      "statement": "Installed flow characteristic와 gain을 현장에서 평가할 때에는 설치계통의 valve assembly input, 실제 valve travel 및 flow를 운전범위에 걸쳐 비교하고, 압력강하가 달라지는 조건을 함께 고려한다. Command-to-travel stroke 확인만으로는 설치계통의 travel-to-flow 특성이 입증되지 않는다. 이러한 현장 평가는 commissioning·성능확인 범위와 공정안전, 계측 가능성에 따라 계획하며 모든 시운전에 전체 유량곡선 시험이 보편적으로 요구되는 것은 아니다.",
       "importance": "important",
       "keywords": [
         "commissioning",
@@ -679,7 +679,7 @@
         "예상곡선과 차이가 크면 valve sizing, pump condition, bypass, sensor error와 mechanical problem을 구분한다."
       ],
       "rejected_explanations": [
-    "manufacturer inherent curve 또는 command-to-travel stroke 결과만으로 설치계통의 flow-versus-travel 특성이 입증되었다고 설명한다."
+        "manufacturer inherent curve 또는 command-to-travel stroke 결과만으로 설치계통의 flow-versus-travel 특성이 입증되었다고 설명한다."
       ],
       "grading_notes": "표현 일치보다 기준조건, 곡선 의미, pressure-drop redistribution과 조건부 선정의 인과관계를 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening.md; control-valve manufacturer flow-characteristic guidance; process-control valve application handbooks.",
@@ -891,7 +891,7 @@
     "고유 유량특성(Inherent Flow Characteristic)은 유체조건과 밸브 전후 차압을 일정한 기준조건으로 유지했을 때 밸브 개도와 유량계수 또는 이에 비례하는 유량 사이의 관계이다.",
     "설치 유량특성(Installed Flow Characteristic)은 밸브를 실제 배관계에 설치했을 때 밸브 개도와 실제 유량 사이에 나타나는 관계이다.",
     "고유특성은 밸브와 트림 자체의 기준특성이고 설치특성은 밸브와 공정 시스템의 결합특성이므로 두 개념을 구분한다.",
-    "유량특성곡선은 일반적으로 정규화 개도 x=l/l_rated와 상대 유량계수 y=Cv/Cv_rated의 관계로 비교한다.",
+    "유량특성곡선은 일반적으로 normalized travel x=l/l_rated와 relative capacity y=Cv/Cv_rated의 관계로 비교한다.",
     "비압축성·비초크 조건에서 유량은 정성적으로 Q∝Cv(x)√(ΔPv(x)/SG)의 관계를 따른다. 실제 유량은 밸브 유량계수와 차압의 결합 결과이다.",
     "이상적인 선형특성은 밸브 개도가 동일한 크기로 증가할 때마다 유량계수가 같은 절대량만큼 증가하는 특성이다.",
     "등비율특성은 동일한 개도 증가마다 현재 유량계수에 대해 같은 비율로 증가하는 특성이다.",
@@ -900,7 +900,7 @@
     "Quick Opening Characteristic는 초기 travel에서 큰 capacity 증가가 발생하고 이후 travel 증가에 따른 추가 capacity 증가가 작아지는 특성이다.",
     "Inherent Characteristic는 valve differential pressure와 유체 조건을 일정하게 유지하는 기준조건에서 정의되며 이 조건에서 flow 변화는 trim Cv 곡선을 더 직접적으로 따른다.",
     "실제 시스템에서는 유량 변화에 따라 배관과 기기의 압력손실 및 밸브 차압의 분배가 변하므로 설치특성이 고유특성과 달라질 수 있다.",
-    "난류영역의 일반적인 배관 및 기기 마찰손실은 정성적으로 ΔPsystem≈KQ²로 증가하여 유량 증가 시 밸브에 배분되는 차압을 변화시킨다.",
+    "난류 영역의 일반적인 pipe와 equipment friction loss는 정성적으로 ΔPsystem≈KQ²로 증가하여 flow 증가 시 valve에 남는 differential pressure를 변화시킨다.",
     "원심펌프의 공급수두는 일반적으로 유량이 증가하면 감소하므로 펌프곡선은 운전점별 가용 압력과 밸브 차압에 영향을 준다.",
     "정수두는 유량에 직접 비례하지 않는 압력 요구로 작용하므로 마찰손실이 지배적인 계통과 다른 밸브 차압 분배를 만들 수 있다.",
     "선형 고유특성의 트림이라도 유량 증가에 따라 밸브 차압이 감소하면 실제 설치 유량은 모든 개도에서 선형적으로 증가하지 않는다.",
@@ -909,6 +909,6 @@
     "선형, 등비율 및 급개특성의 공정별 적용은 일반적인 경향이다. 시스템 조건과 제어목적을 확인하지 않은 절대적인 대응관계로 사용하지 않는다.",
     "Installed curve의 국부기울기는 운전점별 installed valve gain의 정성적 의미를 나타내지만 Authority, Rangeability와 정량 gain 설계는 Topic 3이 담당한다.",
     "최종 유량특성 선정 시 제조사의 고유특성곡선과 예상 펌프·시스템 압력모델을 결합하여 최소·정상·최대 운전점의 설치특성곡선을 검토한다.",
-    "현장에서 설치 유량특성과 이득을 평가할 때에는 밸브 조립체 입력, 실제 개도 및 유량을 운전범위에서 비교하고 변화하는 압력강하를 함께 고려한다. 명령에 따른 밸브 행정 확인만으로는 설치 상태의 개도–유량 관계가 입증되지 않는다. 현장 평가는 시운전·성능확인 범위, 공정안전 및 계측 가능성에 따라 계획하며 모든 시운전에 전체 유량곡선 시험이 요구되는 것은 아니다."
+    "Installed flow characteristic와 gain을 현장에서 평가할 때에는 설치계통의 valve assembly input, 실제 valve travel 및 flow를 운전범위에 걸쳐 비교하고, 압력강하가 달라지는 조건을 함께 고려한다. Command-to-travel stroke 확인만으로는 설치계통의 travel-to-flow 특성이 입증되지 않는다. 이러한 현장 평가는 commissioning·성능확인 범위와 공정안전, 계측 가능성에 따라 계획하며 모든 시운전에 전체 유량곡선 시험이 보편적으로 요구되는 것은 아니다."
   ]
 }

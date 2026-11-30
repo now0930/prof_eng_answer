@@ -1,0 +1,65 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "control_valve_characteristic_uses_relative_travel_and_capacity",
+      "topic_id": "control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening",
+      "anchor_id": "control_valve_normalized_travel_relative_capacity",
+      "statement_sha256": "fa268e27f53603c19ed4280a2e9dd487e9773460394109c6947e12a11250b945",
+      "topic_source_sha256": "a68e43701ee711bd346a542e009b5aef25d69b879455f84bf944f813c4d0bf5b",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "EMERSON-CONTROL-VALVE-HANDBOOK-CH1"
+      ],
+      "changed_statement": "유량특성곡선은 일반적으로 정규화 개도 x=l/l_rated와 상대 유량계수 y=Cv/Cv_rated의 관계로 비교한다.",
+      "restored_statement": "유량특성곡선은 일반적으로 normalized travel x=l/l_rated와 relative capacity y=Cv/Cv_rated의 관계로 비교한다."
+    },
+    {
+      "fact_id": "control_valve_installed_characteristic_field_validation_scope",
+      "topic_id": "control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening",
+      "anchor_id": "control_valve_commissioning_characteristic_verification",
+      "statement_sha256": "54e7e0ceb4ec6d183da9922b8d1eabe5c5d2c5a0d1a8b0b608b18539ff0f14ee",
+      "topic_source_sha256": "a68e43701ee711bd346a542e009b5aef25d69b879455f84bf944f813c4d0bf5b",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "EMERSON_CONTROL_VALVE_HANDBOOK_INSTALLED_CHARACTERISTIC",
+        "ISA_INSTALLED_GAIN_FIELD_PRESSURE_FLOW_ANALYSIS"
+      ],
+      "changed_statement": "현장에서 설치 유량특성과 이득을 평가할 때에는 밸브 조립체 입력, 실제 개도 및 유량을 운전범위에서 비교하고 변화하는 압력강하를 함께 고려한다. 명령에 따른 밸브 행정 확인만으로는 설치 상태의 개도–유량 관계가 입증되지 않는다. 현장 평가는 시운전·성능확인 범위, 공정안전 및 계측 가능성에 따라 계획하며 모든 시운전에 전체 유량곡선 시험이 요구되는 것은 아니다.",
+      "restored_statement": "Installed flow characteristic와 gain을 현장에서 평가할 때에는 설치계통의 valve assembly input, 실제 valve travel 및 flow를 운전범위에 걸쳐 비교하고, 압력강하가 달라지는 조건을 함께 고려한다. Command-to-travel stroke 확인만으로는 설치계통의 travel-to-flow 특성이 입증되지 않는다. 이러한 현장 평가는 commissioning·성능확인 범위와 공정안전, 계측 가능성에 따라 계획하며 모든 시운전에 전체 유량곡선 시험이 보편적으로 요구되는 것은 아니다."
+    },
+    {
+      "fact_id": "turbulent_fixed_geometry_system_loss_scales_approximately_with_flow_squared",
+      "topic_id": "control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening",
+      "anchor_id": "control_valve_system_resistance_flow_squared_relation",
+      "statement_sha256": "9cd6262e3433ba8a7e81618d5056c72695cf6eea27bb9ac296e122a083f96937",
+      "topic_source_sha256": "a68e43701ee711bd346a542e009b5aef25d69b879455f84bf944f813c4d0bf5b",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "KSB-SYSTEM-CHARACTERISTIC-CURVE"
+      ],
+      "changed_statement": "난류영역의 일반적인 배관 및 기기 마찰손실은 정성적으로 ΔPsystem≈KQ²로 증가하여 유량 증가 시 밸브에 배분되는 차압을 변화시킨다.",
+      "restored_statement": "난류 영역의 일반적인 pipe와 equipment friction loss는 정성적으로 ΔPsystem≈KQ²로 증가하여 flow 증가 시 valve에 남는 differential pressure를 변화시킨다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[3]",
+    "$.llm_profile.truth_schema[21]",
+    "$.llm_profile.truth_schema[12]",
+    "$.anchors[3].statement",
+    "$.anchors[3].claim",
+    "$.core_facts[3]",
+    "$.anchors[21].statement",
+    "$.core_facts[21]",
+    "$.anchors[12].statement",
+    "$.anchors[12].claim",
+    "$.core_facts[12]"
+  ]
+}
