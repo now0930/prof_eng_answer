@@ -8,8 +8,8 @@
   },
   "counts": {
     "DERIVED_WITH_SCOPE": 25,
-    "SUPPORTED_WITH_SCOPE": 33,
-    "PARTIALLY_SUPPORTED": 42
+    "SUPPORTED_WITH_SCOPE": 34,
+    "PARTIALLY_SUPPORTED": 41
   },
   "rows": [
     {
@@ -990,15 +990,32 @@
     {
       "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
       "anchor_id": "startup_shutdown_upset_cleaning_cases",
-      "statement": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+      "statement": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
-      "source_locator": "Fisher Control Valve Handbook",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Chapter 18, Feedwater Startup and Regulating Valves, printed pp.18-3–18-4/PDF pp.209–210. Startup and regulator duties may be combined only with corresponding startup and steady-state sizing.",
       "source_urls": [
-        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf"
       ],
-      "reason": "대표 운전조건별 산정 필요성이 확인된다. 나열한 비정상·세정·대기 모드가 항상 적용되는 것은 아니다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+          "anchor_id": "startup_shutdown_upset_cleaning_cases",
+          "statement": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "대표 운전조건별 산정 필요성이 확인된다. 나열한 비정상·세정·대기 모드가 항상 적용되는 것은 아니다.",
+          "approval": "NOT_APPROVED"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_control_valve_selection_process_pressure_temperature_flow_media_lifecycle_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",

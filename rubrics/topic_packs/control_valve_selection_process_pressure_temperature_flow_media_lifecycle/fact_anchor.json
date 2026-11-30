@@ -373,7 +373,7 @@
     {
       "id": "startup_shutdown_upset_cleaning_cases",
       "anchor_id": "startup_shutdown_upset_cleaning_cases",
-      "statement": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+      "statement": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
       "importance": "core",
       "keywords": [
         "startup_shutdown_upset_cleaning_cases",
@@ -404,7 +404,7 @@
         "공정 압력·온도·유량·유체 및 수명주기를 고려한 제어밸브 선정 절차 startup shutdown upset cleaning cases"
       ],
       "accepted_explanations": [
-        "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+        "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
         "요구조건 → 분석 hand-off → 통합 선정 → 증빙 → 수명주기 feedback의 연결을 평가한다.",
         "개별 전문 계산은 specialist Topic Packs가 소유하며 Topic 16은 결과의 정합성과 의사결정 사용을 소유한다."
       ],
@@ -413,7 +413,7 @@
       ],
       "grading_notes": "요구조건 출처와 operating case, 전문 분석 hand-off, package trade-off, vendor deviation, acceptance evidence 및 lifecycle closure를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_selection_process_pressure_temperature_flow_media_lifecycle.md; approved Process Design Basis, PFD, P&ID, control narrative, cause-and-effect, SRS, line list and project datasheet/requisition; IEC/ISA/ASME/API and company engineering requirements as applicable; vendor sizing sheets, material certificates, ITP, FAT/SAT records and configuration documents subject to project revision control; specialist Topic Packs identified by stable Topic ID for specialist actuator, characteristic, dynamic, sizing, cavitation, noise, trim, accessory, diagnostics, leakage, severe-service and SIS final-element hand-offs; gemini_script/20260806_topic16_control_valve_selection_process_lifecycle_requirements.md.",
-      "claim": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+      "claim": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
       "description": "startup_shutdown_upset_cleaning_cases 계약을 평가한다."
     },
     {
@@ -2803,7 +2803,7 @@
     "요구조건을 필수, 선호, 선택 및 정보 항목으로 구분하여 필수조건 미충족과 최적화 대상의 우선순위를 구분한다.",
     "운전조건별 유량, 상류·하류 압력, 온도, 상 상태, 조성, 물성자료 출처, 지속시간 및 발생빈도를 행렬로 관리한다.",
     "최소·정상·최대 운전조건은 유량뿐 아니라 해당 조건에서 동시에 성립하는 차압, 유체 물성, 요구 행정 및 제어목적을 함께 평가한다.",
-    "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+    "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
     "압력은 절대압 또는 게이지압 기준, 상류·하류 위치, 정수두 및 배관손실 포함 여부를 명시한다. 용량 산정용 입력과 압력 정격용 입력을 구분한다.",
     "온도 선정범위는 정상온도뿐 아니라 기동 열충격, 냉각, 열 침투, 극한 주위온도 및 열선·단열의 영향을 포함한다.",
     "유량은 mass 또는 volumetric basis, standard 또는 actual condition, measurement uncertainty 및 design contingency를 구분하고 중복 margin을 방지한다.",

@@ -1,0 +1,415 @@
+{
+  "status": "INDEPENDENT_PRIMARY_SOURCE_REVIEW_DRAFT_SOURCE_REVISION",
+  "reviewed_commit": "499a1cd158893cd2ea4f7e8dd1ce8447f4303f28",
+  "accessed_on": "2026-12-01",
+  "requested_model": "gpt-6-luna",
+  "actual_model": "Unknown: runtime model identifier is not exposed to this agent; gpt-6-luna cannot be represented as actual model.",
+  "human_review": false,
+  "score_effect": "none",
+  "topic_or_score_admission_approval": false,
+  "protected_hold_matches": "No canonical or scoring data modified; small_flow_trim_special_review remains HOLD and all exclusions remain in force.",
+  "counts": {
+    "reviewed": 14,
+    "APPROVE_DRAFT_SOURCE_REVISION": 13,
+    "HOLD": 1
+  },
+  "rows": [
+    {
+      "topic_id": "control_valve_authority_rangeability_gain_installed_performance",
+      "anchor_id": "loop_gain_component_product",
+      "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "current_statement": "루프의 정적 민감도는 controller, actuator·positioner, installed valve, process와 measurement gain의 결합으로 해석할 수 있다.",
+      "current_statement_sha256": "d3f041e69074ba5cfbe45e48f849f9ff2a085acb2c6103a574576b26de57f0d6",
+      "proposed_final_statement": "루프의 정적 이득은 같은 운전점에서 선형화한 제어기, 구동기·포지셔너, 설치 밸브, 공정 및 계측부의 직렬 이득을 결합하여 해석한다. 동특성을 평가할 때에는 정적 이득만이 아니라 해당 전달함수와 주파수 의존성을 구분한다.",
+      "proposed_final_statement_sha256": "d4b34f59c6902528db3c4d65a929de63d8fae3e31958dda16c209d0c9b20209b",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/control-valve-sourcebook-refining-en.pdf",
+      "source_locator": "Glossary, Loop Gain, printed p.5-114/PDF p.113; defines series combined gain and requires static vs dynamic-at-frequency distinction.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "loop_gain_component_product",
+          "runtime_anchor_id": "loop_gain_component_product",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening",
+      "anchor_id": "control_valve_equal_percentage_exponential_relation",
+      "source_path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "current_statement": "이상적인 Equal Percentage 곡선은 y=R^(x-1)과 같이 relative Cv가 travel에 대해 지수적으로 증가하는 형태로 표현할 수 있다.",
+      "current_statement_sha256": "f654bedebd359b316c03ee59360d1a1dfe0522aec7f7dbe5c74d71a2a2bce5d6",
+      "proposed_final_statement": "이상적인 등비율특성은 같은 개도 증가에 대해 기존 유량계수가 같은 비율로 증가하는 특성이다. 등비율 근사가 성립하는 조절구간을 x=0~1로 정규화하고 R=C_max/C_min>1, y=C/C_max로 정의하면 y=R^(x−1)로 표현할 수 있다. 이 식의 x=0은 C_min인 조절구간 시작점이며 완전 차단 상태를 뜻하지 않는다.",
+      "proposed_final_statement_sha256": "77c3cedb91bd2e2fe5c56088eea3ac14ef0658df19b1439ab598b7738a9aeef7",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+      "source_locator": "Chapter 1, Equal-Percentage Flow, printed pp.1-16–1-17/PDF pp.23–24. Source defines equal percentage increments; displayed equation is a derivation using the stated normalization.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "control_valve_equal_percentage_exponential_relation",
+          "runtime_anchor_id": "control_valve_equal_percentage_exponential_relation",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_selection_process_pressure_temperature_flow_media_lifecycle",
+      "anchor_id": "startup_shutdown_upset_cleaning_cases",
+      "source_path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "current_statement": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+      "current_statement_sha256": "56d248e90798d90340562478daa1e6208a16ecf8770abe15480e22a4ecdcb0fa",
+      "proposed_final_statement": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
+      "proposed_final_statement_sha256": "a70ef4fa6f19fb75a5687e46103adaca02bfc49354b6a4a3c7d6cfd5cceebee7",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+      "source_locator": "Chapter 18, Feedwater Startup and Regulating Valves, printed pp.18-3–18-4/PDF pp.209–210. Startup and regulator duties may be combined only with corresponding startup and steady-state sizing.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "startup_shutdown_upset_cleaning_cases",
+          "runtime_anchor_id": "startup_shutdown_upset_cleaning_cases",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "subcritical_flow_behavior",
+      "source_path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "current_statement": "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
+      "current_statement_sha256": "c16849185d556447f6b16e040d71da60f79c5be9320816887198a5287b3142e6",
+      "proposed_final_statement": "입구 절대압력·온도, 가스 물성, 밸브 개도와 유량계수 및 배관 구성이 일정한 비초크 기체 유동에서 하류압력이 낮아지면 차압비 x=(p1−p2)/p1가 증가하고 팽창계수 Y는 감소한다. 이 조건에서 초크 경계 전까지 유량은 증가하며 초크 이후의 관계와 구분한다.",
+      "proposed_final_statement_sha256": "7457bc67e1df00c8a64161a8b6abbb7fd033a5b8f7393c3e73d412956c2e39c2",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+      "source_locator": "Chapter 5 gas sizing, printed pp.5-1–5-2/PDF pp.72–73. Y=1−x/(3Fk xT) (or xTP with fittings); x=ΔP/P1; critical flow at x≥Fk xT/xTP. Flow equation and monotonic conclusion bounded to fixed parameters and below critical boundary.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "subcritical_flow_behavior",
+          "runtime_anchor_id": "subcritical_flow_behavior",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe",
+      "anchor_id": "control_valve_pneumatic_actuator_force_effective_area",
+      "source_path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "current_statement": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+      "current_statement_sha256": "3fee2bb31ea4a32ceb10cf37c90a983867c1021bb6bc9f95d4f97338d64399f9",
+      "proposed_final_statement": "공압식 다이어프램 또는 피스톤 구동기의 압력에 의한 힘 성분은 유효 압력차 Δp와 유효면적 A의 곱 F_p=Δp·A로 나타낸다. 실제 순추력은 스프링력, 마찰력 및 밸브의 유체력을 함께 고려하여 평가한다.",
+      "proposed_final_statement_sha256": "81bbb9364e2ab964d1bbb21799cfd6c223b1be60b42a42653a4521e1c82ecc86",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+      "source_locator": "Chapter 2, Actuator Force Calculations, printed p.2-9/PDF p.39; actuator sizing includes spring net force and piston area × minimum supply pressure; Chapter 2 preceding section lists packing friction/additional loads.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "control_valve_pneumatic_actuator_force_effective_area",
+          "runtime_anchor_id": "control_valve_pneumatic_actuator_force_effective_area",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_severe_service_high_low_flow_temperature_cryogenic_particles",
+      "anchor_id": "operating_case_envelope",
+      "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "current_statement": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+      "current_statement_sha256": "ec32bf3be870b78d12a81d040b472ec70121cef158ffaeae7be20fe49d89ede0",
+      "proposed_final_statement": "가혹조건 밸브는 해당 적용에서 요구되는 최소·정상·최대 운전과 기동 등 과도조건의 유량·압력·온도를 확인하여 선정한다.",
+      "proposed_final_statement_sha256": "3c7956092ab2e2c4d3d8cac9b9d4adc88ce9d2cbee623898edf7b9b74a4ba6b3",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+      "source_locator": "Chapter 1 Rangeability, printed p.1-19/PDF p.26, describes certain applications needing wide rangeability for wide load swings/startup, normal and maximum; Chapter 18 startup example printed pp.18-3–18-4/PDF pp.209–210.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "operating_case_envelope",
+          "runtime_anchor_id": "operating_case_envelope",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_severe_service_high_low_flow_temperature_cryogenic_particles",
+      "anchor_id": "min_normal_max_transient_cases",
+      "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "current_statement": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+      "current_statement_sha256": "929cac92b70f3939e15390ae30277380d69a2ea59a7ec57ed5ed1bb64f2c16d3",
+      "proposed_final_statement": "밸브 선정에서는 최소·정상·최대 정상 운전 및 해당 공정에 적용되는 기동 조건을 구분하여 용량과 허용 운전범위를 확인한다.",
+      "proposed_final_statement_sha256": "958a56deeb8a927d898f1920cbf7d0b89628a347aa59399f9a8876da9e3ca1c6",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+      "source_locator": "Chapter 1 Rangeability, printed p.1-19/PDF p.26; wide-load/startup, normal and maximum conditions. Application-dependent scope.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "min_normal_max_transient_cases",
+          "runtime_anchor_id": "min_normal_max_transient_cases",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_positioner_ip_converter_booster_accessories_calibration",
+      "anchor_id": "bench_set_calibration_boundary",
+      "source_path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "current_statement": "Actuator bench set은 spring force range이고 positioner calibration은 command-travel relation 조정이므로 서로 다른 작업이다.",
+      "current_statement_sha256": "37d7bbed49f6c989bc19c5af62cf994abef1d2ee293e13646ea0722d8206e05c",
+      "proposed_final_statement": "공압식 스프링·다이어프램 구동기의 벤치세트 범위는 밸브 몸체가 대기압인 기준조건에서 정격 행정을 얻도록 스프링을 조정하는 다이어프램 압력범위이다. 포지셔너 교정은 명령신호와 실제 행정의 대응을 조정하는 별도 작업이다.",
+      "proposed_final_statement_sha256": "6f0e32ee78521c4763764898a982b9ff9468a2c92b5282d976b11f0bf182353c",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/control-valve-sourcebook-refining-en.pdf",
+      "source_locator": "Glossary, Inherent Diaphragm Pressure Range, printed p.5-118/PDF p.117; rated travel at atmospheric body pressure; §3.5 Positioners printed pp.3-28–3-29/PDF pp.27–28 distinguishes signal-to-travel function.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "bench_set_calibration_boundary",
+          "runtime_anchor_id": "bench_set_calibration_boundary",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_cavitation_flashing_choked_flow_damage_prevention",
+      "anchor_id": "increase_downstream_pressure_prevention",
+      "source_path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "current_statement": "Process에서 가능한 경우 downstream pressure를 높이면 bubble collapse risk를 줄이거나 vapor formation margin을 개선할 수 있다.",
+      "current_statement_sha256": "36f14b8358f99b0b06b06a87e6ed3863dd2b28db9c66119497c04388f4aa0990",
+      "proposed_final_statement": "공정에서 허용되는 경우 하류압력을 충분히 높여 축류부의 최소압력이 해당 온도의 증기압 아래로 떨어지지 않도록 하면 밸브의 캐비테이션을 방지할 수 있다. 배압장치에는 캐비테이션이 옮겨갈 수 있고 운전조건이나 장치 마모로 효과가 달라지므로 밸브와 장치를 함께 검토한다.",
+      "proposed_final_statement_sha256": "3f726111575996b44a1ffd8554e3ddbbee8e7299a3ab20c5fcb34bed2e8baeb1",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+      "source_locator": "Chapter 4, Cavitation Control Hardware Alternatives/System Design, printed pp.4-13–4-14/PDF pp.70–71; correctly sized backpressure device raises vena-contracta pressure above vapor pressure; same section warns it may cavitate, works only for one condition and wear lowers backpressure.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "increase_downstream_pressure_prevention",
+          "runtime_anchor_id": "increase_downstream_pressure_prevention",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_authority_rangeability_gain_installed_performance",
+      "anchor_id": "oversizing_reduces_effective_valve_drop",
+      "source_path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "current_statement": "같은 유량에서 과도하게 큰 유량 용량은 밸브 저항과 밸브 압력강하를 낮출 수 있으며 그 결과 Authority와 설치 특성이 불리해질 수 있다.",
+      "current_statement_sha256": "8c416f1688c770cbe63c122e4136806f9bf4e7f9220cc1b2a2c61cf97576fdf3",
+      "proposed_final_statement": "같은 유량·유체에서 밸브의 유효 유량계수가 커지면 비초크 난류 근사에서 밸브 차압은 작아진다. 그러나 실제 밸브 차압은 개도와 펌프·배관의 운전점에 따라 정해지므로 정격 용량 증가만으로 운전 중 차압 감소를 단정하지 않는다. 과대 선정은 작은 개도 부근의 제어성과 설치특성을 불리하게 할 수 있다.",
+      "proposed_final_statement_sha256": "7424bc9fff5842321ac60b1e2630bf2eecdacb6f2f69aa03abc435eaa6189984",
+      "source_url": "https://www.spiraxsarco.com/learn-about-steam/control-hardware-electric-pneumatic-actuation/control-valve-sizing-for-water-systems",
+      "source_locator": "Two-port valve sizing, “When selecting a two-port control valve,” lines 135–151: oversized valve has little pressure drop fully open; pump/system operating point changes with valve position; oversized valve can impair stable control.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "oversizing_reduces_effective_valve_drop",
+          "runtime_anchor_id": "oversizing_reduces_effective_valve_drop",
+          "replacement_statement": "같은 유량·유체에서 밸브의 유효 유량계수가 커지면 비초크 난류 근사에서 밸브 차압은 작아진다. 그러나 실제 밸브 차압은 개도와 펌프·배관의 운전점에 따라 정해지므로 정격 용량 증가만으로 운전 중 차압 감소를 단정하지 않는다. 과대 선정은 작은 개도 부근의 제어성과 설치특성을 불리하게 할 수 있다.",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
+      "anchor_id": "small_flow_trim_special_review",
+      "source_path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "current_statement": "IEC 60534-2-1 Annex A.7은 정격계수비 C_rated/(d²N18)가 0.016 이상이면 full-size trim, 미만이면 reduced trim으로 구분한다. Annex A.8a/A.8b는 trim별 n 산정식을 다르게 정하고, 이 n은 A.6/A.7의 Reynolds factor FR 계산에 사용되므로 reduced trim에 full-size trim의 n 식을 대입하지 않는다.",
+      "current_statement_sha256": "b8042aceb2cbab19d28191d3dbc0b8fc5909362e7f7a9f443255148aedd27410",
+      "proposed_final_statement": "IEC 60534-2-1 Annex A.7은 정격계수비 C_rated/(d²N18)가 0.016 이상이면 full-size trim, 미만이면 reduced trim으로 구분한다. Annex A.8a/A.8b는 trim별 n 산정식을 다르게 정하고, 이 n은 A.6/A.7의 Reynolds factor FR 계산에 사용되므로 reduced trim에 full-size trim의 n 식을 대입하지 않는다.",
+      "proposed_final_statement_sha256": "b8042aceb2cbab19d28191d3dbc0b8fc5909362e7f7a9f443255148aedd27410",
+      "source_url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/control-valve-handbook-en-3661206.pdf",
+      "source_locator": "HOLD: applicable IEC 60534-2-1 Annex A text not publicly and directly verified.",
+      "accessed_on": "2026-12-01",
+      "decision": "HOLD",
+      "reason": "IEC 60534-2-1 licensed normative annex text was not independently read; the 0.016 criterion and A.8 equations remain unverified.",
+      "meaning_changes": "No source edit recommendation; claim remains unverified.",
+      "essential_conditions_preserved": false,
+      "component_mapping": [
+        {
+          "original_anchor_id": "small_flow_trim_special_review",
+          "runtime_anchor_id": "small_flow_trim_special_review",
+          "replacement_statement": "IEC 60534-2-1 Annex A.7은 정격계수비 C_rated/(d²N18)가 0.016 이상이면 full-size trim, 미만이면 reduced trim으로 구분한다. Annex A.8a/A.8b는 trim별 n 산정식을 다르게 정하고, 이 n은 A.6/A.7의 Reynolds factor FR 계산에 사용되므로 reduced trim에 full-size trim의 n 식을 대입하지 않는다.",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim",
+      "anchor_id": "multiple_source_parallel_bypass_combination",
+      "source_path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "current_statement": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+      "current_statement_sha256": "825864453e3dbf563a4ee1ac608f9f9f84db07104c8e4c2e2a25a6530f51f688",
+      "proposed_final_statement": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
+      "proposed_final_statement_sha256": "6a503df3daa0dfe0ac5dc167d91a8a8692c35e69d24709e36097f39d5a9d05d6",
+      "source_url": "https://www.osha.gov/otm/section-3-health-hazards/chapter-5",
+      "source_locator": "Appendix B.3, Combining and Averaging Sound Levels, lines 1907–1919; logarithmic total formula. Formula applies to common reported level metric/receiver and incoherent source energies; do not combine mismatched pressure/power metrics.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "multiple_source_parallel_bypass_combination",
+          "runtime_anchor_id": "multiple_source_parallel_bypass_combination",
+          "replacement_statement": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "control_valve_types_globe_rotary_body_actuator_selection",
+      "anchor_id": "hydraulic_actuator_force_and_stored_energy_fail_safe",
+      "source_path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "current_statement": "Hydraulic actuator는 pump 또는 hydraulic power unit, control valve와 cylinder의 유압으로 큰 force와 높은 stiffness를 제공하지만 누유·오염·배관 유지관리가 필요하며, 에너지원 상실 시 accumulator와 dump 회로 등 저장에너지 경로로 안전 위치를 구현한다.",
+      "current_statement_sha256": "76ba05d0cb6dfbdcd8b49b46be16246ce7bcb847b38febc1017ef589f722dd6b",
+      "proposed_final_statement": "유압 구동기는 펌프·유압동력부·매니폴드와 유압 작동부로 밸브를 구동하며, 복동식 또는 스프링 복귀식으로 구성될 수 있다. 에너지원 상실 시 동작은 회로와 구동기 구성에 따라 달라지므로 지정 안전위치를 확인한다.",
+      "proposed_final_statement_sha256": "b1a1d8d034cd20d9836b0bf74dfab69cfd57df1aa25447eed34d4fec4115d45a",
+      "source_url": "https://media.rotork.com/api/public/content/pub021-008-001109-downloadoriginal-rtkimportasset2a6e2f.pdf?v=2d063cd1",
+      "source_locator": "Rotork F730E §§1.1–1.2, printed pp.3–4/PDF pp.3–4; integrated power unit/manifold, double-acting or spring-return forms. Bettis EHO §4.8, printed p.30/PDF p.32: pump/reservoir/cylinder and spring returns to fail-safe position.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "hydraulic_actuator_force_and_stored_energy_fail_safe",
+          "runtime_anchor_id": "hydraulic_actuator_force_and_stored_energy_fail_safe",
+          "replacement_statement": "유압 구동기는 펌프·저장조·방향제어밸브와 실린더 등의 유압 회로로 밸브를 구동하며 누유와 유체 오염 등 유지관리 조건을 확인한다. 에너지원 상실 시 동작은 회로 구성에 따라 달라진다. 스프링 복귀 또는 적절히 구성된 어큐뮬레이터의 저장에너지와 유로가 있어야 지정 안전위치로 이동할 수 있으며, 모든 유압 구동기가 자동 복귀하는 것은 아니다.",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    },
+    {
+      "topic_id": "hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture",
+      "anchor_id": "hipps_pfdavg_allocation",
+      "source_path": "rubrics/topic_packs/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture/fact_anchor.json",
+      "current_statement": "HIPPS의 Achieved PFDavg는 Sensor, Logic Solver와 Final Element의 고장확률, 공통원인, 진단, Proof Test Interval·Coverage와 사람오류를 포함하여 전체 SIF로 계산한다.",
+      "current_statement_sha256": "53e11df6000f1a23169476249102bf60db323c366c78d9101d8dc6ffd8c938dd",
+      "proposed_final_statement": "저요구 모드 안전계장시스템의 PFD는 안전기능 수행에 필요한 시스템 요소와 유틸리티를 포함하여 평가한다. 평가 결과는 진단범위, 위험고장 검출 및 정기시험 간격·검출능력, 수리 조건에 의존하므로 해당 가정을 명시한다. 운전자 조치가 안전기능에 포함되면 그 조치의 신뢰성도 별도로 평가한다.",
+      "proposed_final_statement_sha256": "b801914eafd277d42db61eacf12dd316550a981281757b686aed213a08571387",
+      "source_url": "https://www.hse.gov.uk/comah/sragtech/techmeascontsyst.htm",
+      "source_locator": "HSE “Safety related systems” and “Proof testing”: all elements required for safety function including utilities are in the safety-related system; low-demand failure expressed as PFD; integrity depends on diagnostics/proof-test frequency and detection capability; maintenance/repair matters.",
+      "accessed_on": "2026-12-01",
+      "decision": "APPROVE_DRAFT_SOURCE_REVISION",
+      "reason": "Primary source directly read at the stated locator; the final Korean statement is limited to the conditions and scope it supports.",
+      "meaning_changes": "Clarifies conditions, units/definitions, and application boundaries; no scoring concept or scope added.",
+      "essential_conditions_preserved": true,
+      "component_mapping": [
+        {
+          "original_anchor_id": "hipps_pfdavg_allocation",
+          "runtime_anchor_id": "hipps_pfdavg_allocation",
+          "replacement_statement": "저요구 모드 HIPPS의 달성 PFDavg는 센서·로직 솔버·최종제어요소와 안전기능 수행에 필요한 지원요소를 포함한 SIF의 신뢰성 모델로 평가한다. 고장률·진단·공통원인·정기시험의 간격과 검출범위 및 복구 가정은 해당 모델에 명시한다. 안전기능에 운전자 조치가 포함되는 경우의 사람 신뢰성과 시험·정비 중 오류를 구분하여 평가하며, 모든 사람오류를 하드웨어 PFDavg의 단일 항으로 취급하지 않는다.",
+          "new_scoring_units": 0,
+          "applied": false
+        }
+      ],
+      "owner_group_scope": "Preserve existing anchor ID, owner, score group, and all existing exclusions; source text only.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false
+    }
+  ]
+}
