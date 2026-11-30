@@ -1,0 +1,26 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "instrumentation_production_management_planning_quality_cost_resources",
+  "rows": [
+    {
+      "fact_id": "production_nonconforming_output_containment_uses_scoped_traceability",
+      "topic_id": "instrumentation_production_management_planning_quality_cost_resources",
+      "anchor_id": "production_defect_containment_traceability",
+      "current_statement": "불량이 발생하면 영향받은 로트, 시간, 설비, 공정 및 자재를 추적하여 의심범위를 격리한다. 선별, 재작업, 폐기 및 원인·조치를 기록하며 MES·Historian 생산이력은 추적을 지원하되 생산판정과 격리 책임을 대체하지 않는다.",
+      "restored_statement": "불량 발생 시 영향 Lot·시간·설비·공정·자재를 추적해 의심범위를 격리하고, 선별·재작업·폐기와 원인·조치를 기록해야 하며 Traceability는 MES/Historian의 genealogy data를 활용할 수 있지만 생산판정과 containment 책임을 대체하지 않는다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[16]",
+    "$.llm_profile.safe_conditions[16]",
+    "$.anchors[16].statement",
+    "$.anchors[16].claim",
+    "$.anchors[16].description",
+    "$.safe_expressions[16]",
+    "$.core_facts[16]"
+  ],
+  "score_effect": "none"
+}
