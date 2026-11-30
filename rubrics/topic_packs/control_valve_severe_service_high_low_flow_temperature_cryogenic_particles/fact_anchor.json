@@ -178,7 +178,7 @@
     {
       "id": "high_flow_hydraulic_power",
       "anchor_id": "high_flow_hydraulic_power",
-      "statement": "액체 고유량 운전의 유압 동력은 차압과 체적유량의 곱으로 선별 평가할 수 있다. 실제 손상은 다단 감압, 공동현상, 플래싱, 재료 및 형상에 따라 달라진다.",
+      "statement": "Liquid high-flow service의 hydraulic power는 pressure drop과 flow의 곱으로 screening할 수 있으나 실제 damage는 pressure staging, cavitation, flashing, material와 geometry에 의존한다.",
       "importance": "core",
       "keywords": [
         "high flow hydraulic power delta P Q",
@@ -199,7 +199,7 @@
         "high flow hydraulic power"
       ],
       "accepted_explanations": [
-        "액체 고유량 운전의 유압 동력은 차압과 체적유량의 곱으로 선별 평가할 수 있다. 실제 손상은 다단 감압, 공동현상, 플래싱, 재료 및 형상에 따라 달라진다.",
+        "Liquid high-flow service의 hydraulic power는 pressure drop과 flow의 곱으로 screening할 수 있으나 실제 damage는 pressure staging, cavitation, flashing, material와 geometry에 의존한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -207,7 +207,7 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "액체 고유량 운전의 유압 동력은 차압과 체적유량의 곱으로 선별 평가할 수 있다. 실제 손상은 다단 감압, 공동현상, 플래싱, 재료 및 형상에 따라 달라진다.",
+      "claim": "Liquid high-flow service의 hydraulic power는 pressure drop과 flow의 곱으로 screening할 수 있으나 실제 damage는 pressure staging, cavitation, flashing, material와 geometry에 의존한다.",
       "description": "high_flow_hydraulic_power 계약을 평가한다."
     },
     {
@@ -244,7 +244,7 @@
     {
       "id": "staged_pressure_reduction_distribution",
       "anchor_id": "staged_pressure_reduction_distribution",
-      "statement": "다단 감압은 전체 차압을 여러 제한부에 분배하여 각 단계의 유속 및 에너지 집중을 줄이기 위해 사용한다.",
+      "statement": "Staged pressure reduction은 total pressure drop을 여러 restriction에 분배하여 각 stage의 velocity와 energy concentration을 낮추는 방향으로 사용한다.",
       "importance": "core",
       "keywords": [
         "staged_pressure_reduction_distribution",
@@ -261,7 +261,7 @@
         "staged pressure reduction distribution control valve severe service"
       ],
       "accepted_explanations": [
-        "다단 감압은 전체 차압을 여러 제한부에 분배하여 각 단계의 유속 및 에너지 집중을 줄이기 위해 사용한다.",
+        "Staged pressure reduction은 total pressure drop을 여러 restriction에 분배하여 각 stage의 velocity와 energy concentration을 낮추는 방향으로 사용한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -269,13 +269,13 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "다단 감압은 전체 차압을 여러 제한부에 분배하여 각 단계의 유속 및 에너지 집중을 줄이기 위해 사용한다.",
+      "claim": "Staged pressure reduction은 total pressure drop을 여러 restriction에 분배하여 각 stage의 velocity와 energy concentration을 낮추는 방향으로 사용한다.",
       "description": "staged_pressure_reduction_distribution 계약을 평가한다."
     },
     {
       "id": "high_flow_erosion_vibration",
       "anchor_id": "high_flow_erosion_vibration",
-      "statement": "고유량과 높은 유속은 트림, 몸체 및 하류 배관의 침식, 유동 유발 진동 및 기계적 피로를 일으킬 수 있다.",
+      "statement": "High flow와 high velocity는 trim·body·downstream erosion, flow-induced vibration와 mechanical fatigue를 유발할 수 있다.",
       "importance": "core",
       "keywords": [
         "high_flow_erosion_vibration",
@@ -292,7 +292,7 @@
         "high flow erosion vibration control valve severe service"
       ],
       "accepted_explanations": [
-        "고유량과 높은 유속은 트림, 몸체 및 하류 배관의 침식, 유동 유발 진동 및 기계적 피로를 일으킬 수 있다.",
+        "High flow와 high velocity는 trim·body·downstream erosion, flow-induced vibration와 mechanical fatigue를 유발할 수 있다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -300,13 +300,13 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "고유량과 높은 유속은 트림, 몸체 및 하류 배관의 침식, 유동 유발 진동 및 기계적 피로를 일으킬 수 있다.",
+      "claim": "High flow와 high velocity는 trim·body·downstream erosion, flow-induced vibration와 mechanical fatigue를 유발할 수 있다.",
       "description": "high_flow_erosion_vibration 계약을 평가한다."
     },
     {
       "id": "low_flow_minimum_controllable_flow",
       "anchor_id": "low_flow_minimum_controllable_flow",
-      "statement": "저유량 운전에서는 카탈로그상의 최소 Cv와 별도로 실제 설치 시스템에서 안정적이고 반복적으로 제어 가능한 최소 유량을 확인한다.",
+      "statement": "Low-flow service는 catalog minimum Cv가 아니라 installed system에서 안정적으로 반복 제어할 수 있는 minimum controllable flow를 확인한다.",
       "importance": "core",
       "keywords": [
         "minimum controllable flow",
@@ -329,7 +329,7 @@
         "low flow minimum controllable"
       ],
       "accepted_explanations": [
-        "저유량 운전에서는 카탈로그상의 최소 Cv와 별도로 실제 설치 시스템에서 안정적이고 반복적으로 제어 가능한 최소 유량을 확인한다.",
+        "Low-flow service는 catalog minimum Cv가 아니라 installed system에서 안정적으로 반복 제어할 수 있는 minimum controllable flow를 확인한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -337,7 +337,7 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "저유량 운전에서는 카탈로그상의 최소 Cv와 별도로 실제 설치 시스템에서 안정적이고 반복적으로 제어 가능한 최소 유량을 확인한다.",
+      "claim": "Low-flow service는 catalog minimum Cv가 아니라 installed system에서 안정적으로 반복 제어할 수 있는 minimum controllable flow를 확인한다.",
       "description": "low_flow_minimum_controllable_flow 계약을 평가한다."
     },
     {
@@ -409,7 +409,7 @@
     {
       "id": "low_reynolds_laminar_correction",
       "anchor_id": "low_reynolds_laminar_correction",
-      "statement": "저유량, 높은 점도 및 좁은 유로에서는 레이놀즈수 영향과 층류 보정을 확인하고 일반 난류 용량식을 그대로 적용하지 않는다.",
+      "statement": "Low flow, high viscosity와 small passage에서는 Reynolds effect와 laminar correction을 확인하고 일반 turbulent-flow sizing을 그대로 적용하지 않는다.",
       "importance": "core",
       "keywords": [
         "low_reynolds_laminar_correction",
@@ -426,7 +426,7 @@
         "low reynolds laminar correction control valve severe service"
       ],
       "accepted_explanations": [
-        "저유량, 높은 점도 및 좁은 유로에서는 레이놀즈수 영향과 층류 보정을 확인하고 일반 난류 용량식을 그대로 적용하지 않는다.",
+        "Low flow, high viscosity와 small passage에서는 Reynolds effect와 laminar correction을 확인하고 일반 turbulent-flow sizing을 그대로 적용하지 않는다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -434,13 +434,13 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "저유량, 높은 점도 및 좁은 유로에서는 레이놀즈수 영향과 층류 보정을 확인하고 일반 난류 용량식을 그대로 적용하지 않는다.",
+      "claim": "Low flow, high viscosity와 small passage에서는 Reynolds effect와 laminar correction을 확인하고 일반 turbulent-flow sizing을 그대로 적용하지 않는다.",
       "description": "low_reynolds_laminar_correction 계약을 평가한다."
     },
     {
       "id": "low_flow_plugging_sensitivity",
       "anchor_id": "low_flow_plugging_sensitivity",
-      "statement": "미소유량 통로는 입자, 중합물, 오염물 및 퇴적물로 막히기 쉬우므로 여과, 세정성 및 예비품 전략을 검토한다.",
+      "statement": "Micro-flow passage는 particle, polymerization, contamination와 deposit에 의해 plugging되기 쉬우므로 filtration, cleanability와 spare strategy를 검토한다.",
       "importance": "core",
       "keywords": [
         "low_flow_plugging_sensitivity",
@@ -457,7 +457,7 @@
         "low flow plugging sensitivity control valve severe service"
       ],
       "accepted_explanations": [
-        "미소유량 통로는 입자, 중합물, 오염물 및 퇴적물로 막히기 쉬우므로 여과, 세정성 및 예비품 전략을 검토한다.",
+        "Micro-flow passage는 particle, polymerization, contamination와 deposit에 의해 plugging되기 쉬우므로 filtration, cleanability와 spare strategy를 검토한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -465,13 +465,13 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "미소유량 통로는 입자, 중합물, 오염물 및 퇴적물로 막히기 쉬우므로 여과, 세정성 및 예비품 전략을 검토한다.",
+      "claim": "Micro-flow passage는 particle, polymerization, contamination와 deposit에 의해 plugging되기 쉬우므로 filtration, cleanability와 spare strategy를 검토한다.",
       "description": "low_flow_plugging_sensitivity 계약을 평가한다."
     },
     {
       "id": "high_temperature_material_strength_oxidation",
       "anchor_id": "high_temperature_material_strength_oxidation",
-      "statement": "고온 운전에서는 밸브 몸체·트림 재질의 허용강도, 압력 정격 감소, 산화, 스케일 형성 및 크리프 가능성을 고려한다.",
+      "statement": "High-temperature service는 body·trim material의 allowable strength, pressure derating, oxidation, scaling와 creep 가능성을 함께 검토한다.",
       "importance": "core",
       "keywords": [
         "high temperature material strength",
@@ -494,7 +494,7 @@
         "temperature material strength oxidation"
       ],
       "accepted_explanations": [
-        "고온 운전에서는 밸브 몸체·트림 재질의 허용강도, 압력 정격 감소, 산화, 스케일 형성 및 크리프 가능성을 고려한다.",
+        "High-temperature service는 body·trim material의 allowable strength, pressure derating, oxidation, scaling와 creep 가능성을 함께 검토한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -502,13 +502,13 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "고온 운전에서는 밸브 몸체·트림 재질의 허용강도, 압력 정격 감소, 산화, 스케일 형성 및 크리프 가능성을 고려한다.",
+      "claim": "High-temperature service는 body·trim material의 allowable strength, pressure derating, oxidation, scaling와 creep 가능성을 함께 검토한다.",
       "description": "high_temperature_material_strength_oxidation 계약을 평가한다."
     },
     {
       "id": "thermal_expansion_clearance",
       "anchor_id": "thermal_expansion_clearance",
-      "statement": "고온·저온 운전에서는 재질별 열팽창 차이로 스템과 트림의 상대 위치 또는 플러그와 케이지 간극이 달라질 수 있다. 적용온도, 조립 기준온도 및 제조사 설계 간극·허용범위를 확인한다.",
+      "statement": "고온·저온 서비스에서는 재질별 열팽창 차이로 stem과 trim의 상대 위치 또는 plug–cage 간극이 달라질 수 있다. 적용 온도와 조립 기준 온도를 확인하고 제조사 설계 간극·허용범위를 검토한다.",
       "importance": "core",
       "keywords": [
         "thermal expansion valve clearance",
@@ -529,7 +529,7 @@
         "thermal expansion clearance"
       ],
       "accepted_explanations": [
-        "고온·저온 운전에서는 재질별 열팽창 차이로 스템과 트림의 상대 위치 또는 플러그와 케이지 간극이 달라질 수 있다. 적용온도, 조립 기준온도 및 제조사 설계 간극·허용범위를 확인한다.",
+        "고온·저온 서비스에서는 재질별 열팽창 차이로 stem과 trim의 상대 위치 또는 plug–cage 간극이 달라질 수 있다. 적용 온도와 조립 기준 온도를 확인하고 제조사 설계 간극·허용범위를 검토한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -537,7 +537,7 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "고온·저온 운전에서는 재질별 열팽창 차이로 스템과 트림의 상대 위치 또는 플러그와 케이지 간극이 달라질 수 있다. 적용온도, 조립 기준온도 및 제조사 설계 간극·허용범위를 확인한다.",
+      "claim": "고온·저온 서비스에서는 재질별 열팽창 차이로 stem과 trim의 상대 위치 또는 plug–cage 간극이 달라질 수 있다. 적용 온도와 조립 기준 온도를 확인하고 제조사 설계 간극·허용범위를 검토한다.",
       "description": "thermal_expansion_clearance 계약을 평가한다."
     },
     {
@@ -667,7 +667,7 @@
     {
       "id": "low_temperature_toughness_brittle_fracture",
       "anchor_id": "low_temperature_toughness_brittle_fracture",
-      "statement": "저온 운전에서는 재료의 인성, 최소 설계 금속온도 및 취성파괴 위험을 확인한다.",
+      "statement": "Low-temperature service는 material toughness, minimum design metal temperature와 brittle-fracture risk를 확인한다.",
       "importance": "core",
       "keywords": [
         "low temperature material toughness",
@@ -690,7 +690,7 @@
         "low temperature toughness brittle"
       ],
       "accepted_explanations": [
-        "저온 운전에서는 재료의 인성, 최소 설계 금속온도 및 취성파괴 위험을 확인한다.",
+        "Low-temperature service는 material toughness, minimum design metal temperature와 brittle-fracture risk를 확인한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -698,7 +698,7 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "저온 운전에서는 재료의 인성, 최소 설계 금속온도 및 취성파괴 위험을 확인한다.",
+      "claim": "Low-temperature service는 material toughness, minimum design metal temperature와 brittle-fracture risk를 확인한다.",
       "description": "low_temperature_toughness_brittle_fracture 계약을 평가한다."
     },
     {
@@ -735,7 +735,7 @@
     {
       "id": "extended_bonnet_packing_isolation",
       "anchor_id": "extended_bonnet_packing_isolation",
-      "statement": "극저온용 연장 보닛은 패킹과 구동기를 저온 영역에서 이격하고 증기 공간을 확보하기 위해 사용한다. 필요한 길이와 설치방향은 운전조건별로 확인한다.",
+      "statement": "Cryogenic extended bonnet은 packing과 actuator를 cold zone에서 분리하고 vapor space를 확보하기 위해 사용되며 required length와 orientation은 service별로 확인한다.",
       "importance": "core",
       "keywords": [
         "cryogenic extended bonnet",
@@ -756,7 +756,7 @@
         "extended bonnet packing isolation"
       ],
       "accepted_explanations": [
-        "극저온용 연장 보닛은 패킹과 구동기를 저온 영역에서 이격하고 증기 공간을 확보하기 위해 사용한다. 필요한 길이와 설치방향은 운전조건별로 확인한다.",
+        "Cryogenic extended bonnet은 packing과 actuator를 cold zone에서 분리하고 vapor space를 확보하기 위해 사용되며 required length와 orientation은 service별로 확인한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -764,7 +764,7 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "극저온용 연장 보닛은 패킹과 구동기를 저온 영역에서 이격하고 증기 공간을 확보하기 위해 사용한다. 필요한 길이와 설치방향은 운전조건별로 확인한다.",
+      "claim": "Cryogenic extended bonnet은 packing과 actuator를 cold zone에서 분리하고 vapor space를 확보하기 위해 사용되며 required length와 orientation은 service별로 확인한다.",
       "description": "extended_bonnet_packing_isolation 계약을 평가한다."
     },
     {
@@ -801,7 +801,7 @@
     {
       "id": "trapped_liquid_cavity_pressure",
       "anchor_id": "trapped_liquid_cavity_pressure",
-      "statement": "갇힌 극저온 액체가 가열되면 열팽창과 기화로 내부 공동의 압력이 증가할 수 있으므로 압력 해소경로 및 공동 설계를 검토한다.",
+      "statement": "Trapped cryogenic liquid가 warming되면 thermal expansion과 vaporization으로 cavity pressure가 상승할 수 있으므로 relief path와 cavity design을 검토한다.",
       "importance": "core",
       "keywords": [
         "trapped_liquid_cavity_pressure",
@@ -818,7 +818,7 @@
         "trapped liquid cavity pressure control valve severe service"
       ],
       "accepted_explanations": [
-        "갇힌 극저온 액체가 가열되면 열팽창과 기화로 내부 공동의 압력이 증가할 수 있으므로 압력 해소경로 및 공동 설계를 검토한다.",
+        "Trapped cryogenic liquid가 warming되면 thermal expansion과 vaporization으로 cavity pressure가 상승할 수 있으므로 relief path와 cavity design을 검토한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -826,7 +826,7 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "갇힌 극저온 액체가 가열되면 열팽창과 기화로 내부 공동의 압력이 증가할 수 있으므로 압력 해소경로 및 공동 설계를 검토한다.",
+      "claim": "Trapped cryogenic liquid가 warming되면 thermal expansion과 vaporization으로 cavity pressure가 상승할 수 있으므로 relief path와 cavity design을 검토한다.",
       "description": "trapped_liquid_cavity_pressure 계약을 평가한다."
     },
     {
@@ -863,7 +863,7 @@
     {
       "id": "particle_characterization",
       "anchor_id": "particle_characterization",
-      "statement": "입자 함유 유체는 입자의 크기 분포, 농도, 경도, 형상, 밀도, 침강 경향 및 화학적 거동을 함께 정의한다.",
+      "statement": "Particle service는 size distribution, concentration, hardness, shape, density, settling tendency와 chemical behavior를 함께 정의한다.",
       "importance": "core",
       "keywords": [
         "particle size distribution concentration hardness",
@@ -884,7 +884,7 @@
         "particle characterization"
       ],
       "accepted_explanations": [
-        "입자 함유 유체는 입자의 크기 분포, 농도, 경도, 형상, 밀도, 침강 경향 및 화학적 거동을 함께 정의한다.",
+        "Particle service는 size distribution, concentration, hardness, shape, density, settling tendency와 chemical behavior를 함께 정의한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -892,13 +892,13 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "입자 함유 유체는 입자의 크기 분포, 농도, 경도, 형상, 밀도, 침강 경향 및 화학적 거동을 함께 정의한다.",
+      "claim": "Particle service는 size distribution, concentration, hardness, shape, density, settling tendency와 chemical behavior를 함께 정의한다.",
       "description": "particle_characterization 계약을 평가한다."
     },
     {
       "id": "slurry_erosion_impingement",
       "anchor_id": "slurry_erosion_impingement",
-      "statement": "슬러리 및 연마성 유체에 의한 마모는 입자 운동량, 충돌각, 국부 유속, 농도 및 재료 경도에 따라 달라진다.",
+      "statement": "Slurry와 abrasive service의 wear는 particle momentum, impingement angle, local velocity, concentration와 material hardness에 의존한다.",
       "importance": "core",
       "keywords": [
         "slurry_erosion_impingement",
@@ -915,7 +915,7 @@
         "slurry erosion impingement control valve severe service"
       ],
       "accepted_explanations": [
-        "슬러리 및 연마성 유체에 의한 마모는 입자 운동량, 충돌각, 국부 유속, 농도 및 재료 경도에 따라 달라진다.",
+        "Slurry와 abrasive service의 wear는 particle momentum, impingement angle, local velocity, concentration와 material hardness에 의존한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -923,7 +923,7 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "슬러리 및 연마성 유체에 의한 마모는 입자 운동량, 충돌각, 국부 유속, 농도 및 재료 경도에 따라 달라진다.",
+      "claim": "Slurry와 abrasive service의 wear는 particle momentum, impingement angle, local velocity, concentration와 material hardness에 의존한다.",
       "description": "slurry_erosion_impingement 계약을 평가한다."
     },
     {
@@ -997,7 +997,7 @@
     {
       "id": "cage_multihole_particle_sensitivity",
       "anchor_id": "cage_multihole_particle_sensitivity",
-      "statement": "케이지 및 다공형 트림은 다단 감압과 소음제어에 유리할 수 있다. 입자 또는 섬유질 유체에서는 좁은 유로의 막힘과 집중 마모를 검토한다.",
+      "statement": "Cage와 multi-hole trim은 pressure staging과 noise control에 유리할 수 있지만 particle·fibrous service에서는 small passage blockage와 wear concentration을 검토한다.",
       "importance": "core",
       "keywords": [
         "cage_multihole_particle_sensitivity",
@@ -1014,7 +1014,7 @@
         "cage multihole particle sensitivity control valve severe service"
       ],
       "accepted_explanations": [
-        "케이지 및 다공형 트림은 다단 감압과 소음제어에 유리할 수 있다. 입자 또는 섬유질 유체에서는 좁은 유로의 막힘과 집중 마모를 검토한다.",
+        "Cage와 multi-hole trim은 pressure staging과 noise control에 유리할 수 있지만 particle·fibrous service에서는 small passage blockage와 wear concentration을 검토한다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -1022,13 +1022,13 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "케이지 및 다공형 트림은 다단 감압과 소음제어에 유리할 수 있다. 입자 또는 섬유질 유체에서는 좁은 유로의 막힘과 집중 마모를 검토한다.",
+      "claim": "Cage와 multi-hole trim은 pressure staging과 noise control에 유리할 수 있지만 particle·fibrous service에서는 small passage blockage와 wear concentration을 검토한다.",
       "description": "cage_multihole_particle_sensitivity 계약을 평가한다."
     },
     {
       "id": "hardfacing_coating_ceramic",
       "anchor_id": "hardfacing_coating_ceramic",
-      "statement": "밸브 제조사는 특정 침식·마모 조건에 세라믹 또는 경화 트림을 제공하고 특정 트림 구조에는 하드페이싱이나 경질 코팅을 적용한다. Emerson의 D/DA 세라믹 트림은 심한 침식 조건용, DST-G의 경화 트림은 내마모성을 위한 사례이다. 적용 유체, 온도범위 및 보수방법은 해당 제조사 자료를 확인하며 모든 재질의 보편적 적합성이나 한계로 일반화하지 않는다.",
+      "statement": "Valve 제조사는 특정 erosive/wear service에 대해 ceramic 또는 hardened trim을 제공하고, 특정 trim construction에는 hardfacing 또는 hard coating 조합을 사용한다. Emerson은 D/DA valve의 ceramic trim을 very erosive service용으로, DST-G의 hardened trim을 wear resistance용으로 설명한다. 적용 가능 유체·온도범위와 보수 방법은 해당 valve/trim construction의 제조사 자료로 확인하며, 이 사례를 모든 재질의 보편적인 적합성이나 한계로 일반화하지 않는다.",
       "importance": "core",
       "keywords": [
         "hardfacing coating ceramic hardened alloy",
@@ -1049,7 +1049,7 @@
         "hardfacing coating ceramic"
       ],
       "accepted_explanations": [
-        "밸브 제조사는 특정 침식·마모 조건에 세라믹 또는 경화 트림을 제공하고 특정 트림 구조에는 하드페이싱이나 경질 코팅을 적용한다. Emerson의 D/DA 세라믹 트림은 심한 침식 조건용, DST-G의 경화 트림은 내마모성을 위한 사례이다. 적용 유체, 온도범위 및 보수방법은 해당 제조사 자료를 확인하며 모든 재질의 보편적 적합성이나 한계로 일반화하지 않는다.",
+        "Valve 제조사는 특정 erosive/wear service에 대해 ceramic 또는 hardened trim을 제공하고, 특정 trim construction에는 hardfacing 또는 hard coating 조합을 사용한다. Emerson은 D/DA valve의 ceramic trim을 very erosive service용으로, DST-G의 hardened trim을 wear resistance용으로 설명한다. 적용 가능 유체·온도범위와 보수 방법은 해당 valve/trim construction의 제조사 자료로 확인하며, 이 사례를 모든 재질의 보편적인 적합성이나 한계로 일반화하지 않는다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -1057,7 +1057,7 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "밸브 제조사는 특정 침식·마모 조건에 세라믹 또는 경화 트림을 제공하고 특정 트림 구조에는 하드페이싱이나 경질 코팅을 적용한다. Emerson의 D/DA 세라믹 트림은 심한 침식 조건용, DST-G의 경화 트림은 내마모성을 위한 사례이다. 적용 유체, 온도범위 및 보수방법은 해당 제조사 자료를 확인하며 모든 재질의 보편적 적합성이나 한계로 일반화하지 않는다.",
+      "claim": "Valve 제조사는 특정 erosive/wear service에 대해 ceramic 또는 hardened trim을 제공하고, 특정 trim construction에는 hardfacing 또는 hard coating 조합을 사용한다. Emerson은 D/DA valve의 ceramic trim을 very erosive service용으로, DST-G의 hardened trim을 wear resistance용으로 설명한다. 적용 가능 유체·온도범위와 보수 방법은 해당 valve/trim construction의 제조사 자료로 확인하며, 이 사례를 모든 재질의 보편적인 적합성이나 한계로 일반화하지 않는다.",
       "description": "hardfacing_coating_ceramic 계약을 평가한다."
     },
     {
@@ -1131,7 +1131,7 @@
     {
       "id": "corrosion_erosion_corrosion",
       "anchor_id": "corrosion_erosion_corrosion",
-      "statement": "부식은 화학적·전기화학적 재료 손실, 침식은 기계적 마모이며 침식부식은 두 메커니즘의 상호작용이다.",
+      "statement": "Corrosion은 chemical·electrochemical material loss이고 erosion은 mechanical wear이며 erosion-corrosion은 두 mechanism의 상호작용이다.",
       "importance": "core",
       "keywords": [
         "corrosion_erosion_corrosion",
@@ -1148,7 +1148,7 @@
         "erosion-corrosion은 두 mechanism의 상호작용"
       ],
       "accepted_explanations": [
-        "부식은 화학적·전기화학적 재료 손실, 침식은 기계적 마모이며 침식부식은 두 메커니즘의 상호작용이다.",
+        "Corrosion은 chemical·electrochemical material loss이고 erosion은 mechanical wear이며 erosion-corrosion은 두 mechanism의 상호작용이다.",
         "Operating envelope→failure mechanism→geometry·material selection→formula-domain check→vendor verification→test→inspection→repair reverification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -1156,7 +1156,7 @@
       ],
       "grading_notes": "High·low flow, thermal·cryogenic, particle·slurry mechanism과 geometry·material·maintenance trade-off를 연결하고 formula의 적용 domain과 Topic 경계를 명시하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles.md; Control Valve Handbook severe-service, high-temperature, cryogenic, low-flow and erosive-service sections; Control Valve Primer valve-selection, material, trim and maintenance sections; Topic 1 actuator-force, Topic 3 dynamic friction, Topic 4 body-actuator taxonomy, Topic 5 installed rangeability, Topic 6 liquid sizing, Topic 7 gas sizing, Topic 8 cavitation-flashing, Topic 9 noise, Topic 10 trim balance, Topic 12 diagnostics and Topic 13 seat-packing source packs; Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic14_severe_service_requirements.md.",
-      "claim": "부식은 화학적·전기화학적 재료 손실, 침식은 기계적 마모이며 침식부식은 두 메커니즘의 상호작용이다.",
+      "claim": "Corrosion은 chemical·electrochemical material loss이고 erosion은 mechanical wear이며 erosion-corrosion은 두 mechanism의 상호작용이다.",
       "description": "corrosion_erosion_corrosion 계약을 평가한다."
     },
     {
@@ -1944,36 +1944,36 @@
     "Process condition과 fluid property가 valve geometry의 local velocity, stress, temperature와 wear path를 만들고 그 결과를 failure consequence로 연결한다.",
     "High-flow service에서는 local flow area와 volumetric condition에 따른 velocity를 확인하고 trim throat, body outlet와 downstream pipe의 area 변화를 함께 검토한다.",
     "High local velocity는 specific kinetic-energy level과 impingement intensity를 높일 수 있으므로 flow direction과 local geometry를 함께 평가한다.",
-    "액체 고유량 운전의 유압 동력은 차압과 체적유량의 곱으로 선별 평가할 수 있다. 실제 손상은 다단 감압, 공동현상, 플래싱, 재료 및 형상에 따라 달라진다.",
+    "Liquid high-flow service의 hydraulic power는 pressure drop과 flow의 곱으로 screening할 수 있으나 실제 damage는 pressure staging, cavitation, flashing, material와 geometry에 의존한다.",
     "Valve outlet jet, reducer, elbow와 downstream-pipe diameter는 velocity recovery, vibration, erosion와 noise의 위치를 바꿀 수 있다.",
-    "다단 감압은 전체 차압을 여러 제한부에 분배하여 각 단계의 유속 및 에너지 집중을 줄이기 위해 사용한다.",
-    "고유량과 높은 유속은 트림, 몸체 및 하류 배관의 침식, 유동 유발 진동 및 기계적 피로를 일으킬 수 있다.",
-    "저유량 운전에서는 카탈로그상의 최소 Cv와 별도로 실제 설치 시스템에서 안정적이고 반복적으로 제어 가능한 최소 유량을 확인한다.",
+    "Staged pressure reduction은 total pressure drop을 여러 restriction에 분배하여 각 stage의 velocity와 energy concentration을 낮추는 방향으로 사용한다.",
+    "High flow와 high velocity는 trim·body·downstream erosion, flow-induced vibration와 mechanical fatigue를 유발할 수 있다.",
+    "Low-flow service는 catalog minimum Cv가 아니라 installed system에서 안정적으로 반복 제어할 수 있는 minimum controllable flow를 확인한다.",
     "Installed rangeability와 turndown은 valve characteristic, system pressure distribution와 process gain에 의존하며 이론 상세는 Topic 5가 소유한다.",
     "미소유량 트림은 작은 오리피스, 니들, 다공 또는 긴 유로를 사용할 수 있다. 분해능과 반복성을 높일 수 있으나 막힘과 제작공차에 민감하다.",
-    "저유량, 높은 점도 및 좁은 유로에서는 레이놀즈수 영향과 층류 보정을 확인하고 일반 난류 용량식을 그대로 적용하지 않는다.",
-    "미소유량 통로는 입자, 중합물, 오염물 및 퇴적물로 막히기 쉬우므로 여과, 세정성 및 예비품 전략을 검토한다.",
-    "고온 운전에서는 밸브 몸체·트림 재질의 허용강도, 압력 정격 감소, 산화, 스케일 형성 및 크리프 가능성을 고려한다.",
-    "고온·저온 운전에서는 재질별 열팽창 차이로 스템과 트림의 상대 위치 또는 플러그와 케이지 간극이 달라질 수 있다. 적용온도, 조립 기준온도 및 제조사 설계 간극·허용범위를 확인한다.",
+    "Low flow, high viscosity와 small passage에서는 Reynolds effect와 laminar correction을 확인하고 일반 turbulent-flow sizing을 그대로 적용하지 않는다.",
+    "Micro-flow passage는 particle, polymerization, contamination와 deposit에 의해 plugging되기 쉬우므로 filtration, cleanability와 spare strategy를 검토한다.",
+    "High-temperature service는 body·trim material의 allowable strength, pressure derating, oxidation, scaling와 creep 가능성을 함께 검토한다.",
+    "고온·저온 서비스에서는 재질별 열팽창 차이로 stem과 trim의 상대 위치 또는 plug–cage 간극이 달라질 수 있다. 적용 온도와 조립 기준 온도를 확인하고 제조사 설계 간극·허용범위를 검토한다.",
     "서로 다른 material의 differential growth와 mechanical constraint는 binding, galling, stroke loss 또는 seat leakage를 유발할 수 있다.",
     "패킹, 개스킷, 소프트 시트, 코팅 및 윤활제의 온도·화학적 적합성은 몸체와 트림 재질과 별도로 확인한다.",
     "Thermal cycling과 heat soak는 clearance, bolt load, packing consolidation, actuator friction와 instrument temperature를 시간에 따라 변화시킨다.",
     "고온 밸브는 연장 보닛, 요크, 단열 경계 및 차열판으로 구동기, 포지셔너 및 패킹의 열 노출을 제한할 수 있다.",
-    "저온 운전에서는 재료의 인성, 최소 설계 금속온도 및 취성파괴 위험을 확인한다.",
+    "Low-temperature service는 material toughness, minimum design metal temperature와 brittle-fracture risk를 확인한다.",
     "Cryogenic service에서는 body, trim, stem와 seal material의 thermal contraction 차이가 clearance, alignment와 sealing load를 변화시킨다.",
-    "극저온용 연장 보닛은 패킹과 구동기를 저온 영역에서 이격하고 증기 공간을 확보하기 위해 사용한다. 필요한 길이와 설치방향은 운전조건별로 확인한다.",
+    "Cryogenic extended bonnet은 packing과 actuator를 cold zone에서 분리하고 vapor space를 확보하기 위해 사용되며 required length와 orientation은 service별로 확인한다.",
     "Cryogenic fluid는 heat leak와 pressure reduction으로 vaporization, flashing와 two-phase flow가 발생할 수 있으므로 phase state와 sizing assumption을 확인한다.",
-    "갇힌 극저온 액체가 가열되면 열팽창과 기화로 내부 공동의 압력이 증가할 수 있으므로 압력 해소경로 및 공동 설계를 검토한다.",
+    "Trapped cryogenic liquid가 warming되면 thermal expansion과 vaporization으로 cavity pressure가 상승할 수 있으므로 relief path와 cavity design을 검토한다.",
     "극저온 운전은 결빙, 응축, 단열, 콜드박스 관통부 및 외부 수분 유입이 운전과 유지보수에 미치는 영향을 검토한다.",
-    "입자 함유 유체는 입자의 크기 분포, 농도, 경도, 형상, 밀도, 침강 경향 및 화학적 거동을 함께 정의한다.",
-    "슬러리 및 연마성 유체에 의한 마모는 입자 운동량, 충돌각, 국부 유속, 농도 및 재료 경도에 따라 달라진다.",
+    "Particle service는 size distribution, concentration, hardness, shape, density, settling tendency와 chemical behavior를 함께 정의한다.",
+    "Slurry와 abrasive service의 wear는 particle momentum, impingement angle, local velocity, concentration와 material hardness에 의존한다.",
     "섬유질, 점착성 및 중합성 유체는 좁은 통로, 공동 및 정체 구간에서 브리징, 퇴적 및 막힘을 일으킬 수 있다.",
     "풀포트, 회전형, 앵글형 및 편심형 구조는 고형물 통과와 자연 배수에 유리할 수 있으나 차단 성능, 제어성 및 토크와의 상충관계를 검토한다.",
-    "케이지 및 다공형 트림은 다단 감압과 소음제어에 유리할 수 있다. 입자 또는 섬유질 유체에서는 좁은 유로의 막힘과 집중 마모를 검토한다.",
-    "밸브 제조사는 특정 침식·마모 조건에 세라믹 또는 경화 트림을 제공하고 특정 트림 구조에는 하드페이싱이나 경질 코팅을 적용한다. Emerson의 D/DA 세라믹 트림은 심한 침식 조건용, DST-G의 경화 트림은 내마모성을 위한 사례이다. 적용 유체, 온도범위 및 보수방법은 해당 제조사 자료를 확인하며 모든 재질의 보편적 적합성이나 한계로 일반화하지 않는다.",
+    "Cage와 multi-hole trim은 pressure staging과 noise control에 유리할 수 있지만 particle·fibrous service에서는 small passage blockage와 wear concentration을 검토한다.",
+    "Valve 제조사는 특정 erosive/wear service에 대해 ceramic 또는 hardened trim을 제공하고, 특정 trim construction에는 hardfacing 또는 hard coating 조합을 사용한다. Emerson은 D/DA valve의 ceramic trim을 very erosive service용으로, DST-G의 hardened trim을 wear resistance용으로 설명한다. 적용 가능 유체·온도범위와 보수 방법은 해당 valve/trim construction의 제조사 자료로 확인하며, 이 사례를 모든 재질의 보편적인 적합성이나 한계로 일반화하지 않는다.",
     "퍼지, 세정, 드레인, 벤트 및 세정 접근부는 퇴적물과 입자 축적을 줄이기 위해 사용한다. 퍼지 유체, 유량, 압력 및 배출 처리 요구를 정의한다.",
     "스템과 축의 설치방향, 유동방향, 하부·측면 유입 및 배수성은 입자 침강, 자정작용 및 갇힌 체적에 영향을 준다.",
-    "부식은 화학적·전기화학적 재료 손실, 침식은 기계적 마모이며 침식부식은 두 메커니즘의 상호작용이다.",
+    "Corrosion은 chemical·electrochemical material loss이고 erosion은 mechanical wear이며 erosion-corrosion은 두 mechanism의 상호작용이다.",
     "고점도 및 비뉴턴 유체는 겉보기 점도, 전단율, 항복 거동 및 층류 압력손실의 영향으로 일반 용량식의 적용이 제한된다.",
     "다상유체 및 가스 혼입 조건에서는 상분율, 상간 상대속도, 압축성 및 기화의 불확실성 때문에 단상 예측의 신뢰도가 낮아질 수 있다.",
     "가혹조건용 재료 선정은 내침식·내온도 성능과 시트 누설, 패킹 마찰 및 비산배출 성능의 상충관계를 함께 검토한다.",
