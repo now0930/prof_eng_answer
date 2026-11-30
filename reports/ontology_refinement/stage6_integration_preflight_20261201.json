@@ -1,0 +1,2078 @@
+{
+  "title": "Stage 6 integration preflight: pinned evidence, current-main reconciliation and release blockers",
+  "date": "2026-12-01",
+  "status": "INTEGRATION_PREFLIGHT_COMPLETE_RELEASE_HOLD",
+  "score_effect": "none",
+  "approval": "NOT_APPROVED",
+  "stage6_exit": "NOT_COMPLETE",
+  "source_commits": {
+    "fork": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+    "current_main": "df499ba8643dc29225a91bd852b3561dc94f54b5",
+    "candidate": "b2c47e277ee25ea37c401bce4b56c063a82cdbcf",
+    "last_source_checkpoint": "d2ed59711db1d7856d2e4b600f0005282423ee93"
+  },
+  "source_trees": {
+    "a4dccee12f185254bb9286c73a1f88c38d69daa2": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+    "df499ba8643dc29225a91bd852b3561dc94f54b5": "df499ba8643dc29225a91bd852b3561dc94f54b5",
+    "b2c47e277ee25ea37c401bce4b56c063a82cdbcf": "b2c47e277ee25ea37c401bce4b56c063a82cdbcf",
+    "d2ed59711db1d7856d2e4b600f0005282423ee93": "d2ed59711db1d7856d2e4b600f0005282423ee93"
+  },
+  "evidence_reconciliation": {
+    "stage1": {
+      "topics": 89,
+      "anchors": 2096
+    },
+    "stage2": {
+      "individual": 2096,
+      "dispositions": {
+        "STYLE_ONLY": 1702,
+        "TECHNICAL_REVIEW": 139,
+        "SPLIT_PROPOSAL": 77,
+        "DUPLICATE_CANDIDATE": 5,
+        "RELATION_REVIEW": 111,
+        "KEEP": 62
+      },
+      "formal_exit": "NOT_COMPLETE"
+    },
+    "stage3": {
+      "reviewed": 216,
+      "duplicates": 5,
+      "historical_holds": 23,
+      "followup_dispositions": {
+        "REVISE_BOUNDED_CANDIDATE": 15,
+        "KEEP_BOUNDED_CURRENT": 4,
+        "HOLD_NORMATIVE_SOURCE": 1,
+        "HOLD_PARTIAL_SOURCE": 2,
+        "HOLD_SCOPED_STANDARD": 1
+      },
+      "formal_releases": 0,
+      "applied_source_replacements_historical_checkpoint": 22,
+      "separate_source_queue_unlogged_historical_checkpoint": 930,
+      "formal_exit": "NOT_COMPLETE"
+    },
+    "stage4": {
+      "alias_collisions": 26,
+      "designed_cases_not_executed": 57,
+      "relation_candidates": 111,
+      "machine_contract_topics": 16,
+      "machine_contract_facts": 113,
+      "unresolved_predicate": 1,
+      "formal_exit": "NOT_COMPLETE"
+    },
+    "stage5": {
+      "dimensions": 21,
+      "quantities": 35,
+      "formulas": 6,
+      "normative_hold": 1,
+      "formal_exit": "NOT_COMPLETE"
+    },
+    "pin_checks": [
+      {
+        "path": "reports/ontology_refinement/stage1_screening_summary.json",
+        "expected_blob": "bc0645a0145053cb8f4471d93a3f94695e288b22",
+        "current_blob": "bc0645a0145053cb8f4471d93a3f94695e288b22",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage2_individual_review_progress.json",
+        "expected_blob": "f307aeddbba91f95ae4f98e5fc6f3c22afebc863",
+        "current_blob": "f307aeddbba91f95ae4f98e5fc6f3c22afebc863",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage3_adjudication_progress.json",
+        "expected_blob": "496abd22d1cfc9f1dfec4981305759716e1d06c1",
+        "current_blob": "496abd22d1cfc9f1dfec4981305759716e1d06c1",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage3_hold_final_followup_20261201.json",
+        "expected_blob": "05bcbdf4ec6b333511a04dd0ab27516558f51ea7",
+        "current_blob": "05bcbdf4ec6b333511a04dd0ab27516558f51ea7",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_alias_collision_adjudication_20261201.json",
+        "expected_blob": "e44c9f511b7c78df47afc2ad3dd5d26d3714ad9a",
+        "current_blob": "e44c9f511b7c78df47afc2ad3dd5d26d3714ad9a",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_relation_adjudication_summary_20261201.json",
+        "expected_blob": "ba01ef6280333c152e68602073b439c4e9279bb3",
+        "current_blob": "ba01ef6280333c152e68602073b439c4e9279bb3",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_machine_contract_audit_summary_20261201.json",
+        "expected_blob": "b4fa5b224f44da78fdbdc4c74a9539da3b8e7ba1",
+        "current_blob": "b4fa5b224f44da78fdbdc4c74a9539da3b8e7ba1",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage5_quantity_dimension_source_adjudication_20261201.json",
+        "expected_blob": "64b1768f6657fceeb550e0b0b4704bb0dc5d00a6",
+        "current_blob": "64b1768f6657fceeb550e0b0b4704bb0dc5d00a6",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_relation_adjudication_part01_20261201.json",
+        "expected_blob": "3978b3428f8d6890789b8b6f9ea4f3040fd50314",
+        "current_blob": "3978b3428f8d6890789b8b6f9ea4f3040fd50314",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_relation_adjudication_part02_20261201.json",
+        "expected_blob": "341df68b51fdec387594155c3bffb1a83a8ba27b",
+        "current_blob": "341df68b51fdec387594155c3bffb1a83a8ba27b",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_relation_adjudication_part03_20261201.json",
+        "expected_blob": "9f2e0dd23596b9b40f42bf52edb5142a32236a99",
+        "current_blob": "9f2e0dd23596b9b40f42bf52edb5142a32236a99",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_relation_adjudication_part04a_20261201.json",
+        "expected_blob": "65c4a23b618c347ad00c7ab84b2ed9464178f2d3",
+        "current_blob": "65c4a23b618c347ad00c7ab84b2ed9464178f2d3",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_relation_adjudication_part04b_20261201.json",
+        "expected_blob": "c9012a873c82cf3d56fac7603b37a8aba3214cae",
+        "current_blob": "c9012a873c82cf3d56fac7603b37a8aba3214cae",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_machine_contract_audit_00_20261201.json",
+        "expected_blob": "55a86dfae33a04a5edcd7b015e2dfda4fc12eebd",
+        "current_blob": "55a86dfae33a04a5edcd7b015e2dfda4fc12eebd",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_machine_contract_audit_14_20261201.json",
+        "expected_blob": "2a650712c159b44d3299c0adefb503cf171cc13e",
+        "current_blob": "2a650712c159b44d3299c0adefb503cf171cc13e",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_machine_contract_audit_28_20261201.json",
+        "expected_blob": "bc6aa9dfc9341867fb522d1aea9c1f9974004bdc",
+        "current_blob": "bc6aa9dfc9341867fb522d1aea9c1f9974004bdc",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_machine_contract_audit_42_20261201.json",
+        "expected_blob": "c3688d8ef474b2ac90f23cac25d049909d6ec58e",
+        "current_blob": "c3688d8ef474b2ac90f23cac25d049909d6ec58e",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_machine_contract_audit_56_20261201.json",
+        "expected_blob": "4c9d729533d52e290dc52ae8e9c80404f79d5558",
+        "current_blob": "4c9d729533d52e290dc52ae8e9c80404f79d5558",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_machine_contract_audit_70_20261201.json",
+        "expected_blob": "7d2d8dbc21423ef0028f6e56e3a15efa60919f2b",
+        "current_blob": "7d2d8dbc21423ef0028f6e56e3a15efa60919f2b",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage4_machine_contract_audit_84_20261201.json",
+        "expected_blob": "5fe9bc740cd8649d60d1a1bc3e0d1a8a14b743df",
+        "current_blob": "5fe9bc740cd8649d60d1a1bc3e0d1a8a14b743df",
+        "matches": true
+      },
+      {
+        "path": "grading_ontology/dimensions.json",
+        "expected_blob": "b2b178699f7a6843af9a5d900b0bc1d92d618a71",
+        "current_blob": "b2b178699f7a6843af9a5d900b0bc1d92d618a71",
+        "matches": true
+      },
+      {
+        "path": "grading_ontology/relations.json",
+        "expected_blob": "b8e05fe0ddbf0cf5a6f8e2e28f3e4bae3f26e1d6",
+        "current_blob": "b8e05fe0ddbf0cf5a6f8e2e28f3e4bae3f26e1d6",
+        "matches": true
+      },
+      {
+        "path": "grading/evidence/quantity_dimension_evaluator.py",
+        "expected_blob": "981e4ae36e9fb107271e2c85929b59dab40c4a79",
+        "current_blob": "981e4ae36e9fb107271e2c85929b59dab40c4a79",
+        "matches": true
+      },
+      {
+        "path": "grading/evidence/canonical_claim_extractor.py",
+        "expected_blob": "2de521a3dadaff4a1b1699ce2e01e1650b6bca57",
+        "current_blob": "2de521a3dadaff4a1b1699ce2e01e1650b6bca57",
+        "matches": true
+      },
+      {
+        "path": "grading_ontology/canonical_predicates.json",
+        "expected_blob": "0737a003975423ba58fafd1b1384ab7080a4d2e5",
+        "current_blob": "0737a003975423ba58fafd1b1384ab7080a4d2e5",
+        "matches": true
+      },
+      {
+        "path": "reports/ontology_refinement/stage5_quantity_relation_proposals.json",
+        "expected_blob": "3c7dfa19160e733606dec05c9aef28e3cab6b8c9",
+        "current_blob": "3c7dfa19160e733606dec05c9aef28e3cab6b8c9",
+        "matches": true
+      },
+      {
+        "path": "grading_ontology/dimensions.json",
+        "expected_blob": "b2b178699f7a6843af9a5d900b0bc1d92d618a71",
+        "current_blob": "b2b178699f7a6843af9a5d900b0bc1d92d618a71",
+        "matches": true
+      },
+      {
+        "path": "grading_ontology/quantities.json",
+        "expected_blob": "06c64c708f3fc0102d178747058e92e167a8d9d2",
+        "current_blob": "06c64c708f3fc0102d178747058e92e167a8d9d2",
+        "matches": true
+      },
+      {
+        "path": "grading_ontology/engineering_concepts.json",
+        "expected_blob": "b70a99c8cdc4e069d2dcf32c18a5efbdafa921ad",
+        "current_blob": "b70a99c8cdc4e069d2dcf32c18a5efbdafa921ad",
+        "matches": true
+      },
+      {
+        "path": "grading_ontology/relations.json",
+        "expected_blob": "b8e05fe0ddbf0cf5a6f8e2e28f3e4bae3f26e1d6",
+        "current_blob": "b8e05fe0ddbf0cf5a6f8e2e28f3e4bae3f26e1d6",
+        "matches": true
+      },
+      {
+        "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+        "expected_blob": "b5c6b89d80da20f96ebe4322bf248068e7bd30e3",
+        "current_blob": "b5c6b89d80da20f96ebe4322bf248068e7bd30e3",
+        "matches": true
+      },
+      {
+        "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+        "expected_blob": "b5c6b89d80da20f96ebe4322bf248068e7bd30e3",
+        "current_blob": "b5c6b89d80da20f96ebe4322bf248068e7bd30e3",
+        "matches": true
+      },
+      {
+        "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json",
+        "expected_blob": "ffcb817e75faaac7178184b855bdc32054a5924d",
+        "current_blob": "ffcb817e75faaac7178184b855bdc32054a5924d",
+        "matches": true
+      },
+      {
+        "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json",
+        "expected_blob": "ffcb817e75faaac7178184b855bdc32054a5924d",
+        "current_blob": "ffcb817e75faaac7178184b855bdc32054a5924d",
+        "matches": true
+      },
+      {
+        "path": "rubrics/topic_packs/sil_target_determination_risk_reduction_and_lifecycle/fact_anchor.json",
+        "expected_blob": "9321a2e314851322f7788b19898bee41bbbaa3dd",
+        "current_blob": "9321a2e314851322f7788b19898bee41bbbaa3dd",
+        "matches": true
+      },
+      {
+        "path": "rubrics/topic_packs/sil_target_determination_risk_reduction_and_lifecycle/fact_anchor.json",
+        "expected_blob": "9321a2e314851322f7788b19898bee41bbbaa3dd",
+        "current_blob": "9321a2e314851322f7788b19898bee41bbbaa3dd",
+        "matches": true
+      }
+    ],
+    "all_pins_match": true,
+    "hold_identity_sets_match": true
+  },
+  "three_way_tree_audit": {
+    "method": "Complete non-truncated recursive Git trees, blob path comparisons against common ancestor; not git merge execution or behavioral validation.",
+    "ahead": 274,
+    "behind": 58,
+    "counts": {
+      "main_only": 109,
+      "branch_only": 478,
+      "same_change": 0,
+      "divergent_overlap": 0
+    },
+    "protected_path_differences": [],
+    "deleted_regression_paths_vs_current_main": [
+      "tests/test_dead_time_question_routing.py",
+      "tests/test_p2b_b8_llm_claim_extractor.py",
+      "tests/test_process_dead_time_owner_contract.py",
+      "tests/test_topic_routing_abstention.py"
+    ],
+    "deleted_regression_note": "Paths present only in newer main are not branch-authored deletions; preserve them when integrating main.",
+    "post_checkpoint_changes": 19,
+    "post_checkpoint_nonreport_changes": [],
+    "main_only_paths": [
+      {
+        "path": "bot.py",
+        "base_blob": "54044b00489f783d165d4520df5a310b72b33736",
+        "main_blob": "beced57c50664d246aaa8faf95cd17801e467cfa",
+        "branch_blob": "54044b00489f783d165d4520df5a310b72b33736"
+      },
+      {
+        "path": "docs/development_roadmap.md",
+        "base_blob": "f687069f1ae33fb4255df473eb4cea187e8811b4",
+        "main_blob": "93cc2c1440a5bb632b2c0942817b61b70d186896",
+        "branch_blob": "f687069f1ae33fb4255df473eb4cea187e8811b4"
+      },
+      {
+        "path": "docs/fact_anchor_canonical_claim_workplan_20261125.md",
+        "base_blob": null,
+        "main_blob": "15fc7e3ea864c48faf47c0be04a86bf8b0308794",
+        "branch_blob": null
+      },
+      {
+        "path": "docs/grading_quality_roadmap.md",
+        "base_blob": "5622ed5875886c805f2f0ae109f174eda490fa3f",
+        "main_blob": "a55487ad2cf31d95082188898bf4ed6f6dea4c44",
+        "branch_blob": "5622ed5875886c805f2f0ae109f174eda490fa3f"
+      },
+      {
+        "path": "grading/evidence/canonical_claim_extractor.py",
+        "base_blob": "2de521a3dadaff4a1b1699ce2e01e1650b6bca57",
+        "main_blob": "fd7a98de8555c362a413114ec949b68774eafbce",
+        "branch_blob": "2de521a3dadaff4a1b1699ce2e01e1650b6bca57"
+      },
+      {
+        "path": "grading/evidence/claim_fidelity_audit.py",
+        "base_blob": null,
+        "main_blob": "09eae002c663ce401a5a5369989eb14e9eee1bbe",
+        "branch_blob": null
+      },
+      {
+        "path": "grading/evidence/gemini_semantic_provider.py",
+        "base_blob": "4db764846d5601ebdb78bad7b767a0f8ae444b89",
+        "main_blob": "c37cfd0afe958524d070153fb4ab4e3804a557b8",
+        "branch_blob": "4db764846d5601ebdb78bad7b767a0f8ae444b89"
+      },
+      {
+        "path": "grading/evidence/p2b8_llm_claim_extractor.py",
+        "base_blob": null,
+        "main_blob": "01deead628fa18af98a68e7816e9dfcec2279703",
+        "branch_blob": null
+      },
+      {
+        "path": "grading/scoring/deterministic_primary_grader.py",
+        "base_blob": "2a17fb98b639c98a3117c29040afe030436305e8",
+        "main_blob": "7968c6d32a6f9126347a19ea62e001b03193fa51",
+        "branch_blob": "2a17fb98b639c98a3117c29040afe030436305e8"
+      },
+      {
+        "path": "grading/scoring/deterministic_requirement_evaluator.py",
+        "base_blob": "1b03d014375c3b6757ec13eeecabf8aec3a090bd",
+        "main_blob": "4b1010177f175192965979e909d607f5b7a152b6",
+        "branch_blob": "1b03d014375c3b6757ec13eeecabf8aec3a090bd"
+      },
+      {
+        "path": "grading/scoring/grade_submission_normalizer.py",
+        "base_blob": "aedcb4c9107cbc20e61b3707f614c63ac7781514",
+        "main_blob": "b440389a9e742a7ff3e7a87cb5f597389d4d4ff6",
+        "branch_blob": "aedcb4c9107cbc20e61b3707f614c63ac7781514"
+      },
+      {
+        "path": "grading_ontology/canonical_predicates.json",
+        "base_blob": "0737a003975423ba58fafd1b1384ab7080a4d2e5",
+        "main_blob": "34dad43a624156a663231c59b58b4d684171c5b0",
+        "branch_blob": "0737a003975423ba58fafd1b1384ab7080a4d2e5"
+      },
+      {
+        "path": "reports/p1a_fact_anchor_inventory_20261125.md",
+        "base_blob": null,
+        "main_blob": "192c683a9b4547e59186ddf884467486a0797ad2",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p1b_fact_anchor_simplification_review_20261125.md",
+        "base_blob": null,
+        "main_blob": "58f3c0dca0bb42c8393a7246d2a214bf3d16fa55",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p1c_minimal_anchor_change_candidates_20261125.json",
+        "base_blob": null,
+        "main_blob": "d088aa133640e7853a7830a4a7d1f8d5ee6eb44e",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p1c_minimal_anchor_change_review_20261125.md",
+        "base_blob": null,
+        "main_blob": "96c1347cc6172e65205c74e691619612f4a9ab2c",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2a_canonical_claim_contract_map_20261125.md",
+        "base_blob": null,
+        "main_blob": "6bd32f238055c17ac2fc204784579d77a70739cc",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b7_claim_fidelity_targets_20261126.json",
+        "base_blob": null,
+        "main_blob": "75b9c8b57bc2d8a2086ee6685f104e53da0bc48b",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b7_diagnostic_result_20261126.json",
+        "base_blob": null,
+        "main_blob": "28a4bc2e48989aa0519e2262633c35d925a2c1cf",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b7_execution_results_20261126.json",
+        "base_blob": null,
+        "main_blob": "0dc1e94c951e7d524e8b1730b4fe09184a924015",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b7_implementation_plan_20261126.md",
+        "base_blob": null,
+        "main_blob": "2319e0196473c1aed819c45052d7c031ba4f404c",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b7_technical_results_20261126.md",
+        "base_blob": null,
+        "main_blob": "3827a5d785dd19229191760efe806c21c4034fda",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b8_comparison_20261126.json",
+        "base_blob": null,
+        "main_blob": "ef30641bd7c98b9013d8d24022aeccc6137e0c29",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b8_experiment_contract_20261126.json",
+        "base_blob": null,
+        "main_blob": "a614ce06e19401dcf54e6d03113183d7ef44213b",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b8_fidelity_analysis_20261126.json",
+        "base_blob": null,
+        "main_blob": "a2da313e45a6aeb467573e7fd0778bf0aec2c60d",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b8_llm_claim_experiment_20261126.md",
+        "base_blob": null,
+        "main_blob": "7ae4e7ec0ad288b5c82d0bbbc73befd858167b94",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b8_llm_claim_experiment_results_20261126.md",
+        "base_blob": null,
+        "main_blob": "026c464d7af5cc1100a5d1f075e624e2111a80a9",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b8l_comparison_20261126.json",
+        "base_blob": null,
+        "main_blob": "08a4853857caef336939f553c9350605490d1df9",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b8l_experiment_contract_20261126.json",
+        "base_blob": null,
+        "main_blob": "3bda73fbf2dc62d240cd9f5c5129bd5ae5187eca",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_b8l_experiment_results_20261126.md",
+        "base_blob": null,
+        "main_blob": "5b2e16f40d070a2f0b55c0aa5f3ecd215c2fe20b",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_baseline_replay_20261125.json",
+        "base_blob": null,
+        "main_blob": "9990474b3559da8e2e2f34db30970e323686a01d",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_chatgpt_recorded_responses_20261126.json",
+        "base_blob": null,
+        "main_blob": "05a3541c63f4707f23f0e54eec44919568dd6bc9",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_claim_fact_relation_final_20261125.md",
+        "base_blob": null,
+        "main_blob": "5f4ca6b9525f0b3e90a19eab491227195590c05e",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_claim_fact_relation_verification_20261125.md",
+        "base_blob": null,
+        "main_blob": "c4ecc17f7f60099d398cea3aaf7496db69e86f3d",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_claim_fidelity_replay_20261126.json",
+        "base_blob": null,
+        "main_blob": "cf5e163a3fa4941b24ca661e2ab3c996f733592c",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_completion_gate_20261125.md",
+        "base_blob": null,
+        "main_blob": "830e1b4a49f0c92a71d5ab9fd7d9904806c5a825",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_final_regression_20261125.json",
+        "base_blob": null,
+        "main_blob": "283f5c4fd69fb461ea71552df71f720fc352b9ed",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_generalization_cases_20261125.json",
+        "base_blob": null,
+        "main_blob": "62e0cb5a134c9f17751a91c8466832fe62d5a555",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_generalization_replay_20261125.json",
+        "base_blob": null,
+        "main_blob": "085f15beee4a5ebb8d80e5b580fada717cb400d9",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_generalization_reviewed_cases_20261126.json",
+        "base_blob": null,
+        "main_blob": "81f67ea0113d011a584d5a325d72b478c4f8287e",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_original_111_replay_20261125.json",
+        "base_blob": null,
+        "main_blob": "a2700060e89548ff8d7ca5b6ad8e495d0fdb1196",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_recognition_improvement_results_20261125.json",
+        "base_blob": null,
+        "main_blob": "9c54030fbdbe894fa335ce52d02c311fcc34a0fc",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_cases_20261125.json",
+        "base_blob": null,
+        "main_blob": "c9d9414b2181da30d24f5f4ed06f949f936a38e1",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_inventory_20261125/batch_1.json",
+        "base_blob": null,
+        "main_blob": "e4bd443ff4950aac639628c5b15760f482119cde",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_inventory_20261125/batch_2.json",
+        "base_blob": null,
+        "main_blob": "3ffa1cd6cde7eedb9913b35feac11b00b49f23da",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_inventory_20261125/batch_3.json",
+        "base_blob": null,
+        "main_blob": "9856b4a67220c60afa7ba1fd583426631883b894",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_inventory_20261125/batch_4.json",
+        "base_blob": null,
+        "main_blob": "f941370640c159ea0547191bd9f0480b45d11a1b",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_inventory_20261125/batch_5.json",
+        "base_blob": null,
+        "main_blob": "9cffe91775bf9ead261387a557ccb076f049c2e5",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_inventory_20261125/batch_6.json",
+        "base_blob": null,
+        "main_blob": "25146bb6ac1d6fe45806f27a6e9fbd6759903a87",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_mismatch_analysis_20261125.json",
+        "base_blob": null,
+        "main_blob": "3086e4a3be09aab62b7b7cb8979b8732c74f15cc",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_regression_results_20261125.json",
+        "base_blob": null,
+        "main_blob": "acc8938fbea08b1fc5d690eb434baa4bcb17e6ca",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_relation_results_20261125.json",
+        "base_blob": null,
+        "main_blob": "75ad4034098795f9dc486f984bdc018a4a601092",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_remaining_mismatch_analysis_20261125.json",
+        "base_blob": null,
+        "main_blob": "0133234109e13d37defcc6e7c84b48fa5c3fd98c",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_revised_111_replay_20261125.json",
+        "base_blob": null,
+        "main_blob": "02e4ff3e85c01274d0227958bf482c7f001ca497",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_revised_relation_cases_20261125.json",
+        "base_blob": null,
+        "main_blob": "e34d068be4c54b58d64790b0fc167faca7f67f7b",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_technical_case_dispositions_20261125.json",
+        "base_blob": null,
+        "main_blob": "c8d53827db977ef8d63b3b24f1b1142bf7038ec1",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/p2b_technical_review_20261125.md",
+        "base_blob": null,
+        "main_blob": "6758d14021a18ea2ce6944ded490e02c06c3c49d",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/run_p2b_b7_diagnostic_20261126.py",
+        "base_blob": null,
+        "main_blob": "13cb4827a438ccfce110c588282c0b4adf914f02",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/run_p2b_b8_experiment_20261126.py",
+        "base_blob": null,
+        "main_blob": "79a7ababf6413b3c5e41ec646c2942598ac8e08d",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/run_p2b_chatgpt_recorded_replay_20261126.py",
+        "base_blob": null,
+        "main_blob": "3bbb28a135297abe44c1daceb7d3a0d42be13a25",
+        "branch_blob": null
+      },
+      {
+        "path": "reports/run_p2b_relation_diagnostic_20261125.py",
+        "base_blob": null,
+        "main_blob": "459e068db1848b4d41926910f7c9d666119ab4d5",
+        "branch_blob": null
+      },
+      {
+        "path": "rubrics/generated/fact_anchors.generated.json",
+        "base_blob": "06108f815b5a802573e493504656b77f1de8bc49",
+        "main_blob": "d36eaf79cbe654a94b39a8f4464022d12dfa045d",
+        "branch_blob": "06108f815b5a802573e493504656b77f1de8bc49"
+      },
+      {
+        "path": "rubrics/generated/logic_check_profiles.generated.json",
+        "base_blob": "c7cf038c347a638f8504b512c1d750d395e82551",
+        "main_blob": "34480b71cb02e7e163fd005550c8c0e131f0ab1b",
+        "branch_blob": "c7cf038c347a638f8504b512c1d750d395e82551"
+      },
+      {
+        "path": "rubrics/generated/logic_checks.generated.json",
+        "base_blob": "ea41c9ca9babbc99202370336c0050c1a28b8704",
+        "main_blob": "b66294da88a6df8c8816b8faad8e2a6dbb0c56c9",
+        "branch_blob": "ea41c9ca9babbc99202370336c0050c1a28b8704"
+      },
+      {
+        "path": "rubrics/generated/model_answers.generated.json",
+        "base_blob": "4017394c094e7f7305062fcf472c6d4d14abfaee",
+        "main_blob": "cce9842fa733772bbbb5ebe9badb43c581c2246a",
+        "branch_blob": "4017394c094e7f7305062fcf472c6d4d14abfaee"
+      },
+      {
+        "path": "rubrics/generated/topic_importance.generated.json",
+        "base_blob": "ca25169844420eb9fcd9fa8606e1379310606df3",
+        "main_blob": "ad80b585490dd8a7aaf935836575852a40a0137b",
+        "branch_blob": "ca25169844420eb9fcd9fa8606e1379310606df3"
+      },
+      {
+        "path": "rubrics/generated/topic_pack_manifest.generated.json",
+        "base_blob": "6dca00aed8d50c083629895bfc028e3ffb9d58ff",
+        "main_blob": "bf57d4f4b55b4f0205142a1e700ca350732dab39",
+        "branch_blob": "6dca00aed8d50c083629895bfc028e3ffb9d58ff"
+      },
+      {
+        "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/model_answer.json",
+        "base_blob": "e03015b0c060f2891bf534cff4045e334841fb02",
+        "main_blob": "2939eccb30b02ffec2a79a0cf3b2b55f701d1216",
+        "branch_blob": "e03015b0c060f2891bf534cff4045e334841fb02"
+      },
+      {
+        "path": "scripts/audit_relation_recognition.py",
+        "base_blob": "ecf4f8e6f9364fc293330f7e04d2115271b67258",
+        "main_blob": "130bdecf6a1e8adfc4d9392d1c7ca2e16c470814",
+        "branch_blob": "ecf4f8e6f9364fc293330f7e04d2115271b67258"
+      },
+      {
+        "path": "tests/test_audit_relation_recognition.py",
+        "base_blob": "1f48247d82f54bc749569805e1d8a7cc1d66439e",
+        "main_blob": "426352184f89bb21bd61d1e8554d26b0c68af732",
+        "branch_blob": "1f48247d82f54bc749569805e1d8a7cc1d66439e"
+      },
+      {
+        "path": "tests/test_canonical_claim_extractor.py",
+        "base_blob": "aa03019129cdcf71d3a9f604b9b2d763b46e2510",
+        "main_blob": "f556348cc633360b18cb1f59855dbffd4683b00a",
+        "branch_blob": "aa03019129cdcf71d3a9f604b9b2d763b46e2510"
+      },
+      {
+        "path": "tests/test_dead_time_question_routing.py",
+        "base_blob": null,
+        "main_blob": "9865eed57562db88ece52feedc35a2288dea47f6",
+        "branch_blob": null
+      },
+      {
+        "path": "tests/test_deterministic_requirement_evaluator.py",
+        "base_blob": "6b009d2a06d320d53a5e0fe1d60086119c4ad86d",
+        "main_blob": "3b9b2e55b728cc62f4bc30e38f44ab3042c35d84",
+        "branch_blob": "6b009d2a06d320d53a5e0fe1d60086119c4ad86d"
+      },
+      {
+        "path": "tests/test_final_formatter_feedback_boundary.py",
+        "base_blob": "ea800b99255a5520d218e77d9789d1874b49923d",
+        "main_blob": "5688f0a0ca7efccb3430830f646c9c2e8f3b6984",
+        "branch_blob": "ea800b99255a5520d218e77d9789d1874b49923d"
+      },
+      {
+        "path": "tests/test_grade_submission_normalizer.py",
+        "base_blob": "0d4ebca415626832a096ec91f5ce25d3c81df718",
+        "main_blob": "1f8c990797deefb79ca7d94e4f8a1f96208393a3",
+        "branch_blob": "0d4ebca415626832a096ec91f5ce25d3c81df718"
+      },
+      {
+        "path": "tests/test_p2b_b8_llm_claim_extractor.py",
+        "base_blob": null,
+        "main_blob": "1372af97073d5f570564a048c9217f3c84e81e9d",
+        "branch_blob": null
+      },
+      {
+        "path": "tests/test_process_dead_time_owner_contract.py",
+        "base_blob": null,
+        "main_blob": "c6cb135caa6b1a0a317fadce84ff0583019d6cca",
+        "branch_blob": null
+      },
+      {
+        "path": "tests/test_topic_routing_abstention.py",
+        "base_blob": null,
+        "main_blob": "84ea0215ab12199e1f374c5052937d0f5e9493d2",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/.aider.model.settings.yml",
+        "base_blob": null,
+        "main_blob": "11833b8418aa5611ed591db72d33403bb706a10a",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/.gitignore",
+        "base_blob": null,
+        "main_blob": "4a800da27a461fa1c0df00e17b2b4df9821c5349",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/AUTO_CYCLE.md",
+        "base_blob": null,
+        "main_blob": "2cb6b4b3fca3a3b7022857d7f0c3f8f036639876",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/DESIGN.md",
+        "base_blob": null,
+        "main_blob": "342e5a0cbafdd1e02f560a20f3d8817d9fa8c93a",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/HANDOFF.md",
+        "base_blob": null,
+        "main_blob": "0e232914f3c25c1823e2b89b13ff0cd662707713",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/README.md",
+        "base_blob": null,
+        "main_blob": "7383d815f9aa8326acd07d5659897c9002505bb6",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/VALIDATION.md",
+        "base_blob": null,
+        "main_blob": "07c07c3662c4e01384e6bf918cca798af72a54b6",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/WORK_LOG.md",
+        "base_blob": null,
+        "main_blob": "e7386afea405dd36f0b4dc8e91952b1294cd6bbb",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/ai_backends.py",
+        "base_blob": null,
+        "main_blob": "65327053f49dbdb0530c7fb02c3deb62ac0277d6",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/apply_receipt.py",
+        "base_blob": null,
+        "main_blob": "879ca50fbf20cfe0374af8f6c462083390f2cadf",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/auto_cycle.py",
+        "base_blob": null,
+        "main_blob": "a19759b74c9583c699ab5b60a4a845c56de6cdf3",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/compiler.py",
+        "base_blob": null,
+        "main_blob": "4db8b13685ce15614658759f7c6ff954a9658625",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/develop.py",
+        "base_blob": null,
+        "main_blob": "06249e0153ba13e5ef7f21f28dbd490c81eaa2a3",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/develop.sh",
+        "base_blob": null,
+        "main_blob": "480ad2c281b7d8417055952526ed023481077a3b",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/docker-compose.yml",
+        "base_blob": null,
+        "main_blob": "5cf77de31b3e7f851f9c63bd4d7588a43729a7f3",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/edit_contract.py",
+        "base_blob": null,
+        "main_blob": "7b551b5e953d5474b5ecdb04b52e7f06eb8fe0f5",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/executor.py",
+        "base_blob": null,
+        "main_blob": "5735ebf2c43841bb5fdc3da853c1fad62c454d24",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/gemini_backend.py",
+        "base_blob": null,
+        "main_blob": "be2b4ec7343cc5442b95ca08ea5470188221c313",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/inkling_proxy.py",
+        "base_blob": null,
+        "main_blob": "edd306c5b6ad397112c93ce081d837e5194d080f",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/ollama_backend.py",
+        "base_blob": null,
+        "main_blob": "3d60d256b97e2810172724894891fb1fcc2420be",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/plan_schema.py",
+        "base_blob": null,
+        "main_blob": "695d92027e4a515e1a5097d4ffa1951731a30768",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/planner.py",
+        "base_blob": null,
+        "main_blob": "0d89e610bb7eca9dd9c86573ed0fa477d1ca5f42",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/publish_task.py",
+        "base_blob": null,
+        "main_blob": "775244742d348d7a22f16dfd272f6f2cd26fac9f",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/run_context.py",
+        "base_blob": null,
+        "main_blob": "d78eb81840d1a596cc92d296c4d26536008ae44a",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/start-auto-cycle.sh",
+        "base_blob": null,
+        "main_blob": "2cb86f1d3ec67ea113f730ad417fcb442c3488af",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/test_ai_backends.py",
+        "base_blob": null,
+        "main_blob": "b6a4aae70dabf609761a4d71579fa524e0e422c4",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/test_auto_cycle.py",
+        "base_blob": null,
+        "main_blob": "046273c1d37c23d9f105e52071ab2dc99ce073f7",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/test_publish_task.py",
+        "base_blob": null,
+        "main_blob": "d257ded89c2f96d78b3c0986234f6a98c31a8c2d",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/test_workflow.sh",
+        "base_blob": null,
+        "main_blob": "b134b25245f51f58fbe61189bdc5f04b8464f17d",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/validate_answer.sh",
+        "base_blob": null,
+        "main_blob": "9f0a7d5dd2f8b225950d8ac47abd46e95bb41ab3",
+        "branch_blob": null
+      },
+      {
+        "path": "tools/aider_inkling/validator.py",
+        "base_blob": null,
+        "main_blob": "e8f9d239f34a72d949548a42dd81c914fbe85f9f",
+        "branch_blob": null
+      }
+    ],
+    "divergent_overlap": [],
+    "branch_only_nonreport_paths": [
+      {
+        "path": "docs/ontology_refinement_plan_20261129.md",
+        "base_blob": null,
+        "main_blob": null,
+        "branch_blob": "2568fc570364b33432c3d759bd8f4c52db670899"
+      },
+      {
+        "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+        "base_blob": "d65f2233c477c0b7cc97f7e17560079ec5d0710b",
+        "main_blob": "d65f2233c477c0b7cc97f7e17560079ec5d0710b",
+        "branch_blob": "21cd1947b79a848297500a25bf3ff7a8f7e41c1f"
+      },
+      {
+        "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/logic_check.json",
+        "base_blob": "aba177d5e9c75b335cd98b2fcf1993d30fed833b",
+        "main_blob": "aba177d5e9c75b335cd98b2fcf1993d30fed833b",
+        "branch_blob": "44d1f65ddf300e981066e2257acd85cf978c9043"
+      },
+      {
+        "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
+        "base_blob": "64f1b54adcfd3a4aba437471b909c8da676a6a37",
+        "main_blob": "64f1b54adcfd3a4aba437471b909c8da676a6a37",
+        "branch_blob": "900d8a637d19722fa1a4a4848722eae4cc05c731"
+      },
+      {
+        "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/logic_check.json",
+        "base_blob": "3dd3a7f455274239115a4c40f66f5d2e87e0f9af",
+        "main_blob": "3dd3a7f455274239115a4c40f66f5d2e87e0f9af",
+        "branch_blob": "1ae2db8738b99b3005cdb478bcb6fea92e7d3139"
+      },
+      {
+        "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+        "base_blob": "2cc927c77fec2c570e8de895bc6e2f9e68e89e91",
+        "main_blob": "2cc927c77fec2c570e8de895bc6e2f9e68e89e91",
+        "branch_blob": "0b700d5ddb1bfa33d3a66b4a545d73d7bc649a6a"
+      },
+      {
+        "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/logic_check.json",
+        "base_blob": "b7c9bc88a860a23ed46c612fb257404226bf8a73",
+        "main_blob": "b7c9bc88a860a23ed46c612fb257404226bf8a73",
+        "branch_blob": "9f20b22df9f2d51f311aa7c90760ca2890ad40cb"
+      },
+      {
+        "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+        "base_blob": "1e6268832fa88ad89cc912fa0938731aff747123",
+        "main_blob": "1e6268832fa88ad89cc912fa0938731aff747123",
+        "branch_blob": "8f7b78d2a90c9af854e8f8ca8e7389be7f5f110f"
+      },
+      {
+        "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/logic_check.json",
+        "base_blob": "e4de2f3df4c2caac25dfc3c4f59123735cd1275b",
+        "main_blob": "e4de2f3df4c2caac25dfc3c4f59123735cd1275b",
+        "branch_blob": "0ac8d87cbc0dbd4ba0fa76294c234fa5af022c0f"
+      },
+      {
+        "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+        "base_blob": "a1250371ca00a731daf6ae578a73ffb0471dec0e",
+        "main_blob": "a1250371ca00a731daf6ae578a73ffb0471dec0e",
+        "branch_blob": "8dda04a458f83430c253f93f33fc8754837fdfa9"
+      },
+      {
+        "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/logic_check.json",
+        "base_blob": "5fb86872277c1dec1dc0b0427098d4c4faeea75d",
+        "main_blob": "5fb86872277c1dec1dc0b0427098d4c4faeea75d",
+        "branch_blob": "5aeb000fd3131c9b5d7b27ab7a3c5b9fa51ff9ff"
+      },
+      {
+        "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+        "base_blob": "f45ac8eb7f0ddf263a1386582e962e7496c2179c",
+        "main_blob": "f45ac8eb7f0ddf263a1386582e962e7496c2179c",
+        "branch_blob": "54a720c162b9156e38b058d35484a483f4c49f86"
+      },
+      {
+        "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/logic_check.json",
+        "base_blob": "626c6ba52fd3d9c2f7025c52bd7727188976d5e4",
+        "main_blob": "626c6ba52fd3d9c2f7025c52bd7727188976d5e4",
+        "branch_blob": "f3822e3f45f602bdd9e2a50fbaa8d6e088e34c0f"
+      },
+      {
+        "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+        "base_blob": "37fa80908a33316394a055ff18bd293ae612aebc",
+        "main_blob": "37fa80908a33316394a055ff18bd293ae612aebc",
+        "branch_blob": "920ad1e80433b8de72b3730f22a79d2ee3f967b3"
+      },
+      {
+        "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/logic_check.json",
+        "base_blob": "08c9b4f53b3b0e5704856c14148eed57ef597718",
+        "main_blob": "08c9b4f53b3b0e5704856c14148eed57ef597718",
+        "branch_blob": "66e523055b9991ba25b250aadd035993e710ef7b"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+        "base_blob": "315afc6229ea8f380821f835de6df1e3b2974bc2",
+        "main_blob": "315afc6229ea8f380821f835de6df1e3b2974bc2",
+        "branch_blob": "08ed41abcd710350767d34edcb75292753eeb139"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/logic_check.json",
+        "base_blob": "e5cbef807f2e6fcc6d0a53e871e48a8b248f5a54",
+        "main_blob": "e5cbef807f2e6fcc6d0a53e871e48a8b248f5a54",
+        "branch_blob": "2e162e90ffc76460a9c0723a1b028126c29affe9"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+        "base_blob": "c324e11f6f484a285ce50b8812e05d2634dcc1c4",
+        "main_blob": "c324e11f6f484a285ce50b8812e05d2634dcc1c4",
+        "branch_blob": "1a2607dfd32f72ca16a8a21fc249121019c48ecb"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/logic_check.json",
+        "base_blob": "4bd984dce6d70b633cec64500e9f90540bf52a4b",
+        "main_blob": "4bd984dce6d70b633cec64500e9f90540bf52a4b",
+        "branch_blob": "393dd2216feca17e34e545c09f5b1da1687a05d0"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+        "base_blob": "6d24ea91784aec84b2668d76eca7fa2cbb8362d5",
+        "main_blob": "6d24ea91784aec84b2668d76eca7fa2cbb8362d5",
+        "branch_blob": "37a48b661f4031704c676103a051cba6e4dc0297"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/logic_check.json",
+        "base_blob": "d2837488789bb7fc464b119e885ae75055861ec1",
+        "main_blob": "d2837488789bb7fc464b119e885ae75055861ec1",
+        "branch_blob": "02a98dfa843f8ac374a46c3943303182fffc07d0"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+        "base_blob": "b1dfa6b9074e3fd7e77f3a9a96b765c844478dbb",
+        "main_blob": "b1dfa6b9074e3fd7e77f3a9a96b765c844478dbb",
+        "branch_blob": "702442ac371c7c0898f30a654027b47b666014bd"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/logic_check.json",
+        "base_blob": "400fcc6be11518322ea6326ca7015f84f1521866",
+        "main_blob": "400fcc6be11518322ea6326ca7015f84f1521866",
+        "branch_blob": "478e3fad089b3180393e328dba57000780b51334"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+        "base_blob": "97c4a6369857af41e71d180799a669107e05a66e",
+        "main_blob": "97c4a6369857af41e71d180799a669107e05a66e",
+        "branch_blob": "38bf0b58cf59bcfbe0453a2ab89d99e803567c77"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+        "base_blob": "e29cd04fd04209e58820f4dba229048f0b8def55",
+        "main_blob": "e29cd04fd04209e58820f4dba229048f0b8def55",
+        "branch_blob": "8d7162bfce0425b0ecac3d5e4642910a73eef3a9"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+        "base_blob": "7631c902b28d0f36e31084dc6f623ca6cd129c0e",
+        "main_blob": "7631c902b28d0f36e31084dc6f623ca6cd129c0e",
+        "branch_blob": "cc9f96ca7b51d914551ec3a5eb753db4c85c42cf"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json",
+        "base_blob": "0c87f5297669bd5bef23fd827f49c0a42506a5f7",
+        "main_blob": "0c87f5297669bd5bef23fd827f49c0a42506a5f7",
+        "branch_blob": "5d7ff61090367c4e3899197c4a78de5064ef2233"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+        "base_blob": "2f6433663681b594786653d8ca362bc3f25dca40",
+        "main_blob": "2f6433663681b594786653d8ca362bc3f25dca40",
+        "branch_blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/logic_check.json",
+        "base_blob": "046a5e0768f3dc94d2ec5464f903210bfc7e4ec4",
+        "main_blob": "046a5e0768f3dc94d2ec5464f903210bfc7e4ec4",
+        "branch_blob": "073b68d0141502fd15f0a65644a3b043d6a061b7"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+        "base_blob": "c80eab04e3b9bb6c6c2d0a9bb20bc1c2bc5a569e",
+        "main_blob": "c80eab04e3b9bb6c6c2d0a9bb20bc1c2bc5a569e",
+        "branch_blob": "3998205a86a02fc4215b8689ad1a061b69116a05"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/logic_check.json",
+        "base_blob": "ee5544385909a086bfad2c7c38b58756f81bbc90",
+        "main_blob": "ee5544385909a086bfad2c7c38b58756f81bbc90",
+        "branch_blob": "62eec5c3f0256e2e4df852ca2411aa6baf307d19"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+        "base_blob": "7cb6d7680b3c6b7ee8a08c4cd2550f0397535c0e",
+        "main_blob": "7cb6d7680b3c6b7ee8a08c4cd2550f0397535c0e",
+        "branch_blob": "e5fac72083d8b739c107325ca64a744350e732d8"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+        "base_blob": "51b7f7644cb1c29b223d7dacfc51eb774149065d",
+        "main_blob": "51b7f7644cb1c29b223d7dacfc51eb774149065d",
+        "branch_blob": "e87b1b61f670586ec6f53fe73ca9940588d60986"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+        "base_blob": "9fd27ca81d30bf0e90137e638aac237203d051c9",
+        "main_blob": "9fd27ca81d30bf0e90137e638aac237203d051c9",
+        "branch_blob": "955040c0fbe45b63930d79d8ad72409faa3fa5c9"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/logic_check.json",
+        "base_blob": "1f2cdc9aeed6f7a7f10335160f1c9933cbe203c4",
+        "main_blob": "1f2cdc9aeed6f7a7f10335160f1c9933cbe203c4",
+        "branch_blob": "b19661dd03a72e822ca8c5316475b4c681c81574"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+        "base_blob": "0bbe7b7bf6c9bcdad79ac5673c1b8c7f9ecb9952",
+        "main_blob": "0bbe7b7bf6c9bcdad79ac5673c1b8c7f9ecb9952",
+        "branch_blob": "681ff62d5445ba78319b173c8e490e96ba73598a"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json",
+        "base_blob": "eb6e5325b1b4f5e6989a80ac7d0b0cc5d8d6b573",
+        "main_blob": "eb6e5325b1b4f5e6989a80ac7d0b0cc5d8d6b573",
+        "branch_blob": "f59708f4a270143a4ebf6176f312ffe5061f1629"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+        "base_blob": "cd51c2830d5adecb1eed8da029ae40bb5a9b82a2",
+        "main_blob": "cd51c2830d5adecb1eed8da029ae40bb5a9b82a2",
+        "branch_blob": "8dc48030442da15cadc8970fdb0b6e87087edd6e"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/logic_check.json",
+        "base_blob": "feb0eb0efd69495db280f019def0f2d4641f0ab3",
+        "main_blob": "feb0eb0efd69495db280f019def0f2d4641f0ab3",
+        "branch_blob": "70191179145a30b8fef0cb043ff95fcad6c1d2a4"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+        "base_blob": "552f2fe544c01ea1bb129c8dcd53cfd190086906",
+        "main_blob": "552f2fe544c01ea1bb129c8dcd53cfd190086906",
+        "branch_blob": "28716270152d4ddcc419b3a470c27d7eb37cd43a"
+      },
+      {
+        "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/logic_check.json",
+        "base_blob": "05f57f9d8aa570c7711c59bea81e315ae11434da",
+        "main_blob": "05f57f9d8aa570c7711c59bea81e315ae11434da",
+        "branch_blob": "61b09453e6bc0beb6f303411126c0ae96640b877"
+      },
+      {
+        "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+        "base_blob": "631ffa43f5a1906ad2777819b9eaf93446a4f005",
+        "main_blob": "631ffa43f5a1906ad2777819b9eaf93446a4f005",
+        "branch_blob": "2a5d19d398478d42496292262e84cbbccebdd47b"
+      },
+      {
+        "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+        "base_blob": "f41a35096accf1227fd184445918e219daa4b2ad",
+        "main_blob": "f41a35096accf1227fd184445918e219daa4b2ad",
+        "branch_blob": "007aef1982e7cf8c80c2cc9fc057a4530c377b8d"
+      },
+      {
+        "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+        "base_blob": "cebd4880095f640e90d76d49cf04ef2cdd2ae2e3",
+        "main_blob": "cebd4880095f640e90d76d49cf04ef2cdd2ae2e3",
+        "branch_blob": "1d0fac111ca3d7188b9a30a8cf85256b350daae4"
+      },
+      {
+        "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+        "base_blob": "44a1141bc6268715f83ddd4862122863cecaed30",
+        "main_blob": "44a1141bc6268715f83ddd4862122863cecaed30",
+        "branch_blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636"
+      },
+      {
+        "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/logic_check.json",
+        "base_blob": "6dc2addefb2063d0e62a6ebee08180e70d4747fd",
+        "main_blob": "6dc2addefb2063d0e62a6ebee08180e70d4747fd",
+        "branch_blob": "6293d929b9cb5a1806ff07fbd9379b9bff63f891"
+      },
+      {
+        "path": "rubrics/topic_packs/final_control_element_sil_sis_esd_valve_partial_stroke_test/fact_anchor.json",
+        "base_blob": "a02beebd919e14d8427b290f4ff268a60aab917b",
+        "main_blob": "a02beebd919e14d8427b290f4ff268a60aab917b",
+        "branch_blob": "e0c790ae3c93fded88dd0ef7150235b1069e8db4"
+      },
+      {
+        "path": "rubrics/topic_packs/final_control_element_sil_sis_esd_valve_partial_stroke_test/logic_check.json",
+        "base_blob": "be8e1812b30847f263c522dd4f42c979c246e70d",
+        "main_blob": "be8e1812b30847f263c522dd4f42c979c246e70d",
+        "branch_blob": "9323c0e3c064fc8d19c3e548c306fe72ef3e17b8"
+      },
+      {
+        "path": "rubrics/topic_packs/hazardous_environment_control_measures_rail_power_building_fail_safe_functional_hazards/fact_anchor.json",
+        "base_blob": "32db879b73dac5e96b483e736f4c648ef5f0caf0",
+        "main_blob": "32db879b73dac5e96b483e736f4c648ef5f0caf0",
+        "branch_blob": "3610ef434f71e32044faaa821d490cc94a383f6e"
+      },
+      {
+        "path": "rubrics/topic_packs/hazardous_environment_control_measures_rail_power_building_fail_safe_functional_hazards/logic_check.json",
+        "base_blob": "af902bb7f725f29712acee287d47355773964f20",
+        "main_blob": "af902bb7f725f29712acee287d47355773964f20",
+        "branch_blob": "b4780863b7934a915dd6f02e3b39e476484ac6c0"
+      },
+      {
+        "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+        "base_blob": "cdfb68f1d814520790afe2213ddc2167892bd502",
+        "main_blob": "cdfb68f1d814520790afe2213ddc2167892bd502",
+        "branch_blob": "4d63f904c1676af128b4665aa406ec574cefe8e7"
+      },
+      {
+        "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/logic_check.json",
+        "base_blob": "8e94391cf1b3ecc313edf3df8f51346966952a44",
+        "main_blob": "8e94391cf1b3ecc313edf3df8f51346966952a44",
+        "branch_blob": "ca3f9b1556ea75065d18b54e8ef632c8d287abe6"
+      },
+      {
+        "path": "rubrics/topic_packs/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture/fact_anchor.json",
+        "base_blob": "b5e3edd2504524da06e0b1cdbf858af9bb2b7321",
+        "main_blob": "b5e3edd2504524da06e0b1cdbf858af9bb2b7321",
+        "branch_blob": "749f7b1198627e4d9a025de741dd1bec437c3983"
+      },
+      {
+        "path": "rubrics/topic_packs/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture/logic_check.json",
+        "base_blob": "e8baee46828db8be2637b73ee527beb3f593feba",
+        "main_blob": "e8baee46828db8be2637b73ee527beb3f593feba",
+        "branch_blob": "a59b4f1081ce168c5145f81a9b9560b702c89e94"
+      },
+      {
+        "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
+        "base_blob": "16e7e2b5bc3d11fb386cd4c52eeb6f28d156297f",
+        "main_blob": "16e7e2b5bc3d11fb386cd4c52eeb6f28d156297f",
+        "branch_blob": "784214c27b8983ffbf1f693d5c3e26be35eb4ca4"
+      },
+      {
+        "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/logic_check.json",
+        "base_blob": "9aa12fa114b351f3c337adad29ebf58115a67575",
+        "main_blob": "9aa12fa114b351f3c337adad29ebf58115a67575",
+        "branch_blob": "d57e46de489ef3c3e31327f83b350001e2ee13a4"
+      },
+      {
+        "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/model_answer.json",
+        "base_blob": "d0b243060243f4cc739d74b3a10798f8a74580d5",
+        "main_blob": "d0b243060243f4cc739d74b3a10798f8a74580d5",
+        "branch_blob": "acb0315d86205d4ee4ed9f15d35c4b1550cf0059"
+      },
+      {
+        "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+        "base_blob": "c64dabb23cdc998b7ad210bcb37ebf44e67f2318",
+        "main_blob": "c64dabb23cdc998b7ad210bcb37ebf44e67f2318",
+        "branch_blob": "037a1acab5872915fc119dc4e7c4964e3441fc88"
+      },
+      {
+        "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/logic_check.json",
+        "base_blob": "bc4a1a83ff7c15148db82a5f2bcddfa9b0187be2",
+        "main_blob": "bc4a1a83ff7c15148db82a5f2bcddfa9b0187be2",
+        "branch_blob": "3e15b397a800c02b3cc8da58a2be5f879fc2df03"
+      },
+      {
+        "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+        "base_blob": "3582e294a75d0501e56f121d69f6afec76fc6ca8",
+        "main_blob": "3582e294a75d0501e56f121d69f6afec76fc6ca8",
+        "branch_blob": "76cce2e3b91b7b35ceb5b0f9b35fbabd8eab905f"
+      },
+      {
+        "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/logic_check.json",
+        "base_blob": "e373c6062821fd83c312abde7335abd10d9e12b4",
+        "main_blob": "e373c6062821fd83c312abde7335abd10d9e12b4",
+        "branch_blob": "fe4244327f9131aa1e8847f4f4cdbdef818c5a11"
+      },
+      {
+        "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+        "base_blob": "5111481a99741a65584def04bcb12d224ce17193",
+        "main_blob": "5111481a99741a65584def04bcb12d224ce17193",
+        "branch_blob": "05a54b2c81849b381dc0ef232916313567dd7985"
+      },
+      {
+        "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+        "base_blob": "e7efb494b962a7d2c599b3ef57dd93e590a57eaa",
+        "main_blob": "e7efb494b962a7d2c599b3ef57dd93e590a57eaa",
+        "branch_blob": "5db750da5c7aebab248ebb74dd396169a3cc18f3"
+      },
+      {
+        "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+        "base_blob": "7a505d16b446142b2c223b7ee5240246a9b95012",
+        "main_blob": "7a505d16b446142b2c223b7ee5240246a9b95012",
+        "branch_blob": "b05d492d484c004ae59f4ca86838906bba820ba3"
+      },
+      {
+        "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+        "base_blob": "f96375a626eeed02753b6829655fed0f3d3a941e",
+        "main_blob": "f96375a626eeed02753b6829655fed0f3d3a941e",
+        "branch_blob": "b8462b3666bbd5e6fe1bf4bf3ad523b0836d76f4"
+      },
+      {
+        "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+        "base_blob": "2637bbe2c99a7af41a52c149e06db66835cc0129",
+        "main_blob": "2637bbe2c99a7af41a52c149e06db66835cc0129",
+        "branch_blob": "85ac543c258132cf5591fbe1b9dd6840ca9058fd"
+      },
+      {
+        "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/logic_check.json",
+        "base_blob": "99447014c5d2f9d3bca7d6112a2c239840de9f1b",
+        "main_blob": "99447014c5d2f9d3bca7d6112a2c239840de9f1b",
+        "branch_blob": "f0d063f4ddb7ec43d27cf2d8bc8a556365f1c8eb"
+      },
+      {
+        "path": "rubrics/topic_packs/industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection/fact_anchor.json",
+        "base_blob": "fa368234ac651e7ba3bd7de9609f7de3e7eb8d9e",
+        "main_blob": "fa368234ac651e7ba3bd7de9609f7de3e7eb8d9e",
+        "branch_blob": "34c26d49f44228ca2b1517a6c77a9f85b388428b"
+      },
+      {
+        "path": "rubrics/topic_packs/industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection/logic_check.json",
+        "base_blob": "43078a3885ceaba9b643400964d3cdcfe90b5e6b",
+        "main_blob": "43078a3885ceaba9b643400964d3cdcfe90b5e6b",
+        "branch_blob": "e590ff334bfed7de5d1c6437ce1c057e9d2235be"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/fact_anchor.json",
+        "base_blob": "4db6335cfcaa6b15b5b8ec2d4a6c6acd45884aa5",
+        "main_blob": "4db6335cfcaa6b15b5b8ec2d4a6c6acd45884aa5",
+        "branch_blob": "fc3cd52188a7c7f3bfefc96fc7e4704c9abb400a"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_control_software_lifecycle_v_model_traceability_verification_validation/logic_check.json",
+        "base_blob": "8d0f37e2519523ca6d32f6ac6d38f828281cec9c",
+        "main_blob": "8d0f37e2519523ca6d32f6ac6d38f828281cec9c",
+        "branch_blob": "202e997a03e6fb97f887a6cfd770aac4fad2c950"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+        "base_blob": "42d0f3ee4b0e4add3501da1bee158a38d8a86f74",
+        "main_blob": "42d0f3ee4b0e4add3501da1bee158a38d8a86f74",
+        "branch_blob": "209a0ee6b95ea58830690a2eb2c20fd4c5aa342c"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+        "base_blob": "54db5320b70cc9f749341566b974eca55b238184",
+        "main_blob": "54db5320b70cc9f749341566b974eca55b238184",
+        "branch_blob": "6ce3fec1f8f618e6d9478548a7e3cb865135a44f"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+        "base_blob": "a57e614f5d114d0c91b66065b669bfdd21726ce3",
+        "main_blob": "a57e614f5d114d0c91b66065b669bfdd21726ce3",
+        "branch_blob": "d0ca6ca80200a06a138d3f9688fd742677d501e5"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/logic_check.json",
+        "base_blob": "7d669b0f54c140a7aa6b5640094d37b7d83e2c05",
+        "main_blob": "7d669b0f54c140a7aa6b5640094d37b7d83e2c05",
+        "branch_blob": "1924da7d90dd665fe4f45b3898da614999f7f543"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+        "base_blob": "3abc1af601733975ea9d4aa3a912a2e4d6ecd5f3",
+        "main_blob": "3abc1af601733975ea9d4aa3a912a2e4d6ecd5f3",
+        "branch_blob": "acc3b08ff5d4f88659d04f805f00630589aae1c8"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/logic_check.json",
+        "base_blob": "e1096a09cb9e998803995c92b3785df429a42e37",
+        "main_blob": "e1096a09cb9e998803995c92b3785df429a42e37",
+        "branch_blob": "e96f4a49e47c1a45aa503f483e98d784443cac31"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+        "base_blob": "b961335944cdc32ef8bfd8ffcdb15c05c9ddc4c0",
+        "main_blob": "b961335944cdc32ef8bfd8ffcdb15c05c9ddc4c0",
+        "branch_blob": "b290e9267d2faf238ec4c4163bb296406d047538"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/logic_check.json",
+        "base_blob": "341ffebe2b4f95a62d7f67a31275804c53e41130",
+        "main_blob": "341ffebe2b4f95a62d7f67a31275804c53e41130",
+        "branch_blob": "b3f02025c0008124e71560f7aeb737543cc84046"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+        "base_blob": "153aa04b0497b5c6e108fcceb0a4f28d981173ec",
+        "main_blob": "153aa04b0497b5c6e108fcceb0a4f28d981173ec",
+        "branch_blob": "2d14e25e41cf58389f0b8b961579f04ad51bc684"
+      },
+      {
+        "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/logic_check.json",
+        "base_blob": "58f9dc65a5ed837b27c425463cee7ad4a561f331",
+        "main_blob": "58f9dc65a5ed837b27c425463cee7ad4a561f331",
+        "branch_blob": "27eb9faabdec96aa769986c003b5090456c07865"
+      },
+      {
+        "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+        "base_blob": "9d398ce0e96bcff6723292a4dbb5844f27bf89df",
+        "main_blob": "9d398ce0e96bcff6723292a4dbb5844f27bf89df",
+        "branch_blob": "f5215925f253f145ba3fbb442e6e584dd7730f41"
+      },
+      {
+        "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+        "base_blob": "c64da73f3894844f81135bbd32d4a910459fa6cf",
+        "main_blob": "c64da73f3894844f81135bbd32d4a910459fa6cf",
+        "branch_blob": "e7eaf0bb4e1835f6dd64d8d25f3d267c1d99143c"
+      },
+      {
+        "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/fact_anchor.json",
+        "base_blob": "4aed9109cbf6bdcb8eb3837fdfd3f13b3a3d9f3e",
+        "main_blob": "4aed9109cbf6bdcb8eb3837fdfd3f13b3a3d9f3e",
+        "branch_blob": "7449f666e3bd21d3d947268b02424dcae953af44"
+      },
+      {
+        "path": "rubrics/topic_packs/lqr_optimal_state_feedback_riccati_weighting_design/logic_check.json",
+        "base_blob": "eef34621c1063ef026e07e289cd71ed2f767804d",
+        "main_blob": "eef34621c1063ef026e07e289cd71ed2f767804d",
+        "branch_blob": "2698f73fffa0a1e4b232f68e5f219fcb0750a99b"
+      },
+      {
+        "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+        "base_blob": "fc24ab1ba4e63673dfbece0aa11b2c60a49b98f9",
+        "main_blob": "fc24ab1ba4e63673dfbece0aa11b2c60a49b98f9",
+        "branch_blob": "22cdf0c0dce0c27fc167e39f91d2cf30dbc0dfe3"
+      },
+      {
+        "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/logic_check.json",
+        "base_blob": "ed3d4201d1b8ca52b35df6af21df1b5d88dfb374",
+        "main_blob": "ed3d4201d1b8ca52b35df6af21df1b5d88dfb374",
+        "branch_blob": "eee382f1218d7b153ba9a4c66b47665656d6be9d"
+      },
+      {
+        "path": "rubrics/topic_packs/optical_laser_photoelectric_noncontact_measurement_tof_triangulation/fact_anchor.json",
+        "base_blob": "957afcba5b0c0fddfe10345f052898f93f7a90e4",
+        "main_blob": "957afcba5b0c0fddfe10345f052898f93f7a90e4",
+        "branch_blob": "4f3025eb98474b6d7976551e4d8f365dcb4b3bef"
+      },
+      {
+        "path": "rubrics/topic_packs/optical_laser_photoelectric_noncontact_measurement_tof_triangulation/logic_check.json",
+        "base_blob": "25d20159f9714f99f8fff4845ceaff163ff9f8e5",
+        "main_blob": "25d20159f9714f99f8fff4845ceaff163ff9f8e5",
+        "branch_blob": "a6bc5e0a0d698e2f52eca932528bc3c4aa730aeb"
+      },
+      {
+        "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+        "base_blob": "b78244fe943f31aa1848b715037bb35e8d0f1780",
+        "main_blob": "b78244fe943f31aa1848b715037bb35e8d0f1780",
+        "branch_blob": "362c80bb46aa200c169805e0d69d78f7ee0df1ac"
+      },
+      {
+        "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/logic_check.json",
+        "base_blob": "92f49ae34e64b936150c25c90d701913a2f244eb",
+        "main_blob": "92f49ae34e64b936150c25c90d701913a2f244eb",
+        "branch_blob": "1202eff64d7c4df3074b778a54bb5491c4e108b1"
+      },
+      {
+        "path": "rubrics/topic_packs/pid_controller_tuning_sequence_gain_effects/fact_anchor.json",
+        "base_blob": "1fd9c4d31b4e83ed4bf22a4db7d494b6ae267417",
+        "main_blob": "1fd9c4d31b4e83ed4bf22a4db7d494b6ae267417",
+        "branch_blob": "3d34741563b8e906dea73e0b5e51ca6f66308736"
+      },
+      {
+        "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/fact_anchor.json",
+        "base_blob": "c536ee3264a9e409bd24c0ec04635dbc0b6ff545",
+        "main_blob": "c536ee3264a9e409bd24c0ec04635dbc0b6ff545",
+        "branch_blob": "b7d59c92a2d6a7cb3a13a2a528d9fe56f096a6e8"
+      },
+      {
+        "path": "rubrics/topic_packs/pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative/logic_check.json",
+        "base_blob": "e69bb58a9ee813bfa0f0c6dd4ccbf9b812d18e33",
+        "main_blob": "e69bb58a9ee813bfa0f0c6dd4ccbf9b812d18e33",
+        "branch_blob": "ba57bc7424b366b5d248ab533300c5ce94168d62"
+      },
+      {
+        "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
+        "base_blob": "7a819650af84caa10199eadaba0f085cfc945efe",
+        "main_blob": "7a819650af84caa10199eadaba0f085cfc945efe",
+        "branch_blob": "76c1086d6ac43338d72399bf48faeee5d5b1b1da"
+      },
+      {
+        "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/logic_check.json",
+        "base_blob": "d0d78d08d7443a2ab1f7eab53d8daacca4f08855",
+        "main_blob": "d0d78d08d7443a2ab1f7eab53d8daacca4f08855",
+        "branch_blob": "def173fb643afcf3de6bce9a6daac06ff64a4f98"
+      },
+      {
+        "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+        "base_blob": "8f356891f6e8ab7961af344b2b0e29280c1f4aef",
+        "main_blob": "8f356891f6e8ab7961af344b2b0e29280c1f4aef",
+        "branch_blob": "3677e939d1db8ded3fe4f561f94258ac4e22080c"
+      },
+      {
+        "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/logic_check.json",
+        "base_blob": "b10d9920f5f1417d6625efd9896854f83f200076",
+        "main_blob": "b10d9920f5f1417d6625efd9896854f83f200076",
+        "branch_blob": "b0cf2d7cf3895c011d1fd2aa7a69b4d5126aa488"
+      },
+      {
+        "path": "rubrics/topic_packs/process_control_loop_architecture_cascade_ratio_feedforward_override_split_range/fact_anchor.json",
+        "base_blob": "7e8d1f6c756887b8e16c2d504e9016a551593468",
+        "main_blob": "7e8d1f6c756887b8e16c2d504e9016a551593468",
+        "branch_blob": "567e15290f660dd4b972f0d0e12d4313e6d22fb8"
+      },
+      {
+        "path": "rubrics/topic_packs/process_control_loop_architecture_cascade_ratio_feedforward_override_split_range/logic_check.json",
+        "base_blob": "ce511681196ef17ddd0fb8b3d4e8521dac942c0e",
+        "main_blob": "ce511681196ef17ddd0fb8b3d4e8521dac942c0e",
+        "branch_blob": "4b24d21d06c39ce21635e2c242dec6f2df677bc8"
+      },
+      {
+        "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+        "base_blob": "3a8559c785773f859b2826d87568dbd6fa2fb119",
+        "main_blob": "3a8559c785773f859b2826d87568dbd6fa2fb119",
+        "branch_blob": "daf87e66f4e9ef4d8b4cf15a7905424d32693218"
+      },
+      {
+        "path": "rubrics/topic_packs/root_locus_stability_gain_design/logic_check.json",
+        "base_blob": "753e53b5da9b970bbc2160e01cb268e1c1879628",
+        "main_blob": "753e53b5da9b970bbc2160e01cb268e1c1879628",
+        "branch_blob": "fe358e0dada22ae3dc5925390fcce44b77f837a3"
+      },
+      {
+        "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
+        "base_blob": "a56703bb7a642f843e8896caceffa69077d638fe",
+        "main_blob": "a56703bb7a642f843e8896caceffa69077d638fe",
+        "branch_blob": "85def4a7b19fbbed8b769a5951ce22c584a04e4b"
+      },
+      {
+        "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/logic_check.json",
+        "base_blob": "936024a1e69c3b6bf0132250362fc9a9b3286e13",
+        "main_blob": "936024a1e69c3b6bf0132250362fc9a9b3286e13",
+        "branch_blob": "cfaf52af3b75a2437c4fc74bda8d6a0cd1fcc499"
+      },
+      {
+        "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json",
+        "base_blob": "cc2fc79e89b831fec8fa64af79146ef2116299bb",
+        "main_blob": "cc2fc79e89b831fec8fa64af79146ef2116299bb",
+        "branch_blob": "ffcb817e75faaac7178184b855bdc32054a5924d"
+      },
+      {
+        "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/logic_check.json",
+        "base_blob": "629d64b4e9297078f0f707d6199f1bd5e9b6483e",
+        "main_blob": "629d64b4e9297078f0f707d6199f1bd5e9b6483e",
+        "branch_blob": "a3bc2a05eea3d4b4282813f8799c89cdce69a931"
+      },
+      {
+        "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
+        "base_blob": "22c8412257ff62e8e3cf5de53a3509faa3ad8953",
+        "main_blob": "22c8412257ff62e8e3cf5de53a3509faa3ad8953",
+        "branch_blob": "1e20a8ec1b3e16ff5f5cd83b566353bb7bd267eb"
+      },
+      {
+        "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/logic_check.json",
+        "base_blob": "7591e0818b43bc9a6df54be96ec7b24aeb7544b2",
+        "main_blob": "7591e0818b43bc9a6df54be96ec7b24aeb7544b2",
+        "branch_blob": "91a6235c7fda42166f8809caf93fe321a67f6f7d"
+      },
+      {
+        "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
+        "base_blob": "a2d37897adc91a55ef9dfc009e47aa214139d1ad",
+        "main_blob": "a2d37897adc91a55ef9dfc009e47aa214139d1ad",
+        "branch_blob": "1df162e711251fc7ff838845f66fe672eb9fcd7e"
+      },
+      {
+        "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
+        "base_blob": "d3787f2eb1a803b51c97d7135fd31c9d79dbee22",
+        "main_blob": "d3787f2eb1a803b51c97d7135fd31c9d79dbee22",
+        "branch_blob": "864d432bac5f14b708e73d7c73d3eea7ef40d955"
+      },
+      {
+        "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+        "base_blob": "cbe5bf9866f2334938d082bb74e5cc20fddd6d59",
+        "main_blob": "cbe5bf9866f2334938d082bb74e5cc20fddd6d59",
+        "branch_blob": "a18047c858af9ce216dc6bad611d17e4fbd24913"
+      },
+      {
+        "path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/logic_check.json",
+        "base_blob": "a0262625972a10748bb10b8a76bd46ee3175abd3",
+        "main_blob": "a0262625972a10748bb10b8a76bd46ee3175abd3",
+        "branch_blob": "19025dff0a43a61add46d28ef318c2c3200f58cd"
+      },
+      {
+        "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+        "base_blob": "ea526d0336ec450e1b236893660690eaa2cb15c5",
+        "main_blob": "ea526d0336ec450e1b236893660690eaa2cb15c5",
+        "branch_blob": "eb67deedb1aaf203c80875cdd6c30a23db1d4a17"
+      },
+      {
+        "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/logic_check.json",
+        "base_blob": "33092f8c8956830d3e3c096f1330490396f82eeb",
+        "main_blob": "33092f8c8956830d3e3c096f1330490396f82eeb",
+        "branch_blob": "9fdcd365610e5a2b5fbb892b15119c9acc73ad37"
+      },
+      {
+        "path": "rubrics/topic_packs/speed_rotation_measurement_encoder_proximity_tachometer_selection_error/fact_anchor.json",
+        "base_blob": "caa53173881ed893e47a908ab4d30e60ea8bdc73",
+        "main_blob": "caa53173881ed893e47a908ab4d30e60ea8bdc73",
+        "branch_blob": "7ac44f723a538a1e538d3e80a15a11a3b9f10ba4"
+      },
+      {
+        "path": "rubrics/topic_packs/speed_rotation_measurement_encoder_proximity_tachometer_selection_error/logic_check.json",
+        "base_blob": "04bf463f36191615a42bebf0013068c84b900681",
+        "main_blob": "04bf463f36191615a42bebf0013068c84b900681",
+        "branch_blob": "1dc96d0c1ee93fd9ff99db3268bd9a8f6e32dd9b"
+      },
+      {
+        "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/fact_anchor.json",
+        "base_blob": "5eaf74af8bda7a245d0e8d327e44a4e7ad40263b",
+        "main_blob": "5eaf74af8bda7a245d0e8d327e44a4e7ad40263b",
+        "branch_blob": "afbdb4dfb93b870e20d5860cc585680e3f5ec365"
+      },
+      {
+        "path": "rubrics/topic_packs/state_feedback_reference_tracking_prefilter_integral_action/logic_check.json",
+        "base_blob": "0de8414a1b0066dd72629740df7657cc5d60003a",
+        "main_blob": "0de8414a1b0066dd72629740df7657cc5d60003a",
+        "branch_blob": "2d5c7629d317ccdefe947bce73596b1ca379238f"
+      },
+      {
+        "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/fact_anchor.json",
+        "base_blob": "1fb00509610d9de7cdef28831090087d59da1ceb",
+        "main_blob": "1fb00509610d9de7cdef28831090087d59da1ceb",
+        "branch_blob": "0f7333034859834343bfee21167a8f16cb8e2443"
+      },
+      {
+        "path": "rubrics/topic_packs/state_space_controllability_observability_pole_placement/logic_check.json",
+        "base_blob": "bac4b8c03f1d26e066ae057838a4ed12fb04e86a",
+        "main_blob": "bac4b8c03f1d26e066ae057838a4ed12fb04e86a",
+        "branch_blob": "1c28131cd4deb4f2070cf81e4d4f3460f4a21f98"
+      },
+      {
+        "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+        "base_blob": "9b3f61680a9e5f9bd1aee60c8fae7b25432d7c73",
+        "main_blob": "9b3f61680a9e5f9bd1aee60c8fae7b25432d7c73",
+        "branch_blob": "2a0c43abc61c87b1d46dc532c6b898d0ad596c69"
+      },
+      {
+        "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/logic_check.json",
+        "base_blob": "24149dfcea1449aa775045ce28fe9002eec23792",
+        "main_blob": "24149dfcea1449aa775045ce28fe9002eec23792",
+        "branch_blob": "4dd01da4af3e23cfcd0a40db533876551895e190"
+      },
+      {
+        "path": "rubrics/topic_packs/temperature_measurement_error_heat_transfer/fact_anchor.json",
+        "base_blob": "3b44cce88d52d17f100d02b28642e5f2bd2c35c7",
+        "main_blob": "3b44cce88d52d17f100d02b28642e5f2bd2c35c7",
+        "branch_blob": "a0c91ff51b878da866eba15c900b75e8fd8b8595"
+      },
+      {
+        "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+        "base_blob": "c08ca3113034445c5f732c9cd6532e7eaa783e63",
+        "main_blob": "c08ca3113034445c5f732c9cd6532e7eaa783e63",
+        "branch_blob": "212be8bc8606db6414c863071fd4e4213ab00079"
+      },
+      {
+        "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+        "base_blob": "b5e6b78bb59c1031ec6ddbd7ef8c9b0b6949f87d",
+        "main_blob": "b5e6b78bb59c1031ec6ddbd7ef8c9b0b6949f87d",
+        "branch_blob": "24a1bb095506b8985652a8da83fb829befae31b3"
+      },
+      {
+        "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+        "base_blob": "5ea6a5d552f19247f20b02e356f79d25fdda35e0",
+        "main_blob": "5ea6a5d552f19247f20b02e356f79d25fdda35e0",
+        "branch_blob": "310e393ef5469d3cf6c261228226757f3f1bde46"
+      },
+      {
+        "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/logic_check.json",
+        "base_blob": "74e434e4ed1698d8e3c0a068c68a0abb9b6273c6",
+        "main_blob": "74e434e4ed1698d8e3c0a068c68a0abb9b6273c6",
+        "branch_blob": "4d8a3f0d8049d3fc7690a4271f4da6f9dedbc4d9"
+      },
+      {
+        "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/model_answer.json",
+        "base_blob": "5f2bc9ac20f81de9a2e36b98321201c669d569ef",
+        "main_blob": "5f2bc9ac20f81de9a2e36b98321201c669d569ef",
+        "branch_blob": "a65b6f4c8b341122030d7d70eb29cc7de0ea9220"
+      },
+      {
+        "path": "scripts/audit_ontology_refinement.py",
+        "base_blob": null,
+        "main_blob": null,
+        "branch_blob": "3841a3bf90d3cbbed6eaf98a57adcff934bff28f"
+      },
+      {
+        "path": "scripts/reconcile_source_revalidation.py",
+        "base_blob": null,
+        "main_blob": null,
+        "branch_blob": "d2d803b5c698e6da8735b469643d92d45360503d"
+      },
+      {
+        "path": "scripts/stage_ontology_refinement.py",
+        "base_blob": null,
+        "main_blob": null,
+        "branch_blob": "d773e220da2296bf5ffa57a6f4d7e1ebdd067375"
+      },
+      {
+        "path": "tests/test_ontology_refinement_preview.py",
+        "base_blob": null,
+        "main_blob": null,
+        "branch_blob": "7c130de9ae1d3e93eaa370e87edea2632bae2e6f"
+      },
+      {
+        "path": "tests/test_ontology_refinement_proposals.py",
+        "base_blob": null,
+        "main_blob": null,
+        "branch_blob": "7740c02ec4802f54b0fd7ab3f222bb0b62b61c47"
+      },
+      {
+        "path": "tests/test_ontology_refinement_screening.py",
+        "base_blob": null,
+        "main_blob": null,
+        "branch_blob": "74c349395facb8e2b534eb9c8fdce3e55d0272e8"
+      },
+      {
+        "path": "tests/test_source_revalidation_reconciliation.py",
+        "base_blob": null,
+        "main_blob": null,
+        "branch_blob": "11dfcecdd16cfdf137f9e652f0ef6ad2034dce89"
+      }
+    ],
+    "main_runtime_changes": [
+      {
+        "path": "grading/evidence/canonical_claim_extractor.py",
+        "base_blob": "2de521a3dadaff4a1b1699ce2e01e1650b6bca57",
+        "main_blob": "fd7a98de8555c362a413114ec949b68774eafbce",
+        "branch_blob": "2de521a3dadaff4a1b1699ce2e01e1650b6bca57"
+      },
+      {
+        "path": "grading/evidence/claim_fidelity_audit.py",
+        "base_blob": null,
+        "main_blob": "09eae002c663ce401a5a5369989eb14e9eee1bbe",
+        "branch_blob": null
+      },
+      {
+        "path": "grading/evidence/gemini_semantic_provider.py",
+        "base_blob": "4db764846d5601ebdb78bad7b767a0f8ae444b89",
+        "main_blob": "c37cfd0afe958524d070153fb4ab4e3804a557b8",
+        "branch_blob": "4db764846d5601ebdb78bad7b767a0f8ae444b89"
+      },
+      {
+        "path": "grading/evidence/p2b8_llm_claim_extractor.py",
+        "base_blob": null,
+        "main_blob": "01deead628fa18af98a68e7816e9dfcec2279703",
+        "branch_blob": null
+      },
+      {
+        "path": "grading/scoring/deterministic_primary_grader.py",
+        "base_blob": "2a17fb98b639c98a3117c29040afe030436305e8",
+        "main_blob": "7968c6d32a6f9126347a19ea62e001b03193fa51",
+        "branch_blob": "2a17fb98b639c98a3117c29040afe030436305e8"
+      },
+      {
+        "path": "grading/scoring/deterministic_requirement_evaluator.py",
+        "base_blob": "1b03d014375c3b6757ec13eeecabf8aec3a090bd",
+        "main_blob": "4b1010177f175192965979e909d607f5b7a152b6",
+        "branch_blob": "1b03d014375c3b6757ec13eeecabf8aec3a090bd"
+      },
+      {
+        "path": "grading/scoring/grade_submission_normalizer.py",
+        "base_blob": "aedcb4c9107cbc20e61b3707f614c63ac7781514",
+        "main_blob": "b440389a9e742a7ff3e7a87cb5f597389d4d4ff6",
+        "branch_blob": "aedcb4c9107cbc20e61b3707f614c63ac7781514"
+      },
+      {
+        "path": "grading_ontology/canonical_predicates.json",
+        "base_blob": "0737a003975423ba58fafd1b1384ab7080a4d2e5",
+        "main_blob": "34dad43a624156a663231c59b58b4d684171c5b0",
+        "branch_blob": "0737a003975423ba58fafd1b1384ab7080a4d2e5"
+      },
+      {
+        "path": "rubrics/generated/fact_anchors.generated.json",
+        "base_blob": "06108f815b5a802573e493504656b77f1de8bc49",
+        "main_blob": "d36eaf79cbe654a94b39a8f4464022d12dfa045d",
+        "branch_blob": "06108f815b5a802573e493504656b77f1de8bc49"
+      },
+      {
+        "path": "rubrics/generated/logic_check_profiles.generated.json",
+        "base_blob": "c7cf038c347a638f8504b512c1d750d395e82551",
+        "main_blob": "34480b71cb02e7e163fd005550c8c0e131f0ab1b",
+        "branch_blob": "c7cf038c347a638f8504b512c1d750d395e82551"
+      },
+      {
+        "path": "rubrics/generated/logic_checks.generated.json",
+        "base_blob": "ea41c9ca9babbc99202370336c0050c1a28b8704",
+        "main_blob": "b66294da88a6df8c8816b8faad8e2a6dbb0c56c9",
+        "branch_blob": "ea41c9ca9babbc99202370336c0050c1a28b8704"
+      },
+      {
+        "path": "rubrics/generated/model_answers.generated.json",
+        "base_blob": "4017394c094e7f7305062fcf472c6d4d14abfaee",
+        "main_blob": "cce9842fa733772bbbb5ebe9badb43c581c2246a",
+        "branch_blob": "4017394c094e7f7305062fcf472c6d4d14abfaee"
+      },
+      {
+        "path": "rubrics/generated/topic_importance.generated.json",
+        "base_blob": "ca25169844420eb9fcd9fa8606e1379310606df3",
+        "main_blob": "ad80b585490dd8a7aaf935836575852a40a0137b",
+        "branch_blob": "ca25169844420eb9fcd9fa8606e1379310606df3"
+      },
+      {
+        "path": "rubrics/generated/topic_pack_manifest.generated.json",
+        "base_blob": "6dca00aed8d50c083629895bfc028e3ffb9d58ff",
+        "main_blob": "bf57d4f4b55b4f0205142a1e700ca350732dab39",
+        "branch_blob": "6dca00aed8d50c083629895bfc028e3ffb9d58ff"
+      },
+      {
+        "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/model_answer.json",
+        "base_blob": "e03015b0c060f2891bf534cff4045e334841fb02",
+        "main_blob": "2939eccb30b02ffec2a79a0cf3b2b55f701d1216",
+        "branch_blob": "e03015b0c060f2891bf534cff4045e334841fb02"
+      },
+      {
+        "path": "tests/test_audit_relation_recognition.py",
+        "base_blob": "1f48247d82f54bc749569805e1d8a7cc1d66439e",
+        "main_blob": "426352184f89bb21bd61d1e8554d26b0c68af732",
+        "branch_blob": "1f48247d82f54bc749569805e1d8a7cc1d66439e"
+      },
+      {
+        "path": "tests/test_canonical_claim_extractor.py",
+        "base_blob": "aa03019129cdcf71d3a9f604b9b2d763b46e2510",
+        "main_blob": "f556348cc633360b18cb1f59855dbffd4683b00a",
+        "branch_blob": "aa03019129cdcf71d3a9f604b9b2d763b46e2510"
+      },
+      {
+        "path": "tests/test_dead_time_question_routing.py",
+        "base_blob": null,
+        "main_blob": "9865eed57562db88ece52feedc35a2288dea47f6",
+        "branch_blob": null
+      },
+      {
+        "path": "tests/test_deterministic_requirement_evaluator.py",
+        "base_blob": "6b009d2a06d320d53a5e0fe1d60086119c4ad86d",
+        "main_blob": "3b9b2e55b728cc62f4bc30e38f44ab3042c35d84",
+        "branch_blob": "6b009d2a06d320d53a5e0fe1d60086119c4ad86d"
+      },
+      {
+        "path": "tests/test_final_formatter_feedback_boundary.py",
+        "base_blob": "ea800b99255a5520d218e77d9789d1874b49923d",
+        "main_blob": "5688f0a0ca7efccb3430830f646c9c2e8f3b6984",
+        "branch_blob": "ea800b99255a5520d218e77d9789d1874b49923d"
+      },
+      {
+        "path": "tests/test_grade_submission_normalizer.py",
+        "base_blob": "0d4ebca415626832a096ec91f5ce25d3c81df718",
+        "main_blob": "1f8c990797deefb79ca7d94e4f8a1f96208393a3",
+        "branch_blob": "0d4ebca415626832a096ec91f5ce25d3c81df718"
+      },
+      {
+        "path": "tests/test_p2b_b8_llm_claim_extractor.py",
+        "base_blob": null,
+        "main_blob": "1372af97073d5f570564a048c9217f3c84e81e9d",
+        "branch_blob": null
+      },
+      {
+        "path": "tests/test_process_dead_time_owner_contract.py",
+        "base_blob": null,
+        "main_blob": "c6cb135caa6b1a0a317fadce84ff0583019d6cca",
+        "branch_blob": null
+      },
+      {
+        "path": "tests/test_topic_routing_abstention.py",
+        "base_blob": null,
+        "main_blob": "84ea0215ab12199e1f374c5052937d0f5e9493d2",
+        "branch_blob": null
+      }
+    ],
+    "guard": {
+      "source_blob": "145c6c3c64f2e2718599285bfad1b3e9a099d3d1",
+      "ancestry_check": "HOLD_PREDICTED_FROM_ACTUAL_GIT_ANCESTRY",
+      "reason": "Current main is not ancestor of candidate; guard runs git merge-base --is-ancestor before diff. Existing guard not executed in a checkout.",
+      "protected_path_static_comparison": "PASS"
+    }
+  },
+  "main_predicate_compatibility": {
+    "changed_aliases": [
+      {
+        "id": "derived_by_ratio",
+        "main_aliases": [
+          "비로",
+          "나누",
+          "나눈",
+          "나누어",
+          "나눠",
+          "분모",
+          "분자",
+          "ratio",
+          "/"
+        ],
+        "branch_aliases": [
+          "비로",
+          "나누",
+          "분모",
+          "분자",
+          "ratio",
+          "/"
+        ]
+      },
+      {
+        "id": "does_not_guarantee",
+        "main_aliases": [
+          "보장하지",
+          "단독으로 보장하지",
+          "보장",
+          "does not guarantee"
+        ],
+        "branch_aliases": [
+          "보장하지",
+          "단독으로 보장하지",
+          "does not guarantee"
+        ]
+      }
+    ],
+    "explicit_collision_set_unchanged": true,
+    "depends_on_registered_on_main": false,
+    "note": "Main has additional extraction and grading code changes; recompute semantic regression on integrated candidate, do not overwrite main files from stale branch."
+  },
+  "ci": {
+    "run_id": 46530862296,
+    "head_sha": "b2c47e277ee25ea37c401bce4b56c063a82cdbcf",
+    "conclusion": "failure",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Require review-ready PR (manual diagnostics are allowed)",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Checkout",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Set up Python",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Install pytest",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Compare protected grading contract with current main",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Check tracked private paths (path-only)",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Run offline pytest validation (owner-approved policy)",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Existing Topic compatibility validators (only for relevant changes)",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "reason": "Draft PR guard failed before checkout; no runtime test result for this SHA.",
+    "historical_full_suite": "1326 passed, 410 failed, 6 errors, 2 skipped on historical pre-restoration tree; not current result."
+  },
+  "integration_order": [
+    {
+      "id": "S6-1",
+      "action": "Integrate current main into isolated work checkout without merging PR into main. Preserve both sides; verify no lost main-only changes. Do not commit/push an unvalidated source integration.",
+      "status": "BLOCKED_NO_EXECUTION_CHECKOUT"
+    },
+    {
+      "id": "S6-2",
+      "action": "Run existing stage preview read-only and validate current source/Registry/pin mapping. Apply only bounded approved changes; keep 119 protected HOLD exclusions, existing scoring and all unresolved source items intact.",
+      "status": "PENDING"
+    },
+    {
+      "id": "S6-3",
+      "action": "Run existing focused regressions and reproduce depends_on defect on integrated baseline. Add minimal compatible fix only if confirmed; compare score and requirement state before/after. Stage 4 direction/alias and Stage 5 quantities remain review-only until validated and approved.",
+      "status": "PENDING"
+    },
+    {
+      "id": "S6-4",
+      "action": "Use existing managed approval and official generated rebuild if source changes require it. Never hand-edit generated files or approval hashes. Review generated diff and current main compatibility.",
+      "status": "PENDING"
+    },
+    {
+      "id": "S6-5",
+      "action": "Run existing complete offline pytest and validate-all, generated freshness, topic pack release and protected guard; record actual exact-SHA results, compare against current main baseline. Keep PR draft until review-ready; no main merge or deployment.",
+      "status": "PENDING"
+    }
+  ],
+  "existing_commands": [
+    "python3 -B scripts/stage_ontology_refinement.py",
+    "python3 -B scripts/check_existing_grading_contract.py --base origin/main",
+    "python3 -B scripts/release_candidate.py validate",
+    "python3 -B scripts/rubric_manager.py validate-all",
+    "python3 -B scripts/check_generated_rubrics_freshness.py",
+    "python3 -B scripts/rubric_manager.py validate-topic-pack-release --all",
+    "PROMOTE_GENERATED=0 scripts/validate_release.sh"
+  ],
+  "validation": {
+    "evidence_identity_and_blob_pins": "PASS",
+    "complete_three_way_tree_comparison": "PASS",
+    "divergent_file_overlap": 0,
+    "protected_paths_static": "PASS",
+    "git_merge": "NOT_RUN",
+    "managed_approval": "NOT_RUN",
+    "baseline_behavior_comparison": "NOT_RUN",
+    "full_pytest": "NOT_RUN",
+    "validate_all": "NOT_RUN",
+    "generated_freshness": "NOT_RUN",
+    "release": "NOT_RUN"
+  },
+  "limitations": [
+    "Local git ls-remote failed because github.com DNS resolution is unavailable; GitHub connector supplies file/commit access only in this session. No isolated full checkout, execution or CI dispatch action available; no manual diagnostic started.",
+    "No change to runtime, source approval, scoring eligibility, generated banks, PR draft state, main or deployment.",
+    "No automatic merge despite zero divergent blob paths: generated content and runtime semantics need validation. This is not a new gate; it records existing required gates. Source counts overlap and must not be summed into new fact counts."
+  ]
+}
