@@ -1,0 +1,93 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "converter_drive_selection_requires_application_specific_tradeoff_review",
+      "topic_id": "power_electronics_converters_motor_drive_control",
+      "anchor_id": "power_electronics_converters_motor_drive_control_anchor_07",
+      "statement_sha256": "9c0f9d07363b0d35aa37494946b3a39433922b4f16e87838e95300bb7f743989",
+      "topic_source_sha256": "a7ff9deefb047cd2233d449d122958e6548b4686cf6ddb7f49408f1804ace49d",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "ROCKWELL-DRIVE-HARMONIC-SOLUTIONS-SELECTION-TRADEOFFS",
+        "TI-AC-DRIVE-POWER-STAGE-DESIGN-REQUIREMENTS",
+        "TI-INDUSTRIAL-DRIVE-EMC-ISOLATION-REQUIREMENTS",
+        "INFINEON-GENERAL-PURPOSE-DRIVE-EFFICIENCY-THERMAL",
+        "ABB-DRIVE-PRODUCT-SPECIFIC-PREVENTIVE-MAINTENANCE"
+      ],
+      "changed_statement": "전력변환기와 드라이브를 선정할 때에는 입출력 및 부하 요구뿐 아니라 손실과 열, 고조파와 역률, 보호, EMC와 절연, 회생 및 유지관리 조건을 검토한다.",
+      "restored_statement": "converter·drive 선정은 입력·출력과 부하 요구뿐 아니라 손실·열, 고조파·역률, 보호, EMC·절연, 회생 및 유지관리 조건을 함께 검토한다."
+    },
+    {
+      "fact_id": "power_electronics_converters_motor_drive_control_anchor_01",
+      "topic_id": "power_electronics_converters_motor_drive_control",
+      "anchor_id": "power_electronics_converters_motor_drive_control_anchor_01",
+      "statement_sha256": "1dcb49e621f23840a0f58828e0dd74fc427f44767439639e84045b34e7050b24",
+      "topic_source_sha256": "a7ff9deefb047cd2233d449d122958e6548b4686cf6ddb7f49408f1804ace49d",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "DOE-power-electronic-devices",
+        "DOE-power-electronics-workshop"
+      ],
+      "changed_statement": "전력변환기는 전력반도체의 스위칭을 이용하여 전기에너지의 형태 또는 크기를 부하 요구에 맞게 변환하고 제어한다.",
+      "restored_statement": "전력변환기는 전력반도체의 스위칭을 이용해 전기에너지의 형태 또는 크기를 부하 요구에 맞게 변환·제어한다."
+    },
+    {
+      "fact_id": "power_electronics_converters_motor_drive_control_anchor_02",
+      "topic_id": "power_electronics_converters_motor_drive_control",
+      "anchor_id": "power_electronics_converters_motor_drive_control_anchor_02",
+      "statement_sha256": "b2fdc01a9a7184ceaaf79f550bdea595eb529aac7f75b1505042789d162da3dd",
+      "topic_source_sha256": "a7ff9deefb047cd2233d449d122958e6548b4686cf6ddb7f49408f1804ace49d",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "DOE-power-electronics-workshop",
+        "DOE-power-electronic-devices"
+      ],
+      "changed_statement": "전력변환기는 AC-DC 정류기, DC-DC 변환기, DC-AC 인버터 및 AC-AC 변환기로 분류할 수 있다. 각 명칭은 해당 변환단의 입력과 출력 형태를 나타낸다.",
+      "restored_statement": "기본 변환기 분류는 AC-DC 정류기, DC-DC 변환기, DC-AC 인버터, AC-AC 변환기이며 각 명칭은 변환단의 입력·출력 형태를 가리킨다."
+    },
+    {
+      "fact_id": "power_electronics_converters_motor_drive_control_anchor_04",
+      "topic_id": "power_electronics_converters_motor_drive_control",
+      "anchor_id": "power_electronics_converters_motor_drive_control_anchor_04",
+      "statement_sha256": "4fdc678472e074be69773afa0c0bdb8e01579dc0d9b7450beea428bba74ff0c3",
+      "topic_source_sha256": "a7ff9deefb047cd2233d449d122958e6548b4686cf6ddb7f49408f1804ace49d",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "TI-two-level-converter-topologies",
+        "TI-boost-duty-feedforward"
+      ],
+      "changed_statement": "PWM은 반도체 스위칭 상태와 시간비를 조절하여 변환기 출력의 평균값 또는 기본파 성분을 제어한다. 전압과 시간비의 관계는 회로 토폴로지 및 운전조건에 따라 달라진다.",
+      "restored_statement": "PWM은 반도체 스위칭 상태와 시간비를 조절해 변환기 출력의 평균 또는 기본파 성분을 제어하며, 전압-시간비 관계는 topology와 운전조건에 따른다."
+    },
+    {
+      "fact_id": "power_semiconductor_control_modes_and_commutation_requirements",
+      "topic_id": "power_electronics_converters_motor_drive_control",
+      "anchor_id": "power_electronics_converters_motor_drive_control_anchor_03",
+      "statement_sha256": "40e3f4b850bf75143ff0f38da1c9a77cb0d24ac4e101398bfe554777d5bc811f",
+      "topic_source_sha256": "a7ff9deefb047cd2233d449d122958e6548b4686cf6ddb7f49408f1804ace49d",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "INFINEON-POWER-DIODES-THYRISTORS-SCR-COMMUTATION",
+        "INFINEON-IGBT-DATASHEET-EXPLANATION-SWITCHING",
+        "ST-POWER-MOSFET-IGBT-GATE-DRIVE"
+      ],
+      "changed_statement": "전력반도체는 게이트 제어 가능성과 턴온·턴오프 특성이 다르다. 소자의 동작은 구동회로, 부하, 전류 전환(commutation) 및 스위칭 조건을 고려하여 해석한다.",
+      "restored_statement": "전력반도체는 gate 제어 가능성과 turn-on/turn-off 특성이 다르며, 소자 동작은 구동회로·부하·commutation·스위칭 조건을 함께 고려한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.anchors[6].statement",
+    "$.anchors[0].statement",
+    "$.anchors[1].statement",
+    "$.anchors[3].statement",
+    "$.anchors[2].statement"
+  ]
+}
