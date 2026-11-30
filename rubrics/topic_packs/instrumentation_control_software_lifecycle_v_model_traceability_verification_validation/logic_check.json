@@ -530,22 +530,22 @@
       },
       {
         "id": "sw04_unit_test",
-        "correct_rule": "단위시험은 함수, 모듈, 기능블록(FB) 등 최소 설계단위를 격리하여 정상·경계·오류 경로 및 인터페이스 계약을 검증한다.",
+        "correct_rule": "단위시험은 함수·모듈·FB 등 최소 설계단위의 정상, 경계, 오류 경로와 인터페이스 계약을 격리하여 검증한다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw04_integration_test",
-        "correct_rule": "통합시험은 모듈, 태스크, 통신, 데이터베이스 및 장치 인터페이스 사이의 데이터, 순서, 타이밍과 오류전파를 검증한다.",
+        "correct_rule": "통합시험은 모듈·태스크·통신·데이터베이스·장치 인터페이스 간 데이터, 순서, 타이밍과 오류전파를 검증한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_system_test",
-        "correct_rule": "시스템시험은 통합된 제어 소프트웨어가 시스템 요구사항, 운전모드, 성능, 장애복구 및 외부 인터페이스를 충족하는지 확인한다.",
+        "correct_rule": "시스템시험은 통합된 제어 소프트웨어가 시스템 요구사항, 운전모드, 성능, 장애복구와 외부 인터페이스를 충족하는지 확인한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_verification_definition",
-        "correct_rule": "검증(Verification)은 각 단계의 산출물이 해당 단계의 명세와 설계기준을 충족하는지 확인하는 활동이다.",
+        "correct_rule": "Verification은 각 산출물이 해당 단계의 명세와 설계기준에 맞게 만들어졌는지를 확인하는 활동이다.",
         "fatal_if_opposite": false
       },
       {
@@ -560,7 +560,7 @@
       },
       {
         "id": "sw04_rtm_bidirectional",
-        "correct_rule": "요구사항 추적성 매트릭스(RTM)는 요구사항에서 설계·코드·시험·결과로의 순방향과 시험·결과에서 요구사항으로의 역방향 추적을 지원한다.",
+        "correct_rule": "Requirement Traceability Matrix는 요구사항에서 설계·코드·시험·결과로의 순방향과 시험·결과에서 요구사항으로의 역방향 추적을 제공한다.",
         "fatal_if_opposite": true
       },
       {
@@ -1011,39 +1011,228 @@
     "authority": "deterministic_topic_contract",
     "score_effect": "downstream_deterministic_only",
     "facts": [
-      {"fact_id": "misra_is_coding_guideline", "subject": "coding_guideline", "predicate": "distinct_from", "object": "unit_test", "polarity": "positive"},
-      {"fact_id": "vmodel_pairs_development_and_test", "subject": "v_model", "predicate": "corresponds_to", "object": "development_test_correspondence", "polarity": "positive"},
-      {"fact_id": "vmodel_plans_tests_early", "subject": "v_model", "predicate": "plans", "object": "early_test_planning", "polarity": "positive"},
-      {"fact_id": "unit_test_verifies_unit", "subject": "unit_test", "predicate": "verifies", "object": "software_unit", "polarity": "positive"},
-      {"fact_id": "unit_test_verifies_boundary_errors", "subject": "unit_test", "predicate": "verifies", "object": "boundary_error_paths", "polarity": "positive"},
-      {"fact_id": "integration_test_verifies_interfaces", "subject": "integration_test", "predicate": "verifies", "object": "module_interfaces", "polarity": "positive"},
-      {"fact_id": "integration_test_verifies_timing_errors", "subject": "integration_test", "predicate": "verifies", "object": "timing_error_propagation", "polarity": "positive"},
-      {"fact_id": "system_test_validates_requirements", "subject": "system_test", "predicate": "validates", "object": "system_requirements", "polarity": "positive"},
-      {"fact_id": "system_test_validates_operation_recovery", "subject": "system_test", "predicate": "validates", "object": "operating_modes_recovery", "polarity": "positive"},
-      {"fact_id": "verification_checks_specification", "subject": "verification", "predicate": "checks", "object": "specification_conformance", "polarity": "positive"},
-      {"fact_id": "validation_checks_intended_use", "subject": "validation", "predicate": "checks", "object": "intended_use", "polarity": "positive"},
-      {"fact_id": "rtm_traces_implementation", "subject": "traceability_matrix", "predicate": "traces", "object": "implementation_traceability", "polarity": "positive"},
-      {"fact_id": "rtm_traces_bidirectionally", "subject": "traceability_matrix", "predicate": "traces", "object": "bidirectional_traceability", "polarity": "positive"},
-      {"fact_id": "baseline_manages_versions", "subject": "configuration_baseline", "predicate": "manages", "object": "versioned_artifacts", "polarity": "positive"},
-      {"fact_id": "baseline_manages_revalidation", "subject": "configuration_baseline", "predicate": "manages", "object": "change_revalidation", "polarity": "positive"},
-      {"fact_id": "static_analysis_finds_static_defects", "subject": "static_analysis", "predicate": "analyzes", "object": "static_defect_scope", "polarity": "positive"},
-      {"fact_id": "dynamic_analysis_observes_runtime_behavior", "subject": "dynamic_analysis", "predicate": "analyzes", "object": "runtime_behavior_scope", "polarity": "positive"}
+      {
+        "fact_id": "misra_is_coding_guideline",
+        "subject": "coding_guideline",
+        "predicate": "distinct_from",
+        "object": "unit_test",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "vmodel_pairs_development_and_test",
+        "subject": "v_model",
+        "predicate": "corresponds_to",
+        "object": "development_test_correspondence",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "vmodel_plans_tests_early",
+        "subject": "v_model",
+        "predicate": "plans",
+        "object": "early_test_planning",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "unit_test_verifies_unit",
+        "subject": "unit_test",
+        "predicate": "verifies",
+        "object": "software_unit",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "unit_test_verifies_boundary_errors",
+        "subject": "unit_test",
+        "predicate": "verifies",
+        "object": "boundary_error_paths",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "integration_test_verifies_interfaces",
+        "subject": "integration_test",
+        "predicate": "verifies",
+        "object": "module_interfaces",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "integration_test_verifies_timing_errors",
+        "subject": "integration_test",
+        "predicate": "verifies",
+        "object": "timing_error_propagation",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "system_test_validates_requirements",
+        "subject": "system_test",
+        "predicate": "validates",
+        "object": "system_requirements",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "system_test_validates_operation_recovery",
+        "subject": "system_test",
+        "predicate": "validates",
+        "object": "operating_modes_recovery",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "verification_checks_specification",
+        "subject": "verification",
+        "predicate": "checks",
+        "object": "specification_conformance",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "validation_checks_intended_use",
+        "subject": "validation",
+        "predicate": "checks",
+        "object": "intended_use",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "rtm_traces_implementation",
+        "subject": "traceability_matrix",
+        "predicate": "traces",
+        "object": "implementation_traceability",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "rtm_traces_bidirectionally",
+        "subject": "traceability_matrix",
+        "predicate": "traces",
+        "object": "bidirectional_traceability",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "baseline_manages_versions",
+        "subject": "configuration_baseline",
+        "predicate": "manages",
+        "object": "versioned_artifacts",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "baseline_manages_revalidation",
+        "subject": "configuration_baseline",
+        "predicate": "manages",
+        "object": "change_revalidation",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "static_analysis_finds_static_defects",
+        "subject": "static_analysis",
+        "predicate": "analyzes",
+        "object": "static_defect_scope",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "dynamic_analysis_observes_runtime_behavior",
+        "subject": "dynamic_analysis",
+        "predicate": "analyzes",
+        "object": "runtime_behavior_scope",
+        "polarity": "positive"
+      }
     ],
     "requirement_rules": [
-      {"requirement_id": "unit_test_method_and_tools", "required_fact_ids": ["misra_is_coding_guideline"], "minimum_match_count": 1, "score_group_id": "sw04_unit_test"},
-      {"requirement_id": "sw04_v_model_definition", "required_fact_ids": ["vmodel_pairs_development_and_test", "vmodel_plans_tests_early"], "minimum_match_count": 2},
-      {"requirement_id": "sw04_unit_test", "required_fact_ids": ["unit_test_verifies_unit", "unit_test_verifies_boundary_errors"], "minimum_match_count": 2, "score_group_id": "sw04_unit_test"},
-      {"requirement_id": "sw04_integration_test", "required_fact_ids": ["integration_test_verifies_interfaces", "integration_test_verifies_timing_errors"], "minimum_match_count": 2, "score_group_id": "sw04_integration_test"},
-      {"requirement_id": "sw04_system_test", "required_fact_ids": ["system_test_validates_requirements", "system_test_validates_operation_recovery"], "minimum_match_count": 2, "allow_subject_mention_partial": true},
-      {"requirement_id": "sw04_verification_definition", "required_fact_ids": ["verification_checks_specification"], "minimum_match_count": 1},
-      {"requirement_id": "sw04_validation_definition", "required_fact_ids": ["validation_checks_intended_use"], "minimum_match_count": 1},
-      {"requirement_id": "sw04_rtm_bidirectional", "required_fact_ids": ["rtm_traces_implementation", "rtm_traces_bidirectionally"], "minimum_match_count": 2},
-      {"requirement_id": "sw04_configuration_baseline", "required_fact_ids": ["baseline_manages_versions", "baseline_manages_revalidation"], "minimum_match_count": 2},
-      {"requirement_id": "sw04_static_analysis", "required_fact_ids": ["static_analysis_finds_static_defects"], "minimum_match_count": 1, "allow_subject_mention_partial": true},
-      {"requirement_id": "sw04_dynamic_analysis", "required_fact_ids": ["dynamic_analysis_observes_runtime_behavior"], "minimum_match_count": 1, "allow_subject_mention_partial": true}
+      {
+        "requirement_id": "unit_test_method_and_tools",
+        "required_fact_ids": [
+          "misra_is_coding_guideline"
+        ],
+        "minimum_match_count": 1,
+        "score_group_id": "sw04_unit_test"
+      },
+      {
+        "requirement_id": "sw04_v_model_definition",
+        "required_fact_ids": [
+          "vmodel_pairs_development_and_test",
+          "vmodel_plans_tests_early"
+        ],
+        "minimum_match_count": 2
+      },
+      {
+        "requirement_id": "sw04_unit_test",
+        "required_fact_ids": [
+          "unit_test_verifies_unit",
+          "unit_test_verifies_boundary_errors"
+        ],
+        "minimum_match_count": 2,
+        "score_group_id": "sw04_unit_test"
+      },
+      {
+        "requirement_id": "sw04_integration_test",
+        "required_fact_ids": [
+          "integration_test_verifies_interfaces",
+          "integration_test_verifies_timing_errors"
+        ],
+        "minimum_match_count": 2,
+        "score_group_id": "sw04_integration_test"
+      },
+      {
+        "requirement_id": "sw04_system_test",
+        "required_fact_ids": [
+          "system_test_validates_requirements",
+          "system_test_validates_operation_recovery"
+        ],
+        "minimum_match_count": 2,
+        "allow_subject_mention_partial": true
+      },
+      {
+        "requirement_id": "sw04_verification_definition",
+        "required_fact_ids": [
+          "verification_checks_specification"
+        ],
+        "minimum_match_count": 1
+      },
+      {
+        "requirement_id": "sw04_validation_definition",
+        "required_fact_ids": [
+          "validation_checks_intended_use"
+        ],
+        "minimum_match_count": 1
+      },
+      {
+        "requirement_id": "sw04_rtm_bidirectional",
+        "required_fact_ids": [
+          "rtm_traces_implementation",
+          "rtm_traces_bidirectionally"
+        ],
+        "minimum_match_count": 2
+      },
+      {
+        "requirement_id": "sw04_configuration_baseline",
+        "required_fact_ids": [
+          "baseline_manages_versions",
+          "baseline_manages_revalidation"
+        ],
+        "minimum_match_count": 2
+      },
+      {
+        "requirement_id": "sw04_static_analysis",
+        "required_fact_ids": [
+          "static_analysis_finds_static_defects"
+        ],
+        "minimum_match_count": 1,
+        "allow_subject_mention_partial": true
+      },
+      {
+        "requirement_id": "sw04_dynamic_analysis",
+        "required_fact_ids": [
+          "dynamic_analysis_observes_runtime_behavior"
+        ],
+        "minimum_match_count": 1,
+        "allow_subject_mention_partial": true
+      }
     ],
     "invariant_bindings": [
-      {"invariant_code": "CODING_GUIDELINE_AS_UNIT_TEST_TOOL", "rule_id": "sw04_fatal_misra_is_unit_test_tool", "classification": "fatal", "requirement_refs": ["unit_test_method_and_tools", "sw04_unit_test"], "recommended_ceiling": 14.5}
+      {
+        "invariant_code": "CODING_GUIDELINE_AS_UNIT_TEST_TOOL",
+        "rule_id": "sw04_fatal_misra_is_unit_test_tool",
+        "classification": "fatal",
+        "requirement_refs": [
+          "unit_test_method_and_tools",
+          "sw04_unit_test"
+        ],
+        "recommended_ceiling": 14.5
+      }
     ]
   },
   "revision_notes": [

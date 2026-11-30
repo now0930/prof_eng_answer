@@ -1,0 +1,67 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+  "rows": [
+    {
+      "fact_id": "sw04_unit_test_verifies_isolated_software_units",
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "anchor_id": "sw04_unit_test",
+      "current_statement": "단위시험은 함수, 모듈, 기능블록(FB) 등 최소 설계단위를 격리하여 정상·경계·오류 경로 및 인터페이스 계약을 검증한다.",
+      "restored_statement": "단위시험은 함수·모듈·FB 등 최소 설계단위의 정상, 경계, 오류 경로와 인터페이스 계약을 격리하여 검증한다."
+    },
+    {
+      "fact_id": "sw04_integration_test_verifies_software_interfaces",
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "anchor_id": "sw04_integration_test",
+      "current_statement": "통합시험은 모듈, 태스크, 통신, 데이터베이스 및 장치 인터페이스 사이의 데이터, 순서, 타이밍과 오류전파를 검증한다.",
+      "restored_statement": "통합시험은 모듈·태스크·통신·데이터베이스·장치 인터페이스 간 데이터, 순서, 타이밍과 오류전파를 검증한다."
+    },
+    {
+      "fact_id": "sw04_system_test_checks_system_requirements_in_intended_environment",
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "anchor_id": "sw04_system_test",
+      "current_statement": "시스템시험은 통합된 제어 소프트웨어가 시스템 요구사항, 운전모드, 성능, 장애복구 및 외부 인터페이스를 충족하는지 확인한다.",
+      "restored_statement": "시스템시험은 통합된 제어 소프트웨어가 시스템 요구사항, 운전모드, 성능, 장애복구와 외부 인터페이스를 충족하는지 확인한다."
+    },
+    {
+      "fact_id": "sw04_verification_definition_checks_work_product_conformance",
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "anchor_id": "sw04_verification_definition",
+      "current_statement": "검증(Verification)은 각 단계의 산출물이 해당 단계의 명세와 설계기준을 충족하는지 확인하는 활동이다.",
+      "restored_statement": "Verification은 각 산출물이 해당 단계의 명세와 설계기준에 맞게 만들어졌는지를 확인하는 활동이다."
+    },
+    {
+      "fact_id": "sw04_requirements_traceability_matrix_links_requirements_design_and_tests_bidirectionally",
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "anchor_id": "sw04_rtm_bidirectional",
+      "current_statement": "요구사항 추적성 매트릭스(RTM)는 요구사항에서 설계·코드·시험·결과로의 순방향과 시험·결과에서 요구사항으로의 역방향 추적을 지원한다.",
+      "restored_statement": "Requirement Traceability Matrix는 요구사항에서 설계·코드·시험·결과로의 순방향과 시험·결과에서 요구사항으로의 역방향 추적을 제공한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[10].correct_rule",
+    "$.llm_profile.truth_schema[11].correct_rule",
+    "$.llm_profile.truth_schema[12].correct_rule",
+    "$.llm_profile.truth_schema[13].correct_rule",
+    "$.llm_profile.truth_schema[16].correct_rule",
+    "$.anchors[10].statement",
+    "$.anchors[10].accepted_explanations[0]",
+    "$.core_facts[10]",
+    "$.anchors[11].statement",
+    "$.anchors[11].accepted_explanations[0]",
+    "$.core_facts[11]",
+    "$.anchors[12].statement",
+    "$.anchors[12].accepted_explanations[0]",
+    "$.core_facts[12]",
+    "$.anchors[13].statement",
+    "$.anchors[13].accepted_explanations[0]",
+    "$.core_facts[13]",
+    "$.anchors[16].statement",
+    "$.anchors[16].accepted_explanations[0]",
+    "$.core_facts[16]"
+  ],
+  "score_effect": "none"
+}
