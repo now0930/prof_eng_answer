@@ -1,0 +1,656 @@
+{
+  "title": "Stage 4 alias collision reconciliation and semantic regression design",
+  "reviewed_commit": "ae606d97449fc00598394e989ed2d42cfa903546",
+  "review_date": "2026-12-01",
+  "status": "REVIEW_ONLY_NOT_APPROVED",
+  "stage3_exit": "NOT_COMPLETE",
+  "stage4_exit": "NOT_COMPLETE",
+  "score_effect": "none",
+  "approval": "NOT_APPROVED",
+  "runtime_changes": false,
+  "source_blobs": {
+    "grading_ontology/engineering_concepts.json": "b70a99c8cdc4e069d2dcf32c18a5efbdafa921ad",
+    "grading_ontology/canonical_predicates.json": "0737a003975423ba58fafd1b1384ab7080a4d2e5",
+    "reports/ontology_refinement/stage4_concept_review.json": "91ab4d05575dd74d16c712543e474a4a4210ec71",
+    "reports/ontology_refinement/stage4_predicate_review.json": "282b645c7ce81858d0d045e231a543e10967eea8",
+    "grading/evidence/canonical_claim_extractor.py": "2de521a3dadaff4a1b1699ce2e01e1650b6bca57",
+    "tests/test_canonical_claim_extractor.py": "aa03019129cdcf71d3a9f604b9b2d763b46e2510"
+  },
+  "inventory": {
+    "concepts": 180,
+    "predicates": 38,
+    "concept_alias_collisions": 15,
+    "predicate_alias_collisions": 11
+  },
+  "scope": "Exact case-folded trimmed explicit alias collision inventory; no claim of substring or implicit-ID collision completeness.",
+  "extractor_observations": [
+    "Global concept aliases plus concept ID with underscores replaced by spaces are loaded (§_load_aliases); predicate aliases normalized separately.",
+    "_find_alias scans normalized text; short ASCII boundaries are handled, but same alias may appear under multiple IDs. Relation contract restricts candidate predicates/subjects/objects; collision is a risk, not a demonstrated false positive.",
+    "_polarity and _same_clause implement context heuristics; inverse direction and clause/condition semantics need regression coverage.",
+    "Existing tests include short ASCII aliases, positive/negative relations, correction context, Korean word order, one-claim credit, repeatability and cross-clause boundaries."
+  ],
+  "concept_collision_reviews": [
+    {
+      "alias": "| 단위 |",
+      "ids": [
+        "software_test",
+        "unit_test"
+      ],
+      "kind": "TABLE_CONTEXT",
+      "recommendation": "Only interpret a table-cell cue in explicit software-test stage context; do not infer from unrelated table headings.",
+      "examples": [
+        {
+          "text": "| 단위 |에서 해당 시험을 수행한다.",
+          "expect": "abstain without software-test table context"
+        },
+        {
+          "text": "소프트웨어 시험을 계획한다.",
+          "expect": "software_test only; no inferred stage"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "| 시스템 |",
+      "ids": [
+        "software_test",
+        "system_test"
+      ],
+      "kind": "TABLE_CONTEXT",
+      "recommendation": "Only interpret a table-cell cue in explicit software-test stage context; do not infer from unrelated table headings.",
+      "examples": [
+        {
+          "text": "| 시스템 |에서 해당 시험을 수행한다.",
+          "expect": "abstain without software-test table context"
+        },
+        {
+          "text": "소프트웨어 시험을 계획한다.",
+          "expect": "software_test only; no inferred stage"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "| 통합 |",
+      "ids": [
+        "integration_test",
+        "software_test"
+      ],
+      "kind": "TABLE_CONTEXT",
+      "recommendation": "Only interpret a table-cell cue in explicit software-test stage context; do not infer from unrelated table headings.",
+      "examples": [
+        {
+          "text": "| 통합 |에서 해당 시험을 수행한다.",
+          "expect": "abstain without software-test table context"
+        },
+        {
+          "text": "소프트웨어 시험을 계획한다.",
+          "expect": "software_test only; no inferred stage"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "f_residual",
+      "ids": [
+        "initiating_event_frequency",
+        "residual_frequency"
+      ],
+      "kind": "ROLE_CONFLATION",
+      "recommendation": "Prefer residual_frequency for explicit post-mitigation/residual wording; initiating frequency only with explicit initiating-event context. Do not infer equality from dimensional similarity; symbolic F_residual is locally scoped and must not be forced globally.",
+      "examples": [
+        {
+          "text": "잔여 사건빈도는 보호계층 적용 후의 빈도이다.",
+          "expect": "residual_frequency; not initiating_event_frequency"
+        },
+        {
+          "text": "개시사건 빈도에 독립 보호계층의 실패확률을 반영한다.",
+          "expect": "initiating_event_frequency; residual output only when stated"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "high demand",
+      "ids": [
+        "demand_mode",
+        "high_demand"
+      ],
+      "kind": "AXIS_MEMBER",
+      "recommendation": "Specific member recognition first; broad demand_mode is a classification axis, not a synonym. Parent relation may be explicit metadata, not duplicate extracted credit.",
+      "examples": [
+        {
+          "text": "high demand 운전 모드에서 안전기능을 평가한다.",
+          "expect": "high_demand explicit; no automatic second score for demand_mode"
+        },
+        {
+          "text": "운전 모드는 요구 빈도와 운전 형태로 구분한다.",
+          "expect": "demand_mode; no inferred individual member"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "low demand",
+      "ids": [
+        "demand_mode",
+        "low_demand"
+      ],
+      "kind": "AXIS_MEMBER",
+      "recommendation": "Specific member recognition first; broad demand_mode is a classification axis, not a synonym. Parent relation may be explicit metadata, not duplicate extracted credit.",
+      "examples": [
+        {
+          "text": "low demand 운전 모드에서 안전기능을 평가한다.",
+          "expect": "low_demand explicit; no automatic second score for demand_mode"
+        },
+        {
+          "text": "운전 모드는 요구 빈도와 운전 형태로 구분한다.",
+          "expect": "demand_mode; no inferred individual member"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "단위 시험",
+      "ids": [
+        "software_test",
+        "unit_test"
+      ],
+      "kind": "PARENT_CHILD",
+      "recommendation": "Prefer explicit test stage; preserve parent as taxonomy not synonym or separate score. Keep legacy aliases until compatibility tests pass.",
+      "examples": [
+        {
+          "text": "단위 시험에서 해당 시험을 수행한다.",
+          "expect": "unit_test explicit; no extra generic test credit"
+        },
+        {
+          "text": "소프트웨어 시험을 계획한다.",
+          "expect": "software_test only; no inferred stage"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "단위시험",
+      "ids": [
+        "software_test",
+        "unit_test"
+      ],
+      "kind": "PARENT_CHILD",
+      "recommendation": "Prefer explicit test stage; preserve parent as taxonomy not synonym or separate score. Keep legacy aliases until compatibility tests pass.",
+      "examples": [
+        {
+          "text": "단위시험에서 해당 시험을 수행한다.",
+          "expect": "unit_test explicit; no extra generic test credit"
+        },
+        {
+          "text": "소프트웨어 시험을 계획한다.",
+          "expect": "software_test only; no inferred stage"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "목표 sil",
+      "ids": [
+        "sil_requirement",
+        "target_sil"
+      ],
+      "kind": "NEAR_SYNONYM_ROLE",
+      "recommendation": "Target SIL and SIL requirement may be co-referential for a specified SIF, but requirement and achieved SIL are distinct. Retain both IDs and use contract-specific selection; no merge or double credit before owner review.",
+      "examples": [
+        {
+          "text": "목표 SIL은 개별 SIF의 요구 안전무결성 수준이다.",
+          "expect": "target/requirement role context; no achieved SIL inference or duplicate score"
+        },
+        {
+          "text": "목표 SIL 2이나 달성 수준은 확인되지 않았다.",
+          "expect": "target only; achieved level unresolved"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "시스템 시험",
+      "ids": [
+        "software_test",
+        "system_test"
+      ],
+      "kind": "PARENT_CHILD",
+      "recommendation": "Prefer explicit test stage; preserve parent as taxonomy not synonym or separate score. Keep legacy aliases until compatibility tests pass.",
+      "examples": [
+        {
+          "text": "시스템 시험에서 해당 시험을 수행한다.",
+          "expect": "system_test explicit; no extra generic test credit"
+        },
+        {
+          "text": "소프트웨어 시험을 계획한다.",
+          "expect": "software_test only; no inferred stage"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "시스템시험",
+      "ids": [
+        "software_test",
+        "system_test"
+      ],
+      "kind": "PARENT_CHILD",
+      "recommendation": "Prefer explicit test stage; preserve parent as taxonomy not synonym or separate score. Keep legacy aliases until compatibility tests pass.",
+      "examples": [
+        {
+          "text": "시스템시험에서 해당 시험을 수행한다.",
+          "expect": "system_test explicit; no extra generic test credit"
+        },
+        {
+          "text": "소프트웨어 시험을 계획한다.",
+          "expect": "software_test only; no inferred stage"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "요구 sil",
+      "ids": [
+        "sil_requirement",
+        "target_sil"
+      ],
+      "kind": "NEAR_SYNONYM_ROLE",
+      "recommendation": "Target SIL and SIL requirement may be co-referential for a specified SIF, but requirement and achieved SIL are distinct. Retain both IDs and use contract-specific selection; no merge or double credit before owner review.",
+      "examples": [
+        {
+          "text": "목표 SIL은 개별 SIF의 요구 안전무결성 수준이다.",
+          "expect": "target/requirement role context; no achieved SIL inference or duplicate score"
+        },
+        {
+          "text": "목표 SIL 2이나 달성 수준은 확인되지 않았다.",
+          "expect": "target only; achieved level unresolved"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "잔여 사건빈도",
+      "ids": [
+        "initiating_event_frequency",
+        "residual_frequency"
+      ],
+      "kind": "ROLE_CONFLATION",
+      "recommendation": "Prefer residual_frequency for explicit post-mitigation/residual wording; initiating frequency only with explicit initiating-event context. Do not infer equality from dimensional similarity; symbolic F_residual is locally scoped and must not be forced globally.",
+      "examples": [
+        {
+          "text": "잔여 사건빈도는 보호계층 적용 후의 빈도이다.",
+          "expect": "residual_frequency; not initiating_event_frequency"
+        },
+        {
+          "text": "개시사건 빈도에 독립 보호계층의 실패확률을 반영한다.",
+          "expect": "initiating_event_frequency; residual output only when stated"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "통합 시험",
+      "ids": [
+        "integration_test",
+        "software_test"
+      ],
+      "kind": "PARENT_CHILD",
+      "recommendation": "Prefer explicit test stage; preserve parent as taxonomy not synonym or separate score. Keep legacy aliases until compatibility tests pass.",
+      "examples": [
+        {
+          "text": "통합 시험에서 해당 시험을 수행한다.",
+          "expect": "integration_test explicit; no extra generic test credit"
+        },
+        {
+          "text": "소프트웨어 시험을 계획한다.",
+          "expect": "software_test only; no inferred stage"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "통합시험",
+      "ids": [
+        "integration_test",
+        "software_test"
+      ],
+      "kind": "PARENT_CHILD",
+      "recommendation": "Prefer explicit test stage; preserve parent as taxonomy not synonym or separate score. Keep legacy aliases until compatibility tests pass.",
+      "examples": [
+        {
+          "text": "통합시험에서 해당 시험을 수행한다.",
+          "expect": "integration_test explicit; no extra generic test credit"
+        },
+        {
+          "text": "소프트웨어 시험을 계획한다.",
+          "expect": "software_test only; no inferred stage"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    }
+  ],
+  "predicate_collision_reviews": [
+    {
+      "alias": "trace",
+      "ids": [
+        "provides",
+        "traces"
+      ],
+      "kind": "PROVISION_VS_TRACE",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "Trace the requirement to the test report.",
+          "expect": "traces"
+        },
+        {
+          "text": "The system provides a trace function.",
+          "expect": "provides (function), not automatic traces"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "검증",
+      "ids": [
+        "verified_by",
+        "verifies"
+      ],
+      "kind": "INVERSE_DIRECTION",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "단위시험이 모듈 명세 충족 여부를 검증한다.",
+          "expect": "verifies (test→specification)"
+        },
+        {
+          "text": "모듈 명세는 단위시험으로 검증된다.",
+          "expect": "verified_by (specification→test)"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "결정",
+      "ids": [
+        "classified_by",
+        "mapped_from"
+      ],
+      "kind": "CLASSIFICATION_VS_MAPPING",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "설비를 위험도에 따라 분류한다.",
+          "expect": "classified_by"
+        },
+        {
+          "text": "목표 PFDavg를 SIL 구간에 매핑해 목표 SIL을 결정한다.",
+          "expect": "mapped_from (SIL subject; PFDavg source)"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "구분",
+      "ids": [
+        "classified_by",
+        "distinct_from"
+      ],
+      "kind": "CLASSIFICATION_VS_DISTINCTION",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "안전기능을 요구 모드에 따라 구분한다.",
+          "expect": "classified_by"
+        },
+        {
+          "text": "PFDavg와 PFH는 구분되는 지표이다.",
+          "expect": "distinct_from"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "대응",
+      "ids": [
+        "corresponds_to",
+        "mapped_from"
+      ],
+      "kind": "CORRESPONDENCE_VS_MAPPING",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "개발 단계와 시험 단계가 대응한다.",
+          "expect": "corresponds_to"
+        },
+        {
+          "text": "목표 SIL은 적용 표준의 목표 PFDavg 구간에 대응하여 정해진다.",
+          "expect": "mapped_from only with explicit mapping and direction"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "연결",
+      "ids": [
+        "corresponds_to",
+        "provides",
+        "traces"
+      ],
+      "kind": "CORRESPONDENCE_PROVISION_TRACE",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "요구사항과 시험 결과를 추적 가능하게 연결한다.",
+          "expect": "traces"
+        },
+        {
+          "text": "두 단계가 연결된다.",
+          "expect": "ambiguous; no provides or traces without context"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "정의",
+      "ids": [
+        "defined_by",
+        "defines"
+      ],
+      "kind": "INVERSE_DIRECTION",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "표준은 안전기능을 정의한다.",
+          "expect": "defines (standard→concept)"
+        },
+        {
+          "text": "안전기능은 표준의 정의로 규정된다.",
+          "expect": "defined_by (concept→definition/source)"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "추적",
+      "ids": [
+        "provides",
+        "traces"
+      ],
+      "kind": "PROVISION_VS_TRACE",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "요구사항에서 시험 결과까지 추적한다.",
+          "expect": "traces"
+        },
+        {
+          "text": "시스템이 추적 기능을 제공한다.",
+          "expect": "provides (function), not automatic traces"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "통제",
+      "ids": [
+        "controls",
+        "manages"
+      ],
+      "kind": "CONTROL_VS_MANAGEMENT",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "제어기는 공정 온도를 통제한다.",
+          "expect": "controls"
+        },
+        {
+          "text": "변경관리 절차는 문서 개정을 통제한다.",
+          "expect": "manages"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "평가",
+      "ids": [
+        "qualifies_as",
+        "validates"
+      ],
+      "kind": "VALIDATION_VS_QUALIFICATION",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "사용 목적에 맞는 시스템인지 평가한다.",
+          "expect": "validates if intended-use evidence stated"
+        },
+        {
+          "text": "기준 충족을 확인하여 독립 보호계층으로 인정한다.",
+          "expect": "qualifies_as"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    },
+    {
+      "alias": "확인",
+      "ids": [
+        "checks",
+        "validates"
+      ],
+      "kind": "CHECK_VS_VALIDATION",
+      "recommendation": "Resolve using explicit subject/object types, direction and clause context; ambiguous cue alone is insufficient. Preserve existing predicate IDs and legacy behavior until compatibility and negative/conditional tests are executed.",
+      "examples": [
+        {
+          "text": "단자 체결 상태를 확인한다.",
+          "expect": "checks"
+        },
+        {
+          "text": "설치된 시스템이 의도된 사용 목적에 적합한지 확인한다.",
+          "expect": "validates when explicitly established"
+        }
+      ],
+      "status": "REVIEW_ONLY",
+      "applied": false,
+      "score_effect": "none"
+    }
+  ],
+  "additional_negative_controls": [
+    {
+      "id": "eq_negation",
+      "text": "PFDavg는 PFH와 동일하지 않다.",
+      "expect": "No positive equivalent_to claim; explicit distinction may be valid if contract owns it."
+    },
+    {
+      "id": "eq_copula",
+      "text": "PFDavg는 저요구 모드의 평균 요구 시 고장확률이다.",
+      "expect": "Copula alone does not prove equality between independent quantity roles."
+    },
+    {
+      "id": "condition_omission",
+      "text": "차압은 유량과 관계가 있다.",
+      "expect": "Do not infer nonchoked turbulent conditions, fixed density or correction factors."
+    },
+    {
+      "id": "wrong_role",
+      "text": "기시사건 빈도는 잔여 사건빈도와 같지 않다.",
+      "expect": "Preserve separate roles, no same-subject self relation."
+    },
+    {
+      "id": "pitot_direction",
+      "text": "피토관으로 정체압과 정압의 차이를 측정한다.",
+      "expect": "Review active measures vs measured_by direction; no new predicate or alias yet."
+    }
+  ],
+  "migration_plan": [
+    "Freeze original IDs, source blobs and expected behavior on baseline.",
+    "Audit contracts referencing both colliding IDs; classify role distinction, taxonomy, inverse direction or genuine synonym.",
+    "Add explicit context-specific alias resolution in a separate reviewable change only after owners confirm; ambiguous cases abstain rather than grant new score.",
+    "Run targeted extraction tests including existing legacy behavior, positive/negative/conditional paraphrases and double-credit protections; compare exact baseline failure IDs; run existing release and full regression before promotion."
+  ],
+  "validation": {
+    "exact_explicit_collision_sets_match_prior_reports": true,
+    "concept_collisions": 15,
+    "predicate_collisions": 11,
+    "reviewed_collision_groups": 26,
+    "designed_text_cases": 57,
+    "execution": "NOT_RUN",
+    "full_pytest": "NOT_RUN"
+  },
+  "limitations": [
+    "No runtime repository access in this connector session; designed examples are specifications, not executed tests.",
+    "No alias edits, score changes, stage exit or release claim.",
+    "111 relation candidates and global contract-reference audit still outstanding."
+  ]
+}
