@@ -7,9 +7,9 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "UNVERIFIED": 19,
-    "SUPPORTED_WITH_SCOPE": 4,
-    "PARTIALLY_SUPPORTED": 13,
+    "UNVERIFIED": 22,
+    "SUPPORTED_WITH_SCOPE": 3,
+    "PARTIALLY_SUPPORTED": 11,
     "DERIVED_WITH_SCOPE": 1
   },
   "rows": [
@@ -699,29 +699,60 @@
     {
       "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
       "anchor_id": "ipgse_dc_supply_distribution",
-      "statement": "DC 계장 전원은 전원장치 용량, 분배 전압강하, 퓨즈·분기 선택협조, 공통 귀로 임피던스 및 부하 과도변화를 함께 검토한다.",
+      "statement": "DC 계장 전원은 power-supply capacity, distribution voltage drop, fuse/branch selectivity, common return impedance와 load transient를 함께 검토해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Rockwell 1770-4.1 Wiring and Grounding Guidelines, raceway and power distribution; Rockwell ControlLogix Power Load and Transformer Sizing",
       "source_urls": [
         "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf",
         "https://literature.rockwellautomation.com/idc/groups/literature/documents/td/1756-td005_-en-e.pdf"
       ],
-      "reason": "DC 부하별 공급기 용량, 배전과 귀환경로 고려를 확인했다. 분기 선택협조·배선강하 및 과도부하의 수치는 해당 전원회로 설계에 의존한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+          "anchor_id": "ipgse_dc_supply_distribution",
+          "statement": "DC 계장 전원은 전원장치 용량, 분배 전압강하, 퓨즈·분기 선택협조, 공통 귀로 임피던스 및 부하 과도변화를 함께 검토한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Rockwell 1770-4.1 Wiring and Grounding Guidelines, raceway and power distribution; Rockwell ControlLogix Power Load and Transformer Sizing",
+          "source_urls": [
+            "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf",
+            "https://literature.rockwellautomation.com/idc/groups/literature/documents/td/1756-td005_-en-e.pdf"
+          ],
+          "reason": "DC 부하별 공급기 용량, 배전과 귀환경로 고려를 확인했다. 분기 선택협조·배선강하 및 과도부하의 수치는 해당 전원회로 설계에 의존한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
       "anchor_id": "ipgse_filter_entry_bonding",
-      "statement": "전원선 EMI 필터는 외함 전원 인입부 가까이에 배치하고 필터 전후 배선을 분리하며 짧고 낮은 임피던스의 섀시 본딩을 확보하여 고주파 우회결합을 줄인다. 구체적 배치는 제품 지침과 설치구조에 따른다.",
+      "statement": "Power-line EMI filter는 enclosure power entry 가까이에 설치하고, unfiltered input과 filtered output 배선을 분리하며, 짧고 낮은 임피던스의 chassis bond를 확보해 고주파 우회결합을 줄인다. 구체 배치는 제품 지침과 설치 구조에 따른다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Rockwell 1770-4.1 Wiring and Grounding Guidelines, raceway and power distribution",
       "source_urls": [
         "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf"
       ],
-      "reason": "전원 배선 분리, 섀시의 낮은 임피던스 본딩과 필터링을 확인했다. 범용 필터의 인입 위치 및 입출력 케이블 이격 상세는 제품별 지침이 필요하다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+          "anchor_id": "ipgse_filter_entry_bonding",
+          "statement": "전원선 EMI 필터는 외함 전원 인입부 가까이에 배치하고 필터 전후 배선을 분리하며 짧고 낮은 임피던스의 섀시 본딩을 확보하여 고주파 우회결합을 줄인다. 구체적 배치는 제품 지침과 설치구조에 따른다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Rockwell 1770-4.1 Wiring and Grounding Guidelines, raceway and power distribution",
+          "source_urls": [
+            "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf"
+          ],
+          "reason": "전원 배선 분리, 섀시의 낮은 임피던스 본딩과 필터링을 확인했다. 범용 필터의 인입 위치 및 입출력 케이블 이격 상세는 제품별 지침이 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
@@ -766,16 +797,32 @@
     {
       "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
       "anchor_id": "ipgse_ups_bypass_grounding",
-      "statement": "UPS의 정상·배터리·바이패스 운전 및 전환 시 중성선과 접지 기준이 설비의 접지 체계와 일치하는지 확인한다. 회로구조를 확인하지 않고 중성선을 임의 결선하지 않는다.",
+      "statement": "UPS의 normal·battery·bypass 운전과 transfer 시 neutral/ground reference가 설비 접지 체계와 일관되는지 확인해야 하며 topology를 확인하지 않고 neutral을 임의 결선해서는 안 된다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Schneider Galaxy VS installation / Easy UPS earthing principles",
       "source_urls": [
         "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
         "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
       ],
-      "reason": "바이패스 및 중성선·PE 연결을 제조사에 지정된 접지 계통별 그림에 맞추는 요건을 확인했다. 임의 결선은 허용조건을 벗어날 수 있다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+          "anchor_id": "ipgse_ups_bypass_grounding",
+          "statement": "UPS의 정상·배터리·바이패스 운전 및 전환 시 중성선과 접지 기준이 설비의 접지 체계와 일치하는지 확인한다. 회로구조를 확인하지 않고 중성선을 임의 결선하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Schneider Galaxy VS installation / Easy UPS earthing principles",
+          "source_urls": [
+            "https://download.se.com/files?p_Doc_Ref=990-91262_EN&p_File_Name=990-91262E_EN.pdf&p_enDocType=User+guide",
+            "https://productinfo.se.com/easyups3s_ul/990-6496-easy-ups-3s-208-v-ul-earthing-principles/English/990-6496A_EN.pdf"
+          ],
+          "reason": "바이패스 및 중성선·PE 연결을 제조사에 지정된 접지 계통별 그림에 맞추는 요건을 확인했다. 임의 결선은 허용조건을 벗어날 수 있다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
