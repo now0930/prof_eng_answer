@@ -1,0 +1,759 @@
+{
+  "reviewed_commit": "27b420b1ba4164fe81670560d3e3be67da411890",
+  "offset": 28,
+  "inventory_total": 89,
+  "registry_blobs": {
+    "engineering_concepts": "b70a99c8cdc4e069d2dcf32c18a5efbdafa921ad",
+    "quantities": "06c64c708f3fc0102d178747058e92e167a8d9d2",
+    "canonical_predicates": "0737a003975423ba58fafd1b1384ab7080a4d2e5",
+    "engineering_invariants": "9befc7138a590d4d73112679edfa037fa24f6416"
+  },
+  "rows": [
+    {
+      "topic_id": "fiber_optic_link_modes_dispersion_loss_otdr_diagnostics",
+      "blob": "129bc22632816e5117bac29aff5366c1c336f84b",
+      "contract": false
+    },
+    {
+      "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+      "blob": "9323c0e3c064fc8d19c3e548c306fe72ef3e17b8",
+      "contract": false
+    },
+    {
+      "topic_id": "flow_measurement_meter_principles_velocity_selection",
+      "blob": "d72437d9404f88731c14139b67b6ebb8cccf8ccd",
+      "contract": true,
+      "fact_count": 21,
+      "requirement_count": 12,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "volumetric_flow_from_area_average_velocity",
+          "subject": "volumetric_flow",
+          "predicate": "equivalent_to",
+          "object": "area_average_velocity_product",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "mass_flow_density_volume_relation",
+          "subject": "mass_flow",
+          "predicate": "equivalent_to",
+          "object": "density_volume_flow_product",
+          "polarity": "positive",
+          "conditions": [
+            "uniform_density"
+          ]
+        },
+        {
+          "fact_id": "mass_flow_distinct_from_volume_flow",
+          "subject": "mass_flow",
+          "predicate": "equivalent_to",
+          "object": "volumetric_flow",
+          "polarity": "negative"
+        },
+        {
+          "fact_id": "pitot_measures_pressure_difference",
+          "subject": "pitot_tube",
+          "predicate": "measured_by",
+          "object": "total_static_pressure_difference",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "variable_area_uses_float_position",
+          "subject": "variable_area_flow_meter",
+          "predicate": "measured_by",
+          "object": "float_equilibrium_position",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "turbine_uses_rotor_rotation_frequency",
+          "subject": "turbine_flow_meter",
+          "predicate": "measured_by",
+          "object": "rotor_rotation_frequency",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "vortex_uses_shedding_frequency",
+          "subject": "vortex_flow_meter",
+          "predicate": "measured_by",
+          "object": "vortex_shedding_frequency",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "positive_displacement_counts_metered_volume",
+          "subject": "positive_displacement_flow_meter",
+          "predicate": "counts",
+          "object": "metering_chamber_cycles",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "electromagnetic_applies_to_conductive_fluid",
+          "subject": "electromagnetic_flow_meter",
+          "predicate": "applies_to",
+          "object": "conductive_fluid",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "electromagnetic_not_applies_to_nonconductive_fluid",
+          "subject": "electromagnetic_flow_meter",
+          "predicate": "applies_to",
+          "object": "nonconductive_fluid",
+          "polarity": "negative"
+        },
+        {
+          "fact_id": "transit_time_uses_transit_time_difference",
+          "subject": "ultrasonic_transit_time_flow_meter",
+          "predicate": "measured_by",
+          "object": "transit_time_difference",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "doppler_uses_frequency_shift",
+          "subject": "ultrasonic_doppler_flow_meter",
+          "predicate": "measured_by",
+          "object": "doppler_frequency_shift",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "coriolis_uses_tube_phase_response",
+          "subject": "coriolis_flow_meter",
+          "predicate": "measured_by",
+          "object": "vibrating_tube_phase_response",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "thermal_uses_heat_transfer",
+          "subject": "thermal_flow_meter",
+          "predicate": "measured_by",
+          "object": "flow_induced_heat_transfer",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "dp_meter_has_primary_element_examples",
+          "subject": "flowmeter_primary_element",
+          "predicate": "composed_of",
+          "object": "orifice_plate",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "dp_meter_nozzle_example",
+          "subject": "flowmeter_primary_element",
+          "predicate": "composed_of",
+          "object": "flow_nozzle",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "dp_meter_venturi_example",
+          "subject": "flowmeter_primary_element",
+          "predicate": "composed_of",
+          "object": "venturi_tube",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "dp_meter_square_root_pressure_relation",
+          "subject": "differential_pressure_flow_meter",
+          "predicate": "proportional_to",
+          "object": "square_root_pressure_difference",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "laminar_meter_linear_pressure_relation",
+          "subject": "laminar_flow_meter",
+          "predicate": "proportional_to",
+          "object": "pressure_difference_flow_basis",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "dp_meter_qualified_by_conditions",
+          "subject": "differential_pressure_flow_meter",
+          "predicate": "requires",
+          "object": "dp_conversion_conditions",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "laminar_meter_qualified_by_conditions",
+          "subject": "laminar_flow_meter",
+          "predicate": "qualified_by",
+          "object": "laminar_viscosity_geometry_conditions",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "flow_volumetric_rate_area_integral",
+          "required_fact_ids": [
+            "volumetric_flow_from_area_average_velocity"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "flow_mass_rate_density_relation",
+          "required_fact_ids": [
+            "mass_flow_density_volume_relation",
+            "mass_flow_distinct_from_volume_flow"
+          ],
+          "minimum_match_count": 1,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "flow_mass_volume_rate_conflation",
+          "contradiction_recommended_ceiling": 12
+        },
+        {
+          "requirement_id": "flow_pitot_local_velocity",
+          "required_fact_ids": [
+            "pitot_measures_pressure_difference"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "flow_variable_area_meter",
+          "required_fact_ids": [
+            "variable_area_uses_float_position"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "flow_positive_displacement_meter",
+          "required_fact_ids": [
+            "positive_displacement_counts_metered_volume"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "flow_meter_principle_taxonomy",
+          "required_fact_ids": [
+            "turbine_uses_rotor_rotation_frequency",
+            "vortex_uses_shedding_frequency",
+            "electromagnetic_applies_to_conductive_fluid",
+            "electromagnetic_not_applies_to_nonconductive_fluid"
+          ],
+          "minimum_match_count": 2,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "flow_magnetic_meter_nonconductive_fatal",
+          "contradiction_recommended_ceiling": 12
+        },
+        {
+          "requirement_id": "flow_ultrasonic_transit_doppler",
+          "required_fact_ids": [
+            "transit_time_uses_transit_time_difference",
+            "doppler_uses_frequency_shift"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "flow_coriolis_thermal_mass",
+          "required_fact_ids": [
+            "coriolis_uses_tube_phase_response",
+            "thermal_uses_heat_transfer"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "flow_dp_primary_element_conditions",
+          "required_fact_ids": [
+            "dp_meter_has_primary_element_examples",
+            "dp_meter_nozzle_example",
+            "dp_meter_venturi_example",
+            "dp_meter_square_root_pressure_relation"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "flow_laminar_pressure_relation",
+          "required_fact_ids": [
+            "laminar_meter_linear_pressure_relation"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "flow_dp_conversion_conditions",
+          "required_fact_ids": [
+            "dp_meter_qualified_by_conditions"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "flow_laminar_regime_conditions",
+          "required_fact_ids": [
+            "laminar_meter_qualified_by_conditions"
+          ],
+          "minimum_match_count": 1
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "fluid_power_hydraulic_pneumatic_systems_circuit_principles_selection",
+      "blob": "721cf21afea288a30fe7cc2d7d766eb1b5986bbb",
+      "contract": true,
+      "fact_count": 4,
+      "requirement_count": 2,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "hydraulic_system_uses_liquid",
+          "subject": "hydraulic_system",
+          "predicate": "uses_working_fluid",
+          "object": "liquid",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "hydraulic_system_not_gas",
+          "subject": "hydraulic_system",
+          "predicate": "uses_working_fluid",
+          "object": "gas",
+          "polarity": "negative"
+        },
+        {
+          "fact_id": "pneumatic_system_uses_gas",
+          "subject": "pneumatic_system",
+          "predicate": "uses_working_fluid",
+          "object": "gas",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "pneumatic_system_not_liquid",
+          "subject": "pneumatic_system",
+          "predicate": "uses_working_fluid",
+          "object": "liquid",
+          "polarity": "negative"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "hydraulic_working_fluid",
+          "required_fact_ids": [
+            "hydraulic_system_uses_liquid",
+            "hydraulic_system_not_gas"
+          ],
+          "minimum_match_count": 1,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "fluid_power_hydraulic_working_fluid_fatal",
+          "contradiction_recommended_ceiling": 12
+        },
+        {
+          "requirement_id": "pneumatic_working_fluid",
+          "required_fact_ids": [
+            "pneumatic_system_uses_gas",
+            "pneumatic_system_not_liquid"
+          ],
+          "minimum_match_count": 1,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "fluid_power_pneumatic_working_fluid_fatal",
+          "contradiction_recommended_ceiling": 12
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "blob": "d81335e5995d3d0531174b68351d8b810a1fb13f",
+      "contract": true,
+      "fact_count": 6,
+      "requirement_count": 2,
+      "binding_count": 1,
+      "facts": [
+        {
+          "fact_id": "pfdavg_applies_to_low_demand",
+          "subject": "pfdavg",
+          "predicate": "applies_to",
+          "object": "low_demand",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "pfh_applies_to_high_demand",
+          "subject": "pfh",
+          "predicate": "applies_to",
+          "object": "high_demand",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "pfh_applies_to_continuous_demand",
+          "subject": "pfh",
+          "predicate": "applies_to",
+          "object": "continuous_demand",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "pfdavg_not_failure_rate",
+          "subject": "pfdavg",
+          "predicate": "equivalent_to",
+          "object": "failure_rate",
+          "polarity": "negative"
+        },
+        {
+          "fact_id": "pfdavg_has_dimensionless_dimension",
+          "subject": "pfdavg",
+          "predicate": "has_dimension",
+          "object": "dimensionless",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "pfh_has_inverse_time_dimension",
+          "subject": "pfh",
+          "predicate": "has_dimension",
+          "object": "inverse_time",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "demand_mode_metric_selection",
+          "required_fact_ids": [
+            "pfdavg_applies_to_low_demand",
+            "pfh_applies_to_high_demand",
+            "pfh_applies_to_continuous_demand"
+          ],
+          "minimum_match_count": 2,
+          "allow_subject_mention_partial": true
+        },
+        {
+          "requirement_id": "quantitative_verification_dimension",
+          "required_fact_ids": [
+            "pfdavg_not_failure_rate",
+            "pfdavg_has_dimensionless_dimension",
+            "pfh_has_inverse_time_dimension"
+          ],
+          "minimum_match_count": 2
+        }
+      ],
+      "bindings": [
+        {
+          "invariant_code": "DIMENSIONALLY_INVALID_COMPARISON",
+          "rule_id": "failure_rate_compared_directly_to_pfd",
+          "classification": "fatal",
+          "requirement_refs": [
+            "demand_mode_metric_selection",
+            "quantitative_verification_dimension"
+          ],
+          "recommended_ceiling": 13
+        }
+      ],
+      "issues": [
+        {
+          "kind": "unknown_concept",
+          "detail": {
+            "fact": "pfdavg_has_dimensionless_dimension",
+            "field": "object",
+            "id": "dimensionless"
+          }
+        },
+        {
+          "kind": "unknown_predicate",
+          "detail": {
+            "fact": "pfdavg_has_dimensionless_dimension",
+            "id": "has_dimension"
+          }
+        },
+        {
+          "kind": "unknown_concept",
+          "detail": {
+            "fact": "pfh_has_inverse_time_dimension",
+            "field": "object",
+            "id": "inverse_time"
+          }
+        },
+        {
+          "kind": "unknown_predicate",
+          "detail": {
+            "fact": "pfh_has_inverse_time_dimension",
+            "id": "has_dimension"
+          }
+        }
+      ],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "hazardous_area_explosion_protection_intrinsic_safety_equipment_selection",
+      "blob": "a00076c7c3c4313a272459c5838900e57f077ad8",
+      "contract": false
+    },
+    {
+      "topic_id": "hazardous_environment_control_measures_rail_power_building_fail_safe_functional_hazards",
+      "blob": "b4780863b7934a915dd6f02e3b39e476484ac6c0",
+      "contract": false
+    },
+    {
+      "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+      "blob": "ca3f9b1556ea75065d18b54e8ef632c8d287abe6",
+      "contract": true,
+      "fact_count": 15,
+      "requirement_count": 9,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "scenario_has_initiating_event",
+          "subject": "lopa_scenario",
+          "predicate": "bounded_by",
+          "object": "initiating_event",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "scenario_has_consequence_endpoint",
+          "subject": "lopa_scenario",
+          "predicate": "bounded_by",
+          "object": "consequence_endpoint",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "initiating_frequency_represents_cause_occurrence",
+          "subject": "initiating_event_frequency",
+          "predicate": "represents",
+          "object": "cause_occurrence_frequency",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "initiating_frequency_uses_reliability_data",
+          "subject": "initiating_event_frequency",
+          "predicate": "derived_from",
+          "object": "operating_reliability_data",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "ipl_requires_independent_verifiable_protection",
+          "subject": "independent_protection_layer",
+          "predicate": "qualifies_as",
+          "object": "independent_verifiable_protection",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "residual_frequency_uses_initiator_modifiers_ipls",
+          "subject": "residual_frequency",
+          "predicate": "derived_from",
+          "object": "initiating_modifiers_ipls",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "residual_frequency_uses_existing_ipls",
+          "subject": "residual_frequency",
+          "predicate": "derived_from",
+          "object": "independent_protection_layer",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "required_rrf_uses_residual_tolerable_ratio",
+          "subject": "required_rrf",
+          "predicate": "derived_by_ratio",
+          "object": "residual_tolerable_frequency_ratio",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "target_pfd_uses_inverse_rrf",
+          "subject": "target_probability",
+          "predicate": "derived_by_ratio",
+          "object": "inverse_required_rrf",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "target_pfd_uses_event_frequency_ratio",
+          "subject": "target_probability",
+          "predicate": "derived_by_ratio",
+          "object": "event_frequencies",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "target_sil_maps_integrity_band",
+          "subject": "target_sil",
+          "predicate": "mapped_from",
+          "object": "sil_integrity_band",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "sif_failure_contains_sensor_logic_final",
+          "subject": "overall_sif_failure",
+          "predicate": "composed_of",
+          "object": "sensor_logic_final_element",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "sis_architecture_contains_sensor_logic_final",
+          "subject": "safety_instrumented_system",
+          "predicate": "composed_of",
+          "object": "sensor_logic_final_element",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "sif_boundary_defines_safe_constraints",
+          "subject": "sif_functional_boundary",
+          "predicate": "defines",
+          "object": "safe_function_constraints",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "lopa_result_handed_to_srs",
+          "subject": "lopa_result",
+          "predicate": "handed_off_to",
+          "object": "srs_inputs",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "hazop_lopa_lopa_scenario_boundary",
+          "required_fact_ids": [
+            "scenario_has_initiating_event",
+            "scenario_has_consequence_endpoint"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "hazop_lopa_initiating_event_frequency",
+          "required_fact_ids": [
+            "initiating_frequency_represents_cause_occurrence",
+            "initiating_frequency_uses_reliability_data"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "hazop_lopa_ipl_definition",
+          "required_fact_ids": [
+            "ipl_requires_independent_verifiable_protection"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "hazop_lopa_residual_frequency_after_existing_ipls",
+          "required_fact_ids": [
+            "residual_frequency_uses_initiator_modifiers_ipls",
+            "residual_frequency_uses_existing_ipls"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "hazop_lopa_required_rrf",
+          "required_fact_ids": [
+            "required_rrf_uses_residual_tolerable_ratio"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "hazop_lopa_pfdavg_rrf_relation",
+          "required_fact_ids": [
+            "target_pfd_uses_inverse_rrf",
+            "target_pfd_uses_event_frequency_ratio"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "hazop_lopa_sil_band_mapping",
+          "required_fact_ids": [
+            "target_sil_maps_integrity_band"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "hazop_lopa_sif_allocation_boundary",
+          "required_fact_ids": [
+            "sif_failure_contains_sensor_logic_final",
+            "sis_architecture_contains_sensor_logic_final",
+            "sif_boundary_defines_safe_constraints"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "hazop_lopa_srs_handoff",
+          "required_fact_ids": [
+            "lopa_result_handed_to_srs"
+          ],
+          "minimum_match_count": 1
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture",
+      "blob": "a59b4f1081ce168c5145f81a9b9560b702c89e94",
+      "contract": true,
+      "fact_count": 4,
+      "requirement_count": 1,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "hipps_not_equivalent_to_relief",
+          "subject": "hipps",
+          "predicate": "equivalent_to",
+          "object": "relief_system",
+          "polarity": "negative"
+        },
+        {
+          "fact_id": "hipps_distinct_from_relief",
+          "subject": "hipps",
+          "predicate": "distinct_from",
+          "object": "relief_system",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "hipps_controls_overpressure_prevention",
+          "subject": "hipps",
+          "predicate": "controls",
+          "object": "overpressure_prevention",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "relief_controls_post_event_relief",
+          "subject": "relief_system",
+          "predicate": "controls",
+          "object": "post_event_relief",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "hipps_relief_role_boundary",
+          "required_fact_ids": [
+            "hipps_not_equivalent_to_relief",
+            "hipps_distinct_from_relief",
+            "hipps_controls_overpressure_prevention",
+            "relief_controls_post_event_relief"
+          ],
+          "minimum_match_count": 2,
+          "allow_subject_mention_partial": true,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "hipps_equals_relief_valve",
+          "contradiction_recommended_ceiling": 10
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+      "blob": "d57e46de489ef3c3e31327f83b350001e2ee13a4",
+      "contract": false
+    },
+    {
+      "topic_id": "hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "blob": "3e15b397a800c02b3cc8da58a2be5f879fc2df03",
+      "contract": false
+    },
+    {
+      "topic_id": "humidity_measurement_capacitive_resistive_dew_point_selection_compensation",
+      "blob": "fe4244327f9131aa1e8847f4f4cdbdef818c5a11",
+      "contract": false
+    },
+    {
+      "topic_id": "industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle",
+      "blob": "5db750da5c7aebab248ebb74dd396169a3cc18f3",
+      "contract": false
+    },
+    {
+      "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
+      "blob": "b8462b3666bbd5e6fe1bf4bf3ad523b0836d76f4",
+      "contract": false
+    }
+  ],
+  "status": "STATIC_AUDIT_ONLY",
+  "score_effect": "none",
+  "tests": "NOT_RUN"
+}
