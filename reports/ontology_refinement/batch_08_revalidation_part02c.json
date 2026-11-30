@@ -10,8 +10,8 @@
   "accessed_on": "2026-11-30",
   "counts": {
     "PARTIALLY_SUPPORTED": 18,
-    "SUPPORTED_WITH_SCOPE": 7,
-    "UNVERIFIED": 1
+    "SUPPORTED_WITH_SCOPE": 6,
+    "UNVERIFIED": 2
   },
   "rows": [
     {
@@ -306,16 +306,32 @@
     {
       "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
       "anchor_id": "sw01_reliability_definition",
-      "statement": "신뢰도(Reliability)는 규정된 조건과 기간 동안 요구기능을 고장 없이 수행할 확률로 시간구간을 포함하는 개념이다.",
+      "statement": "Reliability는 정해진 조건과 기간 동안 요구기능을 고장 없이 수행할 확률이며 시간구간을 포함하는 개념이다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "NASA KSC Reliability, Reliability definition",
       "source_urls": [
         "https://extapps.ksc.nasa.gov/Reliability/"
       ],
-      "reason": "NASA defines reliability as probability of intended function without failure for a specified time interval and conditions. Anchor correctly preserves both interval and conditions.",
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
       "remaining_action": "State mission interval, operating conditions and evidence/data source for the reliability estimate.",
-      "approval": "NOT_APPROVED"
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+          "anchor_id": "sw01_reliability_definition",
+          "statement": "신뢰도(Reliability)는 규정된 조건과 기간 동안 요구기능을 고장 없이 수행할 확률로 시간구간을 포함하는 개념이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "NASA KSC Reliability, Reliability definition",
+          "source_urls": [
+            "https://extapps.ksc.nasa.gov/Reliability/"
+          ],
+          "reason": "NASA defines reliability as probability of intended function without failure for a specified time interval and conditions. Anchor correctly preserves both interval and conditions.",
+          "remaining_action": "State mission interval, operating conditions and evidence/data source for the reliability estimate.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",

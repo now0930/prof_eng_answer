@@ -1,0 +1,26 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability",
+  "rows": [
+    {
+      "fact_id": "reliability_is_time_bounded_probability_under_conditions",
+      "topic_id": "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability",
+      "anchor_id": "sw01_reliability_definition",
+      "current_statement": "신뢰도(Reliability)는 규정된 조건과 기간 동안 요구기능을 고장 없이 수행할 확률로 시간구간을 포함하는 개념이다.",
+      "restored_statement": "Reliability는 정해진 조건과 기간 동안 요구기능을 고장 없이 수행할 확률이며 시간구간을 포함하는 개념이다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[15]",
+    "$.anchors[15].statement",
+    "$.anchors[15].grading_notes",
+    "$.anchors[15].source_basis",
+    "$.anchors[15].claim",
+    "$.anchors[15].description",
+    "$.core_facts[15]"
+  ],
+  "score_effect": "none"
+}
