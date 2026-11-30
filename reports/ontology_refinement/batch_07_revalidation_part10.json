@@ -1,0 +1,306 @@
+{
+  "batch": 7,
+  "segment": 10,
+  "total": 20,
+  "source": {
+    "title": "ISO, OSHA, NASA, NIST and robotics research and implementation documentation",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "PARTIALLY_SUPPORTED": 7,
+    "SUPPORTED_WITH_SCOPE": 8,
+    "DERIVED_WITH_SCOPE": 5
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "calibration_coordinate_frame",
+      "statement": "다중 Sensor는 Intrinsic·Extrinsic Calibration과 좌표계 변환을 통해 공통 Frame에 정렬하며 Calibration Drift를 Monitoring해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ROS tf2 frame transforms and camera-IMU observability research",
+      "source_urls": [
+        "https://index.ros.org/p/tf2/",
+        "https://pgeneva.com/downloads/reports/tr_calib.pdf"
+      ],
+      "reason": "공통 좌표계로의 변환과 카메라·IMU 외부 파라미터 보정을 확인했다. 교정 드리프트의 검출 방법과 허용치는 별도 설비 기준이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "collaborative_robot_application",
+      "statement": "Collaborative robotics는 사람과 로봇시스템이 작업공간을 공유하는 application/system 개념이지, 특정 robot type이나 brand를 뜻하지 않는다. 안전성은 robot만이 아니라 실제 application의 task, end-effector·workpiece, payload, speed·force 및 작업공간과 safeguards를 포함한 risk assessment로 평가한다. ‘collaborative’ 제품 표시만으로 application 안전이 보장되지는 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISO 10218-2:2025 introduction and §3.1.1 / OSHA OTM IV.4, Industrial Robots and Robot System Safety",
+      "source_urls": [
+        "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-10218-2-2025-en.html",
+        "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4"
+      ],
+      "reason": "협동 운전은 응용 전체에서 평가하며 실제 작업, 공구·작업물, 작업공간과 보호수단이 위험을 좌우한다. 제품 유형만으로 위험평가를 대체할 수 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "common_cause_and_fault_detection",
+      "statement": "여러 센서를 사용하더라도 공통전원, 공통시야, 동일 환경, 교정 오류 및 공통 소프트웨어 결함이 남을 수 있다. 잔차, 측정값 타당성 및 센서 상태를 진단한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "ROS tf2 frame transforms and camera-IMU observability research / OSHA OTM IV.4, Industrial Robots and Robot System Safety",
+      "source_urls": [
+        "https://index.ros.org/p/tf2/",
+        "https://pgeneva.com/downloads/reports/tr_calib.pdf",
+        "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4"
+      ],
+      "reason": "동일 시야·환경·전원·보정에 의존하면 센서를 늘려도 독립성이 보장되지 않는다. 잔차 및 상태검사의 검출 능력은 고장 가정별로 검증한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "functional_safety_separation",
+      "statement": "AI 모델의 정확도와 로봇의 기능안전은 서로 다른 증적을 요구한다. 안전기능은 위험분석, 독립성, 진단, 검증 및 수명주기 관리로 입증한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISO 10218-2:2025 introduction and §3.1.1 / NIST AI RMF 1.0, MAP, MEASURE and MANAGE",
+      "source_urls": [
+        "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-10218-2-2025-en.html",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+      ],
+      "reason": "AI 성능 평가와 로봇 응용 위험평가 및 안전기능 검증을 각각 확인했다. 독립성·진단 요구는 안전기능의 위험 및 설계에 맞춘다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "human_robot_collaboration",
+      "statement": "Human–Robot Collaboration은 작업분담, 접근감지, 속도·힘 제한, 정지·복구, 의도전달, Ergonomics와 비정상상황의 인간행동을 포함한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISO 10218-2:2025 introduction and §3.1.1 / OSHA OTM IV.4, Industrial Robots and Robot System Safety",
+      "source_urls": [
+        "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-10218-2-2025-en.html",
+        "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4"
+      ],
+      "reason": "작업·접근·속도와 분리 거리·힘 제한·정지 모드를 확인했다. 의도전달과 인체공학의 고정 체크리스트는 확보하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "industrial_robot_architecture",
+      "statement": "Industrial robot 자체의 manipulator·actuator·controller 경계와, end-effector·sensor·power/interface가 포함된 robot system 경계, 그리고 주변 machine·process equipment·workpiece·safeguards까지 결합한 robot application/cell 경계를 구분해 정의한다. 안전검토는 robot 단품뿐 아니라 통합된 application과 cell에서 수행한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISO 10218-2:2025 introduction and §3.1.1 / OSHA OTM IV.4, Industrial Robots and Robot System Safety",
+      "source_urls": [
+        "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-10218-2-2025-en.html",
+        "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4"
+      ],
+      "reason": "ISO의 로봇, 로봇시스템 및 응용의 정의와 OSHA의 셀 구성 예시를 대조했다. 평가에 작업물·보호장치 및 주변 통합 설비가 포함된다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "latency_deadline_budget",
+      "statement": "Physical AI의 Loop는 Sensing, 전처리, Inference, Planning, 통신과 Actuation 지연을 합한 End-to-end Latency와 Jitter가 Control Deadline을 만족해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "ROS 2 real-time programming, latency and deadlines / MoveIt concepts, hybrid planning and planning scene",
+      "source_urls": [
+        "https://repo.test.ros2.org/en/crystal/Tutorials/Real-Time-Programming.html",
+        "https://moveit.ai/documentation/concepts/",
+        "https://moveit.picknik.ai/main/doc/concepts/hybrid_planning/hybrid_planning.html",
+        "https://moveit.picknik.ai/main/doc/concepts/planning_scene_monitor.html"
+      ],
+      "reason": "단계별 계산·전송 및 동작의 종단 지연을 합해 허용 기한과 비교한다. 병렬화·큐의 경우 실제 임계 경로와 지터를 측정해야 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "localization",
+      "statement": "Localization은 Robot 또는 이동체의 위치와 자세를 기준좌표계에서 추정하는 기능이며 Map, Landmark, Odometry와 Sensor 불확실성에 의존한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Durrant-Whyte and Bailey, SLAM Part I",
+      "source_urls": [
+        "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf"
+      ],
+      "reason": "기준좌표계에서 위치·자세를 추정하며 지도 관측, 이동모델 및 불확실성이 결과에 반영된다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "observability_limits",
+      "statement": "State Estimator의 성능은 Sensor 배치와 Motion에 따른 Observability에 제한되며 관측되지 않는 상태는 Model만으로 확정할 수 없다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "ROS tf2 frame transforms and camera-IMU observability research / Durrant-Whyte and Bailey, SLAM Part I",
+      "source_urls": [
+        "https://index.ros.org/p/tf2/",
+        "https://pgeneva.com/downloads/reports/tr_calib.pdf",
+        "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf"
+      ],
+      "reason": "운동이 퇴화하면 특정 추정 파라미터가 관측되지 않을 수 있다. 모델의 사전 가정으로 그 값을 정하더라도 관측에 의한 식별은 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "operational_design_domain_validation",
+      "statement": "Physical AI는 속도, 가반하중, 조도, 바닥, 작업물, 사람의 행동 및 네트워크 조건을 포함한 승인 운전범위를 정의하고 경계·희귀·고장 시나리오를 검증한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISO 10218-2:2025 introduction and §3.1.1 / NIST AI RMF 1.0, MAP, MEASURE and MANAGE / NASA-STD-7009B, model and simulation credibility",
+      "source_urls": [
+        "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-10218-2-2025-en.html",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf"
+      ],
+      "reason": "사용 환경과 시나리오·검증 영역을 정의할 근거가 있다. 나열된 모든 조건을 공통 운전범위로 요구하는 규격은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "robot_planning_hierarchy",
+      "statement": "로봇의 계획 계층은 작업, 운동 및 궤적 계획을 통해 목표와 제약을 결정하고 하위 제어 계층은 계획을 추종한다. 두 계층의 책임과 인터페이스를 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "MoveIt concepts, hybrid planning and planning scene",
+      "source_urls": [
+        "https://moveit.ai/documentation/concepts/",
+        "https://moveit.picknik.ai/main/doc/concepts/hybrid_planning/hybrid_planning.html",
+        "https://moveit.picknik.ai/main/doc/concepts/planning_scene_monitor.html"
+      ],
+      "reason": "목표와 제약을 쓰는 작업·운동 계획, 실행 가능한 궤적과 하위 추종의 인터페이스를 구현 문서에서 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "runtime_monitoring_change_control",
+      "statement": "배포 후에는 센서 건전성, 교정상태, 위치추정 신뢰도, 트윈 오차, 지연시간, 개입 및 아차사고를 감시한다. 모델, 지도, 도구 및 안전 파라미터의 변경을 통제한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST AI RMF 1.0, MAP, MEASURE and MANAGE / ISO 10218-2:2025 introduction and §3.1.1",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-10218-2-2025-en.html"
+      ],
+      "reason": "배포 후 성능감시 및 변경관리의 근거를 확인했다. 트윈 오차·교정·아차사고의 공통 감시목록이나 한계값은 이 자료에서 정하지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "safe_state_fallback_degraded_mode",
+      "statement": "센서, 모델, 네트워크 또는 구동기 이상 시의 안전상태, 대체수단 및 기능저하 모드는 위험분석으로 정의하고 전환·복구조건을 검증한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "OSHA OTM IV.4, Industrial Robots and Robot System Safety / NIST AI RMF 1.0, MAP, MEASURE and MANAGE",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+      ],
+      "reason": "오작동 시 안전한 정지·권한 제한은 위험평가에 따르며, 대체모드가 안전한지 전환·복구 시나리오로 검증하는 설계 판단이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "safety_envelope",
+      "statement": "Safety Envelope은 위치, 속도, 힘, 거리, 공정상태와 금지영역의 허용범위를 정의하고 AI 명령보다 우선하는 독립 Constraint로 집행한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISO 10218-2:2025 introduction and §3.1.1 / OSHA OTM IV.4, Industrial Robots and Robot System Safety",
+      "source_urls": [
+        "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-10218-2-2025-en.html",
+        "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4"
+      ],
+      "reason": "안전 제한 동작, 속도·힘·분리 거리 및 보호 공간을 확인했다. 모든 AI 응용에 적용할 하나의 독립 제약 구조는 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "simulation_scenario_coverage",
+      "statement": "시뮬레이션 결과의 신뢰성은 의도된 사용목적과 검증된 조건·영역에 연결된다. 검증 지점이나 영역 밖에 적용하려면 별도의 공학적 정당화가 필요하며 시뮬레이션 결과만으로 해당 영역의 성능이 입증되지는 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA-STD-7009B, model and simulation credibility",
+      "source_urls": [
+        "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf"
+      ],
+      "reason": "시뮬레이션의 사용목적과 검증 영역을 문서화한다. 영역 밖 결과는 별도의 타당화가 필요한 상태로 다룬다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "slam_relation",
+      "statement": "SLAM은 위치추정과 지도 생성을 상호 의존적으로 수행하는 방법이며 안전정지, 충돌회피 및 기능안전을 단독으로 보장하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Durrant-Whyte and Bailey, SLAM Part I / MoveIt concepts, hybrid planning and planning scene",
+      "source_urls": [
+        "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf",
+        "https://moveit.ai/documentation/concepts/",
+        "https://moveit.picknik.ai/main/doc/concepts/hybrid_planning/hybrid_planning.html",
+        "https://moveit.picknik.ai/main/doc/concepts/planning_scene_monitor.html"
+      ],
+      "reason": "SLAM은 지도와 로봇의 자세를 함께 추정한다. 계획·충돌 검사 및 안전동작은 별도 기능과 증거에 의존한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "supervisory_control_human_override",
+      "statement": "상위 감시제어는 AI 명령의 권한, 한계, 상태 및 이상을 감시한다. 사람의 오버라이드 기능에는 접근성, 우선권, 표시, 기록 및 안전한 복구를 포함한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "OSHA OTM IV.4, Industrial Robots and Robot System Safety / NIST AI RMF 1.0, MAP, MEASURE and MANAGE",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+      ],
+      "reason": "사람의 개입과 정지·재시작 위험관리를 확인했다. 표시, 권한 순위, 기록필드 및 복구의 공통 동작 목록은 확보하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "synthetic_data_domain_gap",
+      "statement": "합성데이터는 희귀·위험상황의 데이터를 보강할 수 있다. 센서 잡음, 재질, 조명, 접촉 및 사람의 행동에 대한 실제 환경과의 차이(domain gap)는 실제 데이터로 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Tobin et al., Domain Randomization / NASA-STD-7009B, model and simulation credibility",
+      "source_urls": [
+        "https://arxiv.org/abs/1703.06907",
+        "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf"
+      ],
+      "reason": "합성 환경의 시각·센서 조건 변동은 실세계 전이를 돕는다. 드문 상황과 접촉·인간행동까지 적용하려면 실제 조건의 대표성을 따로 검증한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "timestamp_and_synchronization",
+      "statement": "Sensor fusion에서 서로 다른 시간에 취득된 측정값을 같은 상태의 관측처럼 결합하지 않도록 acquisition timestamp를 사용해 temporal association을 수행한다. Sensor의 sample rate가 다르거나 message transport delay·clock offset이 문제될 때는 exact/approximate matching, resampling 또는 delay·clock 보정을 적용하고, 허용 시간 오차는 application dynamics와 성능요구로 정한다. 보편적인 단일 sample rate나 synchronization tolerance가 있는 것은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ROS 2 message_filters synchronizers / ROS tf2 frame transforms and camera-IMU observability research",
+      "source_urls": [
+        "https://github.com/ros2/message_filters/blob/rolling/src/message_filters/__init__.py",
+        "https://index.ros.org/p/tf2/",
+        "https://pgeneva.com/downloads/reports/tr_calib.pdf"
+      ],
+      "reason": "헤더의 취득시각을 사용한 정확·근사 매칭과 오프셋 처리의 예를 확인했다. 시간 오차 예산은 운동과 요구 성능을 기준으로 정한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "world_model",
+      "statement": "월드모델(World Model)은 로봇 주변의 객체, 자유공간, 작업상태, 관계 및 불확실성을 표현하여 계획과 상위 수준의 판단에 제공한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "MoveIt concepts, hybrid planning and planning scene",
+      "source_urls": [
+        "https://moveit.ai/documentation/concepts/",
+        "https://moveit.picknik.ai/main/doc/concepts/hybrid_planning/hybrid_planning.html",
+        "https://moveit.picknik.ai/main/doc/concepts/planning_scene_monitor.html"
+      ],
+      "reason": "계획 장면이 로봇 상태, 대상·장애물 및 점유공간을 표현함을 확인했다. 모든 관계와 불확실성을 같은 구조에 저장하는 것은 응용 설계에 따라 달라진다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "Partial Batch 07 segment. Product and application-specific limits remain subject to the per-row scope."
+}
