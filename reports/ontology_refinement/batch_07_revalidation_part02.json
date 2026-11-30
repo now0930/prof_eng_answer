@@ -7,9 +7,10 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 18,
-    "PARTIALLY_SUPPORTED": 10,
-    "DERIVED_WITH_SCOPE": 6
+    "SUPPORTED_WITH_SCOPE": 17,
+    "PARTIALLY_SUPPORTED": 9,
+    "DERIVED_WITH_SCOPE": 5,
+    "UNVERIFIED": 3
   },
   "rows": [
     {
@@ -223,17 +224,34 @@
     {
       "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
       "anchor_id": "bad_uncertain_propagation",
-      "statement": "Bad 또는 Uncertain 데이터는 정상 유효값이나 0으로 묵시적으로 변환하지 않는다. 원래 품질, 대체 규칙, 추정 여부와 사용 제한을 전달한다.",
+      "statement": "Bad·Uncertain 데이터는 유효값이나 0으로 묵시 변환하지 말고 원 품질, 대체 규칙, 추정 여부와 사용 제한을 전파해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "OPC UA Part 4 §§7.11 and 7.38, DataValue and StatusCode; OPC UA Part 8, Data Access deadband and quality",
       "source_urls": [
         "https://reference.opcfoundation.org/specs/OPC-10000-4/7.11",
         "https://reference.opcfoundation.org/specs/OPC-10000-4/7.38",
         "https://reference.opcfoundation.org/specs/OPC-10000-8/full"
       ],
-      "reason": "상태코드가 값을 사용할 수 있는지를 표시한다. Bad 품질을 정상 0으로 취급하지 말고 대체값이면 원래 품질과 구분해 전달해야 한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
+          "anchor_id": "bad_uncertain_propagation",
+          "statement": "Bad 또는 Uncertain 데이터는 정상 유효값이나 0으로 묵시적으로 변환하지 않는다. 원래 품질, 대체 규칙, 추정 여부와 사용 제한을 전달한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "OPC UA Part 4 §§7.11 and 7.38, DataValue and StatusCode; OPC UA Part 8, Data Access deadband and quality",
+          "source_urls": [
+            "https://reference.opcfoundation.org/specs/OPC-10000-4/7.11",
+            "https://reference.opcfoundation.org/specs/OPC-10000-4/7.38",
+            "https://reference.opcfoundation.org/specs/OPC-10000-8/full"
+          ],
+          "reason": "상태코드가 값을 사용할 수 있는지를 표시한다. Bad 품질을 정상 0으로 취급하지 말고 대체값이면 원래 품질과 구분해 전달해야 한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
@@ -285,24 +303,41 @@
     {
       "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
       "anchor_id": "edge_gateway_role",
-      "statement": "엣지와 게이트웨이는 현장 프로토콜 처리, 버퍼링, 전처리, 품질 매핑 및 저장 후 전달을 수행할 수 있으나 중앙의 맥락정보와 데이터 관리체계를 대체하지 않는다.",
+      "statement": "Edge와 Gateway는 현장 Protocol 수용, Buffering, 전처리, 품질 매핑과 Store-and-forward를 수행할 수 있으나 중앙 Context와 Governance를 대체하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Ignition 8.1 Store and Forward; OPC UA ISA-95 common model and Job Control",
       "source_urls": [
         "https://www.docs.inductiveautomation.com/docs/8.1/platform/database-connections/store-and-forward",
         "https://reference.opcfoundation.org/specs/OPC-10030/full",
         "https://reference.opcfoundation.org/specs/OPC-10031-4/full"
       ],
-      "reason": "로컬 버퍼 및 재전달, 자원 맥락의 정보모델을 확인했다. 모든 엣지에서 동일한 전처리 및 품질 매핑을 한다는 근거는 없다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
+          "anchor_id": "edge_gateway_role",
+          "statement": "엣지와 게이트웨이는 현장 프로토콜 처리, 버퍼링, 전처리, 품질 매핑 및 저장 후 전달을 수행할 수 있으나 중앙의 맥락정보와 데이터 관리체계를 대체하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Ignition 8.1 Store and Forward; OPC UA ISA-95 common model and Job Control",
+          "source_urls": [
+            "https://www.docs.inductiveautomation.com/docs/8.1/platform/database-connections/store-and-forward",
+            "https://reference.opcfoundation.org/specs/OPC-10030/full",
+            "https://reference.opcfoundation.org/specs/OPC-10031-4/full"
+          ],
+          "reason": "로컬 버퍼 및 재전달, 자원 맥락의 정보모델을 확인했다. 모든 엣지에서 동일한 전처리 및 품질 매핑을 한다는 근거는 없다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
       "anchor_id": "event_snapshot_distinction",
-      "statement": "이벤트 기록과 상태 스냅샷은 목적이 다르다. 사건의 순서와 원인을 분석하려면 상태 변화 기록과 순서정보가 필요하다.",
+      "statement": "Event와 상태 Snapshot은 목적이 다르며 Event 순서·원인 분석에는 상태 변화 기록과 Sequence 정보가 필요하다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "DERIVED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "OPC UA Part 4 §§7.11 and 7.38, DataValue and StatusCode; Apache Flink Event Time, Watermarks and Windows",
       "source_urls": [
         "https://reference.opcfoundation.org/specs/OPC-10000-4/7.11",
@@ -310,8 +345,26 @@
         "https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/debugging/debugging_event_time/",
         "https://nightlies.apache.org/flink/flink-docs-master/docs/dev/datastream/operators/windows/"
       ],
-      "reason": "값 스냅샷은 현재 상태를 저장하고 사건 종류·시각과 순서 분석에는 별도 변화기록이 필요하다. 시간해상도와 동시 사건은 별도 고려한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
+          "anchor_id": "event_snapshot_distinction",
+          "statement": "이벤트 기록과 상태 스냅샷은 목적이 다르다. 사건의 순서와 원인을 분석하려면 상태 변화 기록과 순서정보가 필요하다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "OPC UA Part 4 §§7.11 and 7.38, DataValue and StatusCode; Apache Flink Event Time, Watermarks and Windows",
+          "source_urls": [
+            "https://reference.opcfoundation.org/specs/OPC-10000-4/7.11",
+            "https://reference.opcfoundation.org/specs/OPC-10000-4/7.38",
+            "https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/debugging/debugging_event_time/",
+            "https://nightlies.apache.org/flink/flink-docs-master/docs/dev/datastream/operators/windows/"
+          ],
+          "reason": "값 스냅샷은 현재 상태를 저장하고 사건 종류·시각과 순서 분석에는 별도 변화기록이 필요하다. 시간해상도와 동시 사건은 별도 고려한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
