@@ -1,0 +1,26 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_system_operations_maintenance_calibration_inspection_spares_kpi",
+  "rows": [
+    {
+      "fact_id": "maintenance_reliability_kpi_catalog_and_definitions_are_scoped",
+      "topic_id": "control_system_operations_maintenance_calibration_inspection_spares_kpi",
+      "anchor_id": "kpi_pm_compliance_backlog_schedule",
+      "current_statement": "유지보수 KPI에는 MTBF, MTTR, 가용도 외에 예방정비 준수율, 일정 준수율, 미처리 정비량 및 긴급정비 비율 등을 사용할 수 있다. 각 지표의 목표, 분모, 제외조건 및 데이터 수집규칙을 사전에 정의한다.",
+      "restored_statement": "유지보수 관리 KPI는 MTBF·MTTR·가용도 외에도 PM Compliance, Schedule Compliance, Maintenance Backlog, 긴급정비 비율 등을 사용할 수 있으며, 각 지표는 목표·분모·제외조건과 데이터 수집규칙을 먼저 정의해야 한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[20]",
+    "$.llm_profile.safe_conditions[20]",
+    "$.anchors[20].statement",
+    "$.anchors[20].claim",
+    "$.anchors[20].description",
+    "$.safe_expressions[20]",
+    "$.core_facts[20]"
+  ],
+  "score_effect": "none"
+}
