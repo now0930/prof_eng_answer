@@ -8,9 +8,9 @@
   },
   "counts": {
     "DERIVED_WITH_SCOPE": 5,
-    "SUPPORTED_WITH_SCOPE": 28,
-    "PARTIALLY_SUPPORTED": 10,
-    "UNVERIFIED": 1
+    "UNVERIFIED": 5,
+    "SUPPORTED_WITH_SCOPE": 24,
+    "PARTIALLY_SUPPORTED": 10
   },
   "rows": [
     {
@@ -31,23 +31,39 @@
     {
       "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
       "anchor_id": "sw03_alarm_deadband",
-      "statement": "알람 데드밴드는 알람 발생 임계값과 정상복귀 임계값 사이에 설정한 차이로, 경계 부근의 잡음으로 인한 반복 발생과 해제를 줄인다.",
+      "statement": "Deadband는 Alarm이 발생한 뒤 정상 복귀 임계값을 발생 임계값과 다르게 두는 값의 이력폭으로, 경계 부근 노이즈에 의한 반복 발생과 해제를 줄인다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "FactoryTalk alarm attributes and View SE User Guide",
       "source_urls": [
         "https://www.rockwellautomation.com/en-ca/docs/factorytalk-services-platform/6-60/factorytalk-services-platform-help-ditamap/factorytalk-linx-help/config-stand-alone-apps/work-with-ftae/tag-based-alarm-monitoring/alarm-attributes.html",
         "https://literature.rockwellautomation.com/idc/groups/literature/documents/um/viewse-um006_-en-e.pdf"
       ],
-      "reason": "고알람 복귀 조건은 임계값에서 데드밴드를 뺀 값이며 저알람에는 반대 방향이 적용된다. 경계 진동의 반복 감지를 줄인다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+          "anchor_id": "sw03_alarm_deadband",
+          "statement": "알람 데드밴드는 알람 발생 임계값과 정상복귀 임계값 사이에 설정한 차이로, 경계 부근의 잡음으로 인한 반복 발생과 해제를 줄인다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "FactoryTalk alarm attributes and View SE User Guide",
+          "source_urls": [
+            "https://www.rockwellautomation.com/en-ca/docs/factorytalk-services-platform/6-60/factorytalk-services-platform-help-ditamap/factorytalk-linx-help/config-stand-alone-apps/work-with-ftae/tag-based-alarm-monitoring/alarm-attributes.html",
+            "https://literature.rockwellautomation.com/idc/groups/literature/documents/um/viewse-um006_-en-e.pdf"
+          ],
+          "reason": "고알람 복귀 조건은 임계값에서 데드밴드를 뺀 값이며 저알람에는 반대 방향이 적용된다. 경계 진동의 반복 감지를 줄인다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
       "anchor_id": "sw03_alarm_definition",
-      "statement": "알람은 비정상상태를 운전자에게 알려 정해진 시간 안에 판단 또는 조치를 요구하는 기능이다. 조치가 필요하지 않은 단순 이벤트, 상태 및 통지와 구분한다.",
+      "statement": "Alarm은 비정상 상태를 운전자에게 알리고 정해진 시간 안에 판단 또는 조치를 요구하는 기능이며, 조치가 필요하지 않은 단순 Event·Status·Notification과 구분한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 62682:2022 alarm lifecycle and clauses preview; Emerson Alarm Rationalization; ISA Understanding ISA-18.2",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/65543",
@@ -55,8 +71,26 @@
         "https://www.emerson.com/content/dam/emerson/en/systems-and-software-syss/deltav-distributed-control-system-dcs/white-papers/documents/alarm-rationalization.pdf",
         "https://www.isa.org/getmedia/55b4210e-6cb2-4de4-89f8-2b5b6b46d954/PAS-Understanding-ISA-18-2.pdf"
       ],
-      "reason": "감시 대상의 이상 상태에 대한 운전자 대응이 있어야 알람이 된다. 대응 불필요 표시와 단순 기록은 별도다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+          "anchor_id": "sw03_alarm_definition",
+          "statement": "알람은 비정상상태를 운전자에게 알려 정해진 시간 안에 판단 또는 조치를 요구하는 기능이다. 조치가 필요하지 않은 단순 이벤트, 상태 및 통지와 구분한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 62682:2022 alarm lifecycle and clauses preview; Emerson Alarm Rationalization; ISA Understanding ISA-18.2",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/65543",
+            "https://www.standards.iteh.ai/catalog/standards/iec/9189a77a-c715-42c2-8f7f-4286cdff587d/iec-62682-2022",
+            "https://www.emerson.com/content/dam/emerson/en/systems-and-software-syss/deltav-distributed-control-system-dcs/white-papers/documents/alarm-rationalization.pdf",
+            "https://www.isa.org/getmedia/55b4210e-6cb2-4de4-89f8-2b5b6b46d954/PAS-Understanding-ISA-18-2.pdf"
+          ],
+          "reason": "감시 대상의 이상 상태에 대한 운전자 대응이 있어야 알람이 된다. 대응 불필요 표시와 단순 기록은 별도다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
@@ -125,16 +159,32 @@
     {
       "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
       "anchor_id": "sw03_alarm_priority",
-      "statement": "알람 우선순위는 측정값의 크기만으로 정하지 않고 미조치 시 결과의 심각도와 운전자에게 허용된 대응시간을 함께 평가하여 결정한다. 우선순위별 표시와 대응절차를 일관되게 적용한다.",
+      "statement": "Alarm priority는 단순 측정값 크기가 아니라 조치하지 않았을 때의 결과 심각도와 운전자에게 허용된 응답시간을 함께 평가하여 결정하며, 우선순위별 표시와 대응절차가 일관되어야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Emerson Alarm Rationalization; ISA Understanding ISA-18.2",
       "source_urls": [
         "https://www.emerson.com/content/dam/emerson/en/systems-and-software-syss/deltav-distributed-control-system-dcs/white-papers/documents/alarm-rationalization.pdf",
         "https://www.isa.org/getmedia/55b4210e-6cb2-4de4-89f8-2b5b6b46d954/PAS-Understanding-ISA-18-2.pdf"
       ],
-      "reason": "우선순위는 미대응의 결과와 대응에 사용할 수 있는 시간 조합으로 결정한다. 측정값의 숫자 크기 자체는 등급의 근거가 아니다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+          "anchor_id": "sw03_alarm_priority",
+          "statement": "알람 우선순위는 측정값의 크기만으로 정하지 않고 미조치 시 결과의 심각도와 운전자에게 허용된 대응시간을 함께 평가하여 결정한다. 우선순위별 표시와 대응절차를 일관되게 적용한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Emerson Alarm Rationalization; ISA Understanding ISA-18.2",
+          "source_urls": [
+            "https://www.emerson.com/content/dam/emerson/en/systems-and-software-syss/deltav-distributed-control-system-dcs/white-papers/documents/alarm-rationalization.pdf",
+            "https://www.isa.org/getmedia/55b4210e-6cb2-4de4-89f8-2b5b6b46d954/PAS-Understanding-ISA-18-2.pdf"
+          ],
+          "reason": "우선순위는 미대응의 결과와 대응에 사용할 수 있는 시간 조합으로 결정한다. 측정값의 숫자 크기 자체는 등급의 근거가 아니다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
@@ -153,9 +203,9 @@
     {
       "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
       "anchor_id": "sw03_alarm_shelving",
-      "statement": "임시 보류(shelving)는 운전자가 알람의 표시·알림을 일시적으로 억제하는 기능이다. 권한, 시간제한, 사유, 사용자, 시작 및 만료 기록은 적용 표준, 철학서와 구현 사양에 따라 정한다. 알람 정의를 삭제하거나 원인을 제거하는 기능은 아니다.",
+      "statement": "Shelving은 운전자가 경보를 임시로 표시·알림에서 억제하는 기능이다. 허용 권한, 시간 제한, 사유·사용자·시작·만료 기록의 구체적 요건은 적용 표준과 현장 alarm philosophy·구현 사양으로 정한다. Shelving은 경보 정의를 삭제하거나 원인을 제거하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "FactoryTalk detailed alarm state and interaction reference; IEC 62682:2022 alarm lifecycle and clauses preview",
       "source_urls": [
         "https://www.rockwellautomation.com/en-ro/docs/factorytalk-services-platform/6-60/factorytalk-services-platform-help-ditamap/factorytalk-alarms-and-events-help/alarm-status-explorer/use-alarm-status-at-runtime/detailed-state-information.html",
@@ -163,8 +213,26 @@
         "https://webstore.iec.ch/en/publication/65543",
         "https://www.standards.iteh.ai/catalog/standards/iec/9189a77a-c715-42c2-8f7f-4286cdff587d/iec-62682-2022"
       ],
-      "reason": "Shelving은 운전자 선택과 일시적 표시에 관한 상태이며 알람 구성 삭제는 아니다. 구현의 시간 제한 및 조작·기록 범위는 정책으로 확인한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",
+          "anchor_id": "sw03_alarm_shelving",
+          "statement": "임시 보류(shelving)는 운전자가 알람의 표시·알림을 일시적으로 억제하는 기능이다. 권한, 시간제한, 사유, 사용자, 시작 및 만료 기록은 적용 표준, 철학서와 구현 사양에 따라 정한다. 알람 정의를 삭제하거나 원인을 제거하는 기능은 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "FactoryTalk detailed alarm state and interaction reference; IEC 62682:2022 alarm lifecycle and clauses preview",
+          "source_urls": [
+            "https://www.rockwellautomation.com/en-ro/docs/factorytalk-services-platform/6-60/factorytalk-services-platform-help-ditamap/factorytalk-alarms-and-events-help/alarm-status-explorer/use-alarm-status-at-runtime/detailed-state-information.html",
+            "https://www.rockwellautomation.com/en-ie/docs/factorytalk-services-platform/6-60/factorytalk-services-platform-help-ditamap/factorytalk-alarms-and-events-help/alarm-and-event-banner/use-alarm-banner-at-runtime/alarms-interaction-reference.html",
+            "https://webstore.iec.ch/en/publication/65543",
+            "https://www.standards.iteh.ai/catalog/standards/iec/9189a77a-c715-42c2-8f7f-4286cdff587d/iec-62682-2022"
+          ],
+          "reason": "Shelving은 운전자 선택과 일시적 표시에 관한 상태이며 알람 구성 삭제는 아니다. 구현의 시간 제한 및 조작·기록 범위는 정책으로 확인한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management/fact_anchor.json",

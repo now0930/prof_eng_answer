@@ -1,0 +1,56 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+  "rows": [
+    {
+      "fact_id": "alarm_deadband_hysteresis_prevents_boundary_chatter",
+      "topic_id": "hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "anchor_id": "sw03_alarm_deadband",
+      "current_statement": "알람 데드밴드는 알람 발생 임계값과 정상복귀 임계값 사이에 설정한 차이로, 경계 부근의 잡음으로 인한 반복 발생과 해제를 줄인다.",
+      "restored_statement": "Deadband는 Alarm이 발생한 뒤 정상 복귀 임계값을 발생 임계값과 다르게 두는 값의 이력폭으로, 경계 부근 노이즈에 의한 반복 발생과 해제를 줄인다."
+    },
+    {
+      "fact_id": "alarm_priority_considers_consequence_severity_and_response_time",
+      "topic_id": "hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "anchor_id": "sw03_alarm_priority",
+      "current_statement": "알람 우선순위는 측정값의 크기만으로 정하지 않고 미조치 시 결과의 심각도와 운전자에게 허용된 대응시간을 함께 평가하여 결정한다. 우선순위별 표시와 대응절차를 일관되게 적용한다.",
+      "restored_statement": "Alarm priority는 단순 측정값 크기가 아니라 조치하지 않았을 때의 결과 심각도와 운전자에게 허용된 응답시간을 함께 평가하여 결정하며, 우선순위별 표시와 대응절차가 일관되어야 한다."
+    },
+    {
+      "fact_id": "alarm_is_actionable_operator_notification_of_abnormal_condition",
+      "topic_id": "hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "anchor_id": "sw03_alarm_definition",
+      "current_statement": "알람은 비정상상태를 운전자에게 알려 정해진 시간 안에 판단 또는 조치를 요구하는 기능이다. 조치가 필요하지 않은 단순 이벤트, 상태 및 통지와 구분한다.",
+      "restored_statement": "Alarm은 비정상 상태를 운전자에게 알리고 정해진 시간 안에 판단 또는 조치를 요구하는 기능이며, 조치가 필요하지 않은 단순 Event·Status·Notification과 구분한다."
+    },
+    {
+      "fact_id": "alarm_shelving_is_temporary_operator_controlled_suppression",
+      "topic_id": "hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "anchor_id": "sw03_alarm_shelving",
+      "current_statement": "임시 보류(shelving)는 운전자가 알람의 표시·알림을 일시적으로 억제하는 기능이다. 권한, 시간제한, 사유, 사용자, 시작 및 만료 기록은 적용 표준, 철학서와 구현 사양에 따라 정한다. 알람 정의를 삭제하거나 원인을 제거하는 기능은 아니다.",
+      "restored_statement": "Shelving은 운전자가 경보를 임시로 표시·알림에서 억제하는 기능이다. 허용 권한, 시간 제한, 사유·사용자·시작·만료 기록의 구체적 요건은 적용 표준과 현장 alarm philosophy·구현 사양으로 정한다. Shelving은 경보 정의를 삭제하거나 원인을 제거하지 않는다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[11].correct_rule",
+    "$.llm_profile.truth_schema[9].correct_rule",
+    "$.llm_profile.truth_schema[6].correct_rule",
+    "$.llm_profile.truth_schema[13].correct_rule",
+    "$.anchors[11].statement",
+    "$.anchors[11].accepted_explanations[0]",
+    "$.core_facts[11]",
+    "$.anchors[9].statement",
+    "$.anchors[9].accepted_explanations[0]",
+    "$.core_facts[9]",
+    "$.anchors[6].statement",
+    "$.anchors[6].accepted_explanations[0]",
+    "$.core_facts[6]",
+    "$.anchors[13].statement",
+    "$.anchors[13].accepted_explanations[0]",
+    "$.core_facts[13]"
+  ],
+  "score_effect": "none"
+}
