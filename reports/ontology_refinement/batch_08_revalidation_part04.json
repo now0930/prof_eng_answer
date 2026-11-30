@@ -9,8 +9,8 @@
   },
   "total": 9,
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 6,
-    "PARTIALLY_SUPPORTED": 3
+    "SUPPORTED_WITH_SCOPE": 7,
+    "PARTIALLY_SUPPORTED": 2
   },
   "rows": [
     {
@@ -165,18 +165,38 @@
     {
       "path": "rubrics/topic_packs/temperature_measurement_error_heat_transfer/fact_anchor.json",
       "anchor_id": "temperature_heat_resistance_model",
-      "statement": "전도 열저항, 대류 열저항, 복사 열저항을 이용하면 측정온도가 대상 온도와 주변 온도 사이에서 열저항 분배에 의해 결정되는 것으로 해석할 수 있다.",
+      "statement": "정상상태에서 내부 발열이 없는 센서는 연결된 대상·주변과의 전도·대류·복사 열수지로 온도를 계산한다. 복사 등가 열전달계수는 온도에 의존하므로 일정 열저항망은 선정 운전점의 가정 또는 선형화 범위에서 사용한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
-      "source_locator": "HT-02 conduction pp.6–17; convection pp.18–25; radiation pp.26–29; §4.1 self-heating",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "HT-02 conduction §2, Equivalent Resistance Method pp.8–10; convection pp.18–21; radiation pp.26–29 including T⁴ law; §4.1 self-heating; applicability caveat for internal dissipation",
       "source_urls": [
         "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf",
         "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf"
       ],
-      "reason": "정상상태 열수지와 복사의 T^4 비선형성을 명시해야 한다. 자기발열·외부열원이 있으면 단순 두 온도 사이 분배로 제한되지 않는다.",
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
       "remaining_action": "도출: T1^4−T2^4=(T1−T2)(T1+T2)(T1²+T2²). 고정 계수 근사는 온도 의존성을 숨기지 않도록 검토하고 현재 소스는 미변경.",
       "approval": "NOT_APPROVED",
-      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+      "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/temperature_measurement_error_heat_transfer/fact_anchor.json",
+          "anchor_id": "temperature_heat_resistance_model",
+          "statement": "전도 열저항, 대류 열저항, 복사 열저항을 이용하면 측정온도가 대상 온도와 주변 온도 사이에서 열저항 분배에 의해 결정되는 것으로 해석할 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "HT-02 conduction pp.6–17; convection pp.18–25; radiation pp.26–29; §4.1 self-heating",
+          "source_urls": [
+            "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf",
+            "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf"
+          ],
+          "reason": "정상상태 열수지와 복사의 T^4 비선형성을 명시해야 한다. 자기발열·외부열원이 있으면 단순 두 온도 사이 분배로 제한되지 않는다.",
+          "remaining_action": "도출: T1^4−T2^4=(T1−T2)(T1+T2)(T1²+T2²). 고정 계수 근사는 온도 의존성을 숨기지 않도록 검토하고 현재 소스는 미변경.",
+          "approval": "NOT_APPROVED",
+          "review_report": "reports/ontology_refinement/stage3_temperature_adjudication_20261130.json"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_temperature_measurement_error_heat_transfer_20261201.json"
     },
     {
       "path": "rubrics/topic_packs/temperature_measurement_error_heat_transfer/fact_anchor.json",

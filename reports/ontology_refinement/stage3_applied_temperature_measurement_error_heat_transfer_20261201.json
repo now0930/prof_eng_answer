@@ -1,0 +1,58 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "temperature_measurement_error_heat_transfer",
+  "anchor_count": 1,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "rows": [
+    {
+      "topic_id": "temperature_measurement_error_heat_transfer",
+      "anchor_id": "temperature_heat_resistance_model",
+      "before_statement": "전도 열저항, 대류 열저항, 복사 열저항을 이용하면 측정온도가 대상 온도와 주변 온도 사이에서 열저항 분배에 의해 결정되는 것으로 해석할 수 있다.",
+      "before_sha256": "ec7005b0e68664f57af9a99669d5a46ebd66ab69874af3663abef13f76ae408f",
+      "after_statement": "정상상태에서 내부 발열이 없는 센서는 연결된 대상·주변과의 전도·대류·복사 열수지로 온도를 계산한다. 복사 등가 열전달계수는 온도에 의존하므로 일정 열저항망은 선정 운전점의 가정 또는 선형화 범위에서 사용한다.",
+      "after_sha256": "e17e5099c9cf94d9e3ae74257195fe95e7c550f5f4bfb05dbd22bc25daff1b86",
+      "sources": [
+        {
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf",
+          "locator": "HT-02 conduction §2, Equivalent Resistance Method pp.8–10; convection pp.18–21; radiation pp.26–29 including T⁴ law",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf",
+          "locator": "§4.1 self-heating; applicability caveat for internal dissipation",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.anchors[1].statement",
+          "before": "전도 열저항, 대류 열저항, 복사 열저항을 이용하면 측정온도가 대상 온도와 주변 온도 사이에서 열저항 분배에 의해 결정되는 것으로 해석할 수 있다.",
+          "after": "정상상태에서 내부 발열이 없는 센서는 연결된 대상·주변과의 전도·대류·복사 열수지로 온도를 계산한다. 복사 등가 열전달계수는 온도에 의존하므로 일정 열저항망은 선정 운전점의 가정 또는 선형화 범위에서 사용한다.",
+          "source_path": "rubrics/topic_packs/temperature_measurement_error_heat_transfer/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS (existing warnings preserved)",
+    "integration_release": "BLOCKED: identical six managed approval-hash blockers as before this continuation",
+    "full_pytest": "Pending final candidate comparison",
+    "promotion": "NOT_RUN"
+  }
+}
