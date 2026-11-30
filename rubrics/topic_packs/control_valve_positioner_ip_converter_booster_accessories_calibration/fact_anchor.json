@@ -817,7 +817,7 @@
     {
       "id": "bench_set_calibration_boundary",
       "anchor_id": "bench_set_calibration_boundary",
-      "statement": "Actuator bench set은 spring force range이고 positioner calibration은 command-travel relation 조정이므로 서로 다른 작업이다.",
+      "statement": "공압식 스프링·다이어프램 구동기의 벤치세트 범위는 밸브 몸체가 대기압인 기준조건에서 정격 행정을 얻도록 스프링을 조정하는 다이어프램 압력범위이다. 포지셔너 교정은 명령신호와 실제 행정의 대응을 조정하는 별도 작업이다.",
       "importance": "core",
       "keywords": [
         "bench set",
@@ -834,7 +834,7 @@
         "작업 구분"
       ],
       "accepted_explanations": [
-        "Actuator bench set은 spring force range이고 positioner calibration은 command-travel relation 조정이므로 서로 다른 작업이다.",
+        "공압식 스프링·다이어프램 구동기의 벤치세트 범위는 밸브 몸체가 대기압인 기준조건에서 정격 행정을 얻도록 스프링을 조정하는 다이어프램 압력범위이다. 포지셔너 교정은 명령신호와 실제 행정의 대응을 조정하는 별도 작업이다.",
         "Signal chain→feedback principle→mapping·action→accessory function→calibration→failure response→vendor verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -842,7 +842,7 @@
       ],
       "grading_notes": "Command-current-pressure-travel chain, negative feedback, current-pressure mapping, booster·accessory 기능, multipoint calibration과 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_positioner_ip_converter_booster_accessories_calibration.md; Control Valve Handbook positioner, I/P converter, pneumatic relay, volume booster and accessories sections; Control Valve Primer valve-positioner and pneumatic accessory sections; Topic 1 actuator-force/fail-safe, Topic 3 dynamic performance, Topic 4 actuator structure and Topic 10 trim-friction source packs; gemini_script/20260804_topic11_positioner_ip_booster_requirements.md.",
-      "claim": "Actuator bench set은 spring force range이고 positioner calibration은 command-travel relation 조정이므로 서로 다른 작업이다.",
+      "claim": "공압식 스프링·다이어프램 구동기의 벤치세트 범위는 밸브 몸체가 대기압인 기준조건에서 정격 행정을 얻도록 스프링을 조정하는 다이어프램 압력범위이다. 포지셔너 교정은 명령신호와 실제 행정의 대응을 조정하는 별도 작업이다.",
       "description": "bench_set_calibration_boundary 계약을 평가한다."
     },
     {
@@ -1628,7 +1628,7 @@
     "솔레노이드밸브는 전기 명령에 따라 공압 유로를 개폐하거나 전환한다.",
     "Volume tank는 pneumatic energy를 저장하지만 추가 volume은 holding time과 response의 tradeoff를 만든다.",
     "Tubing·fitting·positioner output capacity와 actuator volume은 fill·vent time과 pressure drop에 영향을 준다.",
-    "Actuator bench set은 spring force range이고 positioner calibration은 command-travel relation 조정이므로 서로 다른 작업이다.",
+    "공압식 스프링·다이어프램 구동기의 벤치세트 범위는 밸브 몸체가 대기압인 기준조건에서 정격 행정을 얻도록 스프링을 조정하는 다이어프램 압력범위이다. 포지셔너 교정은 명령신호와 실제 행정의 대응을 조정하는 별도 작업이다.",
     "Seat endpoint, required seat load, overtravel, mechanical stop와 positioner saturation을 함께 확인한다.",
     "IEC 62382:2024 loop functional check는 한 시험에서 loop 구성요소의 개별·통합 기능을 확인한다. Electropneumatic valve에서 command, current, I/P·positioner/actuator pressure, travel·feedback은 실제 configuration과 project loop plan에 맞춘다.",
     "Hysteresis·deadband·stiction은 up·down data로 확인하되 상세 진단과 개선은 Topic 3으로 hand-off한다.",
