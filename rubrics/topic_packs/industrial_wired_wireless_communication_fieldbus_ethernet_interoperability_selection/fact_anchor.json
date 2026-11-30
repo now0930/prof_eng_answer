@@ -300,7 +300,7 @@
     {
       "id": "sw07_hart_overlay",
       "anchor_id": "sw07_hart_overlay",
-      "statement": "HART는 기존 4–20 mA 아날로그 신호에 디지털 통신을 중첩하여 주 변수와 함께 설정, 상태, 추가 변수 및 진단정보를 교환할 수 있게 한다.",
+      "statement": "HART는 기존 4–20 mA 아날로그 신호 위에 디지털 통신을 중첩하여 주 변수와 함께 설정·상태·추가 변수·진단정보를 교환할 수 있게 한다.",
       "importance": "core",
       "keywords": [
         "HART",
@@ -322,13 +322,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 hart overlay의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "HART는 기존 4–20 mA 아날로그 신호에 디지털 통신을 중첩하여 주 변수와 함께 설정, 상태, 추가 변수 및 진단정보를 교환할 수 있게 한다.",
+      "claim": "HART는 기존 4–20 mA 아날로그 신호 위에 디지털 통신을 중첩하여 주 변수와 함께 설정·상태·추가 변수·진단정보를 교환할 수 있게 한다.",
       "description": "hart overlay의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_hart_multidrop",
       "anchor_id": "sw07_hart_multidrop",
-      "statement": "HART 멀티드롭 구성은 여러 장치를 한 쌍의 배선에 연결하여 디지털 통신을 수행할 수 있다. 루프전류 운용, 주소, 폴링, 전원 및 사용 목적을 점대점 구성과 구분한다.",
+      "statement": "HART multidrop 구성은 여러 장치의 디지털 통신을 한 쌍에 연결할 수 있지만 loop current 운용방식, 주소, polling, 전원과 사용 목적을 점대점 구성과 구분해야 한다.",
       "importance": "core",
       "keywords": [
         "HART multidrop",
@@ -349,13 +349,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 hart multidrop의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "HART 멀티드롭 구성은 여러 장치를 한 쌍의 배선에 연결하여 디지털 통신을 수행할 수 있다. 루프전류 운용, 주소, 폴링, 전원 및 사용 목적을 점대점 구성과 구분한다.",
+      "claim": "HART multidrop 구성은 여러 장치의 디지털 통신을 한 쌍에 연결할 수 있지만 loop current 운용방식, 주소, polling, 전원과 사용 목적을 점대점 구성과 구분해야 한다.",
       "description": "hart multidrop의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_foundation_fieldbus",
       "anchor_id": "sw07_foundation_fieldbus",
-      "statement": "FOUNDATION Fieldbus는 현장장치 통신, 표준화된 기능블록, 장치관리 및 진단을 통합한다. 세그먼트 설계에서는 전원, 트렁크·스퍼, 종단기, 배리어 및 장치 수를 검토한다.",
+      "statement": "FOUNDATION Fieldbus는 현장장치의 통신, 표준화된 function block, 장치관리와 진단을 통합하며 segment 설계 시 전원, trunk·spur, terminator, barrier와 장치 수를 함께 검토해야 한다.",
       "importance": "core",
       "keywords": [
         "FOUNDATION Fieldbus",
@@ -378,13 +378,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 foundation fieldbus의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "FOUNDATION Fieldbus는 현장장치 통신, 표준화된 기능블록, 장치관리 및 진단을 통합한다. 세그먼트 설계에서는 전원, 트렁크·스퍼, 종단기, 배리어 및 장치 수를 검토한다.",
+      "claim": "FOUNDATION Fieldbus는 현장장치의 통신, 표준화된 function block, 장치관리와 진단을 통합하며 segment 설계 시 전원, trunk·spur, terminator, barrier와 장치 수를 함께 검토해야 한다.",
       "description": "foundation fieldbus의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_foundation_fieldbus_function_blocks",
       "anchor_id": "sw07_foundation_fieldbus_function_blocks",
-      "statement": "FOUNDATION Fieldbus 기능블록은 장치 기능과 제어 연산을 표준화하여 분산 실행과 상호연결을 지원한다. 실제 호환성은 블록 종류, 파라미터, 스케줄, 호스트 지원 및 인증범위를 확인한다.",
+      "statement": "FOUNDATION Fieldbus function block은 장치 기능과 제어 연산을 표준화하여 분산 실행과 상호연결을 지원하지만 실제 기능 호환성은 block 종류, parameter, schedule, host 지원과 인증범위를 확인해야 한다.",
       "importance": "core",
       "keywords": [
         "function block",
@@ -406,13 +406,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 foundation fieldbus function blocks의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "FOUNDATION Fieldbus 기능블록은 장치 기능과 제어 연산을 표준화하여 분산 실행과 상호연결을 지원한다. 실제 호환성은 블록 종류, 파라미터, 스케줄, 호스트 지원 및 인증범위를 확인한다.",
+      "claim": "FOUNDATION Fieldbus function block은 장치 기능과 제어 연산을 표준화하여 분산 실행과 상호연결을 지원하지만 실제 기능 호환성은 block 종류, parameter, schedule, host 지원과 인증범위를 확인해야 한다.",
       "description": "foundation fieldbus function blocks의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_profibus_pa",
       "anchor_id": "sw07_profibus_pa",
-      "statement": "PROFIBUS PA는 공정계측용 필드버스로 PA 장치 프로파일과 버스 전원 공급 구조를 활용한다. DP/PA 커플러 또는 링크 장치, 세그먼트 전원, 종단기 및 방폭 구성을 함께 설계한다.",
+      "statement": "PROFIBUS PA는 공정계측용 fieldbus로서 PA device profile과 bus-powered 물리구성을 활용하며 DP/PA coupling 또는 linking device, segment 전원·terminator·방폭구성을 함께 설계해야 한다.",
       "importance": "core",
       "keywords": [
         "PROFIBUS PA",
@@ -434,7 +434,7 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 profibus pa의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "PROFIBUS PA는 공정계측용 필드버스로 PA 장치 프로파일과 버스 전원 공급 구조를 활용한다. DP/PA 커플러 또는 링크 장치, 세그먼트 전원, 종단기 및 방폭 구성을 함께 설계한다.",
+      "claim": "PROFIBUS PA는 공정계측용 fieldbus로서 PA device profile과 bus-powered 물리구성을 활용하며 DP/PA coupling 또는 linking device, segment 전원·terminator·방폭구성을 함께 설계해야 한다.",
       "description": "profibus pa의 정확성과 현장 적용조건을 평가한다."
     },
     {
@@ -469,7 +469,7 @@
     {
       "id": "sw07_modbus_tcp",
       "anchor_id": "sw07_modbus_tcp",
-      "statement": "Modbus TCP는 Modbus 응용 데이터를 TCP/IP 네트워크로 교환하는 방식이다. IP 설계, Unit Identifier 사용, 연결관리 및 레지스터 매핑을 별도로 확인한다.",
+      "statement": "Modbus TCP는 Modbus application data를 TCP/IP 네트워크에서 교환하도록 mapping한 방식이며 IP 설계, unit identifier 사용, connection 관리와 register mapping을 별도로 확인해야 한다.",
       "importance": "core",
       "keywords": [
         "Modbus TCP",
@@ -491,13 +491,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 modbus tcp의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "Modbus TCP는 Modbus 응용 데이터를 TCP/IP 네트워크로 교환하는 방식이다. IP 설계, Unit Identifier 사용, 연결관리 및 레지스터 매핑을 별도로 확인한다.",
+      "claim": "Modbus TCP는 Modbus application data를 TCP/IP 네트워크에서 교환하도록 mapping한 방식이며 IP 설계, unit identifier 사용, connection 관리와 register mapping을 별도로 확인해야 한다.",
       "description": "modbus tcp의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_ethernetip_cip",
       "anchor_id": "sw07_ethernetip_cip",
-      "statement": "EtherNet/IP는 표준 이더넷과 IP 위에서 CIP 객체, 서비스 및 연결모델을 사용하는 산업 통신이다. EDS, 장치 프로파일, I/O 연결 및 제어기·스캐너 지원을 확인한다.",
+      "statement": "EtherNet/IP는 표준 Ethernet과 IP 위에서 CIP object·service·connection model을 사용하는 산업 통신이며 EDS, device profile, I/O connection과 controller·scanner 지원을 확인해야 한다.",
       "importance": "core",
       "keywords": [
         "EtherNet/IP",
@@ -520,13 +520,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 ethernetip cip의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "EtherNet/IP는 표준 이더넷과 IP 위에서 CIP 객체, 서비스 및 연결모델을 사용하는 산업 통신이다. EDS, 장치 프로파일, I/O 연결 및 제어기·스캐너 지원을 확인한다.",
+      "claim": "EtherNet/IP는 표준 Ethernet과 IP 위에서 CIP object·service·connection model을 사용하는 산업 통신이며 EDS, device profile, I/O connection과 controller·scanner 지원을 확인해야 한다.",
       "description": "ethernetip cip의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_profinet",
       "anchor_id": "sw07_profinet",
-      "statement": "PROFINET은 이더넷 기반 산업 자동화 통신으로 주기적 I/O, 비주기적 파라미터·진단 및 엔지니어링 통합을 제공한다. 장치 역할, 적합성 등급, 프로파일, GSDML 및 제어기 지원을 확인한다.",
+      "statement": "PROFINET은 Ethernet 기반 산업 자동화 통신으로 cyclic I/O, acyclic parameter·diagnostics와 engineering integration을 제공하며 device role, conformance class, profile, GSDML과 controller 지원을 확인해야 한다.",
       "importance": "core",
       "keywords": [
         "PROFINET",
@@ -548,7 +548,7 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 profinet의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "PROFINET은 이더넷 기반 산업 자동화 통신으로 주기적 I/O, 비주기적 파라미터·진단 및 엔지니어링 통합을 제공한다. 장치 역할, 적합성 등급, 프로파일, GSDML 및 제어기 지원을 확인한다.",
+      "claim": "PROFINET은 Ethernet 기반 산업 자동화 통신으로 cyclic I/O, acyclic parameter·diagnostics와 engineering integration을 제공하며 device role, conformance class, profile, GSDML과 controller 지원을 확인해야 한다.",
       "description": "profinet의 정확성과 현장 적용조건을 평가한다."
     },
     {
@@ -583,7 +583,7 @@
     {
       "id": "sw07_opcua",
       "anchor_id": "sw07_opcua",
-      "statement": "OPC UA는 플랫폼 독립적인 서비스, 주소공간, 정보모델, 메서드, 이벤트 및 구독을 제공하여 시스템 간 의미 있는 데이터 교환을 지원하는 상호운용 아키텍처이다.",
+      "statement": "OPC UA는 platform-independent service, address space, information model과 method·event·subscription을 제공하여 시스템 간 의미 있는 데이터 교환을 지원하는 상호운용 아키텍처이다.",
       "importance": "core",
       "keywords": [
         "OPC UA",
@@ -606,13 +606,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 opcua의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "OPC UA는 플랫폼 독립적인 서비스, 주소공간, 정보모델, 메서드, 이벤트 및 구독을 제공하여 시스템 간 의미 있는 데이터 교환을 지원하는 상호운용 아키텍처이다.",
+      "claim": "OPC UA는 platform-independent service, address space, information model과 method·event·subscription을 제공하여 시스템 간 의미 있는 데이터 교환을 지원하는 상호운용 아키텍처이다.",
       "description": "opcua의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_opcua_role_boundary",
       "anchor_id": "sw07_opcua_role_boundary",
-      "statement": "OPC UA는 제어기, SCADA, MES, 게이트웨이 및 클라우드 간 정보통합에 활용할 수 있으나 모든 현장 I/O 버스를 자동으로 대체하거나 정량적 실시간성을 보장하지 않는다.",
+      "statement": "OPC UA는 controller·SCADA·MES·gateway·cloud 사이의 정보통합에 강점이 있지만 모든 현장 I/O bus를 자동 대체하거나 정량적 실시간성을 보장하는 것은 아니다.",
       "importance": "core",
       "keywords": [
         "OPC UA",
@@ -635,13 +635,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 opcua role boundary의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "OPC UA는 제어기, SCADA, MES, 게이트웨이 및 클라우드 간 정보통합에 활용할 수 있으나 모든 현장 I/O 버스를 자동으로 대체하거나 정량적 실시간성을 보장하지 않는다.",
+      "claim": "OPC UA는 controller·SCADA·MES·gateway·cloud 사이의 정보통합에 강점이 있지만 모든 현장 I/O bus를 자동 대체하거나 정량적 실시간성을 보장하는 것은 아니다.",
       "description": "opcua role boundary의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_wirelesshart",
       "anchor_id": "sw07_wirelesshart",
-      "statement": "WirelessHART는 HART 장치 데이터를 무선 메시로 전달하는 산업 무선통신 체계이다. 현장장치, 게이트웨이, 네트워크 관리자, 액세스 포인트, 가입절차 및 기존 호스트 연계를 검토한다.",
+      "statement": "WirelessHART는 HART device data를 무선 mesh로 전달하기 위한 산업 무선체계이며 field device, gateway, network manager, access point, join 절차와 기존 host 연계를 함께 고려해야 한다.",
       "importance": "core",
       "keywords": [
         "WirelessHART",
@@ -664,13 +664,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 wirelesshart의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "WirelessHART는 HART 장치 데이터를 무선 메시로 전달하는 산업 무선통신 체계이다. 현장장치, 게이트웨이, 네트워크 관리자, 액세스 포인트, 가입절차 및 기존 호스트 연계를 검토한다.",
+      "claim": "WirelessHART는 HART device data를 무선 mesh로 전달하기 위한 산업 무선체계이며 field device, gateway, network manager, access point, join 절차와 기존 host 연계를 함께 고려해야 한다.",
       "description": "wirelesshart의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_isa10011a",
       "anchor_id": "sw07_isa10011a",
-      "statement": "ISA100.11a는 산업용 무선 센서·구동기 통신체계이다. 현장장치, 백본 라우터, 게이트웨이·시스템 관리자 및 응용 매핑을 구성하고 지원 프로파일과 호스트 연계를 확인한다.",
+      "statement": "ISA100.11a는 산업용 무선 sensor·actuator 통신을 위한 체계로서 field device, backbone router, gateway/system manager와 application mapping을 구성하며 지원 profile과 host integration을 확인해야 한다.",
       "importance": "core",
       "keywords": [
         "ISA100.11a",
@@ -692,13 +692,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 isa10011a의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "ISA100.11a는 산업용 무선 센서·구동기 통신체계이다. 현장장치, 백본 라우터, 게이트웨이·시스템 관리자 및 응용 매핑을 구성하고 지원 프로파일과 호스트 연계를 확인한다.",
+      "claim": "ISA100.11a는 산업용 무선 sensor·actuator 통신을 위한 체계로서 field device, backbone router, gateway/system manager와 application mapping을 구성하며 지원 profile과 host integration을 확인해야 한다.",
       "description": "isa10011a의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_wireless_site_survey",
       "anchor_id": "sw07_wireless_site_survey",
-      "statement": "산업 무선망은 설치 전 현장조사를 통해 거리, 구조물, 차폐, 반사, 이동설비, 간섭원, 공존채널 및 설치높이를 확인하고 설치 후 실제 링크 상태를 검증한다.",
+      "statement": "산업 무선망은 배치 전에 site survey로 거리, 구조물, 차폐, 반사, 이동설비, 간섭원, 공존채널과 설치높이를 조사하고 설치 후 실제 link 상태를 검증해야 한다.",
       "importance": "core",
       "keywords": [
         "site survey",
@@ -721,13 +721,13 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 wireless site survey의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "산업 무선망은 설치 전 현장조사를 통해 거리, 구조물, 차폐, 반사, 이동설비, 간섭원, 공존채널 및 설치높이를 확인하고 설치 후 실제 링크 상태를 검증한다.",
+      "claim": "산업 무선망은 배치 전에 site survey로 거리, 구조물, 차폐, 반사, 이동설비, 간섭원, 공존채널과 설치높이를 조사하고 설치 후 실제 link 상태를 검증해야 한다.",
       "description": "wireless site survey의 정확성과 현장 적용조건을 평가한다."
     },
     {
       "id": "sw07_wireless_power_lifecycle",
       "anchor_id": "sw07_wireless_power_lifecycle",
-      "statement": "배터리 구동 무선장치는 갱신 요구, 송신횟수, 라우팅 역할, 온도, 배터리 화학계, 교체절차 및 접근성을 고려하여 전원 수명과 유지보수 계획을 수립한다.",
+      "statement": "Battery-powered 무선장치는 update 요구, 송신횟수, routing 역할, 온도, battery chemistry, 교체절차와 접근성을 고려하여 전원 수명과 유지보수 계획을 수립해야 한다.",
       "importance": "core",
       "keywords": [
         "battery",
@@ -750,7 +750,7 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 wireless power lifecycle의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "배터리 구동 무선장치는 갱신 요구, 송신횟수, 라우팅 역할, 온도, 배터리 화학계, 교체절차 및 접근성을 고려하여 전원 수명과 유지보수 계획을 수립한다.",
+      "claim": "Battery-powered 무선장치는 update 요구, 송신횟수, routing 역할, 온도, battery chemistry, 교체절차와 접근성을 고려하여 전원 수명과 유지보수 계획을 수립해야 한다.",
       "description": "wireless power lifecycle의 정확성과 현장 적용조건을 평가한다."
     },
     {
@@ -842,7 +842,7 @@
     {
       "id": "sw07_device_description",
       "anchor_id": "sw07_device_description",
-      "statement": "장치 설명(Device Description)은 장치 파라미터, 메뉴, 범위, 단위, 메서드 및 진단정보를 엔지니어링 도구나 호스트가 해석하도록 제공한다. DD/EDD, GSD/GSDML, EDS 및 ESI의 역할은 프로토콜별로 다르다.",
+      "statement": "Device Description은 장치 parameter, menu, range, unit, method와 diagnostics를 engineering tool 또는 host가 해석하도록 제공하는 통합정보이며 DD/EDD, GSD/GSDML, EDS, ESI 등은 protocol ecosystem별로 역할이 다르다.",
       "importance": "core",
       "keywords": [
         "device description",
@@ -866,7 +866,7 @@
       ],
       "grading_notes": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성에서 device description의 정확성과 선정·상호운용성 연결을 평가한다.",
       "source_basis": "IEC 61158 industrial communication networks fieldbus specifications; IEC 61784 communication profiles; IEC 61804 device integration and EDDL concepts; IEC 62591 WirelessHART; IEC 62734 ISA100.11a; FieldComm Group HART and FOUNDATION Fieldbus specifications; PI PROFIBUS and PROFINET system descriptions; ODVA CIP and EtherNet/IP specifications; Modbus Organization protocol specifications; EtherCAT Technology Group system description; OPC Foundation OPC UA specifications; IEEE 802.3 physical media principles; site communication architecture, commissioning and lifecycle compatibility procedures.",
-      "claim": "장치 설명(Device Description)은 장치 파라미터, 메뉴, 범위, 단위, 메서드 및 진단정보를 엔지니어링 도구나 호스트가 해석하도록 제공한다. DD/EDD, GSD/GSDML, EDS 및 ESI의 역할은 프로토콜별로 다르다.",
+      "claim": "Device Description은 장치 parameter, menu, range, unit, method와 diagnostics를 engineering tool 또는 host가 해석하도록 제공하는 통합정보이며 DD/EDD, GSD/GSDML, EDS, ESI 등은 protocol ecosystem별로 역할이 다르다.",
       "description": "device description의 정확성과 현장 적용조건을 평가한다."
     },
     {
@@ -1170,26 +1170,26 @@
     "버스, 스타, 트리, 링, 라인 및 메시 토폴로지는 배선량, 확장성, 단일고장 영향, 유지보수 접근성, 전원분배 및 프로토콜 허용구조를 비교하여 선정한다.",
     "산업 통신 시운전에서는 케이블 종류, 극성, 차폐, 접지, 종단, 커넥터, 세그먼트 길이 및 전원품질을 확인한다. 논리 설정만으로 물리계층 검증을 대체하지 않는다.",
     "Fieldbus는 다수의 현장장치와 제어시스템 사이에 측정값·명령·상태·진단을 디지털로 교환하고 장치구성 및 자산정보를 통합할 수 있게 하는 산업 통신체계이다.",
-    "HART는 기존 4–20 mA 아날로그 신호에 디지털 통신을 중첩하여 주 변수와 함께 설정, 상태, 추가 변수 및 진단정보를 교환할 수 있게 한다.",
-    "HART 멀티드롭 구성은 여러 장치를 한 쌍의 배선에 연결하여 디지털 통신을 수행할 수 있다. 루프전류 운용, 주소, 폴링, 전원 및 사용 목적을 점대점 구성과 구분한다.",
-    "FOUNDATION Fieldbus는 현장장치 통신, 표준화된 기능블록, 장치관리 및 진단을 통합한다. 세그먼트 설계에서는 전원, 트렁크·스퍼, 종단기, 배리어 및 장치 수를 검토한다.",
-    "FOUNDATION Fieldbus 기능블록은 장치 기능과 제어 연산을 표준화하여 분산 실행과 상호연결을 지원한다. 실제 호환성은 블록 종류, 파라미터, 스케줄, 호스트 지원 및 인증범위를 확인한다.",
-    "PROFIBUS PA는 공정계측용 필드버스로 PA 장치 프로파일과 버스 전원 공급 구조를 활용한다. DP/PA 커플러 또는 링크 장치, 세그먼트 전원, 종단기 및 방폭 구성을 함께 설계한다.",
+    "HART는 기존 4–20 mA 아날로그 신호 위에 디지털 통신을 중첩하여 주 변수와 함께 설정·상태·추가 변수·진단정보를 교환할 수 있게 한다.",
+    "HART multidrop 구성은 여러 장치의 디지털 통신을 한 쌍에 연결할 수 있지만 loop current 운용방식, 주소, polling, 전원과 사용 목적을 점대점 구성과 구분해야 한다.",
+    "FOUNDATION Fieldbus는 현장장치의 통신, 표준화된 function block, 장치관리와 진단을 통합하며 segment 설계 시 전원, trunk·spur, terminator, barrier와 장치 수를 함께 검토해야 한다.",
+    "FOUNDATION Fieldbus function block은 장치 기능과 제어 연산을 표준화하여 분산 실행과 상호연결을 지원하지만 실제 기능 호환성은 block 종류, parameter, schedule, host 지원과 인증범위를 확인해야 한다.",
+    "PROFIBUS PA는 공정계측용 fieldbus로서 PA device profile과 bus-powered 물리구성을 활용하며 DP/PA coupling 또는 linking device, segment 전원·terminator·방폭구성을 함께 설계해야 한다.",
     "Modbus RTU는 serial link에서 주소, function code, data와 오류검사를 교환하는 단순한 register 기반 프로토콜이며 register 의미·단위·scale·byte order는 장치 문서와 mapping에 의존한다.",
-    "Modbus TCP는 Modbus 응용 데이터를 TCP/IP 네트워크로 교환하는 방식이다. IP 설계, Unit Identifier 사용, 연결관리 및 레지스터 매핑을 별도로 확인한다.",
-    "EtherNet/IP는 표준 이더넷과 IP 위에서 CIP 객체, 서비스 및 연결모델을 사용하는 산업 통신이다. EDS, 장치 프로파일, I/O 연결 및 제어기·스캐너 지원을 확인한다.",
-    "PROFINET은 이더넷 기반 산업 자동화 통신으로 주기적 I/O, 비주기적 파라미터·진단 및 엔지니어링 통합을 제공한다. 장치 역할, 적합성 등급, 프로파일, GSDML 및 제어기 지원을 확인한다.",
+    "Modbus TCP는 Modbus application data를 TCP/IP 네트워크에서 교환하도록 mapping한 방식이며 IP 설계, unit identifier 사용, connection 관리와 register mapping을 별도로 확인해야 한다.",
+    "EtherNet/IP는 표준 Ethernet과 IP 위에서 CIP object·service·connection model을 사용하는 산업 통신이며 EDS, device profile, I/O connection과 controller·scanner 지원을 확인해야 한다.",
+    "PROFINET은 Ethernet 기반 산업 자동화 통신으로 cyclic I/O, acyclic parameter·diagnostics와 engineering integration을 제공하며 device role, conformance class, profile, GSDML과 controller 지원을 확인해야 한다.",
     "EtherCAT은 Ethernet frame이 line 또는 ring을 통과하는 동안 각 slave가 지정 데이터를 처리하는 구조를 사용하며 master configuration, process data mapping, ESI와 network topology 적합성을 확인해야 한다.",
-    "OPC UA는 플랫폼 독립적인 서비스, 주소공간, 정보모델, 메서드, 이벤트 및 구독을 제공하여 시스템 간 의미 있는 데이터 교환을 지원하는 상호운용 아키텍처이다.",
-    "OPC UA는 제어기, SCADA, MES, 게이트웨이 및 클라우드 간 정보통합에 활용할 수 있으나 모든 현장 I/O 버스를 자동으로 대체하거나 정량적 실시간성을 보장하지 않는다.",
-    "WirelessHART는 HART 장치 데이터를 무선 메시로 전달하는 산업 무선통신 체계이다. 현장장치, 게이트웨이, 네트워크 관리자, 액세스 포인트, 가입절차 및 기존 호스트 연계를 검토한다.",
-    "ISA100.11a는 산업용 무선 센서·구동기 통신체계이다. 현장장치, 백본 라우터, 게이트웨이·시스템 관리자 및 응용 매핑을 구성하고 지원 프로파일과 호스트 연계를 확인한다.",
-    "산업 무선망은 설치 전 현장조사를 통해 거리, 구조물, 차폐, 반사, 이동설비, 간섭원, 공존채널 및 설치높이를 확인하고 설치 후 실제 링크 상태를 검증한다.",
-    "배터리 구동 무선장치는 갱신 요구, 송신횟수, 라우팅 역할, 온도, 배터리 화학계, 교체절차 및 접근성을 고려하여 전원 수명과 유지보수 계획을 수립한다.",
+    "OPC UA는 platform-independent service, address space, information model과 method·event·subscription을 제공하여 시스템 간 의미 있는 데이터 교환을 지원하는 상호운용 아키텍처이다.",
+    "OPC UA는 controller·SCADA·MES·gateway·cloud 사이의 정보통합에 강점이 있지만 모든 현장 I/O bus를 자동 대체하거나 정량적 실시간성을 보장하는 것은 아니다.",
+    "WirelessHART는 HART device data를 무선 mesh로 전달하기 위한 산업 무선체계이며 field device, gateway, network manager, access point, join 절차와 기존 host 연계를 함께 고려해야 한다.",
+    "ISA100.11a는 산업용 무선 sensor·actuator 통신을 위한 체계로서 field device, backbone router, gateway/system manager와 application mapping을 구성하며 지원 profile과 host integration을 확인해야 한다.",
+    "산업 무선망은 배치 전에 site survey로 거리, 구조물, 차폐, 반사, 이동설비, 간섭원, 공존채널과 설치높이를 조사하고 설치 후 실제 link 상태를 검증해야 한다.",
+    "Battery-powered 무선장치는 update 요구, 송신횟수, routing 역할, 온도, battery chemistry, 교체절차와 접근성을 고려하여 전원 수명과 유지보수 계획을 수립해야 한다.",
     "게이트웨이는 서로 다른 네트워크나 계층을 연결하고 주소, 데이터형, 상태, 품질 및 진단정보를 매핑할 수 있다. 연결 양쪽의 기능과 장애모드를 고려한다.",
     "프로토콜 변환은 프레임, 주소 및 데이터 표현뿐 아니라 레지스터, 객체, 태그, 단위, 스케일, 품질, 타임스탬프 및 명령의 의미를 명시적으로 매핑한다.",
     "Device profile은 장치 class별 필수·선택 기능, parameter, status와 동작규칙을 공통화하여 host와 다중 vendor 장치의 기능 상호운용성을 높인다.",
-    "장치 설명(Device Description)은 장치 파라미터, 메뉴, 범위, 단위, 메서드 및 진단정보를 엔지니어링 도구나 호스트가 해석하도록 제공한다. DD/EDD, GSD/GSDML, EDS 및 ESI의 역할은 프로토콜별로 다르다.",
+    "Device Description은 장치 parameter, menu, range, unit, method와 diagnostics를 engineering tool 또는 host가 해석하도록 제공하는 통합정보이며 DD/EDD, GSD/GSDML, EDS, ESI 등은 protocol ecosystem별로 역할이 다르다.",
     "상호운용성은 물리 연결, 프로토콜 통신, 데이터 구문, 의미, 장치 동작 및 엔지니어링 통합의 여러 수준으로 구분하여 검증한다.",
     "적합성 시험 또는 인증은 장치가 지정 규격을 충족함을 보여준다. 실제 제어기, 호스트, 게이트웨이 및 옵션 조합의 상호운용성은 통합시험과 승인목록으로 확인한다.",
     "통신 commissioning은 문서검토, physical inspection, address·name 설정, device description 등록, parameter·unit 확인, communication test, command·fail behavior, diagnostics와 기록갱신의 순서로 수행해야 한다.",
