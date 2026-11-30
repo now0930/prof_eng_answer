@@ -1,0 +1,277 @@
+{
+  "reviewed_commit": "e27a902b874a20be595e98c14c305aab2289c41f",
+  "part": "04a",
+  "scope": "Historical RELATION_REVIEW batches 25–30; current anchor identity readback; routing targets checked against current topic inventory. Proposed owner links are not physical relations.",
+  "status": "REVIEW_ONLY",
+  "rows": [
+    {
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_plc_dcs_boundary",
+      "prior_report": "stage2_3_wording_batch_25.json",
+      "prior_source_blob": "f41a35096accf1227fd184445918e219daa4b2ad",
+      "current_source_blob": "007aef1982e7cf8c80c2cc9fc057a4530c377b8d",
+      "current_statement": "PLC·DCS·SIS는 deterministic I/O, local availability, fail-safe와 lifecycle 검증을 담당하므로 quantum computing Topic은 이 실시간 제어플랫폼의 일반 기능을 재소유하지 않고 계산가속 후보와 integration boundary를 다룬다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "TECHNICAL_PLUS_ROUTING",
+      "proposed_routing_targets": [
+        "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability",
+        "sis_sil_safety_software_independence_systematic_failure_verification_validation"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Separate prospective quantum computation from real-time control and safety assurance; PLC/DCS/SIS not interchangeable or universally safety-rated.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "anchor_id": "etc_emerging_technology_framework",
+      "prior_report": "stage2_3_wording_batch_25.json",
+      "prior_source_blob": "f41a35096accf1227fd184445918e219daa4b2ad",
+      "current_source_blob": "007aef1982e7cf8c80c2cc9fc057a4530c377b8d",
+      "current_statement": "양자컴퓨팅 외 기타 emerging technology도 기술명 나열이 아니라 원리·해결문제·계측제어 use case·성숙도·integration·한계·검증·TCO 프레임으로 평가해야 하며 최신 뉴스·법령의 rolling update는 IC-2027-W-5-2로 분리한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [],
+      "direction": null,
+      "review_note": "Evaluation dimensions are study framework, not independent scoring facts; referenced IC-2027-W-5-2 not resolved as current Topic ID.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "hazardous_environment_control_measures_rail_power_building_fail_safe_functional_hazards",
+      "anchor_id": "hec_ownership_boundary",
+      "prior_report": "stage2_3_wording_batch_27.json",
+      "prior_source_blob": "32db879b73dac5e96b483e736f4c648ef5f0caf0",
+      "current_source_blob": "3610ef434f71e32044faaa821d490cc94a383f6e",
+      "current_statement": "이 Topic은 비폭발 위험환경의 safe-state 선정과 fail-safe 제어대책을 소유한다. Zone/EPL/Ex marking·본질안전 상세는 hazardous_area_explosion_protection_intrinsic_safety_equipment_selection, EMC qualification 시험 깊이는 instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification, grounding·UPS 일반설계 깊이는 instrumentation_power_grounding_shielding_ups_ground_loop_emc, SIL/SIS lifecycle 깊이는 sis_sil_safety_software_independence_systematic_failure_verification_validation의 ownership이다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "hazardous_area_explosion_protection_intrinsic_safety_equipment_selection",
+        "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+        "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+        "sil_target_determination_risk_reduction_and_lifecycle",
+        "sis_sil_safety_software_independence_systematic_failure_verification_validation"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Non-explosion safety-state scope versus explosion protection, qualification, EMC and SIL/SIS; no shared safety credit.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "anchor_id": "sw03_scope_operator_information",
+      "prior_report": "stage2_3_wording_batch_28.json",
+      "prior_source_blob": "c64dabb23cdc998b7ad210bcb37ebf44e67f2318",
+      "current_source_blob": "037a1acab5872915fc119dc4e7c4964e3441fc88",
+      "current_statement": "SW-03는 HMI·SCADA 구조, 고성능 HMI, Alarm 관리, Setpoint·Alarm·Trip·Interlock 값 관리, SOE, Audit trail, 운전자 권한과 비정상상황 대응을 운전정보 관리 체계로 연결한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [],
+      "direction": null,
+      "review_note": "Operator information management scope; HMI alarm indication is not actual trip execution.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "anchor_id": "sw03_sw02_boundary",
+      "prior_report": "stage2_3_wording_batch_28.json",
+      "prior_source_blob": "c64dabb23cdc998b7ad210bcb37ebf44e67f2318",
+      "current_source_blob": "037a1acab5872915fc119dc4e7c4964e3441fc88",
+      "current_statement": "SW-03는 Alarm·Setpoint·SOE·화면·권한 등 운전자 정보와 관리정책을 소유하고, Interlock·Trip의 실제 논리구조, 상태전이, Latch·Reset 및 Fail-safe 동작은 SW-02로 넘긴다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Display, information and permissions separate from transition, latch, reset and protective logic.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "anchor_id": "sw03_sw04_sw10_boundary",
+      "prior_report": "stage2_3_wording_batch_28.json",
+      "prior_source_blob": "c64dabb23cdc998b7ad210bcb37ebf44e67f2318",
+      "current_source_blob": "037a1acab5872915fc119dc4e7c4964e3441fc88",
+      "current_statement": "SW-03는 운전정보의 내용과 운영관리 원칙을 소유하고, 일반 소프트웨어 V-Model·추적성·시험체계는 SW-04, 프로젝트 문서 인도·FAT·SAT·시운전 절차는 SW-10으로 넘긴다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+        "control_software_project_engineering_documents_fat_sat_commissioning_acceptance"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Lifecycle tests/traceability versus project acceptance and HMI operating information.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
+      "anchor_id": "iiot_protocol_connectivity_handoff",
+      "prior_report": "stage2_3_wording_batch_29.json",
+      "prior_source_blob": "7a505d16b446142b2c223b7ee5240246a9b95012",
+      "current_source_blob": "b05d492d484c004ae59f4ca86838906bba820ba3",
+      "current_statement": "Fieldbus, Industrial Ethernet, Wireless와 Protocol/Gateway의 물리·통신 특성 및 선정 상세는 industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection Topic이 소유하고, 본 Topic은 그 연결을 이용한 상위 Device–Edge–Platform integration을 소유한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Communication technology selection versus edge/platform integration.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
+      "anchor_id": "iiot_historian_mes_data_handoff",
+      "prior_report": "stage2_3_wording_batch_29.json",
+      "prior_source_blob": "7a505d16b446142b2c223b7ee5240246a9b95012",
+      "current_source_blob": "b05d492d484c004ae59f4ca86838906bba820ba3",
+      "current_statement": "Historian·MES·ERP, timestamp·quality code·compression·retention·data governance와 genealogy의 상세 데이터 관리 원리는 historian_mes_it_ot_integration_industrial_data_quality_realtime_processing Topic이 소유하며, 본 Topic은 해당 데이터 기능을 IIoT platform architecture와 lifecycle continuity 관점에서 사용한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Data quality and production history details versus platform/lifecycle integration.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
+      "anchor_id": "iiot_digital_twin_handoff",
+      "prior_report": "stage2_3_wording_batch_29.json",
+      "prior_source_blob": "7a505d16b446142b2c223b7ee5240246a9b95012",
+      "current_source_blob": "b05d492d484c004ae59f4ca86838906bba820ba3",
+      "current_statement": "Digital Thread는 lifecycle data continuity와 traceability를 소유하고, 동적 모델의 fidelity·state synchronization·simulation·autonomous control에 초점을 둔 Digital Twin 상세 원리는 physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control Topic으로 handoff한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "TECHNICAL_PLUS_ROUTING",
+      "proposed_routing_targets": [
+        "physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Digital thread data continuity distinct from dynamic twin model and state synchronization; do not infer autonomy.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_sw07_boundary",
+      "prior_report": "stage2_3_wording_batch_30.json",
+      "prior_source_blob": "2637bbe2c99a7af41a52c149e06db66835cc0129",
+      "current_source_blob": "85ac543c258132cf5591fbe1b9dd6840ca9058fd",
+      "current_statement": "Protocol 종류, 물리매체, 일반 통신구조, Device Profile과 상호운용성 선정은 SW-07의 범위이고 SW-08은 정량적 시간성능·동기·복구·복원력을 담당한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Protocol and media selection versus quantitative timing/recovery; distinguish capabilities from measured performance.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_sw09_boundary",
+      "prior_report": "stage2_3_wording_batch_30.json",
+      "prior_source_blob": "2637bbe2c99a7af41a52c149e06db66835cc0129",
+      "current_source_blob": "85ac543c258132cf5591fbe1b9dd6840ca9058fd",
+      "current_statement": "Authentication, encryption, access control, firewall와 cyber incident response는 SW-09의 범위이며 SW-08은 장애·혼잡·고장전환에 대한 성능과 복원력에 집중한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Performance resilience versus cyber controls/incident response.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection",
+      "anchor_id": "sw07_sw08_boundary",
+      "prior_report": "stage2_3_wording_batch_30.json",
+      "prior_source_blob": "fa368234ac651e7ba3bd7de9609f7de3e7eb8d9e",
+      "current_source_blob": "34c26d49f44228ca2b1517a6c77a9f85b388428b",
+      "current_statement": "SW-07은 통신방식의 구조·기능·상호운용성과 선정기준을 담당하고, latency, jitter, cycle time, determinism, 시간동기, network load와 정량적 장애복구 성능은 SW-08이 담당한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Communication architecture and interoperability versus timing/determinism; reciprocal routing is not duplicate fact.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection",
+      "anchor_id": "sw07_sw09_boundary",
+      "prior_report": "stage2_3_wording_batch_30.json",
+      "prior_source_blob": "fa368234ac651e7ba3bd7de9609f7de3e7eb8d9e",
+      "current_source_blob": "34c26d49f44228ca2b1517a6c77a9f85b388428b",
+      "current_statement": "SW-07은 통신기능과 상호운용성을 담당하고, 인증, 암호화, 접근통제, 방화벽, secure remote access, 보안감시와 침해대응은 SW-09가 담당한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Communication function versus security controls.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    }
+  ],
+  "validation": {
+    "count": 13,
+    "current_anchor_ids_found": 13,
+    "prior_statement_matches": 13,
+    "prior_statement_differences": 0,
+    "tests": "NOT_RUN"
+  }
+}
