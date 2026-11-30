@@ -1,0 +1,190 @@
+{
+  "title": "Stage 3 targeted HOLD follow-up: SIL, LOPA, FSA and reliability",
+  "reviewed_commit": "5be80fb576f1ec26653393d97752b82ae70075d0",
+  "review_date": "2026-12-01",
+  "actual_model": "GPT-6.2 (ChatGPT)",
+  "human_review": false,
+  "status": "REVIEW_ONLY_NOT_APPROVED",
+  "score_effect": "none",
+  "canonical_changes": false,
+  "protected_exclusions_changed": false,
+  "review_count": 4,
+  "rows": [
+    {
+      "topic_id": "sil_target_determination_risk_reduction_and_lifecycle",
+      "anchor_id": "sil_band_mapping",
+      "locator": "§1.2 printed pp. 7–8, Table 1.1; §1.4 p. 14; §13.6.1 p. 233",
+      "finding": "The two distinct tables for low demand and high/continuous demand, numerical target selection and quantitative/qualitative assessment are directly supported. A universal organizational conservative rounding rule is not established. The textbook describes IEC 61508:2010 and IEC 61511:2016, not verification of the current normative standard.",
+      "candidate": "저요구 모드에서는 목표 평균 요구 시 고장확률(PFDavg), 고요구·연속 모드에서는 위험고장의 시간당 평균 빈도(PFH)를 적용 표준의 SIL 구간과 비교한다. 저요구 모드에서 요구 위험감소계수(RRF)는 동일한 안전기능 및 위험감소 모델의 목표 PFDavg의 역수로 나타낼 수 있다. 목표 SIL과 달성 SIL을 구분하며 달성 여부는 정량적 목표뿐 아니라 해당 표준의 적용 요구사항을 함께 평가한다.",
+      "conditions": [
+        "Use appropriate standard and edition; PFDavg dimensionless, PFH per hour.",
+        "RRF reciprocal only for the corresponding low-demand risk reduction model; not reciprocal of PFH as a dimensionless RRF.",
+        "No universal rounding rule; verify boundaries and project rule in governing edition and procedure."
+      ],
+      "decision": "REVISE_BOUNDED_CANDIDATE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "remaining": "Full normative threshold/rounding clause remains HOLD. No new numeric scoring threshold or admission.",
+      "source": {
+        "title": "David J. Smith and Kenneth G. L. Simpson, The Safety Critical Systems Handbook",
+        "edition": "4th ed. (2016)",
+        "isbn": "978-0-12-805121-4",
+        "type": "DIRECTLY_READ_SECONDARY_ENGINEERING_HANDBOOK",
+        "locator": "§1.2 printed pp. 7–8, Table 1.1; §1.4 p. 14; §13.6.1 p. 233",
+        "accessed_on": "2026-12-01"
+      },
+      "source_path": "rubrics/topic_packs/sil_target_determination_risk_reduction_and_lifecycle/fact_anchor.json",
+      "current_source_blob_sha": "9321a2e314851322f7788b19898bee41bbbaa3dd",
+      "current_statement": "요구 RRF 또는 목표 PFDavg·PFH를 적용 표준의 SIL band에 매핑하되 경계값, 운전 mode와 조직의 보수적 rounding 규칙을 기록한다. 목표 SIL과 실제 설계가 달성한 SIL을 구분한다.",
+      "prior_statement_sha256": "b99b20a090662d0eeeca70360dbe873c9a16c0af3fc9136e601d3a75d0d1dd42",
+      "prior_statement_match": true,
+      "prior_report": "stage3_systems_adjudication.json",
+      "prior_decision": "HOLD",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false,
+      "component_mapping": [
+        {
+          "original_anchor_id": "sil_band_mapping",
+          "runtime_anchor_id": "sil_band_mapping",
+          "applied": false,
+          "no_double_credit": true
+        }
+      ]
+    },
+    {
+      "topic_id": "sil_target_determination_risk_reduction_and_lifecycle",
+      "anchor_id": "initiating_frequency_modifiers",
+      "locator": "§2.1.2 printed pp. 34–36; §13.5 p. 231; §13.6 Table 13.2 p. 235",
+      "finding": "Examples explicitly use ignition probability and likelihood of persons being present, and the LOPA discussion distinguishes initiating likelihood, vulnerability, and IPL failures. Table 13.2 places exposure/occupancy in a particular mitigation column; that example does not establish a universal categorization or unconditional product. General probability chain rule supplies the mathematical qualification.",
+      "derivation": "For initiating-event frequency f_I and scenario-specific events E1,...,En, f_pre=f_I P(E1∩...∩En|I)=f_I∏P(Ej|I,E1,...,E(j-1)). A simple product of marginal probabilities needs appropriate conditional independence. Do not multiply elapsed hours directly: exposure fraction/probability must be dimensionless and not already included in f_I.",
+      "candidate": "LOPA에서 보호계층 적용 전 결과 발생빈도는 기시사건 빈도에 해당 시나리오가 성립하는 조건과 결과 발생의 조건부 확률을 반영하여 산정할 수 있다. 점화확률이나 재실확률 등은 해당 시나리오에 필요한 경우만 적용하며, 이미 기시사건 빈도에 포함된 조건을 중복 반영하지 않는다.",
+      "conditions": [
+        "Define specific consequence and initiating event.",
+        "Use conditional probabilities or justify independence; exposure fraction is dimensionless.",
+        "Distinguish enabling conditions, conditional modifiers and credited IPLs according to governing procedure; no double credit."
+      ],
+      "decision": "REVISE_BOUNDED_CANDIDATE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "remaining": "Exact method-specific categorization and exposure calculation remain scoped; not a universal multiplication rule.",
+      "source": {
+        "title": "David J. Smith and Kenneth G. L. Simpson, The Safety Critical Systems Handbook",
+        "edition": "4th ed. (2016)",
+        "isbn": "978-0-12-805121-4",
+        "type": "DIRECTLY_READ_SECONDARY_ENGINEERING_HANDBOOK",
+        "locator": "§2.1.2 printed pp. 34–36; §13.5 p. 231; §13.6 Table 13.2 p. 235",
+        "accessed_on": "2026-12-01"
+      },
+      "source_path": "rubrics/topic_packs/sil_target_determination_risk_reduction_and_lifecycle/fact_anchor.json",
+      "current_source_blob_sha": "9321a2e314851322f7788b19898bee41bbbaa3dd",
+      "current_statement": "보호계층 적용 전 시나리오 빈도는 initiating event frequency에 실제 노출시간, 점화확률, 재실확률 등 해당 시나리오에 필요한 enabling condition과 conditional modifier를 곱해 산정한다.",
+      "prior_statement_sha256": "ff749b8935014d316b105178ad0d627ba0fa7ff78cb482b297ca56d047dddbde",
+      "prior_statement_match": true,
+      "prior_report": "stage3_systems_adjudication.json",
+      "prior_decision": "HOLD",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false,
+      "component_mapping": [
+        {
+          "original_anchor_id": "initiating_frequency_modifiers",
+          "runtime_anchor_id": "initiating_frequency_modifiers",
+          "applied": false,
+          "no_double_credit": true
+        }
+      ]
+    },
+    {
+      "topic_id": "sis_sil_safety_software_independence_systematic_failure_verification_validation",
+      "anchor_id": "independence_purpose",
+      "locator": "§1.4 printed p. 14; §2.3.3–2.3.5 pp. 48–49",
+      "finding": "The text discusses independence appropriate to SIL and context, and documentary evidence such as specifications, reviews, tests and calculations. It does not imply that an external organization must conduct every FSA. The exact independence matrix is edition/application-specific.",
+      "candidate": "기능안전 평가(FSA)는 안전수명주기의 증거를 바탕으로 기능안전 요구사항의 충족 여부를 기술적으로 평가한다. 평가의 객관성을 확보하기 위해 적용 표준과 위험 및 시스템 특성에 적합한 독립성을 확보한다.",
+      "conditions": [
+        "Independence can be person, department or organization according to applicable requirements; not always external.",
+        "Competence and evidence remain necessary; no claim that a specific independence matrix applies universally."
+      ],
+      "decision": "REVISE_BOUNDED_CANDIDATE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "remaining": "Exact governing normative independence requirements still require applicable standard. Preserve prior approval and scoring group.",
+      "source": {
+        "title": "David J. Smith and Kenneth G. L. Simpson, The Safety Critical Systems Handbook",
+        "edition": "4th ed. (2016)",
+        "isbn": "978-0-12-805121-4",
+        "type": "DIRECTLY_READ_SECONDARY_ENGINEERING_HANDBOOK",
+        "locator": "§1.4 printed p. 14; §2.3.3–2.3.5 pp. 48–49",
+        "accessed_on": "2026-12-01"
+      },
+      "source_path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "current_source_blob_sha": "a18047c858af9ce216dc6bad611d17e4fbd24913",
+      "current_statement": "Functional Safety Assessment는 프로젝트팀과 독립된 인원이 증거를 바탕으로 기능안전 달성 여부를 판단하는 기술 평가다.",
+      "prior_statement_sha256": "e62aa6f0b8157a6178dd211ad12810e1bf63e2823021c0e56f2d3e035a7001cb",
+      "prior_statement_match": true,
+      "prior_report": "stage3_systems_adjudication.json",
+      "prior_decision": "HOLD",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false,
+      "component_mapping": [
+        {
+          "original_anchor_id": "independence_purpose",
+          "runtime_anchor_id": "independence_purpose",
+          "applied": false,
+          "no_double_credit": true
+        }
+      ]
+    },
+    {
+      "topic_id": "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability",
+      "anchor_id": "sw01_series_parallel_reliability",
+      "locator": "§5.2.1.1 printed pp. 102–103, Figures 5.1–5.2; §5.2.2 pp. 110–111, Figure 5.3",
+      "finding": "RBD topology is defined relative to the modeled failure/success event, not physical wiring. The text supports independent redundancy and warns common causes can dominate. The exact reliability products below are derived from basic event probability, not from the handbook's approximate PFD addition or repairable-system formulas.",
+      "derivation": "For independent component survival events S_i over the same mission time t, series success is ∩S_i so R_s(t)=∏R_i(t). A parallel system succeeds if at least one unit survives, so R_p(t)=1−∏[1−R_i(t)]. These are mission-reliability equations for the specified success logic, not generic availability, failure-rate or PFDavg formulas. Dependency invalidates the product; shared power, environment or design may create CCF.",
+      "candidate": "동일한 임무시간에서 구성요소의 생존사건이 독립이고 모든 구성요소가 정상이어야 하는 직렬 성공구조의 신뢰도는 각 신뢰도의 곱이다. 하나 이상이 정상일 때 성공하는 병렬구조의 신뢰도는 1에서 각 구성요소의 불신뢰도 곱을 뺀 값이다. 공통원인고장 등 종속성이 존재하면 독립 곱셈식을 그대로 적용할 수 없다.",
+      "conditions": [
+        "Specify success criterion and identical mission time; distinguish reliability from availability and PFDavg.",
+        "Independent survival events, at-least-one success logic for simple parallel model; no claim for general k-out-of-n.",
+        "Retain CCF modeling and consider separate failure modes such as spurious trip."
+      ],
+      "decision": "REVISE_BOUNDED_CANDIDATE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "remaining": "Compare existing functional-safety reliability owner and avoid new duplicate scoring; no application.",
+      "source": {
+        "title": "David J. Smith and Kenneth G. L. Simpson, The Safety Critical Systems Handbook",
+        "edition": "4th ed. (2016)",
+        "isbn": "978-0-12-805121-4",
+        "type": "DIRECTLY_READ_SECONDARY_ENGINEERING_HANDBOOK",
+        "locator": "§5.2.1.1 printed pp. 102–103, Figures 5.1–5.2; §5.2.2 pp. 110–111, Figure 5.3",
+        "accessed_on": "2026-12-01"
+      },
+      "source_path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "current_source_blob_sha": "3677e939d1db8ded3fe4f561f94258ac4e22080c",
+      "current_statement": "독립고장 가정에서 직렬구조 신뢰도는 구성요소 신뢰도의 곱으로 감소하고, 병렬 이중화는 동시고장 확률을 줄이지만 공통원인고장을 별도로 반영해야 한다.",
+      "prior_statement_sha256": "79f2f235552533cd8cfb88983b81acf69919a79dc92951243d7924f0d7426e76",
+      "prior_statement_match": true,
+      "prior_report": "stage3_systems_adjudication.json",
+      "prior_decision": "HOLD",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false,
+      "component_mapping": [
+        {
+          "original_anchor_id": "sw01_series_parallel_reliability",
+          "runtime_anchor_id": "sw01_series_parallel_reliability",
+          "applied": false,
+          "no_double_credit": true
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "unique_identities": 4,
+    "exact_prior_statement_matches": 4,
+    "full_pytest": "NOT_RUN",
+    "release": "NOT_RUN"
+  },
+  "limitations": [
+    "Textbook evidence is secondary; normative edition-specific clauses remain unverified. Mathematical derivations are identified separately.",
+    "All four proposals are review-only. No official HOLD release, managed approval, duplicate score admission or source-queue count change.",
+    "No local runtime verification was performed in this connector session."
+  ]
+}
