@@ -1,15 +1,15 @@
 {
   "status": "RECONCILED_NOT_APPROVED",
   "score_effect": "none",
-  "scope": "Existing 1644-item queue and batch 06/07 ledgers only; other historical reviews excluded.",
+  "scope": "Existing 1644-item queue and all batch revalidation ledgers; initial historical reviews excluded.",
   "queued": 1644,
-  "recorded_judgments": 558,
-  "pending_judgments": 1086,
+  "recorded_judgments": 702,
+  "pending_judgments": 942,
   "support_counts": {
-    "DERIVED_WITH_SCOPE": 97,
-    "PARTIALLY_SUPPORTED": 162,
-    "SUPPORTED_WITH_SCOPE": 294,
-    "UNVERIFIED": 5
+    "DERIVED_WITH_SCOPE": 102,
+    "PARTIALLY_SUPPORTED": 256,
+    "SUPPORTED_WITH_SCOPE": 327,
+    "UNVERIFIED": 17
   },
   "limitations": "Identity, exact current text and ledger counts checked. URLs are locators, not independently verified evidence. Recorded judgments do not imply technical completion or scoring admission.",
   "ledgers": [
@@ -32,7 +32,15 @@
     "batch_07_revalidation_part07.json",
     "batch_07_revalidation_part08.json",
     "batch_07_revalidation_part09.json",
-    "batch_07_revalidation_part10.json"
+    "batch_07_revalidation_part10.json",
+    "batch_08_revalidation_part01a.json",
+    "batch_08_revalidation_part01b.json",
+    "batch_08_revalidation_part02.json",
+    "batch_08_revalidation_part02b.json",
+    "batch_08_revalidation_part02c.json",
+    "batch_08_revalidation_part03.json",
+    "batch_08_revalidation_part03b.json",
+    "batch_08_revalidation_part04.json"
   ],
   "pending": [
     {
@@ -48,66 +56,6 @@
       "anchor_id": "acl_source_sink_compatibility"
     },
     {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "balance_seal_function"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "balanced_trim_residual_force"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "cage_guided_balanced_plug_structure"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "clean_high_dp_large_size_application"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "control_valve_balanced_unbalanced_scope"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "dynamic_friction_topic3_handoff"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "effective_unbalanced_area"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "flow_direction_geometry_dependency"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "force_direction_sign_convention"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "low_noise_trim_topic9_boundary"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "nominal_seat_area_boundary"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "residual_effective_area"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "seat_leakage_path_boundary"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "seat_load_shutoff_margin_boundary"
-    },
-    {
-      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
-      "anchor_id": "trim_pressure_boundary_terms"
-    },
-    {
       "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
       "anchor_id": "compensator_and_field_validation"
     },
@@ -118,98 +66,6 @@
     {
       "path": "rubrics/topic_packs/bode_frequency_response_stability_margin_bandwidth/fact_anchor.json",
       "anchor_id": "sensitivity_robustness_noise_tradeoff"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_as_built_consistency"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_backup_integrity_separation_retention"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_backup_scope_and_consistency"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_baseline_approved_reference"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_change_implementation_plan"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_change_request_problem_objective"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_configuration_identification_relationship"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_configuration_item_scope"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_disaster_recovery_objectives"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_firmware_compatibility_control"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_legacy_system_risk_based_management"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_obsolescence_proactive_process"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_pre_change_backup_restore_readiness"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_release_acceptance_and_asbuilt_update"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_release_control_authorized_artifact"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_release_package_content"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_restore_rollback_distinction"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_restore_test_recovery_evidence"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_risk_based_approval_authority"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_risk_based_regression"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_rollback_preplanned_criteria"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_vendor_lockin_lifecycle_risk"
-    },
-    {
-      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
-      "anchor_id": "sw06_version_control_status_accounting"
     },
     {
       "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
@@ -542,82 +398,6 @@
     {
       "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
       "anchor_id": "valve_process_gain_compensation"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "absolute_pressure_basis_liquid_phase_change"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "anti_cavitation_trim_not_flashing_cure"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "cavitation_classification"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "cavitation_damage_mechanism"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "cavitation_flashing_commonality"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "cavitation_flashing_difference"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "choked_vapor_damage_axes_separated"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "fl_direction_and_cavitation_susceptibility"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "fl_style_trim_travel_dependency"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "flashing_classification"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "flashing_damage_mechanism"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "flashing_service_geometry_location"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "higher_fl_low_recovery_selection"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "liquid_choked_flow_capacity_limit"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "liquid_choked_flow_not_zero"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "liquid_pressure_profile_scope"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "reduce_liquid_temperature_prevention"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "reduce_total_pressure_drop_prevention"
-    },
-    {
-      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
-      "anchor_id": "vapor_pressure_operating_temperature"
     },
     {
       "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
@@ -1568,26 +1348,6 @@
       "anchor_id": "worst_case_trip_time"
     },
     {
-      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
-      "anchor_id": "flow_dp_conversion_conditions"
-    },
-    {
-      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
-      "anchor_id": "flow_dp_primary_element_conditions"
-    },
-    {
-      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
-      "anchor_id": "flow_meter_selection_tradeoffs"
-    },
-    {
-      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
-      "anchor_id": "flow_process_condition_maintenance"
-    },
-    {
-      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
-      "anchor_id": "flow_profile_installation_error"
-    },
-    {
       "path": "rubrics/topic_packs/fluid_power_hydraulic_pneumatic_systems_circuit_principles_selection/fact_anchor.json",
       "anchor_id": "fluid_power_hydraulic_pneumatic_systems_circuit_principles_selection_anchor_02"
     },
@@ -1754,42 +1514,6 @@
     {
       "path": "rubrics/topic_packs/hazardous_environment_control_measures_rail_power_building_fail_safe_functional_hazards/fact_anchor.json",
       "anchor_id": "hec_verification_loss_scenarios"
-    },
-    {
-      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
-      "anchor_id": "hazop_lopa_alarm_operator_ipl"
-    },
-    {
-      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
-      "anchor_id": "hazop_lopa_bpcs_ipl_credit"
-    },
-    {
-      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
-      "anchor_id": "hazop_lopa_ipl_definition"
-    },
-    {
-      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
-      "anchor_id": "hazop_lopa_ipl_dependability_auditability"
-    },
-    {
-      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
-      "anchor_id": "hazop_lopa_ipl_specificity"
-    },
-    {
-      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
-      "anchor_id": "hazop_lopa_lopa_scenario_boundary"
-    },
-    {
-      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
-      "anchor_id": "hazop_lopa_scenario_aggregation_moc"
-    },
-    {
-      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
-      "anchor_id": "hazop_lopa_sif_allocation_boundary"
-    },
-    {
-      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
-      "anchor_id": "hazop_lopa_sil_band_mapping"
     },
     {
       "path": "rubrics/topic_packs/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture/fact_anchor.json",
@@ -2940,38 +2664,6 @@
       "anchor_id": "sw09_segmentation"
     },
     {
-      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
-      "anchor_id": "sensor_capacitive_dynamic_current_readout"
-    },
-    {
-      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
-      "anchor_id": "sensor_material_property_geometry_separation"
-    },
-    {
-      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
-      "anchor_id": "sensor_passive_transduction_chain"
-    },
-    {
-      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
-      "anchor_id": "sensor_rcl_calibration_implementation_validation"
-    },
-    {
-      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
-      "anchor_id": "sensor_rcl_excitation_signal_conditioning"
-    },
-    {
-      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
-      "anchor_id": "sensor_resistive_geometry_conductivity_relation"
-    },
-    {
-      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
-      "anchor_id": "sensor_resistive_strain_gauge_factor"
-    },
-    {
-      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
-      "anchor_id": "sensor_resistive_voltage_current_conversion"
-    },
-    {
       "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
       "anchor_id": "autonomous_manufacturing"
     },
@@ -2998,10 +2690,6 @@
     {
       "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
       "anchor_id": "fusion_uncertainty"
-    },
-    {
-      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
-      "anchor_id": "physical_ai_definition"
     },
     {
       "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
@@ -3182,110 +2870,6 @@
     {
       "path": "rubrics/topic_packs/piezoelectric_sensor_charge_amplifier_dynamic_force_pressure_acceleration/fact_anchor.json",
       "anchor_id": "piezoelectric_voltage_charge_capacitance_relation"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_acceptance_metrics"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_active_standby_architecture"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_availability_definition"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_availability_formula"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_bumpless_transfer"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_common_cause_failure"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_dcs_architecture"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_degraded_mode_local_control"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_failover_criteria"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_fault_detection_isolation"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_hierarchical_architecture"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_independence_diversity_separation"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_maintainability_definition"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_maintenance_online_test"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_platform_role_selection"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_plc_architecture"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_power_io_server_network_redundancy"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_recovery_resynchronization"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_redundancy_scope"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_reliability_definition"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_remote_io_architecture"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_scada_pc_role"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_selection_tradeoff"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_series_parallel_reliability"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_single_point_failure"
-    },
-    {
-      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
-      "anchor_id": "sw01_state_synchronization"
     },
     {
       "path": "rubrics/topic_packs/power_electronics_converters_motor_drive_control/fact_anchor.json",
@@ -3524,18 +3108,6 @@
       "anchor_id": "radar_upper_null_zone_overfill_coordination"
     },
     {
-      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
-      "anchor_id": "compensator_design_application"
-    },
-    {
-      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
-      "anchor_id": "dominant_pole_design"
-    },
-    {
-      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
-      "anchor_id": "transient_response_mapping"
-    },
-    {
       "path": "rubrics/topic_packs/routh_hurwitz_stability_criterion_gain_range/fact_anchor.json",
       "anchor_id": "field_gain_selection_requires_margin"
     },
@@ -3569,15 +3141,7 @@
     },
     {
       "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json",
-      "anchor_id": "rtd_metal_resistance_temperature_principle"
-    },
-    {
-      "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json",
       "anchor_id": "rtd_transmitter_connection_signal_conditioning"
-    },
-    {
-      "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json",
-      "anchor_id": "rtd_wiring_method_selection_tradeoff"
     },
     {
       "path": "rubrics/topic_packs/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis/fact_anchor.json",
@@ -3718,26 +3282,6 @@
     {
       "path": "rubrics/topic_packs/second_order_lag_response_by_damping_ratio/fact_anchor.json",
       "anchor_id": "so2_zero_negative_damping"
-    },
-    {
-      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
-      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_01"
-    },
-    {
-      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
-      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_02"
-    },
-    {
-      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
-      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_03"
-    },
-    {
-      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
-      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_04"
-    },
-    {
-      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
-      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_05"
     },
     {
       "path": "rubrics/topic_packs/second_order_system_resonance_frequency_response/fact_anchor.json",
@@ -3897,15 +3441,7 @@
     },
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "cycle_count_definition"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
       "anchor_id": "data_quality_time_sync_units"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "degradation_trend_lead_time"
     },
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
@@ -3917,27 +3453,11 @@
     },
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "device_status_event_configuration_history"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
       "anchor_id": "diagnostic_confidence_data_quality"
     },
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "diagnostic_signal_data_chain"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
       "anchor_id": "false_positive_negative_context"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "feedback_sensor_drift_noise_dropout"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "final_closed_loop_diagnostic_verification"
     },
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
@@ -3954,18 +3474,6 @@
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
       "anchor_id": "maintenance_priority_consequence"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "multi_evidence_failure_isolation"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "offline_test_process_risk"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "online_monitoring_offline_test_boundary"
     },
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
@@ -3989,14 +3497,6 @@
     },
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "relay_pilot_fill_vent_health"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "smart_positioner_diagnostic_scope"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
       "anchor_id": "static_dynamic_signature_boundary"
     },
     {
@@ -4009,23 +3509,11 @@
     },
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "threshold_persistence_deadband"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
       "anchor_id": "time_condition_predictive_maintenance_compare"
     },
     {
       "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "trim_balance_seal_friction_handoff"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
       "anchor_id": "up_down_hysteresis_signature"
-    },
-    {
-      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
-      "anchor_id": "vendor_variable_dictionary_verification"
     },
     {
       "path": "rubrics/topic_packs/speed_rotation_measurement_encoder_proximity_tachometer_selection_error/fact_anchor.json",
@@ -4173,14 +3661,6 @@
     },
     {
       "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
-      "anchor_id": "instrumentation_amplifier_adc_signal_chain"
-    },
-    {
-      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
-      "anchor_id": "load_cell_excitation_ratiometric_output"
-    },
-    {
-      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
       "anchor_id": "quarter_bridge_sensitivity_temperature"
     },
     {
@@ -4205,14 +3685,6 @@
     },
     {
       "path": "rubrics/topic_packs/temperature_measurement_error_heat_transfer/fact_anchor.json",
-      "anchor_id": "temperature_error_reduction_measures"
-    },
-    {
-      "path": "rubrics/topic_packs/temperature_measurement_error_heat_transfer/fact_anchor.json",
-      "anchor_id": "temperature_heat_resistance_model"
-    },
-    {
-      "path": "rubrics/topic_packs/temperature_measurement_error_heat_transfer/fact_anchor.json",
       "anchor_id": "temperature_heat_transfer_error_paths"
     },
     {
@@ -4229,19 +3701,11 @@
     },
     {
       "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
-      "anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe"
-    },
-    {
-      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
       "anchor_id": "thermistor_ntc_beta_equation"
     },
     {
       "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
       "anchor_id": "thermistor_operating_range_material_selection_stability"
-    },
-    {
-      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
-      "anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching"
     },
     {
       "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
@@ -4273,39 +3737,7 @@
     },
     {
       "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
-      "anchor_id": "thermocouple_calibration_tolerance_uncertainty_drift"
-    },
-    {
-      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
-      "anchor_id": "thermocouple_extension_compensating_wire_polarity"
-    },
-    {
-      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
-      "anchor_id": "thermocouple_fault_diagnostics_open_polarity_cjc_validation"
-    },
-    {
-      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
-      "anchor_id": "thermocouple_junction_construction_response_isolation"
-    },
-    {
-      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
-      "anchor_id": "thermocouple_nonlinearity_reference_tables_polynomial_conversion"
-    },
-    {
-      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
-      "anchor_id": "thermocouple_reference_junction_compensation"
-    },
-    {
-      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
-      "anchor_id": "thermocouple_signal_conditioning_noise_grounding"
-    },
-    {
-      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
       "anchor_id": "thermocouple_thermowell_installation_dynamic_error"
-    },
-    {
-      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
-      "anchor_id": "thermocouple_type_material_range_atmosphere_selection"
     },
     {
       "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",

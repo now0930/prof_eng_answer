@@ -1,0 +1,184 @@
+{
+  "batch": 8,
+  "segment": 2,
+  "total": 10,
+  "source": {
+    "title": "ISA LOPA and alarm lifecycle guidance; IEC functional safety public explainer; NIST CPS/robotics reports; Texas Instruments load-cell signal-chain notes",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "PARTIALLY_SUPPORTED": 5,
+    "SUPPORTED_WITH_SCOPE": 4,
+    "DERIVED_WITH_SCOPE": 1
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+      "anchor_id": "hazop_lopa_alarm_operator_ipl",
+      "statement": "경보와 운전원 대응을 IPL로 인정하려면 독립된 검출, 명확한 경보, 충분한 대응시간, 검증된 절차와 훈련 및 성능 근거가 필요하다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISA InTech, At the intersection of alarms and safety systems; ISA InTech, Creating a LOPA Project Report",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2018/january-february/features/at-the-intersection-of-alarms-and-safety-systems",
+        "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
+      ],
+      "reason": "ISA 설명은 경보를 IPL로 인정할 수 있음을 보이며, 관련 LOPA 예시는 절차·훈련·응답시간·관리 상태를 조건으로 든다. 다만 독립 검출과 해당 현장의 충분한 대응시간은 개별 검증사항이며 보편 단일 기준으로 입증되지 않아 조건부 부분 지지.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Confirm site-specific alarm independence, annunciation, response-time margin, procedures/training, and alarm-management performance; apply no universal response-time threshold."
+    },
+    {
+      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+      "anchor_id": "hazop_lopa_bpcs_ipl_credit",
+      "statement": "BPCS 기능을 IPL로 credit하려면 initiating cause와의 독립성, 감지–판단–조작 경로, 고장모드와 성능 근거를 확인해야 하며 BPCS가 원인인 경우 같은 기능을 자동 credit할 수 없다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISA InTech, Creating a LOPA Project Report",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
+      ],
+      "reason": "예시에서 같은 BPCS 내 기능의 공통 원인 및 독립성 제한을 이유로 무조건 중복 credit을 배제한다. BPCS 설계·사용 이력에 따른 허용 조건은 해당 ISA/IEC 절차에 따르며 모든 현장에 일률적으로 적용되는 수치 규칙이라고 확대하지 않는다.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Check initiating-cause independence, common cause and credited BPCS design/proven-in-use basis for the actual scenario; do not multiply same-system functions as independent IPLs."
+    },
+    {
+      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+      "anchor_id": "hazop_lopa_ipl_definition",
+      "statement": "IPL은 특정 scenario를 예방하거나 결과를 완화하는 독립된 보호수단으로서 기능이 명확하고 성능을 검증할 수 있어야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISA InTech, Creating a LOPA Project Report",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
+      ],
+      "reason": "LOPA를 개시사건 빈도와 독립 보호계층 실패확률을 결합해 결과 빈도를 분석하는 방법으로 설명하고, 각 보호계층의 독립성과 효과를 요구한다. 검증 방식과 성능 기준은 방법론/사업장 기준에 종속된다.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Identify the scenario-specific protective function and verify independence/effectiveness against the adopted LOPA method."
+    },
+    {
+      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+      "anchor_id": "hazop_lopa_ipl_dependability_auditability",
+      "statement": "IPL은 요구 시 동작할 충분한 dependability와 시험·정비·기록을 통한 auditability를 갖추어야 하며 주장한 PFD를 수명주기 동안 유지해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISA InTech, Creating a LOPA Project Report; ISA alarm lifecycle article",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report",
+        "https://www.isa.org/intech-home/2018/march-april/features/alarm-management-life-cycle"
+      ],
+      "reason": "ISA 예시는 신뢰성 부족·관리되지 않은 BPCS와 경보의 credit을 제한하고, IPL 경보의 모니터링·관리 및 시험을 설명한다. 다만 모든 IPL에 적용되는 단일 auditability 정의와 특정 PFD 유지의 정량 입증은 공개 텍스트에서 완전히 확인되지 않았다.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Obtain lifecycle proof-test/maintenance and performance records and the governing method’s required dependability/PFD basis."
+    },
+    {
+      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+      "anchor_id": "hazop_lopa_ipl_specificity",
+      "statement": "보호수단은 분석 대상 시나리오에 대해 구체적인 위험감소 기능을 수행해야 한다. 일반적인 우수 설계나 교육만으로 IPL을 인정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "ISA InTech, Creating a LOPA Project Report",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
+      ],
+      "reason": "시나리오별 IPL 효과가 있는 개시사건에만 credit하고, 시나리오와 무관한 일반 설계·교육만으로는 기능별 위험감소를 입증할 수 없다는 점을 적용사례에서 도출. 정식 IPL 자격 판정은 선택한 LOPA 기준으로 수행해야 한다.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Document exactly which initiating events/consequences receive risk reduction; no generic design/education credit without demonstrated function."
+    },
+    {
+      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+      "anchor_id": "hazop_lopa_lopa_scenario_boundary",
+      "statement": "LOPA는 하나의 개시사건, 하나의 결과 종점 및 해당 운전조건으로 정의된 시나리오를 분석 단위로 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISA InTech, Creating a LOPA Project Report",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
+      ],
+      "reason": "ISA 설명은 cause/consequence pair별 분석과 단일 cause/consequence로 분석하는 도구의 한계를 구체적으로 설명한다. 개별 시나리오 경계 및 여러 개시사건의 합산 요구는 LOPA 절차에 따라 정해야 한다.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Use the project LOPA procedure to define operating mode, initiating event and consequence endpoint; combine multiple causes only under its approved aggregation method."
+    },
+    {
+      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+      "anchor_id": "hazop_lopa_scenario_aggregation_moc",
+      "statement": "여러 scenario가 하나의 SIF를 요구하면 각 요구빈도와 기능요구를 함께 검토한다. 공정·운전모드·initiating frequency·IPL·시험주기 변경은 MOC 영향평가를 거쳐, 위험 시나리오나 기존 설계 가정에 영향이 있을 때 관련 LOPA·SIL 배분·SRS·검증을 필요한 범위에서 갱신한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISA InTech, Creating a LOPA Project Report",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2022/december-2022/departments/creating-a-lopa-project-report"
+      ],
+      "reason": "복수 개시사건의 누적 영향과 하나의 SIF 요구빈도·RRF를 함께 평가해야 한다는 부분은 ISA 문서가 직접 지지한다. MOC 후 LOPA/SRS/검증 갱신 범위의 조건은 제공 원문에서 직접 조항 확인하지 못해 일반화된 의무로 확정하지 않고 부분 지지.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Confirm governing MOC procedure and identify triggers/extent for revalidation of LOPA, SIF allocation and SRS; public source checked does not establish every claimed trigger."
+    },
+    {
+      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+      "anchor_id": "hazop_lopa_sif_allocation_boundary",
+      "statement": "SIF는 센서, 로직 솔버, 최종제어요소와 함께 트립 설정값, 안전상태, 응답시간 및 공정안전시간을 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC, IEC 61508 & Functional Safety explainer (SIF loop diagram); ISA-TR84.00.02-2022 preview",
+      "source_urls": [
+        "https://assets.iec.ch/public/acos/IEC%2061508%20%26%20Functional%20Safety-2022.pdf",
+        "https://www.isa.org/getmedia/7aa120c2-2a4e-4967-b883-f25ae3210e1c/tr_840002_preview.pdf"
+      ],
+      "reason": "IEC 자료는 safety function loop를 sensor, logic solver, final element로 표현하고 ISA 기술보고서 preview는 SIF 기능요구 입력을 규정한다. 설정값·안전상태·응답시간의 구체 값은 위험분석/SRS 및 해당 기능 요구에서 결정한다.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Define setpoint, safe state, process safety time and allowable response time in the SRS for the specific scenario."
+    },
+    {
+      "path": "rubrics/topic_packs/hazop_lopa_ipl_risk_reduction_sil_target_allocation/fact_anchor.json",
+      "anchor_id": "hazop_lopa_sil_band_mapping",
+      "statement": "Low-demand mode에서 목표 PFDavg를 표준의 SIL 구간에 대응시켜 목표 SIL을 정하며 SIL 1, 2, 3의 PFDavg 범위는 각각 10^-2 이상 10^-1 미만, 10^-3 이상 10^-2 미만, 10^-4 이상 10^-3 미만이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC, IEC 61508 & Functional Safety explainer",
+      "source_urls": [
+        "https://assets.iec.ch/public/acos/IEC%2061508%20%26%20Functional%20Safety-2022.pdf"
+      ],
+      "reason": "IEC 자료는 SIL 구간별 위험감소 수준과 안전기능 측정의 개념을 확인시킨다. 이번에 확인한 공개 설명자료는 SIL 1–3의 PFDavg 경계 수치표를 직접 제시하지 않아 anchor의 정확한 구간값은 표준 본문으로 재확인될 때까지 부분 지지로 둔다.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Verify numeric PFDavg boundaries directly against applicable IEC 61508/61511 normative edition text before relying on these exact values."
+    },
+    {
+      "path": "rubrics/topic_packs/physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control/fact_anchor.json",
+      "anchor_id": "physical_ai_definition",
+      "statement": "Physical AI는 AI의 인식·추론·계획 결과가 Sensor와 Actuator를 통해 실제 물리환경에 작용하고 그 결과를 다시 Feedback으로 받는 폐루프 시스템 영역이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST, RCS Methodology §2.3.1; NIST SP 1900-202 §6.3",
+      "source_urls": [
+        "https://www.nist.gov/system/files/documents/el/isd/ks/RCS_Methodology.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1900-202.pdf"
+      ],
+      "reason": "NIST 자료는 센서→상태해석/계획→구동기→물리환경의 폐루프 지능기계/CPS 개념을 뒷받침한다. 다만 “Physical AI”가 표준화된 단일 정의라는 근거는 확인되지 않았고 이는 CPS의 설명적 확장으로 해석되므로 완전 지지하지 않는다.",
+      "approval": "NOT_APPROVED",
+      "remaining_action": "Decide whether Physical AI is intentionally a locally defined umbrella term; if so anchor it explicitly to CPS and preserve it as a nonstandard term."
+    }
+  ],
+  "score_effect": "none",
+  "review_notes": [
+    {
+      "proposal": "physical_ai_definition TECHNICAL_REVIEW (stage2_3_wording_batch_34)",
+      "disposition": "HOLD_PARTIAL",
+      "note": "Sensor/actuator closed-loop concept is technically supported by NIST CPS/intelligent-machine material, but the label Physical AI has no confirmed standardized boundary here. Proposed wording preserves concept and improves Korean terms; do not apply as technically approved without owner choosing whether to retain this emerging term.",
+      "corrected_proposal_wording": "Provisional wording: “In this topic, Physical AI denotes AI-enabled cyber-physical systems in which sensing of the physical environment informs computation/planning and actuator actions affect that environment, with feedback.” Preserve “in this topic” until a recognized standard definition is identified."
+    },
+    {
+      "proposal": "industrial_robot_architecture SPLIT_PROPOSAL (stage2_3_wording_batch_34)",
+      "disposition": "SPLIT_MAPPING_SUPPORTED_WITH_SCOPE",
+      "note": "OSHA glossary distinguishes industrial robot from industrial robot system and defines system scope to include end-effectors, required devices/sensors, and communication interfaces. OSHA robot-safety guidance separately addresses integration of a complete system; cell/application includes surrounding equipment and safeguards. If split, assign robot definition to this topic, system integration/safety to existing industrial robot system/application owner, and cell safeguards to machinery/cell risk assessment owner. Do not create overlapping score credit; split target anchors/owners require registry-level mapping before application.",
+      "corrected_split_mapping": "Component A (robot product boundary): “An industrial robot is a reprogrammable, multipurpose manipulator, including its controller as defined by the adopted ISO/ANSI edition.” Component B (system integration boundary): “A robot system includes the robot, end-effector, relevant devices/sensors and interfaces needed for intended automatic operation.” Component C (application/cell boundary): “The integrated application/cell adds workpiece, adjacent equipment and safeguards; assess risk at this integrated boundary.” Map B/C to the existing robot system integration/cell safety owner before any new anchor; no duplicate credit with A."
+    },
+    {
+      "proposal": "hazop_lopa_enabling_and_conditional_modifiers TECHNICAL_REVIEW (stage2_3_wording_batch_19)",
+      "disposition": "PARTIALLY_SUPPORTED_SCOPE_NARROWING",
+      "note": "ISA LOPA example expressly identifies enabling conditions and conditional modifiers. These are scenario-specific factors used only when justified in the analysis; the proposed phrase “conditions that affect occurrence or outcome” is broader and could conflate enabling-event frequency with consequence conditional modifiers. Retain the original distinction and require stated factor/probability basis; proposed wording should remain on hold pending a revised split/definition.",
+      "corrected_proposal_wording": "“For each LOPA scenario, document any enabling condition and any conditional modifier separately, with its scenario-specific probability basis; use only factors justified by the adopted method, and do not conflate initiating-event exposure frequency with consequence conditional probability.”"
+    }
+  ],
+  "reviewer_model": "gpt-6-luna",
+  "accessed_on": "2026-11-30",
+  "reviewed_commit": "c0149de7e2f20b78b8276aadcc85b6d1b52f56d7"
+}

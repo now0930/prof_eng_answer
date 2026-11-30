@@ -1,0 +1,467 @@
+{
+  "batch": 8,
+  "segment": 2,
+  "total": 34,
+  "source": {
+    "title": "Emerson Control Valve Handbook, Chapters 3 and 5",
+    "edition": "official online text edition accessed 2026-11-30; per-row locators specify chapter/page/lines"
+  },
+  "reviewer_model": "gpt-6-luna",
+  "accessed_on": "2026-11-30",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 18,
+    "SUPPORTED_WITH_SCOPE": 5,
+    "UNVERIFIED": 9,
+    "DERIVED_WITH_SCOPE": 2
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "balance_seal_function",
+      "statement": "평형 실(balance seal)은 평형실의 압력경계를 형성하며 시트 밀봉부와 구분된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.3 §3.1.1.3 p.57, lines 1978–1980, Fig.3.4.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Handbook identifies a seal between plug OD and cage bore limiting upstream-to-downstream leakage, but does not define a universal pressure-boundary function.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "balanced_trim_residual_force",
+      "statement": "평형형 트림에도 잔류 유효면적과 잔류 압력력이 존재할 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Ch.3 §3.1.1.3 p.57, lines 1978–1980; Ch.5 §5.11.1.1 p.123, lines 4054–4059.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Balanced designs nullify most static unbalanced force, not all; small residual area may remain and manufacturer-specific data are needed.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "cage_guided_balanced_plug_structure",
+      "statement": "케이지 가이드형 평형 플러그는 안내, 압력실, 실 지지 및 유로면적 조절 기능을 결합할 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.3 §3.1.1.3 p.57, lines 1961–1980.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Cage trim guides the plug, retains seat ring and establishes characteristics; balanced design applies downstream pressure to both plug sides. Broader chamber/seal support functions are not fully established.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "clean_high_dp_large_size_application",
+      "statement": "청정 유체의 높은 차압 조건이나 대형 밸브 적용에서는 평형형 트림을 통한 추력 저감의 이점을 운전조건에 맞추어 평가한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Inspected Ch.3 §3.1.1.3 and Ch.5 §5.11; application rule not established.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Handbook supports actuator-thrust reduction in balanced trim but not this clean-fluid/high-differential/large-valve recommendation.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "control_valve_balanced_unbalanced_scope",
+      "statement": "Balanced·unbalanced trim 평가는 structure, pressure path, effective area, residual force, sealing과 application을 통합한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Ch.3 §3.1.1.3 p.57; Ch.5 §5.11 pp.123–124.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook treats construction/balance, force, seals and actuator sizing separately; combining them as review scope is a bounded synthesis, not a universal sourced rule.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "dynamic_friction_topic3_handoff",
+      "statement": "Sliding-stem valve에서는 packing friction이 주요 마찰원이며 deadband의 원인이 될 수 있다. Deadband와 hysteresis는 기계적 응답 특성이고, stiction을 모든 지연·진동의 단일 원인으로 단정하지 않는다. 상세한 밸브 동특성 진단은 Topic 3에서 다룬다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.2 §2.1.1.4 p.38, lines 1142–1148; glossary p.31, lines 962–963.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Handbook says packing is primary friction source in sliding-stem valves and friction causes deadband; does not establish all hysteresis/stiction caveats or repository Topic 3 ownership.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "effective_unbalanced_area",
+      "statement": "유효 불평형면적은 압력분포에 의해 순축방향력이 발생하는 관계를 나타낸 등가 투영면적이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §5.11.1.1 p.123, lines 4054–4059.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook gives net unbalance force = net pressure differential × net unbalance area; stem area may matter by configuration. “Equivalent projected area” is not directly defined.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "flow_direction_geometry_dependency",
+      "statement": "유동에 의한 개방·폐쇄 방향의 힘은 실제 플러그, 시트, 평형실 및 압력 작용면의 구조를 확인하여 판단한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Inspected Ch.3 §3.1.1.3 and Ch.5 §5.11; generalized rule absent.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Handbook gives example flow direction for a construction but not the general force-direction rule across plug, seat, balance chamber and pressure surfaces.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "force_direction_sign_convention",
+      "statement": "압력력의 방향은 스템축의 양의 방향과 실제 압력 작용면의 기하학적 구조에 따라 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Ch.5 §5.11.1.1 p.123, lines 4054–4059 (magnitude only).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Handbook gives force magnitude relation but no universal signed stem-axis convention.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "low_noise_trim_topic9_boundary",
+      "statement": "Balanced trim은 정적 유체 불평형력을 줄이는 기능이고, multi-stage 저소음 trim은 압력강하와 유동을 단계적으로 관리해 소음을 줄이는 별도 기능이다. 두 기능은 상호 배타적이지 않으며 한 밸브에 함께 적용될 수 있다. 상세 소음 설계는 Topic 9에서 다룬다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.3 §3.1.1.3 p.57; §3.1.1.1 p.55, lines 1920–1922.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Handbook treats balance as reducing static force and noise attenuation as a distinct trim capability; it does not establish all compatibility/combination cases.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "nominal_seat_area_boundary",
+      "statement": "유효 불평형면적을 공칭 시트 면적과 항상 동일하게 취급하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Ch.5 §5.11.1.1 p.123, lines 4056–4059.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Handbook says net unbalance area depends on port and sometimes stem configuration; no explicit universal comparison with nominal seat area.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "residual_effective_area",
+      "statement": "잔류 압력력의 기본 관계는 Fr=ΔP·Ar이며 잔류 유효면적 Ar은 제조사별 구조에 따라 달라진다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.3 §3.1.1.3 p.57; Ch.5 §5.11.1.1 p.123.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook supports force = net differential × net unbalance area and says balanced valves retain small area; it does not state Fr=ΔP·Ar or define Ar universally.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "seat_leakage_path_boundary",
+      "statement": "시트 누설은 닫힌 시트의 경계를 통한 누설이며 평형 실 누설과는 다른 평가 기준을 갖는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.3 §3.1.1.3 p.57, lines 1978–1980, Fig.3.4.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Handbook distinguishes cage/plug balance seal from seat/soft-seat construction in Fig.3.4; separate acceptance criteria are not covered.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "seat_load_shutoff_margin_boundary",
+      "statement": "시트 하중, 잔류 압력력, 마찰력, 스프링력 및 설계 여유를 구동기 선정의 별도 입력으로 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §5.11.1 pp.123–124, lines 4044–4053, 4110–4117.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook separates unbalance force, seat load, packing friction and additional construction forces; it does not prescribe the stated generic margin/input set.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/balanced_trim_unbalanced_trim_structure_sealing_applications/fact_anchor.json",
+      "anchor_id": "trim_pressure_boundary_terms",
+      "statement": "밸브 몸체, 플러그, 케이지, 시트, 스템, 평형실 및 실의 압력경계를 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Ch.3 §3.1.1.3 p.57, lines 1978–2004, Fig.3.4; full taxonomy absent.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101881x012.pdf"
+      ],
+      "reason": "Handbook identifies body/cage/plug/seat/seal locations but not the complete formal boundary list, particularly stem and balance chamber.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "absolute_pressure_basis_liquid_phase_change",
+      "statement": "P1, P2, Pvc, Pv 및 Pc는 동일한 압력단위의 절대압력으로 나타낸다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Ch.5 §§5.8.2, 5.14 pp.113, 128–130.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Inspected passages discuss pressure relationships and sizing equations but do not explicitly require all listed pressures to be absolute and in common units.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "anti_cavitation_trim_not_flashing_cure",
+      "statement": "공동현상 방지 트림은 차압을 분할하여 공동현상을 억제한다. 이미 하류에 지속되는 플래싱 증기를 재응축하는 장치는 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §§5.14.2–5.14.3 pp.129–130, lines 4291–4317.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Staged trim can eliminate cavitation by keeping vena-contracta pressure above Pv; handbook says valve cannot prevent flashing when P2<Pv. “Recondense” is not addressed.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "cavitation_classification",
+      "statement": "Pvc<Pv이고 P2>Pv이면 vapor bubble이 형성된 뒤 downstream pressure recovery로 collapse하는 cavitation이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Ch.5 §5.14.1 p.128, lines 4276–4290.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Pvc below vapor pressure forms bubbles; downstream pressure above vapor pressure causes collapse (cavitation).",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "cavitation_damage_mechanism",
+      "statement": "Cavitation bubble collapse는 local microjet와 shock pressure를 만들어 pitting, vibration, erosion과 trim·body damage를 유발할 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §5.14.1 p.128, lines 4288–4290.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook supports bubble collapse/implosion and material damage near solid surfaces; microjet/shock-pressure detail is not substantiated.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "cavitation_flashing_commonality",
+      "statement": "Cavitation과 flashing은 모두 Pvc<Pv에서 local vapor formation이 시작된다는 공통점이 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Ch.5 §5.14.1 p.128, lines 4276–4283.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Both conditions start with vapor bubbles when vena-contracta pressure falls below fluid vapor pressure; later behavior differs.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "cavitation_flashing_difference",
+      "statement": "공동현상은 압력회복에 따른 기포 붕괴가, 플래싱은 하류에서 지속되는 증기 유동이 핵심이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Ch.5 §5.14.1 p.128, lines 4282–4290.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Bubbles remain downstream if P2<Pv (flashing) and collapse if P2>Pv (cavitation).",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "choked_vapor_damage_axes_separated",
+      "statement": "초크 유동 여부, 증기 발생 여부 및 물리적 손상 정도는 서로 다른 판단 기준이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Ch.5 §§5.8.2, 5.14.1 pp.113, 128.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook separately treats choked sizing, phase change and structural damage; separating these as checks is synthesis, not a formal taxonomy.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "fl_direction_and_cavitation_susceptibility",
+      "statement": "낮은 FL은 큰 압력회복 및 낮은 Pvc를 의미할 수 있으므로 공동현상 발생 가능성을 증가시킬 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §5.14.1 p.128, lines 4271–4274, 4290.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "High-recovery valves tend toward greater cavitation because Pvc is lower; no universal low-FL causal rule stated.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "fl_style_trim_travel_dependency",
+      "statement": "FL은 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Ch.5 sizing procedure p.112, lines 3456–3478; full dependency absent.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook requires FL values matched to selected valve/Cv and product data, but does not establish dependence on every listed style/geometry/direction/travel variable.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "flashing_classification",
+      "statement": "Pvc<Pv이고 P2<Pv이면 증기가 하류까지 지속되는 플래싱(flashing)이다. P2=Pv는 포화 경계이며 이 등식만으로 지속 플래싱을 단정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §§5.14.1–5.14.2 pp.128–129, lines 4276–4294.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "P2<Pv indicates flashing and bubbles begin where Pvc<Pv; exact P2=Pv boundary caveat is not stated.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "flashing_damage_mechanism",
+      "statement": "Flashing은 persistent two-phase high-velocity jet와 liquid-droplet impact에 의해 downstream erosion을 유발할 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §§5.14.1–5.14.2 pp.128–129, lines 4282–4299.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook supports downstream droplets, high velocity and erosion, but not a universal “persistent two-phase high-velocity jet” formulation.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "flashing_service_geometry_location",
+      "statement": "Flashing은 밸브 출구압력이 액체 증기압보다 낮아 기액 2상으로 남는 계통현상이며, 밸브가 이를 단독으로 방지할 수는 없다. 손상 저감설계에서는 적용 유량·압력·유체 조건을 고려하고, 하류 유속과 충돌을 줄이는 적절한 outlet/body geometry, 하류 배관조건과 침식이 발생하는 재질·표면을 적용상 검토한다. 손상 크기를 하나의 보편식이나 고정된 배관형상으로 단정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §5.14.2 p.129, lines 4291–4301.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Flashing cannot be prevented by valve; handbook recommends geometry to reduce impact/velocity and harder surfaces. Not all system/piping details are established.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "higher_fl_low_recovery_selection",
+      "statement": "FL이 큰 저압력회복형 밸브 또는 트림은 동일한 공정조건에서 공동현상에 대한 저항성을 높일 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §5.14.1 p.128, lines 4271–4274, 4290.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook says high-recovery valves are more cavitation-susceptible and describes pressure recovery, but does not directly prescribe larger FL as selection criterion.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "liquid_choked_flow_capacity_limit",
+      "statement": "액체 초크 유동은 하류압력을 낮춰도 유량 증가가 제한되는 유량 용량의 한계이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §5.8.2 p.113, lines 3525–3530.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Once actual ΔP exceeds ΔPchoked, handbook uses ΔPchoked in sizing; this supports a sizing limit but not full physical flow-plateau definition.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "liquid_choked_flow_not_zero",
+      "statement": "액체 초크 유동은 유량이 정지하거나 0이 되는 상태가 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Ch.5 §5.8.2 p.113, lines 3525–3530; explicit statement absent.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook explains choked-flow sizing limit but does not explicitly state that flow remains nonzero.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "liquid_pressure_profile_scope",
+      "statement": "액체 제어밸브의 공동현상, 플래싱 및 초크 유동을 해석하려면 P1, Pvc, P2, Pv 및 Pc의 압력관계를 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §5.8.2 p.113 and §5.14.1 p.128.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook discusses P1, Pvc, P2 and Pv; Pc appears in critical-ratio equation. It does not require this complete profile for every analysis.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "reduce_liquid_temperature_prevention",
+      "statement": "물의 액체–증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 같다면 Pvc·P2와 Pv 사이의 압력 여유가 증가할 수 있다. 이 사실만으로 공동현상, 플래싱 또는 손상 방지를 보장하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Ch.5 §5.14.2 p.129, lines 4291–4294; further thermodynamic source needed.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook says Pv depends on fluid and operating temperature but does not establish the water-specific inference or pressure-margin consequence.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "reduce_total_pressure_drop_prevention",
+      "statement": "밸브 전후의 전체 차압을 줄이면 베나 콘트랙타의 압력 저하와 액체 초크 유동의 가능성을 줄일 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ch.5 §5.14.3 p.130, lines 4313–4317.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook supports managing ΔP and raising downstream pressure to avoid Pvc below Pv, but not guaranteed cavitation/choking/damage prevention for every installation.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "vapor_pressure_operating_temperature",
+      "statement": "Pv는 운전온도에서 액체의 증기압이며 온도가 변하면 다시 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Ch.5 §5.14.2 p.129, lines 4291–4294.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Handbook explicitly says Pv is a function of fluid and operating temperature.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "34 pending rows (15 balanced-trim; 19 cavitation/flashing). Statements preserved exactly. Evidence is scoped to handbook designs and operating conditions; manufacturer-specific geometry, equations and service limits may need exact product or standard sources. Unverified and partial claims remain unresolved; no approval."
+}

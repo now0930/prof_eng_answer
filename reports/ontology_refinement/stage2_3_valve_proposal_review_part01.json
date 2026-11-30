@@ -1,0 +1,55 @@
+{
+  "baseline": "ea526d0336ec450e1b236893660690eaa2cb15c5",
+  "scope": "three stage2_3 RELATION_REVIEW proposals in smart_positioner_* topic",
+  "reviewer_model": "gpt-6-luna",
+  "accessed_on": "2026-11-30",
+  "review_status": "HOLD_NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "anchor_id": "trim_balance_seal_friction_handoff",
+      "disposition": "RELATION_REVIEW",
+      "proposed": "트림과 평형 실의 마찰은 밸브 시그니처에 영향을 줄 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "recommendation": "HOLD",
+      "reason": "Vendor manual signature includes high/low friction breakout pressure, but does not source trim/balance-seal attribution. Existing topic 10 ownership clause may be important to preserve; proposed shorter wording drops that handoff. Retain original pending review by Topic 10 owner and verified cross-reference.",
+      "component_mapping": "No split justified by inspected evidence; keep signature observation in smart-positioner scope, physical source/cause in balanced-trim topic. Candidate mapping: signature/friction observation → smart_positioner; trim/balance-seal mechanism → balanced_trim.",
+      "source_locator": "DVC6200 SIS Instruction Manual, PST parameters, Fig. 6 (PDF lines 1908–1923); repository relation ownership was not externally verified.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "anchor_id": "topic1_topic3_topic11_boundary",
+      "disposition": "RELATION_REVIEW",
+      "proposed": "물리적 힘·마찰 산정은 Topic 1, 불감대·스틱션 시험과 튜닝은 Topic 3, 포지셔너·I/P·부속기기의 원리와 교정은 Topic 11에서 다룬다.",
+      "source_support": "UNVERIFIED",
+      "recommendation": "HOLD",
+      "reason": "This is a repository ownership/routing contract, not an externally verifiable physical proposition. Exact owner mapping must be checked against current Topic inventory/contracts; no change approved.",
+      "component_mapping": "Candidate mapping as stated: force/friction sizing → Topic 1; deadband/stiction tests and tuning → Topic 3; positioner/I/P/accessory principles and calibration → Topic 11. Keep as relation metadata pending owner confirmation.",
+      "source_locator": "DVC6200 SIS Instruction Manual, PST parameters, Fig. 6 (PDF lines 1908–1923); repository relation ownership was not externally verified.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "topic_id": "smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "anchor_id": "topic13_topic15_topic16_boundary",
+      "disposition": "RELATION_REVIEW",
+      "proposed": "시트 누설과 패킹 비산배출은 Topic 13, SIS·ESD·PST는 Topic 15, 전체 기기 조합의 수명주기는 Topic 16에서 다룬다.",
+      "source_support": "UNVERIFIED",
+      "recommendation": "HOLD",
+      "reason": "This is internal Topic ownership/routing, not a claim supported by the retrieved DVC diagnostics manual. Verify current Topic 13/15/16 scope and preserve boundary to prevent duplicate credit; no change approved.",
+      "component_mapping": "Candidate mapping as stated: leakage/packing emissions → Topic 13; SIS/ESD/PST → Topic 15; full package lifecycle → Topic 16. Retain relation pending owner confirmation.",
+      "source_locator": "DVC6200 SIS Instruction Manual, PST parameters, Fig. 6 (PDF lines 1908–1923); repository relation ownership was not externally verified.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "approval": "NOT_APPROVED"
+    }
+  ]
+}

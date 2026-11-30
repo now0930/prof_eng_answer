@@ -58,7 +58,7 @@ def reconcile(root=ROOT):
         files.append(path.name)
     return {
         "status": "RECONCILED_NOT_APPROVED", "score_effect": "none",
-        "scope": "Existing 1644-item queue and batch 06/07 ledgers only; other historical reviews excluded.",
+        "scope": "Existing 1644-item queue and all batch revalidation ledgers; initial historical reviews excluded.",
         "queued": len(expected), "recorded_judgments": len(seen),
         "pending_judgments": len(expected - seen), "support_counts": dict(sorted(counts.items())),
         "limitations": "Identity, exact current text and ledger counts checked. URLs are locators, not independently verified evidence. Recorded judgments do not imply technical completion or scoring admission.",

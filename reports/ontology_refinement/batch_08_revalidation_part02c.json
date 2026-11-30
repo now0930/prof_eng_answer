@@ -1,0 +1,392 @@
+{
+  "batch": 8,
+  "segment": "02c",
+  "total": 26,
+  "source": {
+    "title": "NIST SP 800-82r3 Guide to OT Security; NASA Reliability and Availability references; ISA controller redundancy guidance",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "reviewer_model": "gpt-6-luna",
+  "accessed_on": "2026-11-30",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 18,
+    "SUPPORTED_WITH_SCOPE": 8
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_acceptance_metrics",
+      "statement": "수용기준은 고장검출시간, 절체시간, 출력변동, 데이터손실, 복구시간, 가용도 목표 및 정기시험 결과를 기준으로 정량화한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §§2.3.1, 5.3.2.1; ISA controller redundancy article",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://www.isa.org/intech-home/2021/june-2021/features/under-the-hood"
+      ],
+      "reason": "NIST OT design identifies reliability/redundancy requirements as design inputs; ISA describes failover behavior differences. The listed acceptance metrics and regular test results are sensible project criteria, but neither source provides a universal metric set or thresholds. Define limits from process risk and availability requirements.",
+      "remaining_action": "Set acceptance thresholds per process risk, measure and record failover, output disturbance, data loss, recovery and availability in FAT/SAT/site testing.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_active_standby_architecture",
+      "statement": "활성·대기 제어기의 이중화는 주제어기와 대기제어기의 상태감시, 데이터 동기화, 절체판단 및 역할전환으로 구성된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISA InTech, Controller Redundancy Under the Hood",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2021/june-2021/features/under-the-hood"
+      ],
+      "reason": "ISA describes primary/active and secondary/standby controllers and hot-standby synchronization for takeover. Specific state synchronization and switchover design differ by product; use vendor implementation and system requirements.",
+      "remaining_action": "Check the selected vendor’s synchronization mechanism, stale-state detection and transfer behavior against the architecture specification.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_availability_definition",
+      "statement": "Availability는 요구 시점에 시스템이 기능을 수행할 수 있는 확률 또는 시간비율이며 고장빈도와 복구시간의 영향을 함께 받는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA KSC Reliability, Availability page",
+      "source_urls": [
+        "https://extapps.ksc.nasa.gov/Reliability/Documents/Availability_What_is_it.pdf"
+      ],
+      "reason": "NASA defines availability as probability a repairable item performs its function at a given point or interval under prescribed operation/maintenance. The anchor’s uptime fraction is a time-based representation; distinguish operational/inherent/achieved availability as applicable.",
+      "remaining_action": "Name the availability measure (inherent, achieved or operational) and its observation window/data basis.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_availability_formula",
+      "statement": "수리가능 시스템의 단순 정상상태 고유가용도는 일정 고장률·수리율과 평균시간 가정에서 A = MTBF / (MTBF + MTTR)로 평가할 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA KSC Reliability, Availability—Steady-State Inherent Availability",
+      "source_urls": [
+        "https://extapps.ksc.nasa.gov/Reliability/Documents/Availability_What_is_it.pdf"
+      ],
+      "reason": "NASA gives Ai = MTBF/(MTBF+MTTR) and explicitly states constant failure and repair rates as assumptions. The anchor scopes this to a simple repairable steady-state system, which is appropriate; MTTR excludes logistics/maintenance delay in this inherent measure.",
+      "remaining_action": "Use only for the repairable steady-state model and document MTBF/MTTR definitions and constant-rate assumptions.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_bumpless_transfer",
+      "statement": "무충격 절체(Bumpless Transfer)는 절체 전에 대기제어기의 내부상태와 출력명령이 주제어기를 추종하도록 하고 절체 후 출력 연속성과 제어모드를 유지하도록 설계하는 방식이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISA InTech controller redundancy article; ISA control article on bumpless transfer",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2021/june-2021/features/under-the-hood",
+        "https://www-prod.isa.org/web/acom/article/ask-the-automation-pros-achieving-the-best-override-control"
+      ],
+      "reason": "ISA describes some redundancy schemes achieving bumpless failover and other control literature explains output tracking for bumpless mode transfer. The specific requirement that all internal states/PID integrators track before failover is implementation-dependent and not universally required; verify vendor transfer semantics and process output continuity.",
+      "remaining_action": "Verify specific controller state/output tracking and process bump limits in vendor documentation and witnessed failover testing.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_common_cause_failure",
+      "statement": "공통원인고장(CCF)은 하나의 공유 원인으로 여러 채널이 함께 고장나는 현상이다. 동일 설계결함, 공통전원, 환경, 소프트웨어 및 유지보수 오류 등이 원인이 될 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA NPR 8715.3 Requirement 31877",
+      "source_urls": [
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_8715_0003_&page_name=ALL"
+      ],
+      "reason": "NASA safety manual explicitly cautions that redundancy must have verifiable requirements ensuring common-cause failures do not invalidate failure tolerance. Specific sources include shared design, power, environment and maintenance; verify actual common dependencies for the architecture.",
+      "remaining_action": "Complete common-cause review of shared power, environment, software, design, maintenance and communication for each claimed redundant channel.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_dcs_architecture",
+      "statement": "DCS는 공정제어기, 분산 I/O, 제어네트워크, 운전·엔지니어링 서버와 공통 데이터베이스를 통합하여 연속공정의 가용성과 운전일관성을 확보한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §§2.2 and 5.4.1; NIST OT system topology descriptions",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST describes DCS as an OT architecture and presents example component topologies, but not the universal component list or guarantee that integration itself ensures availability/consistency. Components and architecture are design-dependent; qualify as a typical DCS, not a defining invariant.",
+      "remaining_action": "Check actual project architecture diagram; qualify component list as a typical topology and do not claim DCS integration alone guarantees availability.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_degraded_mode_local_control",
+      "statement": "이중화 계층 일부가 상실되면 Degraded Mode, Local Control, Hold Last, Substitute Value 또는 안전상태 중 공정위험에 맞는 동작을 선택해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §2.3.1 OT design considerations",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST requires consideration of safety, timing and reliability/redundancy tradeoffs in OT design, supporting selection of failure behavior based on hazards. Hold-last, substitute, local or safe-state response is process-specific and must come from functional/hazard requirements rather than a generic menu.",
+      "remaining_action": "Choose hold/substitute/local/safe-state behavior from hazard analysis and process dynamics, then document transitions and operator response.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_failover_criteria",
+      "statement": "장애전환 기준에는 고장검출시간, 판정 지속시간, 절체시간, 허용 공정중단시간, 오절체 위험 및 복귀정책을 함께 고려한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §2.3.1; ISA controller redundancy article",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://www.isa.org/intech-home/2021/june-2021/features/under-the-hood"
+      ],
+      "reason": "NIST identifies process control timing and reliability needs as architecture factors; ISA reports failover continuity varies by scheme. It does not enumerate every criterion in the statement; set detection/switchover/return policies from process safety and control requirements.",
+      "remaining_action": "Allocate detection and transfer limits from process safety time/control performance; specify false-trip and return-to-primary policy.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_fault_detection_isolation",
+      "statement": "절체는 워치독, 하트비트, 자기진단, 통신상태, I/O 품질 및 출력 추종상태를 조합하여 고장을 검출·격리한 후 수행한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISA controller redundancy article; NIST SP 800-82r3 OT design considerations",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2021/june-2021/features/under-the-hood",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "Sources support controller monitoring and architecture-dependent fault detection/failover. The list of watchdog, heartbeat, self-diagnostics, I/O quality and output tracking is a possible design set, not a universal algorithm; qualify by platform and failure modes.",
+      "remaining_action": "Validate each diagnostic input and fault-isolation coverage against platform manual and injected/witnessed fault testing.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_hierarchical_architecture",
+      "statement": "제어시스템은 현장기기, 원격 I/O, 제어기, 제어네트워크, 운전서버 및 운전자 단말 등의 계층으로 구성되며 제어경로와 감시경로의 장애영향을 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 §§2.2 and 5",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST provides OT architecture/topology descriptions spanning control devices and supervisory/network systems. The listed field/device, remote I/O, controller, network, servers and HMI are common layers, but topology and separation of control vs monitoring path vary by system.",
+      "remaining_action": "Map system-specific levels and separate control-path dependencies from monitoring-only paths in the actual network/control drawings.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_independence_diversity_separation",
+      "statement": "공통원인고장을 줄이기 위해 전원·통신·배선의 독립성, 물리적 분리, 환경 격리, 설계 다양성, 독립시험 및 변경통제를 조합한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA NPR 8715.3 Requirement 31877; NIST SP 800-82r3 §5.3.2.1",
+      "source_urls": [
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_8715_0003_&page_name=ALL",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NASA requires that common-cause failure not defeat claimed redundancy; NIST discusses protecting redundant communications and layered architecture. The listed design diversity, separation, independent testing and change control are candidate mitigations; effectiveness must be established against actual dependencies.",
+      "remaining_action": "Show which proposed mitigations break identified common causes and test independence claims against shared resources.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_maintainability_definition",
+      "statement": "Maintainability는 정해진 조건에서 고장난 시스템을 규정시간 내 복구할 수 있는 능력이며 진단성, 접근성, 모듈교체와 절차 표준화에 좌우된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA KSC Reliability, Availability page",
+      "source_urls": [
+        "https://extapps.ksc.nasa.gov/Reliability/Documents/Availability_What_is_it.pdf"
+      ],
+      "reason": "NASA reliability resources connect maintainability to time to repair and restoration; the exact formal definition of maintainability as probability of restoration within a stated time was not confirmed in the retrieved passage. Specific design factors (diagnosability, access, modular replacement, procedures) are engineering determinants, not exhaustive definition.",
+      "remaining_action": "Confirm the governing RAM/maintainability standard’s definition and specify restoration-time conditions and metric.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_maintenance_online_test",
+      "statement": "고가용성을 확보하려면 온라인 교체, 정기 절체시험, 진단시험, 예비품, 장애기록 및 복구훈련 등 유지보수 체계가 실제로 작동해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §5.3.2.1; ISA controller redundancy article",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://www.isa.org/intech-home/2021/june-2021/features/under-the-hood"
+      ],
+      "reason": "NIST describes redundancy to improve availability and ISA explains standby takeover; both imply the architecture must behave as intended. Online replacement, periodic switchover tests, spares and recovery drills are system/vendor/maintenance-program-specific and are not universally required by these extracts.",
+      "remaining_action": "Set proof/transfer-test intervals, online replacement rules, spares and recovery drills from risk, vendor limits and site maintenance plan.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_platform_role_selection",
+      "statement": "PLC, DCS, SCADA, PC 기반 제어 및 원격 I/O는 제어주기, 공정 연속성, 분산범위, 확장성, 유지보수성 및 장애영향을 기준으로 역할을 구분하여 선정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §§2.3.1, 2.3.2",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST states that SCADA/DCS/PLC topology selection depends on timing, geographic distribution, safety and reliability requirements. The anchor’s selection dimensions are reasonable but no platform is inherently superior; map them to project requirements and boundaries.",
+      "remaining_action": "Document project-specific timing, distribution, availability, maintainability and lifecycle-cost criteria before platform selection.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_plc_architecture",
+      "statement": "PLC 시스템은 CPU, 전원, 로컬·Remote I/O, 통신모듈과 엔지니어링 도구로 구성되며 기계·배치·시퀀스 제어에서 결정적 주기와 모듈성을 확보한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §§2.2, 5.4.1",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST describes PLC-based architectures and example PLC/fieldbus configurations. CPU, power, I/O, communications and engineering tools are typical implementation components, while deterministic scan behavior and modularity depend on controller/application and are not universal promises.",
+      "remaining_action": "Confirm PLC modules/topology and deterministic task behavior in product manuals and the application timing budget.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_power_io_server_network_redundancy",
+      "statement": "전원·I/O·서버·네트워크 이중화는 각 계층의 고장모드, 공통부품, 절체시간, 유지보수 방법을 기준으로 독립적으로 설계해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §5.3.2.1 Data, Applications, Infrastructure",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST explicitly notes redundancy can exist at communication, system or component levels and should address availability. Component failure modes, common components, switchover and maintenance remain architecture-specific design checks.",
+      "remaining_action": "Review each layer’s failure modes and shared dependencies; demonstrate transfer performance for the selected equipment.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_recovery_resynchronization",
+      "statement": "고장복구 후에는 원인확인, 건전성검증, 버전·상태 재동기화, 부하전환 및 재발감시를 거쳐 계획적으로 원복한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §5.3.2.1; ISA controller redundancy article",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://www.isa.org/intech-home/2021/june-2021/features/under-the-hood"
+      ],
+      "reason": "Sources support backup/restoration and synchronized standby controller architectures. The ordered recovery actions in the claim are a safe operational practice but exact sequence and return-to-service authority must be set by site procedure and controller design.",
+      "remaining_action": "Follow approved recovery procedure and verify cause, integrity, state/version synchronization, controlled transfer and recurrence monitoring.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_redundancy_scope",
+      "statement": "이중화 범위는 CPU뿐 아니라 전원, I/O, 서버, 네트워크, 시간동기, 데이터베이스와 현장 공통설비까지 End-to-End 경로로 검토해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §§2.3.1, 5.3.2.1",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST supports assessing communication/system/component redundancy and OT supporting infrastructure. The comprehensive end-to-end list is a review prompt, not a requirement that every layer be redundant; use failure consequence and design basis to choose scope.",
+      "remaining_action": "Perform end-to-end dependency/failure-path analysis and justify which layers need redundancy based on consequence and recovery target.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_reliability_definition",
+      "statement": "신뢰도(Reliability)는 규정된 조건과 기간 동안 요구기능을 고장 없이 수행할 확률로 시간구간을 포함하는 개념이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA KSC Reliability, Reliability definition",
+      "source_urls": [
+        "https://extapps.ksc.nasa.gov/Reliability/"
+      ],
+      "reason": "NASA defines reliability as probability of intended function without failure for a specified time interval and conditions. Anchor correctly preserves both interval and conditions.",
+      "remaining_action": "State mission interval, operating conditions and evidence/data source for the reliability estimate.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_remote_io_architecture",
+      "statement": "원격 I/O는 현장배선을 줄이고 분산 설치와 확장을 용이하게 하지만 통신망, 커플러 또는 전원 고장이 다수 신호에 공통 영향을 줄 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §§2.2, 2.3.1",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST discusses distributed OT topology and communication network dependence, supporting reduced local wiring/distributed architecture tradeoffs and communication-path exposure. Exact coupler/power failure domain depends on the selected remote I/O design.",
+      "remaining_action": "Inspect selected remote I/O topology and identify coupler, bus, power and communication common-failure domains.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_scada_pc_role",
+      "statement": "SCADA와 PC 기반 제어는 감시·수집·분석·원격운전 또는 소프트웨어 기반 제어에 유리하지만 운영체제, 네트워크, 서버 장애와 패치 영향까지 설계해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §§2.2, 5.4.2 SCADA-based OT environments",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST describes SCADA architectures, supervisory monitoring/control and their networked components. OS/server/network/patch effects are OT security and availability concerns, but SCADA and PC control roles vary; avoid treating SCADA as always remote or PC control as inherently less reliable.",
+      "remaining_action": "Map SCADA supervisory versus control function boundaries and include OS, server, network and patch-related failure scenarios.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_selection_tradeoff",
+      "statement": "이중화 수준은 공정중단 결과, 허용중단시간, 복구자원, 정비능력, 생애주기비용과 복잡도를 비교하여 선정해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 §2.3.1",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST directly identifies safety, control timing, geographic distribution, reliability and redundancy as OT design considerations. Cost, maintenance capability and consequence-based choices are project tradeoffs; no uniform redundancy level follows from the source.",
+      "remaining_action": "Record consequence-based redundancy decision including outage tolerance, recovery resources, maintenance capability, complexity and lifecycle cost.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_series_parallel_reliability",
+      "statement": "독립고장 가정에서 직렬구조 신뢰도는 구성요소 신뢰도의 곱으로 감소하고, 병렬 이중화는 동시고장 확률을 줄이지만 공통원인고장을 별도로 반영해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA Reliability-Centered Maintenance Guide §5.5.5.3; NASA availability equations",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2023/06/nasa-rcmguide.pdf",
+        "https://www.nasa.gov/wp-content/uploads/2023/11/170508-formulas-inherent-availability-and-reliability-with-constant-failure-and-repair-rates.pdf"
+      ],
+      "reason": "NASA gives series reliability as product of component reliabilities and parallel reliability as 1 minus product of component failure probabilities under the stated model. Independence is required for the simple expressions; CCF must be modeled separately.",
+      "remaining_action": "Document independence and constant-rate assumptions; model common-cause or dependent failures separately.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_single_point_failure",
+      "statement": "단일고장점(Single Point of Failure)은 하나의 고장으로 요구기능 전체가 상실되는 구성요소 또는 경로이다. 제어, 전원, 통신, 냉각, 시간동기 및 공통배선을 포함하여 식별한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA Reliability-Centered Maintenance Guide §5.5.5.3; NIST SP 800-82r3 §5.3.2.1",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2023/06/nasa-rcmguide.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NASA notes each component in a series network is a single point of failure under that reliability model. Extending the audit across power, communications, cooling, time sync and shared wiring is an engineering system-boundary analysis, not an exhaustive official universal list.",
+      "remaining_action": "Trace every required-function path through shared power, network, I/O, timing, cooling and field wiring to identify single-failure cut sets.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability/fact_anchor.json",
+      "anchor_id": "sw01_state_synchronization",
+      "statement": "대기제어기는 프로그램 버전, 내부상태, PID 적분상태, 시퀀스 상태, 설정값 및 출력값을 필요한 주기와 일관성으로 동기화한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISA InTech, Controller Redundancy Under the Hood",
+      "source_urls": [
+        "https://www.isa.org/intech-home/2021/june-2021/features/under-the-hood"
+      ],
+      "reason": "ISA reports hot standby with continuous synchronization of primary to powered standby. The exact synchronized fields (program, internal/PID/sequence states, setpoints, outputs) vary by system and product; verify vendor documentation and bumpless/safe transition behavior for the use case.",
+      "remaining_action": "Verify which states are synchronized, their update latency and stale-state handling against the vendor implementation and transfer tests.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "reviewed_commit": "c0149de7e2f20b78b8276aadcc85b6d1b52f56d7"
+}

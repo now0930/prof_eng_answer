@@ -1,0 +1,631 @@
+{
+  "batch": 8,
+  "segment": "03b",
+  "total": 21,
+  "source": {
+    "title": "NIST SP 421; Hallauer engineering textbook; Cal Poly Humboldt control course text; OpenStax; University of Michigan EECS technology brief; NI/Analog Devices sensor technical documentation",
+    "retrieval_note": "Source text retrieved and read through web open/search; exact scope and locator recorded per row."
+  },
+  "reviewer_model": "gpt-6-luna",
+  "accessed_on": "2026-11-30",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 11,
+    "SUPPORTED_WITH_SCOPE": 8,
+    "UNVERIFIED": 1,
+    "DERIVED_WITH_SCOPE": 1
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_dp_conversion_conditions",
+      "statement": "조임부 차압식의 제곱근 관계를 적용할 때 형상·방출계수·beta ratio와 밀도·Reynolds·기체 팽창 보정을 검토한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 421 §11.8.1, p. 80 (PDF lines 2641–2645): orifice discharge equation contains the square-root pressure/head relation and coefficient C depends on geometry, Reynolds number and relative roughness; it defines beta as orifice/pipe diameter ratio. This is a water-flow source and does not establish density or gas-expansion correction requirements.",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication421.pdf"
+      ],
+      "reason": "The source supports square-root relationship, beta ratio and geometry/Reynolds dependence for the cited orifice application. It does not support density or gas expansion corrections; gas compressibility and specific standardized meter equation remain outside its scope.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_dp_primary_element_conditions",
+      "statement": "차압식 primary element는 유동 수축·속도 변화에 따른 차압을 유량과 연결하며, 환산은 유체·유동·기하 및 적용 보정조건에 의존한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 421 §11.8.1, p. 80 (lines 2639–2645): identifies orifice plate as a differential-head device; gives Q relation and coefficient dependencies. Scope is orifice plates and water head, not every primary element/fluid.",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication421.pdf"
+      ],
+      "reason": "Directly supports the bounded proposition that an orifice plate differential-head device relates flow to differential head and that conversion depends on geometry and flow conditions. Scope is limited to the source’s orifice-meter example.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_meter_selection_tradeoffs",
+      "statement": "유량계 선정은 유체 상태와 물성, 유량범위, 측정량, 정확도·응답, 압력손실, 설치조건, 출력 및 유지관리 요구의 종합 비교다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 421 §11.8.1, p. 80 (lines 2644–2646): coefficient/installation dependence, large head loss, and unsuitability for some solids-bearing flows.",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication421.pdf"
+      ],
+      "reason": "Supports pressure/head loss and solids compatibility as selection considerations for orifice meters. It does not establish the full general selection checklist (accuracy, response, output, maintenance, etc.) across meter types.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_process_condition_maintenance",
+      "statement": "기포·고형물·오염·마모·점도/밀도 변화·펄세이션 및 교정 상태는 방식별 측정 신뢰성과 유지관리에 영향을 줄 수 있다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 421 §11.8.1, p. 80 (lines 2645–2646): standardized coefficients require cited installation conditions; orifice plate head loss and solids-bearing-fluid limitation.",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication421.pdf"
+      ],
+      "reason": "Supports installation-condition dependence and a solids-bearing-flow limitation for thin-plate orifices. It does not substantiate bubbles, contamination, wear, viscosity/density changes, pulsation or calibration status across meter types.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_profile_installation_error",
+      "statement": "유동 profile, swirl, 상류 배관 교란 및 설치조건은 속도 기반 측정과 일부 유량계의 성능에 영향을 줄 수 있다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 421 §11.8.1–11.8.2 (lines 2644–2645, 2661–2665): coefficient depends on geometry/Reynolds/roughness and standard tolerances require specified installation/tap conditions.",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication421.pdf"
+      ],
+      "reason": "Supports that orifice coefficient and measurement tolerance depend on prescribed installation/tap conditions. Does not directly establish swirl or velocity-profile statements across velocity-based meters.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_capacitive_dynamic_current_readout",
+      "statement": "정전용량형 센서는 q=CV와 i=C dV/dt+V dC/dt의 관계를 이용하며, AC 여기에서 전류·임피던스·위상·충방전시간 또는 발진주파수로 읽는다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "UMich EECS Technology Brief 14, pp. 301–302, lines 5–36 and 134–141; USC Bioelectronics §5.5 / PDF p. 140 (lines 5222–5223); Analog Devices AD5934 data sheet §Sensor/Complex Impedance Measurement.",
+      "source_urls": [
+        "https://cad2e.eecs.umich.edu/techbriefs/tb14.pdf"
+      ],
+      "reason": "UMich source supports C=εA/d and q=CV and sensing through changes in capacitance; differentiating q=CV yields i=C·dV/dt+V·dC/dt (derived). USC text supports differential capacitive bridge; ADI supports resonance-frequency readout. The claim’s complete list of readout methods is not all established by these passages, so partial.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_material_property_geometry_separation",
+      "statement": "R·C·L은 각각 도전율 kappa, 유전율 epsilon, 투자율 mu와 기하학적 치수의 조합으로 결정되며, Young's modulus는 외력을 기하학적 변형으로 바꾸는 별도의 기계적 물성이다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "OpenStax College Physics §20.3; UMich EECS Technology Brief 14, p. 301 lines 10–36.",
+      "source_urls": [
+        "https://openstax.org/books/college-physics/pages/20-3-resistance-and-resistivity",
+        "https://cad2e.eecs.umich.edu/techbriefs/tb14.pdf"
+      ],
+      "reason": "Sources support R=ρL/A and C dependence on permittivity, plate area and gap. No retrieved passage supports L as a function of permeability/geometry or the separate Young-modulus statement; the whole current sentence therefore remains partial and is a strong split candidate.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_passive_transduction_chain",
+      "statement": "저항형·정전용량형·인덕턴스형 수동센서는 측정량을 먼저 R·C·L 파라미터 변화로 변환하고, 외부 여기와 신호조절회로를 통해 전압·전류·임피던스·위상 또는 주파수 신호로 검출한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "UMich EECS Technology Brief 14, p. 301 lines 5–13 and 31–36; NI, Engineer’s Guide to Accurate Sensor Measurements, pp. 2–3 lines 18–31.",
+      "source_urls": [
+        "https://cad2e.eecs.umich.edu/techbriefs/tb14.pdf",
+        "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+      ],
+      "reason": "UMich supports capacitive transduction as a physical stimulus changing C and a circuit detecting that change. NI supports conditioning/linearization of temperature sensor outputs. This does not establish all R/C/L sensor families or every stated output format as universally applicable.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_rcl_calibration_implementation_validation",
+      "statement": "R·C·L 센서 시스템은 의도한 측정범위와 사용조건에서 입력 측정량과 출력 사이의 교정관계를 확인하고, 요구 성능과 적용 조건에 관련된 특성을 검증해야 한다. 영점·span·선형성·반복성·히스테리시스·온도 영향·동적응답 및 측정불확도는 적용되는 경우 평가 항목으로 선정한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "No claim-specific calibration/validation standard or textbook passage was retrieved for this review.",
+      "source_urls": [],
+      "reason": "The source set reviewed here does not establish the stated general calibration and validation requirements or the list of conditional performance characteristics. Keep unverified pending source evidence.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_rcl_excitation_signal_conditioning",
+      "statement": "수동 R·C·L 파라미터형 센서는 해당 전기 파라미터 변화를 판독할 수 있도록 적합한 여기·측정 회로가 필요하다. 브리지, 증폭, 필터링, 복조, 선형화 및 A/D 변환은 센서 원리와 아날로그·디지털 인터페이스에 따라 선택되며 모든 센서에 공통으로 필요한 단계는 아니다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "UMich EECS Technology Brief 14, p. 301 lines 46–56 (voltage source/electric field) and pp. 301–302 (capacitive bridge figure); NI measurement guide pp. 2–3 lines 21–31 (filtering/isolation/linearization for temperature sensors).",
+      "source_urls": [
+        "https://cad2e.eecs.umich.edu/techbriefs/tb14.pdf",
+        "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+      ],
+      "reason": "Supports that capacitive readout uses an applied voltage/electric field and that conditioning options depend on measurement. Does not substantiate a universal RCL-specific signal chain; the current anchor already properly bounds optional steps, but family-wide evidence remains incomplete.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_resistive_geometry_conductivity_relation",
+      "statement": "균일 도체의 저항은 R=rho l/A=l/(kappa A)이며, 길이와 단면적의 기하 변화 및 비저항 rho 또는 도전율 kappa의 재료 물성 변화로 결정된다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OpenStax College Physics §20.3, “Material and Shape Dependence of Resistance” (equation 20.18).",
+      "source_urls": [
+        "https://openstax.org/books/college-physics/pages/20-3-resistance-and-resistivity"
+      ],
+      "reason": "Directly supports uniform cylindrical conductor R=ρL/A. The conductivity form follows κ=1/ρ by definition; scope is uniform ohmic conductor with material/geometry assumptions.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_resistive_strain_gauge_factor",
+      "statement": "스트레인 게이지의 Gauge factor는 GF=(Delta R/R)/epsilon_m이며, 길이·단면적 변화에 의한 기하학적 효과와 비저항 변화에 의한 압저항 효과를 함께 포함한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NI, Measuring Strain with Strain Gages, “Gage Factor”; equation GF=(ΔR/R)/ε.",
+      "source_urls": [
+        "https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html"
+      ],
+      "reason": "Directly supports the gauge-factor definition. The explanation that it combines geometry and piezoresistive contributions is consistent with the microstructural/geometry derivation but is not stated in the cited short passage; retain with scope or split the mechanism explanation pending direct source.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_resistive_voltage_current_conversion",
+      "statement": "저항 변화는 정전류에서 V=IR, 정전압에서 I=V/R 또는 Wheatstone bridge의 불평형 전압으로 변환하여 측정한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NI, Measuring Strain with Strain Gages, key takeaways and Wheatstone bridge discussion.",
+      "source_urls": [
+        "https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html"
+      ],
+      "reason": "Supports bridge conversion of small resistance changes into measurable imbalance voltage. The source does not cover the constant-current V=IR and constant-voltage I=V/R alternatives in this passage; those portions remain unsupported here.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "anchor_id": "compensator_design_application",
+      "statement": "목표 극점이 기존 근궤적 위에 없으면 진상, 지상, 진상–지상 또는 PID 보상으로 근궤적을 변경하고 현장 적용 제약을 검증한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "California State Polytechnic University Humboldt, Measurements, Instrumentation and Controls, Chapter 12 “Root Locus,” lines 664–680 and 732–770: desired-pole region and lead-compensator example.",
+      "source_urls": [
+        "https://eng.libretexts.org/Courses/California_State_Polytechnic_University_Humboldt/Measurements_Instrumentation_and_Controls/Chapter_12%3A_Root_Locus"
+      ],
+      "reason": "Supports that a lead compensator can reshape locus where proportional control misses the target region. Does not establish all stated lead/lag/lead-lag/PID alternatives or field application constraints. Claim should be split into locus-shaping principle and implementation constraints.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "anchor_id": "dominant_pole_design",
+      "statement": "목표 감쇠비와 정착시간을 이용하여 지배극을 정하고 비지배극의 영향을 확인한 뒤 이득 또는 보상기를 결정한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Zhu, Mechatronics: Fundamentals, Design, Integration and Validation, §3.3 lines 337–354; Iqbal, Introduction to Control Systems, §4.2.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Introductory_Engineering/Mechatronics:_Fundamentals_Design_Integration_and_Validation_(Zhu)/03:_System_Responses_and_Controls/3.03:_The_First_and_Second_Order_System_Responses_and_Associated_Pole_Locations",
+        "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/04:_Control_System_Design_Objectives/4.02:_Transient_Response_Improvement"
+      ],
+      "reason": "Sources support using ζ/settling-time specifications to identify desired second-order pole regions and then selecting poles/controller. They do not directly prescribe checking non-dominant pole effects; that is an important practical qualification requiring a separate source/model check.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "anchor_id": "transient_response_mapping",
+      "statement": "복소 우세극 s=-ζω_n±jω_n√(1-ζ²)는 감쇠비, 정착시간, 오버슈트와 연결된다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Zhu §3.3 lines 337–353: s=-ζω_n±jω_n√(1−ζ²); percent overshoot depends on ζ and settling time inversely on ζω_n.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Introductory_Engineering/Mechatronics:_Fundamentals_Design_Integration_and_Validation_(Zhu)/03:_System_Responses_and_Controls/3.03:_The_First_and_Second_Order_System_Responses_and_Associated_Pole_Locations"
+      ],
+      "reason": "Directly supports the mapping for an underdamped second-order model. The words “dominant poles” require that higher-order dynamics be adequately approximated by the dominant pair; not a universal exact mapping for arbitrary systems.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_01",
+      "statement": "출처는 질량-스프링-댐퍼계의 운동방정식을 m x¨ + D x˙ + kx = f(t)로 제시한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Hallauer, Introduction to Linear Time-Invariant Dynamic Systems for Students of Engineering, Appendix B §19.4, lines 191–203 (mass–damper–spring to LRC analogies; associated equations §19.2.6).",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reason": "Textbook source establishes standard lumped mass–spring–viscous-damper force balance. Preserve linear lumped-element assumptions and sign convention.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_02",
+      "statement": "출처는 직렬 RLC계에 대해 L q¨ + R q˙ + (1/C)q = E(t)를 제시하고 q를 전하, E(t)를 입력 전압으로 둔다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Hallauer Appendix B §19.4, lines 191–203, comparison with powered LRC circuit equation from §19.3.15.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reason": "Textbook correspondence supports the standard series LRC charge equation with q as capacitor charge and input e as voltage. The statement’s equation is appropriate for ideal series RLC with chosen reference directions.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_03",
+      "statement": "출처의 Force–Voltage analogy는 f↔E, m↔L, D↔R, k↔1/C, x↔q, x˙↔q˙로 대응한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Hallauer Appendix B §19.4, lines 191–203, table: mass↔L, damping c↔R, stiffness k↔1/C, x↔q, velocity↔current, force↔voltage.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reason": "Directly supports Force–Voltage analogy mapping. Keep the analogy qualifier: these are equation/variable correspondences, not physical equality of unlike quantities.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_04",
+      "statement": "출처는 기계계와 전기계의 대응을 각 계의 지배방정식 형태를 비교하는 유사관계로 설명한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Hallauer Appendix B §19.4, lines 191–203, explicitly describes mathematical similarity and identifies analogous quantities/constants.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reason": "The assertion is directly supported as an analogy based on corresponding governing equations; do not interpret it as identity of physical mechanisms.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/second_order_system_modeling_electromechanical_analogy/fact_anchor.json",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_05",
+      "statement": "출처 2쪽은 L q¨ 항의 차원을 전압으로 확인하는 예를 든다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Hallauer Appendix B §19.4 lines 191–203 supplies the electrical variable correspondence and energy/unit context; SI dimensional derivation: [L]=V·s/A, [q]=A·s, hence [L q¨]=V.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reason": "This dimensional conclusion is derived from the standard SI definitions and the sourced circuit equation; state it as a dimensional consistency check, not as a separate source quotation.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    }
+  ],
+  "stage3_adjudications": [
+    {
+      "source_batch": "stage2_3_wording_batch_05.json",
+      "topic_id": "passive_sensor_resistive_capacitive_inductive_transduction",
+      "anchor_id": "sensor_capacitive_dynamic_current_readout",
+      "stage2_flag": "TECHNICAL_REVIEW",
+      "current_statement": "정전용량형 센서는 q=CV와 i=C dV/dt+V dC/dt의 관계를 이용하며, AC 여기에서 전류·임피던스·위상·충방전시간 또는 발진주파수로 읽는다.",
+      "stage2_proposed": "정전용량형 센서는 q=CV 및 i=C dV/dt+V dC/dt의 관계를 이용한다. 교류 여기에서 전류, 임피던스, 위상, 충방전시간 또는 발진주파수로 검출한다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "TECHNICAL_REVIEW_SPLIT_PROPOSAL",
+      "recommended_statement": "정전용량 센서의 전하는 q=CV이다. 따라서 시간변화 시 i=dq/dt=C dV/dt+V dC/dt이다. 실제 판독은 회로에 따라 AC 브리지/임피던스 측정 또는 공진주파수 변화를 사용할 수 있다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_evidence": "UMich EECS Technology Brief 14 pp.301–302 supports C=εA/d, q=CV and stimulus-driven C change; ADI AD5934 data sheet supports resonant-frequency readout. The derivative is derived from q=CV. Avoid implying every listed topology is universally used.",
+      "source_urls": [
+        "https://cad2e.eecs.umich.edu/techbriefs/tb14.pdf",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/ad5934.pdf"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_05.json",
+      "topic_id": "passive_sensor_resistive_capacitive_inductive_transduction",
+      "anchor_id": "sensor_inductive_gap_eddy_current_conductivity",
+      "stage2_flag": "SPLIT_PROPOSAL",
+      "current_statement": "가변 릴럭턴스형 센서에서는 공극 g가 자기저항과 인덕턴스를 변화시키고, 와전류 센서에서는 대상체의 도전율·투자율·두께·주파수와 거리가 코일 복소 임피던스를 변화시킨다.",
+      "stage2_proposed": "가변 자기저항형 센서는 공극 g에 따른 자기저항 및 인덕턴스 변화를 이용한다. 와전류 센서에서는 대상체의 도전율, 투자율, 두께, 주파수 및 거리에 따라 코일의 복소 임피던스가 변한다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "HOLD_SOURCE_GAP",
+      "recommended_statement": "Retain the split wording only as a proposed decomposition: (a) variable-reluctance gap effect; (b) eddy-current target-property/frequency/distance effects. Do not approve either component until primary textbook or instrument documentation is retrieved.",
+      "source_support": "UNVERIFIED",
+      "source_evidence": "No source for the inductive/eddy-current claim was successfully retrieved during this unit.",
+      "source_urls": [],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_05.json",
+      "topic_id": "passive_sensor_resistive_capacitive_inductive_transduction",
+      "anchor_id": "sensor_material_property_geometry_separation",
+      "stage2_flag": "SPLIT_PROPOSAL",
+      "current_statement": "R·C·L은 각각 도전율 kappa, 유전율 epsilon, 투자율 mu와 기하학적 치수의 조합으로 결정되며, Young's modulus는 외력을 기하학적 변형으로 바꾸는 별도의 기계적 물성이다.",
+      "stage2_proposed": "R, C, L은 각각 도전율 kappa, 유전율 epsilon, 투자율 mu와 기하학적 치수의 조합에 따라 결정된다. 영률은 외력에 따른 기하학적 변형을 결정하는 별도의 기계적 물성이다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "SPLIT_PROPOSAL_WITH_PARTIAL_EVIDENCE",
+      "recommended_statement": "(1) 균일 도체에서는 R=ρL/A이며, (2) 평행판 근사에서 C=εA/d이다. (3) 인덕턴스 L의 투자율·기하 의존성과 (4) Young’s modulus의 외력–변형 관계는 각각 별도 앵커로 분리하고 전용 근거를 보완한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_evidence": "OpenStax §20.3 supports R=ρL/A; UMich EECS Technology Brief 14 p.301 supports C=εA/d. No source retrieved for the L or Young modulus clauses.",
+      "source_urls": [
+        "https://openstax.org/books/college-physics/pages/20-3-resistance-and-resistivity",
+        "https://cad2e.eecs.umich.edu/techbriefs/tb14.pdf"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_05.json",
+      "topic_id": "passive_sensor_resistive_capacitive_inductive_transduction",
+      "anchor_id": "sensor_rcl_sensitivity_linearity_environment",
+      "stage2_flag": "SPLIT_PROPOSAL",
+      "current_statement": "미분 가능한 변환단이 직렬로 연결된 센서에서 전체 국부감도 dy/dx는 각 단계 감도의 곱으로 계산된다(연쇄법칙). 감도, 측정범위, 선형성, 잡음, 포화 및 환경 안정성은 구분해 평가할 성능특성이며, 이들 사이의 상충 여부와 크기는 센서 구조·회로·사용조건에 따라 달라진다.",
+      "stage2_proposed": "미분 가능한 변환단이 직렬 연결된 센서의 전체 국부감도 dy/dx는 연쇄법칙에 따라 각 단계 감도의 곱으로 계산한다. 감도, 측정범위, 선형성, 잡음, 포화 및 환경 안정성은 별도의 성능특성이며 상충 여부와 크기는 구조, 회로 및 사용조건에 따라 달라진다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "SPLIT_PROPOSAL_HOLD",
+      "recommended_statement": "Keep the chain-rule local-sensitivity statement separate from the list of performance characteristics and from any claimed tradeoff. Establish each with math/measurement sources; no universal sensitivity–range–linearity–noise tradeoff should be inferred.",
+      "source_support": "UNVERIFIED",
+      "source_evidence": "No sufficiently direct source retrieved for this candidate in this unit.",
+      "source_urls": [],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "second_order_system_modeling_electromechanical_analogy",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_01",
+      "stage2_flag": "RELATION_REVIEW",
+      "current_statement": "출처는 질량-스프링-댐퍼계의 운동방정식을 m x¨ + D x˙ + kx = f(t)로 제시한다.",
+      "stage2_proposed": "질량–스프링–댐퍼계의 운동방정식은 m x¨ + D x˙ + kx = f(t)이다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "KEEP_WITH_SCOPE",
+      "recommended_statement": "질량–스프링–점성댐퍼계의 선형 운동방정식은 선택한 양의 방향과 외력 부호에 따라 m x¨ + D x˙ + kx = f(t)로 쓸 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_evidence": "Hallauer Appendix B §19.4, lines 191–203. Its source table/equations support the mapping; 05 additionally uses the shown standard SI-unit derivation.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "second_order_system_modeling_electromechanical_analogy",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_02",
+      "stage2_flag": "RELATION_REVIEW",
+      "current_statement": "출처는 직렬 RLC계에 대해 L q¨ + R q˙ + (1/C)q = E(t)를 제시하고 q를 전하, E(t)를 입력 전압으로 둔다.",
+      "stage2_proposed": "직렬 RLC 회로의 지배방정식은 L q¨ + R q˙ + (1/C)q = E(t)이다. q는 전하이고 E(t)는 입력전압이다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "KEEP_WITH_SCOPE",
+      "recommended_statement": "이상 직렬 RLC 회로의 전하 q에 대한 지배방정식은 선택한 전압 기준방향에서 L q¨ + R q˙ + q/C = E(t)이며, q는 전하이고 E(t)는 입력전압이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_evidence": "Hallauer Appendix B §19.4, lines 191–203. Its source table/equations support the mapping; 05 additionally uses the shown standard SI-unit derivation.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "second_order_system_modeling_electromechanical_analogy",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_03",
+      "stage2_flag": "RELATION_REVIEW",
+      "current_statement": "출처의 Force–Voltage analogy는 f↔E, m↔L, D↔R, k↔1/C, x↔q, x˙↔q˙로 대응한다.",
+      "stage2_proposed": "힘–전압 유사관계(Force–Voltage analogy)에서 f↔E, m↔L, D↔R, k↔1/C, x↔q, x˙↔q˙로 대응한다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "KEEP_WITH_SCOPE",
+      "recommended_statement": "Force–Voltage analogy에서는 f↔E, m↔L, D↔R, k↔1/C, x↔q, x˙↔q˙로 대응한다. 이는 지배방정식의 형식 대응이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_evidence": "Hallauer Appendix B §19.4, lines 191–203. Its source table/equations support the mapping; 05 additionally uses the shown standard SI-unit derivation.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "second_order_system_modeling_electromechanical_analogy",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_04",
+      "stage2_flag": "RELATION_REVIEW",
+      "current_statement": "출처는 기계계와 전기계의 대응을 각 계의 지배방정식 형태를 비교하는 유사관계로 설명한다.",
+      "stage2_proposed": "기계계와 전기계의 유사관계는 각 계의 지배방정식 형태를 비교하여 설명한다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "KEEP_WITH_SCOPE",
+      "recommended_statement": "기계계와 전기계의 유사관계는 각 계의 지배방정식을 비교하여 정의하며, 대응량의 물리적 단위와 메커니즘은 서로 다를 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_evidence": "Hallauer Appendix B §19.4, lines 191–203. Its source table/equations support the mapping; 05 additionally uses the shown standard SI-unit derivation.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "second_order_system_modeling_electromechanical_analogy",
+      "anchor_id": "second_order_system_modeling_electromechanical_analogy_anchor_05",
+      "stage2_flag": "RELATION_REVIEW",
+      "current_statement": "출처 2쪽은 L q¨ 항의 차원을 전압으로 확인하는 예를 든다.",
+      "stage2_proposed": "직렬 RLC 회로의 지배방정식에서 L q¨ 항의 물리적 차원은 전압이다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "KEEP_WITH_SCOPE",
+      "recommended_statement": "직렬 RLC 방정식의 L q¨ 항은 전압 차원을 갖는다. (SI 차원검산: [L]=V·s/A, [q¨]=A/s.)",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_evidence": "Hallauer Appendix B §19.4, lines 191–203. Its source table/equations support the mapping; 05 additionally uses the shown standard SI-unit derivation.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/19:_Appendix_B-_Notes_on_Work_Energy_and_Power_in_Mechanical_Systems_and_Electrical_Circuits/19.04:_B.4-_Analogies_Between_an_m-c-k_Mechanical_System_and_an_LRC_Electrical_B-8_Circuit"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "root_locus_stability_gain_design",
+      "anchor_id": "root_locus_definition",
+      "stage2_flag": "DUPLICATE_CANDIDATE",
+      "current_statement": "표준 양의 이득 근궤적은 K가 0에서 무한대로 변할 때 폐루프 극점이 복소평면에 그리는 궤적이다.",
+      "stage2_proposed": "표준 양의 이득 근궤적은 K가 0에서 무한대로 변할 때 폐루프 극점이 복소평면에 그리는 궤적이다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "PARENT_DUPLICATE_ADJUDICATION",
+      "recommended_statement": "표준 양의 이득 근궤적은 K가 0에서 무한대로 변할 때 폐루프 극점이 복소평면에 그리는 궤적이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_evidence": "Parent is adjudicating this duplicate candidate separately.",
+      "source_urls": [
+        "https://eng.libretexts.org/Courses/California_State_Polytechnic_University_Humboldt/Measurements_Instrumentation_and_Controls/Chapter_12%3A_Root_Locus"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "root_locus_stability_gain_design",
+      "anchor_id": "root_locus_start_end_points",
+      "stage2_flag": "TECHNICAL_REVIEW",
+      "current_statement": "n개 가지는 개루프 극점에서 시작하고 m개 유한 개루프 영점과 n-m개 무한대 영점으로 끝난다.",
+      "stage2_proposed": "n개의 근궤적 가지는 개루프 극점에서 시작하여 m개의 유한 개루프 영점과 n−m개의 무한대 영점에서 끝난다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "KEEP_WITH_SCOPE",
+      "recommended_statement": "For a standard proper rational open-loop L(s) with n poles and m finite zeros (n≥m), the positive-gain root locus has n branches: they start at open-loop poles; m terminate at finite zeros and n−m go to infinity.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_evidence": "Cal Poly Humboldt Chapter 12, Rule 1 and Rule 3, lines 370–405 explicitly supplies n/m branch, endpoint, asymptote-count, centroid and angle rules; it states n≥m.",
+      "source_urls": [
+        "https://eng.libretexts.org/Courses/California_State_Polytechnic_University_Humboldt/Measurements_Instrumentation_and_Controls/Chapter_12%3A_Root_Locus"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "root_locus_stability_gain_design",
+      "anchor_id": "asymptote_count_and_angles",
+      "stage2_flag": "TECHNICAL_REVIEW",
+      "current_statement": "점근선 수는 n-m이고 각도는 θ_a=(2q+1)180°/(n-m)이다.",
+      "stage2_proposed": "점근선의 수는 n−m이고 각도는 θ_a=(2q+1)180°/(n−m)이다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "KEEP_WITH_SCOPE",
+      "recommended_statement": "For n>m in the standard root-locus construction, there are n−m asymptotes at θ_k=(2k+1)π/(n−m), k=0,…,n−m−1.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_evidence": "Cal Poly Humboldt Chapter 12, Rule 1 and Rule 3, lines 370–405 explicitly supplies n/m branch, endpoint, asymptote-count, centroid and angle rules; it states n≥m.",
+      "source_urls": [
+        "https://eng.libretexts.org/Courses/California_State_Polytechnic_University_Humboldt/Measurements_Instrumentation_and_Controls/Chapter_12%3A_Root_Locus"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "root_locus_stability_gain_design",
+      "anchor_id": "asymptote_centroid",
+      "stage2_flag": "TECHNICAL_REVIEW",
+      "current_statement": "점근선 중심은 σ_a=(Σp_i-Σz_i)/(n-m)로 계산한다.",
+      "stage2_proposed": "점근선의 중심은 σ_a=(Σp_i−Σz_i)/(n−m)로 계산한다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "KEEP_WITH_SCOPE",
+      "recommended_statement": "For n>m, the root-locus asymptote centroid is α=(Σ poles−Σ zeros)/(n−m).",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_evidence": "Cal Poly Humboldt Chapter 12, Rule 1 and Rule 3, lines 370–405 explicitly supplies n/m branch, endpoint, asymptote-count, centroid and angle rules; it states n≥m.",
+      "source_urls": [
+        "https://eng.libretexts.org/Courses/California_State_Polytechnic_University_Humboldt/Measurements_Instrumentation_and_Controls/Chapter_12%3A_Root_Locus"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "source_batch": "stage2_3_wording_batch_06.json",
+      "topic_id": "root_locus_stability_gain_design",
+      "anchor_id": "transient_response_mapping",
+      "stage2_flag": "TECHNICAL_REVIEW",
+      "current_statement": "복소 우세극 s=-ζω_n±jω_n√(1-ζ²)는 감쇠비, 정착시간, 오버슈트와 연결된다.",
+      "stage2_proposed": "복소 지배극 s=−ζω_n±jω_n√(1−ζ²)는 감쇠비, 정착시간 및 오버슈트와 관련된다.",
+      "source_recommendation": "Review exact recorded evidence and preserve conditions; see row-specific adjudication below.",
+      "stage3_disposition": "KEEP_WITH_SCOPE",
+      "recommended_statement": "For an underdamped second-order model, the pole pair s=−ζω_n±jω_n√(1−ζ²) maps ζ and ω_n to overshoot and settling-time behavior. For a higher-order system this interpretation requires a justified dominant-pole approximation.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_evidence": "Zhu §3.3 lines 337–353 supports the second-order mapping; high-order applicability is limited.",
+      "source_urls": [
+        "https://eng.libretexts.org/Bookshelves/Introductory_Engineering/Mechatronics:_Fundamentals_Design_Integration_and_Validation_(Zhu)/03:_System_Responses_and_Controls/3.03:_The_First_and_Second_Order_System_Responses_and_Associated_Pole_Locations"
+      ],
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    }
+  ],
+  "stage3_adjudication_counts": {
+    "TECHNICAL_REVIEW_SPLIT_PROPOSAL": 1,
+    "HOLD_SOURCE_GAP": 1,
+    "SPLIT_PROPOSAL_WITH_PARTIAL_EVIDENCE": 1,
+    "SPLIT_PROPOSAL_HOLD": 1,
+    "KEEP_WITH_SCOPE": 9,
+    "PARENT_DUPLICATE_ADJUDICATION": 1
+  },
+  "status": "REVIEW_ONLY / NOT_APPROVED",
+  "score_effect": "none",
+  "review_notes": [
+    "All 21 queue statements across the four assigned topics are individually evaluated. Several claims remain UNVERIFIED or PARTIALLY_SUPPORTED where source scope is insufficient.",
+    "Nonstyle Stage 2–3 candidates in these topics are listed with source-backed recommendation and old-to-proposed mapping. Root-locus duplicate candidate is explicitly left for parent adjudication.",
+    "No canonical topic content, scores, or approval states were modified."
+  ]
+}
