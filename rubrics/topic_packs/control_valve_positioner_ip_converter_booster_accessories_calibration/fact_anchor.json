@@ -644,7 +644,7 @@
         "필터 레귤레이터",
         "에어셋",
         "입자 제거",
-    "액상 응축수 분리",
+        "액상 응축수 분리",
         "압력 조절"
       ],
       "accepted_explanations": [
@@ -786,7 +786,7 @@
     {
       "id": "tubing_output_capacity_pressure_drop",
       "anchor_id": "tubing_output_capacity_pressure_drop",
-      "statement": "공압 제어밸브 구동기의 충전·배기 응답은 필요한 기체량과 포지셔너, 부스터, 배관 및 배관부속의 유량 용량에 좌우된다. 유량이 흐를 때 제한되거나 과소 선정된 경로는 압력강하와 응답지연을 유발할 수 있다. Fisher VBL 매뉴얼의 사례처럼 기기 용량 요구에 맞게 배관과 구동기 연결부를 선정하며 실제 시간과 압력강하는 모델 및 설치조건으로 산정한다. 모든 기기에 동일한 배관 크기를 가정하지 않는다.",
+      "statement": "공압 제어밸브의 actuator 충전·배기 응답은 actuator 요구 기체량과 positioner·booster·배관·fitting의 유량용량에 좌우된다. 유한한 유량에서 제한적이거나 과소 선정된 경로는 압력강하와 응답지연을 만들 수 있으므로, Fisher VBL 매뉴얼처럼 해당 기기 용량 요구에 맞게 배관과 actuator 연결부를 선정해야 한다. 실제 소요시간·압력강하는 모델과 설치조건으로 산정하며 보편 tube size를 가정하지 않는다.",
       "importance": "core",
       "keywords": [
         "tubing size",
@@ -811,7 +811,7 @@
       ],
       "grading_notes": "Command-current-pressure-travel chain, negative feedback, current-pressure mapping, booster·accessory 기능, multipoint calibration과 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "Emerson Fisher VBL Volume Booster Instruction Manual D103317X012, §§1.2, 1.3, 2.2 and 3; scoped pneumatic flow and capacity-sizing calculation.",
-      "claim": "공압 제어밸브 구동기의 충전·배기 응답은 필요한 기체량과 포지셔너, 부스터, 배관 및 배관부속의 유량 용량에 좌우된다. 유량이 흐를 때 제한되거나 과소 선정된 경로는 압력강하와 응답지연을 유발할 수 있다. Fisher VBL 매뉴얼의 사례처럼 기기 용량 요구에 맞게 배관과 구동기 연결부를 선정하며 실제 시간과 압력강하는 모델 및 설치조건으로 산정한다. 모든 기기에 동일한 배관 크기를 가정하지 않는다.",
+      "claim": "공압 제어밸브의 actuator 충전·배기 응답은 actuator 요구 기체량과 positioner·booster·배관·fitting의 유량용량에 좌우된다. 유한한 유량에서 제한적이거나 과소 선정된 경로는 압력강하와 응답지연을 만들 수 있으므로, Fisher VBL 매뉴얼처럼 해당 기기 용량 요구에 맞게 배관과 actuator 연결부를 선정해야 한다. 실제 소요시간·압력강하는 모델과 설치조건으로 산정하며 보편 tube size를 가정하지 않는다.",
       "description": "tubing_output_capacity_pressure_drop 계약을 평가한다."
     },
     {
