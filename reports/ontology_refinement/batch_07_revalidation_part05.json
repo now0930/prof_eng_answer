@@ -7,124 +7,253 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 18,
-    "DERIVED_WITH_SCOPE": 2,
+    "UNVERIFIED": 11,
+    "SUPPORTED_WITH_SCOPE": 11,
     "PARTIALLY_SUPPORTED": 14,
-    "UNVERIFIED": 3
+    "DERIVED_WITH_SCOPE": 1
   },
   "rows": [
     {
       "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
       "anchor_id": "sw08_dlr",
-      "statement": "DLR은 EtherNet/IP 계열의 장치 수준 링에서 감시자와 링 노드가 beacon 또는 announce를 이용하여 고장을 감지·복구하는 방식이다. 모든 이더넷 프로토콜의 범용 링 표준은 아니다.",
+      "statement": "DLR은 EtherNet/IP 계열 device-level ring에서 supervisor와 ring node가 beacon 또는 announce를 이용해 고장을 감지·복구하며 모든 Ethernet protocol의 범용 ring 표준으로 보아서는 안 된다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "ODVA PUB00316R2, DLR with EtherNet/IP",
       "source_urls": [
         "https://www.odva.org/wp-content/uploads/2020/05/PUB00316R2_Guidelines-for-Using-Device-Level-Ring-DLR-with-EtherNetIP.pdf"
       ],
-      "reason": "EtherNet/IP DLR의 감독자와 링 노드, beacon 및 announce 프레임에 의한 고장 감지 및 링 복구를 확인했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+          "anchor_id": "sw08_dlr",
+          "statement": "DLR은 EtherNet/IP 계열의 장치 수준 링에서 감시자와 링 노드가 beacon 또는 announce를 이용하여 고장을 감지·복구하는 방식이다. 모든 이더넷 프로토콜의 범용 링 표준은 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "ODVA PUB00316R2, DLR with EtherNet/IP",
+          "source_urls": [
+            "https://www.odva.org/wp-content/uploads/2020/05/PUB00316R2_Guidelines-for-Using-Device-Level-Ring-DLR-with-EtherNetIP.pdf"
+          ],
+          "reason": "EtherNet/IP DLR의 감독자와 링 노드, beacon 및 announce 프레임에 의한 고장 감지 및 링 복구를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
       "anchor_id": "sw08_hsr",
-      "statement": "HSR은 링의 양방향으로 프레임을 중복 전송하고 노드에서 프레임 전달 및 중복제거를 수행한다. 정의된 단일고장에 대한 무중단 통신을 목표로 하며 전달처리와 트래픽 증가를 고려한다.",
+      "statement": "HSR은 ring 양방향으로 frame을 중복 전송하고 node가 frame을 전달·중복제거하여 단일 고장에 대한 seamless communication을 목표로 하며 node forwarding과 traffic overhead를 고려해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 62439-3:2021 PRP/HSR requirements and overview",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/64423",
         "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/IEC62439_2D00_3_2D00_2021-4.pdf"
       ],
-      "reason": "HSR은 양 방향으로 복제 프레임을 전달하며 수신측에서 중복을 제거한다. 적용 가능한 단일고장에 대한 무복구시간 설계로, 트래픽과 노드 전달 처리가 증가한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+          "anchor_id": "sw08_hsr",
+          "statement": "HSR은 링의 양방향으로 프레임을 중복 전송하고 노드에서 프레임 전달 및 중복제거를 수행한다. 정의된 단일고장에 대한 무중단 통신을 목표로 하며 전달처리와 트래픽 증가를 고려한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 62439-3:2021 PRP/HSR requirements and overview",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/64423",
+            "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/IEC62439_2D00_3_2D00_2021-4.pdf"
+          ],
+          "reason": "HSR은 양 방향으로 복제 프레임을 전달하며 수신측에서 중복을 제거한다. 적용 가능한 단일고장에 대한 무복구시간 설계로, 트래픽과 노드 전달 처리가 증가한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
       "anchor_id": "sw08_mrp",
-      "statement": "MRP는 일반적으로 링 관리자와 링 클라이언트가 상태를 감시하고 고장 시 차단 경로를 전환하는 방식이다. 구성 프로파일과 링 조건에 따른 복구시간을 검증한다.",
+      "statement": "MRP는 일반적으로 ring manager와 ring client가 상태를 감시하고 고장 시 blocked path를 전환하는 방식이며 구성 profile과 ring 조건에 따른 복구시간을 검증해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 62439-2 MRP overview",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/7017"
       ],
-      "reason": "IEC MRP의 링 관리자와 참여 노드가 경로 중단을 감지하고 대체 경로를 개통하는 구조를 확인했다. 복구 시간은 지원 프로파일과 구성에서 확인한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+          "anchor_id": "sw08_mrp",
+          "statement": "MRP는 일반적으로 링 관리자와 링 클라이언트가 상태를 감시하고 고장 시 차단 경로를 전환하는 방식이다. 구성 프로파일과 링 조건에 따른 복구시간을 검증한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 62439-2 MRP overview",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/7017"
+          ],
+          "reason": "IEC MRP의 링 관리자와 참여 노드가 경로 중단을 감지하고 대체 경로를 개통하는 구조를 확인했다. 복구 시간은 지원 프로파일과 구성에서 확인한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
       "anchor_id": "sw08_prp",
-      "statement": "PRP는 동일 프레임을 독립된 두 LAN으로 동시에 전송하고 수신 노드에서 중복을 제거하여 단일 LAN 고장 시 재수렴 없이 통신을 지속하도록 설계한다.",
+      "statement": "PRP는 동일 frame을 독립된 두 LAN으로 동시에 보내고 수신 노드가 중복을 제거하여 단일 LAN 고장 시 재수렴 없이 통신을 지속하도록 설계한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 62439-3:2021 PRP/HSR requirements and overview",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/64423",
         "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/IEC62439_2D00_3_2D00_2021-4.pdf"
       ],
-      "reason": "PRP는 독립 LAN A/B에 동시 송신하고 수신 노드에서 중복을 폐기한다. 하나의 LAN 중단 시 다른 경로를 이용하므로 재수렴을 기다리지 않는다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+          "anchor_id": "sw08_prp",
+          "statement": "PRP는 동일 프레임을 독립된 두 LAN으로 동시에 전송하고 수신 노드에서 중복을 제거하여 단일 LAN 고장 시 재수렴 없이 통신을 지속하도록 설계한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 62439-3:2021 PRP/HSR requirements and overview",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/64423",
+            "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/IEC62439_2D00_3_2D00_2021-4.pdf"
+          ],
+          "reason": "PRP는 독립 LAN A/B에 동시 송신하고 수신 노드에서 중복을 폐기한다. 하나의 LAN 중단 시 다른 경로를 이용하므로 재수렴을 기다리지 않는다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
       "anchor_id": "sw08_seamless_independence",
-      "statement": "PRP와 HSR의 무중단 특성은 정의된 단일고장과 적합한 노드·경로 구성에서 성립한다. 공통전원, 공유 스위치, 구성 오류 및 다중고장에는 별도 보호가 필요하다.",
+      "statement": "PRP와 HSR의 seamless 특성은 정의된 단일고장과 적합한 node·path 구성에서 성립하며 공통 전원, shared switch, configuration error와 다중고장은 별도 보호가 필요하다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "DERIVED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 62439-3:2021 PRP/HSR requirements and overview",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/64423",
         "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/IEC62439_2D00_3_2D00_2021-4.pdf"
       ],
-      "reason": "두 경로에 동일 원인의 고장이 생기면 단일 경로 단절 가정을 충족하지 않는다. 공통 전원·스위치·노드와 다중고장을 선정 검토에서 별도로 다룬다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+          "anchor_id": "sw08_seamless_independence",
+          "statement": "PRP와 HSR의 무중단 특성은 정의된 단일고장과 적합한 노드·경로 구성에서 성립한다. 공통전원, 공유 스위치, 구성 오류 및 다중고장에는 별도 보호가 필요하다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "IEC 62439-3:2021 PRP/HSR requirements and overview",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/64423",
+            "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/IEC62439_2D00_3_2D00_2021-4.pdf"
+          ],
+          "reason": "두 경로에 동일 원인의 고장이 생기면 단일 경로 단절 가정을 충족하지 않는다. 공통 전원·스위치·노드와 다중고장을 선정 검토에서 별도로 다룬다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
       "anchor_id": "sw08_tsn_policing",
-      "statement": "스트림별 필터링 및 폴리싱은 전송률, 버스트 및 게이트 위반을 제한하여 이상 송신자의 영향을 격리한다. 정책 오설정으로 정상 트래픽이 차단되는 경우도 시험한다.",
+      "statement": "Per-stream filtering and policing은 stream별 rate·burst·gate 위반을 제한하여 faulty talker의 영향을 격리하지만 정책 오설정에 따른 정상 traffic 차단을 시험해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
       "source_urls": [
         "https://1.ieee802.org/tsn/",
         "https://www.ieee802.org/1/pages/802.1bv.html",
         "https://1.ieee802.org/tsn/802-1qci/"
       ],
-      "reason": "Qci의 스트림별 필터·게이트·계량 및 초과 트래픽 억제를 확인했다. 정상 프레임 오차단은 구성 성능 시험에서 다룰 실패 모드다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+          "anchor_id": "sw08_tsn_policing",
+          "statement": "스트림별 필터링 및 폴리싱은 전송률, 버스트 및 게이트 위반을 제한하여 이상 송신자의 영향을 격리한다. 정책 오설정으로 정상 트래픽이 차단되는 경우도 시험한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
+          "source_urls": [
+            "https://1.ieee802.org/tsn/",
+            "https://www.ieee802.org/1/pages/802.1bv.html",
+            "https://1.ieee802.org/tsn/802-1qci/"
+          ],
+          "reason": "Qci의 스트림별 필터·게이트·계량 및 초과 트래픽 억제를 확인했다. 정상 프레임 오차단은 구성 성능 시험에서 다룰 실패 모드다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
       "anchor_id": "sw08_tsn_preemption",
-      "statement": "프레임 선점은 긴 저우선순위 프레임에 의한 고우선순위 프레임의 차단시간을 줄인다. 양단의 지원 여부, 분할 프레임의 추가 부담 및 동작을 검증한다.",
+      "statement": "Frame preemption은 긴 저우선 frame이 고우선 frame을 지연시키는 blocking time을 줄이지만 양단 지원, fragment overhead와 검증이 필요하다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
       "source_urls": [
         "https://1.ieee802.org/tsn/",
         "https://www.ieee802.org/1/pages/802.1bv.html",
         "https://1.ieee802.org/tsn/802-1qci/"
       ],
-      "reason": "Qbu는 우선 전송의 긴 저우선순위 프레임 차단을 줄인다. 선점 가능한 프레임 및 링크 파트너 지원을 확인하고 조각 오버헤드를 고려한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+          "anchor_id": "sw08_tsn_preemption",
+          "statement": "프레임 선점은 긴 저우선순위 프레임에 의한 고우선순위 프레임의 차단시간을 줄인다. 양단의 지원 여부, 분할 프레임의 추가 부담 및 동작을 검증한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
+          "source_urls": [
+            "https://1.ieee802.org/tsn/",
+            "https://www.ieee802.org/1/pages/802.1bv.html",
+            "https://1.ieee802.org/tsn/802-1qci/"
+          ],
+          "reason": "Qbu는 우선 전송의 긴 저우선순위 프레임 차단을 줄인다. 선점 가능한 프레임 및 링크 파트너 지원을 확인하고 조각 오버헤드를 고려한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
       "anchor_id": "sw08_tsn_qbv",
-      "statement": "IEEE 802.1Qbv의 시간 인식 셰이퍼는 공통 시간기준에 따라 대기열 게이트를 개폐하여 스케줄된 트래픽의 송신창을 만든다. 가드밴드, 스케줄 주기와 시계 정확도를 함께 설계한다.",
+      "statement": "IEEE 802.1Qbv Time-Aware Shaper는 공통 시간기준에 따라 queue gate를 개폐해 scheduled traffic의 송신창을 만들며 guard band, schedule cycle과 clock accuracy를 함께 설계해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
       "source_urls": [
         "https://1.ieee802.org/tsn/",
         "https://www.ieee802.org/1/pages/802.1bv.html",
         "https://1.ieee802.org/tsn/802-1qci/"
       ],
-      "reason": "Qbv의 공통 시각에 따라 동작하는 큐 송신 게이트와 시간표를 확인했다. guard band와 시각 오차는 프레임 길이 및 요구 지연에 맞춘다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
+          "anchor_id": "sw08_tsn_qbv",
+          "statement": "IEEE 802.1Qbv의 시간 인식 셰이퍼는 공통 시간기준에 따라 대기열 게이트를 개폐하여 스케줄된 트래픽의 송신창을 만든다. 가드밴드, 스케줄 주기와 시계 정확도를 함께 설계한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEEE TSN task group and scheduled traffic / PSFP",
+          "source_urls": [
+            "https://1.ieee802.org/tsn/",
+            "https://www.ieee802.org/1/pages/802.1bv.html",
+            "https://1.ieee802.org/tsn/802-1qci/"
+          ],
+          "reason": "Qbv의 공통 시각에 따라 동작하는 큐 송신 게이트와 시간표를 확인했다. guard band와 시각 오차는 프레임 길이 및 요구 지연에 맞춘다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience/fact_anchor.json",
