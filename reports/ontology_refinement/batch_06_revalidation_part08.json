@@ -7,8 +7,9 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 17,
+    "SUPPORTED_WITH_SCOPE": 16,
     "DERIVED_WITH_SCOPE": 4,
+    "UNVERIFIED": 1,
     "PARTIALLY_SUPPORTED": 5
   },
   "rows": [
@@ -153,17 +154,34 @@
     {
       "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
       "anchor_id": "viscosity_low_reynolds_trigger",
-      "statement": "고점도, 저유량, 소형 트림 또는 작은 유량계수에서는 밸브 레이놀즈수가 낮아져 난류식의 오차가 커질 수 있다.",
+      "statement": "고점도, 저유량, 소형 trim 또는 작은 flow coefficient에서는 valve Reynolds number가 낮아져 난류식의 오차가 커질 수 있다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview; Fisher Control Valve Handbook Ch.3 and Ch.5",
       "source_urls": [
         "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
         "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf",
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "Annex A의 낮은 Re와 Fisher 액체 sizing에서 고점도·낮은 유량 및 작은 유로의 비난류 가능성을 확인했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "viscosity_low_reynolds_trigger",
+          "statement": "고점도, 저유량, 소형 트림 또는 작은 유량계수에서는 밸브 레이놀즈수가 낮아져 난류식의 오차가 커질 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview; Fisher Control Valve Handbook Ch.3 and Ch.5",
+          "source_urls": [
+            "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+            "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "Annex A의 낮은 Re와 Fisher 액체 sizing에서 고점도·낮은 유량 및 작은 유로의 비난류 가능성을 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",

@@ -1,0 +1,141 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "control_valve_basic_liquid_flow_coefficient_relation",
+      "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
+      "anchor_id": "basic_nonchoked_liquid_flow_relation",
+      "statement_sha256": "866aa798ba089d97d38b1f375da5c8aea3e51d6dc942f0946dd549531e636ce4",
+      "topic_source_sha256": "2a18f8e1cc85e052addb52bcaa69a978f2f09ff47db97cae190e1180fc6b390e",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "BAKER_HUGHES_MASONEILAN_NONVAPORIZING_LIQUID_SIZING_EQUATION"
+      ],
+      "changed_statement": "단상·비압축성·비초크 난류 액체에서는 유량이 유량계수 및 √(ΔP/ρr)에 비례한다.",
+      "restored_statement": "단상·비압축성·비초크·난류 액체에서는 유량이 flow coefficient와 sqrt(ΔP/ρr)에 비례한다."
+    },
+    {
+      "fact_id": "control_valve_body_size_and_trim_capacity_are_not_identical",
+      "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
+      "anchor_id": "body_size_vs_trim_capacity",
+      "statement_sha256": "a347e290d574ad00aa155ccd7bc218d91ddcce37509999e98184b8362faaff05",
+      "topic_source_sha256": "2a18f8e1cc85e052addb52bcaa69a978f2f09ff47db97cae190e1180fc6b390e",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "EMERSON_FISHER_GLOBE_TRIM_REDUCED_CAPACITY_OPTIONS"
+      ],
+      "changed_statement": "밸브 몸체의 호칭 크기와 트림의 유량 용량은 서로 다른 개념이다. 같은 몸체에서도 저용량 트림 또는 다른 트림을 사용하면 정격 유량계수가 달라질 수 있다.",
+      "restored_statement": "Nominal body size와 trim flow capacity는 다른 개념이며 같은 body size에서도 reduced-capacity 또는 다른 trim으로 rated coefficient가 달라질 수 있다."
+    },
+    {
+      "fact_id": "control_valve_cv_is_flow_capacity_not_travel_or_line_size",
+      "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
+      "anchor_id": "cv_flow_capacity_physical_meaning",
+      "statement_sha256": "91098f5047a86ec5644284613e182bf8b7d2064f26032d3e3481e7ffdb691e07",
+      "topic_source_sha256": "2a18f8e1cc85e052addb52bcaa69a978f2f09ff47db97cae190e1180fc6b390e",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "FISHER_CONTROL_VALVE_SOURCEBOOK_CV_CAPACITY_AND_SELECTION"
+      ],
+      "changed_statement": "Cv는 밸브 형상과 유동 손실을 하나의 계수로 나타낸 유량 용량 지표이다. 밸브 행정, 개도율 또는 배관 크기와는 다르다.",
+      "restored_statement": "Cv는 valve geometry와 유동 손실을 하나의 계수로 나타낸 유량 용량 지표이며 travel, valve opening ratio 또는 line size가 아니다."
+    },
+    {
+      "fact_id": "control_valve_nonturbulent_trigger_high_viscosity_low_flow_or_low_dp",
+      "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
+      "anchor_id": "viscosity_low_reynolds_trigger",
+      "statement_sha256": "ea80a858ff9054ac4034d5ba2dc028807e95462d203386705ffbcfb0ee1345fd",
+      "topic_source_sha256": "2a18f8e1cc85e052addb52bcaa69a978f2f09ff47db97cae190e1180fc6b390e",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "FISHER_CATALOG12_NONTURBULENT_TRIGGER_AND_REV_FORMULA"
+      ],
+      "changed_statement": "고점도, 저유량, 소형 트림 또는 작은 유량계수에서는 밸브 레이놀즈수가 낮아져 난류식의 오차가 커질 수 있다.",
+      "restored_statement": "고점도, 저유량, 소형 trim 또는 작은 flow coefficient에서는 valve Reynolds number가 낮아져 난류식의 오차가 커질 수 있다."
+    },
+    {
+      "fact_id": "control_valve_sizing_equation_requires_consistent_units",
+      "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
+      "anchor_id": "unit_system_consistency",
+      "statement_sha256": "b5b90b65ed65d3225fc04eaade14724ed64f5aaa5fb1ca6c88211bb1f5a5ec5b",
+      "topic_source_sha256": "2a18f8e1cc85e052addb52bcaa69a978f2f09ff47db97cae190e1180fc6b390e",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "FISHER_SOURCEBOOK_UNIT_SPECIFIC_SIZING_CONSTANTS"
+      ],
+      "changed_statement": "Cv 또는 Kv를 계산할 때 유량, 차압, 밀도 항, 계수 및 제조사 카탈로그의 단위계를 일치시킨다.",
+      "restored_statement": "Cv 또는 Kv 계산에서는 flow, pressure drop, density term, coefficient와 vendor catalog의 단위계를 일치시켜야 한다."
+    },
+    {
+      "fact_id": "liquid_sizing_crosscheck_reuses_same_process_and_equation_basis",
+      "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
+      "anchor_id": "vendor_hand_calculation_crosscheck",
+      "statement_sha256": "e76d52794ece6bd5529f0cf14a65d6baedc0aa3f8726a0d995f21b45c49e6b4c",
+      "topic_source_sha256": "2a18f8e1cc85e052addb52bcaa69a978f2f09ff47db97cae190e1180fc6b390e",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "BAKER_HUGHES_MASONEILAN_LIQUID_SIZING_EQUATIONS_AND_SCOPE",
+        "EMERSON_FISHER_CONTROL_VALVE_HANDBOOK_LIQUID_SIZING_EXAMPLE"
+      ],
+      "changed_statement": "액체 밸브 용량 산정 결과의 교차 검산에는 같은 유량·압력 단위, 실제 밸브 차압, 액체 비중 및 적용 산정식을 사용한다. 기본식의 난류·비기화 등 전제가 성립하지 않거나 배관·점도 보정이 적용되면 관련 계수와 보정식을 포함한다. 제조사 계산과 차이가 나면 입력과 계산 기준을 확인하며 차이만으로 오류를 확정하지 않는다.",
+      "restored_statement": "액체 밸브 sizing 결과를 교차 검산할 때는 동일한 유량·압력 단위와 실제 밸브 차압, 액체 비중 및 적용 sizing equation을 사용한다. 기본식의 전제(난류·비기화 등)가 맞지 않거나 배관/점도 보정이 적용되면 해당 계수와 보정식을 포함하며, vendor 계산과의 차이는 입력·계산 basis를 확인하는 신호이지 단독으로 오류를 확정하지 않는다."
+    },
+    {
+      "fact_id": "normal_control_valve_travel_target_is_application_specific",
+      "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
+      "anchor_id": "normal_operating_travel_is_conditional",
+      "statement_sha256": "f732e26be09884e6542a4e8e1f5075bdbffe8acf2e7bc25d1626b73ffefc2279",
+      "topic_source_sha256": "2a18f8e1cc85e052addb52bcaa69a978f2f09ff47db97cae190e1180fc6b390e",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "EMERSON_HANDBOOK_CHARACTERISTIC_AND_SYSTEM_DEPENDENCE",
+        "EMERSON_DVC7K_CASE_SPECIFIC_TRAVEL",
+        "EMERSON_HANDBOOK_POSITIONER_RESOLUTION_EFFECT"
+      ],
+      "changed_statement": "적정 정상 운전 개도는 밸브 형식, 유량특성, 구동기·포지셔너의 분해능, 공정 턴다운비 및 프로젝트 기준에 따라 결정한다. 단일 개도 범위를 보편적인 기준으로 고정하지 않는다.",
+      "restored_statement": "정상 운전 travel의 적정 범위는 valve type, characteristic, actuator·positioner resolution, process turndown과 project 기준에 따라 결정하며 하나의 opening band를 보편 기준으로 고정하지 않는다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[5]",
+    "$.llm_profile.truth_schema[12]",
+    "$.llm_profile.truth_schema[0]",
+    "$.llm_profile.truth_schema[19]",
+    "$.llm_profile.truth_schema[4]",
+    "$.llm_profile.truth_schema[15]",
+    "$.anchors[5].statement",
+    "$.anchors[5].accepted_explanations[0]",
+    "$.anchors[5].claim",
+    "$.core_facts[5]",
+    "$.anchors[12].statement",
+    "$.anchors[12].accepted_explanations[0]",
+    "$.anchors[12].claim",
+    "$.core_facts[12]",
+    "$.anchors[0].statement",
+    "$.anchors[0].accepted_explanations[0]",
+    "$.anchors[0].claim",
+    "$.core_facts[0]",
+    "$.anchors[19].statement",
+    "$.anchors[19].accepted_explanations[0]",
+    "$.anchors[19].claim",
+    "$.core_facts[19]",
+    "$.anchors[4].statement",
+    "$.anchors[4].accepted_explanations[0]",
+    "$.anchors[4].claim",
+    "$.core_facts[4]",
+    "$.anchors[31].statement",
+    "$.anchors[31].claim",
+    "$.core_facts[31]",
+    "$.anchors[15].statement",
+    "$.anchors[15].accepted_explanations[0]",
+    "$.anchors[15].claim",
+    "$.core_facts[15]"
+  ]
+}
