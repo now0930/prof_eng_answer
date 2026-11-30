@@ -7,10 +7,10 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 17,
-    "PARTIALLY_SUPPORTED": 9,
-    "DERIVED_WITH_SCOPE": 5,
-    "UNVERIFIED": 3
+    "SUPPORTED_WITH_SCOPE": 13,
+    "UNVERIFIED": 8,
+    "PARTIALLY_SUPPORTED": 8,
+    "DERIVED_WITH_SCOPE": 5
   },
   "rows": [
     {
@@ -30,57 +30,120 @@
     {
       "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
       "anchor_id": "entity_capacitance_inductance_cable",
-      "statement": "본질안전 계측루프의 외부 정전용량과 인덕턴스를 검토할 때에는 현장기기와 케이블의 값을 포함한다. 인증된 Co와 Lo 또는 인증서가 규정한 정전용량·인덕턴스의 동시 조합 한계를 만족하는지 확인한다.",
+      "statement": "본질안전 루프의 외부 정전용량과 인덕턴스는 현장기기와 케이블 값을 포함하여 인증된 Co·Lo 또는 인증서가 정한 동시 조합 한계 이내인지 검토해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Siemens ET 200SP HA Ex control drawing A5E51029836A; Phoenix Contact, Explosion protection, intrinsic safety entity example",
       "source_urls": [
         "https://support.industry.siemens.com/cs/attachments/109806304/Control_drawing_ET_200SP_HA_Ex.pdf",
         "https://www.phoenixcontact.com/assets/ef0a4713-e7b0-4133-87fe-1353924606ac/index.html"
       ],
-      "reason": "Ci와 케이블 C, Li와 케이블 L을 합해 외부 한계에 대조한다. C와 L이 함께 존재할 때는 발행된 제어도면의 조합 조건이 개별 최대치보다 우선한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
+          "anchor_id": "entity_capacitance_inductance_cable",
+          "statement": "본질안전 계측루프의 외부 정전용량과 인덕턴스를 검토할 때에는 현장기기와 케이블의 값을 포함한다. 인증된 Co와 Lo 또는 인증서가 규정한 정전용량·인덕턴스의 동시 조합 한계를 만족하는지 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Siemens ET 200SP HA Ex control drawing A5E51029836A; Phoenix Contact, Explosion protection, intrinsic safety entity example",
+          "source_urls": [
+            "https://support.industry.siemens.com/cs/attachments/109806304/Control_drawing_ET_200SP_HA_Ex.pdf",
+            "https://www.phoenixcontact.com/assets/ef0a4713-e7b0-4133-87fe-1353924606ac/index.html"
+          ],
+          "reason": "Ci와 케이블 C, Li와 케이블 L을 합해 외부 한계에 대조한다. C와 L이 함께 존재할 때는 발행된 제어도면의 조합 조건이 개별 최대치보다 우선한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
       "anchor_id": "entity_voltage_current_power_compatibility",
-      "statement": "Entity parameter 방식에서는 관련기기의 최대 출력 전압 Uo, 전류 Io 및 전력 Po가 현장 본질안전 기기의 허용 입력 Ui, Ii 및 Pi를 초과하지 않아야 한다. 따라서 Uo≤Ui, Io≤Ii, Po≤Pi를 확인한다.",
+      "statement": "Entity parameter 방식에서는 관련기기의 최대 출력 Uo, Io, Po가 현장 본질안전 기기의 허용 입력 Ui, Ii, Pi를 초과하지 않도록 Uo≤Ui, Io≤Ii, Po≤Pi를 확인한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Siemens ET 200SP HA Ex control drawing A5E51029836A; Phoenix Contact, Explosion protection, intrinsic safety entity example",
       "source_urls": [
         "https://support.industry.siemens.com/cs/attachments/109806304/Control_drawing_ET_200SP_HA_Ex.pdf",
         "https://www.phoenixcontact.com/assets/ef0a4713-e7b0-4133-87fe-1353924606ac/index.html"
       ],
-      "reason": "관련기기의 최대 출력 Uo·Io·Po가 현장기기의 정격 입력 Ui·Ii·Pi를 각각 초과하지 않는지 확인하는 entity 비교가 명시된다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
+          "anchor_id": "entity_voltage_current_power_compatibility",
+          "statement": "Entity parameter 방식에서는 관련기기의 최대 출력 전압 Uo, 전류 Io 및 전력 Po가 현장 본질안전 기기의 허용 입력 Ui, Ii 및 Pi를 초과하지 않아야 한다. 따라서 Uo≤Ui, Io≤Ii, Po≤Pi를 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Siemens ET 200SP HA Ex control drawing A5E51029836A; Phoenix Contact, Explosion protection, intrinsic safety entity example",
+          "source_urls": [
+            "https://support.industry.siemens.com/cs/attachments/109806304/Control_drawing_ET_200SP_HA_Ex.pdf",
+            "https://www.phoenixcontact.com/assets/ef0a4713-e7b0-4133-87fe-1353924606ac/index.html"
+          ],
+          "reason": "관련기기의 최대 출력 Uo·Io·Po가 현장기기의 정격 입력 Ui·Ii·Pi를 각각 초과하지 않는지 확인하는 entity 비교가 명시된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
       "anchor_id": "increased_safety_ex_e_principle",
-      "statement": "안전증방폭(Ex e)은 아크, 스파크 및 과도한 온도에 의한 점화 위험을 줄이기 위해 추가적인 설계·구조 조치를 적용하는 보호방식이다. IEC 60079-7에서는 eb(EPL Gb/Mb)와 ec(EPL Gc)를 구분하므로 고장 가정과 세부 요구사항을 보호수준별로 확인한다.",
+      "statement": "안전증방폭 Ex e는 아크·스파크와 과도한 온도에 의한 점화 위험을 줄이기 위해 추가 설계·구조 조치를 적용한다. IEC 60079-7은 보호수준 eb(EPL Gb/Mb)와 ec(EPL Gc)를 구분하므로, 고장 가정과 세부 요구를 모든 Ex e 기기에 동일하게 적용하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IEC 60079-7:2015 and A1 official scope",
       "source_urls": [
         "https://webstore.iec.ch/en/publication/22791"
       ],
-      "reason": "IEC 공개 범위에서 증가 안전의 스파크·아크·고온 방지 목적과 eb의 Gb/Mb, ec의 Gc를 구분한다. 동일 고장 가정을 두 수준에 일률 적용할 수 없다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
+          "anchor_id": "increased_safety_ex_e_principle",
+          "statement": "안전증방폭(Ex e)은 아크, 스파크 및 과도한 온도에 의한 점화 위험을 줄이기 위해 추가적인 설계·구조 조치를 적용하는 보호방식이다. IEC 60079-7에서는 eb(EPL Gb/Mb)와 ec(EPL Gc)를 구분하므로 고장 가정과 세부 요구사항을 보호수준별로 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 60079-7:2015 and A1 official scope",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/22791"
+          ],
+          "reason": "IEC 공개 범위에서 증가 안전의 스파크·아크·고온 방지 목적과 eb의 Gb/Mb, ec의 Gc를 구분한다. 동일 고장 가정을 두 수준에 일률 적용할 수 없다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
       "anchor_id": "intrinsic_safety_levels_ia_ib_ic",
-      "statement": "본질안전의 보호수준 ia, ib, ic는 고려하는 고장조건과 보호수준이 서로 다르며, 일반적으로 ia의 보호수준이 가장 높다. 적용 가능한 Zone은 해당 기기의 인증된 EPL과 기기 표시로 확인한다.",
+      "statement": "본질안전 보호수준 ia, ib, ic는 허용 고장조건과 보호수준이 서로 다르며 일반적으로 ia가 가장 높은 보호수준이고, 최종 적용 가능 Zone은 인증된 EPL과 기기 표시로 확인한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "IECEx Area Classification symposium, EPL and zone tables; Phoenix Contact, Explosion protection, intrinsic safety entity example",
       "source_urls": [
         "https://www.iecex.com/dmsdocument/4333/",
         "https://www.phoenixcontact.com/assets/ef0a4713-e7b0-4133-87fe-1353924606ac/index.html"
       ],
-      "reason": "본질안전 ia가 더 높은 보호수준에 대응하며 EPL에 따라 장비를 선택한다는 설명이 확인됐다. ia·ib·ic 각각의 정확한 고장조건은 기준 판본 전문 확인이 필요하다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
+          "anchor_id": "intrinsic_safety_levels_ia_ib_ic",
+          "statement": "본질안전의 보호수준 ia, ib, ic는 고려하는 고장조건과 보호수준이 서로 다르며, 일반적으로 ia의 보호수준이 가장 높다. 적용 가능한 Zone은 해당 기기의 인증된 EPL과 기기 표시로 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "IECEx Area Classification symposium, EPL and zone tables; Phoenix Contact, Explosion protection, intrinsic safety entity example",
+          "source_urls": [
+            "https://www.iecex.com/dmsdocument/4333/",
+            "https://www.phoenixcontact.com/assets/ef0a4713-e7b0-4133-87fe-1353924606ac/index.html"
+          ],
+          "reason": "본질안전 ia가 더 높은 보호수준에 대응하며 EPL에 따라 장비를 선택한다는 설명이 확인됐다. ia·ib·ic 각각의 정확한 고장조건은 기준 판본 전문 확인이 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
@@ -98,15 +161,30 @@
     {
       "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
       "anchor_id": "zone_epl_mapping",
-      "statement": "일반적인 Zone별 기기보호수준(EPL)의 선정 관계는 가스의 경우 Zone 0: Ga, Zone 1: Ga 또는 Gb, Zone 2: Ga·Gb·Gc 중 하나이다. 분진의 경우 Zone 20: Da, Zone 21: Da 또는 Db, Zone 22: Da·Db·Dc 중 하나이다.",
+      "statement": "일반적인 EPL 선정에서 Zone 0은 Ga, Zone 1은 Ga 또는 Gb, Zone 2는 Ga·Gb 또는 Gc가 요구되며, 분진은 Zone 20에 Da, Zone 21에 Da 또는 Db, Zone 22에 Da·Db 또는 Dc를 적용한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IECEx Area Classification symposium, EPL and zone tables",
       "source_urls": [
         "https://www.iecex.com/dmsdocument/4333/"
       ],
-      "reason": "Zone 요구 EPL 표의 가스 Ga/Gb/Gc 및 분진 Da/Db/Dc 조합을 확인했다. 온도·장비 그룹 등 추가 적합성 조건이 필요하다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/hazardous_area_explosion_protection_intrinsic_safety_equipment_selection/fact_anchor.json",
+          "anchor_id": "zone_epl_mapping",
+          "statement": "일반적인 Zone별 기기보호수준(EPL)의 선정 관계는 가스의 경우 Zone 0: Ga, Zone 1: Ga 또는 Gb, Zone 2: Ga·Gb·Gc 중 하나이다. 분진의 경우 Zone 20: Da, Zone 21: Da 또는 Db, Zone 22: Da·Db·Dc 중 하나이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IECEx Area Classification symposium, EPL and zone tables",
+          "source_urls": [
+            "https://www.iecex.com/dmsdocument/4333/"
+          ],
+          "reason": "Zone 요구 EPL 표의 가스 Ga/Gb/Gc 및 분진 Da/Db/Dc 조합을 확인했다. 온도·장비 그룹 등 추가 적합성 조건이 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/hazardous_environment_control_measures_rail_power_building_fail_safe_functional_hazards/fact_anchor.json",
