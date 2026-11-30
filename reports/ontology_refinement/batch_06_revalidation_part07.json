@@ -8,8 +8,9 @@
   },
   "counts": {
     "DERIVED_WITH_SCOPE": 24,
-    "SUPPORTED_WITH_SCOPE": 36,
-    "PARTIALLY_SUPPORTED": 40
+    "SUPPORTED_WITH_SCOPE": 34,
+    "PARTIALLY_SUPPORTED": 40,
+    "UNVERIFIED": 2
   },
   "rows": [
     {
@@ -1407,28 +1408,58 @@
     {
       "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
       "anchor_id": "corrected_required_vs_available_trim",
-      "statement": "배관과 레이놀즈수 보정 후 요구 유량계수를 선정한 트림의 가용 정격계수와 다시 비교한다.",
+      "statement": "Piping과 Reynolds 보정 후 corrected required coefficient를 selected trim의 available rated coefficient와 다시 비교한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook",
       "source_urls": [
         "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "§5.8 선정 예제는 부속·Reynolds 보정 계수를 적용하고 선택 트림의 용량 및 대응 개도를 다시 검토한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "corrected_required_vs_available_trim",
+          "statement": "배관과 레이놀즈수 보정 후 요구 유량계수를 선정한 트림의 가용 정격계수와 다시 비교한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "§5.8 선정 예제는 부속·Reynolds 보정 계수를 적용하고 선택 트림의 용량 및 대응 개도를 다시 검토한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
       "anchor_id": "cv_kv_conversion_relation",
-      "statement": "Cv와 Kv는 서로 환산할 수 있으며 통상 Kv≈0.865Cv, Cv≈1.156Kv를 사용한다.",
+      "statement": "Cv와 Kv는 서로 변환 가능하며 통상 Kv≈0.865Cv, Cv≈1.156Kv를 사용한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook, Ch.5 conversion factors, publisher-authored copy",
       "source_urls": [
         "https://www.scalloncontrols.com/getattachment/0d59e518-18b3-4f03-8689-099a1eedc968/fisher-control-valve-handbook.pdf"
       ],
-      "reason": "환산표의 Kv=0.865Cv를 확인했다. 역수는 약 1.156으로 동일 조건에서 계수를 변환한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "cv_kv_conversion_relation",
+          "statement": "Cv와 Kv는 서로 환산할 수 있으며 통상 Kv≈0.865Cv, Cv≈1.156Kv를 사용한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook, Ch.5 conversion factors, publisher-authored copy",
+          "source_urls": [
+            "https://www.scalloncontrols.com/getattachment/0d59e518-18b3-4f03-8689-099a1eedc968/fisher-control-valve-handbook.pdf"
+          ],
+          "reason": "환산표의 Kv=0.865Cv를 확인했다. 역수는 약 1.156으로 동일 조건에서 계수를 변환한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     }
   ],
   "score_effect": "none",
