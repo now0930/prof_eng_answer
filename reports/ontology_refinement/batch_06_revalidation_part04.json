@@ -7,9 +7,10 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "DERIVED_WITH_SCOPE": 5,
-    "SUPPORTED_WITH_SCOPE": 13,
-    "PARTIALLY_SUPPORTED": 5
+    "DERIVED_WITH_SCOPE": 4,
+    "SUPPORTED_WITH_SCOPE": 12,
+    "PARTIALLY_SUPPORTED": 4,
+    "UNVERIFIED": 3
   },
   "rows": [
     {
@@ -107,15 +108,30 @@
     {
       "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
       "anchor_id": "minimum_controllable_flow_limits",
-      "statement": "최소 제어 가능 유량은 시트 누설, 트림 형상, 레이놀즈수 영향, 구동기·밸브의 분해능, 불감대, 스틱션 및 측정잡음의 영향을 받는다.",
+      "statement": "최소 제어 가능 유량은 seat leakage, trim 형상, Reynolds effect, actuator·valve resolution, deadband, stiction와 measurement noise의 영향을 받는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook §§2.1.1, 5.8.3 and Ch. 5 sizing terminology",
       "source_urls": [
         "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "불감대의 마찰·백래시·분해능과 저 Reynolds 수에서의 유량계수 보정은 확인했다. 시트 누설과 측정잡음까지 포함한 최소 제어유량의 공통 결정식은 확인되지 않았다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+          "anchor_id": "minimum_controllable_flow_limits",
+          "statement": "최소 제어 가능 유량은 시트 누설, 트림 형상, 레이놀즈수 영향, 구동기·밸브의 분해능, 불감대, 스틱션 및 측정잡음의 영향을 받는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher Control Valve Handbook §§2.1.1, 5.8.3 and Ch. 5 sizing terminology",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "불감대의 마찰·백래시·분해능과 저 Reynolds 수에서의 유량계수 보정은 확인했다. 시트 누설과 측정잡음까지 포함한 최소 제어유량의 공통 결정식은 확인되지 않았다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
@@ -146,28 +162,58 @@
     {
       "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
       "anchor_id": "rangeability_not_travel_ratio",
-      "statement": "레인지어빌리티는 최대 개도와 최소 개도의 단순 비가 아니다.",
+      "statement": "Rangeability는 최대 travel과 최소 travel의 단순 비가 아니다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook §1.4, Rangeability",
       "source_urls": [
         "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "정의의 분자·분모는 유량계수다. 이동거리나 개도는 서로 다른 성능변수이므로 개도비로 대체할 수 없다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+          "anchor_id": "rangeability_not_travel_ratio",
+          "statement": "레인지어빌리티는 최대 개도와 최소 개도의 단순 비가 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook §1.4, Rangeability",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "정의의 분자·분모는 유량계수다. 이동거리나 개도는 서로 다른 성능변수이므로 개도비로 대체할 수 없다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
       "anchor_id": "seat_leakage_not_minimum_control_flow",
-      "statement": "시트 누설량이 작거나 0에 가깝더라도 최소 제어 가능 유량이 0이 되는 것은 아니다. 밸브의 차단 성능과 조절 성능은 구분한다.",
+      "statement": "Seat leakage가 작거나 0에 가깝더라도 최소 제어 가능 유량이 0이 되는 것은 아니며 차단 성능과 조절 성능을 구분한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "DERIVED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Fisher Control Valve Handbook §1.4, Rangeability; Ch. 5, seat leakage and liquid sizing",
       "source_urls": [
         "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
       ],
-      "reason": "규정 조건의 닫힘 누설과 스로틀링 영역의 최소 제어 가능한 계수는 다른 지표다. 닫힘 누설 결과만으로 최소 제어유량을 산정할 수 없다는 공학적 귀결이다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+          "anchor_id": "seat_leakage_not_minimum_control_flow",
+          "statement": "시트 누설량이 작거나 0에 가깝더라도 최소 제어 가능 유량이 0이 되는 것은 아니다. 밸브의 차단 성능과 조절 성능은 구분한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook §1.4, Rangeability; Ch. 5, seat leakage and liquid sizing",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "규정 조건의 닫힘 누설과 스로틀링 영역의 최소 제어 가능한 계수는 다른 지표다. 닫힘 누설 결과만으로 최소 제어유량을 산정할 수 없다는 공학적 귀결이다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
