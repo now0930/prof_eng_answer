@@ -1,0 +1,50 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "chl_production_configuration_baseline_contents",
+      "topic_id": "control_hardware_lifecycle_panel_architecture_component_selection_production_verification",
+      "anchor_id": "chl_bom_configuration",
+      "statement_sha256": "2a07b7b9e96b21f9bf80a587219f6a003558ffe973ced5912c28af3cd87bba0d",
+      "topic_source_sha256": "1ac08be233de1d844d5a5dbb0c246cf0adf34f6db8b6c8e29a16035029155b3c",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "NASA_SE_HANDBOOK_PRODUCT_BASELINE_DEFINITION"
+      ],
+      "changed_statement": "BOM, 도면, 회로도, PCB·패널 개정, 펌웨어 의존성 및 승인된 부품·공급원을 형상 기준선으로 관리하고 생산품의 설계 개정을 추적한다.",
+      "restored_statement": "BOM, drawing, schematic, PCB/panel revision, firmware dependency와 approved component/source 정보는 configuration baseline으로 관리하여 생산된 unit이 어떤 설계 revision으로 만들어졌는지 추적 가능해야 한다."
+    },
+    {
+      "fact_id": "chl_verification_plan_methods_roles_and_test_article_scope",
+      "topic_id": "control_hardware_lifecycle_panel_architecture_component_selection_production_verification",
+      "anchor_id": "chl_verification_plan",
+      "statement_sha256": "7548d27baa31e41b6e935a46528fee7a5c5157bf9c9a30cdd6485ba41198b697",
+      "topic_source_sha256": "1ac08be233de1d844d5a5dbb0c246cf0adf34f6db8b6c8e29a16035029155b3c",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "NASA_SE_HANDBOOK_VV_PLAN_OUTLINE"
+      ],
+      "changed_statement": "설계검증 계획은 각 하드웨어 요구사항에 대한 분석, 검사, 시험 또는 시연 방법과 시험대상 구성, 시험조건, 합격기준 및 증거 책임자를 정의한다.",
+      "restored_statement": "Design verification plan은 각 hardware requirement마다 analysis, inspection, test 또는 demonstration 등 적절한 verification method와 DUT configuration, test condition, acceptance criterion, evidence owner를 사전에 정의한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[24]",
+    "$.llm_profile.truth_schema[19]",
+    "$.anchors[24].statement",
+    "$.anchors[24].accepted_explanations[0]",
+    "$.anchors[24].claim",
+    "$.core_facts[21]",
+    "$.anchors[19].statement",
+    "$.anchors[19].accepted_explanations[0]",
+    "$.anchors[19].claim",
+    "$.core_facts[16]"
+  ]
+}
