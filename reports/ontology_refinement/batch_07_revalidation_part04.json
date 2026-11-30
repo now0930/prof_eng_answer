@@ -7,10 +7,10 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 15,
+    "SUPPORTED_WITH_SCOPE": 14,
     "DERIVED_WITH_SCOPE": 7,
     "PARTIALLY_SUPPORTED": 6,
-    "UNVERIFIED": 5
+    "UNVERIFIED": 6
   },
   "rows": [
     {
@@ -362,15 +362,30 @@
     {
       "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
       "anchor_id": "iiot_aas_open_model_optional",
-      "statement": "자산관리셸(AAS)과 같은 표준화된 디지털 표현은 자산 식별정보, 서브모델, 속성 및 관계를 이용하여 시스템 간 교환을 지원할 수 있다. 특정 표준의 사용만으로 의미의 완전성이나 상호운용성이 보장되지는 않는다.",
+      "statement": "Asset Administration Shell(AAS) 같은 표준화된 digital representation은 asset identification, submodel과 property/relationship 구조를 이용해 cross-system exchange를 지원할 수 있으나, 특정 표준 하나를 사용했다는 사실만으로 semantic completeness나 interoperability가 자동 보장되는 것은 아니다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "IDTA-01001 AAS Metamodel, asset information, administration, and identifiers",
       "source_urls": [
         "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2025/08/IDTA-01001-3-1-1_AAS-Specification_Part1_Metamodel.pdf"
       ],
-      "reason": "AAS의 자산 식별, 서브모델·속성·관계를 확인했다. 실제 상호운용성에는 사용자가 일치시킨 의미 식별자와 교환 프로필이 필요하다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+          "anchor_id": "iiot_aas_open_model_optional",
+          "statement": "자산관리셸(AAS)과 같은 표준화된 디지털 표현은 자산 식별정보, 서브모델, 속성 및 관계를 이용하여 시스템 간 교환을 지원할 수 있다. 특정 표준의 사용만으로 의미의 완전성이나 상호운용성이 보장되지는 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IDTA-01001 AAS Metamodel, asset information, administration, and identifiers",
+          "source_urls": [
+            "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2025/08/IDTA-01001-3-1-1_AAS-Specification_Part1_Metamodel.pdf"
+          ],
+          "reason": "AAS의 자산 식별, 서브모델·속성·관계를 확인했다. 실제 상호운용성에는 사용자가 일치시킨 의미 식별자와 교환 프로필이 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",

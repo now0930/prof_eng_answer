@@ -1,0 +1,54 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
+  "rows": [
+    {
+      "fact_id": "information_model_structures_asset_properties_and_relationships",
+      "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
+      "anchor_id": "iiot_information_model_asset_relationship",
+      "current_statement": "정보모델은 자산, 구성요소, 속성, 이벤트, 명령 및 관계를 구조화하고 식별자, 단위와 의미 정의를 연결하여 시스템 간 동일한 제조 객체를 일관되게 해석하도록 한다.",
+      "restored_statement": "Information Model은 Asset, component, property, event, command와 관계를 구조화하고 identifier·unit·semantic definition을 연결하여 서로 다른 시스템이 동일한 제조 객체를 일관되게 해석하도록 한다."
+    },
+    {
+      "fact_id": "asset_administration_shell_standardizes_asset_identification_and_submodel_structure_without_guaranteeing_completeness",
+      "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
+      "anchor_id": "iiot_aas_open_model_optional",
+      "current_statement": "자산관리셸(AAS)과 같은 표준화된 디지털 표현은 자산 식별정보, 서브모델, 속성 및 관계를 이용하여 시스템 간 교환을 지원할 수 있다. 특정 표준의 사용만으로 의미의 완전성이나 상호운용성이 보장되지는 않는다.",
+      "restored_statement": "Asset Administration Shell(AAS) 같은 표준화된 digital representation은 asset identification, submodel과 property/relationship 구조를 이용해 cross-system exchange를 지원할 수 있으나, 특정 표준 하나를 사용했다는 사실만으로 semantic completeness나 interoperability가 자동 보장되는 것은 아니다."
+    },
+    {
+      "fact_id": "digital_thread_links_traceable_information_across_product_lifecycle",
+      "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
+      "anchor_id": "iiot_digital_thread_definition",
+      "current_statement": "디지털 스레드(Digital Thread)는 요구사항, 설계, 구매, 설치, 시운전, 운전, 정비 및 변경에 걸쳐 동일 자산의 식별자, 모델, 구성, 문서 및 운영데이터를 추적 가능하게 연결하는 수명주기 데이터 연속성 개념이다.",
+      "restored_statement": "Digital Thread는 요구·설계·구매·설치·시운전·운전·정비·변경에 걸친 동일 Asset의 identifier, model, configuration, document와 operational data를 추적 가능하게 연결하는 lifecycle data continuity 개념이다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[10]",
+    "$.llm_profile.safe_conditions[10]",
+    "$.llm_profile.truth_schema[13]",
+    "$.llm_profile.safe_conditions[13]",
+    "$.llm_profile.truth_schema[14]",
+    "$.llm_profile.safe_conditions[14]",
+    "$.anchors[10].statement",
+    "$.anchors[10].claim",
+    "$.anchors[10].description",
+    "$.safe_expressions[10]",
+    "$.core_facts[10]",
+    "$.anchors[13].statement",
+    "$.anchors[13].claim",
+    "$.anchors[13].description",
+    "$.safe_expressions[13]",
+    "$.core_facts[13]",
+    "$.anchors[14].statement",
+    "$.anchors[14].claim",
+    "$.anchors[14].description",
+    "$.safe_expressions[14]",
+    "$.core_facts[14]"
+  ],
+  "score_effect": "none"
+}
