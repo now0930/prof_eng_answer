@@ -7,9 +7,8 @@
     "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
   },
   "counts": {
-    "SUPPORTED_WITH_SCOPE": 27,
-    "PARTIALLY_SUPPORTED": 1,
-    "DERIVED_WITH_SCOPE": 1
+    "SUPPORTED_WITH_SCOPE": 11,
+    "UNVERIFIED": 18
   },
   "rows": [
     {
@@ -28,15 +27,30 @@
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_authentication",
-      "statement": "NIST SP 800-82 Rev. 3은 사용자·장치·서비스의 식별수단과 자격증명 관리, 발급·폐기·갱신 등 자격증명 수명주기 및 접근 전 사람·프로세스·장치의 식별과 인가를 설명한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 identity management가 user·device·service용 식별수단과 credential을 관리하고, OT credential lifecycle의 issuance·revocation·update를 고려하며, 접근 전 person·process·device를 식별·인가하도록 설명한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Identity Management and Access Control, pp.96–98",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "장치·사용자·프로세스의 식별과 인가 및 자격증명의 수명주기를 구분한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_authentication",
+          "statement": "NIST SP 800-82 Rev. 3은 사용자·장치·서비스의 식별수단과 자격증명 관리, 발급·폐기·갱신 등 자격증명 수명주기 및 접근 전 사람·프로세스·장치의 식별과 인가를 설명한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Identity Management and Access Control, pp.96–98",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "장치·사용자·프로세스의 식별과 인가 및 자격증명의 수명주기를 구분한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
@@ -67,28 +81,58 @@
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_business_continuity",
-      "statement": "NIST SP 800-82 Rev. 3은 사이버 사고로 인한 중대한 운영중단에 대비하여 OT 조직이 업무연속성계획(BCP)과 재해복구계획(DRP)을 마련하고 재가동 전 인명과 환경의 안전을 우선하도록 설명한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 사이버 사고로 인한 중대한 운영중단에 대비해 OT 조직이 Business continuity(BCP)와 재해복구계획(DRP)을 마련하고, 복구목표에서 재가동 전 인명·환경 안전을 우선하도록 설명한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "§3.3.9 Recovery and Restoration",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "업무연속성 및 재해복구의 운영 계획과 재가동 전 인명·환경 안전 우선순위를 확인했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_business_continuity",
+          "statement": "NIST SP 800-82 Rev. 3은 사이버 사고로 인한 중대한 운영중단에 대비하여 OT 조직이 업무연속성계획(BCP)과 재해복구계획(DRP)을 마련하고 재가동 전 인명과 환경의 안전을 우선하도록 설명한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "§3.3.9 Recovery and Restoration",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "업무연속성 및 재해복구의 운영 계획과 재가동 전 인명·환경 안전 우선순위를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_containment_eradication",
-      "statement": "NIST SP 800-82 Rev. 3은 OT 사고대응에 탐지, 분석, 확산 억제, 제거, 복구 및 사후활동을 포함한다. 감염 시스템 격리 또는 네트워크 분리 등의 조치에 앞서 공정 성능·안전 영향과 대응 대안을 위험평가하도록 설명한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 OT 사고 대응에 탐지·분석·격리(containment)·제거(eradication)·복구·사후활동을 포함하고, 감염 시스템 격리나 네트워크 분리 같은 조치 전에 공정 성능·안전 영향과 대응 대안을 위험평가하도록 설명한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Respond Function, response planning and mitigation",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "사고 분석·억제·제거·복구와 사후 개선이 연결된다. 격리 판단에는 공정 성능·안전 영향이 포함된다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_containment_eradication",
+          "statement": "NIST SP 800-82 Rev. 3은 OT 사고대응에 탐지, 분석, 확산 억제, 제거, 복구 및 사후활동을 포함한다. 감염 시스템 격리 또는 네트워크 분리 등의 조치에 앞서 공정 성능·안전 영향과 대응 대안을 위험평가하도록 설명한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Respond Function, response planning and mitigation",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "사고 분석·억제·제거·복구와 사후 개선이 연결된다. 격리 판단에는 공정 성능·안전 영향이 포함된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
@@ -120,15 +164,30 @@
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_exercise_metrics",
-      "statement": "NIST SP 800-82 Rev. 3은 재해복구계획 시험에 도상훈련(tabletop exercise)을 이용하여 재해 시나리오를 모의할 수 있다고 설명한다. 현재·과거 탐지와 대응 활동의 교훈을 사고대응 개선에 반영한다. 해당 절은 MTTD나 확산 억제시간의 보편 산식 또는 모든 훈련에 필수인 지표를 규정하지 않는다.",
+      "statement": "NIST SP 800-82 Rev. 3은 재해복구계획 시험을 위해 tabletop exercise로 재해 시나리오를 모의할 수 있다고 설명하며, 사고대응 개선에는 현재·과거 탐지 및 대응 활동에서 얻은 교훈을 반영하도록 한다. 해당 절은 MTTD나 containment time의 보편적 산식 또는 모든 훈련에 필수인 지표를 규정하지 않는다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
       "source_locator": "Recovery planning and response improvements",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "복구계획 시험 및 대응 교훈 환류를 확인했다. 도상훈련의 정확한 문구는 확인하지 못했고 특정 공통 지표 산식도 확인되지 않았다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_exercise_metrics",
+          "statement": "NIST SP 800-82 Rev. 3은 재해복구계획 시험에 도상훈련(tabletop exercise)을 이용하여 재해 시나리오를 모의할 수 있다고 설명한다. 현재·과거 탐지와 대응 활동의 교훈을 사고대응 개선에 반영한다. 해당 절은 MTTD나 확산 억제시간의 보편 산식 또는 모든 훈련에 필수인 지표를 규정하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Recovery planning and response improvements",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "복구계획 시험 및 대응 교훈 환류를 확인했다. 도상훈련의 정확한 문구는 확인하지 못했고 특정 공통 지표 산식도 확인되지 않았다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
@@ -146,15 +205,30 @@
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_incident_response_plan",
-      "statement": "NIST SP 800-82 Rev. 3은 OT 사고대응계획에 역할과 책임, 대응 흐름, 사고 유형·심각도 분류, 주요 내부·외부 연락처, 정보공유 정책 및 내부·외부 의사소통을 포함하도록 설명한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 OT incident response plan에 역할과 책임, 대응 workflow, incident type·severity 분류, 핵심 내부·외부 연락처, 정보공유 정책, 내부·외부 communication을 포함하도록 설명한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Incident Response Planning, p.42",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "사고 분류와 대응 흐름, 역할·연락망 및 조직 안팎의 의사소통 범위를 확인했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_incident_response_plan",
+          "statement": "NIST SP 800-82 Rev. 3은 OT 사고대응계획에 역할과 책임, 대응 흐름, 사고 유형·심각도 분류, 주요 내부·외부 연락처, 정보공유 정책 및 내부·외부 의사소통을 포함하도록 설명한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Incident Response Planning, p.42",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "사고 분류와 대응 흐름, 역할·연락망 및 조직 안팎의 의사소통 범위를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
@@ -172,15 +246,30 @@
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_least_privilege",
-      "statement": "NIST SP 800-82 Rev. 3은 역할기반 접근제어(RBAC) 등의 논리적 접근제어가 직무분리 및 최소권한을 지원하여 OT 사용자 권한을 업무에 필요한 범위로 제한할 수 있다고 설명한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 RBAC 같은 논리적 접근통제가 separation of duties와 least privilege를 지원하며 OT 사용자 권한을 각자의 업무에 필요한 범위로 제한할 수 있다고 설명한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Logical Access Control and Appendix F AC-6",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "역할에 필요한 권한만 배정하는 원칙과 직무분리를 확인했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_least_privilege",
+          "statement": "NIST SP 800-82 Rev. 3은 역할기반 접근제어(RBAC) 등의 논리적 접근제어가 직무분리 및 최소권한을 지원하여 OT 사용자 권한을 업무에 필요한 범위로 제한할 수 있다고 설명한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Logical Access Control and Appendix F AC-6",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "역할에 필요한 권한만 배정하는 원칙과 직무분리를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
@@ -198,106 +287,226 @@
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_logging",
-      "statement": "NIST SP 800-82 Rev. 3은 OT 로그에 장치 식별자, 타임스탬프, 발생 위치, 이벤트 유형·발생원, 관련 사용자·시스템 계정 및 결과 등을 포함하도록 설명한다. 기록 항목은 장치 기능과 필요한 이벤트에 따라 선택한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 OT log entry에 장치 식별자와 timestamp, 발생 위치·event type·source, 관련 user/system account와 event outcome 등을 포함하도록 설명하며, 기록 항목은 장치 capability와 필요한 event에 맞게 선택한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Audit Logging, p.118",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "이벤트 시각, 장치·위치·발생원, 관련 계정 및 결과의 기록을 확인했다. 가용 로그 항목은 기기 기능에 좌우된다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_logging",
+          "statement": "NIST SP 800-82 Rev. 3은 OT 로그에 장치 식별자, 타임스탬프, 발생 위치, 이벤트 유형·발생원, 관련 사용자·시스템 계정 및 결과 등을 포함하도록 설명한다. 기록 항목은 장치 기능과 필요한 이벤트에 따라 선택한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Audit Logging, p.118",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "이벤트 시각, 장치·위치·발생원, 관련 계정 및 결과의 기록을 확인했다. 가용 로그 항목은 기기 기능에 좌우된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_patch_management",
-      "statement": "NIST SP 800-82 Rev. 3은 가능한 경우 운영환경에 OT 패치를 적용하기 전에 격리된 시험환경에서 시험하고 예정된 정비시간에 적용하며 대상 구성요소·시스템의 복구계획을 마련하도록 권고한다. OT 구역·계층의 가용성 차이도 패치 적용 가능성에 영향을 준다.",
+      "statement": "NIST SP 800-82 Rev. 3은 가능한 경우 OT patch를 sandbox/test 환경에서 production 전에 시험하고, 환경의 scheduled maintenance window에 적용을 계획하며 대상 OT component/system의 recovery plan을 마련하도록 권고한다. OT zone·tier별 availability 차이는 patch 적용 가능성에도 영향을 준다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Patch Management and Appendix F SI-2",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "운영 적용 전에 시험한 뒤 허용 정비창에서 적용하고 복구를 준비하는 접근을 확인했다. 가용성 요구는 적용 가능성과 일정을 제한한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_patch_management",
+          "statement": "NIST SP 800-82 Rev. 3은 가능한 경우 운영환경에 OT 패치를 적용하기 전에 격리된 시험환경에서 시험하고 예정된 정비시간에 적용하며 대상 구성요소·시스템의 복구계획을 마련하도록 권고한다. OT 구역·계층의 가용성 차이도 패치 적용 가능성에 영향을 준다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Patch Management and Appendix F SI-2",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "운영 적용 전에 시험한 뒤 허용 정비창에서 적용하고 복구를 준비하는 접근을 확인했다. 가용성 요구는 적용 가능성과 일정을 제한한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_removable_media",
-      "statement": "NIST SP 800-82 Rev. 3은 OT 이동식 매체 사용을 정책에 따라 제한하고 배포·취급 표시, 안전한 보관·운송, 데이터 소거·파기·폐기 절차를 마련하도록 한다. OT 연결 노드에서 비인가 매체 사용을 허용하지 않으며 악성코드 유입 및 정보손실 방지를 위한 절차적·기술적 통제를 적용할 수 있다.",
+      "statement": "NIST SP 800-82 Rev. 3은 OT 이동식 매체 사용을 정책에 따라 제한하고, 배포·취급 표시, 안전한 보관·운송, sanitization·파기·폐기를 포함한 취급 절차를 마련하도록 한다. OT에 연결된 노드에서는 비인가 이동식 매체 사용을 허용하지 않으며, 악성코드 유입이나 정보 손실 방지를 위해 절차적 또는 기술적 통제를 사용할 수 있다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Removable Media and Appendix F MP",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "이동식 매체의 접근·표시·수송·저장·소거와 비인가 매체 제한을 확인했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_removable_media",
+          "statement": "NIST SP 800-82 Rev. 3은 OT 이동식 매체 사용을 정책에 따라 제한하고 배포·취급 표시, 안전한 보관·운송, 데이터 소거·파기·폐기 절차를 마련하도록 한다. OT 연결 노드에서 비인가 매체 사용을 허용하지 않으며 악성코드 유입 및 정보손실 방지를 위한 절차적·기술적 통제를 적용할 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Removable Media and Appendix F MP",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "이동식 매체의 접근·표시·수송·저장·소거와 비인가 매체 제한을 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_risk_assessment",
-      "statement": "NIST SP 800-82 Rev. 3은 OT 위험평가에서 위협, 취약성, 피해 및 불리한 사건의 발생가능성을 식별·평가하고 물리적·디지털 영향과 공정·안전 영향을 함께 고려하도록 안내한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 OT 위험평가에서 위협과 취약성, 그로 인한 피해 및 불리한 사건의 발생가능성을 식별·평가하고, 물리적·디지털 영향과 공정·안전 영향을 함께 고려하도록 안내한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "OT Risk Management, Ch.4",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "위협·취약성과 발생 가능성·영향을 평가하며 OT에서는 물리 공정 및 안전의 영향을 따로 고려한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_risk_assessment",
+          "statement": "NIST SP 800-82 Rev. 3은 OT 위험평가에서 위협, 취약성, 피해 및 불리한 사건의 발생가능성을 식별·평가하고 물리적·디지털 영향과 공정·안전 영향을 함께 고려하도록 안내한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "OT Risk Management, Ch.4",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "위협·취약성과 발생 가능성·영향을 평가하며 OT에서는 물리 공정 및 안전의 영향을 따로 고려한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_sbom",
-      "statement": "NIST SP 800-82 Rev. 3은 소프트웨어 자재명세서(SBOM)가 소프트웨어 구성요소 및 상호 의존성을 식별하여 보고된 취약점이 특정 장치에 영향을 주는지 판단하는 데 도움이 될 수 있다고 설명한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 SBOM이 software component와 상호 dependency를 식별해 보고된 software vulnerability가 특정 device에 영향을 주는지 판단하는 데 도움을 줄 수 있다고 설명한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Asset Management and Supply Chain Risk Management",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "SBOM의 구성요소·의존성 데이터는 알려진 취약점이 자산에 적용되는지를 좁히는 자료가 된다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_sbom",
+          "statement": "NIST SP 800-82 Rev. 3은 소프트웨어 자재명세서(SBOM)가 소프트웨어 구성요소 및 상호 의존성을 식별하여 보고된 취약점이 특정 장치에 영향을 주는지 판단하는 데 도움이 될 수 있다고 설명한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Asset Management and Supply Chain Risk Management",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "SBOM의 구성요소·의존성 데이터는 알려진 취약점이 자산에 적용되는지를 좁히는 자료가 된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_secure_configuration_baseline",
-      "statement": "NIST SP 800-82 Rev. 3은 승인된 OT 장치의 구성 기준선을 문서화하고 변경 배포 전에 문서화, 시험 및 승인을 수행하도록 권고한다. 불필요한 기능·서비스·포트·프로토콜을 비활성화할 수 있으나 필수 운전기능에 미치는 영향을 먼저 시험한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 OT 장치의 승인된 기준 구성(baseline configuration)을 문서화하고, OT에 변경을 배포하기 전에 변경을 문서화·시험·승인하도록 권고한다. 불필요한 기능·서비스·port·protocol은 노출 저감을 위해 비활성화할 수 있지만, 필수 운전기능에 미치는 영향을 먼저 시험해야 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Configuration Management and Appendix F CM-2/CM-6/CM-7",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "구성 기준선의 변경을 문서화·시험·승인하고 최소 기능을 적용하되 필수 공정 기능에 미치는 영향을 고려한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_secure_configuration_baseline",
+          "statement": "NIST SP 800-82 Rev. 3은 승인된 OT 장치의 구성 기준선을 문서화하고 변경 배포 전에 문서화, 시험 및 승인을 수행하도록 권고한다. 불필요한 기능·서비스·포트·프로토콜을 비활성화할 수 있으나 필수 운전기능에 미치는 영향을 먼저 시험한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Configuration Management and Appendix F CM-2/CM-6/CM-7",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "구성 기준선의 변경을 문서화·시험·승인하고 최소 기능을 적용하되 필수 공정 기능에 미치는 영향을 고려한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_security_change_control",
-      "statement": "NIST SP 800-82 Rev. 3은 OT 구성관리를 조직의 변경관리(MOC) 관행과 일치시키도록 설명한다. 시스템 수명주기 동안 구성 초기화, 변경, 감시 및 감사를 수행하며 변경 배포 전 문서화·시험·승인 절차를 적용한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 OT 구성관리 절차가 조직의 MOC(Management of Change) 관행과 정렬되어야 한다고 설명한다. 시스템 수명주기 동안 구성을 초기화·변경·모니터링·감사하고, OT에 변경을 배포하기 전 문서화·시험·승인하는 절차를 적용한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Configuration Management and Appendix F CM",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "OT 변경을 기존 MOC와 정렬하며 구성의 설정·변경·감시 및 감사와 배포 전 검증을 연결한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_security_change_control",
+          "statement": "NIST SP 800-82 Rev. 3은 OT 구성관리를 조직의 변경관리(MOC) 관행과 일치시키도록 설명한다. 시스템 수명주기 동안 구성 초기화, 변경, 감시 및 감사를 수행하며 변경 배포 전 문서화·시험·승인 절차를 적용한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Configuration Management and Appendix F CM",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "OT 변경을 기존 MOC와 정렬하며 구성의 설정·변경·감시 및 감사와 배포 전 검증을 연결한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_software_firmware_integrity",
-      "statement": "OT 소프트웨어와 펌웨어는 신뢰할 수 있는 배포경로 및 버전을 확인하고 신뢰된 공급자의 서명, 인증서 또는 검증 기준 해시를 적용 가능한 방식으로 대조한다. 격리시험은 호환성과 기능 확인에 활용할 수 있다. 진위와 무결성은 배포 출처와 검증값의 신뢰성을 통해 별도로 확인한다.",
+      "statement": "OT 소프트웨어·펌웨어는 신뢰할 수 있는 배포 경로와 버전을 확인하고, 신뢰된 공급자가 제공한 서명·인증서 또는 검증 기준 해시를 적용 가능한 방식으로 대조한다. 격리 시험은 호환성과 기능을 확인하는 데 사용할 수 있다. 진위와 무결성은 배포 출처 및 검증값의 신뢰성으로 별도 확인한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "DERIVED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Supply Chain Risk Management, p.96 and Configuration Management",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "신뢰된 조달 경로와 인증서·서명·검증값의 진위 확인을 사전 구성시험과 결합하는 적용이다. 기능시험 합격은 배포본 진위의 증거가 아니다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_software_firmware_integrity",
+          "statement": "OT 소프트웨어와 펌웨어는 신뢰할 수 있는 배포경로 및 버전을 확인하고 신뢰된 공급자의 서명, 인증서 또는 검증 기준 해시를 적용 가능한 방식으로 대조한다. 격리시험은 호환성과 기능 확인에 활용할 수 있다. 진위와 무결성은 배포 출처와 검증값의 신뢰성을 통해 별도로 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Supply Chain Risk Management, p.96 and Configuration Management",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "신뢰된 조달 경로와 인증서·서명·검증값의 진위 확인을 사전 구성시험과 결합하는 적용이다. 기능시험 합격은 배포본 진위의 증거가 아니다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
@@ -315,41 +524,86 @@
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_supply_chain_risk",
-      "statement": "NIST SP 800-82 Rev. 3은 위조품, 무단 생산, 악의적 내부자, 변조, 도난, 악성 소프트웨어·하드웨어 삽입 및 부실 제조·개발 관행 등을 OT 공급망 위험의 예로 제시한다. 위험 식별·평가·관리뿐 아니라 공급자·제3자 계약, 평가 및 대응·복구계획도 다룬다.",
+      "statement": "NIST SP 800-82 Rev. 3은 OT 공급망 위험의 예로 counterfeit, 무단 생산, 악의적 내부자, tampering, theft, 악성 software·hardware 삽입과 부실한 제조·개발 관행을 들며, 이를 식별·평가·관리하고 공급자·제3자 계약, 평가, response·recovery planning도 다루도록 한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Supply Chain Risk Management",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "위조·무단 제작·변조·악성 구성품 및 부실 개발의 위험과 공급자 평가·계약 및 대응계획을 다룬다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_supply_chain_risk",
+          "statement": "NIST SP 800-82 Rev. 3은 위조품, 무단 생산, 악의적 내부자, 변조, 도난, 악성 소프트웨어·하드웨어 삽입 및 부실 제조·개발 관행 등을 OT 공급망 위험의 예로 제시한다. 위험 식별·평가·관리뿐 아니라 공급자·제3자 계약, 평가 및 대응·복구계획도 다룬다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Supply Chain Risk Management",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "위조·무단 제작·변조·악성 구성품 및 부실 개발의 위험과 공급자 평가·계약 및 대응계획을 다룬다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_system_under_consideration",
-      "statement": "NIST SP 800-82 Rev. 3의 OT 위험관리 업무는 이해관계자의 자산 식별·우선순위 선정, 인가 경계 결정, 처리·저장·전송 정보의 유형 파악 및 시스템·네트워크 데이터 흐름과 상호연결의 문서화를 포함한다.",
+      "statement": "NIST SP 800-82 Rev. 3의 OT risk management tasks는 stakeholder asset 식별·우선화, authorization boundary 결정, 처리·저장·전송 정보유형 파악과 시스템·네트워크 data flow 및 interconnection 문서화를 포함한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "OT Risk Management and Asset Management",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "자산 우선순위, 인가 경계와 정보 유형, 데이터 흐름 및 상호연결을 위험관리 문서에 연결한다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_system_under_consideration",
+          "statement": "NIST SP 800-82 Rev. 3의 OT 위험관리 업무는 이해관계자의 자산 식별·우선순위 선정, 인가 경계 결정, 처리·저장·전송 정보의 유형 파악 및 시스템·네트워크 데이터 흐름과 상호연결의 문서화를 포함한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "OT Risk Management and Asset Management",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "자산 우선순위, 인가 경계와 정보 유형, 데이터 흐름 및 상호연결을 위험관리 문서에 연결한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_time_synchronization_forensics",
-      "statement": "NIST SP 800-82 Rev. 3은 OT 장치 간 사건 상관분석을 위해 공통 주 시간원에 내부 시계를 동기화하고 로그 타임스탬프 형식을 일관되게 유지하도록 권고한다. 형식 요소의 예로 시간대 및 일광절약시간 표기를 제시한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 OT 장치 간 event correlation을 위해 공통 primary time source로 내부 clock을 동기화하고 log의 timestamp 형식을 일관되게 유지하도록 권고하며, 예시 형식 요소로 timezone과 daylight-saving 표기를 든다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Audit Logging, p.118 and Time Synchronization, p.126",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "기기의 공통 시각과 시간대·일광절약시간 등 일관된 형식이 사건 상관분석에 필요하다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_time_synchronization_forensics",
+          "statement": "NIST SP 800-82 Rev. 3은 OT 장치 간 사건 상관분석을 위해 공통 주 시간원에 내부 시계를 동기화하고 로그 타임스탬프 형식을 일관되게 유지하도록 권고한다. 형식 요소의 예로 시간대 및 일광절약시간 표기를 제시한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Audit Logging, p.118 and Time Synchronization, p.126",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "기기의 공통 시각과 시간대·일광절약시간 등 일관된 형식이 사건 상관분석에 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
@@ -367,15 +621,30 @@
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
       "anchor_id": "sw09_unidirectional_gateway",
-      "statement": "NIST SP 800-82 Rev. 3은 단방향 게이트웨이 또는 데이터 다이오드를 하드웨어상 한 방향으로만 전송할 수 있고 반대 방향 통신을 지원하지 않는 장치로 설명한다. 예로 OT에서 기업망으로의 데이터 전송을 허용하고 반대 방향 유입을 차단하는 구성을 제시한다.",
+      "statement": "NIST SP 800-82 Rev. 3은 unidirectional gateway/data diode를 하드웨어상 단일방향 전송만 허용해 반대 방향 통신을 지원하지 않는 장치로 설명하며, OT에서 enterprise 방향의 데이터 송신은 허용하고 enterprise에서 OT로의 유입 경로를 차단하는 예를 제시한다.",
       "prior_support": "UNVERIFIED",
-      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_support": "UNVERIFIED",
       "source_locator": "Network Segmentation and Isolation, p.73",
       "source_urls": [
         "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
       ],
-      "reason": "단방향 장치가 허용하는 방향의 데이터 전송과 반대 방향 통신의 부재를 확인했다.",
-      "approval": "NOT_APPROVED"
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+          "anchor_id": "sw09_unidirectional_gateway",
+          "statement": "NIST SP 800-82 Rev. 3은 단방향 게이트웨이 또는 데이터 다이오드를 하드웨어상 한 방향으로만 전송할 수 있고 반대 방향 통신을 지원하지 않는 장치로 설명한다. 예로 OT에서 기업망으로의 데이터 전송을 허용하고 반대 방향 유입을 차단하는 구성을 제시한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Network Segmentation and Isolation, p.73",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+          ],
+          "reason": "단방향 장치가 허용하는 방향의 데이터 전송과 반대 방향 통신의 부재를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
     },
     {
       "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
