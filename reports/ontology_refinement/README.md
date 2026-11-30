@@ -1,5 +1,7 @@
 # Ontology refinement: audit and review candidates
 
+Latest continuation (2026-12-01): [source corrections, protected-source restoration and actual validation](stage3_continuation_checkpoint_20261201.md). Twenty-three reviewed source replacements remain applied; Topic release validation and 391 Registry tests pass. Direct-source review and final full regression are still in progress.
+
 Latest status (2026-11-30): [Stage 3 execution and remaining exit gates](stage3_execution_20261130.md). All 216 split/technical candidates and five duplicates have review recommendations; 23 HOLDs remain, with no canonical application or Stage 3 exit approval. The historical sections below describe their own checkpoints.
 
 Baseline: `a4dccee12f185254bb9286c73a1f88c38d69daa2` (main). This branch is non-scoring review work; no approval or canonical application is asserted.

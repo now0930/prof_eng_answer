@@ -1,5 +1,7 @@
 # Engineering ontology refinement — staged plan and pilot review
 
+2026-12-01 continuation: [current source/application/validation evidence](../reports/ontology_refinement/stage3_continuation_checkpoint_20261201.md). Stage 3 is in progress, with 23 reviewed source replacements applied, protected-source/approval consistency restored and Topic release validation plus 391 Registry tests passing. Historical status entries below describe earlier checkpoints.
+
 Latest position (2026-11-30): Stage 3 individual adjudication is complete for 216 split/technical candidates plus five duplicate candidates; 23 HOLD recommendations and managed approval/application/validation prevent formal exit. See [current execution evidence](../reports/ontology_refinement/stage3_execution_20261130.md) and [identity reconciliation](../reports/ontology_refinement/stage3_adjudication_progress.json). Earlier status statements below are historical.
 
 Baseline: main@a4dccee12f185254bb9286c73a1f88c38d69daa2
