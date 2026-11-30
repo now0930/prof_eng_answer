@@ -36,7 +36,7 @@
     {
       "id": "mcdc_structural_vs_requirements_coverage",
       "anchor_id": "mcdc_structural_vs_requirements_coverage",
-      "statement": "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 평가하고 요구사항 커버리지는 각 요구사항이 시험과 결과로 검증되었는지 확인한다. 두 증거는 상호보완적이며 서로 대체하지 않는다.",
+      "statement": "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 측정하고 요구사항 커버리지는 각 요구가 시험과 결과로 검증되었는지를 확인하므로 두 증거는 상호보완적이며 서로 대체하지 않는다.",
       "importance": "core",
       "keywords": [
         "structural coverage",
@@ -51,7 +51,7 @@
         "test evidence"
       ],
       "accepted_explanations": [
-        "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 평가하고 요구사항 커버리지는 각 요구사항이 시험과 결과로 검증되었는지 확인한다. 두 증거는 상호보완적이며 서로 대체하지 않는다.",
+        "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 측정하고 요구사항 커버리지는 각 요구가 시험과 결과로 검증되었는지를 확인하므로 두 증거는 상호보완적이며 서로 대체하지 않는다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -59,8 +59,8 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 평가하고 요구사항 커버리지는 각 요구사항이 시험과 결과로 검증되었는지 확인한다. 두 증거는 상호보완적이며 서로 대체하지 않는다.",
-      "description": "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 평가하고 요구사항 커버리지는 각 요구사항이 시험과 결과로 검증되었는지 확인한다. 두 증거는 상호보완적이며 서로 대체하지 않는다."
+      "claim": "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 측정하고 요구사항 커버리지는 각 요구가 시험과 결과로 검증되었는지를 확인하므로 두 증거는 상호보완적이며 서로 대체하지 않는다.",
+      "description": "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 측정하고 요구사항 커버리지는 각 요구가 시험과 결과로 검증되었는지를 확인하므로 두 증거는 상호보완적이며 서로 대체하지 않는다."
     },
     {
       "id": "mcdc_statement_coverage",
@@ -210,7 +210,7 @@
     {
       "id": "mcdc_unique_cause",
       "anchor_id": "mcdc_unique_cause",
-      "statement": "Unique-cause MC/DC는 대상 조건만 변경하고 나머지 조건을 모두 고정한 두 시험 사례로 독립 영향을 입증하는 방식이다.",
+      "statement": "Unique-cause MC/DC는 대상 조건만 변경하고 다른 모든 조건을 고정한 두 Test Case로 독립 영향을 입증하는 방식이다.",
       "importance": "core",
       "keywords": [
         "unique-cause MC/DC",
@@ -225,7 +225,7 @@
         "test case"
       ],
       "accepted_explanations": [
-        "Unique-cause MC/DC는 대상 조건만 변경하고 나머지 조건을 모두 고정한 두 시험 사례로 독립 영향을 입증하는 방식이다.",
+        "Unique-cause MC/DC는 대상 조건만 변경하고 다른 모든 조건을 고정한 두 Test Case로 독립 영향을 입증하는 방식이다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -233,13 +233,13 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "Unique-cause MC/DC는 대상 조건만 변경하고 나머지 조건을 모두 고정한 두 시험 사례로 독립 영향을 입증하는 방식이다.",
-      "description": "Unique-cause MC/DC는 대상 조건만 변경하고 나머지 조건을 모두 고정한 두 시험 사례로 독립 영향을 입증하는 방식이다."
+      "claim": "Unique-cause MC/DC는 대상 조건만 변경하고 다른 모든 조건을 고정한 두 Test Case로 독립 영향을 입증하는 방식이다.",
+      "description": "Unique-cause MC/DC는 대상 조건만 변경하고 다른 모든 조건을 고정한 두 Test Case로 독립 영향을 입증하는 방식이다."
     },
     {
       "id": "mcdc_masking",
       "anchor_id": "mcdc_masking",
-      "statement": "Masking MC/DC는 다른 조건의 값도 달라질 수 있으나 불리언 마스킹으로 해당 조건들이 결정 결과에 영향을 줄 수 없음을 보이고 대상 조건의 독립 영향을 입증하는 방식이다.",
+      "statement": "Masking MC/DC는 다른 조건도 값이 달라질 수 있으나 Boolean 마스킹으로 그 조건들이 Decision 결과에 영향을 줄 수 없음을 보인 상태에서 대상 조건의 독립 영향을 입증한다.",
       "importance": "core",
       "keywords": [
         "masking MC/DC",
@@ -254,7 +254,7 @@
         "test pair"
       ],
       "accepted_explanations": [
-        "Masking MC/DC는 다른 조건의 값도 달라질 수 있으나 불리언 마스킹으로 해당 조건들이 결정 결과에 영향을 줄 수 없음을 보이고 대상 조건의 독립 영향을 입증하는 방식이다.",
+        "Masking MC/DC는 다른 조건도 값이 달라질 수 있으나 Boolean 마스킹으로 그 조건들이 Decision 결과에 영향을 줄 수 없음을 보인 상태에서 대상 조건의 독립 영향을 입증한다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -262,8 +262,8 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "Masking MC/DC는 다른 조건의 값도 달라질 수 있으나 불리언 마스킹으로 해당 조건들이 결정 결과에 영향을 줄 수 없음을 보이고 대상 조건의 독립 영향을 입증하는 방식이다.",
-      "description": "Masking MC/DC는 다른 조건의 값도 달라질 수 있으나 불리언 마스킹으로 해당 조건들이 결정 결과에 영향을 줄 수 없음을 보이고 대상 조건의 독립 영향을 입증하는 방식이다."
+      "claim": "Masking MC/DC는 다른 조건도 값이 달라질 수 있으나 Boolean 마스킹으로 그 조건들이 Decision 결과에 영향을 줄 수 없음을 보인 상태에서 대상 조건의 독립 영향을 입증한다.",
+      "description": "Masking MC/DC는 다른 조건도 값이 달라질 수 있으나 Boolean 마스킹으로 그 조건들이 Decision 결과에 영향을 줄 수 없음을 보인 상태에서 대상 조건의 독립 영향을 입증한다."
     },
     {
       "id": "mcdc_multiple_condition_coverage",
@@ -384,7 +384,7 @@
     {
       "id": "mcdc_masked_inactive_condition",
       "anchor_id": "mcdc_masked_inactive_condition",
-      "statement": "OR 식의 이미 참인 조건이나 AND 식의 이미 거짓인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 시험쌍을 선정할 때 각 조건이 결과에 영향을 미칠 수 있는 상태인지 확인한다.",
+      "statement": "OR 식에서 이미 True인 조건이나 AND 식에서 이미 False인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 Pair 선정 시 각 조건의 활성 상태를 확인해야 한다.",
       "importance": "core",
       "keywords": [
         "masked condition",
@@ -399,7 +399,7 @@
         "Boolean logic"
       ],
       "accepted_explanations": [
-        "OR 식의 이미 참인 조건이나 AND 식의 이미 거짓인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 시험쌍을 선정할 때 각 조건이 결과에 영향을 미칠 수 있는 상태인지 확인한다.",
+        "OR 식에서 이미 True인 조건이나 AND 식에서 이미 False인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 Pair 선정 시 각 조건의 활성 상태를 확인해야 한다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -407,13 +407,13 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "OR 식의 이미 참인 조건이나 AND 식의 이미 거짓인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 시험쌍을 선정할 때 각 조건이 결과에 영향을 미칠 수 있는 상태인지 확인한다.",
-      "description": "OR 식의 이미 참인 조건이나 AND 식의 이미 거짓인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 시험쌍을 선정할 때 각 조건이 결과에 영향을 미칠 수 있는 상태인지 확인한다."
+      "claim": "OR 식에서 이미 True인 조건이나 AND 식에서 이미 False인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 Pair 선정 시 각 조건의 활성 상태를 확인해야 한다.",
+      "description": "OR 식에서 이미 True인 조건이나 AND 식에서 이미 False인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 Pair 선정 시 각 조건의 활성 상태를 확인해야 한다."
     },
     {
       "id": "mcdc_requirements_based_testing_first",
       "anchor_id": "mcdc_requirements_based_testing_first",
-      "statement": "MC/DC는 요구사항 기반 시험을 수행한 후 구현 구조에 남은 미실행 부분을 식별하는 보완 증거이다. 코드 구조만을 기준으로 한 시험이 요구사항 기반 시험을 대체하지 않는다.",
+      "statement": "MC/DC는 요구사항 기반 시험을 먼저 수행한 뒤 구현 구조에 남은 미실행 경로를 찾는 보완 증거이며 코드 구조만 보고 시험을 만드는 것으로 요구사항 시험을 대체하지 않는다.",
       "importance": "core",
       "keywords": [
         "requirements based testing",
@@ -428,7 +428,7 @@
         "supplementary evidence"
       ],
       "accepted_explanations": [
-        "MC/DC는 요구사항 기반 시험을 수행한 후 구현 구조에 남은 미실행 부분을 식별하는 보완 증거이다. 코드 구조만을 기준으로 한 시험이 요구사항 기반 시험을 대체하지 않는다.",
+        "MC/DC는 요구사항 기반 시험을 먼저 수행한 뒤 구현 구조에 남은 미실행 경로를 찾는 보완 증거이며 코드 구조만 보고 시험을 만드는 것으로 요구사항 시험을 대체하지 않는다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -436,8 +436,8 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "MC/DC는 요구사항 기반 시험을 수행한 후 구현 구조에 남은 미실행 부분을 식별하는 보완 증거이다. 코드 구조만을 기준으로 한 시험이 요구사항 기반 시험을 대체하지 않는다.",
-      "description": "MC/DC는 요구사항 기반 시험을 수행한 후 구현 구조에 남은 미실행 부분을 식별하는 보완 증거이다. 코드 구조만을 기준으로 한 시험이 요구사항 기반 시험을 대체하지 않는다."
+      "claim": "MC/DC는 요구사항 기반 시험을 먼저 수행한 뒤 구현 구조에 남은 미실행 경로를 찾는 보완 증거이며 코드 구조만 보고 시험을 만드는 것으로 요구사항 시험을 대체하지 않는다.",
+      "description": "MC/DC는 요구사항 기반 시험을 먼저 수행한 뒤 구현 구조에 남은 미실행 경로를 찾는 보완 증거이며 코드 구조만 보고 시험을 만드는 것으로 요구사항 시험을 대체하지 않는다."
     },
     {
       "id": "mcdc_coverage_analysis_workflow",
@@ -645,7 +645,7 @@
     {
       "id": "mcdc_instrumentation_effect",
       "anchor_id": "mcdc_instrumentation_effect",
-      "statement": "커버리지 계측은 실행시간, 메모리, 태스크 스케줄링 및 최적화에 영향을 줄 수 있다. 대상 실행환경의 대표성, 계측 영향(probe effect) 및 결과 재현성을 평가한다.",
+      "statement": "Coverage Instrumentation은 실행시간, 메모리, Task Scheduling과 최적화에 영향을 줄 수 있으므로 Target 환경 대표성, Probe Effect와 결과 재현성을 평가해야 한다.",
       "importance": "core",
       "keywords": [
         "coverage instrumentation",
@@ -660,7 +660,7 @@
         "target environment"
       ],
       "accepted_explanations": [
-        "커버리지 계측은 실행시간, 메모리, 태스크 스케줄링 및 최적화에 영향을 줄 수 있다. 대상 실행환경의 대표성, 계측 영향(probe effect) 및 결과 재현성을 평가한다.",
+        "Coverage Instrumentation은 실행시간, 메모리, Task Scheduling과 최적화에 영향을 줄 수 있으므로 Target 환경 대표성, Probe Effect와 결과 재현성을 평가해야 한다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -668,8 +668,8 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "커버리지 계측은 실행시간, 메모리, 태스크 스케줄링 및 최적화에 영향을 줄 수 있다. 대상 실행환경의 대표성, 계측 영향(probe effect) 및 결과 재현성을 평가한다.",
-      "description": "커버리지 계측은 실행시간, 메모리, 태스크 스케줄링 및 최적화에 영향을 줄 수 있다. 대상 실행환경의 대표성, 계측 영향(probe effect) 및 결과 재현성을 평가한다."
+      "claim": "Coverage Instrumentation은 실행시간, 메모리, Task Scheduling과 최적화에 영향을 줄 수 있으므로 Target 환경 대표성, Probe Effect와 결과 재현성을 평가해야 한다.",
+      "description": "Coverage Instrumentation은 실행시간, 메모리, Task Scheduling과 최적화에 영향을 줄 수 있으므로 Target 환경 대표성, Probe Effect와 결과 재현성을 평가해야 한다."
     },
     {
       "id": "mcdc_coverage_tool_qualification",
@@ -703,7 +703,7 @@
     {
       "id": "mcdc_static_analysis_relation",
       "anchor_id": "mcdc_static_analysis_relation",
-      "statement": "정적분석은 프로그램을 실행하지 않고 제어 흐름, 데이터 흐름, 복잡도, 코딩규칙 및 잠재적 도달불가 코드를 분석한다. MC/DC의 실행 증거를 직접 대체하지 않는다.",
+      "statement": "정적분석은 프로그램을 실행하지 않고 Control Flow, Data Flow, 복잡도, Coding Rule과 잠재적 도달불가 코드를 찾으며 MC/DC 실행 증거를 직접 대체하지 않는다.",
       "importance": "core",
       "keywords": [
         "static analysis",
@@ -718,7 +718,7 @@
         "unreachable code"
       ],
       "accepted_explanations": [
-        "정적분석은 프로그램을 실행하지 않고 제어 흐름, 데이터 흐름, 복잡도, 코딩규칙 및 잠재적 도달불가 코드를 분석한다. MC/DC의 실행 증거를 직접 대체하지 않는다.",
+        "정적분석은 프로그램을 실행하지 않고 Control Flow, Data Flow, 복잡도, Coding Rule과 잠재적 도달불가 코드를 찾으며 MC/DC 실행 증거를 직접 대체하지 않는다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -726,13 +726,13 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "정적분석은 프로그램을 실행하지 않고 제어 흐름, 데이터 흐름, 복잡도, 코딩규칙 및 잠재적 도달불가 코드를 분석한다. MC/DC의 실행 증거를 직접 대체하지 않는다.",
-      "description": "정적분석은 프로그램을 실행하지 않고 제어 흐름, 데이터 흐름, 복잡도, 코딩규칙 및 잠재적 도달불가 코드를 분석한다. MC/DC의 실행 증거를 직접 대체하지 않는다."
+      "claim": "정적분석은 프로그램을 실행하지 않고 Control Flow, Data Flow, 복잡도, Coding Rule과 잠재적 도달불가 코드를 찾으며 MC/DC 실행 증거를 직접 대체하지 않는다.",
+      "description": "정적분석은 프로그램을 실행하지 않고 Control Flow, Data Flow, 복잡도, Coding Rule과 잠재적 도달불가 코드를 찾으며 MC/DC 실행 증거를 직접 대체하지 않는다."
     },
     {
       "id": "mcdc_dynamic_analysis_relation",
       "anchor_id": "mcdc_dynamic_analysis_relation",
-      "statement": "동적분석은 실행 중 경로, 타이밍, 자원 및 반응을 관찰하고 커버리지 계측으로 MC/DC 증거를 수집할 수 있다. 예상결과 판정기준(test oracle) 및 요구사항 추적성이 별도로 필요하다.",
+      "statement": "동적분석은 실제 실행 중 경로, Timing, Resource와 반응을 관찰하고 Coverage Instrumentation을 통해 MC/DC 증거를 수집할 수 있으나 시험 Oracle과 요구사항 추적이 별도로 필요하다.",
       "importance": "core",
       "keywords": [
         "dynamic analysis",
@@ -747,7 +747,7 @@
         "test oracle"
       ],
       "accepted_explanations": [
-        "동적분석은 실행 중 경로, 타이밍, 자원 및 반응을 관찰하고 커버리지 계측으로 MC/DC 증거를 수집할 수 있다. 예상결과 판정기준(test oracle) 및 요구사항 추적성이 별도로 필요하다.",
+        "동적분석은 실제 실행 중 경로, Timing, Resource와 반응을 관찰하고 Coverage Instrumentation을 통해 MC/DC 증거를 수집할 수 있으나 시험 Oracle과 요구사항 추적이 별도로 필요하다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -755,13 +755,13 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "동적분석은 실행 중 경로, 타이밍, 자원 및 반응을 관찰하고 커버리지 계측으로 MC/DC 증거를 수집할 수 있다. 예상결과 판정기준(test oracle) 및 요구사항 추적성이 별도로 필요하다.",
-      "description": "동적분석은 실행 중 경로, 타이밍, 자원 및 반응을 관찰하고 커버리지 계측으로 MC/DC 증거를 수집할 수 있다. 예상결과 판정기준(test oracle) 및 요구사항 추적성이 별도로 필요하다."
+      "claim": "동적분석은 실제 실행 중 경로, Timing, Resource와 반응을 관찰하고 Coverage Instrumentation을 통해 MC/DC 증거를 수집할 수 있으나 시험 Oracle과 요구사항 추적이 별도로 필요하다.",
+      "description": "동적분석은 실제 실행 중 경로, Timing, Resource와 반응을 관찰하고 Coverage Instrumentation을 통해 MC/DC 증거를 수집할 수 있으나 시험 Oracle과 요구사항 추적이 별도로 필요하다."
     },
     {
       "id": "mcdc_control_data_flow_complement",
       "anchor_id": "mcdc_control_data_flow_complement",
-      "statement": "MC/DC는 불리언 결정의 구조에 집중하는 평가이다. 초기화 누락, 데이터 결합, 경계값, 오버플로, 타이밍 및 경쟁조건은 정적분석, 데이터 흐름 분석 및 동적시험으로 보완한다.",
+      "statement": "MC/DC는 Boolean Decision의 구조를 집중 평가하므로 초기화 누락, Data Coupling, 경계값, Overflow, Timing과 Race Condition은 정적분석·Data Flow·동적시험으로 별도 보완해야 한다.",
       "importance": "core",
       "keywords": [
         "data flow analysis",
@@ -776,7 +776,7 @@
         "race condition"
       ],
       "accepted_explanations": [
-        "MC/DC는 불리언 결정의 구조에 집중하는 평가이다. 초기화 누락, 데이터 결합, 경계값, 오버플로, 타이밍 및 경쟁조건은 정적분석, 데이터 흐름 분석 및 동적시험으로 보완한다.",
+        "MC/DC는 Boolean Decision의 구조를 집중 평가하므로 초기화 누락, Data Coupling, 경계값, Overflow, Timing과 Race Condition은 정적분석·Data Flow·동적시험으로 별도 보완해야 한다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -784,13 +784,13 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "MC/DC는 불리언 결정의 구조에 집중하는 평가이다. 초기화 누락, 데이터 결합, 경계값, 오버플로, 타이밍 및 경쟁조건은 정적분석, 데이터 흐름 분석 및 동적시험으로 보완한다.",
-      "description": "MC/DC는 불리언 결정의 구조에 집중하는 평가이다. 초기화 누락, 데이터 결합, 경계값, 오버플로, 타이밍 및 경쟁조건은 정적분석, 데이터 흐름 분석 및 동적시험으로 보완한다."
+      "claim": "MC/DC는 Boolean Decision의 구조를 집중 평가하므로 초기화 누락, Data Coupling, 경계값, Overflow, Timing과 Race Condition은 정적분석·Data Flow·동적시험으로 별도 보완해야 한다.",
+      "description": "MC/DC는 Boolean Decision의 구조를 집중 평가하므로 초기화 누락, Data Coupling, 경계값, Overflow, Timing과 Race Condition은 정적분석·Data Flow·동적시험으로 별도 보완해야 한다."
     },
     {
       "id": "mcdc_target_environment",
       "anchor_id": "mcdc_target_environment",
-      "statement": "커버리지 시험은 가능한 한 대상 프로세서, 컴파일러, 실행환경 및 실제 스케줄링을 대표해야 한다. 호스트 시험만 수행하는 경우 하드웨어, 컴파일러 및 타이밍 차이를 별도로 보완한다.",
+      "statement": "Coverage 시험은 가능한 한 Target Processor, Compiler, Runtime과 실제 Scheduling을 대표해야 하며 Host 시험만 사용하면 Hardware·Compiler·Timing 차이를 별도 보완해야 한다.",
       "importance": "core",
       "keywords": [
         "target environment",
@@ -805,7 +805,7 @@
         "host test"
       ],
       "accepted_explanations": [
-        "커버리지 시험은 가능한 한 대상 프로세서, 컴파일러, 실행환경 및 실제 스케줄링을 대표해야 한다. 호스트 시험만 수행하는 경우 하드웨어, 컴파일러 및 타이밍 차이를 별도로 보완한다.",
+        "Coverage 시험은 가능한 한 Target Processor, Compiler, Runtime과 실제 Scheduling을 대표해야 하며 Host 시험만 사용하면 Hardware·Compiler·Timing 차이를 별도 보완해야 한다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -813,13 +813,13 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "커버리지 시험은 가능한 한 대상 프로세서, 컴파일러, 실행환경 및 실제 스케줄링을 대표해야 한다. 호스트 시험만 수행하는 경우 하드웨어, 컴파일러 및 타이밍 차이를 별도로 보완한다.",
-      "description": "커버리지 시험은 가능한 한 대상 프로세서, 컴파일러, 실행환경 및 실제 스케줄링을 대표해야 한다. 호스트 시험만 수행하는 경우 하드웨어, 컴파일러 및 타이밍 차이를 별도로 보완한다."
+      "claim": "Coverage 시험은 가능한 한 Target Processor, Compiler, Runtime과 실제 Scheduling을 대표해야 하며 Host 시험만 사용하면 Hardware·Compiler·Timing 차이를 별도 보완해야 한다.",
+      "description": "Coverage 시험은 가능한 한 Target Processor, Compiler, Runtime과 실제 Scheduling을 대표해야 하며 Host 시험만 사용하면 Hardware·Compiler·Timing 차이를 별도 보완해야 한다."
     },
     {
       "id": "mcdc_regression_change",
       "anchor_id": "mcdc_regression_change",
-      "statement": "불리언 식, 컴파일러, 생성도구, 라이브러리 또는 구성이 변경되면 영향을 받는 요구사항과 결정의 시험쌍 및 커버리지 보고서를 갱신하고 회귀시험을 수행한다.",
+      "statement": "Boolean 식, Compiler, 생성도구, Library 또는 Configuration이 변경되면 영향받는 요구사항과 Decision의 Test Pair 및 Coverage Report를 갱신하고 회귀시험해야 한다.",
       "importance": "core",
       "keywords": [
         "change impact",
@@ -834,7 +834,7 @@
         "configuration"
       ],
       "accepted_explanations": [
-        "불리언 식, 컴파일러, 생성도구, 라이브러리 또는 구성이 변경되면 영향을 받는 요구사항과 결정의 시험쌍 및 커버리지 보고서를 갱신하고 회귀시험을 수행한다.",
+        "Boolean 식, Compiler, 생성도구, Library 또는 Configuration이 변경되면 영향받는 요구사항과 Decision의 Test Pair 및 Coverage Report를 갱신하고 회귀시험해야 한다.",
         "정의, Test Pair, 적용조건, Coverage Gap 처리와 한계를 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -842,8 +842,8 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "불리언 식, 컴파일러, 생성도구, 라이브러리 또는 구성이 변경되면 영향을 받는 요구사항과 결정의 시험쌍 및 커버리지 보고서를 갱신하고 회귀시험을 수행한다.",
-      "description": "불리언 식, 컴파일러, 생성도구, 라이브러리 또는 구성이 변경되면 영향을 받는 요구사항과 결정의 시험쌍 및 커버리지 보고서를 갱신하고 회귀시험을 수행한다."
+      "claim": "Boolean 식, Compiler, 생성도구, Library 또는 Configuration이 변경되면 영향받는 요구사항과 Decision의 Test Pair 및 Coverage Report를 갱신하고 회귀시험해야 한다.",
+      "description": "Boolean 식, Compiler, 생성도구, Library 또는 Configuration이 변경되면 영향받는 요구사항과 Decision의 Test Pair 및 Coverage Report를 갱신하고 회귀시험해야 한다."
     },
     {
       "id": "mcdc_one_hundred_percent_limit",
@@ -935,7 +935,7 @@
     {
       "id": "mcdc_lifecycle_vv_boundary",
       "anchor_id": "mcdc_lifecycle_vv_boundary",
-      "statement": "MC/DC는 소프트웨어 수명주기의 검증·확인에 사용하는 구조적 커버리지 증거이며 요구사항 추적성, 독립성 및 검증·확인 활동을 대체하지 않는다.",
+      "statement": "MC/DC는 소프트웨어 수명주기 검증·확인에서 사용하는 구조적 커버리지 증거이며, 요구사항 추적성·독립성·검증·확인 활동을 대체하지 않는다.",
       "importance": "core",
       "keywords": [
         "MC/DC",
@@ -959,8 +959,8 @@
       ],
       "grading_notes": "구조적 커버리지 계층, MC/DC 독립 영향, 실행환경·도구 증거와 산업 기능안전 적용경계를 평가한다.",
       "source_basis": "docs/topic_sheets/safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis.md",
-      "claim": "MC/DC는 소프트웨어 수명주기의 검증·확인에 사용하는 구조적 커버리지 증거이며 요구사항 추적성, 독립성 및 검증·확인 활동을 대체하지 않는다.",
-      "description": "MC/DC는 소프트웨어 수명주기의 검증·확인에 사용하는 구조적 커버리지 증거이며 요구사항 추적성, 독립성 및 검증·확인 활동을 대체하지 않는다."
+      "claim": "MC/DC는 소프트웨어 수명주기 검증·확인에서 사용하는 구조적 커버리지 증거이며, 요구사항 추적성·독립성·검증·확인 활동을 대체하지 않는다.",
+      "description": "MC/DC는 소프트웨어 수명주기 검증·확인에서 사용하는 구조적 커버리지 증거이며, 요구사항 추적성·독립성·검증·확인 활동을 대체하지 않는다."
     }
   ]
 }
