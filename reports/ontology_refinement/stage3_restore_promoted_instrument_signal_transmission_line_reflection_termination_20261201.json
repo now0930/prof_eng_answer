@@ -1,0 +1,75 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "transmission_line_reflection_coefficient",
+      "topic_id": "instrument_signal_transmission_line_reflection_termination",
+      "anchor_id": "reflection_coefficient_relation",
+      "statement_sha256": "f911fbb327eb83e02c004c597f9765ff51cf49bac74fc981d97b847185d62988",
+      "topic_source_sha256": "b0b18927cd3cfd8dae26c0fa8ce725e2c88cd1fc24e1086db09092fb96edcac0",
+      "source_review": "reports/fact_anchor_independent_review_remaining_23_20261101.md",
+      "source_authorities": [
+        "TI-Fast-GTLP-Backplanes",
+        "load_reflection_boundary_derivation"
+      ],
+      "changed_statement": "부하 임피던스 ZL과 특성임피던스 Z0가 불연속인 지점에서 반사가 발생하며 반사계수는 Γ=(ZL−Z0)/(ZL+Z0)이다.",
+      "restored_statement": "부하 임피던스 ZL과 특성임피던스 Z0의 불연속에서 반사가 생기며 반사계수는 Γ=(ZL-Z0)/(ZL+Z0)이다."
+    },
+    {
+      "fact_id": "transmission_line_reflection_waveform_effects",
+      "topic_id": "instrument_signal_transmission_line_reflection_termination",
+      "anchor_id": "reflection_waveform_effects",
+      "statement_sha256": "ef9ef273e088312fbebb9d37ab2cd746d33cb08cf1b3e65125207dd9d00d4d4f",
+      "topic_source_sha256": "b0b18927cd3cfd8dae26c0fa8ce725e2c88cd1fc24e1086db09092fb96edcac0",
+      "source_review": "reports/fact_anchor_independent_review_remaining_23_20261101.md",
+      "source_authorities": [
+        "TI-AN991",
+        "Tektronix-Probes-Primer"
+      ],
+      "changed_statement": "반사파는 원 신호와 중첩되어 링잉, 오버슈트, 언더슈트, 임계값 재통과 및 오검출을 유발할 수 있다.",
+      "restored_statement": "반사파는 원 신호와 중첩되어 ringing, overshoot, undershoot, threshold 재통과와 오검출을 일으킬 수 있다."
+    },
+    {
+      "fact_id": "transmission_line_termination_and_topology",
+      "topic_id": "instrument_signal_transmission_line_reflection_termination",
+      "anchor_id": "termination_and_topology",
+      "statement_sha256": "cb30606be3d561314a284ff10d27be881492311c8c9f84e5a279e32e0b5bef00",
+      "topic_source_sha256": "b0b18927cd3cfd8dae26c0fa8ce725e2c88cd1fc24e1086db09092fb96edcac0",
+      "source_review": "reports/fact_anchor_independent_review_remaining_23_20261101.md",
+      "source_authorities": [
+        "TI-Fast-GTLP-Backplanes",
+        "TI-AN903"
+      ],
+      "changed_statement": "정합 종단과 연속적인 선로 토폴로지는 반사를 줄인다. 종단값, 설치위치 및 부하는 해당 물리계층과 드라이버의 허용조건에 따라 결정한다.",
+      "restored_statement": "정합 종단과 연속된 topology는 반사를 줄이며 종단 값·위치·부하는 해당 physical-layer와 driver 허용조건으로 결정한다."
+    },
+    {
+      "fact_id": "transmission_line_waveform_diagnostic_procedure",
+      "topic_id": "instrument_signal_transmission_line_reflection_termination",
+      "anchor_id": "waveform_diagnostic_procedure",
+      "statement_sha256": "6a7996255cc9878442695625b23b57a9d44b8ab576ba96166b6bb868c4648231",
+      "topic_source_sha256": "b0b18927cd3cfd8dae26c0fa8ce725e2c88cd1fc24e1086db09092fb96edcac0",
+      "source_review": "reports/fact_anchor_independent_review_remaining_23_20261101.md",
+      "source_authorities": [
+        "ADI-AN98",
+        "Tektronix-Probes-Primer",
+        "TI-AN903"
+      ],
+      "changed_statement": "진단 시 케이블, 커넥터, 종단 및 분기 상태를 확인하고 적절한 프로브와 측정 위치에서 파형을 비교한 뒤 변경 전후를 재검증한다.",
+      "restored_statement": "진단은 cable·connector·termination·branch를 확인하고 적절한 probe와 측정 위치에서 파형을 비교한 뒤 변경 전후를 재검증한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.anchors[1].statement",
+    "$.anchors[2].statement",
+    "$.anchors[3].statement",
+    "$.anchors[4].statement"
+  ]
+}
