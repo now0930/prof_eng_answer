@@ -20,6 +20,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = Path("reports/ontology_refinement")
 BASELINE = "a4dccee12f185254bb9286c73a1f88c38d69daa2"
+STYLE_HEAD = "a210954eec6efa2ad3bb75177d39d1d3b953b099"
+INTEGRATED_MAIN = "df499ba8643dc29225a91bd852b3561dc94f54b5"
+RESTORATION_HEAD = "a4a8ba003a3b4f9f48e003bd554816af0daea54e"
+SOURCE_FILES = ("fact_anchor.json", "logic_check.json", "model_answer.json", "topic_importance.json")
 DISPOSITIONS = {
     "STYLE_ONLY", "KEEP", "SPLIT_PROPOSAL", "TECHNICAL_REVIEW",
     "RELATION_REVIEW", "DUPLICATE_CANDIDATE",
@@ -72,6 +76,66 @@ def statement_field(anchor: dict) -> str:
             if isinstance(anchor.get(k), str) and anchor[k].strip()]
     require(bool(keys), "missing anchor statement")
     return keys[0]
+
+
+def git(root: Path, *args: str) -> bytes:
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True)
+    require(result.returncode == 0, f"Git provenance unavailable: {' '.join(args)}")
+    return result.stdout
+
+
+def git_blobs(root: Path, refs: list[str]) -> dict[str, bytes]:
+    result = subprocess.run(
+        ["git", "cat-file", "--batch"], cwd=root, capture_output=True,
+        input="".join(f"{ref}\n" for ref in refs).encode("utf-8"),
+    )
+    require(result.returncode == 0, "cannot read Git provenance blobs")
+    blobs, offset = {}, 0
+    for ref in refs:
+        header = result.stdout.index(b"\n", offset)
+        fields = result.stdout[offset:header].split()
+        require(len(fields) == 3 and fields[1] == b"blob", f"missing Git blob: {ref}")
+        end = header + 1 + int(fields[2])
+        raw = result.stdout[header + 1:end]
+        require(blob_sha(raw).encode() == fields[0] and result.stdout[end:end + 1] == b"\n",
+                f"invalid Git blob: {ref}")
+        blobs[ref] = raw
+        offset = end + 1
+    require(offset == len(result.stdout), "unexpected Git blob output")
+    return blobs
+
+
+def verified_source_history(root: Path, originals: dict[str, bytes]) -> dict[str, bytes]:
+    """Replay the recorded Stage 3 and 6 Git transitions in first-parent order."""
+    current = originals.copy()
+    require(not git(root, "rev-list", "-1", f"{RESTORATION_HEAD}", "--not", "HEAD"),
+            "restoration history is not integrated")
+    changes = git(root, "log", "--first-parent", "--diff-merges=first-parent", "--reverse",
+                  "--format=", "--raw", "--no-abbrev", "--no-renames",
+                  f"{STYLE_HEAD}..{RESTORATION_HEAD}", "--", "rubrics/topic_packs")
+    transitions = []
+    for line in changes.decode("utf-8").splitlines():
+        if not line:
+            continue
+        metadata, relative = line.split("\t", 1)
+        if relative in current:
+            transitions.append((relative, *metadata[1:].split()))
+    blobs = git_blobs(root, list(dict.fromkeys(change[4] for change in transitions)))
+    for relative, old_mode, new_mode, old_blob, new_blob, status in transitions:
+        previous = current[relative]
+        require(status == "M" and old_mode == new_mode and blob_sha(previous) == old_blob,
+                f"nonsequential source history: {relative}")
+        updated = blobs[new_blob]
+        if relative.endswith("/fact_anchor.json"):
+            before, after = json.loads(previous), json.loads(updated)
+            require(before["topic_id"] == after["topic_id"] == Path(relative).parent.name
+                    and anchor_index(before).keys() == anchor_index(after).keys(),
+                    f"historical anchor identity mismatch: {relative}")
+        current[relative] = updated
+    for relative, expected in current.items():
+        require(source_path(root, relative).read_bytes() == expected,
+                f"unrecorded source change: {relative}")
+    return current
 
 
 def build_topic_candidate(raw: bytes, rows: list[dict], expected_topic: str) -> tuple[dict, list[dict]]:
@@ -135,10 +199,13 @@ def walk_exact(value: Any, sought: str, pointer: str = ""):
             yield from walk_exact(child, sought, pointer + "/" + str(i))
 
 
-def verified_application_sources(root: Path, grouped: dict) -> tuple[dict[str, bytes], set[tuple[str, str]]]:
-    """Recover pinned source bytes only after verifying recorded live text edits."""
+def verified_application_sources(root: Path, grouped: dict):
+    """Check the Stage 2 ledgers at the application boundary and replay later edits."""
     originals = {}
+    stage2 = {}
     applied = set()
+    paths = [f"rubrics/topic_packs/{topic}/{name}" for topic in grouped for name in SOURCE_FILES]
+    blobs = git_blobs(root, [f"{commit}:{path}" for commit in (BASELINE, STYLE_HEAD) for path in paths])
     for ledger_path in sorted((root / REPORTS).glob("applied_style_batch_*.json")):
         ledger = read_json(ledger_path)
         require(ledger["schema_version"] == "ontology_style_application.v1"
@@ -146,6 +213,7 @@ def verified_application_sources(root: Path, grouped: dict) -> tuple[dict[str, b
                 and ledger["status"] == "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
                 f"invalid application ledger: {ledger_path}")
         topic = ledger["topic_id"]
+        require(topic in grouped, f"unknown application topic: {topic}")
         proposals = {row["anchor_id"]: row for row in grouped[topic]}
         ids = ledger["applied_anchor_ids"]
         require(len(set(ids)) == len(ids), "duplicate applied ID")
@@ -153,8 +221,7 @@ def verified_application_sources(root: Path, grouped: dict) -> tuple[dict[str, b
         require(all(proposals[aid]["disposition"] == "STYLE_ONLY" for aid in ids),
                 "non-style proposal in application ledger")
         prefix = f"rubrics/topic_packs/{topic}/"
-        permitted = {prefix + name for name in
-                     ("fact_anchor.json", "logic_check.json", "model_answer.json", "topic_importance.json")}
+        permitted = {prefix + name for name in SOURCE_FILES}
         require(set(ledger["source_blobs"]) == permitted, "invalid application source set")
         require(not (set(ledger["source_blobs"]) & set(originals)),
                 "multiple application ledgers for the same topic")
@@ -169,20 +236,44 @@ def verified_application_sources(root: Path, grouped: dict) -> tuple[dict[str, b
         require({rec["anchor_id"] for rec in records[prefix + "fact_anchor.json"]} == set(ids),
                 "application ledger does not cover every source statement")
         for relative, expected_blob in ledger["source_blobs"].items():
-            raw = subprocess.check_output(["git", "show", f"{BASELINE}:{relative}"], cwd=root)
+            raw = blobs[f"{BASELINE}:{relative}"]
             require(blob_sha(raw) == expected_blob, f"application baseline mismatch: {relative}")
             expected = raw
             for rec in records[relative]:
                 old = json.dumps(rec["before"], ensure_ascii=False).encode("utf-8")
                 new = json.dumps(rec["after"], ensure_ascii=False).encode("utf-8")
+                # Some companion files embed the statement in a longer JSON string.
+                if not relative.endswith("/fact_anchor.json") and expected.count(old) != rec["occurrences"]:
+                    old, new = old[1:-1], new[1:-1]
                 require(expected.count(old) == rec["occurrences"] > 0,
                         f"application replacement count mismatch: {relative}")
                 expected = expected.replace(old, new)
-            require(source_path(root, relative).read_bytes() == expected,
-                    f"unrecorded source change: {relative}")
+            require(blobs[f"{STYLE_HEAD}:{relative}"] == expected,
+                    f"unrecorded Stage 2 source change: {relative}")
+            if relative.endswith("/fact_anchor.json"):
+                before, after = anchor_index(json.loads(raw)), anchor_index(json.loads(expected))
+                require(before.keys() == after.keys(), f"Stage 2 anchor identity mismatch: {relative}")
+                for aid in ids:
+                    require(after[aid][statement_field(after[aid])] == proposals[aid]["proposed"],
+                            f"Stage 2 replacement targets the wrong anchor: {topic}/{aid}")
             originals[relative] = raw
+            stage2[relative] = expected
         applied.update((topic, aid) for aid in ids)
-    return originals, applied
+    for relative in paths:
+        if relative not in originals:
+            originals[relative] = blobs[f"{BASELINE}:{relative}"]
+            stage2[relative] = blobs[f"{STYLE_HEAD}:{relative}"]
+            require(stage2[relative] == originals[relative],
+                    f"unrecorded Stage 2 source change: {relative}")
+    live = verified_source_history(root, stage2)
+    current = set()
+    for topic, rows in grouped.items():
+        anchors = anchor_index(json.loads(live[f"rubrics/topic_packs/{topic}/fact_anchor.json"]))
+        for row in rows:
+            aid = row["anchor_id"]
+            if (topic, aid) in applied and anchors[aid][statement_field(anchors[aid])] == row["proposed"]:
+                current.add((topic, aid))
+    return originals, applied, current
 
 
 def build(root: Path) -> tuple[dict, dict[str, bytes]]:
@@ -214,7 +305,7 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
     require(sum(counts.values()) == progress["anchors_total"] == 2096, "anchor count mismatch")
     require(len(grouped) == progress["topics_total"] == 89, "topic count mismatch")
 
-    original_sources, applied = verified_application_sources(root, grouped)
+    original_sources, historical, applied = verified_application_sources(root, grouped)
     registry_path = root / "grading/evidence/approved_fact_registry.json"
     registry_raw = registry_path.read_bytes()
     registry = defaultdict(list)
@@ -227,20 +318,21 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
         relative = f"rubrics/topic_packs/{topic}/fact_anchor.json"
         require(all(row["source_path"] == relative for row in rows), f"source path mismatch: {topic}")
         source = source_path(root, relative)
-        raw = original_sources.get(relative, source.read_bytes())
+        raw = original_sources[relative]
         # Reviewed live edits must match the explicit ledger; other source drift fails closed.
         candidate, entries = build_topic_candidate(raw, rows, topic)
         mirrors = {}
         for name in ("logic_check.json", "model_answer.json", "topic_importance.json"):
             path = source.parent / name
             if path.is_file():
-                mirror_raw = original_sources.get(path.relative_to(root).as_posix(), path.read_bytes())
+                mirror_raw = original_sources[path.relative_to(root).as_posix()]
                 mirrors[name] = (json.loads(mirror_raw), digest(mirror_raw))
         master = root / "master_topic_packs" / f"{topic}.json"
         master_hash = digest(master.read_bytes()) if master.is_file() else None
         for entry in entries:
             key = (topic, entry["anchor_id"])
             entry["applied_on_draft_branch"] = key in applied
+            entry["historically_applied_on_draft_branch"] = key in historical
             entry["registry_refs"] = [
                 {"fact_id": f["fact_id"], "review_status": f.get("review_status"),
                  "verification_status": f.get("verification_status"),
@@ -275,17 +367,31 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
         (concepts, "engineering_concepts.json", "concepts"),
         (predicates, "canonical_predicates.json", "predicates"),
     ):
-        raw = (root / "grading_ontology" / name).read_bytes()
+        relative = f"grading_ontology/{name}"
+        current_raw = (root / relative).read_bytes()
+        raw = git(root, "show", f"{BASELINE}:{relative}")
         require(report["source_blob_sha"] == blob_sha(raw), f"stale ontology: {name}")
         actual = {r["id"]: r["aliases"] for r in json.loads(raw)[key]}
         require(actual == {r["id"]: r["existing_aliases"] for r in report["rows"]},
                 f"ontology identity/alias mismatch: {name}")
+        integrated = git(root, "show", f"{INTEGRATED_MAIN}:{relative}")
+        require(current_raw == integrated, f"unrecorded ontology change: {name}")
+        current_aliases = {r["id"]: r["aliases"] for r in json.loads(integrated)[key]}
+        require(current_aliases.keys() == actual.keys(), f"ontology IDs changed: {name}")
+        if name == "canonical_predicates.json":
+            predicate_alias_changes = [
+                {"id": pid, "reviewed_aliases": aliases, "current_aliases": current_aliases[pid]}
+                for pid, aliases in actual.items() if aliases != current_aliases[pid]
+            ]
+        else:
+            require(current_raw == raw, f"stale ontology: {name}")
     for name in ("quantities", "dimensions"):
         raw = (root / "grading_ontology" / (name + ".json")).read_bytes()
         require(quantities["source_blob_shas"][name] == blob_sha(raw), f"stale ontology: {name}")
     outputs["ontology_candidates.json"] = serialized({
         "status": "UNAPPROVED_METADATA_AND_RELATION_CANDIDATES",
         "score_effect": "none", "concepts": concepts, "predicates": predicates,
+        "predicate_alias_changes_since_review": predicate_alias_changes,
         "quantity_dimension_formula": quantities,
     })
     outputs["review_queue.json"] = serialized({
@@ -297,6 +403,7 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
         "score_effect": "none", "canonical_changes": 0,
         "topics": len(grouped), "anchors": len(all_entries),
         "live_draft_applied_anchors": len(applied),
+        "historically_applied_anchors": len(historical),
         "dispositions": dict(counts),
         "preview_text_changes": sum(e["materialized_in_preview"] for e in all_entries),
         "registry_linked_rows": sum(bool(e["registry_refs"]) for e in all_entries),

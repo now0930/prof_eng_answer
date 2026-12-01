@@ -10,7 +10,7 @@ import pytest
 
 from scripts.stage_ontology_refinement import (
     ROOT, BASELINE, PreviewError, blob_sha, build, build_topic_candidate, digest,
-    export, serialized, walk_exact,
+    anchor_index, export, serialized, statement_field, walk_exact,
 )
 
 
@@ -99,9 +99,27 @@ def test_full_preview_has_complete_coverage_without_scoring_changes(tmp_path):
     applied_keys = {(ledger["topic_id"], aid) for ledger in ledgers
                     for aid in ledger["applied_anchor_ids"]}
     assert len(applied_keys) == sum(len(ledger["applied_anchor_ids"]) for ledger in ledgers)
-    assert manifest["live_draft_applied_anchors"] == len(applied_keys)
+    assert manifest["historically_applied_anchors"] == len(applied_keys)
     assert {(e["topic_id"], e["anchor_id"]) for e in queue["rows"]
-            if e["applied_on_draft_branch"]} == applied_keys
+            if e["historically_applied_on_draft_branch"]} == applied_keys
+    live = {
+        topic["topic_id"]: anchor_index(json.loads((ROOT / topic["source_path"]).read_bytes()))
+        for topic in manifest["topic_manifests"]
+    }
+    current_keys = set()
+    for entry in queue["rows"]:
+        key = entry["topic_id"], entry["anchor_id"]
+        anchor = live[key[0]][key[1]]
+        if key in applied_keys and anchor[statement_field(anchor)] == entry["proposed"]:
+            current_keys.add(key)
+    assert 0 < len(current_keys) < len(applied_keys)
+    assert manifest["live_draft_applied_anchors"] == len(current_keys)
+    assert {(e["topic_id"], e["anchor_id"]) for e in queue["rows"]
+            if e["applied_on_draft_branch"]} == current_keys
+    ontology = json.loads(outputs["ontology_candidates.json"])
+    assert {change["id"] for change in ontology["predicate_alias_changes_since_review"]} == {
+        "derived_by_ratio", "does_not_guarantee",
+    }
     assert manifest["registry_linked_rows"] > 0
     assert 0 <= manifest["preview_text_changes"] <= 1702
     # Avoid rebuilding the full preview a second time; path checks fail before build.

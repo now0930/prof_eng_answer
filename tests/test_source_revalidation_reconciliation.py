@@ -33,6 +33,12 @@ def test_existing_ledgers_reconcile_without_approval():
     assert len(result["pending"]) == result["pending_judgments"]
     assert result["status"] == "RECONCILED_NOT_APPROVED"
     assert result["score_effect"] == "none"
+    assert sum(result["current_support_counts"].values()) + result["revalidation_required"] == result["recorded_judgments"]
+    assert len(result["revalidation"]) == result["revalidation_required"]
+    assert any(row["anchor_id"] == "chl_dfm_dfa" for row in result["revalidation"])
+    for row in result["revalidation"]:
+        assert row["reviewed_statement"] != row["current_statement"]
+        assert row["status"] == "SOURCE_REVIEW_REQUIRED"
 
 
 @pytest.mark.parametrize("defect", ["duplicate", "counts", "text", "approval", "evidence", "unknown"])

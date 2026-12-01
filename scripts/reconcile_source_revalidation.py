@@ -5,6 +5,11 @@ from collections import Counter
 import json
 from pathlib import Path
 
+if __package__:
+    from .stage_ontology_refinement import BASELINE, RESTORATION_HEAD, anchor_index, git, git_blobs, source_path
+else:
+    from stage_ontology_refinement import BASELINE, RESTORATION_HEAD, anchor_index, git, git_blobs, source_path
+
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = Path("reports/ontology_refinement")
 SUPPORT = {"SUPPORTED_WITH_SCOPE", "PARTIALLY_SUPPORTED", "DERIVED_WITH_SCOPE", "UNVERIFIED"}
@@ -27,6 +32,10 @@ def reconcile(root=ROOT):
         raise ValueError("queue identities/count mismatch")
     seen, counts, files = set(), Counter(), []
     sources = {}
+    historical_sources = {}
+    restored_sources = {}
+    current_counts = Counter()
+    revalidation = []
     for path in sorted(reports.glob("batch_*_revalidation_part*.json")):
         ledger = load(path)
         rows = ledger["rows"]
@@ -35,6 +44,7 @@ def reconcile(root=ROOT):
             raise ValueError(f"ledger counts mismatch: {path.name}")
         if ledger["score_effect"] != "none":
             raise ValueError(f"scoring ledger: {path.name}")
+        history_verified = False
         for row in rows:
             key = identity(row)
             if key not in expected or key in seen:
@@ -45,14 +55,40 @@ def reconcile(root=ROOT):
             if relative.is_absolute() or ".." in relative.parts or not relative.as_posix().startswith("rubrics/topic_packs/"):
                 raise ValueError(f"invalid source path: {relative}")
             if relative not in sources:
-                anchors = load(root / relative)["anchors"]
-                sources[relative] = {(a.get("anchor_id") or a.get("id")): a["statement"] for a in anchors}
-            if sources[relative].get(row["anchor_id"]) != row["statement"]:
-                raise ValueError(f"statement drift: {key}")
+                sources[relative] = anchor_index(load(source_path(root, relative.as_posix())))
+            current = sources[relative].get(row["anchor_id"], {}).get("statement")
+            if current is None:
+                raise ValueError(f"missing current anchor: {key}")
             source_ref = row.get("source_urls") or ledger.get("source", {}).get("drive_id")
             if not row["reason"].strip() or (row["source_support"] != "UNVERIFIED" and
                     (not source_ref or not (row["source_locator"] or "").strip())):
                 raise ValueError(f"missing evidence locator: {key}")
+            if current == row["statement"]:
+                current_counts[row["source_support"]] += 1
+            else:
+                name = relative.as_posix()
+                if not history_verified:
+                    ledger_name = path.relative_to(root).as_posix()
+                    if ledger != json.loads(git(root, "show", f"{RESTORATION_HEAD}:{ledger_name}")):
+                        raise ValueError(f"unrecorded review history: {path.name}")
+                    history_verified = True
+                if name not in historical_sources:
+                    commits = git(root, "log", "--first-parent", "--format=%H",
+                                  f"{BASELINE}..{RESTORATION_HEAD}", "--", name).decode().split()
+                    snapshots = git_blobs(root, [f"{commit}:{name}" for commit in [*commits, BASELINE]])
+                    historical_sources[name] = [anchor_index(json.loads(raw)) for raw in snapshots.values()]
+                if name not in restored_sources:
+                    restored_sources[name] = anchor_index(json.loads(git(root, "show", f"{RESTORATION_HEAD}:{name}")))
+                reviewed = row["statement"]
+                recorded = any(anchors.get(row["anchor_id"], {}).get("statement") == reviewed
+                               for anchors in historical_sources[name])
+                if not recorded or restored_sources[name].get(row["anchor_id"], {}).get("statement") != current:
+                    raise ValueError(f"statement drift: {key}")
+                revalidation.append({
+                    "path": row["path"], "anchor_id": row["anchor_id"], "ledger": path.name,
+                    "reviewed_statement": reviewed, "current_statement": current,
+                    "status": "SOURCE_REVIEW_REQUIRED",
+                })
             seen.add(key)
         counts.update(actual)
         files.append(path.name)
@@ -61,7 +97,9 @@ def reconcile(root=ROOT):
         "scope": "Existing 1644-item queue and all batch revalidation ledgers; initial historical reviews excluded.",
         "queued": len(expected), "recorded_judgments": len(seen),
         "pending_judgments": len(expected - seen), "support_counts": dict(sorted(counts.items())),
-        "limitations": "Identity, exact current text and ledger counts checked. URLs are locators, not independently verified evidence. Recorded judgments do not imply technical completion or scoring admission.",
+        "current_support_counts": dict(sorted(current_counts.items())),
+        "revalidation_required": len(revalidation), "revalidation": revalidation,
+        "limitations": "Support counts preserve recorded judgments. Current support counts include exact text matches only. URLs are evidence locators. Scoring admission requires separate approval.",
         "ledgers": files,
         "pending": [{"path": p, "anchor_id": a} for p, a in sorted(expected - seen)],
     }
