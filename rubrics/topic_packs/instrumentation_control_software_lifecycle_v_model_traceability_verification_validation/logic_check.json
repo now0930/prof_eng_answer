@@ -500,32 +500,32 @@
       },
       {
         "id": "sw04_requirements_specification",
-        "correct_rule": "요구사항은 식별자, 기능, 성능, 인터페이스, 운전모드, 예외·고장응답 및 수용기준을 포함하며 명확하고 시험 가능해야 한다.",
+        "correct_rule": "요구사항은 식별자, 기능, 성능, 인터페이스, 운전모드, 예외·고장응답과 수용기준을 포함하며 명확하고 시험 가능해야 한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_system_architecture",
-        "correct_rule": "시스템 아키텍처는 제어기, HMI, 서버, 네트워크, I/O 및 외부시스템의 기능배분, 인터페이스, 데이터 흐름과 고장경계를 정의한다.",
+        "correct_rule": "시스템 아키텍처는 제어기, HMI, 서버, 네트워크, I/O와 외부시스템의 기능배분, 인터페이스, 데이터흐름과 고장경계를 정의한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_software_architecture",
-        "correct_rule": "소프트웨어 아키텍처는 모듈, 태스크, 상태관리, 데이터, 통신, 진단 및 자원배분의 구조와 인터페이스를 정의한다.",
+        "correct_rule": "소프트웨어 아키텍처는 모듈, 태스크, 상태관리, 데이터, 통신, 진단과 자원배분의 구조 및 인터페이스를 정의한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_detailed_design",
-        "correct_rule": "상세설계는 알고리즘, 상태전이, I/O 처리, 예외처리, 데이터형, 경계조건 및 모듈 인터페이스를 구현 가능한 수준으로 구체화한다.",
+        "correct_rule": "상세설계는 알고리즘, 상태전이, I/O 처리, 예외처리, 데이터형, 경계조건과 모듈 인터페이스를 구현 가능한 수준으로 구체화한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_coding_standard",
-        "correct_rule": "코딩 표준은 명명, 자료형, 초기화, 범위, 예외처리, 복잡도, 금지구문, 주석 및 검토 기준을 일관되게 규정한다.",
+        "correct_rule": "코딩 표준은 명명, 자료형, 초기화, 범위, 예외처리, 복잡도, 금지구문, 주석과 리뷰 기준을 일관되게 규정한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_configuration_baseline",
-        "correct_rule": "요구사항, 설계, 소스코드, 시험절차, 도구 및 환경을 식별된 기준선과 버전으로 관리하여 결과를 재현할 수 있도록 한다.",
+        "correct_rule": "요구사항·설계·소스·시험절차·도구·환경은 식별된 baseline과 버전으로 관리되어야 동일 결과를 재현할 수 있다.",
         "fatal_if_opposite": true
       },
       {
@@ -565,12 +565,12 @@
       },
       {
         "id": "sw04_static_analysis",
-        "correct_rule": "정적분석은 프로그램을 실행하지 않고 규칙 위반, 데이터 흐름, 제어 흐름, 복잡도, 미초기화 및 잠재 결함을 분석한다.",
+        "correct_rule": "정적분석은 프로그램을 실행하지 않고 규칙위반, 데이터흐름, 제어흐름, 복잡도, 미초기화와 잠재 결함을 분석한다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw04_dynamic_analysis",
-        "correct_rule": "동적분석은 소프트웨어를 실행하여 입력조건별 실행경로, 시간, 메모리·자원, 인터페이스 및 실제 반응을 관찰한다.",
+        "correct_rule": "동적분석은 실행된 소프트웨어의 경로, 시간, 메모리·자원, 인터페이스와 실제 반응을 입력 조건별로 관찰한다.",
         "fatal_if_opposite": true
       },
       {
@@ -580,7 +580,7 @@
       },
       {
         "id": "sw04_simulation",
-        "correct_rule": "시뮬레이션은 플랜트, 공정 또는 장치 모델로 정상·비정상 시나리오를 반복 검증하는 방법이다. 모델의 가정과 한계를 관리해야 한다.",
+        "correct_rule": "Simulation은 plant·process·device의 모델을 사용하여 다양한 정상·비정상 시나리오를 반복 검증하지만 모델의 가정과 한계를 관리해야 한다.",
         "fatal_if_opposite": true
       },
       {
@@ -595,17 +595,17 @@
       },
       {
         "id": "sw04_test_specification",
-        "correct_rule": "시험명세에는 목적, 사전조건, 입력, 절차, 예상결과, 허용오차, 판정기준, 환경, 증적 및 요구사항 참조를 포함한다.",
+        "correct_rule": "시험명세는 목적, 사전조건, 입력, 절차, 예상결과, 허용오차, 판정기준, 환경, 증적과 요구사항 참조를 포함한다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw04_coverage_exit_criteria",
-        "correct_rule": "시험 완료 여부는 단순 실행 건수가 아니라 요구사항, 위험, 경로 및 인터페이스 커버리지, 미해결 결함과 종료기준을 함께 평가하여 판단한다.",
+        "correct_rule": "시험 완료는 단순 실행 건수가 아니라 요구사항·위험·경로·인터페이스 coverage와 미해결 결함, exit criteria를 함께 평가한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_defect_management",
-        "correct_rule": "결함관리에서는 재현조건, 영향, 심각도, 원인, 수정버전, 재시험 및 종결 증적을 추적하며 실패한 시험을 임의로 삭제하지 않는다.",
+        "correct_rule": "결함은 재현조건, 영향, 심각도, 원인, 수정버전, 재시험과 closure 증적을 추적하며 실패시험을 임의 삭제하지 않는다.",
         "fatal_if_opposite": false
       },
       {
@@ -615,22 +615,22 @@
       },
       {
         "id": "sw04_review_approval",
-        "correct_rule": "검토와 승인에서는 역할, 입력자료, 검토기준, 지적사항, 조치확인 및 승인권자를 구분하고 객관적인 증적을 남긴다.",
+        "correct_rule": "검토와 승인은 역할, 입력자료, 검토기준, 지적사항, 조치확인과 승인권자를 분리해 객관적 증적을 남긴다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw04_test_environment",
-        "correct_rule": "시험환경은 대상 하드웨어, OS, 펌웨어, 라이브러리, 네트워크, 스캔시간, I/O 스케일링 및 도구 버전을 식별하고 실제 운전환경과의 차이를 평가한다.",
+        "correct_rule": "시험환경은 대상 HW·OS·firmware·library·network·scan time·I/O scaling과 tool version을 식별하고 실제 운전환경과의 차이를 평가한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_lifecycle_feedback",
-        "correct_rule": "소프트웨어 수명주기는 단방향 문서흐름이 아니라 검토, 결함 및 변경 결과를 선행 산출물과 시험계획에 반영하는 통제된 반복과정이다.",
+        "correct_rule": "수명주기는 단순 일방향 문서흐름이 아니라 review, defect와 change 결과가 선행 산출물과 시험계획에 환류되는 통제된 반복과정이다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw04_evidence_and_auditability",
-        "correct_rule": "V&V 결과는 수행자, 대상, 버전, 환경 및 적용기준을 추적할 수 있는 증적으로 남긴다.",
+        "correct_rule": "V&V 결과는 누가, 무엇을, 어떤 버전과 환경에서, 어떤 기준으로 수행했는지 추적 가능한 증적으로 남겨야 한다.",
         "fatal_if_opposite": false
       },
       {
@@ -1011,228 +1011,39 @@
     "authority": "deterministic_topic_contract",
     "score_effect": "downstream_deterministic_only",
     "facts": [
-      {
-        "fact_id": "misra_is_coding_guideline",
-        "subject": "coding_guideline",
-        "predicate": "distinct_from",
-        "object": "unit_test",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "vmodel_pairs_development_and_test",
-        "subject": "v_model",
-        "predicate": "corresponds_to",
-        "object": "development_test_correspondence",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "vmodel_plans_tests_early",
-        "subject": "v_model",
-        "predicate": "plans",
-        "object": "early_test_planning",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "unit_test_verifies_unit",
-        "subject": "unit_test",
-        "predicate": "verifies",
-        "object": "software_unit",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "unit_test_verifies_boundary_errors",
-        "subject": "unit_test",
-        "predicate": "verifies",
-        "object": "boundary_error_paths",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "integration_test_verifies_interfaces",
-        "subject": "integration_test",
-        "predicate": "verifies",
-        "object": "module_interfaces",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "integration_test_verifies_timing_errors",
-        "subject": "integration_test",
-        "predicate": "verifies",
-        "object": "timing_error_propagation",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "system_test_validates_requirements",
-        "subject": "system_test",
-        "predicate": "validates",
-        "object": "system_requirements",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "system_test_validates_operation_recovery",
-        "subject": "system_test",
-        "predicate": "validates",
-        "object": "operating_modes_recovery",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "verification_checks_specification",
-        "subject": "verification",
-        "predicate": "checks",
-        "object": "specification_conformance",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "validation_checks_intended_use",
-        "subject": "validation",
-        "predicate": "checks",
-        "object": "intended_use",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "rtm_traces_implementation",
-        "subject": "traceability_matrix",
-        "predicate": "traces",
-        "object": "implementation_traceability",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "rtm_traces_bidirectionally",
-        "subject": "traceability_matrix",
-        "predicate": "traces",
-        "object": "bidirectional_traceability",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "baseline_manages_versions",
-        "subject": "configuration_baseline",
-        "predicate": "manages",
-        "object": "versioned_artifacts",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "baseline_manages_revalidation",
-        "subject": "configuration_baseline",
-        "predicate": "manages",
-        "object": "change_revalidation",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "static_analysis_finds_static_defects",
-        "subject": "static_analysis",
-        "predicate": "analyzes",
-        "object": "static_defect_scope",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "dynamic_analysis_observes_runtime_behavior",
-        "subject": "dynamic_analysis",
-        "predicate": "analyzes",
-        "object": "runtime_behavior_scope",
-        "polarity": "positive"
-      }
+      {"fact_id": "misra_is_coding_guideline", "subject": "coding_guideline", "predicate": "distinct_from", "object": "unit_test", "polarity": "positive"},
+      {"fact_id": "vmodel_pairs_development_and_test", "subject": "v_model", "predicate": "corresponds_to", "object": "development_test_correspondence", "polarity": "positive"},
+      {"fact_id": "vmodel_plans_tests_early", "subject": "v_model", "predicate": "plans", "object": "early_test_planning", "polarity": "positive"},
+      {"fact_id": "unit_test_verifies_unit", "subject": "unit_test", "predicate": "verifies", "object": "software_unit", "polarity": "positive"},
+      {"fact_id": "unit_test_verifies_boundary_errors", "subject": "unit_test", "predicate": "verifies", "object": "boundary_error_paths", "polarity": "positive"},
+      {"fact_id": "integration_test_verifies_interfaces", "subject": "integration_test", "predicate": "verifies", "object": "module_interfaces", "polarity": "positive"},
+      {"fact_id": "integration_test_verifies_timing_errors", "subject": "integration_test", "predicate": "verifies", "object": "timing_error_propagation", "polarity": "positive"},
+      {"fact_id": "system_test_validates_requirements", "subject": "system_test", "predicate": "validates", "object": "system_requirements", "polarity": "positive"},
+      {"fact_id": "system_test_validates_operation_recovery", "subject": "system_test", "predicate": "validates", "object": "operating_modes_recovery", "polarity": "positive"},
+      {"fact_id": "verification_checks_specification", "subject": "verification", "predicate": "checks", "object": "specification_conformance", "polarity": "positive"},
+      {"fact_id": "validation_checks_intended_use", "subject": "validation", "predicate": "checks", "object": "intended_use", "polarity": "positive"},
+      {"fact_id": "rtm_traces_implementation", "subject": "traceability_matrix", "predicate": "traces", "object": "implementation_traceability", "polarity": "positive"},
+      {"fact_id": "rtm_traces_bidirectionally", "subject": "traceability_matrix", "predicate": "traces", "object": "bidirectional_traceability", "polarity": "positive"},
+      {"fact_id": "baseline_manages_versions", "subject": "configuration_baseline", "predicate": "manages", "object": "versioned_artifacts", "polarity": "positive"},
+      {"fact_id": "baseline_manages_revalidation", "subject": "configuration_baseline", "predicate": "manages", "object": "change_revalidation", "polarity": "positive"},
+      {"fact_id": "static_analysis_finds_static_defects", "subject": "static_analysis", "predicate": "analyzes", "object": "static_defect_scope", "polarity": "positive"},
+      {"fact_id": "dynamic_analysis_observes_runtime_behavior", "subject": "dynamic_analysis", "predicate": "analyzes", "object": "runtime_behavior_scope", "polarity": "positive"}
     ],
     "requirement_rules": [
-      {
-        "requirement_id": "unit_test_method_and_tools",
-        "required_fact_ids": [
-          "misra_is_coding_guideline"
-        ],
-        "minimum_match_count": 1,
-        "score_group_id": "sw04_unit_test"
-      },
-      {
-        "requirement_id": "sw04_v_model_definition",
-        "required_fact_ids": [
-          "vmodel_pairs_development_and_test",
-          "vmodel_plans_tests_early"
-        ],
-        "minimum_match_count": 2
-      },
-      {
-        "requirement_id": "sw04_unit_test",
-        "required_fact_ids": [
-          "unit_test_verifies_unit",
-          "unit_test_verifies_boundary_errors"
-        ],
-        "minimum_match_count": 2,
-        "score_group_id": "sw04_unit_test"
-      },
-      {
-        "requirement_id": "sw04_integration_test",
-        "required_fact_ids": [
-          "integration_test_verifies_interfaces",
-          "integration_test_verifies_timing_errors"
-        ],
-        "minimum_match_count": 2,
-        "score_group_id": "sw04_integration_test"
-      },
-      {
-        "requirement_id": "sw04_system_test",
-        "required_fact_ids": [
-          "system_test_validates_requirements",
-          "system_test_validates_operation_recovery"
-        ],
-        "minimum_match_count": 2,
-        "allow_subject_mention_partial": true
-      },
-      {
-        "requirement_id": "sw04_verification_definition",
-        "required_fact_ids": [
-          "verification_checks_specification"
-        ],
-        "minimum_match_count": 1
-      },
-      {
-        "requirement_id": "sw04_validation_definition",
-        "required_fact_ids": [
-          "validation_checks_intended_use"
-        ],
-        "minimum_match_count": 1
-      },
-      {
-        "requirement_id": "sw04_rtm_bidirectional",
-        "required_fact_ids": [
-          "rtm_traces_implementation",
-          "rtm_traces_bidirectionally"
-        ],
-        "minimum_match_count": 2
-      },
-      {
-        "requirement_id": "sw04_configuration_baseline",
-        "required_fact_ids": [
-          "baseline_manages_versions",
-          "baseline_manages_revalidation"
-        ],
-        "minimum_match_count": 2
-      },
-      {
-        "requirement_id": "sw04_static_analysis",
-        "required_fact_ids": [
-          "static_analysis_finds_static_defects"
-        ],
-        "minimum_match_count": 1,
-        "allow_subject_mention_partial": true
-      },
-      {
-        "requirement_id": "sw04_dynamic_analysis",
-        "required_fact_ids": [
-          "dynamic_analysis_observes_runtime_behavior"
-        ],
-        "minimum_match_count": 1,
-        "allow_subject_mention_partial": true
-      }
+      {"requirement_id": "unit_test_method_and_tools", "required_fact_ids": ["misra_is_coding_guideline"], "minimum_match_count": 1, "score_group_id": "sw04_unit_test"},
+      {"requirement_id": "sw04_v_model_definition", "required_fact_ids": ["vmodel_pairs_development_and_test", "vmodel_plans_tests_early"], "minimum_match_count": 2},
+      {"requirement_id": "sw04_unit_test", "required_fact_ids": ["unit_test_verifies_unit", "unit_test_verifies_boundary_errors"], "minimum_match_count": 2, "score_group_id": "sw04_unit_test"},
+      {"requirement_id": "sw04_integration_test", "required_fact_ids": ["integration_test_verifies_interfaces", "integration_test_verifies_timing_errors"], "minimum_match_count": 2, "score_group_id": "sw04_integration_test"},
+      {"requirement_id": "sw04_system_test", "required_fact_ids": ["system_test_validates_requirements", "system_test_validates_operation_recovery"], "minimum_match_count": 2, "allow_subject_mention_partial": true},
+      {"requirement_id": "sw04_verification_definition", "required_fact_ids": ["verification_checks_specification"], "minimum_match_count": 1},
+      {"requirement_id": "sw04_validation_definition", "required_fact_ids": ["validation_checks_intended_use"], "minimum_match_count": 1},
+      {"requirement_id": "sw04_rtm_bidirectional", "required_fact_ids": ["rtm_traces_implementation", "rtm_traces_bidirectionally"], "minimum_match_count": 2},
+      {"requirement_id": "sw04_configuration_baseline", "required_fact_ids": ["baseline_manages_versions", "baseline_manages_revalidation"], "minimum_match_count": 2},
+      {"requirement_id": "sw04_static_analysis", "required_fact_ids": ["static_analysis_finds_static_defects"], "minimum_match_count": 1, "allow_subject_mention_partial": true},
+      {"requirement_id": "sw04_dynamic_analysis", "required_fact_ids": ["dynamic_analysis_observes_runtime_behavior"], "minimum_match_count": 1, "allow_subject_mention_partial": true}
     ],
     "invariant_bindings": [
-      {
-        "invariant_code": "CODING_GUIDELINE_AS_UNIT_TEST_TOOL",
-        "rule_id": "sw04_fatal_misra_is_unit_test_tool",
-        "classification": "fatal",
-        "requirement_refs": [
-          "unit_test_method_and_tools",
-          "sw04_unit_test"
-        ],
-        "recommended_ceiling": 14.5
-      }
+      {"invariant_code": "CODING_GUIDELINE_AS_UNIT_TEST_TOOL", "rule_id": "sw04_fatal_misra_is_unit_test_tool", "classification": "fatal", "requirement_refs": ["unit_test_method_and_tools", "sw04_unit_test"], "recommended_ceiling": 14.5}
     ]
   },
   "revision_notes": [

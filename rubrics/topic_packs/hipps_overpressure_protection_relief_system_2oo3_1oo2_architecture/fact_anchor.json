@@ -36,7 +36,7 @@
     {
       "id": "hipps_not_relief_device",
       "anchor_id": "hipps_not_relief_device",
-      "statement": "HIPPS는 과압 원인의 유입을 차단하는 예방형 SIF이며, 유체를 방출하여 압력을 제한하는 압력방출장치와 구분된다.",
+      "statement": "HIPPS는 압력이 상승한 뒤 유체를 배출하는 Relief Device가 아니라 과압 원인을 차단하는 예방형 SIF이므로 두 보호수단의 기능과 고장모드를 구분해야 한다.",
       "importance": "core",
       "keywords": [
         "HIPPS",
@@ -51,7 +51,7 @@
         "SIF"
       ],
       "accepted_explanations": [
-        "HIPPS는 과압 원인의 유입을 차단하는 예방형 SIF이며, 유체를 방출하여 압력을 제한하는 압력방출장치와 구분된다.",
+        "HIPPS는 압력이 상승한 뒤 유체를 배출하는 Relief Device가 아니라 과압 원인을 차단하는 예방형 SIF이므로 두 보호수단의 기능과 고장모드를 구분해야 한다.",
         "기능경계, 적용조건, Voting 가정과 현장 시험·운영관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -59,8 +59,8 @@
       ],
       "grading_notes": "HIPPS의 과압 예방 메커니즘, 2oo3·1oo2 조건부 해석, Relief System 비교와 전체 SIF 수명주기 증거를 평가한다.",
       "source_basis": "docs/topic_sheets/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture.md",
-      "claim": "HIPPS는 과압 원인의 유입을 차단하는 예방형 SIF이며, 유체를 방출하여 압력을 제한하는 압력방출장치와 구분된다.",
-      "description": "HIPPS는 과압 원인의 유입을 차단하는 예방형 SIF이며, 유체를 방출하여 압력을 제한하는 압력방출장치와 구분된다."
+      "claim": "HIPPS는 압력이 상승한 뒤 유체를 배출하는 Relief Device가 아니라 과압 원인을 차단하는 예방형 SIF이므로 두 보호수단의 기능과 고장모드를 구분해야 한다.",
+      "description": "HIPPS는 압력이 상승한 뒤 유체를 배출하는 Relief Device가 아니라 과압 원인을 차단하는 예방형 SIF이므로 두 보호수단의 기능과 고장모드를 구분해야 한다."
     },
     {
       "id": "hipps_application_boundary",
@@ -268,7 +268,7 @@
     {
       "id": "hipps_one_out_of_two_final_elements",
       "anchor_id": "hipps_one_out_of_two_final_elements",
-      "statement": "직렬로 설치한 두 차단밸브 중 어느 하나의 폐쇄만으로 요구 안전기능을 달성할 수 있으면 1oo2 최종제어요소 성공 구조로 평가할 수 있다.",
+      "statement": "직렬로 설치한 두 Shutdown Valve 중 어느 하나의 폐쇄만으로 요구된 유량차단을 달성할 수 있을 때 Final Element는 기능적으로 1oo2 성공 구조로 평가할 수 있다.",
       "importance": "core",
       "keywords": [
         "1oo2",
@@ -283,7 +283,7 @@
         "flow isolation"
       ],
       "accepted_explanations": [
-        "직렬로 설치한 두 차단밸브 중 어느 하나의 폐쇄만으로 요구 안전기능을 달성할 수 있으면 1oo2 최종제어요소 성공 구조로 평가할 수 있다.",
+        "직렬로 설치한 두 Shutdown Valve 중 어느 하나의 폐쇄만으로 요구된 유량차단을 달성할 수 있을 때 Final Element는 기능적으로 1oo2 성공 구조로 평가할 수 있다.",
         "기능경계, 적용조건, Voting 가정과 현장 시험·운영관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -291,13 +291,13 @@
       ],
       "grading_notes": "HIPPS의 과압 예방 메커니즘, 2oo3·1oo2 조건부 해석, Relief System 비교와 전체 SIF 수명주기 증거를 평가한다.",
       "source_basis": "docs/topic_sheets/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture.md",
-      "claim": "직렬로 설치한 두 차단밸브 중 어느 하나의 폐쇄만으로 요구 안전기능을 달성할 수 있으면 1oo2 최종제어요소 성공 구조로 평가할 수 있다.",
-      "description": "직렬로 설치한 두 차단밸브 중 어느 하나의 폐쇄만으로 요구 안전기능을 달성할 수 있으면 1oo2 최종제어요소 성공 구조로 평가할 수 있다."
+      "claim": "직렬로 설치한 두 Shutdown Valve 중 어느 하나의 폐쇄만으로 요구된 유량차단을 달성할 수 있을 때 Final Element는 기능적으로 1oo2 성공 구조로 평가할 수 있다.",
+      "description": "직렬로 설치한 두 Shutdown Valve 중 어느 하나의 폐쇄만으로 요구된 유량차단을 달성할 수 있을 때 Final Element는 기능적으로 1oo2 성공 구조로 평가할 수 있다."
     },
     {
       "id": "hipps_one_out_of_two_condition",
       "anchor_id": "hipps_one_out_of_two_condition",
-      "statement": "이중 차단이나 누설 요구를 만족하기 위해 두 밸브 모두 폐쇄되어야 한다면 1oo2 성공 구조로 볼 수 없다.",
+      "statement": "Double Block, 누설등급 또는 완전 격리 요구가 두 밸브의 동시 폐쇄를 요구한다면 단순한 1oo2 성공 가정을 적용할 수 없고 실제 Safe State 기준으로 구조를 정의해야 한다.",
       "importance": "core",
       "keywords": [
         "double block",
@@ -312,7 +312,7 @@
         "architecture condition"
       ],
       "accepted_explanations": [
-        "이중 차단이나 누설 요구를 만족하기 위해 두 밸브 모두 폐쇄되어야 한다면 1oo2 성공 구조로 볼 수 없다.",
+        "Double Block, 누설등급 또는 완전 격리 요구가 두 밸브의 동시 폐쇄를 요구한다면 단순한 1oo2 성공 가정을 적용할 수 없고 실제 Safe State 기준으로 구조를 정의해야 한다.",
         "기능경계, 적용조건, Voting 가정과 현장 시험·운영관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -320,8 +320,8 @@
       ],
       "grading_notes": "HIPPS의 과압 예방 메커니즘, 2oo3·1oo2 조건부 해석, Relief System 비교와 전체 SIF 수명주기 증거를 평가한다.",
       "source_basis": "docs/topic_sheets/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture.md",
-      "claim": "이중 차단이나 누설 요구를 만족하기 위해 두 밸브 모두 폐쇄되어야 한다면 1oo2 성공 구조로 볼 수 없다.",
-      "description": "이중 차단이나 누설 요구를 만족하기 위해 두 밸브 모두 폐쇄되어야 한다면 1oo2 성공 구조로 볼 수 없다."
+      "claim": "Double Block, 누설등급 또는 완전 격리 요구가 두 밸브의 동시 폐쇄를 요구한다면 단순한 1oo2 성공 가정을 적용할 수 없고 실제 Safe State 기준으로 구조를 정의해야 한다.",
+      "description": "Double Block, 누설등급 또는 완전 격리 요구가 두 밸브의 동시 폐쇄를 요구한다면 단순한 1oo2 성공 가정을 적용할 수 없고 실제 Safe State 기준으로 구조를 정의해야 한다."
     },
     {
       "id": "hipps_architecture_not_universal",
@@ -355,7 +355,7 @@
     {
       "id": "hipps_logic_solver_role",
       "anchor_id": "hipps_logic_solver_role",
-      "statement": "로직 솔버는 SRS에 따라 보팅, 트립 래치, 여자·소자 출력, 고장 처리 및 복귀 조건을 결정론적으로 처리한다.",
+      "statement": "HIPPS Logic Solver는 Sensor voting, trip latching, output energization 또는 de-energization, fault handling과 Reset permissive를 SRS에 따라 결정론적으로 수행해야 한다.",
       "importance": "core",
       "keywords": [
         "logic solver",
@@ -370,7 +370,7 @@
         "reset permissive"
       ],
       "accepted_explanations": [
-        "로직 솔버는 SRS에 따라 보팅, 트립 래치, 여자·소자 출력, 고장 처리 및 복귀 조건을 결정론적으로 처리한다.",
+        "HIPPS Logic Solver는 Sensor voting, trip latching, output energization 또는 de-energization, fault handling과 Reset permissive를 SRS에 따라 결정론적으로 수행해야 한다.",
         "기능경계, 적용조건, Voting 가정과 현장 시험·운영관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -378,8 +378,8 @@
       ],
       "grading_notes": "HIPPS의 과압 예방 메커니즘, 2oo3·1oo2 조건부 해석, Relief System 비교와 전체 SIF 수명주기 증거를 평가한다.",
       "source_basis": "docs/topic_sheets/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture.md",
-      "claim": "로직 솔버는 SRS에 따라 보팅, 트립 래치, 여자·소자 출력, 고장 처리 및 복귀 조건을 결정론적으로 처리한다.",
-      "description": "로직 솔버는 SRS에 따라 보팅, 트립 래치, 여자·소자 출력, 고장 처리 및 복귀 조건을 결정론적으로 처리한다."
+      "claim": "HIPPS Logic Solver는 Sensor voting, trip latching, output energization 또는 de-energization, fault handling과 Reset permissive를 SRS에 따라 결정론적으로 수행해야 한다.",
+      "description": "HIPPS Logic Solver는 Sensor voting, trip latching, output energization 또는 de-energization, fault handling과 Reset permissive를 SRS에 따라 결정론적으로 수행해야 한다."
     },
     {
       "id": "hipps_final_element_chain",
@@ -442,7 +442,7 @@
     {
       "id": "hipps_closure_time_and_surge",
       "anchor_id": "hipps_closure_time_and_surge",
-      "statement": "밸브 폐쇄 특성은 과도한 압력서지를 방지하면서 공정안전시간 내에 필요한 차단 성능을 확보하도록 검토한다.",
+      "statement": "밸브를 빠르게 닫는 것만으로 충분하지 않으며 과도한 Surge 또는 압력파를 유발하지 않으면서 Process Safety Time 안에 요구 차단량에 도달하도록 Closing Profile을 검토해야 한다.",
       "importance": "core",
       "keywords": [
         "closure time",
@@ -457,7 +457,7 @@
         "closing profile"
       ],
       "accepted_explanations": [
-        "밸브 폐쇄 특성은 과도한 압력서지를 방지하면서 공정안전시간 내에 필요한 차단 성능을 확보하도록 검토한다.",
+        "밸브를 빠르게 닫는 것만으로 충분하지 않으며 과도한 Surge 또는 압력파를 유발하지 않으면서 Process Safety Time 안에 요구 차단량에 도달하도록 Closing Profile을 검토해야 한다.",
         "기능경계, 적용조건, Voting 가정과 현장 시험·운영관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -465,13 +465,13 @@
       ],
       "grading_notes": "HIPPS의 과압 예방 메커니즘, 2oo3·1oo2 조건부 해석, Relief System 비교와 전체 SIF 수명주기 증거를 평가한다.",
       "source_basis": "docs/topic_sheets/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture.md",
-      "claim": "밸브 폐쇄 특성은 과도한 압력서지를 방지하면서 공정안전시간 내에 필요한 차단 성능을 확보하도록 검토한다.",
-      "description": "밸브 폐쇄 특성은 과도한 압력서지를 방지하면서 공정안전시간 내에 필요한 차단 성능을 확보하도록 검토한다."
+      "claim": "밸브를 빠르게 닫는 것만으로 충분하지 않으며 과도한 Surge 또는 압력파를 유발하지 않으면서 Process Safety Time 안에 요구 차단량에 도달하도록 Closing Profile을 검토해야 한다.",
+      "description": "밸브를 빠르게 닫는 것만으로 충분하지 않으며 과도한 Surge 또는 압력파를 유발하지 않으면서 Process Safety Time 안에 요구 차단량에 도달하도록 Closing Profile을 검토해야 한다."
     },
     {
       "id": "hipps_tight_shutoff_and_leakage",
       "anchor_id": "hipps_tight_shutoff_and_leakage",
-      "statement": "시트 누설, 차단등급, 배관 체적 및 하류 감압 조건을 고려하여 차단 후 잔류압력과 유입량을 제한할 수 있는지 평가한다.",
+      "statement": "HIPPS 차단 후 잔류압력과 지속 유입을 제한하려면 Seat Leakage, Shutoff Class, 배관 체적과 downstream depressurization 조건을 함께 확인해야 한다.",
       "importance": "core",
       "keywords": [
         "seat leakage",
@@ -486,7 +486,7 @@
         "depressurization"
       ],
       "accepted_explanations": [
-        "시트 누설, 차단등급, 배관 체적 및 하류 감압 조건을 고려하여 차단 후 잔류압력과 유입량을 제한할 수 있는지 평가한다.",
+        "HIPPS 차단 후 잔류압력과 지속 유입을 제한하려면 Seat Leakage, Shutoff Class, 배관 체적과 downstream depressurization 조건을 함께 확인해야 한다.",
         "기능경계, 적용조건, Voting 가정과 현장 시험·운영관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -494,13 +494,13 @@
       ],
       "grading_notes": "HIPPS의 과압 예방 메커니즘, 2oo3·1oo2 조건부 해석, Relief System 비교와 전체 SIF 수명주기 증거를 평가한다.",
       "source_basis": "docs/topic_sheets/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture.md",
-      "claim": "시트 누설, 차단등급, 배관 체적 및 하류 감압 조건을 고려하여 차단 후 잔류압력과 유입량을 제한할 수 있는지 평가한다.",
-      "description": "시트 누설, 차단등급, 배관 체적 및 하류 감압 조건을 고려하여 차단 후 잔류압력과 유입량을 제한할 수 있는지 평가한다."
+      "claim": "HIPPS 차단 후 잔류압력과 지속 유입을 제한하려면 Seat Leakage, Shutoff Class, 배관 체적과 downstream depressurization 조건을 함께 확인해야 한다.",
+      "description": "HIPPS 차단 후 잔류압력과 지속 유입을 제한하려면 Seat Leakage, Shutoff Class, 배관 체적과 downstream depressurization 조건을 함께 확인해야 한다."
     },
     {
       "id": "hipps_pfdavg_allocation",
       "anchor_id": "hipps_pfdavg_allocation",
-      "statement": "저요구 모드 안전계장시스템의 PFD는 안전기능 수행에 필요한 시스템 요소와 유틸리티를 포함하여 평가한다. 평가 결과는 진단범위, 위험고장 검출 및 정기시험 간격·검출능력, 수리 조건에 의존하므로 해당 가정을 명시한다. 운전자 조치가 안전기능에 포함되면 그 조치의 신뢰성도 별도로 평가한다.",
+      "statement": "HIPPS의 Achieved PFDavg는 Sensor, Logic Solver와 Final Element의 고장확률, 공통원인, 진단, Proof Test Interval·Coverage와 사람오류를 포함하여 전체 SIF로 계산한다.",
       "importance": "core",
       "keywords": [
         "PFDavg",
@@ -515,7 +515,7 @@
         "human error"
       ],
       "accepted_explanations": [
-        "저요구 모드 안전계장시스템의 PFD는 안전기능 수행에 필요한 시스템 요소와 유틸리티를 포함하여 평가한다. 평가 결과는 진단범위, 위험고장 검출 및 정기시험 간격·검출능력, 수리 조건에 의존하므로 해당 가정을 명시한다. 운전자 조치가 안전기능에 포함되면 그 조치의 신뢰성도 별도로 평가한다.",
+        "HIPPS의 Achieved PFDavg는 Sensor, Logic Solver와 Final Element의 고장확률, 공통원인, 진단, Proof Test Interval·Coverage와 사람오류를 포함하여 전체 SIF로 계산한다.",
         "기능경계, 적용조건, Voting 가정과 현장 시험·운영관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -523,13 +523,13 @@
       ],
       "grading_notes": "HIPPS의 과압 예방 메커니즘, 2oo3·1oo2 조건부 해석, Relief System 비교와 전체 SIF 수명주기 증거를 평가한다.",
       "source_basis": "docs/topic_sheets/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture.md",
-      "claim": "저요구 모드 안전계장시스템의 PFD는 안전기능 수행에 필요한 시스템 요소와 유틸리티를 포함하여 평가한다. 평가 결과는 진단범위, 위험고장 검출 및 정기시험 간격·검출능력, 수리 조건에 의존하므로 해당 가정을 명시한다. 운전자 조치가 안전기능에 포함되면 그 조치의 신뢰성도 별도로 평가한다.",
+      "claim": "HIPPS의 Achieved PFDavg는 Sensor, Logic Solver와 Final Element의 고장확률, 공통원인, 진단, Proof Test Interval·Coverage와 사람오류를 포함하여 전체 SIF로 계산한다.",
       "description": "HIPPS의 Achieved PFDavg는 Sensor, Logic Solver와 Final Element의 고장확률, 공통원인, 진단, Proof Test Interval·Coverage와 사람오류를 포함하여 전체 SIF로 계산한다."
     },
     {
       "id": "hipps_target_vs_achieved_sil",
       "anchor_id": "hipps_target_vs_achieved_sil",
-      "statement": "목표 SIL과 달성 SIL을 구분하며 개별 구성기기의 인증이 전체 HIPPS의 SIL을 보장하지는 않는다.",
+      "statement": "위험분석이 요구하는 Target SIL과 설계·시험으로 입증한 Achieved SIL을 구분하며 개별 인증기기의 SIL 표시만으로 전체 HIPPS의 SIL을 확정하지 않는다.",
       "importance": "core",
       "keywords": [
         "target SIL",
@@ -544,7 +544,7 @@
         "SIF verification"
       ],
       "accepted_explanations": [
-        "목표 SIL과 달성 SIL을 구분하며 개별 구성기기의 인증이 전체 HIPPS의 SIL을 보장하지는 않는다.",
+        "위험분석이 요구하는 Target SIL과 설계·시험으로 입증한 Achieved SIL을 구분하며 개별 인증기기의 SIL 표시만으로 전체 HIPPS의 SIL을 확정하지 않는다.",
         "기능경계, 적용조건, Voting 가정과 현장 시험·운영관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -552,8 +552,8 @@
       ],
       "grading_notes": "HIPPS의 과압 예방 메커니즘, 2oo3·1oo2 조건부 해석, Relief System 비교와 전체 SIF 수명주기 증거를 평가한다.",
       "source_basis": "docs/topic_sheets/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture.md",
-      "claim": "목표 SIL과 달성 SIL을 구분하며 개별 구성기기의 인증이 전체 HIPPS의 SIL을 보장하지는 않는다.",
-      "description": "목표 SIL과 달성 SIL을 구분하며 개별 구성기기의 인증이 전체 HIPPS의 SIL을 보장하지는 않는다."
+      "claim": "위험분석이 요구하는 Target SIL과 설계·시험으로 입증한 Achieved SIL을 구분하며 개별 인증기기의 SIL 표시만으로 전체 HIPPS의 SIL을 확정하지 않는다.",
+      "description": "위험분석이 요구하는 Target SIL과 설계·시험으로 입증한 Achieved SIL을 구분하며 개별 인증기기의 SIL 표시만으로 전체 HIPPS의 SIL을 확정하지 않는다."
     },
     {
       "id": "hipps_independence_from_bpcs",
@@ -703,7 +703,7 @@
     {
       "id": "hipps_srs_moc_revalidation",
       "anchor_id": "hipps_srs_moc_revalidation",
-      "statement": "SRS에 원인, 측정변수, 트립 설정값, 보팅, 안전상태, 응답시간, 복귀, 경보, 바이패스, 시험 간격 및 성능기준을 정의하고 변경관리와 재검증을 수행한다.",
+      "statement": "SRS에는 원인, 측정변수, Trip Setpoint, Voting, Safe State, 응답시간, Reset, Alarm, Bypass, 시험주기와 성능기준을 정의하고 변경 시 MOC와 Revalidation으로 갱신해야 한다.",
       "importance": "core",
       "keywords": [
         "SRS",
@@ -718,7 +718,7 @@
         "performance criteria"
       ],
       "accepted_explanations": [
-        "SRS에 원인, 측정변수, 트립 설정값, 보팅, 안전상태, 응답시간, 복귀, 경보, 바이패스, 시험 간격 및 성능기준을 정의하고 변경관리와 재검증을 수행한다.",
+        "SRS에는 원인, 측정변수, Trip Setpoint, Voting, Safe State, 응답시간, Reset, Alarm, Bypass, 시험주기와 성능기준을 정의하고 변경 시 MOC와 Revalidation으로 갱신해야 한다.",
         "기능경계, 적용조건, Voting 가정과 현장 시험·운영관리까지 인과적으로 연결한다."
       ],
       "rejected_explanations": [
@@ -726,8 +726,8 @@
       ],
       "grading_notes": "HIPPS의 과압 예방 메커니즘, 2oo3·1oo2 조건부 해석, Relief System 비교와 전체 SIF 수명주기 증거를 평가한다.",
       "source_basis": "docs/topic_sheets/hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture.md",
-      "claim": "SRS에 원인, 측정변수, 트립 설정값, 보팅, 안전상태, 응답시간, 복귀, 경보, 바이패스, 시험 간격 및 성능기준을 정의하고 변경관리와 재검증을 수행한다.",
-      "description": "SRS에 원인, 측정변수, 트립 설정값, 보팅, 안전상태, 응답시간, 복귀, 경보, 바이패스, 시험 간격 및 성능기준을 정의하고 변경관리와 재검증을 수행한다."
+      "claim": "SRS에는 원인, 측정변수, Trip Setpoint, Voting, Safe State, 응답시간, Reset, Alarm, Bypass, 시험주기와 성능기준을 정의하고 변경 시 MOC와 Revalidation으로 갱신해야 한다.",
+      "description": "SRS에는 원인, 측정변수, Trip Setpoint, Voting, Safe State, 응답시간, Reset, Alarm, Bypass, 시험주기와 성능기준을 정의하고 변경 시 MOC와 Revalidation으로 갱신해야 한다."
     }
   ]
 }

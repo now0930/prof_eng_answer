@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .stage_ontology_refinement import BASELINE, RESTORATION_HEAD, anchor_index, git, git_blobs, source_path
+    from .stage_ontology_refinement import BASELINE, RESTORATION_HEAD, RUNTIME_SOURCE_BASELINE, anchor_index, git, git_blobs, source_path
 else:
-    from stage_ontology_refinement import BASELINE, RESTORATION_HEAD, anchor_index, git, git_blobs, source_path
+    from stage_ontology_refinement import BASELINE, RESTORATION_HEAD, RUNTIME_SOURCE_BASELINE, anchor_index, git, git_blobs, source_path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = Path("reports/ontology_refinement")
@@ -78,7 +78,10 @@ def reconcile(root=ROOT):
                     snapshots = git_blobs(root, [f"{commit}:{name}" for commit in [*commits, BASELINE]])
                     historical_sources[name] = [anchor_index(json.loads(raw)) for raw in snapshots.values()]
                 if name not in restored_sources:
-                    restored_sources[name] = anchor_index(json.loads(git(root, "show", f"{RESTORATION_HEAD}:{name}")))
+                    raw = git(root, "show", f"{RUNTIME_SOURCE_BASELINE}:{name}")
+                    if source_path(root, name).read_bytes() != raw:
+                        raise ValueError(f"unrecorded source change: {name}")
+                    restored_sources[name] = anchor_index(json.loads(raw))
                 reviewed = row["statement"]
                 recorded = any(anchors.get(row["anchor_id"], {}).get("statement") == reviewed
                                for anchors in historical_sources[name])

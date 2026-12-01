@@ -110,7 +110,7 @@
       "rules": [],
       "key_terms": [
         "sis_sif_relation",
-        "SIS는 하나 이상의 안전계장기능(SIF)을 구현하는 안전계장시스템이다.",
+        "SIS는 하나 이상의 SIF를 구현하는 계장 시스템이다.",
         "SIS",
         "하나",
         "이상의",
@@ -166,7 +166,7 @@
         "Safety Integrity 이산",
         "Integrity 이산 수준이다",
         "sif_end_to_end_boundary",
-        "안전계장기능(SIF)은 센서, 로직솔버, 최종제어요소 및 관련 지원요소를 포함한 전체 안전기능 경로로 평가한다.",
+        "SIF는 Sensor, Logic Solver, Final Element와 관련 지원요소의 전체 안전 기능 경로로 평가한다.",
         "Sensor",
         "Logic",
         "Solver",
@@ -203,7 +203,7 @@
         "안전 기능 경로로",
         "기능 경로로 평가한다",
         "risk_to_srs_flow",
-        "위험요인 및 위험도 분석 결과를 보호계층 할당과 안전요구사항 명세(SRS)의 기능·무결성 요구로 연결한다.",
+        "Hazard와 Risk 분석 결과는 보호계층 할당과 SRS의 기능·무결성 요구로 연결된다.",
         "Hazard",
         "Risk",
         "분석",
@@ -2270,11 +2270,11 @@
       ]
     },
     "truth_schema": [
-      "SIS는 하나 이상의 안전계장기능(SIF)을 구현하는 안전계장시스템이다.",
+      "SIS는 하나 이상의 SIF를 구현하는 계장 시스템이다.",
       "SIL은 개별 제품명이 아니라 Safety Function에 요구되는 Safety Integrity의 이산 수준이다.",
-      "안전계장기능(SIF)은 센서, 로직솔버, 최종제어요소 및 관련 지원요소를 포함한 전체 안전기능 경로로 평가한다.",
-      "위험요인 및 위험도 분석 결과를 보호계층 할당과 안전요구사항 명세(SRS)의 기능·무결성 요구로 연결한다.",
-      "SRS는 안전기능 요구와 안전무결성 요구를 구분하여 규정한다. 요구사항이 상세하고 명확할수록 설계자의 해석 여지와 오류 가능성을 줄일 수 있다.",
+      "SIF는 Sensor, Logic Solver, Final Element와 관련 지원요소의 전체 안전 기능 경로로 평가한다.",
+      "Hazard와 Risk 분석 결과는 보호계층 할당과 SRS의 기능·무결성 요구로 연결된다.",
+      "SRS는 안전 기능과 안전 무결성 요구를 구분해 규정하며, 상세하고 정밀할수록 설계자의 해석 여지가 줄어 오류 가능성을 낮춘다.",
       "Safety Application Program은 Safety PLC의 안전 관련 로직을 구현하며, 프로그램 로직이 안전 기능 명세를 올바르고 빠짐없이 구현하는지 검증해야 한다.",
       "Safety Software는 명세, 설계, 구현, 통합, Verification, Validation, 운전지원 및 변경의 수명주기로 관리한다.",
       "Random Hardware Failure는 시간에 따른 물리적 열화에서 발생하는 확률적 고장이다.",
@@ -2294,7 +2294,7 @@
       "Tool Qualification은 Tool 오류의 Safety 영향과 후속 단계의 오류 검출 가능성을 근거로 정한다.",
       "Siemens Safety Integrated의 재사용 F-block은 시험·승인된 block signature와 사용 instruction version을 기록하고, 재사용 시 일치 여부를 확인한다. 기록된 instruction version이 달라지면 기능 차이를 검토하고 block을 재시험·재승인한다. 이 절차를 모든 제조사 library의 보편 규칙으로 확대하지 않는다.",
       "안전수명주기 기록에서 Hazard/Risk 분석, 안전 요구사항, 안전기능 할당, 설계와 Verification 간 추적성을 유지한다.",
-      "SIS 변경은 무단·성급한 변경을 방지하는 관리절차로 통제한다. 유능한 인원이 설계·구현하고 안전 검증을 통해 안전기능과 무결성의 유지 여부를 확인한다.",
+      "SIS 변경은 무단 변경을 막고 성급한 변경을 방지하는 관리 절차로 통제하며, 안전기능과 무결성이 유지됨을 Safety Verification으로 확인하고 유능한 인원이 설계·구현한다.",
       "Override는 승인·보안·기록·감시·검토·Reset 절차로 관리한다. 유지보수 중 Bypass가 불가피하면 임시 방벽이나 작업허가 등으로 동등한 안전수준을 확보하고, 작업 뒤 복구와 시험을 수행한다.",
       "Functional Safety Audit은 수명주기 활동과 관리체계가 계획대로 수행되는지 확인한다.",
       "Competence는 역할별 교육, 경험, 책임과 평가 근거로 관리한다.",
@@ -3028,58 +3028,16 @@
     "authority": "deterministic_topic_contract",
     "score_effect": "downstream_deterministic_only",
     "facts": [
-      {
-        "fact_id": "software_test_controls_systematic_faults",
-        "subject": "software_test",
-        "predicate": "controls",
-        "object": "systematic_fault",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "hft_is_hardware_architecture_constraint",
-        "subject": "hardware_fault_tolerance",
-        "predicate": "distinct_from",
-        "object": "integration_test",
-        "polarity": "positive"
-      }
+      {"fact_id": "software_test_controls_systematic_faults", "subject": "software_test", "predicate": "controls", "object": "systematic_fault", "polarity": "positive"},
+      {"fact_id": "hft_is_hardware_architecture_constraint", "subject": "hardware_fault_tolerance", "predicate": "distinct_from", "object": "integration_test", "polarity": "positive"}
     ],
     "requirement_rules": [
-      {
-        "requirement_id": "systematic_random_integrity_boundary",
-        "required_fact_ids": [
-          "software_test_controls_systematic_faults"
-        ],
-        "minimum_match_count": 1,
-        "score_group_id": "sw04_unit_test"
-      },
-      {
-        "requirement_id": "hardware_architecture_test_boundary",
-        "required_fact_ids": [
-          "hft_is_hardware_architecture_constraint"
-        ],
-        "minimum_match_count": 1,
-        "score_group_id": "sw04_integration_test"
-      }
+      {"requirement_id": "systematic_random_integrity_boundary", "required_fact_ids": ["software_test_controls_systematic_faults"], "minimum_match_count": 1, "score_group_id": "sw04_unit_test"},
+      {"requirement_id": "hardware_architecture_test_boundary", "required_fact_ids": ["hft_is_hardware_architecture_constraint"], "minimum_match_count": 1, "score_group_id": "sw04_integration_test"}
     ],
     "invariant_bindings": [
-      {
-        "invariant_code": "SOFTWARE_TEST_AS_RANDOM_HARDWARE_INTEGRITY",
-        "rule_id": "sw05_fatal_software_test_is_random_hardware_integrity",
-        "classification": "fatal",
-        "requirement_refs": [
-          "systematic_random_integrity_boundary"
-        ],
-        "recommended_ceiling": 14.5
-      },
-      {
-        "invariant_code": "HARDWARE_ARCHITECTURE_AS_INTEGRATION_TEST",
-        "rule_id": "sw05_fatal_hft_is_integration_test",
-        "classification": "fatal",
-        "requirement_refs": [
-          "hardware_architecture_test_boundary"
-        ],
-        "recommended_ceiling": 14.5
-      }
+      {"invariant_code": "SOFTWARE_TEST_AS_RANDOM_HARDWARE_INTEGRITY", "rule_id": "sw05_fatal_software_test_is_random_hardware_integrity", "classification": "fatal", "requirement_refs": ["systematic_random_integrity_boundary"], "recommended_ceiling": 14.5},
+      {"invariant_code": "HARDWARE_ARCHITECTURE_AS_INTEGRATION_TEST", "rule_id": "sw05_fatal_hft_is_integration_test", "classification": "fatal", "requirement_refs": ["hardware_architecture_test_boundary"], "recommended_ceiling": 14.5}
     ]
   },
   "revision_notes": [

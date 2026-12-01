@@ -7,7 +7,7 @@
     {
       "id": "internal_external_leakage_boundary",
       "anchor_id": "internal_external_leakage_boundary",
-      "statement": "시트를 통과하는 내부 누설은 닫힌 밸브의 트림을 통한 누설이다. 외부 대기 누설은 스템·축 패킹, 보닛 및 몸체 접합부를 통해 대기로 방출되는 누설이다.",
+      "statement": "Internal through-seat leakage는 닫힌 밸브의 trim을 통과하는 내부 누설이고 external atmospheric leakage는 stem·shaft packing, bonnet와 body joint를 통해 대기로 방출되는 외부 누설이다.",
       "importance": "core",
       "keywords": [
         "internal through-seat leakage",
@@ -30,7 +30,7 @@
         "Internal through-seat leakage는 닫힌 밸브의 trim을 통과하는 내부 누설"
       ],
       "accepted_explanations": [
-        "시트를 통과하는 내부 누설은 닫힌 밸브의 트림을 통한 누설이다. 외부 대기 누설은 스템·축 패킹, 보닛 및 몸체 접합부를 통해 대기로 방출되는 누설이다.",
+        "Internal through-seat leakage는 닫힌 밸브의 trim을 통과하는 내부 누설이고 external atmospheric leakage는 stem·shaft packing, bonnet와 body joint를 통해 대기로 방출되는 외부 누설이다.",
         "Leakage path→governing class와 test condition→seat·packing mechanism→measurement basis→uncertainty-aware acceptance→repair→as-left verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -38,7 +38,7 @@
       ],
       "grading_notes": "Internal·external leakage, class-test condition dependency, seat material·load·direction, packing-emission trade-off, reference conversion, uncertainty, lifecycle workflow와 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions.md; Control Valve Handbook seat leakage, shutoff classification, packing and emissions sections; Control Valve Primer seat sealing, packing and field-maintenance sections; Topic 1 actuator-force/seat-load, Topic 3 packing-friction/dynamic-response, Topic 8 cavitation-flashing damage, Topic 10 balanced-trim/seal, Topic 11 positioner-calibration and Topic 12 diagnostic source packs; Topic 14 severe-service, Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic13_seat_leakage_packing_emissions_requirements.md.",
-      "claim": "시트를 통과하는 내부 누설은 닫힌 밸브의 트림을 통한 누설이다. 외부 대기 누설은 스템·축 패킹, 보닛 및 몸체 접합부를 통해 대기로 방출되는 누설이다.",
+      "claim": "Internal through-seat leakage는 닫힌 밸브의 trim을 통과하는 내부 누설이고 external atmospheric leakage는 stem·shaft packing, bonnet와 body joint를 통해 대기로 방출되는 외부 누설이다.",
       "description": "internal_external_leakage_boundary 계약을 평가한다."
     },
     {
@@ -1276,7 +1276,7 @@
     {
       "id": "orientation_thermal_cycle_history",
       "anchor_id": "orientation_thermal_cycle_history",
-      "statement": "밸브 설치방향, 온도상태, 압력 반복 이력, 행정 반복 이력 및 장기 운전 이력은 시트·패킹 누설 평가의 현장 조건이다.",
+      "statement": "Valve orientation, thermal state, pressure cycle, stroke cycle와 long-term service history는 seat·packing leakage의 field context이다.",
       "importance": "core",
       "keywords": [
         "orientation_thermal_cycle_history",
@@ -1293,7 +1293,7 @@
         "orientation thermal cycle history control valve"
       ],
       "accepted_explanations": [
-        "밸브 설치방향, 온도상태, 압력 반복 이력, 행정 반복 이력 및 장기 운전 이력은 시트·패킹 누설 평가의 현장 조건이다.",
+        "Valve orientation, thermal state, pressure cycle, stroke cycle와 long-term service history는 seat·packing leakage의 field context이다.",
         "Leakage path→governing class와 test condition→seat·packing mechanism→measurement basis→uncertainty-aware acceptance→repair→as-left verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -1301,13 +1301,13 @@
       ],
       "grading_notes": "Internal·external leakage, class-test condition dependency, seat material·load·direction, packing-emission trade-off, reference conversion, uncertainty, lifecycle workflow와 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions.md; Control Valve Handbook seat leakage, shutoff classification, packing and emissions sections; Control Valve Primer seat sealing, packing and field-maintenance sections; Topic 1 actuator-force/seat-load, Topic 3 packing-friction/dynamic-response, Topic 8 cavitation-flashing damage, Topic 10 balanced-trim/seal, Topic 11 positioner-calibration and Topic 12 diagnostic source packs; Topic 14 severe-service, Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic13_seat_leakage_packing_emissions_requirements.md.",
-      "claim": "밸브 설치방향, 온도상태, 압력 반복 이력, 행정 반복 이력 및 장기 운전 이력은 시트·패킹 누설 평가의 현장 조건이다.",
+      "claim": "Valve orientation, thermal state, pressure cycle, stroke cycle와 long-term service history는 seat·packing leakage의 field context이다.",
       "description": "orientation_thermal_cycle_history 계약을 평가한다."
     },
     {
       "id": "specification_test_lifecycle_workflow",
       "anchor_id": "specification_test_lifecycle_workflow",
-      "statement": "누설 관리는 사양 정의, 선정, 공장시험, 설치, 시운전, 감시, 정비 및 정비 후 검증으로 이어지는 업무 절차를 구성한다.",
+      "statement": "Leakage 관리 workflow는 specification→selection→shop test→installation→commissioning→monitoring→maintenance→as-left verification 순서로 구성한다.",
       "importance": "core",
       "keywords": [
         "specification_test_lifecycle_workflow",
@@ -1324,7 +1324,7 @@
         "specification test lifecycle workflow control valve"
       ],
       "accepted_explanations": [
-        "누설 관리는 사양 정의, 선정, 공장시험, 설치, 시운전, 감시, 정비 및 정비 후 검증으로 이어지는 업무 절차를 구성한다.",
+        "Leakage 관리 workflow는 specification→selection→shop test→installation→commissioning→monitoring→maintenance→as-left verification 순서로 구성한다.",
         "Leakage path→governing class와 test condition→seat·packing mechanism→measurement basis→uncertainty-aware acceptance→repair→as-left verification의 인과관계를 설명한다."
       ],
       "rejected_explanations": [
@@ -1332,7 +1332,7 @@
       ],
       "grading_notes": "Internal·external leakage, class-test condition dependency, seat material·load·direction, packing-emission trade-off, reference conversion, uncertainty, lifecycle workflow와 Topic 경계를 논리적으로 연결하는지 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions.md; Control Valve Handbook seat leakage, shutoff classification, packing and emissions sections; Control Valve Primer seat sealing, packing and field-maintenance sections; Topic 1 actuator-force/seat-load, Topic 3 packing-friction/dynamic-response, Topic 8 cavitation-flashing damage, Topic 10 balanced-trim/seal, Topic 11 positioner-calibration and Topic 12 diagnostic source packs; Topic 14 severe-service, Topic 15 SIS-ESD-PST and Topic 16 lifecycle boundaries; gemini_script/20260805_topic13_seat_leakage_packing_emissions_requirements.md.",
-      "claim": "누설 관리는 사양 정의, 선정, 공장시험, 설치, 시운전, 감시, 정비 및 정비 후 검증으로 이어지는 업무 절차를 구성한다.",
+      "claim": "Leakage 관리 workflow는 specification→selection→shop test→installation→commissioning→monitoring→maintenance→as-left verification 순서로 구성한다.",
       "description": "specification_test_lifecycle_workflow 계약을 평가한다."
     },
     {
@@ -1942,7 +1942,7 @@
   ],
   "topic_label": "시트 누설·차단 등급·패킹·비산배출",
   "core_facts": [
-    "시트를 통과하는 내부 누설은 닫힌 밸브의 트림을 통한 누설이다. 외부 대기 누설은 스템·축 패킹, 보닛 및 몸체 접합부를 통해 대기로 방출되는 누설이다.",
+    "Internal through-seat leakage는 닫힌 밸브의 trim을 통과하는 내부 누설이고 external atmospheric leakage는 stem·shaft packing, bonnet와 body joint를 통해 대기로 방출되는 외부 누설이다.",
     "Shutoff 또는 leakage class는 지정된 시험절차에서 허용 누설량을 분류하는 구매·검사 계약이며 실제 공정의 모든 운전조건을 자동 보증하지 않는다.",
     "Leakage class는 test medium, inlet·outlet pressure, pressure direction, temperature, duration, stabilization과 measurement basis를 함께 명시해야 의미가 있다.",
     "Shop shutoff test의 결과와 field operating leakage는 fluid property, temperature, differential pressure, contamination와 cycling history가 달라 직접 동일시할 수 없다.",
@@ -1981,8 +1981,8 @@
     "Packing leakage 조치는 controlled gland adjustment, packing replacement, stem·shaft surface와 packing-box inspection을 포함하며 과도한 조임을 피한다.",
     "Emerson Lifecycle Services의 특정 valve repair report 사례는 as-found/as-left 진단 상태와 정비 후 seat-leakage 시험 basis를 구분해 기록한다. 조건이 다른 결과를 직접 비교해 repair 효과를 단정하지 않으며, 이를 모든 수리기록의 보편 의무로 일반화하지 않는다.",
     "Seat leakage acceptance와 packing fugitive-emission acceptance는 leakage path, method, unit와 governing requirement가 다르므로 별도 판정한다.",
-    "밸브 설치방향, 온도상태, 압력 반복 이력, 행정 반복 이력 및 장기 운전 이력은 시트·패킹 누설 평가의 현장 조건이다.",
-    "누설 관리는 사양 정의, 선정, 공장시험, 설치, 시운전, 감시, 정비 및 정비 후 검증으로 이어지는 업무 절차를 구성한다.",
+    "Valve orientation, thermal state, pressure cycle, stroke cycle와 long-term service history는 seat·packing leakage의 field context이다.",
+    "Leakage 관리 workflow는 specification→selection→shop test→installation→commissioning→monitoring→maintenance→as-left verification 순서로 구성한다.",
     "Leakage 측정은 instrument calibration, range, resolution, detection limit, repeatability와 measurement uncertainty를 함께 보고한다.",
     "Background contamination, temperature drift, insufficient stabilization와 detection limit는 false pass 또는 false fail을 만들 수 있다.",
     "Leakage class, test procedure와 emission qualification은 적용 standard, edition, amendment와 purchaser requirement를 exact citation으로 확인한다.",

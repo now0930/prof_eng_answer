@@ -23,6 +23,7 @@ BASELINE = "a4dccee12f185254bb9286c73a1f88c38d69daa2"
 STYLE_HEAD = "a210954eec6efa2ad3bb75177d39d1d3b953b099"
 INTEGRATED_MAIN = "df499ba8643dc29225a91bd852b3561dc94f54b5"
 RESTORATION_HEAD = "a4a8ba003a3b4f9f48e003bd554816af0daea54e"
+RUNTIME_SOURCE_BASELINE = "df499ba8643dc29225a91bd852b3561dc94f54b5"
 SOURCE_FILES = ("fact_anchor.json", "logic_check.json", "model_answer.json", "topic_importance.json")
 DISPOSITIONS = {
     "STYLE_ONLY", "KEEP", "SPLIT_PROPOSAL", "TECHNICAL_REVIEW",
@@ -132,6 +133,11 @@ def verified_source_history(root: Path, originals: dict[str, bytes]) -> dict[str
                     and anchor_index(before).keys() == anchor_index(after).keys(),
                     f"historical anchor identity mismatch: {relative}")
         current[relative] = updated
+    # The reviewed draft remains in Git history. Runtime sources were restored
+    # to the integrated main baseline without publishing draft wording.
+    refs = {path: f"{RUNTIME_SOURCE_BASELINE}:{path}" for path in current}
+    baseline = git_blobs(root, list(refs.values()))
+    current = {path: baseline[ref] for path, ref in refs.items()}
     for relative, expected in current.items():
         require(source_path(root, relative).read_bytes() == expected,
                 f"unrecorded source change: {relative}")

@@ -37,7 +37,7 @@
     {
       "id": "iiot_layered_architecture_device_edge_platform_cloud",
       "anchor_id": "iiot_layered_architecture_device_edge_platform_cloud",
-      "statement": "IIoT 아키텍처는 일반적으로 기기·제어, 엣지·게이트웨이, 데이터·플랫폼, 응용·기업·클라우드 계층으로 역할을 분리한다. 계층별 책임, 데이터 계약, 보안 및 가용성 경계를 명시한다.",
+      "statement": "IIoT 아키텍처는 일반적으로 Device/Control, Edge/Gateway, Data/Platform, Application/Enterprise/Cloud 계층으로 역할을 분리하고, 각 계층의 책임·데이터 계약·보안·가용성 경계를 명시해야 한다.",
       "importance": "must",
       "keywords": [
         "Device",
@@ -61,8 +61,8 @@
       ],
       "grading_notes": "Device–Edge–Cloud의 기본 architecture contract다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "IIoT 아키텍처는 일반적으로 기기·제어, 엣지·게이트웨이, 데이터·플랫폼, 응용·기업·클라우드 계층으로 역할을 분리한다. 계층별 책임, 데이터 계약, 보안 및 가용성 경계를 명시한다.",
-      "description": "IIoT 아키텍처는 일반적으로 기기·제어, 엣지·게이트웨이, 데이터·플랫폼, 응용·기업·클라우드 계층으로 역할을 분리한다. 계층별 책임, 데이터 계약, 보안 및 가용성 경계를 명시한다."
+      "claim": "IIoT 아키텍처는 일반적으로 Device/Control, Edge/Gateway, Data/Platform, Application/Enterprise/Cloud 계층으로 역할을 분리하고, 각 계층의 책임·데이터 계약·보안·가용성 경계를 명시해야 한다.",
+      "description": "IIoT 아키텍처는 일반적으로 Device/Control, Edge/Gateway, Data/Platform, Application/Enterprise/Cloud 계층으로 역할을 분리하고, 각 계층의 책임·데이터 계약·보안·가용성 경계를 명시해야 한다."
     },
     {
       "id": "iiot_ot_control_boundary",
@@ -157,7 +157,7 @@
     {
       "id": "iiot_workload_placement_latency_bandwidth_cost",
       "anchor_id": "iiot_workload_placement_latency_bandwidth_cost",
-      "statement": "작업부하의 실행위치는 지연시간, 지터, 대역폭, 데이터량, 개인정보·보안, 계산자원, 운영비용, 장애 시 요구동작 및 중앙관리 필요성을 비교하여 기기·엣지·클라우드 중에서 선정한다.",
+      "statement": "Workload Placement는 latency·jitter·bandwidth, 데이터량, privacy/security, compute resource, 운영비용, 장애 시 요구동작과 중앙집중 관리 필요성을 비교하여 Device·Edge·Cloud 중 실행위치를 결정해야 한다.",
       "importance": "must",
       "keywords": [
         "Workload Placement",
@@ -181,13 +181,13 @@
       ],
       "grading_notes": "Edge–Cloud 설계의 핵심 판단 anchor다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "작업부하의 실행위치는 지연시간, 지터, 대역폭, 데이터량, 개인정보·보안, 계산자원, 운영비용, 장애 시 요구동작 및 중앙관리 필요성을 비교하여 기기·엣지·클라우드 중에서 선정한다.",
-      "description": "작업부하의 실행위치는 지연시간, 지터, 대역폭, 데이터량, 개인정보·보안, 계산자원, 운영비용, 장애 시 요구동작 및 중앙관리 필요성을 비교하여 기기·엣지·클라우드 중에서 선정한다."
+      "claim": "Workload Placement는 latency·jitter·bandwidth, 데이터량, privacy/security, compute resource, 운영비용, 장애 시 요구동작과 중앙집중 관리 필요성을 비교하여 Device·Edge·Cloud 중 실행위치를 결정해야 한다.",
+      "description": "Workload Placement는 latency·jitter·bandwidth, 데이터량, privacy/security, compute resource, 운영비용, 장애 시 요구동작과 중앙집중 관리 필요성을 비교하여 Device·Edge·Cloud 중 실행위치를 결정해야 한다."
     },
     {
       "id": "iiot_offline_degraded_mode",
       "anchor_id": "iiot_offline_degraded_mode",
-      "statement": "클라우드, WAN 또는 플랫폼 단절에 대비하여 엣지 버퍼 용량, 데이터 만료·우선순위, 현장 대체운전·기능저하 모드, 재접속 후 누적 데이터 재전송 및 상태 재동기화를 설계한다.",
+      "statement": "Cloud·WAN·Platform 단절을 고려하여 Edge buffer 용량, 데이터 만료·우선순위, local fallback/degraded mode, 재접속 후 backlog 재전송과 state resynchronization을 설계해야 한다.",
       "importance": "must",
       "keywords": [
         "Offline",
@@ -211,13 +211,13 @@
       ],
       "grading_notes": "resilience와 continuity의 핵심이다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "클라우드, WAN 또는 플랫폼 단절에 대비하여 엣지 버퍼 용량, 데이터 만료·우선순위, 현장 대체운전·기능저하 모드, 재접속 후 누적 데이터 재전송 및 상태 재동기화를 설계한다.",
-      "description": "클라우드, WAN 또는 플랫폼 단절에 대비하여 엣지 버퍼 용량, 데이터 만료·우선순위, 현장 대체운전·기능저하 모드, 재접속 후 누적 데이터 재전송 및 상태 재동기화를 설계한다."
+      "claim": "Cloud·WAN·Platform 단절을 고려하여 Edge buffer 용량, 데이터 만료·우선순위, local fallback/degraded mode, 재접속 후 backlog 재전송과 state resynchronization을 설계해야 한다.",
+      "description": "Cloud·WAN·Platform 단절을 고려하여 Edge buffer 용량, 데이터 만료·우선순위, local fallback/degraded mode, 재접속 후 backlog 재전송과 state resynchronization을 설계해야 한다."
     },
     {
       "id": "iiot_data_contract_timestamp_quality_context",
       "anchor_id": "iiot_data_contract_timestamp_quality_context",
-      "statement": "IIoT 데이터 계약은 값뿐 아니라 단위, 타임스탬프, 품질, 발생원 식별자, 계측범위, 자산·맥락정보 및 스키마 버전을 포함하여 계층 간 동일한 의미를 유지하도록 한다.",
+      "statement": "IIoT 데이터 계약은 value뿐 아니라 unit, timestamp, quality, source identity, engineering range, asset/context와 schema version을 포함하여 Edge·Platform·Cloud에서 동일한 의미로 해석되도록 해야 한다.",
       "importance": "must",
       "keywords": [
         "Data Contract",
@@ -241,8 +241,8 @@
       ],
       "grading_notes": "semantic interoperability의 기반이다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "IIoT 데이터 계약은 값뿐 아니라 단위, 타임스탬프, 품질, 발생원 식별자, 계측범위, 자산·맥락정보 및 스키마 버전을 포함하여 계층 간 동일한 의미를 유지하도록 한다.",
-      "description": "IIoT 데이터 계약은 값뿐 아니라 단위, 타임스탬프, 품질, 발생원 식별자, 계측범위, 자산·맥락정보 및 스키마 버전을 포함하여 계층 간 동일한 의미를 유지하도록 한다."
+      "claim": "IIoT 데이터 계약은 value뿐 아니라 unit, timestamp, quality, source identity, engineering range, asset/context와 schema version을 포함하여 Edge·Platform·Cloud에서 동일한 의미로 해석되도록 해야 한다.",
+      "description": "IIoT 데이터 계약은 value뿐 아니라 unit, timestamp, quality, source identity, engineering range, asset/context와 schema version을 포함하여 Edge·Platform·Cloud에서 동일한 의미로 해석되도록 해야 한다."
     },
     {
       "id": "iiot_historian_mes_data_handoff",
@@ -337,7 +337,7 @@
     {
       "id": "iiot_asset_namespace_identifier",
       "anchor_id": "iiot_asset_namespace_identifier",
-      "statement": "자산 계층, 이름공간 및 전역 또는 조직 내에서 일관된 식별자를 정의하여 동일 자산의 기기, 엣지, MES, Historian, 클라우드 및 설계문서 표현을 연결하고 중복·충돌을 방지한다.",
+      "statement": "Asset hierarchy·namespace와 globally 또는 조직 내에서 일관된 identifier를 정의하여 동일 자산의 Device, Edge, MES, Historian, Cloud와 engineering 문서 표현을 연결하고 중복·충돌을 방지해야 한다.",
       "importance": "must",
       "keywords": [
         "Asset Hierarchy",
@@ -361,8 +361,8 @@
       ],
       "grading_notes": "Digital Thread의 identity key다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "자산 계층, 이름공간 및 전역 또는 조직 내에서 일관된 식별자를 정의하여 동일 자산의 기기, 엣지, MES, Historian, 클라우드 및 설계문서 표현을 연결하고 중복·충돌을 방지한다.",
-      "description": "자산 계층, 이름공간 및 전역 또는 조직 내에서 일관된 식별자를 정의하여 동일 자산의 기기, 엣지, MES, Historian, 클라우드 및 설계문서 표현을 연결하고 중복·충돌을 방지한다."
+      "claim": "Asset hierarchy·namespace와 globally 또는 조직 내에서 일관된 identifier를 정의하여 동일 자산의 Device, Edge, MES, Historian, Cloud와 engineering 문서 표현을 연결하고 중복·충돌을 방지해야 한다.",
+      "description": "Asset hierarchy·namespace와 globally 또는 조직 내에서 일관된 identifier를 정의하여 동일 자산의 Device, Edge, MES, Historian, Cloud와 engineering 문서 표현을 연결하고 중복·충돌을 방지해야 한다."
     },
     {
       "id": "iiot_asset_model_version_lifecycle",
@@ -457,7 +457,7 @@
     {
       "id": "iiot_digital_thread_traceability_links",
       "anchor_id": "iiot_digital_thread_traceability_links",
-      "statement": "디지털 스레드는 객체 ID와 버전을 기준으로 요구사항, P&ID, 데이터시트, 루프·케이블 문서, 공급업체 자료, 소프트웨어·구성, 정비기록 및 운영 이벤트를 연결하여 출처와 변경이력을 추적한다.",
+      "statement": "Digital Thread는 object ID와 version을 기준으로 requirement, P&ID·datasheet·loop/cable document, vendor data, software/configuration, maintenance record와 operational event를 link하여 source와 변경이력을 추적할 수 있어야 한다.",
       "importance": "must",
       "keywords": [
         "Traceability Link",
@@ -481,8 +481,8 @@
       ],
       "grading_notes": "Digital Thread 구현의 구체적 traceability 구조다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "디지털 스레드는 객체 ID와 버전을 기준으로 요구사항, P&ID, 데이터시트, 루프·케이블 문서, 공급업체 자료, 소프트웨어·구성, 정비기록 및 운영 이벤트를 연결하여 출처와 변경이력을 추적한다.",
-      "description": "디지털 스레드는 객체 ID와 버전을 기준으로 요구사항, P&ID, 데이터시트, 루프·케이블 문서, 공급업체 자료, 소프트웨어·구성, 정비기록 및 운영 이벤트를 연결하여 출처와 변경이력을 추적한다."
+      "claim": "Digital Thread는 object ID와 version을 기준으로 requirement, P&ID·datasheet·loop/cable document, vendor data, software/configuration, maintenance record와 operational event를 link하여 source와 변경이력을 추적할 수 있어야 한다.",
+      "description": "Digital Thread는 object ID와 version을 기준으로 requirement, P&ID·datasheet·loop/cable document, vendor data, software/configuration, maintenance record와 operational event를 link하여 source와 변경이력을 추적할 수 있어야 한다."
     },
     {
       "id": "iiot_digital_twin_handoff",
@@ -517,7 +517,7 @@
     {
       "id": "iiot_api_event_interface_contract",
       "anchor_id": "iiot_api_event_interface_contract",
-      "statement": "플랫폼 인터페이스는 API, 이벤트·메시지, 파일·배치 등의 방식에 맞게 스키마, 버전, 멱등성, 순서, 재시도, 타임아웃 및 오류 처리를 정의하여 생산자와 소비자 사이의 계약을 명확히 한다.",
+      "statement": "Platform interface는 API, event/message, file/batch 등 사용 방식에 맞춰 schema, version, idempotency, ordering, retry, timeout와 error handling을 정의하여 생산자·소비자 간 계약을 명확히 해야 한다.",
       "importance": "important",
       "keywords": [
         "API",
@@ -541,13 +541,13 @@
       ],
       "grading_notes": "platform integration의 실행 안정성을 정의한다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "플랫폼 인터페이스는 API, 이벤트·메시지, 파일·배치 등의 방식에 맞게 스키마, 버전, 멱등성, 순서, 재시도, 타임아웃 및 오류 처리를 정의하여 생산자와 소비자 사이의 계약을 명확히 한다.",
-      "description": "플랫폼 인터페이스는 API, 이벤트·메시지, 파일·배치 등의 방식에 맞게 스키마, 버전, 멱등성, 순서, 재시도, 타임아웃 및 오류 처리를 정의하여 생산자와 소비자 사이의 계약을 명확히 한다."
+      "claim": "Platform interface는 API, event/message, file/batch 등 사용 방식에 맞춰 schema, version, idempotency, ordering, retry, timeout와 error handling을 정의하여 생산자·소비자 간 계약을 명확히 해야 한다.",
+      "description": "Platform interface는 API, event/message, file/batch 등 사용 방식에 맞춰 schema, version, idempotency, ordering, retry, timeout와 error handling을 정의하여 생산자·소비자 간 계약을 명확히 해야 한다."
     },
     {
       "id": "iiot_edge_device_onboarding_identity",
       "anchor_id": "iiot_edge_device_onboarding_identity",
-      "statement": "기기 등록(onboarding)은 자산 식별 확인, 자격증명·인증서 발급, 구성 기준선, 데이터 매핑 및 소유권 등록을 포함한다. 임의로 연결된 기기를 자동으로 신뢰하지 않는다.",
+      "statement": "Device onboarding은 asset identity 확인, credential/ certificate 발급, configuration baseline, data mapping과 ownership 등록을 포함해야 하며, 임의 연결된 장비가 자동으로 신뢰된 자산이 되어서는 안 된다.",
       "importance": "must",
       "keywords": [
         "Device Onboarding",
@@ -571,13 +571,13 @@
       ],
       "grading_notes": "fleet/device lifecycle 시작점이다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "기기 등록(onboarding)은 자산 식별 확인, 자격증명·인증서 발급, 구성 기준선, 데이터 매핑 및 소유권 등록을 포함한다. 임의로 연결된 기기를 자동으로 신뢰하지 않는다.",
-      "description": "기기 등록(onboarding)은 자산 식별 확인, 자격증명·인증서 발급, 구성 기준선, 데이터 매핑 및 소유권 등록을 포함한다. 임의로 연결된 기기를 자동으로 신뢰하지 않는다."
+      "claim": "Device onboarding은 asset identity 확인, credential/ certificate 발급, configuration baseline, data mapping과 ownership 등록을 포함해야 하며, 임의 연결된 장비가 자동으로 신뢰된 자산이 되어서는 안 된다.",
+      "description": "Device onboarding은 asset identity 확인, credential/ certificate 발급, configuration baseline, data mapping과 ownership 등록을 포함해야 하며, 임의 연결된 장비가 자동으로 신뢰된 자산이 되어서는 안 된다."
     },
     {
       "id": "iiot_device_edge_fleet_management",
       "anchor_id": "iiot_device_edge_fleet_management",
-      "statement": "대규모 IIoT 운영에서는 기기·엣지의 목록, 건전성, 연결성, 저장공간·CPU·메모리, 소프트웨어·펌웨어·구성 버전, 인증서 만료 및 알람을 집단 단위로 감시하고 일괄·순차 변경을 통제한다.",
+      "statement": "대규모 IIoT 운영은 device/edge inventory, health, connectivity, storage·CPU·memory, software/firmware/configuration version, certificate expiry와 alarm을 fleet 관점에서 관찰하고 batch/rolling change를 통제해야 한다.",
       "importance": "must",
       "keywords": [
         "Fleet Management",
@@ -601,8 +601,8 @@
       ],
       "grading_notes": "IIoT 운영관리의 핵심이다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "대규모 IIoT 운영에서는 기기·엣지의 목록, 건전성, 연결성, 저장공간·CPU·메모리, 소프트웨어·펌웨어·구성 버전, 인증서 만료 및 알람을 집단 단위로 감시하고 일괄·순차 변경을 통제한다.",
-      "description": "대규모 IIoT 운영에서는 기기·엣지의 목록, 건전성, 연결성, 저장공간·CPU·메모리, 소프트웨어·펌웨어·구성 버전, 인증서 만료 및 알람을 집단 단위로 감시하고 일괄·순차 변경을 통제한다."
+      "claim": "대규모 IIoT 운영은 device/edge inventory, health, connectivity, storage·CPU·memory, software/firmware/configuration version, certificate expiry와 alarm을 fleet 관점에서 관찰하고 batch/rolling change를 통제해야 한다.",
+      "description": "대규모 IIoT 운영은 device/edge inventory, health, connectivity, storage·CPU·memory, software/firmware/configuration version, certificate expiry와 alarm을 fleet 관점에서 관찰하고 batch/rolling change를 통제해야 한다."
     },
     {
       "id": "iiot_remote_update_rollback",
@@ -637,7 +637,7 @@
     {
       "id": "iiot_observability_logs_metrics_traces",
       "anchor_id": "iiot_observability_logs_metrics_traces",
-      "statement": "IIoT 플랫폼은 기기·엣지·플랫폼의 지표, 로그, 이벤트 및 필요시 분산 추적·상관 ID를 이용하여 수집지연, 메시지 손실, 자원 포화, 인터페이스 오류 및 전체 데이터 경로의 상태를 관찰한다.",
+      "statement": "IIoT Platform은 device/edge/platform의 metrics, log, event와 필요 시 distributed trace·correlation ID를 이용해 수집지연, message loss, resource saturation, interface error와 end-to-end data path 상태를 관찰할 수 있어야 한다.",
       "importance": "important",
       "keywords": [
         "Observability",
@@ -661,13 +661,13 @@
       ],
       "grading_notes": "운영 진단의 핵심 anchor다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "IIoT 플랫폼은 기기·엣지·플랫폼의 지표, 로그, 이벤트 및 필요시 분산 추적·상관 ID를 이용하여 수집지연, 메시지 손실, 자원 포화, 인터페이스 오류 및 전체 데이터 경로의 상태를 관찰한다.",
-      "description": "IIoT 플랫폼은 기기·엣지·플랫폼의 지표, 로그, 이벤트 및 필요시 분산 추적·상관 ID를 이용하여 수집지연, 메시지 손실, 자원 포화, 인터페이스 오류 및 전체 데이터 경로의 상태를 관찰한다."
+      "claim": "IIoT Platform은 device/edge/platform의 metrics, log, event와 필요 시 distributed trace·correlation ID를 이용해 수집지연, message loss, resource saturation, interface error와 end-to-end data path 상태를 관찰할 수 있어야 한다.",
+      "description": "IIoT Platform은 device/edge/platform의 metrics, log, event와 필요 시 distributed trace·correlation ID를 이용해 수집지연, message loss, resource saturation, interface error와 end-to-end data path 상태를 관찰할 수 있어야 한다."
     },
     {
       "id": "iiot_security_zero_trust_least_privilege",
       "anchor_id": "iiot_security_zero_trust_least_privilege",
-      "statement": "IIoT 보안은 자산 식별, 인증, 인가, 최소권한, 네트워크 분리, 암호화, 인증서·키 수명주기 및 감사를 계층별로 적용하고 OT의 가용성·안전성 요구와 함께 설계한다.",
+      "statement": "IIoT 보안은 asset identity, authentication, authorization, least privilege, network segmentation, encryption, certificate/key lifecycle와 audit를 계층별로 적용하고 OT availability·safety 요구와 함께 설계해야 한다.",
       "importance": "must",
       "keywords": [
         "Identity",
@@ -691,13 +691,13 @@
       ],
       "grading_notes": "architecture 전 계층의 security contract다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "IIoT 보안은 자산 식별, 인증, 인가, 최소권한, 네트워크 분리, 암호화, 인증서·키 수명주기 및 감사를 계층별로 적용하고 OT의 가용성·안전성 요구와 함께 설계한다.",
-      "description": "IIoT 보안은 자산 식별, 인증, 인가, 최소권한, 네트워크 분리, 암호화, 인증서·키 수명주기 및 감사를 계층별로 적용하고 OT의 가용성·안전성 요구와 함께 설계한다."
+      "claim": "IIoT 보안은 asset identity, authentication, authorization, least privilege, network segmentation, encryption, certificate/key lifecycle와 audit를 계층별로 적용하고 OT availability·safety 요구와 함께 설계해야 한다.",
+      "description": "IIoT 보안은 asset identity, authentication, authorization, least privilege, network segmentation, encryption, certificate/key lifecycle와 audit를 계층별로 적용하고 OT availability·safety 요구와 함께 설계해야 한다."
     },
     {
       "id": "iiot_data_privacy_residency_governance",
       "anchor_id": "iiot_data_privacy_residency_governance",
-      "statement": "클라우드 및 사업장 간 데이터 이용에서는 산업기밀, 개인정보, 계약·규제 요구사항과 데이터 소재지를 고려하여 수집 최소화, 접근정책, 보존 및 외부 반출 경계를 정의한다.",
+      "statement": "Cloud·cross-site 데이터 이용은 산업기밀, 개인정보, 계약·규제 요구와 data residency를 고려하여 수집 최소화, access policy, retention과 export boundary를 정의해야 한다.",
       "importance": "important",
       "keywords": [
         "Data Residency",
@@ -721,8 +721,8 @@
       ],
       "grading_notes": "Cloud architecture의 비기능 요구다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "클라우드 및 사업장 간 데이터 이용에서는 산업기밀, 개인정보, 계약·규제 요구사항과 데이터 소재지를 고려하여 수집 최소화, 접근정책, 보존 및 외부 반출 경계를 정의한다.",
-      "description": "클라우드 및 사업장 간 데이터 이용에서는 산업기밀, 개인정보, 계약·규제 요구사항과 데이터 소재지를 고려하여 수집 최소화, 접근정책, 보존 및 외부 반출 경계를 정의한다."
+      "claim": "Cloud·cross-site 데이터 이용은 산업기밀, 개인정보, 계약·규제 요구와 data residency를 고려하여 수집 최소화, access policy, retention과 export boundary를 정의해야 한다.",
+      "description": "Cloud·cross-site 데이터 이용은 산업기밀, 개인정보, 계약·규제 요구와 data residency를 고려하여 수집 최소화, access policy, retention과 export boundary를 정의해야 한다."
     },
     {
       "id": "iiot_scalability_capacity_multi_site",
@@ -757,7 +757,7 @@
     {
       "id": "iiot_availability_resilience_rto_rpo",
       "anchor_id": "iiot_availability_resilience_rto_rpo",
-      "statement": "IIoT 서비스는 업무 중요도에 따라 다중화, 장애전환, 백업·복원 및 재해복구를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의한다. OT 제어 안전성은 플랫폼 가용성과 구분하여 보장한다.",
+      "statement": "IIoT 서비스는 업무 중요도에 따라 redundancy, failover, backup/restore와 disaster recovery를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의하되, OT 제어 안전성은 Platform 가용성과 분리하여 보장해야 한다.",
       "importance": "must",
       "keywords": [
         "Availability",
@@ -781,13 +781,13 @@
       ],
       "grading_notes": "business continuity와 control boundary를 연결한다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "IIoT 서비스는 업무 중요도에 따라 다중화, 장애전환, 백업·복원 및 재해복구를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의한다. OT 제어 안전성은 플랫폼 가용성과 구분하여 보장한다.",
-      "description": "IIoT 서비스는 업무 중요도에 따라 다중화, 장애전환, 백업·복원 및 재해복구를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의한다. OT 제어 안전성은 플랫폼 가용성과 구분하여 보장한다."
+      "claim": "IIoT 서비스는 업무 중요도에 따라 redundancy, failover, backup/restore와 disaster recovery를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의하되, OT 제어 안전성은 Platform 가용성과 분리하여 보장해야 한다.",
+      "description": "IIoT 서비스는 업무 중요도에 따라 redundancy, failover, backup/restore와 disaster recovery를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의하되, OT 제어 안전성은 Platform 가용성과 분리하여 보장해야 한다."
     },
     {
       "id": "iiot_value_use_case_kpi_architecture",
       "anchor_id": "iiot_value_use_case_kpi_architecture",
-      "statement": "스마트공장 아키텍처는 기술 도입 자체보다 추적성, 가동중단 감소, 품질 개선, 에너지 최적화, 제품 전환시간 단축 및 원격지원 등의 활용 사례와 KPI를 기준으로 데이터, 지연시간, 가용성 및 보안 요구를 정의한다.",
+      "statement": "스마트공장 아키텍처는 기술도입 자체가 아니라 traceability, downtime reduction, quality improvement, energy optimization, faster changeover, remote support 등 명확한 use case와 KPI를 기준으로 필요한 data·latency·availability·security 수준을 역으로 정의해야 한다.",
       "importance": "must",
       "keywords": [
         "Use Case",
@@ -811,13 +811,13 @@
       ],
       "grading_notes": "기술 중심 과잉구축을 방지한다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "스마트공장 아키텍처는 기술 도입 자체보다 추적성, 가동중단 감소, 품질 개선, 에너지 최적화, 제품 전환시간 단축 및 원격지원 등의 활용 사례와 KPI를 기준으로 데이터, 지연시간, 가용성 및 보안 요구를 정의한다.",
-      "description": "스마트공장 아키텍처는 기술 도입 자체보다 추적성, 가동중단 감소, 품질 개선, 에너지 최적화, 제품 전환시간 단축 및 원격지원 등의 활용 사례와 KPI를 기준으로 데이터, 지연시간, 가용성 및 보안 요구를 정의한다."
+      "claim": "스마트공장 아키텍처는 기술도입 자체가 아니라 traceability, downtime reduction, quality improvement, energy optimization, faster changeover, remote support 등 명확한 use case와 KPI를 기준으로 필요한 data·latency·availability·security 수준을 역으로 정의해야 한다.",
+      "description": "스마트공장 아키텍처는 기술도입 자체가 아니라 traceability, downtime reduction, quality improvement, energy optimization, faster changeover, remote support 등 명확한 use case와 KPI를 기준으로 필요한 data·latency·availability·security 수준을 역으로 정의해야 한다."
     },
     {
       "id": "iiot_incremental_brownfield_migration",
       "anchor_id": "iiot_incremental_brownfield_migration",
-      "statement": "기존 설비 기반 스마트공장 전환에서는 PLC·DCS·SCADA, 프로토콜, 공급업체 도구, 기존 태그 및 생산중단 제약을 고려한다. 게이트웨이·어댑터, 기존 시스템과의 공존, 실증, 단계적 전환 및 롤백을 계획하여 제어기능의 안정성을 유지한다.",
+      "statement": "Brownfield 스마트공장 전환은 기존 PLC/DCS/SCADA·protocol·vendor tool·legacy tag와 생산중단 제약을 고려하여 gateway/adapter와 coexistence, pilot, 단계적 migration, rollback를 계획하고 기존 제어기능의 안정성을 보존해야 한다.",
       "importance": "must",
       "keywords": [
         "Brownfield",
@@ -841,13 +841,13 @@
       ],
       "grading_notes": "현장 적용가능성의 핵심이다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "기존 설비 기반 스마트공장 전환에서는 PLC·DCS·SCADA, 프로토콜, 공급업체 도구, 기존 태그 및 생산중단 제약을 고려한다. 게이트웨이·어댑터, 기존 시스템과의 공존, 실증, 단계적 전환 및 롤백을 계획하여 제어기능의 안정성을 유지한다.",
-      "description": "기존 설비 기반 스마트공장 전환에서는 PLC·DCS·SCADA, 프로토콜, 공급업체 도구, 기존 태그 및 생산중단 제약을 고려한다. 게이트웨이·어댑터, 기존 시스템과의 공존, 실증, 단계적 전환 및 롤백을 계획하여 제어기능의 안정성을 유지한다."
+      "claim": "Brownfield 스마트공장 전환은 기존 PLC/DCS/SCADA·protocol·vendor tool·legacy tag와 생산중단 제약을 고려하여 gateway/adapter와 coexistence, pilot, 단계적 migration, rollback를 계획하고 기존 제어기능의 안정성을 보존해야 한다.",
+      "description": "Brownfield 스마트공장 전환은 기존 PLC/DCS/SCADA·protocol·vendor tool·legacy tag와 생산중단 제약을 고려하여 gateway/adapter와 coexistence, pilot, 단계적 migration, rollback를 계획하고 기존 제어기능의 안정성을 보존해야 한다."
     },
     {
       "id": "iiot_lifecycle_governance_pdca",
       "anchor_id": "iiot_lifecycle_governance_pdca",
-      "statement": "IIoT·스마트공장의 운영에서는 아키텍처, 자산모델, 인터페이스 스키마, 보안정책, 기기 집단, 비용 및 KPI를 정기적으로 검토한다. 변경 영향과 기술부채를 관리하여 수명주기 동안 표준화, 확장성 및 운영성을 개선한다.",
+      "statement": "IIoT/Smart Factory 운영은 architecture, asset model, interface schema, security policy, device fleet, cost와 KPI를 정기 review하고 변경 영향과 technical debt를 관리하여 lifecycle 동안 표준화·확장성·운영성을 지속 개선해야 한다.",
       "importance": "must",
       "keywords": [
         "Lifecycle Governance",
@@ -871,8 +871,8 @@
       ],
       "grading_notes": "Topic 전체를 닫는 lifecycle anchor다.",
       "source_basis": "산업 IoT·스마트공장 아키텍처 및 제조 데이터 수명주기의 일반 공학 원칙",
-      "claim": "IIoT·스마트공장의 운영에서는 아키텍처, 자산모델, 인터페이스 스키마, 보안정책, 기기 집단, 비용 및 KPI를 정기적으로 검토한다. 변경 영향과 기술부채를 관리하여 수명주기 동안 표준화, 확장성 및 운영성을 개선한다.",
-      "description": "IIoT·스마트공장의 운영에서는 아키텍처, 자산모델, 인터페이스 스키마, 보안정책, 기기 집단, 비용 및 KPI를 정기적으로 검토한다. 변경 영향과 기술부채를 관리하여 수명주기 동안 표준화, 확장성 및 운영성을 개선한다."
+      "claim": "IIoT/Smart Factory 운영은 architecture, asset model, interface schema, security policy, device fleet, cost와 KPI를 정기 review하고 변경 영향과 technical debt를 관리하여 lifecycle 동안 표준화·확장성·운영성을 지속 개선해야 한다.",
+      "description": "IIoT/Smart Factory 운영은 architecture, asset model, interface schema, security policy, device fleet, cost와 KPI를 정기 review하고 변경 영향과 technical debt를 관리하여 lifecycle 동안 표준화·확장성·운영성을 지속 개선해야 한다."
     }
   ],
   "fatal_wrong_claims": [
@@ -1075,34 +1075,34 @@
   ],
   "safe_expressions": [
     "산업 IoT와 스마트공장은 현장 Asset·Sensor·Controller의 데이터를 Edge·Platform·Cloud와 업무시스템에 연결하여 상태인지, 분석, 최적화와 lifecycle 의사결정을 지원하는 제조 아키텍처이며, 단순 원격접속이나 Cloud 사용 자체와 동일하지 않다.",
-    "IIoT 아키텍처는 일반적으로 기기·제어, 엣지·게이트웨이, 데이터·플랫폼, 응용·기업·클라우드 계층으로 역할을 분리한다. 계층별 책임, 데이터 계약, 보안 및 가용성 경계를 명시한다.",
+    "IIoT 아키텍처는 일반적으로 Device/Control, Edge/Gateway, Data/Platform, Application/Enterprise/Cloud 계층으로 역할을 분리하고, 각 계층의 책임·데이터 계약·보안·가용성 경계를 명시해야 한다.",
     "실시간 제어·Interlock·SIS처럼 결정성·안전성이 요구되는 기능은 통신 단절이나 Cloud 지연에 의존하지 않도록 OT 제어경계를 보존하고, IIoT 분석·최적화 계층은 제어 안정성을 침해하지 않는 방식으로 연계해야 한다.",
     "Fieldbus, Industrial Ethernet, Wireless와 Protocol/Gateway의 물리·통신 특성 및 선정 상세는 industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection Topic이 소유하고, 본 Topic은 그 연결을 이용한 상위 Device–Edge–Platform integration을 소유한다.",
     "Edge/Gateway는 Protocol termination·normalization, buffering, filtering, aggregation, local rule/analytics, quality·timestamp 보존과 Store-and-forward를 수행할 수 있으며, 현장 요구에 따라 중앙 Platform 장애 시 제한된 local operation을 유지하도록 설계할 수 있다.",
-    "작업부하의 실행위치는 지연시간, 지터, 대역폭, 데이터량, 개인정보·보안, 계산자원, 운영비용, 장애 시 요구동작 및 중앙관리 필요성을 비교하여 기기·엣지·클라우드 중에서 선정한다.",
-    "클라우드, WAN 또는 플랫폼 단절에 대비하여 엣지 버퍼 용량, 데이터 만료·우선순위, 현장 대체운전·기능저하 모드, 재접속 후 누적 데이터 재전송 및 상태 재동기화를 설계한다.",
-    "IIoT 데이터 계약은 값뿐 아니라 단위, 타임스탬프, 품질, 발생원 식별자, 계측범위, 자산·맥락정보 및 스키마 버전을 포함하여 계층 간 동일한 의미를 유지하도록 한다.",
+    "Workload Placement는 latency·jitter·bandwidth, 데이터량, privacy/security, compute resource, 운영비용, 장애 시 요구동작과 중앙집중 관리 필요성을 비교하여 Device·Edge·Cloud 중 실행위치를 결정해야 한다.",
+    "Cloud·WAN·Platform 단절을 고려하여 Edge buffer 용량, 데이터 만료·우선순위, local fallback/degraded mode, 재접속 후 backlog 재전송과 state resynchronization을 설계해야 한다.",
+    "IIoT 데이터 계약은 value뿐 아니라 unit, timestamp, quality, source identity, engineering range, asset/context와 schema version을 포함하여 Edge·Platform·Cloud에서 동일한 의미로 해석되도록 해야 한다.",
     "Historian·MES·ERP, timestamp·quality code·compression·retention·data governance와 genealogy의 상세 데이터 관리 원리는 historian_mes_it_ot_integration_industrial_data_quality_realtime_processing Topic이 소유하며, 본 Topic은 해당 데이터 기능을 IIoT platform architecture와 lifecycle continuity 관점에서 사용한다.",
     "Connectivity와 Syntactic Interoperability는 data transport·format 호환성을 의미할 수 있지만, Semantic Interoperability는 asset, property, unit, quality와 관계의 의미까지 공통으로 해석할 수 있어야 하므로 단순 protocol 연결만으로 달성되지 않는다.",
     "Information Model은 Asset, component, property, event, command와 관계를 구조화하고 identifier·unit·semantic definition을 연결하여 서로 다른 시스템이 동일한 제조 객체를 일관되게 해석하도록 한다.",
-    "자산 계층, 이름공간 및 전역 또는 조직 내에서 일관된 식별자를 정의하여 동일 자산의 기기, 엣지, MES, Historian, 클라우드 및 설계문서 표현을 연결하고 중복·충돌을 방지한다.",
+    "Asset hierarchy·namespace와 globally 또는 조직 내에서 일관된 identifier를 정의하여 동일 자산의 Device, Edge, MES, Historian, Cloud와 engineering 문서 표현을 연결하고 중복·충돌을 방지해야 한다.",
     "Asset Model과 schema는 설비 변경, firmware·configuration, software release와 engineering revision에 따라 version을 관리하고, 생산·분석 결과가 어떤 asset/model version과 연결되는지 추적할 수 있어야 한다.",
     "Asset Administration Shell(AAS) 같은 표준화된 digital representation은 asset identification, submodel과 property/relationship 구조를 이용해 cross-system exchange를 지원할 수 있으나, 특정 표준 하나를 사용했다는 사실만으로 semantic completeness나 interoperability가 자동 보장되는 것은 아니다.",
     "Digital Thread는 요구·설계·구매·설치·시운전·운전·정비·변경에 걸친 동일 Asset의 identifier, model, configuration, document와 operational data를 추적 가능하게 연결하는 lifecycle data continuity 개념이다.",
-    "디지털 스레드는 객체 ID와 버전을 기준으로 요구사항, P&ID, 데이터시트, 루프·케이블 문서, 공급업체 자료, 소프트웨어·구성, 정비기록 및 운영 이벤트를 연결하여 출처와 변경이력을 추적한다.",
+    "Digital Thread는 object ID와 version을 기준으로 requirement, P&ID·datasheet·loop/cable document, vendor data, software/configuration, maintenance record와 operational event를 link하여 source와 변경이력을 추적할 수 있어야 한다.",
     "Digital Thread는 lifecycle data continuity와 traceability를 소유하고, 동적 모델의 fidelity·state synchronization·simulation·autonomous control에 초점을 둔 Digital Twin 상세 원리는 physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control Topic으로 handoff한다.",
-    "플랫폼 인터페이스는 API, 이벤트·메시지, 파일·배치 등의 방식에 맞게 스키마, 버전, 멱등성, 순서, 재시도, 타임아웃 및 오류 처리를 정의하여 생산자와 소비자 사이의 계약을 명확히 한다.",
-    "기기 등록(onboarding)은 자산 식별 확인, 자격증명·인증서 발급, 구성 기준선, 데이터 매핑 및 소유권 등록을 포함한다. 임의로 연결된 기기를 자동으로 신뢰하지 않는다.",
-    "대규모 IIoT 운영에서는 기기·엣지의 목록, 건전성, 연결성, 저장공간·CPU·메모리, 소프트웨어·펌웨어·구성 버전, 인증서 만료 및 알람을 집단 단위로 감시하고 일괄·순차 변경을 통제한다.",
+    "Platform interface는 API, event/message, file/batch 등 사용 방식에 맞춰 schema, version, idempotency, ordering, retry, timeout와 error handling을 정의하여 생산자·소비자 간 계약을 명확히 해야 한다.",
+    "Device onboarding은 asset identity 확인, credential/ certificate 발급, configuration baseline, data mapping과 ownership 등록을 포함해야 하며, 임의 연결된 장비가 자동으로 신뢰된 자산이 되어서는 안 된다.",
+    "대규모 IIoT 운영은 device/edge inventory, health, connectivity, storage·CPU·memory, software/firmware/configuration version, certificate expiry와 alarm을 fleet 관점에서 관찰하고 batch/rolling change를 통제해야 한다.",
     "원격 software/firmware/configuration 배포는 compatibility, signed artifact·integrity, 단계적 rollout, health check와 rollback/recovery 경로를 가져야 하며 실패 시 제어기능의 안전한 상태와 현장 복구 가능성을 보존해야 한다.",
-    "IIoT 플랫폼은 기기·엣지·플랫폼의 지표, 로그, 이벤트 및 필요시 분산 추적·상관 ID를 이용하여 수집지연, 메시지 손실, 자원 포화, 인터페이스 오류 및 전체 데이터 경로의 상태를 관찰한다.",
-    "IIoT 보안은 자산 식별, 인증, 인가, 최소권한, 네트워크 분리, 암호화, 인증서·키 수명주기 및 감사를 계층별로 적용하고 OT의 가용성·안전성 요구와 함께 설계한다.",
-    "클라우드 및 사업장 간 데이터 이용에서는 산업기밀, 개인정보, 계약·규제 요구사항과 데이터 소재지를 고려하여 수집 최소화, 접근정책, 보존 및 외부 반출 경계를 정의한다.",
+    "IIoT Platform은 device/edge/platform의 metrics, log, event와 필요 시 distributed trace·correlation ID를 이용해 수집지연, message loss, resource saturation, interface error와 end-to-end data path 상태를 관찰할 수 있어야 한다.",
+    "IIoT 보안은 asset identity, authentication, authorization, least privilege, network segmentation, encryption, certificate/key lifecycle와 audit를 계층별로 적용하고 OT availability·safety 요구와 함께 설계해야 한다.",
+    "Cloud·cross-site 데이터 이용은 산업기밀, 개인정보, 계약·규제 요구와 data residency를 고려하여 수집 최소화, access policy, retention과 export boundary를 정의해야 한다.",
     "Platform scalability는 device/tag/event 수, sampling/message rate, storage growth, retention, concurrent consumer와 multi-site 연결을 기준으로 capacity를 계획하고, scale-out 시 ordering·partition·consistency와 비용 영향을 함께 검토해야 한다.",
-    "IIoT 서비스는 업무 중요도에 따라 다중화, 장애전환, 백업·복원 및 재해복구를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의한다. OT 제어 안전성은 플랫폼 가용성과 구분하여 보장한다.",
-    "스마트공장 아키텍처는 기술 도입 자체보다 추적성, 가동중단 감소, 품질 개선, 에너지 최적화, 제품 전환시간 단축 및 원격지원 등의 활용 사례와 KPI를 기준으로 데이터, 지연시간, 가용성 및 보안 요구를 정의한다.",
-    "기존 설비 기반 스마트공장 전환에서는 PLC·DCS·SCADA, 프로토콜, 공급업체 도구, 기존 태그 및 생산중단 제약을 고려한다. 게이트웨이·어댑터, 기존 시스템과의 공존, 실증, 단계적 전환 및 롤백을 계획하여 제어기능의 안정성을 유지한다.",
-    "IIoT·스마트공장의 운영에서는 아키텍처, 자산모델, 인터페이스 스키마, 보안정책, 기기 집단, 비용 및 KPI를 정기적으로 검토한다. 변경 영향과 기술부채를 관리하여 수명주기 동안 표준화, 확장성 및 운영성을 개선한다."
+    "IIoT 서비스는 업무 중요도에 따라 redundancy, failover, backup/restore와 disaster recovery를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의하되, OT 제어 안전성은 Platform 가용성과 분리하여 보장해야 한다.",
+    "스마트공장 아키텍처는 기술도입 자체가 아니라 traceability, downtime reduction, quality improvement, energy optimization, faster changeover, remote support 등 명확한 use case와 KPI를 기준으로 필요한 data·latency·availability·security 수준을 역으로 정의해야 한다.",
+    "Brownfield 스마트공장 전환은 기존 PLC/DCS/SCADA·protocol·vendor tool·legacy tag와 생산중단 제약을 고려하여 gateway/adapter와 coexistence, pilot, 단계적 migration, rollback를 계획하고 기존 제어기능의 안정성을 보존해야 한다.",
+    "IIoT/Smart Factory 운영은 architecture, asset model, interface schema, security policy, device fleet, cost와 KPI를 정기 review하고 변경 영향과 technical debt를 관리하여 lifecycle 동안 표준화·확장성·운영성을 지속 개선해야 한다."
   ],
   "revision_notes": [
     "IC-2027-W-5-1을 IIoT·Smart Factory architecture와 Digital Thread lifecycle Topic으로 구성했다.",
@@ -1114,33 +1114,33 @@
   "topic_label": "산업 IoT·스마트공장 아키텍처",
   "core_facts": [
     "산업 IoT와 스마트공장은 현장 Asset·Sensor·Controller의 데이터를 Edge·Platform·Cloud와 업무시스템에 연결하여 상태인지, 분석, 최적화와 lifecycle 의사결정을 지원하는 제조 아키텍처이며, 단순 원격접속이나 Cloud 사용 자체와 동일하지 않다.",
-    "IIoT 아키텍처는 일반적으로 기기·제어, 엣지·게이트웨이, 데이터·플랫폼, 응용·기업·클라우드 계층으로 역할을 분리한다. 계층별 책임, 데이터 계약, 보안 및 가용성 경계를 명시한다.",
+    "IIoT 아키텍처는 일반적으로 Device/Control, Edge/Gateway, Data/Platform, Application/Enterprise/Cloud 계층으로 역할을 분리하고, 각 계층의 책임·데이터 계약·보안·가용성 경계를 명시해야 한다.",
     "실시간 제어·Interlock·SIS처럼 결정성·안전성이 요구되는 기능은 통신 단절이나 Cloud 지연에 의존하지 않도록 OT 제어경계를 보존하고, IIoT 분석·최적화 계층은 제어 안정성을 침해하지 않는 방식으로 연계해야 한다.",
     "Fieldbus, Industrial Ethernet, Wireless와 Protocol/Gateway의 물리·통신 특성 및 선정 상세는 industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection Topic이 소유하고, 본 Topic은 그 연결을 이용한 상위 Device–Edge–Platform integration을 소유한다.",
     "Edge/Gateway는 Protocol termination·normalization, buffering, filtering, aggregation, local rule/analytics, quality·timestamp 보존과 Store-and-forward를 수행할 수 있으며, 현장 요구에 따라 중앙 Platform 장애 시 제한된 local operation을 유지하도록 설계할 수 있다.",
-    "작업부하의 실행위치는 지연시간, 지터, 대역폭, 데이터량, 개인정보·보안, 계산자원, 운영비용, 장애 시 요구동작 및 중앙관리 필요성을 비교하여 기기·엣지·클라우드 중에서 선정한다.",
-    "클라우드, WAN 또는 플랫폼 단절에 대비하여 엣지 버퍼 용량, 데이터 만료·우선순위, 현장 대체운전·기능저하 모드, 재접속 후 누적 데이터 재전송 및 상태 재동기화를 설계한다.",
-    "IIoT 데이터 계약은 값뿐 아니라 단위, 타임스탬프, 품질, 발생원 식별자, 계측범위, 자산·맥락정보 및 스키마 버전을 포함하여 계층 간 동일한 의미를 유지하도록 한다.",
+    "Workload Placement는 latency·jitter·bandwidth, 데이터량, privacy/security, compute resource, 운영비용, 장애 시 요구동작과 중앙집중 관리 필요성을 비교하여 Device·Edge·Cloud 중 실행위치를 결정해야 한다.",
+    "Cloud·WAN·Platform 단절을 고려하여 Edge buffer 용량, 데이터 만료·우선순위, local fallback/degraded mode, 재접속 후 backlog 재전송과 state resynchronization을 설계해야 한다.",
+    "IIoT 데이터 계약은 value뿐 아니라 unit, timestamp, quality, source identity, engineering range, asset/context와 schema version을 포함하여 Edge·Platform·Cloud에서 동일한 의미로 해석되도록 해야 한다.",
     "Historian·MES·ERP, timestamp·quality code·compression·retention·data governance와 genealogy의 상세 데이터 관리 원리는 historian_mes_it_ot_integration_industrial_data_quality_realtime_processing Topic이 소유하며, 본 Topic은 해당 데이터 기능을 IIoT platform architecture와 lifecycle continuity 관점에서 사용한다.",
     "Connectivity와 Syntactic Interoperability는 data transport·format 호환성을 의미할 수 있지만, Semantic Interoperability는 asset, property, unit, quality와 관계의 의미까지 공통으로 해석할 수 있어야 하므로 단순 protocol 연결만으로 달성되지 않는다.",
     "Information Model은 Asset, component, property, event, command와 관계를 구조화하고 identifier·unit·semantic definition을 연결하여 서로 다른 시스템이 동일한 제조 객체를 일관되게 해석하도록 한다.",
-    "자산 계층, 이름공간 및 전역 또는 조직 내에서 일관된 식별자를 정의하여 동일 자산의 기기, 엣지, MES, Historian, 클라우드 및 설계문서 표현을 연결하고 중복·충돌을 방지한다.",
+    "Asset hierarchy·namespace와 globally 또는 조직 내에서 일관된 identifier를 정의하여 동일 자산의 Device, Edge, MES, Historian, Cloud와 engineering 문서 표현을 연결하고 중복·충돌을 방지해야 한다.",
     "Asset Model과 schema는 설비 변경, firmware·configuration, software release와 engineering revision에 따라 version을 관리하고, 생산·분석 결과가 어떤 asset/model version과 연결되는지 추적할 수 있어야 한다.",
     "Asset Administration Shell(AAS) 같은 표준화된 digital representation은 asset identification, submodel과 property/relationship 구조를 이용해 cross-system exchange를 지원할 수 있으나, 특정 표준 하나를 사용했다는 사실만으로 semantic completeness나 interoperability가 자동 보장되는 것은 아니다.",
     "Digital Thread는 요구·설계·구매·설치·시운전·운전·정비·변경에 걸친 동일 Asset의 identifier, model, configuration, document와 operational data를 추적 가능하게 연결하는 lifecycle data continuity 개념이다.",
-    "디지털 스레드는 객체 ID와 버전을 기준으로 요구사항, P&ID, 데이터시트, 루프·케이블 문서, 공급업체 자료, 소프트웨어·구성, 정비기록 및 운영 이벤트를 연결하여 출처와 변경이력을 추적한다.",
+    "Digital Thread는 object ID와 version을 기준으로 requirement, P&ID·datasheet·loop/cable document, vendor data, software/configuration, maintenance record와 operational event를 link하여 source와 변경이력을 추적할 수 있어야 한다.",
     "Digital Thread는 lifecycle data continuity와 traceability를 소유하고, 동적 모델의 fidelity·state synchronization·simulation·autonomous control에 초점을 둔 Digital Twin 상세 원리는 physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control Topic으로 handoff한다.",
-    "플랫폼 인터페이스는 API, 이벤트·메시지, 파일·배치 등의 방식에 맞게 스키마, 버전, 멱등성, 순서, 재시도, 타임아웃 및 오류 처리를 정의하여 생산자와 소비자 사이의 계약을 명확히 한다.",
-    "기기 등록(onboarding)은 자산 식별 확인, 자격증명·인증서 발급, 구성 기준선, 데이터 매핑 및 소유권 등록을 포함한다. 임의로 연결된 기기를 자동으로 신뢰하지 않는다.",
-    "대규모 IIoT 운영에서는 기기·엣지의 목록, 건전성, 연결성, 저장공간·CPU·메모리, 소프트웨어·펌웨어·구성 버전, 인증서 만료 및 알람을 집단 단위로 감시하고 일괄·순차 변경을 통제한다.",
+    "Platform interface는 API, event/message, file/batch 등 사용 방식에 맞춰 schema, version, idempotency, ordering, retry, timeout와 error handling을 정의하여 생산자·소비자 간 계약을 명확히 해야 한다.",
+    "Device onboarding은 asset identity 확인, credential/ certificate 발급, configuration baseline, data mapping과 ownership 등록을 포함해야 하며, 임의 연결된 장비가 자동으로 신뢰된 자산이 되어서는 안 된다.",
+    "대규모 IIoT 운영은 device/edge inventory, health, connectivity, storage·CPU·memory, software/firmware/configuration version, certificate expiry와 alarm을 fleet 관점에서 관찰하고 batch/rolling change를 통제해야 한다.",
     "원격 software/firmware/configuration 배포는 compatibility, signed artifact·integrity, 단계적 rollout, health check와 rollback/recovery 경로를 가져야 하며 실패 시 제어기능의 안전한 상태와 현장 복구 가능성을 보존해야 한다.",
-    "IIoT 플랫폼은 기기·엣지·플랫폼의 지표, 로그, 이벤트 및 필요시 분산 추적·상관 ID를 이용하여 수집지연, 메시지 손실, 자원 포화, 인터페이스 오류 및 전체 데이터 경로의 상태를 관찰한다.",
-    "IIoT 보안은 자산 식별, 인증, 인가, 최소권한, 네트워크 분리, 암호화, 인증서·키 수명주기 및 감사를 계층별로 적용하고 OT의 가용성·안전성 요구와 함께 설계한다.",
-    "클라우드 및 사업장 간 데이터 이용에서는 산업기밀, 개인정보, 계약·규제 요구사항과 데이터 소재지를 고려하여 수집 최소화, 접근정책, 보존 및 외부 반출 경계를 정의한다.",
+    "IIoT Platform은 device/edge/platform의 metrics, log, event와 필요 시 distributed trace·correlation ID를 이용해 수집지연, message loss, resource saturation, interface error와 end-to-end data path 상태를 관찰할 수 있어야 한다.",
+    "IIoT 보안은 asset identity, authentication, authorization, least privilege, network segmentation, encryption, certificate/key lifecycle와 audit를 계층별로 적용하고 OT availability·safety 요구와 함께 설계해야 한다.",
+    "Cloud·cross-site 데이터 이용은 산업기밀, 개인정보, 계약·규제 요구와 data residency를 고려하여 수집 최소화, access policy, retention과 export boundary를 정의해야 한다.",
     "Platform scalability는 device/tag/event 수, sampling/message rate, storage growth, retention, concurrent consumer와 multi-site 연결을 기준으로 capacity를 계획하고, scale-out 시 ordering·partition·consistency와 비용 영향을 함께 검토해야 한다.",
-    "IIoT 서비스는 업무 중요도에 따라 다중화, 장애전환, 백업·복원 및 재해복구를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의한다. OT 제어 안전성은 플랫폼 가용성과 구분하여 보장한다.",
-    "스마트공장 아키텍처는 기술 도입 자체보다 추적성, 가동중단 감소, 품질 개선, 에너지 최적화, 제품 전환시간 단축 및 원격지원 등의 활용 사례와 KPI를 기준으로 데이터, 지연시간, 가용성 및 보안 요구를 정의한다.",
-    "기존 설비 기반 스마트공장 전환에서는 PLC·DCS·SCADA, 프로토콜, 공급업체 도구, 기존 태그 및 생산중단 제약을 고려한다. 게이트웨이·어댑터, 기존 시스템과의 공존, 실증, 단계적 전환 및 롤백을 계획하여 제어기능의 안정성을 유지한다.",
-    "IIoT·스마트공장의 운영에서는 아키텍처, 자산모델, 인터페이스 스키마, 보안정책, 기기 집단, 비용 및 KPI를 정기적으로 검토한다. 변경 영향과 기술부채를 관리하여 수명주기 동안 표준화, 확장성 및 운영성을 개선한다."
+    "IIoT 서비스는 업무 중요도에 따라 redundancy, failover, backup/restore와 disaster recovery를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의하되, OT 제어 안전성은 Platform 가용성과 분리하여 보장해야 한다.",
+    "스마트공장 아키텍처는 기술도입 자체가 아니라 traceability, downtime reduction, quality improvement, energy optimization, faster changeover, remote support 등 명확한 use case와 KPI를 기준으로 필요한 data·latency·availability·security 수준을 역으로 정의해야 한다.",
+    "Brownfield 스마트공장 전환은 기존 PLC/DCS/SCADA·protocol·vendor tool·legacy tag와 생산중단 제약을 고려하여 gateway/adapter와 coexistence, pilot, 단계적 migration, rollback를 계획하고 기존 제어기능의 안정성을 보존해야 한다.",
+    "IIoT/Smart Factory 운영은 architecture, asset model, interface schema, security policy, device fleet, cost와 KPI를 정기 review하고 변경 영향과 technical debt를 관리하여 lifecycle 동안 표준화·확장성·운영성을 지속 개선해야 한다."
   ]
 }

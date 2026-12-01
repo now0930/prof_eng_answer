@@ -462,7 +462,7 @@
       },
       {
         "id": "sw10_scope_baseline",
-        "correct_rule": "프로젝트 범위에는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임 및 수용기준을 정의하고 승인된 기준선으로 관리한다.",
+        "correct_rule": "Scope는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임, 수용기준을 정의하고 승인된 baseline으로 관리한다.",
         "fatal_if_opposite": true
       },
       {
@@ -472,17 +472,17 @@
       },
       {
         "id": "sw10_cost_change_control",
-        "correct_rule": "비용에는 인력, 장비, 라이선스, 시험, 현장지원, 예비품 및 교육을 포함한다. 범위 변경은 영향분석과 승인 후 예산·일정 기준선에 반영한다.",
+        "correct_rule": "Cost는 인력·장비·라이선스·시험·현장지원·예비품·교육을 포함하고, 범위변경은 영향분석과 승인 후 예산·일정 baseline에 반영한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw10_control_philosophy",
-        "correct_rule": "제어 철학(control philosophy)은 운전목표, 제어구조, 운전모드, 자동·수동 전환, 경보·인터록 원칙, 고장안전 및 비정상 운전 대응의 상위 기준이다.",
+        "correct_rule": "Control philosophy는 운전목표, 제어구조, 운전모드, 자동·수동 전환, Alarm·Interlock 원칙, Fail-safe와 비정상 운전 대응의 상위 기준이다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw10_urs",
-        "correct_rule": "사용자 요구사항명세서(URS)는 필요한 기능, 성능, 운전환경, 규제·품질, 인터페이스 및 인수조건을 사용자 관점에서 정의한다.",
+        "correct_rule": "URS는 사용자가 필요로 하는 기능, 성능, 운전환경, 규제·품질, 인터페이스와 인수조건을 사용자 관점에서 정의한다.",
         "fatal_if_opposite": true
       },
       {
@@ -502,22 +502,22 @@
       },
       {
         "id": "sw10_document_hierarchy_traceability",
-        "correct_rule": "URS, FRS, FDS, SDS, 시험명세 및 시험결과 사이의 식별자와 양방향 추적성을 유지하여 누락, 과잉 구현 및 미시험 요구를 확인한다.",
+        "correct_rule": "URS→FRS→FDS→SDS→시험명세→시험결과의 식별자와 양방향 추적을 유지하여 누락, 과잉구현과 미시험 요구를 검출한다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw10_io_list",
-        "correct_rule": "I/O 목록에는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링 및 연결 대상을 정의한다.",
+        "correct_rule": "I/O list는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링과 연결 대상을 정의한다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw10_tag_list",
-        "correct_rule": "태그 목록은 설비, 계기 및 소프트웨어 객체의 고유 태그, 명칭, 위치, 서비스 및 관련 문서 식별자를 관리한다.",
+        "correct_rule": "Tag list는 설비·계기·소프트웨어 객체의 고유 Tag, 명칭, 위치, 서비스와 관련 문서 식별자를 관리한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw10_alarm_list",
-        "correct_rule": "경보 목록은 태그, 발생조건, 설정값, 우선순위, 지연·불감대, 메시지 및 운전원 조치를 직접 기록하거나 승인된 관련 문서와 식별자로 연결하여 시험기준까지 추적한다.",
+        "correct_rule": "Alarm list는 Tag, 조건, 설정값, 우선순위, 지연·Deadband, 메시지와 운전자 조치를 직접 기록하거나 식별자로 연결된 승인 문서에서 관리하고 시험기준까지 추적한다.",
         "fatal_if_opposite": true
       },
       {
@@ -532,12 +532,12 @@
       },
       {
         "id": "sw10_logic_diagram",
-        "correct_rule": "논리도는 불리언 조건, 시퀀스·상태, 타이머, 인터록, 명령·피드백 및 예외경로를 구현 가능한 형태로 표현한다.",
+        "correct_rule": "Logic diagram은 Boolean 조건, Sequence·State, Timer, Interlock, 명령·Feedback과 예외경로를 구현 가능한 형태로 나타낸다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw10_test_specification",
-        "correct_rule": "시험명세에는 시험목적, 대상 기준선, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증거 및 결함처리를 정의한다.",
+        "correct_rule": "Test specification은 시험목적, 대상 baseline, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증적과 결함처리를 정의한다.",
         "fatal_if_opposite": true
       },
       {
@@ -567,7 +567,7 @@
       },
       {
         "id": "sw10_site_integration_test",
-        "correct_rule": "현장통합시험은 DCS, PLC, SIS, 패키지 설비 및 상위시스템 사이의 데이터, 명령, 핸드셰이크, 시간동기, 장애복구 및 운전 시나리오를 확인한다.",
+        "correct_rule": "Site integration test는 DCS·PLC·SIS·패키지 설비·상위시스템 간 데이터, 명령, Handshake, 시간동기, 장애복구와 운전 시나리오를 확인한다.",
         "fatal_if_opposite": true
       },
       {
@@ -577,17 +577,17 @@
       },
       {
         "id": "sw10_performance_test",
-        "correct_rule": "성능시험은 처리량, 품질, 제어편차, 응답시간, 가용성 및 경보 부하 등 계약 성능을 정의된 조건, 기간, 측정방법 및 허용기준으로 검증한다.",
+        "correct_rule": "Performance test는 처리량, 품질, 제어편차, 응답시간, 가용성, Alarm 부하 등 계약 성능을 정의된 조건·기간·측정방법과 허용기준으로 검증한다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw10_acceptance",
-        "correct_rule": "인수는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품 및 잔여 미결항목의 조건을 종합하여 계약상 수락 여부를 결정하는 활동이다.",
+        "correct_rule": "Acceptance는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품과 잔여 Punch 조건을 종합하여 계약상 수락을 결정한다.",
         "fatal_if_opposite": true
       },
       {
         "id": "sw10_punch_list",
-        "correct_rule": "미결항목 목록(punch list)은 결함과 미완료 항목을 안전·운전 영향 및 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험 및 종결 증거를 관리한다.",
+        "correct_rule": "Punch list는 결함·미완료 항목을 안전·운전 영향과 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험과 closure 증적을 관리한다.",
         "fatal_if_opposite": true
       },
       {
@@ -597,12 +597,12 @@
       },
       {
         "id": "sw10_configuration_backup",
-        "correct_rule": "프로젝트 전 과정에서 하드웨어, 소프트웨어, 펌웨어, 라이브러리, 설정 및 문서의 기준선과 백업을 식별하고 배포·복구 가능성을 확인한다.",
+        "correct_rule": "프로젝트 전 과정에서 하드웨어·소프트웨어·Firmware·라이브러리·설정·문서 baseline과 백업을 식별하고 배포·복구 가능성을 확인한다.",
         "fatal_if_opposite": false
       },
       {
         "id": "sw10_change_punch_closure",
-        "correct_rule": "FAT 이후 변경 및 미결항목 수정은 영향분석, 승인, 문서·기준선 갱신, 필요한 회귀시험, 결과 승인 및 종결까지 폐루프로 관리한다.",
+        "correct_rule": "FAT 이후 변경과 Punch 수정은 영향분석, 승인, 문서·baseline 갱신, 선택된 회귀시험, 결과 승인과 closure까지 폐루프로 관리한다.",
         "fatal_if_opposite": true
       }
     ],

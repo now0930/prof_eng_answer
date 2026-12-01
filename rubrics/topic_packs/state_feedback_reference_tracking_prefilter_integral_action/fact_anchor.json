@@ -34,7 +34,7 @@
     {
       "id": "state_tracking_feedback_law_closed_loop",
       "anchor_id": "state_tracking_feedback_law_closed_loop",
-      "statement": "상태를 측정할 수 있을 때 u=−Kx+N_r r을 적용하면 x_dot=(A−BK)x+B N_r r이 된다. K는 A−BK의 폐루프 동특성을, N_r은 기준입력의 정상상태 크기를 조정한다.",
+      "statement": "상태를 측정할 수 있을 때 u=-Kx+N_r r을 적용하면 x_dot=(A-BK)x+B N_r r이 되고, K는 A-BK의 폐루프 동특성을, N_r은 기준입력의 정상상태 크기를 조정한다.",
       "importance": "must",
       "keywords": [
         "state feedback law",
@@ -62,7 +62,7 @@
     {
       "id": "state_tracking_pole_placement_tracking_distinction",
       "anchor_id": "state_tracking_pole_placement_tracking_distinction",
-      "statement": "가제어 시스템에서는 K로 A−BK의 극점을 배치할 수 있다. 그러나 극점배치만으로 y_ss=r 또는 정상상태 오차 0이 자동으로 보장되지는 않는다.",
+      "statement": "가제어한 시스템에서 K로 A-BK의 극점을 배치할 수 있지만, 극점 배치만으로 y_ss=r 또는 정상상태 오차 0이 자동으로 보장되지는 않는다.",
       "importance": "must",
       "keywords": [
         "pole placement",
@@ -90,7 +90,7 @@
     {
       "id": "state_tracking_prefilter_steady_state_derivation",
       "anchor_id": "state_tracking_prefilter_steady_state_derivation",
-      "statement": "SISO, D=0, 안정한 A−BK 및 0이 아닌 폐루프 DC 이득을 가정한다. 정상상태 방정식으로 N_r=−[C(A−BK)^(-1)B]^(-1)을 구하면 상수 기준입력의 정상상태 스케일을 맞출 수 있다.",
+      "statement": "SISO, D=0, 안정한 A-BK와 0이 아닌 폐루프 DC 이득에서 정상상태 방정식을 적용하면 N_r=-[C(A-BK)^(-1)B]^(-1)로 상수 기준입력의 정상상태 스케일을 맞출 수 있다.",
       "importance": "must",
       "keywords": [
         "reference prefilter",
@@ -118,7 +118,7 @@
     {
       "id": "state_tracking_prefilter_existence_model_dependence",
       "anchor_id": "state_tracking_prefilter_existence_model_dependence",
-      "statement": "프리필터는 모델 기반 기준입력 피드포워드 보상이며 폐루프 DC 이득이 가역이어야 한다. 적분 피드백과 달리 모델오차 및 외란의 영향을 자동으로 제거하지 않는다.",
+      "statement": "프리필터는 모델 기반 기준입력 feedforward 보상으로서 폐루프 DC 이득이 가역해야 하며, 모델 오차와 외란을 적분 피드백처럼 자동 제거하지는 않는다.",
       "importance": "must",
       "keywords": [
         "prefilter limitation",
@@ -174,7 +174,7 @@
     {
       "id": "state_tracking_augmented_system_formulation",
       "anchor_id": "state_tracking_augmented_system_formulation",
-      "statement": "D=0에서 확대상태 x_a=[x^T ξ^T]^T를 정의하면 A_a=[[A,0],[−C,0]], B_a=[[B],[0]]로 구성할 수 있다. 제어법칙 u=−K_x x+K_i ξ의 부호 규약에 맞추어 확대 폐루프 이득을 설계한다.",
+      "statement": "D=0에서 확대상태 x_a=[x^T ξ^T]^T를 정의하면 A_a=[[A,0],[-C,0]], B_a=[[B],[0]]로 구성할 수 있으며, u=-K_x x+K_i ξ의 부호 규약에 맞춰 확대 폐루프 이득을 일관되게 설계한다.",
       "importance": "must",
       "keywords": [
         "augmented system",
@@ -202,7 +202,7 @@
     {
       "id": "state_tracking_augmented_controllability_stabilizability",
       "anchor_id": "state_tracking_augmented_controllability_stabilizability",
-      "statement": "원래 시스템이 가제어하더라도 적분 확대계가 자동으로 가제어한 것은 아니다. 임의 극점배치에는 확대계의 가제어성이, 안정화에는 최소한 안정화 가능성이 필요하다.",
+      "statement": "원래 시스템이 가제어하더라도 적분 확대시스템이 자동으로 가제어하지는 않으며, 임의 극점 배치에는 확대시스템의 가제어성, 안정화에는 최소한 안정화 가능성이 필요하다.",
       "importance": "must",
       "keywords": [
         "augmented controllability",
@@ -230,7 +230,7 @@
     {
       "id": "state_tracking_prefilter_integral_role_separation",
       "anchor_id": "state_tracking_prefilter_integral_role_separation",
-      "statement": "프리필터는 모델 기반 피드포워드 크기 보상이고 적분기는 출력오차 기반 피드백 보상이다. 두 방법은 명령응답, 모델 의존성, 외란 강인성, 위상지연 및 와인드업 특성이 다르다.",
+      "statement": "프리필터는 모델 기반 feedforward 스케일 보상이고 적분기는 출력오차 기반 feedback 보상이다. 두 방법은 명령응답, 모델 의존성, 외란 강인성, 위상지연과 windup 특성이 다르다.",
       "importance": "must",
       "keywords": [
         "prefilter versus integrator",
@@ -258,7 +258,7 @@
     {
       "id": "state_tracking_disturbance_reference_performance",
       "anchor_id": "state_tracking_disturbance_reference_performance",
-      "statement": "기준입력 추종과 외란 제거는 신호의 입력 위치 및 모델에 따라 구분한다. 프리필터만으로 플랜트의 입력 또는 출력 외란을 제거할 수 없다.",
+      "statement": "기준입력 추종과 외란 제거는 신호의 입력 위치와 모델에 따라 구분해야 하며, 프리필터만으로 plant 입력 또는 출력 외란을 제거할 수 없다.",
       "importance": "must",
       "keywords": [
         "disturbance rejection",
@@ -314,7 +314,7 @@
     {
       "id": "state_tracking_saturation_anti_windup",
       "anchor_id": "state_tracking_saturation_anti_windup",
-      "statement": "구동기가 포화된 동안 적분오차가 계속 누적되면 와인드업이 발생한다. 조건부 적분, 적분 제한(clamping) 또는 역계산(back-calculation) 등의 안티와인드업을 적용하고 포화 응답을 별도로 검증한다.",
+      "statement": "액추에이터 포화 중 적분오차가 계속 누적되면 windup이 발생하므로 conditional integration, clamping 또는 back-calculation 등의 anti-windup을 적용하고 포화 응답을 별도로 검증한다.",
       "importance": "must",
       "keywords": [
         "integrator windup",
@@ -370,7 +370,7 @@
     {
       "id": "state_tracking_implementation_validation",
       "anchor_id": "state_tracking_implementation_validation",
-      "statement": "상태피드백 설계는 명목 플랜트에서 요구 폐루프 극점과 기준입력 추종 특성을 확인한다. 관측기를 사용하면 가관측성과 관측오차 동특성을, 적분상태를 추가하면 확대계의 안정화 가능성을 확인한다. 구동기 포화, 측정잡음 및 이산시간 구현은 해당 설계의 제약에 포함될 때 검증한다. 모든 설계에 같은 시험항목을 일률 적용하지 않는다.",
+      "statement": "상태피드백 설계는 요구된 폐루프 pole과 reference-tracking 특성을 명목 plant에서 확인한다. 관측기를 쓰면 관측가능성·관측오차 동특성을, 적분기 증강을 쓰면 증강계의 안정화 가능성을 확인한다. actuator saturation, measurement noise와 discrete-time implementation은 해당 제약이 설계에 포함될 때 검증하며, 모든 설계에 같은 시험항목을 일률 적용하지 않는다.",
       "importance": "must",
       "keywords": [
         "implementation validation",
@@ -398,17 +398,17 @@
   ],
   "core_facts": [
     "상태피드백 추종제어는 폐루프 안정화와 극점 배치뿐 아니라 기준입력 추종, 정상상태 오차, 외란 제거, 제어입력, 포화와 강인성을 함께 만족하도록 설계해야 한다.",
-    "상태를 측정할 수 있을 때 u=−Kx+N_r r을 적용하면 x_dot=(A−BK)x+B N_r r이 된다. K는 A−BK의 폐루프 동특성을, N_r은 기준입력의 정상상태 크기를 조정한다.",
-    "가제어 시스템에서는 K로 A−BK의 극점을 배치할 수 있다. 그러나 극점배치만으로 y_ss=r 또는 정상상태 오차 0이 자동으로 보장되지는 않는다.",
-    "SISO, D=0, 안정한 A−BK 및 0이 아닌 폐루프 DC 이득을 가정한다. 정상상태 방정식으로 N_r=−[C(A−BK)^(-1)B]^(-1)을 구하면 상수 기준입력의 정상상태 스케일을 맞출 수 있다.",
-    "프리필터는 모델 기반 기준입력 피드포워드 보상이며 폐루프 DC 이득이 가역이어야 한다. 적분 피드백과 달리 모델오차 및 외란의 영향을 자동으로 제거하지 않는다.",
+    "상태를 측정할 수 있을 때 u=-Kx+N_r r을 적용하면 x_dot=(A-BK)x+B N_r r이 되고, K는 A-BK의 폐루프 동특성을, N_r은 기준입력의 정상상태 크기를 조정한다.",
+    "가제어한 시스템에서 K로 A-BK의 극점을 배치할 수 있지만, 극점 배치만으로 y_ss=r 또는 정상상태 오차 0이 자동으로 보장되지는 않는다.",
+    "SISO, D=0, 안정한 A-BK와 0이 아닌 폐루프 DC 이득에서 정상상태 방정식을 적용하면 N_r=-[C(A-BK)^(-1)B]^(-1)로 상수 기준입력의 정상상태 스케일을 맞출 수 있다.",
+    "프리필터는 모델 기반 기준입력 feedforward 보상으로서 폐루프 DC 이득이 가역해야 하며, 모델 오차와 외란을 적분 피드백처럼 자동 제거하지는 않는다.",
     "ξ_dot=r-y의 출력오차 적분상태를 추가하면 제어기에 상수 신호의 내부모델이 포함되어, 안정한 폐루프와 비지속 포화 조건에서 상수 기준입력과 상수 외란의 정상상태 오차를 제거할 수 있다.",
-    "D=0에서 확대상태 x_a=[x^T ξ^T]^T를 정의하면 A_a=[[A,0],[−C,0]], B_a=[[B],[0]]로 구성할 수 있다. 제어법칙 u=−K_x x+K_i ξ의 부호 규약에 맞추어 확대 폐루프 이득을 설계한다.",
-    "원래 시스템이 가제어하더라도 적분 확대계가 자동으로 가제어한 것은 아니다. 임의 극점배치에는 확대계의 가제어성이, 안정화에는 최소한 안정화 가능성이 필요하다.",
-    "프리필터는 모델 기반 피드포워드 크기 보상이고 적분기는 출력오차 기반 피드백 보상이다. 두 방법은 명령응답, 모델 의존성, 외란 강인성, 위상지연 및 와인드업 특성이 다르다.",
-    "기준입력 추종과 외란 제거는 신호의 입력 위치 및 모델에 따라 구분한다. 프리필터만으로 플랜트의 입력 또는 출력 외란을 제거할 수 없다.",
+    "D=0에서 확대상태 x_a=[x^T ξ^T]^T를 정의하면 A_a=[[A,0],[-C,0]], B_a=[[B],[0]]로 구성할 수 있으며, u=-K_x x+K_i ξ의 부호 규약에 맞춰 확대 폐루프 이득을 일관되게 설계한다.",
+    "원래 시스템이 가제어하더라도 적분 확대시스템이 자동으로 가제어하지는 않으며, 임의 극점 배치에는 확대시스템의 가제어성, 안정화에는 최소한 안정화 가능성이 필요하다.",
+    "프리필터는 모델 기반 feedforward 스케일 보상이고 적분기는 출력오차 기반 feedback 보상이다. 두 방법은 명령응답, 모델 의존성, 외란 강인성, 위상지연과 windup 특성이 다르다.",
+    "기준입력 추종과 외란 제거는 신호의 입력 위치와 모델에 따라 구분해야 하며, 프리필터만으로 plant 입력 또는 출력 외란을 제거할 수 없다.",
     "상태를 모두 측정할 수 없으면 추정상태 x_hat을 사용하며, 가관측성 또는 검출 가능성을 만족하는 이상적 LTI 시스템에서는 제어기와 관측기 극점을 독립적으로 설계하는 분리원리가 성립한다.",
-    "구동기가 포화된 동안 적분오차가 계속 누적되면 와인드업이 발생한다. 조건부 적분, 적분 제한(clamping) 또는 역계산(back-calculation) 등의 안티와인드업을 적용하고 포화 응답을 별도로 검증한다.",
+    "액추에이터 포화 중 적분오차가 계속 누적되면 windup이 발생하므로 conditional integration, clamping 또는 back-calculation 등의 anti-windup을 적용하고 포화 응답을 별도로 검증한다.",
     "큰 적분이득이나 지나치게 빠른 폐루프·관측기 극점은 응답속도와 정상상태 성능을 개선할 수 있지만 제어입력, 포화, 진동, 노이즈 증폭과 강인성 저하를 유발할 수 있다.",
     "최종 설계는 폐루프·확대시스템 극점, 가제어성·안정화 가능성, 가관측성, 추종오차, 외란응답, 제어입력·포화, anti-windup, 노이즈, S·T, 이산화와 불확실성을 종합 검증한다."
   ],

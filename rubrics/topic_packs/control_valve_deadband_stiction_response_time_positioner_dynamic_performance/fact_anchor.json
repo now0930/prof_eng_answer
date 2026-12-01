@@ -7,7 +7,7 @@
     {
       "id": "final_control_element_variability_path",
       "anchor_id": "final_control_element_variability_path",
-      "statement": "제어기 출력은 포지셔너, 구동기, 밸브 행정 및 유량을 거쳐 공정변수에 전달된다. 최종제어요소의 비선형성과 지연은 공정변동성을 증가시킬 수 있다.",
+      "statement": "제어기 출력은 positioner·actuator·valve travel·유량을 거쳐 공정변수에 전달되므로 Final Control Element의 비선형성과 지연은 공정변동성을 증가시킬 수 있다.",
       "importance": "core",
       "keywords": [
         "final control element",
@@ -32,13 +32,13 @@
       ],
       "grading_notes": "용어 일치보다 command·pressure·travel·PV 사이의 인과관계, 정적 비선형성과 동적 지연의 구분, 원인별 개선과 검증을 평가한다.",
       "source_basis": "Choudhury, Shah, and Thornhill, ‘Modelling valve stiction,’ Control Engineering Practice 13 (2005), DOI:10.1016/j.conengprac.2004.05.005; docs/topic_sheets/control_valve_deadband_stiction_response_time_positioner_dynamic_performance.md.",
-      "claim": "제어기 출력은 포지셔너, 구동기, 밸브 행정 및 유량을 거쳐 공정변수에 전달된다. 최종제어요소의 비선형성과 지연은 공정변동성을 증가시킬 수 있다.",
+      "claim": "제어기 출력은 positioner·actuator·valve travel·유량을 거쳐 공정변수에 전달되므로 Final Control Element의 비선형성과 지연은 공정변동성을 증가시킬 수 있다.",
       "description": "신호 전달 경로와 공정변동성의 연결을 설명한다."
     },
     {
       "id": "deadband_definition_direction_reversal",
       "anchor_id": "deadband_definition_direction_reversal",
-      "statement": "불감대(deadband)는 입력이 변해도 출력 또는 밸브 위치가 반응하지 않는 입력 범위이다. 방향 반전 시 링크의 유격과 마찰 때문에 두드러질 수 있다.",
+      "statement": "Deadband는 입력이 변해도 출력 또는 밸브 위치가 반응하지 않는 입력 구간이며 방향 반전 시 linkage 유격과 마찰 때문에 두드러질 수 있다.",
       "importance": "core",
       "keywords": [
         "deadband",
@@ -63,7 +63,7 @@
       ],
       "grading_notes": "용어 일치보다 command·pressure·travel·PV 사이의 인과관계, 정적 비선형성과 동적 지연의 구분, 원인별 개선과 검증을 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_deadband_stiction_response_time_positioner_dynamic_performance.md; Valve Handbook Chapter 2 summary; control-valve dynamic performance and positioner application guidance.",
-      "claim": "불감대(deadband)는 입력이 변해도 출력 또는 밸브 위치가 반응하지 않는 입력 범위이다. 방향 반전 시 링크의 유격과 마찰 때문에 두드러질 수 있다.",
+      "claim": "Deadband는 입력이 변해도 출력 또는 밸브 위치가 반응하지 않는 입력 구간이며 방향 반전 시 linkage 유격과 마찰 때문에 두드러질 수 있다.",
       "description": "Deadband의 정의와 방향 반전 특성을 평가한다."
     },
     {
@@ -100,7 +100,7 @@
     {
       "id": "backlash_mechanical_clearance",
       "anchor_id": "backlash_mechanical_clearance",
-      "statement": "백래시는 링크, 기어 및 연결부의 기계적 유격이다. 운동방향이 바뀌면 반대쪽 접촉면이 맞물릴 때까지 출력축이 움직이지 않을 수 있다.",
+      "statement": "Backlash는 linkage·gear·연결부의 기계적 유격으로 방향이 바뀔 때 반대 접촉면이 맞물릴 때까지 출력축이 움직이지 않을 수 있다.",
       "importance": "important",
       "keywords": [
         "backlash",
@@ -125,13 +125,13 @@
       ],
       "grading_notes": "용어 일치보다 command·pressure·travel·PV 사이의 인과관계, 정적 비선형성과 동적 지연의 구분, 원인별 개선과 검증을 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_deadband_stiction_response_time_positioner_dynamic_performance.md; Valve Handbook Chapter 2 summary; control-valve dynamic performance and positioner application guidance.",
-      "claim": "백래시는 링크, 기어 및 연결부의 기계적 유격이다. 운동방향이 바뀌면 반대쪽 접촉면이 맞물릴 때까지 출력축이 움직이지 않을 수 있다.",
+      "claim": "Backlash는 linkage·gear·연결부의 기계적 유격으로 방향이 바뀔 때 반대 접촉면이 맞물릴 때까지 출력축이 움직이지 않을 수 있다.",
       "description": "기계적 유격과 마찰을 구분한다."
     },
     {
       "id": "hysteresis_direction_dependent_output",
       "anchor_id": "hysteresis_direction_dependent_output",
-      "statement": "히스테리시스는 동일한 입력에서도 증가·감소 방향 등 접근 이력에 따라 출력이 달라지는 현상이다.",
+      "statement": "Hysteresis는 동일 입력에서도 증가 방향과 감소 방향 등 접근 이력에 따라 출력이 달라지는 현상이다.",
       "importance": "important",
       "keywords": [
         "hysteresis",
@@ -156,7 +156,7 @@
       ],
       "grading_notes": "용어 일치보다 command·pressure·travel·PV 사이의 인과관계, 정적 비선형성과 동적 지연의 구분, 원인별 개선과 검증을 평가한다.",
       "source_basis": "docs/topic_sheets/control_valve_deadband_stiction_response_time_positioner_dynamic_performance.md; Valve Handbook Chapter 2 summary; control-valve dynamic performance and positioner application guidance.",
-      "claim": "히스테리시스는 동일한 입력에서도 증가·감소 방향 등 접근 이력에 따라 출력이 달라지는 현상이다.",
+      "claim": "Hysteresis는 동일 입력에서도 증가 방향과 감소 방향 등 접근 이력에 따라 출력이 달라지는 현상이다.",
       "description": "방향 이력에 따른 출력 차이를 정의한다."
     },
     {
@@ -692,7 +692,7 @@
     {
       "id": "hunting_multicausal_diagnosis",
       "anchor_id": "hunting_multicausal_diagnosis",
-      "statement": "헌팅은 외부 자극이 사라진 후에도 지속되는 유의한 진동이며 안정한계 부근의 운전을 나타낼 수 있다. 제어시스템 또는 포지셔너 불안정이 구동기 부하압력 진동으로 나타날 수 있으므로 관측된 헌팅만으로 원인을 단정하지 않고 제어기 출력, 구동기 압력, 행정 및 PV의 추세를 비교한다.",
+      "statement": "Hunting은 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 안정한계 부근 운전을 나타낼 수 있다. 제어밸브에서는 control system 또는 positioner의 불안정이 actuator loading pressure 진동으로 나타날 수 있으므로, 관측된 hunting만으로 특정 원인을 단정하지 않고 controller output·actuator pressure·travel·PV의 추세를 비교해 원인을 좁힌다.",
       "importance": "core",
       "keywords": [
         "hunting",
@@ -717,7 +717,7 @@
       ],
       "grading_notes": "hunting의 관측만으로 원인을 확정하지 않고, 제조사 핸드북에 직접 제시된 control system/positioner instability와 actuator pressure 진동의 연결을 가능한 원인으로 다룬다. trend 비교는 현장 진단 권고이며 핸드북의 의무 시험절차라고 주장하지 않는다.",
       "source_basis": "Emerson/Fisher Control Valve Handbook, 6th edition, Chapter 2, Control Valve Performance, Hunting; https://www.emerson.com/is/content/emerson/es/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
-      "claim": "헌팅은 외부 자극이 사라진 후에도 지속되는 유의한 진동이며 안정한계 부근의 운전을 나타낼 수 있다. 제어시스템 또는 포지셔너 불안정이 구동기 부하압력 진동으로 나타날 수 있으므로 관측된 헌팅만으로 원인을 단정하지 않고 제어기 출력, 구동기 압력, 행정 및 PV의 추세를 비교한다.",
+      "claim": "Hunting은 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 안정한계 부근 운전을 나타낼 수 있다. 제어밸브에서는 control system 또는 positioner의 불안정이 actuator loading pressure 진동으로 나타날 수 있으므로, 관측된 hunting만으로 특정 원인을 단정하지 않고 controller output·actuator pressure·travel·PV의 추세를 비교해 원인을 좁힌다.",
       "description": "제조사 핸드북이 뒷받침하는 hunting 정의와 제어계/포지셔너 가능 원인을 구분하며 원인 단정을 금지한다."
     },
     {
@@ -862,11 +862,11 @@
   ],
   "topic_label": "제어밸브 데드밴드·스틱션·동특성",
   "core_facts": [
-    "제어기 출력은 포지셔너, 구동기, 밸브 행정 및 유량을 거쳐 공정변수에 전달된다. 최종제어요소의 비선형성과 지연은 공정변동성을 증가시킬 수 있다.",
-    "불감대(deadband)는 입력이 변해도 출력 또는 밸브 위치가 반응하지 않는 입력 범위이다. 방향 반전 시 링크의 유격과 마찰 때문에 두드러질 수 있다.",
+    "제어기 출력은 positioner·actuator·valve travel·유량을 거쳐 공정변수에 전달되므로 Final Control Element의 비선형성과 지연은 공정변동성을 증가시킬 수 있다.",
+    "Deadband는 입력이 변해도 출력 또는 밸브 위치가 반응하지 않는 입력 구간이며 방향 반전 시 linkage 유격과 마찰 때문에 두드러질 수 있다.",
     "밸브 travel을 관측 출력으로 하는 시험에서 deadband는 입력 방향을 반전한 뒤에도 관측 출력 변화가 시작되지 않는 입력 신호 범위이며, dead time은 step 입력을 시작한 때부터 첫 관측 가능한 응답이 나올 때까지의 시간이다. 따라서 deadband는 신호 크기 범위, dead time은 시간 간격이며 시험의 입력·출력 변수를 명시해 서로 구분한다.",
-    "백래시는 링크, 기어 및 연결부의 기계적 유격이다. 운동방향이 바뀌면 반대쪽 접촉면이 맞물릴 때까지 출력축이 움직이지 않을 수 있다.",
-    "히스테리시스는 동일한 입력에서도 증가·감소 방향 등 접근 이력에 따라 출력이 달라지는 현상이다.",
+    "Backlash는 linkage·gear·연결부의 기계적 유격으로 방향이 바뀔 때 반대 접촉면이 맞물릴 때까지 출력축이 움직이지 않을 수 있다.",
+    "Hysteresis는 동일 입력에서도 증가 방향과 감소 방향 등 접근 이력에 따라 출력이 달라지는 현상이다.",
     "Static friction은 정지 상태에서 stem 또는 shaft의 움직임을 시작하기 전에 극복해야 하는 마찰력이다.",
     "Control valve stiction 양상에서는 정지마찰을 극복할 구동력이 형성되기 전 밸브 travel이 정지할 수 있고, 저항을 넘으면 travel이 갑자기 변할 수 있다. 이는 밸브·positioner·actuator의 해당 구성에서 관찰되는 동작이며, 모든 지연이나 갑작스러운 움직임의 원인을 stiction으로 단정하지 않는다.",
     "Control valve stiction의 stick-slip travel 양상에서는 입력이 변하는 동안 stem/travel이 일정 구간 정지해 있다가 정지마찰을 넘으면 slip-jump로 급변하는 국면이 나타나며, 이 정지·급변이 반복될 수 있다. 단일 jump만으로 반복주기나 공정변동을 단정하지 않는다.",

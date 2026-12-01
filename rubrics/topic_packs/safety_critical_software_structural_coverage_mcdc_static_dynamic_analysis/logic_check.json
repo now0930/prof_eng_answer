@@ -69,23 +69,17 @@
         "render": "SIL 3/4의 MC/DC 100%",
         "message": "산업표준과 개발범위의 조건 없이 SIL 등급만으로 MC/DC 100%를 보편 요구했습니다.",
         "correct_rule": "MC/DC 적용수준은 산업별 표준, Systematic Capability, 자체개발 코드 범위와 Safety Plan으로 결정합니다.",
-        "demand_ref_terms": [
-          "MC/DC",
-          "검증방안"
-        ],
-        "affected_layers": [
-          "C",
-          "D"
-        ],
+        "demand_ref_terms": ["MC/DC", "검증방안"],
+        "affected_layers": ["C", "D"],
         "recommended_ceiling": 14.5
       }
     ],
     "truth_schema": [
-      "MC/DC는 복합 불리언 결정에서 각 원자조건이 다른 조건의 영향과 구분되어 결정 결과에 독립적으로 영향을 미치는지 입증하는 구조적 커버리지 기준이다.",
+      "MC/DC는 복합 Boolean Decision에서 각 원자 조건이 다른 조건의 영향과 구분되어 Decision 결과에 독립적으로 영향을 미치는지를 입증하는 구조적 커버리지 기준이다.",
       "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 측정하고 요구사항 커버리지는 각 요구가 시험과 결과로 검증되었는지를 확인하므로 두 증거는 상호보완적이며 서로 대체하지 않는다.",
-      "문장 커버리지(Statement Coverage)는 실행 가능한 각 문장 또는 구문이 한 번 이상 실행되었는지 평가하지만 결정 내부의 개별 조건이 독립적으로 영향을 미쳤는지는 보장하지 않는다.",
+      "Statement Coverage는 실행 가능한 각 문장 또는 구문이 최소 한 번 실행되었는지를 평가하지만 Decision 내부 조건의 독립 영향은 보장하지 않는다.",
       "Decision 또는 Branch Coverage는 각 Decision 결과가 True와 False를 모두 취했는지를 확인하지만 개별 조건이 결과를 실제로 좌우했는지는 입증하지 못한다.",
-      "조건 커버리지(Condition Coverage)는 각 원자조건이 참과 거짓을 모두 취했는지 확인하지만 그 변화가 결정 결과를 바꾸었다는 독립 영향 증거는 아니다.",
+      "Condition Coverage는 각 원자 조건이 True와 False를 모두 취했는지를 확인하지만 그 변화가 Decision 결과를 바꾸었다는 독립 영향 증거는 아니다.",
       "MC/DC 기준은 프로그램의 각 진입점·종료점 실행, 각 Decision의 모든 결과, 각 조건의 모든 가능한 결과와 각 조건이 해당 Decision 결과에 독립적으로 영향을 준다는 증거를 포함한다. 독립 영향 Test Pair의 허용 방식은 적용 기준의 정의를 따른다.",
       "조건 하나의 독립 영향 Test Pair는 대상 조건의 값 변화가 Decision 결과를 변화시키고 나머지 조건은 고정되거나 그 Pair에서 결과에 영향을 줄 수 없도록 마스킹되어야 한다.",
       "Unique-cause MC/DC는 대상 조건만 변경하고 다른 모든 조건을 고정한 두 Test Case로 독립 영향을 입증하는 방식이다.",
@@ -110,7 +104,7 @@
       "MC/DC는 Boolean Decision의 구조를 집중 평가하므로 초기화 누락, Data Coupling, 경계값, Overflow, Timing과 Race Condition은 정적분석·Data Flow·동적시험으로 별도 보완해야 한다.",
       "Coverage 시험은 가능한 한 Target Processor, Compiler, Runtime과 실제 Scheduling을 대표해야 하며 Host 시험만 사용하면 Hardware·Compiler·Timing 차이를 별도 보완해야 한다.",
       "Boolean 식, Compiler, 생성도구, Library 또는 Configuration이 변경되면 영향받는 요구사항과 Decision의 Test Pair 및 Coverage Report를 갱신하고 회귀시험해야 한다.",
-      "100% MC/DC는 구현된 복합 결정의 구조가 규정된 수준으로 실행되었음을 보여준다. 요구사항의 완전성, 알고리즘 타당성, 타이밍 안전성 및 전체 SIL 달성을 단독으로 보장하지 않는다.",
+      "100% MC/DC는 구현된 복합 Decision의 구조가 규정된 수준으로 실행되었음을 보일 뿐 요구사항의 완전성, 알고리즘 타당성, Timing 안전성과 전체 SIL 달성을 단독으로 보장하지 않는다.",
       "MC/DC의 적용 여부와 목표 수준은 산업별 기능안전 표준, Systematic Capability, 자체 개발 코드 범위, 언어와 Functional Safety Plan으로 결정하며 모든 일반 PLC·HMI 소프트웨어에 일률 적용하지 않는다.",
       "인증된 Safety PLC의 내부 Firmware와 검증된 Function Block을 사용하더라도 Application Program의 SRS 추적과 입력조합 시험은 필요하며 내부 코드 MC/DC 재수행 여부는 인증범위와 Safety Manual에 따른다.",
       "MC/DC는 소프트웨어 수명주기 검증·확인에서 사용하는 구조적 커버리지 증거이며, 요구사항 추적성·독립성·검증·확인 활동을 대체하지 않는다."
@@ -158,93 +152,21 @@
     "authority": "deterministic_topic_contract",
     "score_effect": "downstream_deterministic_only",
     "facts": [
-      {
-        "fact_id": "mcdc_requirement_depends_on_applicability",
-        "subject": "mcdc",
-        "predicate": "qualified_by",
-        "object": "applicability_qualifier",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "mcdc_is_structural_coverage",
-        "subject": "mcdc",
-        "predicate": "equivalent_to",
-        "object": "structural_coverage",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "mcdc_verifies_independent_condition_effect",
-        "subject": "mcdc",
-        "predicate": "verifies",
-        "object": "independent_condition_effect",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "mcdc_does_not_guarantee_total_sil",
-        "subject": "mcdc",
-        "predicate": "does_not_guarantee",
-        "object": "total_sil_assurance",
-        "polarity": "positive"
-      },
-      {
-        "fact_id": "mcdc_supplements_lifecycle_vv",
-        "subject": "mcdc",
-        "predicate": "supplements",
-        "object": "software_lifecycle_vv",
-        "polarity": "positive"
-      }
+      {"fact_id": "mcdc_requirement_depends_on_applicability", "subject": "mcdc", "predicate": "qualified_by", "object": "applicability_qualifier", "polarity": "positive"},
+      {"fact_id": "mcdc_is_structural_coverage", "subject": "mcdc", "predicate": "equivalent_to", "object": "structural_coverage", "polarity": "positive"},
+      {"fact_id": "mcdc_verifies_independent_condition_effect", "subject": "mcdc", "predicate": "verifies", "object": "independent_condition_effect", "polarity": "positive"},
+      {"fact_id": "mcdc_does_not_guarantee_total_sil", "subject": "mcdc", "predicate": "does_not_guarantee", "object": "total_sil_assurance", "polarity": "positive"},
+      {"fact_id": "mcdc_supplements_lifecycle_vv", "subject": "mcdc", "predicate": "supplements", "object": "software_lifecycle_vv", "polarity": "positive"}
     ],
     "requirement_rules": [
-      {
-        "requirement_id": "mcdc_normative_applicability",
-        "required_fact_ids": [
-          "mcdc_requirement_depends_on_applicability"
-        ],
-        "minimum_match_count": 1,
-        "score_group_id": "mcdc_verification"
-      },
-      {
-        "requirement_id": "mcdc_purpose",
-        "required_fact_ids": [
-          "mcdc_is_structural_coverage"
-        ],
-        "minimum_match_count": 1
-      },
-      {
-        "requirement_id": "mcdc_definition",
-        "required_fact_ids": [
-          "mcdc_verifies_independent_condition_effect"
-        ],
-        "minimum_match_count": 1,
-        "score_group_id": "mcdc_verification"
-      },
-      {
-        "requirement_id": "mcdc_one_hundred_percent_limit",
-        "required_fact_ids": [
-          "mcdc_does_not_guarantee_total_sil"
-        ],
-        "minimum_match_count": 1,
-        "score_group_id": "mcdc_verification"
-      },
-      {
-        "requirement_id": "mcdc_lifecycle_vv_boundary",
-        "required_fact_ids": [
-          "mcdc_supplements_lifecycle_vv"
-        ],
-        "minimum_match_count": 1
-      }
+      {"requirement_id": "mcdc_normative_applicability", "required_fact_ids": ["mcdc_requirement_depends_on_applicability"], "minimum_match_count": 1, "score_group_id": "mcdc_verification"},
+      {"requirement_id": "mcdc_purpose", "required_fact_ids": ["mcdc_is_structural_coverage"], "minimum_match_count": 1},
+      {"requirement_id": "mcdc_definition", "required_fact_ids": ["mcdc_verifies_independent_condition_effect"], "minimum_match_count": 1, "score_group_id": "mcdc_verification"},
+      {"requirement_id": "mcdc_one_hundred_percent_limit", "required_fact_ids": ["mcdc_does_not_guarantee_total_sil"], "minimum_match_count": 1, "score_group_id": "mcdc_verification"},
+      {"requirement_id": "mcdc_lifecycle_vv_boundary", "required_fact_ids": ["mcdc_supplements_lifecycle_vv"], "minimum_match_count": 1}
     ],
     "invariant_bindings": [
-      {
-        "invariant_code": "UNQUALIFIED_UNIVERSAL_SIL4_MCDC_RULE",
-        "rule_id": "sil_four_universal_rule",
-        "classification": "fatal",
-        "requirement_refs": [
-          "mcdc_normative_applicability",
-          "mcdc_one_hundred_percent_limit"
-        ],
-        "recommended_ceiling": 14.5
-      }
+      {"invariant_code": "UNQUALIFIED_UNIVERSAL_SIL4_MCDC_RULE", "rule_id": "sil_four_universal_rule", "classification": "fatal", "requirement_refs": ["mcdc_normative_applicability", "mcdc_one_hundred_percent_limit"], "recommended_ceiling": 14.5}
     ]
   },
   "revision_notes": [

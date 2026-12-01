@@ -147,7 +147,7 @@
     {
       "id": "sw10_scope_baseline",
       "anchor_id": "sw10_scope_baseline",
-      "statement": "프로젝트 범위에는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임 및 수용기준을 정의하고 승인된 기준선으로 관리한다.",
+      "statement": "Scope는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임, 수용기준을 정의하고 승인된 baseline으로 관리한다.",
       "keywords": [
         "Scope",
         "포함범위",
@@ -205,7 +205,7 @@
     {
       "id": "sw10_cost_change_control",
       "anchor_id": "sw10_cost_change_control",
-      "statement": "비용에는 인력, 장비, 라이선스, 시험, 현장지원, 예비품 및 교육을 포함한다. 범위 변경은 영향분석과 승인 후 예산·일정 기준선에 반영한다.",
+      "statement": "Cost는 인력·장비·라이선스·시험·현장지원·예비품·교육을 포함하고, 범위변경은 영향분석과 승인 후 예산·일정 baseline에 반영한다.",
       "keywords": [
         "Cost",
         "변경관리",
@@ -234,7 +234,7 @@
     {
       "id": "sw10_control_philosophy",
       "anchor_id": "sw10_control_philosophy",
-      "statement": "제어 철학(control philosophy)은 운전목표, 제어구조, 운전모드, 자동·수동 전환, 경보·인터록 원칙, 고장안전 및 비정상 운전 대응의 상위 기준이다.",
+      "statement": "Control philosophy는 운전목표, 제어구조, 운전모드, 자동·수동 전환, Alarm·Interlock 원칙, Fail-safe와 비정상 운전 대응의 상위 기준이다.",
       "keywords": [
         "Control philosophy",
         "운전모드",
@@ -261,7 +261,7 @@
     {
       "id": "sw10_urs",
       "anchor_id": "sw10_urs",
-      "statement": "사용자 요구사항명세서(URS)는 필요한 기능, 성능, 운전환경, 규제·품질, 인터페이스 및 인수조건을 사용자 관점에서 정의한다.",
+      "statement": "URS는 사용자가 필요로 하는 기능, 성능, 운전환경, 규제·품질, 인터페이스와 인수조건을 사용자 관점에서 정의한다.",
       "keywords": [
         "URS",
         "사용자 요구",
@@ -377,7 +377,7 @@
     {
       "id": "sw10_document_hierarchy_traceability",
       "anchor_id": "sw10_document_hierarchy_traceability",
-      "statement": "URS, FRS, FDS, SDS, 시험명세 및 시험결과 사이의 식별자와 양방향 추적성을 유지하여 누락, 과잉 구현 및 미시험 요구를 확인한다.",
+      "statement": "URS→FRS→FDS→SDS→시험명세→시험결과의 식별자와 양방향 추적을 유지하여 누락, 과잉구현과 미시험 요구를 검출한다.",
       "keywords": [
         "문서계층",
         "추적성",
@@ -407,7 +407,7 @@
     {
       "id": "sw10_io_list",
       "anchor_id": "sw10_io_list",
-      "statement": "I/O 목록에는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링 및 연결 대상을 정의한다.",
+      "statement": "I/O list는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링과 연결 대상을 정의한다.",
       "keywords": [
         "I/O list",
         "채널",
@@ -436,7 +436,7 @@
     {
       "id": "sw10_tag_list",
       "anchor_id": "sw10_tag_list",
-      "statement": "태그 목록은 설비, 계기 및 소프트웨어 객체의 고유 태그, 명칭, 위치, 서비스 및 관련 문서 식별자를 관리한다.",
+      "statement": "Tag list는 설비·계기·소프트웨어 객체의 고유 Tag, 명칭, 위치, 서비스와 관련 문서 식별자를 관리한다.",
       "keywords": [
         "Tag list",
         "Tag",
@@ -465,7 +465,7 @@
     {
       "id": "sw10_alarm_list",
       "anchor_id": "sw10_alarm_list",
-      "statement": "경보 목록은 태그, 발생조건, 설정값, 우선순위, 지연·불감대, 메시지 및 운전원 조치를 직접 기록하거나 승인된 관련 문서와 식별자로 연결하여 시험기준까지 추적한다.",
+      "statement": "Alarm list는 Tag, 조건, 설정값, 우선순위, 지연·Deadband, 메시지와 운전자 조치를 직접 기록하거나 식별자로 연결된 승인 문서에서 관리하고 시험기준까지 추적한다.",
       "keywords": [
         "Alarm list",
         "설정값",
@@ -554,7 +554,7 @@
     {
       "id": "sw10_logic_diagram",
       "anchor_id": "sw10_logic_diagram",
-      "statement": "논리도는 불리언 조건, 시퀀스·상태, 타이머, 인터록, 명령·피드백 및 예외경로를 구현 가능한 형태로 표현한다.",
+      "statement": "Logic diagram은 Boolean 조건, Sequence·State, Timer, Interlock, 명령·Feedback과 예외경로를 구현 가능한 형태로 나타낸다.",
       "keywords": [
         "Logic diagram",
         "Boolean",
@@ -583,7 +583,7 @@
     {
       "id": "sw10_test_specification",
       "anchor_id": "sw10_test_specification",
-      "statement": "시험명세에는 시험목적, 대상 기준선, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증거 및 결함처리를 정의한다.",
+      "statement": "Test specification은 시험목적, 대상 baseline, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증적과 결함처리를 정의한다.",
       "keywords": [
         "Test specification",
         "사전조건",
@@ -754,7 +754,7 @@
     {
       "id": "sw10_site_integration_test",
       "anchor_id": "sw10_site_integration_test",
-      "statement": "현장통합시험은 DCS, PLC, SIS, 패키지 설비 및 상위시스템 사이의 데이터, 명령, 핸드셰이크, 시간동기, 장애복구 및 운전 시나리오를 확인한다.",
+      "statement": "Site integration test는 DCS·PLC·SIS·패키지 설비·상위시스템 간 데이터, 명령, Handshake, 시간동기, 장애복구와 운전 시나리오를 확인한다.",
       "keywords": [
         "Site integration test",
         "DCS",
@@ -812,7 +812,7 @@
     {
       "id": "sw10_performance_test",
       "anchor_id": "sw10_performance_test",
-      "statement": "성능시험은 처리량, 품질, 제어편차, 응답시간, 가용성 및 경보 부하 등 계약 성능을 정의된 조건, 기간, 측정방법 및 허용기준으로 검증한다.",
+      "statement": "Performance test는 처리량, 품질, 제어편차, 응답시간, 가용성, Alarm 부하 등 계약 성능을 정의된 조건·기간·측정방법과 허용기준으로 검증한다.",
       "keywords": [
         "Performance test",
         "처리량",
@@ -841,7 +841,7 @@
     {
       "id": "sw10_acceptance",
       "anchor_id": "sw10_acceptance",
-      "statement": "인수는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품 및 잔여 미결항목의 조건을 종합하여 계약상 수락 여부를 결정하는 활동이다.",
+      "statement": "Acceptance는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품과 잔여 Punch 조건을 종합하여 계약상 수락을 결정한다.",
       "keywords": [
         "Acceptance",
         "수용기준",
@@ -870,7 +870,7 @@
     {
       "id": "sw10_punch_list",
       "anchor_id": "sw10_punch_list",
-      "statement": "미결항목 목록(punch list)은 결함과 미완료 항목을 안전·운전 영향 및 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험 및 종결 증거를 관리한다.",
+      "statement": "Punch list는 결함·미완료 항목을 안전·운전 영향과 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험과 closure 증적을 관리한다.",
       "keywords": [
         "Punch list",
         "등급",
@@ -928,7 +928,7 @@
     {
       "id": "sw10_configuration_backup",
       "anchor_id": "sw10_configuration_backup",
-      "statement": "프로젝트 전 과정에서 하드웨어, 소프트웨어, 펌웨어, 라이브러리, 설정 및 문서의 기준선과 백업을 식별하고 배포·복구 가능성을 확인한다.",
+      "statement": "프로젝트 전 과정에서 하드웨어·소프트웨어·Firmware·라이브러리·설정·문서 baseline과 백업을 식별하고 배포·복구 가능성을 확인한다.",
       "keywords": [
         "구성관리",
         "버전",
@@ -957,7 +957,7 @@
     {
       "id": "sw10_change_punch_closure",
       "anchor_id": "sw10_change_punch_closure",
-      "statement": "FAT 이후 변경 및 미결항목 수정은 영향분석, 승인, 문서·기준선 갱신, 필요한 회귀시험, 결과 승인 및 종결까지 폐루프로 관리한다.",
+      "statement": "FAT 이후 변경과 Punch 수정은 영향분석, 승인, 문서·baseline 갱신, 선택된 회귀시험, 결과 승인과 closure까지 폐루프로 관리한다.",
       "keywords": [
         "변경관리",
         "Punch 수정",
@@ -1250,34 +1250,34 @@
     "Interlock·Trip의 실제 상태전이, Latch·Reset과 Fail-safe 동작 논리는 SW-02가 소유하고, SW-10은 Interlock list·Cause & Effect·Logic diagram과 시험 증적을 관리한다.",
     "Alarm philosophy·Priority·Deadband·Shelving·SOE 운전정보 원리는 SW-03이 소유하고, SW-10은 승인된 Alarm list와 시험·인수 문서를 관리한다.",
     "Feasibility 단계는 기술성, 기존 설비 인터페이스, 일정, 비용, 인력, 위험과 기대효과를 평가하여 수행 가능성과 대안을 결정한다.",
-    "프로젝트 범위에는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임 및 수용기준을 정의하고 승인된 기준선으로 관리한다.",
+    "Scope는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임, 수용기준을 정의하고 승인된 baseline으로 관리한다.",
     "Schedule은 설계승인, 구매·제작, 소프트웨어 구현, 시험환경, FAT, 현장설치, SAT, 시운전과 인수의 선후관계 및 critical path를 반영한다.",
-    "비용에는 인력, 장비, 라이선스, 시험, 현장지원, 예비품 및 교육을 포함한다. 범위 변경은 영향분석과 승인 후 예산·일정 기준선에 반영한다.",
-    "제어 철학(control philosophy)은 운전목표, 제어구조, 운전모드, 자동·수동 전환, 경보·인터록 원칙, 고장안전 및 비정상 운전 대응의 상위 기준이다.",
-    "사용자 요구사항명세서(URS)는 필요한 기능, 성능, 운전환경, 규제·품질, 인터페이스 및 인수조건을 사용자 관점에서 정의한다.",
+    "Cost는 인력·장비·라이선스·시험·현장지원·예비품·교육을 포함하고, 범위변경은 영향분석과 승인 후 예산·일정 baseline에 반영한다.",
+    "Control philosophy는 운전목표, 제어구조, 운전모드, 자동·수동 전환, Alarm·Interlock 원칙, Fail-safe와 비정상 운전 대응의 상위 기준이다.",
+    "URS는 사용자가 필요로 하는 기능, 성능, 운전환경, 규제·품질, 인터페이스와 인수조건을 사용자 관점에서 정의한다.",
     "FRS는 URS를 기능별 입력·처리·출력, 운전모드, Alarm·Interlock, 예외처리와 성능 요구로 구체화한다.",
     "FDS는 기능 요구를 제어전략, 시퀀스, 화면, 데이터, 인터페이스, 권한과 진단 동작으로 설계 수준에서 정의한다.",
     "SDS는 소프트웨어 모듈, 데이터 구조, 태스크, 통신, I/O 처리, 상태관리와 구현 제약을 상세 수준에서 정의한다.",
-    "URS, FRS, FDS, SDS, 시험명세 및 시험결과 사이의 식별자와 양방향 추적성을 유지하여 누락, 과잉 구현 및 미시험 요구를 확인한다.",
-    "I/O 목록에는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링 및 연결 대상을 정의한다.",
-    "태그 목록은 설비, 계기 및 소프트웨어 객체의 고유 태그, 명칭, 위치, 서비스 및 관련 문서 식별자를 관리한다.",
-    "경보 목록은 태그, 발생조건, 설정값, 우선순위, 지연·불감대, 메시지 및 운전원 조치를 직접 기록하거나 승인된 관련 문서와 식별자로 연결하여 시험기준까지 추적한다.",
+    "URS→FRS→FDS→SDS→시험명세→시험결과의 식별자와 양방향 추적을 유지하여 누락, 과잉구현과 미시험 요구를 검출한다.",
+    "I/O list는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링과 연결 대상을 정의한다.",
+    "Tag list는 설비·계기·소프트웨어 객체의 고유 Tag, 명칭, 위치, 서비스와 관련 문서 식별자를 관리한다.",
+    "Alarm list는 Tag, 조건, 설정값, 우선순위, 지연·Deadband, 메시지와 운전자 조치를 직접 기록하거나 식별자로 연결된 승인 문서에서 관리하고 시험기준까지 추적한다.",
     "Interlock list는 원인, 허용조건, 차단대상, 동작과 Latch·Reset을 정의하고 Bypass 권한, Fail-safe와 시험정보는 해당 문서 또는 식별자로 연결된 승인 문서에서 관리할 수 있다.",
     "Cause & Effect는 각 원인 신호와 Alarm·Trip·Shutdown·출력동작의 관계를 행렬로 표현하고 지연, Voting, Latch·Reset과 우선순위는 행렬 또는 식별자로 연결된 승인 문서에서 관리할 수 있다.",
-    "논리도는 불리언 조건, 시퀀스·상태, 타이머, 인터록, 명령·피드백 및 예외경로를 구현 가능한 형태로 표현한다.",
-    "시험명세에는 시험목적, 대상 기준선, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증거 및 결함처리를 정의한다.",
+    "Logic diagram은 Boolean 조건, Sequence·State, Timer, Interlock, 명령·Feedback과 예외경로를 구현 가능한 형태로 나타낸다.",
+    "Test specification은 시험목적, 대상 baseline, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증적과 결함처리를 정의한다.",
     "FAT는 공급자 또는 통제된 시험환경에서 승인된 하드웨어·소프트웨어 구성과 문서 baseline을 대상으로 기능, 시퀀스, HMI, Alarm·Interlock, 통신과 복구를 검증한다.",
     "FAT는 Simulation과 I/O 모사를 활용할 수 있으나 실제 현장 배선, 설치환경, 공정 부하와 최종 인터페이스를 완전히 증명하지 못한다.",
     "SAT는 현장 설치 후 실제 배선·전원·네트워크·설비 인터페이스와 설치조건에서 기능, 통신, Alarm·Interlock과 운전 연계를 확인한다.",
     "FAT와 SAT는 수행 장소와 확인 가능한 설치·통합 조건이 다른 단계다. 프로젝트에서 두 시험을 요구한다면 FAT 합격만으로 현장 SAT를 완료한 것으로 간주하지 않는다. 실제 시험 범위와 필수 여부는 승인된 프로젝트 시험계획에 따른다.",
     "Loop test는 해당 Loop의 현장 입력 또는 출력 종단에서 배선·I/O·스케일링·제어기·HMI까지 신호의 방향, 범위와 동작을 종단 간 확인한다. 폐루프 제어 Loop는 센서부터 제어기와 최종요소까지 확인하며, 최종요소가 없는 정보·감시 Loop는 해당 입력 종단까지 확인한다.",
-    "현장통합시험은 DCS, PLC, SIS, 패키지 설비 및 상위시스템 사이의 데이터, 명령, 핸드셰이크, 시간동기, 장애복구 및 운전 시나리오를 확인한다.",
+    "Site integration test는 DCS·PLC·SIS·패키지 설비·상위시스템 간 데이터, 명령, Handshake, 시간동기, 장애복구와 운전 시나리오를 확인한다.",
     "Commissioning은 안전조건과 승인된 절차 아래 Energization, 정적점검, Loop·기능시험, 단계별 기동, Tuning, 부하시험과 안정화 순으로 수행한다.",
-    "성능시험은 처리량, 품질, 제어편차, 응답시간, 가용성 및 경보 부하 등 계약 성능을 정의된 조건, 기간, 측정방법 및 허용기준으로 검증한다.",
-    "인수는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품 및 잔여 미결항목의 조건을 종합하여 계약상 수락 여부를 결정하는 활동이다.",
-    "미결항목 목록(punch list)은 결함과 미완료 항목을 안전·운전 영향 및 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험 및 종결 증거를 관리한다.",
+    "Performance test는 처리량, 품질, 제어편차, 응답시간, 가용성, Alarm 부하 등 계약 성능을 정의된 조건·기간·측정방법과 허용기준으로 검증한다.",
+    "Acceptance는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품과 잔여 Punch 조건을 종합하여 계약상 수락을 결정한다.",
+    "Punch list는 결함·미완료 항목을 안전·운전 영향과 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험과 closure 증적을 관리한다.",
     "As-built와 Handover는 최종 설치·설정·버전·배선·Logic·목록, 백업·복구절차, 시험증적, 매뉴얼, 교육과 유지보수 정보를 실제 상태와 일치시켜 인계한다.",
-    "프로젝트 전 과정에서 하드웨어, 소프트웨어, 펌웨어, 라이브러리, 설정 및 문서의 기준선과 백업을 식별하고 배포·복구 가능성을 확인한다.",
-    "FAT 이후 변경 및 미결항목 수정은 영향분석, 승인, 문서·기준선 갱신, 필요한 회귀시험, 결과 승인 및 종결까지 폐루프로 관리한다."
+    "프로젝트 전 과정에서 하드웨어·소프트웨어·Firmware·라이브러리·설정·문서 baseline과 백업을 식별하고 배포·복구 가능성을 확인한다.",
+    "FAT 이후 변경과 Punch 수정은 영향분석, 승인, 문서·baseline 갱신, 선택된 회귀시험, 결과 승인과 closure까지 폐루프로 관리한다."
   ]
 }

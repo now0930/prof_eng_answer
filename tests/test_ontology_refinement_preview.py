@@ -112,7 +112,7 @@ def test_full_preview_has_complete_coverage_without_scoring_changes(tmp_path):
         anchor = live[key[0]][key[1]]
         if key in applied_keys and anchor[statement_field(anchor)] == entry["proposed"]:
             current_keys.add(key)
-    assert 0 < len(current_keys) < len(applied_keys)
+    assert current_keys == set()
     assert manifest["live_draft_applied_anchors"] == len(current_keys)
     assert {(e["topic_id"], e["anchor_id"]) for e in queue["rows"]
             if e["applied_on_draft_branch"]} == current_keys
