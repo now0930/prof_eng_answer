@@ -1,0 +1,410 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "batch": 3,
+  "segment": 2,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 39,
+  "source": "Katsuhiko Ogata, Modern Control Engineering, 5th ed., Google Drive text extraction",
+  "source_url": "https://drive.google.com/file/d/1-MPteZXgW_kkHF1l0IrW7aV3vCPTBh20/view?usp=drivesdk",
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 23,
+    "PARTIALLY_SUPPORTED": 12,
+    "DERIVED_WITH_SCOPE": 4
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "closed_loop_characteristic_equation",
+      "statement": "표준 음의 피드백 시스템의 폐루프 특성방정식은 1+L(s)=0이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "nyquist_contour_and_mapping",
+      "statement": "Nyquist 경로(contour)는 열린 우반평면을 둘러싸며, 이 경로를 루프 전달함수 L(s)에 의해 복소평면에 사상한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "argument_principle_pnz_relation",
+      "statement": "순시계방향 선회수를 양수로 정의하면 N_cw=Z−P이며 Z=P+N_cw가 성립한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "critical_point_minus_one",
+      "statement": "표준 음의 피드백 시스템의 Nyquist 안정 판정에서 임계점은 −1+j0이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "open_loop_rhp_poles_count",
+      "statement": "P는 루프 전달함수 L(s)의 열린 우반평면 극점 수이며 중복도를 포함한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "closed_loop_rhp_poles_count",
+      "statement": "Z는 1+L(s)의 열린 우반평면 영점 수이며 폐루프 우반평면 극점 수와 같다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "stable_open_loop_special_case",
+      "statement": "P=0인 경우 폐루프 안정을 위해 -1점의 순선회수가 0이어야 한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "imaginary_axis_pole_indentation",
+      "statement": "개루프 극점이 허수축 위에 있으면 Nyquist 경로가 해당 극점을 지나지 않도록 작은 반원으로 우회한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "conjugate_symmetry",
+      "statement": "실계수 전달함수는 L(−jω)=L(jω)*를 만족하므로 음의 주파수 궤적은 양의 주파수 궤적과 실수축에 대해 대칭이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "gain_margin_definition",
+      "statement": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "phase_margin_definition",
+      "statement": "phase margin은 gain crossover frequency에서 PM=180°+∠L(jω_gc)로 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "multiple_crossover_interpretation",
+      "statement": "복수 gain·phase crossover가 존재하면 모두 평가하고 Nyquist 전체 선회수와 함께 안정성을 판단한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–5–7 pp.445–475",
+      "scope": "전체 선회 판정과 상대 안정도 관련 근거 확인; 복수 교차 처리 및 실제 설비 검증의 세부 절차는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "time_delay_phase_effect",
+      "statement": "순수 시간지연 e^(−sT)의 주파수응답 크기는 1이며 위상은 −ωT만큼 지연된다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§7–5 pp.445–453; §7–7 pp.462–475; §7–2 p.417",
+      "scope": "시계방향 contour 및 순시계방향 선회 양수 규약에서 Z=P+N. 경로상 특이점 및 -1 통과 배제, 숨은 불안정 상쇄 없는 전달함수 판정 범위. 고전 여유는 적절한 교차점 기준.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/nyquist_stability_criterion_gain_phase_margin/fact_anchor.json",
+      "blob": "c0bb1ccf0a84ae891ff173c78d2086fc93a0778a",
+      "anchor_id": "field_robustness_validation",
+      "statement": "현장 이득은 Nyquist 안정 경계에서 여유를 두어 선정하며 운전점, 모델오차, 시간지연, 잡음 및 포화의 영향을 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–5–7 pp.445–475",
+      "scope": "전체 선회 판정과 상대 안정도 관련 근거 확인; 복수 교차 처리 및 실제 설비 검증의 세부 절차는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_design_objective",
+      "statement": "보상기는 플랜트 G(s)와 구분되는 제어기 C(s)에 극점과 영점을 추가하여 L(s)=C(s)G(s)의 크기 및 위상을 조정한다. 안정여유, 대역폭, 정상상태 오차, 제어입력, 잡음 및 강인성 사이의 상충관계를 고려하여 설계한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–2 p.417; §7–10–13 pp.491–520; §5–8 pp.225–230",
+      "scope": "보상 설계 목적과 위상·이득·오차 절충 관련 원리 확인. 실제 잡음·포화, 상세 설계 순서, RHP 영점 대비 대역폭 정량 제한 및 검증 체크리스트 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_lead_pole_zero_geometry",
+      "statement": "진상보상기 C_lead(s)=Kc(1+Ts)/(1+αTs), 0<α<1에서 영점은 −1/T, 극점은 −1/(αT)이다. |p|>|z|이며 관심 주파수 구간에서 양의 위상을 추가한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–5–8 pp.308–342; §7–11–13 pp.493–520, Eq.7–25",
+      "scope": "양의 이득 및 양의 시정수 전제. 교재 진상 이득 표기는 Kc·α로 현재 문장 Kc와 정규화가 다르므로 동일 계수 명칭으로 취급하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_lead_maximum_phase_relation",
+      "statement": "진상보상기의 최대 위상진상은 φmax=sin^-1((1−α)/(1+α))이다. 요구 최대 위상진상으로부터 α=(1−sinφmax)/(1+sinφmax)를 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–5–8 pp.308–342; §7–11–13 pp.493–520, Eq.7–25",
+      "scope": "양의 이득 및 양의 시정수 전제. 교재 진상 이득 표기는 Kc·α로 현재 문장 Kc와 정규화가 다르므로 동일 계수 명칭으로 취급하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_lead_center_frequency_magnitude",
+      "statement": "진상보상기의 최대 위상진상 주파수는 ωm=1/(T√α)이고, 이 주파수에서 |C_lead(jωm)|=Kc/√α이므로 위상뿐 아니라 크기와 이득교차주파수도 변한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§7–11–12 pp.493–510, Eq.7–26",
+      "scope": "현재 문장의 전달함수 정의에서 직접 대수 도출. 진상 중앙주파수 크기는 현재 Kc 정의에서 Kc/√α, 교재 정의에서는 Kc√α; 지상 DC/HF 비 β.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_lead_phase_margin_design_sequence",
+      "statement": "진상보상기의 설계에서는 보상 전 위상여유와 교차주파수를 구하고, 요구 위상진상과 안전여유를 산정하여 α를 정한다. 새 교차주파수를 선정하고 ωm을 배치한 뒤 Kc를 조정하여 보상 후 특성을 다시 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–2 p.417; §7–10–13 pp.491–520; §5–8 pp.225–230",
+      "scope": "보상 설계 목적과 위상·이득·오차 절충 관련 원리 확인. 실제 잡음·포화, 상세 설계 순서, RHP 영점 대비 대역폭 정량 제한 및 검증 체크리스트 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_lead_bandwidth_noise_effort_tradeoff",
+      "statement": "진상보상기는 일반적으로 위상여유, 교차주파수, 대역폭 및 응답속도를 높일 수 있다. 그러나 고주파 이득 증가로 측정잡음, 제어입력, 포화 및 미모델링 동특성의 자극이 증가할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–2 p.417; §7–10–13 pp.491–520; §5–8 pp.225–230",
+      "scope": "보상 설계 목적과 위상·이득·오차 절충 관련 원리 확인. 실제 잡음·포화, 상세 설계 순서, RHP 영점 대비 대역폭 정량 제한 및 검증 체크리스트 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_lag_pole_zero_geometry",
+      "statement": "지상보상기 C_lag(s)=Kc(1+Ts)/(1+βTs), β>1에서 영점은 −1/T, 극점은 −1/(βT)이다. |p|<|z|이므로 극점이 영점보다 원점에 가깝다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–5–8 pp.308–342; §7–11–13 pp.493–520, Eq.7–25",
+      "scope": "양의 이득 및 양의 시정수 전제. 교재 진상 이득 표기는 Kc·α로 현재 문장 Kc와 정규화가 다르므로 동일 계수 명칭으로 취급하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_lag_steady_state_error_improvement",
+      "statement": "지상보상기는 저주파 루프이득과 오차상수를 높여 정상상태 오차를 줄일 수 있지만, 일반적인 지상보상기만으로 시스템 형이 자동 증가하거나 모든 입력의 오차가 0이 되지는 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–2 p.417; §7–10–13 pp.491–520; §5–8 pp.225–230",
+      "scope": "보상 설계 목적과 위상·이득·오차 절충 관련 원리 확인. 실제 잡음·포화, 상세 설계 순서, RHP 영점 대비 대역폭 정량 제한 및 검증 체크리스트 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_lag_crossover_phase_loss",
+      "statement": "지상보상기의 극점과 영점을 목표 교차주파수보다 충분히 낮게 배치하면 교차주파수 부근의 위상손실을 제한할 수 있다. 표준 지상부는 음의 위상을 추가하므로 최종 위상여유를 다시 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–5–8 pp.308–342; §7–11–13 pp.493–520, Eq.7–25",
+      "scope": "양의 이득 및 양의 시정수 전제. 교재 진상 이득 표기는 Kc·α로 현재 문장 Kc와 정규화가 다르므로 동일 계수 명칭으로 취급하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_lag_gain_ratio_error_constant",
+      "statement": "표준 지상보상기의 저주파 이득은 Kc, 고주파 이득은 Kc/β이므로 상대 이득비는 β이다. 요구 오차상수 개선비와 목표 교차주파수의 크기조건을 함께 만족하도록 설계한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§7–11–12 pp.493–510, Eq.7–26",
+      "scope": "현재 문장의 전달함수 정의에서 직접 대수 도출. 진상 중앙주파수 크기는 현재 Kc 정의에서 Kc/√α, 교재 정의에서는 Kc√α; 지상 DC/HF 비 β.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_combined_design",
+      "statement": "진상–지상 결합보상기는 진상부로 위상여유, 대역폭 및 과도응답을 개선하고 지상부로 저주파 이득과 정상상태 오차를 개선한다. 두 보상부의 상호작용을 반영하여 전체 루프를 반복 검증한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–5–8 pp.308–342; §7–11–13 pp.493–520, Eq.7–25",
+      "scope": "양의 이득 및 양의 시정수 전제. 교재 진상 이득 표기는 Kc·α로 현재 문장 Kc와 정규화가 다르므로 동일 계수 명칭으로 취급하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_root_locus_frequency_consistency",
+      "statement": "진상·지상보상기의 극점과 영점은 Bode 선도의 크기·위상 및 근궤적의 형상을 함께 변경한다. 두 해석은 동일한 폐루프 특성을 각각 주파수영역과 s평면에서 평가한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–5–8 pp.308–342; §7–11–13 pp.493–520, Eq.7–25",
+      "scope": "양의 이득 및 양의 시정수 전제. 교재 진상 이득 표기는 Kc·α로 현재 문장 Kc와 정규화가 다르므로 동일 계수 명칭으로 취급하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_plant_robustness_limits",
+      "statement": "우반평면 영점은 통상 그 영점 주파수보다 낮게 폐루프 대역폭을 정하도록 제약하고, 순수 시간지연은 주파수에 비례하는 위상지연을 추가하여 crossover와 안정여유 선택을 제한한다. 이들은 lead 보상기만으로 임의 대역폭·응답속도를 달성할 수 없게 하는 plant 제약의 대표 사례이며, 구체적 한계는 모델과 요구조건에 따라 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–2 p.417; §7–10–13 pp.491–520; §5–8 pp.225–230",
+      "scope": "보상 설계 목적과 위상·이득·오차 절충 관련 원리 확인. 실제 잡음·포화, 상세 설계 순서, RHP 영점 대비 대역폭 정량 제한 및 검증 체크리스트 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "blob": "f5215925f253f145ba3fbb442e6e584dd7730f41",
+      "anchor_id": "lead_lag_implementation_validation",
+      "statement": "진상–지상보상기 설계에서는 명시된 플랜트 모델과 설계 요구에 따라 폐루프 시간응답 및 주파수응답을 검증한다. 이득·위상여유, 교차주파수·대역폭, 정상상태 오차, 감도, 제어입력·포화, 잡음, 지연·불확실성 및 이산화 영향 중 실제 설계와 구현에 관련된 항목을 선택한다. 모든 설계에 동일한 체크리스트를 일률 적용하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§7–2 p.417; §7–10–13 pp.491–520; §5–8 pp.225–230",
+      "scope": "보상 설계 목적과 위상·이득·오차 절충 관련 원리 확인. 실제 잡음·포화, 상세 설계 순서, RHP 영점 대비 대역폭 정량 제한 및 검증 체크리스트 전체는 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_negative_loop_structure",
+      "statement": "표준 음의 피드백 시스템은 기준입력 R(s), 오차 E(s)=R(s)−H(s)Y(s), 순방향 전달함수 G(s), 피드백 전달함수 H(s)로 구성된다. 루프 전달함수는 L(s)=G(s)H(s)이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §5–8 pp.225–230; Ch.10 Eqs.10–124–127",
+      "scope": "표준 음의 피드백과 단위 피드백 구분, 유효 원점극 수 및 정적 오차상수, S+T=1. 내부 안정 및 숨은 상쇄에 유의.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_closed_loop_transfer",
+      "statement": "표준 음의 피드백 시스템에서 기준입력에 대한 출력 전달함수는 Y(s)/R(s)=G(s)/[1+G(s)H(s)]이고 폐루프 특성방정식은 1+L(s)=0이다. 단위 피드백에서는 Y/R=L/(1+L)=T로 표현할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §5–8 pp.225–230; Ch.10 Eqs.10–124–127",
+      "scope": "표준 음의 피드백과 단위 피드백 구분, 유효 원점극 수 및 정적 오차상수, S+T=1. 내부 안정 및 숨은 상쇄에 유의.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_sensitivity_functions",
+      "statement": "감도함수는 S(s)=1/[1+L(s)], 상보감도함수는 T(s)=L(s)/[1+L(s)]이며 S(s)+T(s)=1이다. 두 함수는 서로 다르다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §5–8 pp.225–230; Ch.10 Eqs.10–124–127",
+      "scope": "표준 음의 피드백과 단위 피드백 구분, 유효 원점극 수 및 정적 오차상수, S+T=1. 내부 안정 및 숨은 상쇄에 유의.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_parameter_sensitivity",
+      "statement": "피드백 전달함수 H가 고정되면 순방향 전달함수 G의 상대 변화에 대한 폐루프 전달함수의 상대 감도는 S(s)와 관련된다. |L|이 충분히 큰 주파수 영역에서는 |S|가 작아져 모델 변화의 영향을 줄일 수 있다. 모든 주파수에서 S를 임의로 작게 만들 수 있는 것은 아니다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; Ch.10 Eqs.10–124–127",
+      "scope": "G 상대 감도는 H 고정 시 로그 미분으로 S, 출력단 가산 외란 및 측정단 가산 잡음은 단위 피드백 대수로 S와 -T. 주입점 명시 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_disturbance_noise_paths",
+      "statement": "단위 피드백의 표준 신호 배치에서 출력단 외란은 S를 통해 출력에 전달되고 측정잡음은 −T를 통해 출력에 전달된다. 외란과 잡음의 전달경로는 주입 위치에 따라 달라지므로 신호의 위치를 먼저 정의한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; Ch.10 Eqs.10–124–127",
+      "scope": "G 상대 감도는 H 고정 시 로그 미분으로 S, 출력단 가산 외란 및 측정단 가산 잡음은 단위 피드백 대수로 S와 -T. 주입점 명시 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_steady_state_error_final_value",
+      "statement": "정상상태 오차는 e_ss=lim[s→0]sE(s)로 계산할 수 있다. 최종값이 존재하고 sE(s)의 모든 극점이 열린 좌반평면에 있어야 한다. 우반평면 또는 허수축 극점에 의해 응답이 발산하거나 지속진동하면 최종값 정리를 적용하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–7–8 pp.218–230; §7–2 p.417; §7–7; Ch.10 mixed sensitivity",
+      "scope": "안정계 최종값 정리 사용, 적분기 추가의 정상오차·안정성 절충 및 지연·강인성 원리 확인. 최종값 정리 극점 조건 전체, anti-windup 및 현장 시험 세부 근거 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_system_type_error_constants",
+      "statement": "표준 단위 피드백에서 원점 극·영점 상쇄를 반영한 유효 개루프 L(s)에 상쇄되지 않고 남은 원점 극의 수를 시스템 형으로 정의한다. L(s)=L0(s)/s^n이고 0<|L0(0)|<∞이면 Type n이다. 정적 오차상수는 Kp_e=lim L(s), Kv=lim sL(s), Ka=lim s²L(s)이며 정상상태 오차 관계를 적용하기 전에 폐루프 안정성을 확인한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §5–8 pp.225–230; Ch.10 Eqs.10–124–127",
+      "scope": "표준 음의 피드백과 단위 피드백 구분, 유효 원점극 수 및 정적 오차상수, S+T=1. 내부 안정 및 숨은 상쇄에 유의.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_type_error_relationship",
+      "statement": "폐루프가 안정한 표준 단위 피드백에서 표준 단위 계단·램프·포물선 입력을 가정하면 Type 0의 계단 오차는 1/(1+Kp_e)이고 램프 오차는 무한대이다. Type 1은 계단 오차가 0이고 램프 오차가 1/Kv이며, Type 2는 계단과 램프 오차가 0이고 포물선 오차가 1/Ka이다. 각 관계는 해당 정적 오차상수가 정의되는 조건에서 적용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§6–2 Eq.6–1; §5–8 pp.225–230; Ch.10 Eqs.10–124–127",
+      "scope": "표준 음의 피드백과 단위 피드백 구분, 유효 원점극 수 및 정적 오차상수, S+T=1. 내부 안정 및 숨은 상쇄에 유의.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_integral_action_tradeoff",
+      "statement": "유효 루프에 상쇄되지 않은 원점 적분기를 추가하는 적분 동작은 시스템 형을 증가시켜 정상상태 오차 제거에 기여할 수 있다. 그러나 위상여유 감소, 액추에이터 포화 및 적분 windup을 유발할 수 있으므로 anti-windup과 포화 처리가 필요하다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–7–8 pp.218–230; §7–2 p.417; §7–7; Ch.10 mixed sensitivity",
+      "scope": "안정계 최종값 정리 사용, 적분기 추가의 정상오차·안정성 절충 및 지연·강인성 원리 확인. 최종값 정리 극점 조건 전체, anti-windup 및 현장 시험 세부 근거 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_stability_bandwidth_tradeoff",
+      "statement": "루프 이득과 대역폭 증가는 추종성과 저주파 외란 억제를 개선할 수 있다. 그러나 시간지연, 우반평면 영점 및 미모델 고주파 동특성은 달성 가능한 대역폭을 제한하고 위상여유와 강인 안정성을 저하시킬 수 있다. 높은 대역폭은 센서 잡음 전달과 제어입력을 증가시킬 수 있으며, 액추에이터 포화는 선형 위상여유의 직접 원인이라기보다 비선형 성능 저하와 적분 windup을 유발할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–7–8 pp.218–230; §7–2 p.417; §7–7; Ch.10 mixed sensitivity",
+      "scope": "안정계 최종값 정리 사용, 적분기 추가의 정상오차·안정성 절충 및 지연·강인성 원리 확인. 최종값 정리 극점 조건 전체, anti-windup 및 현장 시험 세부 근거 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/feedback_system_closed_loop_sensitivity_steady_state_error/fact_anchor.json",
+      "blob": "e1b8d5fa8a6588379b5532eea6839bb20d11d636",
+      "anchor_id": "feedback_field_design_validation",
+      "statement": "현장 설계에서는 센서 잡음과 필터, 샘플링 주기, 통신·공정 지연, 구동기 용량과 포화, 안티와인드업, 설정값 프리필터 및 피드포워드를 검토한다. Bode/Nyquist 안정여유, 시간응답, 외란응답 및 포화시험으로 설계를 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§5–7–8 pp.218–230; §7–2 p.417; §7–7; Ch.10 mixed sensitivity",
+      "scope": "안정계 최종값 정리 사용, 적분기 추가의 정상오차·안정성 절충 및 지연·강인성 원리 확인. 최종값 정리 극점 조건 전체, anti-windup 및 현장 시험 세부 근거 미확인.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Grouped first-pass; missing PDF formula glyphs and unverified implementation-specific requirements. No canonical approval."
+}

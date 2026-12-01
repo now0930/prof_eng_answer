@@ -1,0 +1,188 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+  "rows": [
+    {
+      "fact_id": "clock_synchronization_alone_does_not_establish_deterministic_network_behavior",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_sync_not_determinism",
+      "current_statement": "시계 동기화는 스케줄 및 사건순서 분석의 공통 기준을 제공한다. 대기열, 부하, 포워딩 및 응용 스케줄링을 제어하지 않으면 결정성이 자동으로 확보되지 않는다.",
+      "restored_statement": "Clock synchronization은 schedule과 event ordering의 공통 기준을 제공하지만 queue, load, forwarding과 application scheduling을 제어하지 않으면 Determinism이 성립하지 않는다."
+    },
+    {
+      "fact_id": "dlr_uses_supervisor_and_ring_nodes_with_beacon_or_announce_fault_recovery",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_dlr",
+      "current_statement": "DLR은 EtherNet/IP 계열의 장치 수준 링에서 감시자와 링 노드가 beacon 또는 announce를 이용하여 고장을 감지·복구하는 방식이다. 모든 이더넷 프로토콜의 범용 링 표준은 아니다.",
+      "restored_statement": "DLR은 EtherNet/IP 계열 device-level ring에서 supervisor와 ring node가 beacon 또는 announce를 이용해 고장을 감지·복구하며 모든 Ethernet protocol의 범용 ring 표준으로 보아서는 안 된다."
+    },
+    {
+      "fact_id": "prp_duplicates_frames_across_two_lans_and_discards_later_copy",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_prp",
+      "current_statement": "PRP는 동일 프레임을 독립된 두 LAN으로 동시에 전송하고 수신 노드에서 중복을 제거하여 단일 LAN 고장 시 재수렴 없이 통신을 지속하도록 설계한다.",
+      "restored_statement": "PRP는 동일 frame을 독립된 두 LAN으로 동시에 보내고 수신 노드가 중복을 제거하여 단일 LAN 고장 시 재수렴 없이 통신을 지속하도록 설계한다."
+    },
+    {
+      "fact_id": "hsr_duplicates_frames_in_both_ring_directions_and_nodes_forward_and_discard",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_hsr",
+      "current_statement": "HSR은 링의 양방향으로 프레임을 중복 전송하고 노드에서 프레임 전달 및 중복제거를 수행한다. 정의된 단일고장에 대한 무중단 통신을 목표로 하며 전달처리와 트래픽 증가를 고려한다.",
+      "restored_statement": "HSR은 ring 양방향으로 frame을 중복 전송하고 node가 frame을 전달·중복제거하여 단일 고장에 대한 seamless communication을 목표로 하며 node forwarding과 traffic overhead를 고려해야 한다."
+    },
+    {
+      "fact_id": "packet_delay_variation_is_distinct_from_mean_latency_and_reported_with_distribution_metrics",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_jitter_definition",
+      "current_statement": "지터(jitter)는 반복 전송 또는 도착시각 간 지연의 변동이며 평균 지연시간과 구분하여 최대값, 범위 또는 통계분포로 관리한다.",
+      "restored_statement": "Jitter는 반복 전송 또는 도착시각 간 지연의 변동이며 평균 Latency와 구분하여 최대값, 범위 또는 통계분포로 관리해야 한다."
+    },
+    {
+      "fact_id": "frame_preemption_suspends_preemptable_frames_for_time_critical_traffic",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_tsn_preemption",
+      "current_statement": "프레임 선점은 긴 저우선순위 프레임에 의한 고우선순위 프레임의 차단시간을 줄인다. 양단의 지원 여부, 분할 프레임의 추가 부담 및 동작을 검증한다.",
+      "restored_statement": "Frame preemption은 긴 저우선 frame이 고우선 frame을 지연시키는 blocking time을 줄이지만 양단 지원, fragment overhead와 검증이 필요하다."
+    },
+    {
+      "fact_id": "throughput_is_a_rate_metric_distinct_from_latency_and_jitter",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_throughput_distinction",
+      "current_statement": "처리량은 단위시간당 전달 가능한 데이터량이다. 높은 처리량이 낮은 지연시간이나 결정성을 보장하지 않으므로 대역폭과 시간성능을 구분한다.",
+      "restored_statement": "Throughput은 단위시간당 전달 가능한 데이터량이며 낮은 Latency나 Determinism을 자동 보장하지 않으므로 대역폭과 시간성능을 분리해 평가해야 한다."
+    },
+    {
+      "fact_id": "ptp_synchronizes_distributed_clocks_but_does_not_alone_guarantee_deadlines",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_ptp_purpose",
+      "current_statement": "PTP는 분산된 시계의 시간 또는 위상을 맞추는 프로토콜이다. 계측, SOE 및 스케줄 통신을 지원하지만 자체만으로 제어 처리기한을 보장하지 않는다.",
+      "restored_statement": "PTP는 분산 clock의 시간 또는 위상을 맞추는 protocol이며 측정, sequence of events와 scheduled communication을 지원하지만 자체만으로 control deadline을 보장하지 않는다."
+    },
+    {
+      "fact_id": "ieee_802_1qbv_gate_schedule_design_accounts_for_guard_band_cycle_and_clock_accuracy",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_tsn_qbv",
+      "current_statement": "IEEE 802.1Qbv의 시간 인식 셰이퍼는 공통 시간기준에 따라 대기열 게이트를 개폐하여 스케줄된 트래픽의 송신창을 만든다. 가드밴드, 스케줄 주기와 시계 정확도를 함께 설계한다.",
+      "restored_statement": "IEEE 802.1Qbv Time-Aware Shaper는 공통 시간기준에 따라 queue gate를 개폐해 scheduled traffic의 송신창을 만들며 guard band, schedule cycle과 clock accuracy를 함께 설계해야 한다."
+    },
+    {
+      "fact_id": "one_way_network_latency_accumulates_transmission_propagation_and_node_processing_delays",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_latency_definition",
+      "current_statement": "지연시간(latency)은 송신 지점에서 수신 지점까지 데이터가 전달되는 시간이며 직렬화, 스위칭, 대기열, 전파 및 프로토콜 처리 지연을 포함하여 평가한다.",
+      "restored_statement": "Latency는 데이터가 송신 지점에서 수신 지점까지 전달되는 지연이며 serialization, switching, queueing, propagation과 protocol processing 지연의 합으로 평가해야 한다."
+    },
+    {
+      "fact_id": "industrial_process_response_time_spans_input_detection_to_output_action",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_response_time_definition",
+      "current_statement": "응답시간은 입력 변화 또는 사건 발생부터 요구 출력이나 조치 완료까지의 전체 시간으로, 감지, 연산, 통신, 출력 갱신 및 장치 동작시간을 포함한다.",
+      "restored_statement": "Response time은 입력 변화 또는 사건 발생부터 필요한 출력 또는 조치가 완료될 때까지의 end-to-end 시간으로 센싱, 연산, 통신, 출력 갱신과 장치동작을 포함한다."
+    },
+    {
+      "fact_id": "ieee_802_1qci_filters_and_polices_traffic_per_stream",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_tsn_policing",
+      "current_statement": "스트림별 필터링 및 폴리싱은 전송률, 버스트 및 게이트 위반을 제한하여 이상 송신자의 영향을 격리한다. 정책 오설정으로 정상 트래픽이 차단되는 경우도 시험한다.",
+      "restored_statement": "Per-stream filtering and policing은 stream별 rate·burst·gate 위반을 제한하여 faulty talker의 영향을 격리하지만 정책 오설정에 따른 정상 traffic 차단을 시험해야 한다."
+    },
+    {
+      "fact_id": "iec_62439_2_mrp_ring_manager_controls_single_fault_recovery",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_mrp",
+      "current_statement": "MRP는 일반적으로 링 관리자와 링 클라이언트가 상태를 감시하고 고장 시 차단 경로를 전환하는 방식이다. 구성 프로파일과 링 조건에 따른 복구시간을 검증한다.",
+      "restored_statement": "MRP는 일반적으로 ring manager와 ring client가 상태를 감시하고 고장 시 blocked path를 전환하는 방식이며 구성 profile과 ring 조건에 따른 복구시간을 검증해야 한다."
+    },
+    {
+      "fact_id": "iec_62439_3_prp_hsr_provide_seamless_switchover_within_defined_protocol_scope",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_seamless_independence",
+      "current_statement": "PRP와 HSR의 무중단 특성은 정의된 단일고장과 적합한 노드·경로 구성에서 성립한다. 공통전원, 공유 스위치, 구성 오류 및 다중고장에는 별도 보호가 필요하다.",
+      "restored_statement": "PRP와 HSR의 seamless 특성은 정의된 단일고장과 적합한 node·path 구성에서 성립하며 공통 전원, shared switch, configuration error와 다중고장은 별도 보호가 필요하다."
+    },
+    {
+      "fact_id": "iec_62439_2_ring_recovery_is_single_failure_profile_dependent",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_ring_recovery_general",
+      "current_statement": "링 다중화는 링크 또는 노드 고장 시 대체경로를 제공한다. 복구시간은 프로토콜, 링 규모, 감시주기, 스위치 구현 및 고장 유형에 따라 달라진다.",
+      "restored_statement": "Ring redundancy는 link 또는 node 고장 시 대체경로를 제공하지만 recovery time은 protocol, ring size, supervision interval, switch implementation과 fault type에 따라 달라진다."
+    },
+    {
+      "fact_id": "rfc_7567_queue_overload_causes_delay_and_full_queue_loss",
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "anchor_id": "sw08_congestion_buffering",
+      "current_statement": "혼잡은 유입 트래픽이 링크 또는 대기열의 처리용량을 초과할 때 지연과 패킷 손실을 발생시킨다. 버퍼 증설만으로 처리기한을 보장할 수 없으므로 트래픽을 설계·관리한다.",
+      "restored_statement": "Congestion은 ingress traffic이 link 또는 queue service capacity를 초과할 때 지연·drop을 발생시키며 buffer 증설만으로 deadline을 보장할 수 없고 traffic engineering이 필요하다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[18]",
+    "$.llm_profile.truth_schema[23]",
+    "$.llm_profile.truth_schema[24]",
+    "$.llm_profile.truth_schema[25]",
+    "$.llm_profile.truth_schema[2]",
+    "$.llm_profile.truth_schema[13]",
+    "$.llm_profile.truth_schema[5]",
+    "$.llm_profile.truth_schema[15]",
+    "$.llm_profile.truth_schema[12]",
+    "$.llm_profile.truth_schema[1]",
+    "$.llm_profile.truth_schema[4]",
+    "$.llm_profile.truth_schema[14]",
+    "$.llm_profile.truth_schema[22]",
+    "$.llm_profile.truth_schema[26]",
+    "$.llm_profile.truth_schema[21]",
+    "$.llm_profile.truth_schema[30]",
+    "$.anchors[18].statement",
+    "$.anchors[18].claim",
+    "$.core_facts[18]",
+    "$.anchors[23].statement",
+    "$.anchors[23].claim",
+    "$.core_facts[23]",
+    "$.anchors[24].statement",
+    "$.anchors[24].claim",
+    "$.core_facts[24]",
+    "$.anchors[25].statement",
+    "$.anchors[25].claim",
+    "$.core_facts[25]",
+    "$.anchors[2].statement",
+    "$.anchors[2].claim",
+    "$.core_facts[2]",
+    "$.anchors[13].statement",
+    "$.anchors[13].claim",
+    "$.core_facts[13]",
+    "$.anchors[5].statement",
+    "$.anchors[5].claim",
+    "$.core_facts[5]",
+    "$.anchors[15].statement",
+    "$.anchors[15].claim",
+    "$.core_facts[15]",
+    "$.anchors[12].statement",
+    "$.anchors[12].claim",
+    "$.core_facts[12]",
+    "$.anchors[1].statement",
+    "$.anchors[1].claim",
+    "$.core_facts[1]",
+    "$.anchors[4].statement",
+    "$.anchors[4].claim",
+    "$.core_facts[4]",
+    "$.anchors[14].statement",
+    "$.anchors[14].claim",
+    "$.core_facts[14]",
+    "$.anchors[22].statement",
+    "$.anchors[22].claim",
+    "$.core_facts[22]",
+    "$.anchors[26].statement",
+    "$.anchors[26].claim",
+    "$.core_facts[26]",
+    "$.anchors[21].statement",
+    "$.anchors[21].claim",
+    "$.core_facts[21]",
+    "$.anchors[30].statement",
+    "$.anchors[30].claim",
+    "$.core_facts[30]"
+  ],
+  "score_effect": "none"
+}

@@ -1,0 +1,78 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error",
+  "rows": [
+    {
+      "fact_id": "strain_gauge_factor_definition",
+      "topic_id": "strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error",
+      "anchor_id": "strain_gauge_factor_definition",
+      "current_statement": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비이며 GF=(ΔR/R)/ε로 정의한다.",
+      "restored_statement": "게이지율은 기계적 변형률에 대한 상대 저항변화의 비로 GF=(ΔR/R)/ε로 정의한다."
+    },
+    {
+      "fact_id": "strain_poisson_transverse_effect",
+      "topic_id": "strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error",
+      "anchor_id": "strain_poisson_transverse_effect",
+      "current_statement": "축방향 변형률에 따라 포아송비로 표현되는 횡방향 변형률이 발생한다. 이 효과는 스트레인 게이지의 단면적 변화와 게이지율에 기여한다.",
+      "restored_statement": "축방향 변형률은 포아송비에 따른 횡방향 변형률을 발생시키며, 이 효과가 스트레인 게이지의 단면적 변화와 게이지율에 기여한다."
+    },
+    {
+      "fact_id": "wheatstone_bridge_balance_output",
+      "topic_id": "strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error",
+      "anchor_id": "wheatstone_bridge_balance_output",
+      "current_statement": "휘트스톤 브리지에서 네 저항의 비가 평형조건을 만족하면 차동출력은 0이다. 게이지 저항이 변하면 불평형 전압이 발생한다.",
+      "restored_statement": "휘트스톤 브리지는 네 저항의 비가 평형조건을 만족할 때 차동 출력이 0이 되고, 게이지 저항 변화에 따라 불평형 전압이 발생한다."
+    },
+    {
+      "fact_id": "load_cell_force_strain_voltage_chain",
+      "topic_id": "strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error",
+      "anchor_id": "load_cell_force_strain_voltage_chain",
+      "current_statement": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 변환하고 게이지의 저항 변화와 브리지 불평형 전압을 통해 전기신호로 변환한다.",
+      "restored_statement": "스트레인 게이지식 로드셀은 하중을 탄성체의 변형으로 바꾸고, 게이지 저항변화와 브리지 불평형 전압을 거쳐 전기신호로 변환한다."
+    },
+    {
+      "fact_id": "load_cell_excitation_ratiometric_output",
+      "topic_id": "strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error",
+      "anchor_id": "load_cell_excitation_ratiometric_output",
+      "current_statement": "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
+      "restored_statement": "로드셀의 브리지 출력은 여자전압에 비례하며 일반적으로 정격하중에서의 감도를 mV/V 단위로 표시한다."
+    },
+    {
+      "fact_id": "instrumentation_amplifier_adc_signal_chain",
+      "topic_id": "strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error",
+      "anchor_id": "instrumentation_amplifier_adc_signal_chain",
+      "current_statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+      "restored_statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기에서 증폭한 뒤 필터링하고 ADC로 변환한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[1]",
+    "$.llm_profile.truth_schema[2]",
+    "$.llm_profile.truth_schema[3]",
+    "$.llm_profile.truth_schema[7]",
+    "$.llm_profile.truth_schema[8]",
+    "$.llm_profile.truth_schema[9]",
+    "$.anchors[1].statement",
+    "$.anchors[1].claim",
+    "$.core_facts[1]",
+    "$.anchors[2].statement",
+    "$.anchors[2].claim",
+    "$.core_facts[2]",
+    "$.anchors[3].statement",
+    "$.anchors[3].claim",
+    "$.core_facts[3]",
+    "$.anchors[7].statement",
+    "$.anchors[7].claim",
+    "$.core_facts[7]",
+    "$.anchors[8].statement",
+    "$.anchors[8].claim",
+    "$.core_facts[8]",
+    "$.anchors[9].statement",
+    "$.anchors[9].claim",
+    "$.core_facts[9]"
+  ],
+  "score_effect": "none"
+}

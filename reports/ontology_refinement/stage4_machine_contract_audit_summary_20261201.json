@@ -1,0 +1,190 @@
+{
+  "title": "Stage 4 global Machine Contract reference audit and producer reconciliation",
+  "reviewed_commit": "27b420b1ba4164fe81670560d3e3be67da411890",
+  "review_date": "2026-12-01",
+  "status": "STATIC_AUDIT_COMPLETE_NOT_APPLIED",
+  "stage4_exit": "NOT_COMPLETE",
+  "score_effect": "none",
+  "approval": "NOT_APPROVED",
+  "runtime_changes": false,
+  "coverage": {
+    "topic_logic_files": 89,
+    "unique_topics": 89,
+    "topics_with_contract": 16,
+    "topics_without_contract": 73,
+    "facts": 113,
+    "requirements": 78,
+    "invariant_bindings": 18,
+    "raw_alias_dictionary_reference_flags": 5,
+    "valid_specialized_producer_reference_flags": 4,
+    "unresolved_generic_predicate_flags": 1
+  },
+  "parts": [
+    {
+      "path": "reports/ontology_refinement/stage4_machine_contract_audit_00_20261201.json",
+      "blob_sha": "55a86dfae33a04a5edcd7b015e2dfda4fc12eebd",
+      "topics": 14
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_machine_contract_audit_14_20261201.json",
+      "blob_sha": "2a650712c159b44d3299c0adefb503cf171cc13e",
+      "topics": 14
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_machine_contract_audit_28_20261201.json",
+      "blob_sha": "bc6aa9dfc9341867fb522d1aea9c1f9974004bdc",
+      "topics": 14
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_machine_contract_audit_42_20261201.json",
+      "blob_sha": "c3688d8ef474b2ac90f23cac25d049909d6ec58e",
+      "topics": 14
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_machine_contract_audit_56_20261201.json",
+      "blob_sha": "4c9d729533d52e290dc52ae8e9c80404f79d5558",
+      "topics": 14
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_machine_contract_audit_70_20261201.json",
+      "blob_sha": "7d2d8dbc21423ef0028f6e56e3a15efa60919f2b",
+      "topics": 14
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_machine_contract_audit_84_20261201.json",
+      "blob_sha": "5fe9bc740cd8649d60d1a1bc3e0d1a8a14b743df",
+      "topics": 5
+    }
+  ],
+  "producer_source_blobs": {
+    "grading_ontology/dimensions.json": "b2b178699f7a6843af9a5d900b0bc1d92d618a71",
+    "grading_ontology/relations.json": "b8e05fe0ddbf0cf5a6f8e2e28f3e4bae3f26e1d6",
+    "grading/evidence/quantity_dimension_evaluator.py": "981e4ae36e9fb107271e2c85929b59dab40c4a79",
+    "grading/evidence/canonical_claim_extractor.py": "2de521a3dadaff4a1b1699ce2e01e1650b6bca57",
+    "grading_ontology/canonical_predicates.json": "0737a003975423ba58fafd1b1384ab7080a4d2e5"
+  },
+  "reference_dispositions": [
+    {
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "kind": "unknown_concept",
+      "detail": {
+        "fact": "pfdavg_has_dimensionless_dimension",
+        "field": "object",
+        "id": "dimensionless"
+      },
+      "decision": "KEEP_SPECIALIZED_QUANTITY_PRODUCER",
+      "reason": "has_dimension is registered in relations.json; object IDs in dimensions.json; quantity parser emits has_dimension claims and canonical extractor seeds its claims from quantity evidence. Do not duplicate the dimension namespace into general concepts."
+    },
+    {
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "kind": "unknown_predicate",
+      "detail": {
+        "fact": "pfdavg_has_dimensionless_dimension",
+        "id": "has_dimension"
+      },
+      "decision": "KEEP_SPECIALIZED_QUANTITY_PRODUCER",
+      "reason": "has_dimension is registered in relations.json; object IDs in dimensions.json; quantity parser emits has_dimension claims and canonical extractor seeds its claims from quantity evidence. Do not duplicate the dimension namespace into general concepts."
+    },
+    {
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "kind": "unknown_concept",
+      "detail": {
+        "fact": "pfh_has_inverse_time_dimension",
+        "field": "object",
+        "id": "inverse_time"
+      },
+      "decision": "KEEP_SPECIALIZED_QUANTITY_PRODUCER",
+      "reason": "has_dimension is registered in relations.json; object IDs in dimensions.json; quantity parser emits has_dimension claims and canonical extractor seeds its claims from quantity evidence. Do not duplicate the dimension namespace into general concepts."
+    },
+    {
+      "topic_id": "functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh",
+      "kind": "unknown_predicate",
+      "detail": {
+        "fact": "pfh_has_inverse_time_dimension",
+        "id": "has_dimension"
+      },
+      "decision": "KEEP_SPECIALIZED_QUANTITY_PRODUCER",
+      "reason": "has_dimension is registered in relations.json; object IDs in dimensions.json; quantity parser emits has_dimension claims and canonical extractor seeds its claims from quantity evidence. Do not duplicate the dimension namespace into general concepts."
+    },
+    {
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "kind": "unknown_predicate",
+      "detail": {
+        "fact": "emc_shield_termination_depends_on_conditions",
+        "id": "depends_on"
+      },
+      "decision": "REVISE_PENDING_COMPATIBILITY_TEST",
+      "reason": "depends_on is not registered in canonical_predicates; generic relation extraction uses predicates.get(predicate_id, []) and skips absent predicate spans. Static evidence of missing generic extraction path, not proof of end-to-end grading impact."
+    }
+  ],
+  "relation_direction_review_candidates": [
+    {
+      "topic_id": "flow_measurement_meter_principles_velocity_selection",
+      "fact_ids": [
+        "pitot_measures_pressure_difference",
+        "variable_area_uses_float_position",
+        "turbine_uses_rotor_rotation_frequency",
+        "vortex_uses_shedding_frequency",
+        "transit_time_uses_transit_time_difference",
+        "doppler_uses_frequency_shift",
+        "coriolis_uses_tube_phase_response",
+        "thermal_uses_heat_transfer"
+      ],
+      "issue": "measured_by is used with instrument as subject and measured physical signal as object. Existing contract convention is active despite passive predicate ID. Review migration toward measures/uses_measurement_basis; preserve existing extraction and score behavior until regression tested."
+    },
+    {
+      "topic_id": "flow_measurement_meter_principles_velocity_selection",
+      "fact_ids": [
+        "dp_meter_has_primary_element_examples",
+        "dp_meter_nozzle_example",
+        "dp_meter_venturi_example"
+      ],
+      "issue": "composed_of may confuse alternative examples with simultaneous constituent parts; source scope review required."
+    },
+    {
+      "topic_id": "open_channel_weir_flume_head_discharge_submergence_selection",
+      "fact_ids": [
+        "rectangular_weir_three_halves_relation",
+        "v_notch_weir_five_halves_relation",
+        "flume_requires_submergence_correction"
+      ],
+      "issue": "Instrument ID used where discharge quantity would be more precise; correction is conditional on applicable submergence regime. Preserve existing rules; Stage 5 quantity and source review."
+    },
+    {
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "fact_ids": [
+        "mcdc_is_structural_coverage"
+      ],
+      "issue": "MC/DC is a type of structural coverage, not equivalent to every structural coverage criterion. Review classification semantics and current anchor evidence."
+    }
+  ],
+  "recommendation": {
+    "primary": "Resolve depends_on through either an explicitly defined predicate with scoped aliases or an approved contract migration to qualified_by. Do not add global ambiguous aliases or silently rename a scoring relation.",
+    "required_regressions": [
+      "Positive shield termination dependence on frequency/bonding and actual installation context.",
+      "Negative unconditional shield-one-end claims and rejection/correction context.",
+      "Preserve EMC HOLD exclusions and existing four-anchor alignment tests.",
+      "Keep PFD/PFH dimension evidence using specialized producer; verify positive, negative and incorrect-dimension cases.",
+      "Check requirement state and score deltas against identical baseline; run release gate and full suite before application."
+    ]
+  },
+  "validation": {
+    "unique_topic_inventory": "PASS",
+    "internal_id_and_fact_refs": "PASS",
+    "duplicate_semantic_facts_within_contract": "PASS",
+    "shared_fact_refs": 0,
+    "unreferenced_facts": 0,
+    "registered_invariant_producers": "PASS_STATIC",
+    "reference_producer_reconciliation": "4 valid specialized references; 1 missing generic predicate",
+    "runtime_tests": "NOT_RUN",
+    "full_pytest": "NOT_RUN",
+    "release": "NOT_RUN",
+    "requirement_to_anchor_full_semantic_review": "NOT_RUN"
+  },
+  "limitations": [
+    "Static examination at fixed source commit, not runtime execution or complete technical fact verification.",
+    "73 Topics lack an optional Machine Contract; absence is coverage information, not a schema defect or authorization to create 73 contracts.",
+    "No canonical dictionaries, scoring logic, HOLD exclusions, or generated files changed.",
+    "Direction candidates are review flags, not proven runtime grading defects. Stage 4 and Stage 3 exit gates remain open."
+  ]
+}

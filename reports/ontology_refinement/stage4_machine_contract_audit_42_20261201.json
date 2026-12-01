@@ -1,0 +1,722 @@
+{
+  "reviewed_commit": "27b420b1ba4164fe81670560d3e3be67da411890",
+  "offset": 42,
+  "inventory_total": 89,
+  "registry_blobs": {
+    "engineering_concepts": "b70a99c8cdc4e069d2dcf32c18a5efbdafa921ad",
+    "quantities": "06c64c708f3fc0102d178747058e92e167a8d9d2",
+    "canonical_predicates": "0737a003975423ba58fafd1b1384ab7080a4d2e5",
+    "engineering_invariants": "9befc7138a590d4d73112679edfa037fa24f6416"
+  },
+  "rows": [
+    {
+      "topic_id": "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience",
+      "blob": "f0d063f4ddb7ec43d27cf2d8bc8a556365f1c8eb",
+      "contract": false
+    },
+    {
+      "topic_id": "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection",
+      "blob": "e590ff334bfed7de5d1c6437ce1c057e9d2235be",
+      "contract": false
+    },
+    {
+      "topic_id": "instrument_signal_transmission_line_reflection_termination",
+      "blob": "e299ed38c27f4802911c7777b77436f6295f9113",
+      "contract": false
+    },
+    {
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "blob": "202e997a03e6fb97f887a6cfd770aac4fad2c950",
+      "contract": true,
+      "fact_count": 17,
+      "requirement_count": 11,
+      "binding_count": 1,
+      "facts": [
+        {
+          "fact_id": "misra_is_coding_guideline",
+          "subject": "coding_guideline",
+          "predicate": "distinct_from",
+          "object": "unit_test",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "vmodel_pairs_development_and_test",
+          "subject": "v_model",
+          "predicate": "corresponds_to",
+          "object": "development_test_correspondence",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "vmodel_plans_tests_early",
+          "subject": "v_model",
+          "predicate": "plans",
+          "object": "early_test_planning",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "unit_test_verifies_unit",
+          "subject": "unit_test",
+          "predicate": "verifies",
+          "object": "software_unit",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "unit_test_verifies_boundary_errors",
+          "subject": "unit_test",
+          "predicate": "verifies",
+          "object": "boundary_error_paths",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "integration_test_verifies_interfaces",
+          "subject": "integration_test",
+          "predicate": "verifies",
+          "object": "module_interfaces",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "integration_test_verifies_timing_errors",
+          "subject": "integration_test",
+          "predicate": "verifies",
+          "object": "timing_error_propagation",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "system_test_validates_requirements",
+          "subject": "system_test",
+          "predicate": "validates",
+          "object": "system_requirements",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "system_test_validates_operation_recovery",
+          "subject": "system_test",
+          "predicate": "validates",
+          "object": "operating_modes_recovery",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "verification_checks_specification",
+          "subject": "verification",
+          "predicate": "checks",
+          "object": "specification_conformance",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "validation_checks_intended_use",
+          "subject": "validation",
+          "predicate": "checks",
+          "object": "intended_use",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "rtm_traces_implementation",
+          "subject": "traceability_matrix",
+          "predicate": "traces",
+          "object": "implementation_traceability",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "rtm_traces_bidirectionally",
+          "subject": "traceability_matrix",
+          "predicate": "traces",
+          "object": "bidirectional_traceability",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "baseline_manages_versions",
+          "subject": "configuration_baseline",
+          "predicate": "manages",
+          "object": "versioned_artifacts",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "baseline_manages_revalidation",
+          "subject": "configuration_baseline",
+          "predicate": "manages",
+          "object": "change_revalidation",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "static_analysis_finds_static_defects",
+          "subject": "static_analysis",
+          "predicate": "analyzes",
+          "object": "static_defect_scope",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "dynamic_analysis_observes_runtime_behavior",
+          "subject": "dynamic_analysis",
+          "predicate": "analyzes",
+          "object": "runtime_behavior_scope",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "unit_test_method_and_tools",
+          "required_fact_ids": [
+            "misra_is_coding_guideline"
+          ],
+          "minimum_match_count": 1,
+          "score_group_id": "sw04_unit_test"
+        },
+        {
+          "requirement_id": "sw04_v_model_definition",
+          "required_fact_ids": [
+            "vmodel_pairs_development_and_test",
+            "vmodel_plans_tests_early"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "sw04_unit_test",
+          "required_fact_ids": [
+            "unit_test_verifies_unit",
+            "unit_test_verifies_boundary_errors"
+          ],
+          "minimum_match_count": 2,
+          "score_group_id": "sw04_unit_test"
+        },
+        {
+          "requirement_id": "sw04_integration_test",
+          "required_fact_ids": [
+            "integration_test_verifies_interfaces",
+            "integration_test_verifies_timing_errors"
+          ],
+          "minimum_match_count": 2,
+          "score_group_id": "sw04_integration_test"
+        },
+        {
+          "requirement_id": "sw04_system_test",
+          "required_fact_ids": [
+            "system_test_validates_requirements",
+            "system_test_validates_operation_recovery"
+          ],
+          "minimum_match_count": 2,
+          "allow_subject_mention_partial": true
+        },
+        {
+          "requirement_id": "sw04_verification_definition",
+          "required_fact_ids": [
+            "verification_checks_specification"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "sw04_validation_definition",
+          "required_fact_ids": [
+            "validation_checks_intended_use"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "sw04_rtm_bidirectional",
+          "required_fact_ids": [
+            "rtm_traces_implementation",
+            "rtm_traces_bidirectionally"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "sw04_configuration_baseline",
+          "required_fact_ids": [
+            "baseline_manages_versions",
+            "baseline_manages_revalidation"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "sw04_static_analysis",
+          "required_fact_ids": [
+            "static_analysis_finds_static_defects"
+          ],
+          "minimum_match_count": 1,
+          "allow_subject_mention_partial": true
+        },
+        {
+          "requirement_id": "sw04_dynamic_analysis",
+          "required_fact_ids": [
+            "dynamic_analysis_observes_runtime_behavior"
+          ],
+          "minimum_match_count": 1,
+          "allow_subject_mention_partial": true
+        }
+      ],
+      "bindings": [
+        {
+          "invariant_code": "CODING_GUIDELINE_AS_UNIT_TEST_TOOL",
+          "rule_id": "sw04_fatal_misra_is_unit_test_tool",
+          "classification": "fatal",
+          "requirement_refs": [
+            "unit_test_method_and_tools",
+            "sw04_unit_test"
+          ],
+          "recommended_ceiling": 14.5
+        }
+      ],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "blob": "6ce3fec1f8f618e6d9478548a7e3cb865135a44f",
+      "contract": false
+    },
+    {
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "blob": "1924da7d90dd665fe4f45b3898da614999f7f543",
+      "contract": false
+    },
+    {
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "blob": "67dd4536f944d1e07bf4015186ef3d17ed69cc1f",
+      "contract": true,
+      "fact_count": 9,
+      "requirement_count": 13,
+      "binding_count": 9,
+      "facts": [
+        {
+          "fact_id": "emc_pe_distinct_reference",
+          "subject": "emc_protective_earth",
+          "predicate": "distinct_from",
+          "object": "emc_signal_reference",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "emc_shield_termination_depends_on_conditions",
+          "subject": "emc_shield",
+          "predicate": "depends_on",
+          "object": "emc_frequency_bonding",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "emc_ups_does_not_guarantee_immunity",
+          "subject": "emc_ups",
+          "predicate": "does_not_guarantee",
+          "object": "emc_problem",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "emc_scope_source_path",
+          "subject": "emc_interference_source",
+          "predicate": "distinct_from",
+          "object": "emc_coupling_path",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "emc_scope_path_victim",
+          "subject": "emc_coupling_path",
+          "predicate": "distinct_from",
+          "object": "emc_victim",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "emc_power_reliability_scope",
+          "subject": "emc_power_quality",
+          "predicate": "measured_by",
+          "object": "emc_power_events",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "emc_coupling_paths_check",
+          "subject": "emc_coupling_modes",
+          "predicate": "diagnoses",
+          "object": "emc_source_path_victim",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "emc_verification_repeat_conditions",
+          "subject": "emc_mitigation",
+          "predicate": "verifies",
+          "object": "emc_repeat_conditions",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "emc_verification_before_after",
+          "subject": "emc_mitigation",
+          "predicate": "validates",
+          "object": "emc_before_after_evidence",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "ipgse_pe_signal_reference_boundary",
+          "required_fact_ids": [
+            "emc_pe_distinct_reference"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "ipgse_shield_termination_frequency",
+          "required_fact_ids": [
+            "emc_shield_termination_depends_on_conditions"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "ipgse_ups_function_boundary",
+          "required_fact_ids": [
+            "emc_ups_does_not_guarantee_immunity"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "ipgse_scope_chain",
+          "required_fact_ids": [
+            "emc_scope_source_path",
+            "emc_scope_path_victim"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "ipgse_power_quality_scope",
+          "required_fact_ids": [
+            "emc_power_reliability_scope"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "ipgse_emi_coupling_paths",
+          "required_fact_ids": [
+            "emc_coupling_paths_check"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "ipgse_final_verification",
+          "required_fact_ids": [
+            "emc_verification_repeat_conditions",
+            "emc_verification_before_after"
+          ],
+          "minimum_match_count": 2
+        },
+        {
+          "requirement_id": "ipgse_single_multi_point_conditional",
+          "required_fact_ids": [],
+          "minimum_match_count": 0,
+          "violation_only": true
+        },
+        {
+          "requirement_id": "ipgse_shield_not_pe",
+          "required_fact_ids": [],
+          "minimum_match_count": 0,
+          "violation_only": true
+        },
+        {
+          "requirement_id": "ipgse_redundant_supply_boundary",
+          "required_fact_ids": [],
+          "minimum_match_count": 0,
+          "violation_only": true
+        },
+        {
+          "requirement_id": "ipgse_ground_loop_safe_mitigation",
+          "required_fact_ids": [],
+          "minimum_match_count": 0,
+          "violation_only": true
+        },
+        {
+          "requirement_id": "ipgse_source_path_victim_mitigation",
+          "required_fact_ids": [],
+          "minimum_match_count": 0,
+          "violation_only": true
+        },
+        {
+          "requirement_id": "ipgse_evidence_before_rewire",
+          "required_fact_ids": [],
+          "minimum_match_count": 0,
+          "violation_only": true
+        }
+      ],
+      "bindings": [
+        {
+          "invariant_code": "EMC_UNSAFE_PE_DISCONNECTION",
+          "rule_id": "ipgse_remove_pe_to_fix_noise",
+          "classification": "fatal",
+          "requirement_refs": [
+            "ipgse_pe_signal_reference_boundary"
+          ],
+          "recommended_ceiling": 14.5
+        },
+        {
+          "invariant_code": "EMC_SHIELD_ONE_END_UNIVERSAL",
+          "rule_id": "ipgse_shield_always_one_end",
+          "classification": "fatal",
+          "requirement_refs": [
+            "ipgse_shield_termination_frequency"
+          ],
+          "recommended_ceiling": 14.5
+        },
+        {
+          "invariant_code": "EMC_UPS_UNIVERSAL_FIX",
+          "rule_id": "ipgse_ups_solves_all_emc",
+          "classification": "fatal",
+          "requirement_refs": [
+            "ipgse_ups_function_boundary"
+          ],
+          "recommended_ceiling": 14.5
+        },
+        {
+          "invariant_code": "EMC_SINGLE_POINT_UNIVERSAL",
+          "rule_id": "ipgse_single_point_always_best",
+          "classification": "major",
+          "requirement_refs": [
+            "ipgse_single_multi_point_conditional"
+          ],
+          "recommended_ceiling": 25
+        },
+        {
+          "invariant_code": "EMC_SHIELD_REPLACES_PE",
+          "rule_id": "ipgse_shield_replaces_pe",
+          "classification": "fatal",
+          "requirement_refs": [
+            "ipgse_shield_not_pe"
+          ],
+          "recommended_ceiling": 14.5
+        },
+        {
+          "invariant_code": "EMC_REDUNDANCY_IGNORES_CCF",
+          "rule_id": "ipgse_redundancy_no_common_cause",
+          "classification": "major",
+          "requirement_refs": [
+            "ipgse_redundant_supply_boundary"
+          ],
+          "recommended_ceiling": 25
+        },
+        {
+          "invariant_code": "EMC_GROUND_LOOP_RESISTANCE_ONLY",
+          "rule_id": "ipgse_ground_loop_only_resistance",
+          "classification": "major",
+          "requirement_refs": [
+            "ipgse_ground_loop_safe_mitigation"
+          ],
+          "recommended_ceiling": 25
+        },
+        {
+          "invariant_code": "EMC_SINGLE_COUNTERMEASURE_UNIVERSAL",
+          "rule_id": "ipgse_emc_single_countermeasure",
+          "classification": "major",
+          "requirement_refs": [
+            "ipgse_source_path_victim_mitigation"
+          ],
+          "recommended_ceiling": 25
+        },
+        {
+          "invariant_code": "EMC_REWIRE_BEFORE_EVIDENCE",
+          "rule_id": "ipgse_rewire_without_evidence",
+          "classification": "major",
+          "requirement_refs": [
+            "ipgse_evidence_before_rewire"
+          ],
+          "recommended_ceiling": 25
+        }
+      ],
+      "issues": [
+        {
+          "kind": "unknown_predicate",
+          "detail": {
+            "fact": "emc_shield_termination_depends_on_conditions",
+            "id": "depends_on"
+          }
+        }
+      ],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "instrumentation_production_management_planning_quality_cost_resources",
+      "blob": "e96f4a49e47c1a45aa503f483e98d784443cac31",
+      "contract": false
+    },
+    {
+      "topic_id": "instrumentation_project_management_basic_design_cost_schedule_documents_acceptance",
+      "blob": "b3f02025c0008124e71560f7aeb737543cc84046",
+      "contract": false
+    },
+    {
+      "topic_id": "instrumentation_system_design_basis_codes_standards_specification_deviation_management",
+      "blob": "27eb9faabdec96aa769986c003b5090456c07865",
+      "contract": false
+    },
+    {
+      "topic_id": "lead_lag_compensator_phase_margin_steady_state_error",
+      "blob": "e7eaf0bb4e1835f6dd64d8d25f3d267c1d99143c",
+      "contract": true,
+      "fact_count": 2,
+      "requirement_count": 2,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "lead_controls_phase_margin",
+          "subject": "lead_compensator",
+          "predicate": "controls",
+          "object": "phase_margin",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "lag_controls_steady_state_accuracy",
+          "subject": "lag_compensator",
+          "predicate": "controls",
+          "object": "steady_state_accuracy",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "lead_compensator_design",
+          "required_fact_ids": [
+            "lead_controls_phase_margin"
+          ],
+          "minimum_match_count": 1,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "lead_lag_fatal_lead_only_changes_phase",
+          "contradiction_recommended_ceiling": 10
+        },
+        {
+          "requirement_id": "lag_compensator_design",
+          "required_fact_ids": [
+            "lag_controls_steady_state_accuracy"
+          ],
+          "minimum_match_count": 1,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "lead_lag_fatal_lag_always_improves_phase_margin",
+          "contradiction_recommended_ceiling": 10
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "lqr_optimal_state_feedback_riccati_weighting_design",
+      "blob": "2698f73fffa0a1e4b232f68e5f219fcb0750a99b",
+      "contract": true,
+      "fact_count": 3,
+      "requirement_count": 2,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "lqr_gain_derived_from_riccati",
+          "subject": "lqr_gain",
+          "predicate": "derived_from",
+          "object": "riccati_equation",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "q_controls_state_penalty",
+          "subject": "q_weight",
+          "predicate": "controls",
+          "object": "state_penalty",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "r_controls_control_effort",
+          "subject": "r_weight",
+          "predicate": "controls",
+          "object": "control_effort",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "riccati_gain_derivation",
+          "required_fact_ids": [
+            "lqr_gain_derived_from_riccati"
+          ],
+          "minimum_match_count": 1
+        },
+        {
+          "requirement_id": "qr_weight_interpretation",
+          "required_fact_ids": [
+            "q_controls_state_penalty",
+            "r_controls_control_effort"
+          ],
+          "minimum_match_count": 2,
+          "allow_subject_mention_partial": true,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "state_lqr_fatal_arbitrary_q_r",
+          "contradiction_recommended_ceiling": 10
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    },
+    {
+      "topic_id": "lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error",
+      "blob": "6a0411dc93ec2a2600b0e8db98bdd1aed71c3233",
+      "contract": false
+    },
+    {
+      "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+      "blob": "eee382f1218d7b153ba9a4c66b47665656d6be9d",
+      "contract": true,
+      "fact_count": 4,
+      "requirement_count": 2,
+      "binding_count": 0,
+      "facts": [
+        {
+          "fact_id": "nyquist_critical_point_is_minus_one",
+          "subject": "nyquist_critical_point",
+          "predicate": "equivalent_to",
+          "object": "minus_one_point",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "nyquist_critical_point_not_origin",
+          "subject": "nyquist_critical_point",
+          "predicate": "equivalent_to",
+          "object": "origin_point",
+          "polarity": "negative"
+        },
+        {
+          "fact_id": "closed_loop_poles_derived_from_open_loop_poles",
+          "subject": "closed_loop_rhp_poles",
+          "predicate": "derived_from",
+          "object": "open_loop_rhp_poles",
+          "polarity": "positive"
+        },
+        {
+          "fact_id": "closed_loop_poles_derived_from_encirclement",
+          "subject": "closed_loop_rhp_poles",
+          "predicate": "derived_from",
+          "object": "nyquist_encirclement",
+          "polarity": "positive"
+        }
+      ],
+      "requirements": [
+        {
+          "requirement_id": "critical_point_minus_one",
+          "required_fact_ids": [
+            "nyquist_critical_point_is_minus_one",
+            "nyquist_critical_point_not_origin"
+          ],
+          "minimum_match_count": 1,
+          "contradiction_classification": "fatal",
+          "contradiction_rule_id": "nyquist_encircles_origin_instead_of_minus_one",
+          "contradiction_recommended_ceiling": 10
+        },
+        {
+          "requirement_id": "argument_principle_pnz_relation",
+          "required_fact_ids": [
+            "closed_loop_poles_derived_from_open_loop_poles",
+            "closed_loop_poles_derived_from_encirclement"
+          ],
+          "minimum_match_count": 2,
+          "allow_subject_mention_partial": true
+        }
+      ],
+      "bindings": [],
+      "issues": [],
+      "shared_fact_refs": [],
+      "unreferenced_fact_ids": []
+    }
+  ],
+  "status": "STATIC_AUDIT_ONLY",
+  "score_effect": "none",
+  "tests": "NOT_RUN"
+}

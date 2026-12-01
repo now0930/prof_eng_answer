@@ -1,0 +1,27 @@
+{
+  "status": "PROTECTED_SOURCE_RESTORED_HOLD_UNCHANGED",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the immutable held-statement hash. Restore the exact matching historical statement rather than refreshing the manifest or admitting it to scoring.",
+  "manifest_sha256": "e252054e2b99fd93857544990ffd99a9ac8bd6a8c5b598471abc47eb44f153a6",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "topic_id": "instrumentation_production_management_planning_quality_cost_resources",
+      "anchor_id": "production_pdca_tradeoff_improvement",
+      "statement_sha256": "8c99f6e57137cc99c2eefc3318bd24ed3409993af49642f8ac3bc44ad17199fb",
+      "reason": "candidate_source_review_pending",
+      "changed_statement": "NIST의 제조 성과보증 검토자료는 제조업의 린(Lean)에서 낭비를 지속적으로 줄이는 수단으로 PDCA를 설명하고 개선 시행 여부는 공정의 전략적 중요도와 기대 편익을 고려한다고 정리한다. 이는 일반적인 개선 용례이며 특정 KPI나 모든 변경의 승인·재검증 절차를 보편적으로 의무화하지 않는다.",
+      "restored_statement": "NIST의 제조 성과보증 검토자료는 제조업의 Lean에서 낭비감소를 지속·반복하는 수단으로 PDCA를 설명하고, 개선 시행 여부는 공정의 전략적 중요도와 기대 편익을 고려한다고 정리한다. 이는 PDCA의 일반적 개선 용례이며, 특정 KPI 묶음이나 모든 변경의 승인·재검증 절차를 보편 의무로 정하지 않는다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[27]",
+    "$.llm_profile.safe_conditions[27]",
+    "$.anchors[27].statement",
+    "$.anchors[27].claim",
+    "$.anchors[27].description"
+  ]
+}

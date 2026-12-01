@@ -1,0 +1,202 @@
+{
+  "status": "FIVE_DUPLICATE_CANDIDATES_ADJUDICATED_NOT_APPLIED",
+  "reviewed_commit": "c0149de7e2f20b78b8276aadcc85b6d1b52f56d7",
+  "reviewer": "Codex primary agent (exact model identifier not exposed)",
+  "review_date": "2026-11-30",
+  "score_effect": "none",
+  "approval": "NOT_APPROVED",
+  "runtime_changes": 0,
+  "rows": [
+    {
+      "topic_id": "control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening",
+      "anchor_id": "control_valve_inherent_constant_pressure_drop_condition",
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "statement": "Inherent Characteristic는 valve differential pressure와 유체 조건을 일정하게 유지하는 기준조건에서 정의되며 이 조건에서 flow 변화는 trim Cv 곡선을 더 직접적으로 따른다.",
+      "statement_sha256": "f1dec29873ec438e4a192ede8356acd59d25aa19f4f84fe677db2e0041345fa7",
+      "related_owners": [
+        {
+          "topic_id": "control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening",
+          "anchor_id": "control_valve_inherent_characteristic_definition"
+        }
+      ],
+      "decision": "PROPOSE_REFERENCE_EXISTING_OWNER",
+      "reason": "정의와 일정 차압 조건은 같은 고유특성 명제다. 정의 Anchor가 조건을 이미 포함하므로 별도 정답 요소를 추가하지 않고 기존 소유자에 조건을 유지하는 방향이 타당하다. 물리적 중복의 판단이며 현재 점수가 중복 산정된다고 단정하지 않는다.",
+      "candidate_wording": "고유 유량특성은 유체조건과 밸브 차압을 일정하게 유지할 때 밸브 행정과 유량계수 사이의 관계이다.",
+      "conditions": [
+        "일정 밸브 차압",
+        "비교하는 유체조건 고정",
+        "실제 배관에서 차압이 변하는 설치특성과 구분"
+      ],
+      "sources": [
+        {
+          "title": "Emerson Control Valve Handbook",
+          "url": "https://www.emerson.com/is/content/emerson/it/final-control/flow-controls/valves/documents/control-valve-handbook-en-3661206.pdf",
+          "locator": "Chapter 1, printed pp.26 and 30, Inherent Flow Characteristic / Inherent Characteristic",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_PUBLISHER_CONTENT",
+          "limitation": ""
+        }
+      ],
+      "remaining_action": "삭제·이름변경 없이 후보 참조관계만 기록. 적용 전 기존 question demand와 참조를 옮기고 동일 답안의 배점·조건부 판정을 비교해야 한다.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "topic_id": "instrumentation_production_management_planning_quality_cost_resources",
+      "anchor_id": "production_mes_data_handoff",
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "statement": "ISA-95는 Level 3 제조운영관리 시스템과 Level 4 business 시스템 사이의 정보 교환 인터페이스와 거래 모델을 정의한다. MES·Historian이 교환하는 구체 데이터와 의사결정 책임은 표준 계층 구분만으로 일률적으로 정해지지 않으며, 적용 프로파일과 사업장 설계에서 정해야 한다.",
+      "statement_sha256": "ad9e897484e6a95ce1429adff81ade4aa92789cba0d9cbe25e956cde6a9caff5",
+      "related_owners": [
+        {
+          "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+          "anchor_id": "isa95_hierarchy_interface"
+        },
+        {
+          "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+          "anchor_id": "mes_execution_role"
+        }
+      ],
+      "decision": "RETAIN_CONTEXT_AND_PROPOSE_HANDOFF",
+      "reason": "생산관리의 데이터 인계 맥락과 IT/OT 통합의 ISA-95 정의는 관련되지만 동일 요구라고 단정할 수 없다. Part 2의 Level 3/4 인터페이스, Part 5 거래, Part 8 구현 프로파일을 구별하고 통합 Topic의 정의를 참조하는 후보로 정리한다.",
+      "candidate_wording": "ISA-95의 정보교환 모델을 생산관리 데이터 인계에 적용할 때에는 해당 정보교환 프로파일과 현장별 책임 경계를 확인한다.",
+      "conditions": [
+        "ISA-95 부별 범위를 구별",
+        "MES/Historian 기술 기능 전체를 ISA-95가 일괄 강제한다고 해석하지 않음"
+      ],
+      "sources": [
+        {
+          "title": "ISA-95 Series of Standards, ISA official overview",
+          "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard",
+          "locator": "Part 2, Part 5, Part 7 and Part 8 descriptions",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_PUBLISHER_CONTENT",
+          "limitation": "공식 공개 개요이며 유료 규격의 모든 조항을 확인한 것은 아님"
+        }
+      ],
+      "remaining_action": "해당 규격 판과 프로젝트 책임 구분의 근거를 확보한 뒤 인접 문항 범위를 비교. 기존 source/weight/승인 상태 유지.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+      "anchor_id": "historian_not_backup_only",
+      "path": "rubrics/topic_packs/historian_mes_it_ot_integration_industrial_data_quality_realtime_processing/fact_anchor.json",
+      "statement": "Historian은 단순 백업 저장소가 아니며 추세, Event, 품질, 압축, Context와 추적성 조회를 지원한다.",
+      "statement_sha256": "43628e268ac8b7cb3b52f4aacb8b5d3925c9418851462f6a5e96ec775b81a249",
+      "related_owners": [
+        {
+          "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+          "anchor_id": "historian_time_series_role"
+        }
+      ],
+      "decision": "HOLD_UNIVERSAL_FEATURE_LIST",
+      "reason": "시계열 수집·저장·조회 역할은 기존 정의와 겹친다. 그러나 Event, Context, 추적성 지원을 모든 Historian의 필수 기능으로 확대할 근거는 단일 제품 자료에서 얻을 수 없다. 중복 삭제보다 보편 역할과 제품별 기능 범위를 먼저 분리해야 한다.",
+      "candidate_wording": "Historian의 시계열 수집·저장·조회 역할은 기존 정의를 참조한다. 이벤트·품질·맥락정보 지원 범위는 해당 제품과 구성에서 확인한다.",
+      "conditions": [
+        "제조사 제품 사례와 보편 정의 구별",
+        "장기 보존이 백업·복구 대책을 대신하지 않음"
+      ],
+      "sources": [
+        {
+          "title": "AVEVA Historian official product documentation",
+          "url": "https://www.aveva.com/en/products/historian/",
+          "locator": "Real-time decisions; Advanced data storage and compression; Trend application; Query application",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_PUBLISHER_CONTENT",
+          "limitation": "공정/경보/이벤트, 압축, 조회의 제품 사례만 확인. 모든 historian의 품질/추적성 보장은 입증하지 않음"
+        }
+      ],
+      "remaining_action": "범용 정의에 대한 추가 독립 근거와 제품별 기능 경계를 검토한 뒤 중복 정답 여부를 판단. 현재 항목 삭제 또는 승인 금지.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "topic_id": "root_locus_stability_gain_design",
+      "anchor_id": "root_locus_definition",
+      "path": "rubrics/topic_packs/root_locus_stability_gain_design/fact_anchor.json",
+      "statement": "표준 양의 이득 근궤적은 K가 0에서 무한대로 변할 때 폐루프 극점이 복소평면에 그리는 궤적이다.",
+      "statement_sha256": "2121dfa72af2ba65c8108b19423ce2f9610931d1247a8825bd275f98a2b689a1",
+      "related_owners": [
+        {
+          "topic_id": "root_locus_stability_gain_design",
+          "anchor_id": "closed_loop_pole_gain_relationship"
+        }
+      ],
+      "decision": "RETAIN_CONDITION_WITH_EXISTING_EQUATION",
+      "reason": "두 Anchor는 같은 폐루프 극점 궤적을 설명하지만 한쪽에는 특성방정식, 다른 쪽에는 양의 이득 범위가 명시되어 있다. 어느 한쪽을 단순 삭제하면 조건 또는 식을 잃는다. 기존 방정식 소유자에 K 범위와 음의 피드백 조건을 함께 보존하는 후보가 적합하다.",
+      "candidate_wording": "음의 피드백에서 표준 양의 이득 근궤적은 1+KG(s)H(s)=0의 폐루프 극점이 K≥0의 변화에 따라 복소평면에 그리는 궤적이다.",
+      "conditions": [
+        "음의 피드백 부호",
+        "K가 비음수인 표준 근궤적",
+        "고정 개루프 모형에 대한 폐루프 극점 위치"
+      ],
+      "sources": [
+        {
+          "title": "MathWorks rlocus R2026b",
+          "url": "https://www.mathworks.com/help/control/ref/dynamicsystem.rlocus.html",
+          "locator": "Output Arguments kout; Algorithms",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_PUBLISHER_CONTENT",
+          "limitation": ""
+        },
+        {
+          "title": "MathWorks Root Locus Design R2026b",
+          "url": "https://www.mathworks.com/help/control/ug/root-locus-design.html",
+          "locator": "Opening definition and closed-loop characteristic equation",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_PUBLISHER_CONTENT",
+          "limitation": ""
+        }
+      ],
+      "remaining_action": "문항별 정의·방정식 요구축을 보존하는지 비교 후 기존 참조 소유권을 재사용. 현재 source와 score policy는 변경하지 않음.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "topic_id": "flow_measurement_meter_principles_velocity_selection",
+      "anchor_id": "flow_laminar_regime_conditions",
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "statement": "Hagen–Poiseuille 선형 관계는 충분히 발달한 뉴턴 유체의 정상 층류와 점도·관 기하 조건에서 적용한다.",
+      "statement_sha256": "675dd343dc6aaee6aa0833537707212823fbd53e441103bfb61239e953967283",
+      "related_owners": [
+        {
+          "topic_id": "flow_measurement_meter_principles_velocity_selection",
+          "anchor_id": "flow_laminar_pressure_relation"
+        }
+      ],
+      "decision": "KEEP_CONDITION_BOUNDARY_NO_DELETE",
+      "reason": "선형 차압 관계와 그 적용 조건은 연결되지만 현 machine_contract는 두 개의 별도 requirement를 갖는다. 조건을 식에 종속된 설명으로 보존해야 하며 중복 후보라는 이유로 어느 requirement도 제거할 수 없다. 현재 일반 문장만으로 no-slip/원형관 등 전체 가정을 표현했다고 볼 수 없다.",
+      "candidate_wording": "일정 점도의 비압축성 뉴턴 유체가 일정 단면의 곧은 원형 관에서 no-slip 조건으로 충분히 발달한 정상 층류를 이룰 때 Q=πr^4Δp/(8μL)이다.",
+      "conditions": [
+        "뉴턴·비압축성",
+        "정상·충분히 발달한 층류",
+        "곧은 일정 반지름 원형관",
+        "일정 점도와 no-slip",
+        "유효 압력구배의 부호와 중력 처리 일관성"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Physics for AP Courses 2e",
+          "url": "https://openstax.org/books/college-physics-ap-courses-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law",
+          "locator": "§12.4, equations 12.43–12.45",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_PUBLISHER_CONTENT",
+          "limitation": "이 페이지 단독으로 모든 유도 가정을 열거하지 않음"
+        },
+        {
+          "title": "Medical University of Graz CARPentry: Law of Hagen-Poiseuille",
+          "url": "https://carpentry.medunigraz.at/examples/tutorials/tutorials.06_fluid.01_HagenPouseille_Stationary.run.html",
+          "locator": "Law and Derivation; constant density, steady/axisymmetric/fully-developed assumptions and wall boundary",
+          "accessed_on": "2026-11-30",
+          "retrieval": "READ_PRIMARY_PUBLISHER_CONTENT",
+          "limitation": "수치 예제의 Reynolds 한계를 보편 한계값으로 채택하지 않음"
+        }
+      ],
+      "remaining_action": "현재 두 requirement와 모든 배점을 유지. 실제 통합 후보를 승인하기 전 정상·비뉴턴·천이/난류·입구영역·점도변화 반례 및 중복 배점 비교 필요.",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    }
+  ],
+  "limitations": "Five proposal-level duplicate decisions only. Source support is distinct from managed source approval. No Anchor or requirement deleted; no proof of unchanged deployed scoring or Stage 3 completion."
+}

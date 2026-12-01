@@ -1,0 +1,58 @@
+{
+  "status": "PROTECTED_SOURCE_RESTORED_HOLD_UNCHANGED",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the immutable held-statement hash. Restore the exact matching historical statement rather than refreshing the manifest or admitting it to scoring.",
+  "manifest_sha256": "e252054e2b99fd93857544990ffd99a9ac8bd6a8c5b598471abc47eb44f153a6",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+      "anchor_id": "sw10_fds",
+      "statement_sha256": "b9e64d3ba2c84b92f253a3132022b41897d56a20d40e301d954e7883abdc4bc8",
+      "reason": "candidate_source_review_pending",
+      "changed_statement": "기능설계명세서(FDS)는 기능 요구를 제어전략, 시퀀스, 화면, 데이터, 인터페이스, 권한 및 진단 동작으로 설계 수준에서 정의한다.",
+      "restored_statement": "FDS는 기능 요구를 제어전략, 시퀀스, 화면, 데이터, 인터페이스, 권한과 진단 동작으로 설계 수준에서 정의한다."
+    },
+    {
+      "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+      "anchor_id": "sw10_frs",
+      "statement_sha256": "9fac7f6a6885c83a4aeb46d67533b4fc374b9b4d9691e4553b3a5cf7c6a880bd",
+      "reason": "candidate_source_review_pending",
+      "changed_statement": "기능 요구사항명세서(FRS)는 URS를 기능별 입력·처리·출력, 운전모드, 경보·인터록, 예외처리 및 성능 요구로 구체화한다.",
+      "restored_statement": "FRS는 URS를 기능별 입력·처리·출력, 운전모드, Alarm·Interlock, 예외처리와 성능 요구로 구체화한다."
+    },
+    {
+      "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+      "anchor_id": "sw10_interlock_list",
+      "statement_sha256": "46cb40530bf831acda1db440d1f3b0f68a08047a35eb7cf264d2e7260b82b428",
+      "reason": "candidate_source_review_pending",
+      "changed_statement": "인터록 목록에는 원인, 허용조건, 차단대상, 동작 및 래치·리셋을 정의한다. 바이패스 권한, 고장안전 및 시험정보는 해당 문서 또는 식별자로 연결된 승인 문서에서 관리할 수 있다.",
+      "restored_statement": "Interlock list는 원인, 허용조건, 차단대상, 동작과 Latch·Reset을 정의하고 Bypass 권한, Fail-safe와 시험정보는 해당 문서 또는 식별자로 연결된 승인 문서에서 관리할 수 있다."
+    },
+    {
+      "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+      "anchor_id": "sw10_sds",
+      "statement_sha256": "e71e2f755f9bb87db5bf73ecc8e8328f59291a4642dae9796ac5c1c33b1a8e47",
+      "reason": "candidate_source_review_pending",
+      "changed_statement": "소프트웨어 설계명세서(SDS)는 모듈, 데이터 구조, 태스크, 통신, I/O 처리, 상태관리 및 구현 제약을 상세하게 정의한다.",
+      "restored_statement": "SDS는 소프트웨어 모듈, 데이터 구조, 태스크, 통신, I/O 처리, 상태관리와 구현 제약을 상세 수준에서 정의한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[11].correct_rule",
+    "$.llm_profile.truth_schema[10].correct_rule",
+    "$.llm_profile.truth_schema[17].correct_rule",
+    "$.llm_profile.truth_schema[12].correct_rule",
+    "$.anchors[11].statement",
+    "$.core_facts[11]",
+    "$.anchors[10].statement",
+    "$.core_facts[10]",
+    "$.anchors[17].statement",
+    "$.core_facts[17]",
+    "$.anchors[12].statement",
+    "$.core_facts[12]"
+  ]
+}

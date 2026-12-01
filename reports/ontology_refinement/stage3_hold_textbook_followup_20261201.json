@@ -1,0 +1,128 @@
+{
+  "title": "Stage 3 targeted HOLD evidence follow-up: hydrostatic interface and functional safety",
+  "reviewed_commit": "d2ed59711db1d7856d2e4b600f0005282423ee93",
+  "review_date": "2026-12-01",
+  "actual_model": "GPT-6.2 (ChatGPT)",
+  "human_review": false,
+  "review_method": "Direct comparison of current GitHub source and prior HOLD snapshot with supplied reference texts; explicit distinction between direct textbook evidence, derived physics, and unverified normative requirements.",
+  "status": "REVIEW_ONLY_NOT_APPROVED",
+  "score_effect": "none",
+  "canonical_changes": false,
+  "protected_exclusions_changed": false,
+  "source_queue_counts_changed": false,
+  "review_count": 3,
+  "rows": [
+    {
+      "topic_id": "differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error",
+      "anchor_id": "dp_level_interface_total_level_condition",
+      "prior_report": "stage3_level_adjudication_20261130.json",
+      "source": {
+        "title": "Tony R. Kuphaldt, Lessons in Industrial Instrumentation",
+        "version": "2.32 (2019-01-04)",
+        "locator": "§20.3.6, printed pp. 1447–1448, two hydrostatic configurations and equations; §20.4.3, printed p. 1466",
+        "type": "DIRECTLY_READ_INDEPENDENT_TEXTBOOK_AND_REPRODUCIBLE_PHYSICS"
+      },
+      "finding": "Single lower pressure depends on both liquid heights. With both fixed taps submerged, the interface between taps and the upper tap in the lighter liquid, the common hydrostatic head above the upper tap cancels. A fixed reference-leg offset must be retained. The textbook explicitly illustrates both effects. The thick emulsion clause is not directly established by those pages; a continuously varying density profile invalidates the sharp two-layer approximation as a derived limitation, not a directly sourced empirical claim about a specified emulsion thickness.",
+      "derivation": "Let H be tap spacing, h the heavy-liquid height above the lower tap, and gamma_H and gamma_L the distinct known weight densities. Ignoring or separately correcting reference-leg offsets, deltaP=gamma_H*h+gamma_L*(H-h). Thus h=(deltaP-gamma_L*H)/(gamma_H-gamma_L). Common pressure from liquid above the upper tap cancels. If gamma_H=gamma_L the interface cannot be inferred. Single lower pressure without independently known total height has two unknown heights. For distributed density, hydrostatic pressure instead integrates the density profile; a single integral cannot identify a unique sharp boundary without further assumptions.",
+      "candidate": "두 액체의 운전밀도가 알려져 있고 계면이 고정된 두 압력 탭 사이에 있으며 상부 탭이 경액에 잠겨 있으면, 차압에서 상부 탭 위의 공통수두가 상쇄된다. 기준측 수두를 보정하면 차압으로 계면 높이를 추정할 수 있다. 단일 하부압 측정에서 전체 액면 높이가 미지수로 변하면 계면 높이를 유일하게 결정할 수 없다.",
+      "decision": "REVISE_BOUNDED_CANDIDATE",
+      "support": "SUPPORTED_WITH_SCOPE",
+      "remaining": "Full original candidate retains HOLD for exact emulsion clause; narrowed proposal must undergo independent approval and existing ownership/source-hash checks. Do not automatically drop or promote the held clause.",
+      "source_path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "current_source_blob_sha": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "current_statement": "계면 측정은 전체 액주높이 또는 고정 탭 간격, 각 탭의 침수상태와 두 유체의 운전밀도가 정의되어야 한다. 단일 하부압 측정에서 전체 레벨이 미지수로 변하면 계면을 유일하게 결정하기 어렵다. 두 탭 차압은 상부 탭이 경액에 잠겨 공통수두가 상쇄될 때 전체 액면 변동을 보상할 수 있다. 두꺼운 에멀전층은 명확한 두 층 모델의 한계이다.",
+      "prior_statement_sha256": "f44b0b2303e8f0396205848ec6455992fc69bb8624239a6262f878b72338db22",
+      "identity_check": "exact current statement matches prior HOLD snapshot",
+      "prior_decision": "HOLD",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false,
+      "component_mapping": [
+        {
+          "original_anchor_id": "dp_level_interface_total_level_condition",
+          "runtime_anchor_id": "dp_level_interface_total_level_condition",
+          "applied": false,
+          "no_double_credit": true
+        }
+      ]
+    },
+    {
+      "topic_id": "sis_sil_safety_software_independence_systematic_failure_verification_validation",
+      "anchor_id": "sil_property_of_safety_function",
+      "prior_report": "stage3_systems_adjudication.json",
+      "source": {
+        "title": "David J. Smith and Kenneth G. L. Simpson, The Safety Critical Systems Handbook",
+        "version": "4th ed. (2016), ISBN 978-0-12-805121-4",
+        "locator": "§1.2 pp. 6–8 and Table 1.1; §1.3 p. 11; §2.1.4–2.1.5 pp. 38–39",
+        "type": "DIRECTLY_READ_SECONDARY_ENGINEERING_HANDBOOK"
+      },
+      "finding": "The handbook distinguishes four integrity bands, assigns a target to each safety function, and explains why an individual transmitter cannot establish the SIL of a complete function. IEC 61511-3:2016 scope in the earlier report independently supports SIF-level target allocation. The full normative definition and current edition were not inspected; this is a general engineering proposition, not a certification or a normative clause verification.",
+      "candidate": "목표 안전무결성수준(SIL)은 개별 안전기능에 요구되는 안전무결성을 나타내는 이산적 수준이다. 개별 부품의 SIL 적합성만으로 전체 안전기능이 해당 SIL을 달성했다고 판단할 수 없다.",
+      "decision": "REVISE_BOUNDED_CANDIDATE",
+      "support": "SUPPORTED_WITH_SCOPE",
+      "remaining": "Retain distinction between required and achieved SIL; verify overlap with sil_target_determination_risk_reduction_and_lifecycle/sis_sif_sil_scope before any wording application. No claim of full IEC normative-text review; no protected transition.",
+      "source_path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "current_source_blob_sha": "a18047c858af9ce216dc6bad611d17e4fbd24913",
+      "current_statement": "SIL은 개별 제품명이 아니라 Safety Function에 요구되는 Safety Integrity의 이산 수준이다.",
+      "prior_statement_sha256": "4fa742fc5529b33a3d1cfd9edd5d86ac2b4dd643fb3609123aff53b380567a16",
+      "identity_check": "exact current statement matches prior HOLD snapshot",
+      "prior_decision": "HOLD",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false,
+      "component_mapping": [
+        {
+          "original_anchor_id": "sil_property_of_safety_function",
+          "runtime_anchor_id": "sil_property_of_safety_function",
+          "applied": false,
+          "no_double_credit": true
+        }
+      ]
+    },
+    {
+      "topic_id": "sis_sil_safety_software_independence_systematic_failure_verification_validation",
+      "anchor_id": "functional_test_boundary",
+      "prior_report": "stage3_systems_adjudication.json",
+      "source": {
+        "title": "David J. Smith and Kenneth G. L. Simpson, The Safety Critical Systems Handbook",
+        "version": "4th ed. (2016), ISBN 978-0-12-805121-4",
+        "locator": "§8.1.4–8.1.7, printed pp. 152–153; §1.3 pp. 11–12, Figure 1.2",
+        "type": "DIRECTLY_READ_SECONDARY_ENGINEERING_HANDBOOK"
+      },
+      "finding": "The process-sector example distinguishes FAT of logic solver/application software from acceptance of the installed complete system. System validation may include factory or site acceptance evidence and closeout; installation and commissioning prepare final validation. It does not establish that FAT must always be a separate validation phase for every safety-related control system, or the exact normative terminology in each industry standard.",
+      "candidate": "공정산업의 안전계장시스템에서 FAT는 로직 솔버와 응용 프로그램이 지정된 안전요구사항을 충족하는지 시험하는 데 활용할 수 있다. 전체 안전 확인에서는 설치된 시스템이 안전요구사항을 충족하는지 확인하고 앞 단계의 시험기록과 미해결 사항을 검토한다. FAT만으로 전체 안전 확인이 완료되었다고 볼 수 없다.",
+      "decision": "REVISE_BOUNDED_CANDIDATE",
+      "support": "SUPPORTED_WITH_SCOPE",
+      "remaining": "Keep exact normative phase assertion on HOLD pending applicable standard and lifecycle scope. This bounded process-sector candidate requires existing managed review before application; do not universalize FAT requirements.",
+      "source_path": "rubrics/topic_packs/sis_sil_safety_software_independence_systematic_failure_verification_validation/fact_anchor.json",
+      "current_source_blob_sha": "a18047c858af9ce216dc6bad611d17e4fbd24913",
+      "current_statement": "Safety-related control system validation에는 FAT가 포함될 수 있으며, 이는 모든 Hardware와 Software가 설치된 뒤 수행하는 Overall Safety Validation과 구분되는 단계다.",
+      "prior_statement_sha256": "c53165f3778bdb7da72338d2820de39d4aab4c10ff9b074af0746433aa91b661",
+      "identity_check": "exact current statement matches prior HOLD snapshot",
+      "prior_decision": "HOLD",
+      "approval": "NOT_APPROVED",
+      "score_effect": "none",
+      "applied": false,
+      "component_mapping": [
+        {
+          "original_anchor_id": "functional_test_boundary",
+          "runtime_anchor_id": "functional_test_boundary",
+          "applied": false,
+          "no_double_credit": true
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "identity_matches": 3,
+    "unique_identities": 3,
+    "full_pytest": "NOT_RUN",
+    "release": "NOT_RUN",
+    "reason": "Report-only GitHub connector session; no local repository test execution. No application or release claim."
+  },
+  "limitations": [
+    "Three targeted historical HOLDs rechecked. No formal HOLD release, managed approval, scoring eligibility change, or Stage 3 exit is claimed.",
+    "Private source files and lengthy excerpts are not published; only bibliographic locators and independently authored findings.",
+    "Existing reconciliation counts are not rewritten; the review is additive."
+  ]
+}

@@ -1,0 +1,1040 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "batch": 3,
+  "segment": 7,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 102,
+  "source": "Smith and Simpson, The Safety Critical Systems Handbook, 2016, retrieved passages",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 71,
+    "UNVERIFIED": 23,
+    "INTERNAL_POLICY": 6,
+    "SUPPORTED_WITH_SCOPE": 2
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_configuration_item_scope",
+      "statement": "형상항목(CI)은 식별, 변경 및 상태기록의 통제 대상이 되는 하드웨어, 소프트웨어, 펌웨어, 설정값, 화면, 데이터 구조, 인터페이스, 문서 및 라이선스 등의 관리 단위이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_configuration_identification_relationship",
+      "statement": "형상식별은 형상항목의 고유 식별자, 버전, 위치, 소유자, 의존관계, 승인상태 및 적용 설비를 정의하여 추적할 수 있게 하는 활동이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_baseline_approved_reference",
+      "statement": "형상 기준선(baseline)은 검토와 승인을 거쳐 이후 변경의 기준으로 확정한 특정 시점의 형상 집합이며 단순한 최신 파일이나 최근 백업과 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_version_control_status_accounting",
+      "statement": "Version control은 변경 이력과 작성자를 기록하는 도구이고, 형상상태기록은 승인·배포·설치·폐기 상태까지 보고해야 하므로 Version control만으로 전체 형상관리가 완성되지는 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_as_built_consistency",
+      "statement": "형상관리에서는 승인된 형상 문서가 실제 제작·설치된 구성(as-built)을 반영하도록 대조·조정한다. OT 백업은 복구에 필요한 설정정보를 포함해 목록화하고 신뢰성·무결성을 가능한 경우 확인한다. 백업은 시점이 기록된 복구 사본이므로 현재 온라인 형상과 항상 동일하다고 가정하지 말고 버전·시점 및 차이를 추적한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_moc_trigger_and_scope",
+      "statement": "미국 OSHA PSM 적용 공정에서는 like-for-like replacement를 제외하고 공정화학물질·기술·설비·절차 변경 및 적용 공정에 영향을 주는 시설 변경을 서면 MOC 절차로 통제한다. 변경 전 기술적 근거, 안전·보건 영향, 절차 수정, 변경 기간과 승인 요건을 검토하고, 영향받는 운전·정비·계약 인력에게 가동 전 알리고 교육하며, 필요한 공정안전정보·운전절차를 갱신한다. 별도로 NIST OT 지침은 OT 변경의 문서화·시험·승인 후 배포를 권고한다. 적용 범위는 각 규정·지침과 사업장 절차에 따른다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_change_request_problem_objective",
+      "statement": "변경요청에는 현상, 목적, 대상 형상항목, 기대효과, 위험, 우선순위, 요청자 및 완료기준을 명시한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_impact_analysis_multidisciplinary",
+      "statement": "변경 영향검토는 적용되는 규정·사업장 기준의 필수 검토축을 다루고, 연계 OT 기능·서비스에 대한 파급을 변경별로 확인한다. OSHA PSM 적용 공정에서는 변경 전 기술적 근거, 안전·보건 영향, 운전절차 수정, 변경 기간과 승인 요건을 검토한다. NIST OT 지침은 승인된 기준선과 변경의 사전 문서화·시험·승인을 권고하며, 한 구성요소의 변경이 연결 HMI 등 다른 기능에 영향을 줄 수 있음을 예시한다. 로직, 통신, HMI, historian, 보고서, 알람, 안전기능, 절차, 교육, spare, license 등은 영향분석 후보이며 모든 변경에 적용되는 고정 체크리스트나 일률적 다학제 승인요건은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_risk_based_approval_authority",
+      "statement": "변경 승인권한과 검토 수준은 위험도, 설비 중요도, 변경 범위 및 가역성에 따라 정하며 요청·검토·승인·배포 역할을 가능한 범위에서 분리한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_change_implementation_plan",
+      "statement": "변경 실행계획은 적용 규정·사업장 절차와 변경별 위험·운전제약에 맞춰 작성하며, 해당되는 기술·안전 검토, 실행창, 영향받는 인력의 통보, 사전시험·사후검증, backup/복구 또는 rollback 준비를 반영한다. OSHA PSM covered process 변경은 사전 검토항목과 직원 통보·교육 요건을 따른다. NIST OT 지침은 변경의 사전 문서화·시험·승인과, 운영영향을 고려한 변경시점 선정을 권고한다. 열거된 계획항목은 모든 변경에 동일하게 요구되는 보편 체크리스트가 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_pre_change_backup_restore_readiness",
+      "statement": "변경 전 Backup은 대상 CI와 의존 데이터를 포함해 복구 가능한 형태로 확보하고, 사용 도구·버전·권한·매체와 Restore 절차의 실행 가능성을 확인해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_release_package_content",
+      "statement": "릴리스 패키지는 승인된 실행물과 소스, 버전·체크섬, 변경목록, 의존성, 설치절차, 시험결과, 백업·롤백 절차, 알려진 제약 및 승인기록을 포함한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_release_control_authorized_artifact",
+      "statement": "Release control은 정의된 프로젝트·사이트 절차에 따라 승인된 release 범위와 버전을 식별하고, master 및 전달본의 일치성을 확인하며, 저장·전달·설치 이력을 통제한다. 구체적 승인·검증 절차는 적용 체계에 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_risk_based_regression",
+      "statement": "소프트웨어 변경 후 회귀시험은 변경 전 정상 동작하던 기능이 유지되고 결함이 새로 유입되지 않았는지 확인한다. 시험 집합은 변경 영향과 위험을 고려해 선정하며, 변경 기능뿐 아니라 영향 가능한 인터페이스·의존 기능도 해당 범위에 포함한다. OT 변경은 NIST 권고에 따라 배포 전에 문서화·시험·승인하고, 실제 시험범위와 운전 시나리오는 시스템 위험 및 적용 사업장 절차에 맞춘다. 이는 모든 OT 변경에 동일한 고정 시험목록을 요구한다는 뜻이 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_release_acceptance_and_asbuilt_update",
+      "statement": "릴리스 완료에는 설치 성공뿐 아니라 기능, 경보, 인터페이스 및 운전성 확인, 이상 감시, 문서와 준공 형상 갱신, 사용자 인수 및 변경종결이 포함된다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_rollback_preplanned_criteria",
+      "statement": "변경관리 절차는 문제가 발생했을 때 적용할 Rollback 요건을 정해야 한다. 해당 변경에 Rollback이 가능한 경우에는 적용 조건과 복귀할 이전의 승인·안정 형상을 변경별로 식별하고 실행 가능성을 검토한다. 허용시간, 데이터 처리와 세부 결정권한은 시스템 영향 및 적용 조직·사업장 절차에 맞추며, 모든 변경에 동일한 항목이나 일률적 Rollback을 요구하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_restore_rollback_distinction",
+      "statement": "복원(restore)은 백업 사본으로부터 데이터, 설정 또는 시스템 상태를 복구하는 행위이다. 롤백(rollback)은 변경의 문제를 해소하기 위해 이전 승인 형상이나 안정 상태로 되돌리는 절차이다. 복원이 롤백 수단이 될 수 있으나 두 용어는 동의어가 아니며 적용 방법은 복구대상과 변경·복구 절차에 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_irreversible_change_forward_recovery",
+      "statement": "Oracle Zero Downtime Migration의 physical online migration에서는 switchover 뒤에도 new primary에서 original source standby로 redo 전송이 유지되면 original source로 minimal-downtime rollback이 가능하다. switchover 뒤 연결·동기화가 없으면 original source로 fallback할 수 없고, fallback은 수동 수행해야 한다. 이는 Oracle ZDM 절차의 제품별 조건이며 일반 OT 변경에 대한 forward-recovery checklist를 규정하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_backup_scope_and_consistency",
+      "statement": "OT 백업 범위는 자산·위험·복구목표와 의존성을 기준으로 정한다. 필요한 경우 프로그램·로직·설정정보, I/O 목록, firmware, HMI 파일, license key, vendor 도구, OS/VM image와 지원 문서·소프트웨어를 식별하고, 백업을 날짜·시간 및 자산 식별정보와 함께 관리한다. integrity 확인과 비운전계 restore 시험은 적용 가능한 기술·위험 조건에 맞춰 수행한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_backup_integrity_separation_retention",
+      "statement": "백업은 무결성 확인, 접근통제, 원본 장애와 분리된 보관, 세대별 보존 및 보존기간 관리를 적용하여 정상본이 손상본으로 덮어써지지 않도록 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_restore_test_recovery_evidence",
+      "statement": "백업의 유효성은 정기 복원시험 또는 대표 복구훈련을 통해 확인하고 복구시간, 누락된 의존성, 절차 오류 및 결과 증거를 기록한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_disaster_recovery_objectives",
+      "statement": "재해복구는 시스템 중요도와 공정 허용중단에 따라 복구 우선순위, 목표 복구시간, 허용 데이터 손실, 대체운전 및 인력·장비·예비품·통신체계를 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_migration_discovery_dependency_inventory",
+      "statement": "OT migration planning의 baseline으로 현재 asset/configuration inventory를 사용한다. NIST SP 800-82 Rev. 3는 asset 식별정보와 vendor·model·location, 설치된 software·firmware version 및 system/data interconnection 정보를 관리하고 구성요소 추가·제거·변경 시 inventory를 갱신하도록 권고한다. 정확한 inventory는 risk, vulnerability 및 obsolescence tracking을 돕는다. Custom logic, 운전절차, license, spare와 기타 숨은 의존성의 조사는 현장별 추가 확인이며 NIST의 완전한 migration checklist라고 단정하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_compatibility_matrix",
+      "statement": "Migration·upgrade 시 target 구성의 호환성은 해당 제조사의 제품별 compatibility tool/matrix와 release documentation으로 확인한다. 예를 들어 Rockwell PCDC는 선택 제품 간 compatibility 비교를 제공하고, Siemens S7-1200 G2 Migration Checker는 기존 project의 hardware·software 구성요소가 지정 TIA Portal 버전에서 지원되는지 사전 점검한다. Emerson Config600 matrix는 Config600과 S600+ binary.app 버전 조합을 제시하고 firmware upgrade 후 full system test를 권고한다. 확인 대상과 절차는 제품·버전 범위에 맞추며, 이 사례들이 모든 migration에서 OS·application·firmware·driver·protocol·database·license를 빠짐없이 하나의 보편 matrix에 넣어야 한다는 뜻은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_data_configuration_transformation_validation",
+      "statement": "HHS EPLC Data Conversion 가이드는 데이터 변환에서 source-target mapping과 blank/new-code/부적절 값 처리 규칙을 계획하고, 표본 변환 및 위험도에 맞는 모의 전환을 수행한 뒤 target data의 format·completeness·accuracy를 검증·조정하며 duplicate를 제거하도록 안내한다. 이는 해당 IT 데이터 변환 가이드의 실무 권고이며, 모든 OT Migration에 체크섬·단위/인코딩 검사·record-count 대조 또는 운전 의미 검증을 동일하게 요구하는 보편 규격은 아니다. 프로젝트별 추가 검증항목은 데이터 유형·공정영향과 인수기준으로 정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_migration_strategy_selection",
+      "statement": "HHS EPLC Data Conversion 가이드는 프로젝트가 parallel operation과 one-time cutover 중 실행방식을 정하고, 구 시스템을 archive할지 계속 운영할지 계획하도록 안내한다. 가이드의 계획항목에는 데이터의 양·유형·품질, criticality, application dependencies, 위험, 비용과 일정이 포함된다. 이는 해당 IT data-conversion 가이드의 project-planning example이며, 모든 OT Migration에 같은 방식 선택지나 최적화 산식을 의무화하지 않는다. 구체적 전환방식과 허용정지시간은 현장 요구·위험·승인 기준으로 정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_parallel_operation_controls",
+      "statement": "시스템 전환에서 parallel operation은 구·신 시스템의 결과를 비교하는 시험 방식으로 사용할 수 있다. 다만 두 시스템의 동시 운영에는 중복 데이터 입력과 결과 조정 비용이 발생할 수 있으므로, 이를 continuity 확보의 기본 수단으로 간주하지 말고 적용 목적·비용·대체 복구계획을 따져야 한다. 이 근거는 일반 정보시스템 전환 지침의 사례이며 OT 보편 요구사항은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_cutover_freeze_gonogo",
+      "statement": "HHS EPLC Data Conversion 가이드는 데이터 변환 전에 system backup을 만들고, 표본 변환과 필요 시 full mock conversion을 실시하며, 정확성·완전성 문제를 조정한 뒤 전환일을 계획·공유하도록 안내한다. 온라인 서비스를 중지한 채 변환을 수행할지 검토하고, 여건상 변환 후 문제가 있으면 직전 backup으로 복귀할 수 있도록 설명한다. 이는 해당 IT 가이드의 예시이며, OT cutover의 universal freeze·승인·연락망·go/no-go 목록이나 공정 안전조건을 규정하지 않는다. 현장 cutover readiness 기준은 공정 위험과 승인 절차에 따라 별도 정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_post_cutover_stabilization_decommission",
+      "statement": "HHS EPLC Data Conversion 가이드는 전환된 data의 format·completeness·accuracy를 검증·조정하고 중복 요소를 제거하며, 전환상 문제를 해결하도록 안내한다. 이는 해당 IT 데이터 변환 가이드의 사후 data validation/evaluation 범위다. OT 시스템의 성능·alarm·통신 안정화 기간이나 기존 제어시스템의 보존·격리·폐기 기준을 이 가이드가 정하지 않으므로, 해당 운영·decommission 기준은 현장 위험·기록보존·복구 요구와 별도 변경 절차로 정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_legacy_system_risk_based_management",
+      "statement": "Legacy system은 오래되었다는 이유만으로 즉시 폐기하거나 무기한 유지할 대상이 아니라 고장·지원·보안·예비품·지식·호환성·중단위험을 평가하여 유지, 보강, 격리, 교체 또는 Migration을 결정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_obsolescence_proactive_process",
+      "statement": "Obsolescence 관리는 단종 공지 이후 구매하는 활동이 아니라 수명주기 상태를 감시하고 영향·발생시점·대안을 평가하여 사전 계획하는 지속적 프로세스이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_obsolescence_mitigation_options",
+      "statement": "DoD SD-22 DMSMS Guidebook은 단종·공급부족 대응을 현 재고/승인품 사용, life-of-need buy, repair·refurbishment·reclamation, 생산·지원 연장, 단순·복합 substitute, 신규 item/source 개발 등 resolution 범주로 구분하고 정의·사례를 제시한다. 해법은 기술 관여도와 qualification 복잡도가 다르며, 이 분류는 해당 guidebook의 DMSMS 프로그램 taxonomy이지 모든 OT 설비에 대한 의무 선택목록은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_spare_lifecycle_management",
+      "statement": "NASA NPR 4100.1F의 NASA 물자관리 사례에서는 shelf-life 품목을 비연장(Type I)과 시험으로 사용가능성을 판단할 수 있는 연장형(Type II)으로 구분한다. 기한이 있는 품목은 만료 전 사용을 관리하고, Type II 품목은 용도에 계속 적합한지 시험하는 절차를 둔다. 이 예시는 NASA 공급관리 범위이며 모든 OT spare에 공통인 분류·시험 주기를 규정하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_vendor_lockin_lifecycle_risk",
+      "statement": "공급업체 종속은 특정 공급업체 사용 자체를 금지하는 개념이 아니라 데이터·설정 내보내기, 개방형 인터페이스, 대체품, 서비스조건, 소스·도구 접근성 및 전환비용으로 관리해야 할 수명주기 위험이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_license_entitlement_continuity",
+      "statement": "DoD SD-22 DMSMS Guidebook은 license downgrade를 공급자와 협의해 구버전 사용권한을 연장하는 사례와, life-of-need 기간 동안 필요한 software licensing/support를 확보하는 resolution 예시를 제시한다. 이 접근은 공급자가 해당 기간 동안 존속할 수 있다는 전제를 명시하며, license 이전·가상화·비상복구 권한을 일반적으로 보장하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_firmware_compatibility_control",
+      "statement": "OT 펌웨어·소프트웨어 변경 전에 현재 구성과 버전을 기록하고 제조사 호환성 자료 및 대표 환경의 회귀시험을 통해 엔지니어링 도구, 제어기 및 응용프로그램에 미치는 영향을 확인한다. 모든 제품에 동일한 주 버전 규칙을 적용하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.154,160,265,297; Ch.4",
+      "scope": "안전 프로젝트 형상·변경·시험·문서 통제 관련 근거만 확인. 일반 OT 백업·복구·릴리스·단종 및 NIST 관련 세부는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_documentation_training_knowledge_retention",
+      "statement": "미국 OSHA PSM 적용 공정에서는 서면 운전절차가 현재 운전관행을 반영하도록 필요한 만큼 검토·갱신하고 매년 최신·정확성을 인증해야 한다. 공정 운전자는 해당 운전절차에 대해 교육받아야 하며, 교육받은 사람·날짜·이해도 확인방법을 기록한다. 이는 29 CFR 1910.119 적용 공정의 요건이며 모든 OT 설비에 대한 일반 문서목록이나 지식관리 규칙은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_emergency_change_retrospective_control",
+      "statement": "미국 OSHA 29 CFR 1910.119 적용 공정에서는 like-for-like replacement를 제외한 공정 화학물질·기술·설비·절차 및 covered process에 영향을 주는 시설 변경을 서면 MOC 절차로 관리해야 한다. 변경 전 기술적 근거, 안전·보건 영향, 운전절차 수정, 변경 필요기간과 승인요건을 검토하며, 영향받는 운전·정비·계약 인력은 재가동 전에 변경 내용을 통지받고 교육받아야 한다. 이 조항은 적용 대상 공정에 한정되고 긴급변경용 일반 면제·단축 승인 절차나 공통 backup·통신 체크리스트를 정하지 않으므로, 긴급조치 절차는 해당 규정과 사업장 요건에 맞춰 별도 정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시된 OSHA, NIST, HHS, Oracle, 제조사, DoD, NASA 등의 원문 또는 일반 IT 전환 가이드 직접 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_sw04_boundary",
+      "statement": "SW-06은 운영 중인 승인 형상의 변경·Release·복구·Migration 통제를 담당하고, 요구사항 개발, 설계검증, 독립 V&V와 개발 수명주기 자체는 SW-04가 담당한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "blob": "7fb57fc212d51b835d3a549a618c5b5ab6a3cf71",
+      "anchor_id": "sw06_sw09_boundary",
+      "statement": "SW-06의 Backup·Recovery는 운영 형상과 변경 복구체계를 중심으로 하고, 공격·침해·악성코드 대응, 보안통제와 사이버 사고복구는 SW-09가 담당한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_scope_project_execution",
+      "statement": "SW-10은 제어 소프트웨어 프로젝트의 타당성·범위·일정·비용, 엔지니어링 문서, FAT·SAT·현장시험, 시운전, 성능시험, 인수와 인계까지의 수행체계를 다룬다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_sw04_boundary",
+      "statement": "요구사항·설계·코딩·단위·통합·시스템시험과 일반 V-Model·RTM 체계는 SW-04가 소유하고, SW-10은 프로젝트 산출물과 현장 검증·인수 실행을 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_sw02_boundary",
+      "statement": "Interlock·Trip의 실제 상태전이, Latch·Reset과 Fail-safe 동작 논리는 SW-02가 소유하고, SW-10은 Interlock list·Cause & Effect·Logic diagram과 시험 증적을 관리한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_sw03_boundary",
+      "statement": "Alarm philosophy·Priority·Deadband·Shelving·SOE 운전정보 원리는 SW-03이 소유하고, SW-10은 승인된 Alarm list와 시험·인수 문서를 관리한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_feasibility",
+      "statement": "Feasibility 단계는 기술성, 기존 설비 인터페이스, 일정, 비용, 인력, 위험과 기대효과를 평가하여 수행 가능성과 대안을 결정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_scope_baseline",
+      "statement": "프로젝트 범위에는 대상 공정·시스템, 포함·제외 범위, 경계 인터페이스, 산출물, 책임 및 수용기준을 정의하고 승인된 기준선으로 관리한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_schedule_dependencies",
+      "statement": "Schedule은 설계승인, 구매·제작, 소프트웨어 구현, 시험환경, FAT, 현장설치, SAT, 시운전과 인수의 선후관계 및 critical path를 반영한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "임계경로 및 프로젝트 비용 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_cost_change_control",
+      "statement": "비용에는 인력, 장비, 라이선스, 시험, 현장지원, 예비품 및 교육을 포함한다. 범위 변경은 영향분석과 승인 후 예산·일정 기준선에 반영한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "임계경로 및 프로젝트 비용 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_control_philosophy",
+      "statement": "제어 철학(control philosophy)은 운전목표, 제어구조, 운전모드, 자동·수동 전환, 경보·인터록 원칙, 고장안전 및 비정상 운전 대응의 상위 기준이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_urs",
+      "statement": "사용자 요구사항명세서(URS)는 필요한 기능, 성능, 운전환경, 규제·품질, 인터페이스 및 인수조건을 사용자 관점에서 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_frs",
+      "statement": "기능 요구사항명세서(FRS)는 URS를 기능별 입력·처리·출력, 운전모드, 경보·인터록, 예외처리 및 성능 요구로 구체화한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_fds",
+      "statement": "기능설계명세서(FDS)는 기능 요구를 제어전략, 시퀀스, 화면, 데이터, 인터페이스, 권한 및 진단 동작으로 설계 수준에서 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_sds",
+      "statement": "소프트웨어 설계명세서(SDS)는 모듈, 데이터 구조, 태스크, 통신, I/O 처리, 상태관리 및 구현 제약을 상세하게 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_document_hierarchy_traceability",
+      "statement": "URS, FRS, FDS, SDS, 시험명세 및 시험결과 사이의 식별자와 양방향 추적성을 유지하여 누락, 과잉 구현 및 미시험 요구를 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_io_list",
+      "statement": "I/O 목록에는 채널·주소, 신호형식, 범위·단위, 정상·고장값, 절연·전원, 스케일링 및 연결 대상을 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_tag_list",
+      "statement": "태그 목록은 설비, 계기 및 소프트웨어 객체의 고유 태그, 명칭, 위치, 서비스 및 관련 문서 식별자를 관리한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_alarm_list",
+      "statement": "경보 목록은 태그, 발생조건, 설정값, 우선순위, 지연·불감대, 메시지 및 운전원 조치를 직접 기록하거나 승인된 관련 문서와 식별자로 연결하여 시험기준까지 추적한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_interlock_list",
+      "statement": "인터록 목록에는 원인, 허용조건, 차단대상, 동작 및 래치·리셋을 정의한다. 바이패스 권한, 고장안전 및 시험정보는 해당 문서 또는 식별자로 연결된 승인 문서에서 관리할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_cause_effect",
+      "statement": "Cause & Effect는 각 원인 신호와 Alarm·Trip·Shutdown·출력동작의 관계를 행렬로 표현하고 지연, Voting, Latch·Reset과 우선순위는 행렬 또는 식별자로 연결된 승인 문서에서 관리할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_logic_diagram",
+      "statement": "논리도는 불리언 조건, 시퀀스·상태, 타이머, 인터록, 명령·피드백 및 예외경로를 구현 가능한 형태로 표현한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_test_specification",
+      "statement": "시험명세에는 시험목적, 대상 기준선, 사전조건, 입력·절차, 예상결과, 허용오차, 판정기준, 증거 및 결함처리를 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_fat",
+      "statement": "공장인수시험(FAT)은 공급자 또는 통제된 시험환경에서 승인된 하드웨어·소프트웨어 구성 및 문서 기준선을 대상으로 기능, 시퀀스, HMI, 경보·인터록, 통신 및 복구를 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_fat_limit",
+      "statement": "FAT에서는 시뮬레이션과 I/O 모사를 활용할 수 있으나 실제 현장 배선, 설치환경, 공정 부하 및 최종 인터페이스까지 완전히 입증할 수는 없다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_sat",
+      "statement": "현장인수시험(SAT)은 설치 후 실제 배선, 전원, 네트워크, 설비 인터페이스 및 설치조건에서 기능, 통신, 경보·인터록 및 운전 연계를 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_fat_sat_relation",
+      "statement": "FAT와 SAT는 수행 장소와 확인 가능한 설치·통합 조건이 다른 단계다. 프로젝트에서 두 시험을 요구한다면 FAT 합격만으로 현장 SAT를 완료한 것으로 간주하지 않는다. 실제 시험 범위와 필수 여부는 승인된 프로젝트 시험계획에 따른다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.151–154,160,265",
+      "scope": "안전 프로젝트의 공장시험과 설치 후 검증 구분, 변경 영향 검토 및 재검증. 계약별 범위 적용.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_loop_test",
+      "statement": "루프시험은 해당 루프의 현장 입력·출력 종단, 배선, I/O, 스케일링, 제어기 및 HMI 사이의 신호 방향, 범위 및 동작을 확인한다. 폐루프 제어에서는 센서부터 제어기와 최종제어요소까지, 정보·감시 루프에서는 해당 입력 종단까지 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_site_integration_test",
+      "statement": "현장통합시험은 DCS, PLC, SIS, 패키지 설비 및 상위시스템 사이의 데이터, 명령, 핸드셰이크, 시간동기, 장애복구 및 운전 시나리오를 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_commissioning",
+      "statement": "Commissioning은 안전조건과 승인된 절차 아래 Energization, 정적점검, Loop·기능시험, 단계별 기동, Tuning, 부하시험과 안정화 순으로 수행한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_performance_test",
+      "statement": "성능시험은 처리량, 품질, 제어편차, 응답시간, 가용성 및 경보 부하 등 계약 성능을 정의된 조건, 기간, 측정방법 및 허용기준으로 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_acceptance",
+      "statement": "인수는 승인된 범위와 요구사항, FAT·SAT·시운전·성능시험 결과, 문서, 교육, 예비품 및 잔여 미결항목의 조건을 종합하여 계약상 수락 여부를 결정하는 활동이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_punch_list",
+      "statement": "미결항목 목록(punch list)은 결함과 미완료 항목을 안전·운전 영향 및 인수조건에 따라 등급화하고 책임자, 목표일, 임시조치, 재시험 및 종결 증거를 관리한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_as_built_handover",
+      "statement": "As-built와 Handover는 최종 설치·설정·버전·배선·Logic·목록, 백업·복구절차, 시험증적, 매뉴얼, 교육과 유지보수 정보를 실제 상태와 일치시켜 인계한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_configuration_backup",
+      "statement": "프로젝트 전 과정에서 하드웨어, 소프트웨어, 펌웨어, 라이브러리, 설정 및 문서의 기준선과 백업을 식별하고 배포·복구 가능성을 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 프로젝트 수명주기, 기능명세, 문서 추적 및 설치·시험 관련 근거. 일반 제어 프로젝트별 문서 필드, SAT·루프시험, 비용·인수 절차 전체는 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "blob": "4ce77dfcc6d6fa04891a9d757fbedecf1b1537a8",
+      "anchor_id": "sw10_change_punch_closure",
+      "statement": "FAT 이후 변경 및 미결항목 수정은 영향분석, 승인, 문서·기준선 갱신, 필요한 회귀시험, 결과 승인 및 종결까지 폐루프로 관리한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Handbook pp.151–154,160,265",
+      "scope": "안전 프로젝트의 공장시험과 설치 후 검증 구분, 변경 영향 검토 및 재검증. 계약별 범위 적용.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_lifecycle_stage_gate",
+      "statement": "계측 프로젝트는 요구·타당성 검토, 기본설계, 상세설계, 조달, 제작·검사, 시공, 완성·시운전 지원, 인수 및 종결에 이르는 수명주기로 관리한다. 단계별 승인 입력·산출물과 다음 단계 진입기준을 정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_scope_boundary_interface",
+      "statement": "프로젝트 Scope는 포함·제외범위, battery limit와 discipline 간 interface, owner·EPC·vendor의 책임, 기존설비 tie-in과 최종 acceptance boundary를 명확히 하여 누락·중복과 scope creep을 방지해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_design_basis_requirements",
+      "statement": "Basic Design의 출발점은 공정조건, PFD·P&ID, Control Philosophy, 위험·안전 요구, 환경·방폭·재질·전원·통신·신뢰성 요구와 적용 규격을 Design Basis로 정리하고 변경기준을 통제하는 것이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_wbs_responsibility_raci",
+      "statement": "WBS는 프로젝트 Scope를 관리 가능한 work package로 분해하고 각 package에 산출물·책임·일정·비용을 연결하며, discipline·owner·vendor 간 승인·검토·실행 책임은 RACI 또는 동등한 책임체계로 명확히 해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_schedule_milestone_dependency_critical_path",
+      "statement": "프로젝트 일정은 설계, 조달, 공급업체 자료, 제작, 시공, 완성 및 인도의 선후관계를 반영하여 주요 일정과 임계경로를 관리한다. 장기납기 품목과 현장 작업 가능시간의 영향을 추적한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "임계경로, 진도·원가관리, MTO/BOQ 및 프로젝트 종결 상세 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_progress_measurement_forecast",
+      "statement": "진도는 문서 발행, 승인, 발주, 제작, 납품, 설치 및 검사완료 등 객관적 이정표와 가중치로 측정한다. 계획 대비 실적과 예측을 비교하여 지연원인, 잔여작업 및 완료예정일을 갱신한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "임계경로, 진도·원가관리, MTO/BOQ 및 프로젝트 종결 상세 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_cost_estimate_basis_quantity_rate_contingency",
+      "statement": "계측 프로젝트의 비용 추정은 범위와 산정근거를 명시하고 기기, 패널, 케이블, 접속함, 자재 수량, 단가, 설계·검사·시공·공급업체 서비스 비용 및 합리적인 예비비를 반영한다. 가정과 제외항목을 기록한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "임계경로, 진도·원가관리, MTO/BOQ 및 프로젝트 종결 상세 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_cost_baseline_commitment_actual_forecast",
+      "statement": "비용관리는 승인 예산 기준선에 따라 계약·발주 약정액, 실제 비용, 잔여 약정액 및 완료까지의 예상비용을 추적한다. 집행액뿐 아니라 최종 예상비용과 변경 영향을 비교한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "임계경로, 진도·원가관리, MTO/BOQ 및 프로젝트 종결 상세 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_risk_register_mitigation",
+      "statement": "프로젝트 위험등록부에는 기술, 인터페이스, 일정, 비용, 공급, 시공 및 안전 위험의 원인, 발생가능성, 영향, 책임자 및 완화대책을 기록한다. 정기 검토를 통해 잔류위험과 조치기한을 추적한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_change_control_scope_cost_schedule",
+      "statement": "설계, 범위, 공급업체 또는 현장조건의 변경은 요청, 영향분석, 승인, 기준선 갱신 및 실행·검증으로 관리한다. 영향분석은 기술, 안전, 비용, 일정, 문서, 조달 및 인수 영향을 포함한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_document_control_revision_transmittal",
+      "statement": "설계문서는 문서번호·제목·discipline·revision·status를 통제하고 review/approval, transmittal, superseded document 회수와 최신본 배포를 관리하여 현장과 vendor가 동일한 승인본을 사용하도록 해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_master_deliverable_register",
+      "statement": "Master Deliverable Register 또는 동등한 문서목록은 계측 discipline의 모든 산출물, 예정·실제 발행일, revision, review status, 책임자와 관련 procurement/construction dependency를 연결해 문서진도와 누락을 관리해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "instrument_index_master_tag_register",
+      "statement": "계기목록(Instrument Index)은 태그, 사용 목적, 계기 종류, P&ID 참조, 위치, 공정접속부, 데이터시트 및 I/O·루프·케이블 관련 문서를 연결하는 계장 기준 목록이다. 변경 시 연관 산출물의 정합성을 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "instrument_datasheet_process_mechanical_interface",
+      "statement": "계기 데이터시트는 공정조건, 측정범위, 정확도·응답, 재질·접속·방폭·환경·전원·통신 및 부속품 요구를 구매 가능한 기술사양으로 구체화하고 공급업체 자료와 최종 준공값을 반영한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "instrument_document_set_loop_hookup_cable_jb",
+      "statement": "계장 상세설계 문서에는 루프도, 설치 상세도, 케이블 목록, 접속함 목록 및 단말처리·배선 정보 등이 포함된다. 태그, I/O, 케이블 심선, 단자 및 설치 상세가 문서 간 일치해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "io_list_software_project_handoff",
+      "statement": "I/O List는 field instrument와 control system 사이의 signal type, range, unit, channel·cabinet allocation 등 interface를 정의하되, software의 URS·FRS·FDS·SDS와 logic/HMI 상세설계는 기존 control software project Topic으로 handoff해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "instrument_quantity_mto_boq",
+      "statement": "계측 MTO·BOQ는 Instrument Index와 layout·hook-up·cable routing 등 승인된 설계에서 기기, cable, gland, tray, JB, tubing·fitting, support 등 수량을 산출하고 revision 변경이 cost·procurement에 반영되도록 추적해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "임계경로, 진도·원가관리, MTO/BOQ 및 프로젝트 종결 상세 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "procurement_requisition_rfq_tbe_po",
+      "statement": "계장 조달은 자재·기술 구매요청, 견적요청, 공급업체 제안의 기술·상업 평가, 질의, 구매조건 확정 및 발주로 이어진다. 기술요구, 수량, 검사, 문서, 납기 및 보증 요구를 일관되게 전달한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "vendor_document_review_integration",
+      "statement": "Vendor Document Review는 certified drawing, datasheet, calculation, wiring, terminal, protocol, manual과 certificate 등을 검토하여 project requirement와 interface 적합성을 확인하고, 승인 결과를 관련 design document에 반영해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "vendor_inspection_acceptance_handoff",
+      "statement": "제작품의 vendor inspection과 shop acceptance는 계약된 검사·성능·문서 기준으로 수행하고 nonconformance와 punch를 종결한 뒤 release해야 하며, software 기능의 상세 FAT/SAT 절차는 기존 control software project Topic으로 handoff한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "construction_installation_readiness",
+      "statement": "현장 계장시공은 시공 승인도면, 자재, 작업공간, 전원, 배관, 지지대, 케이블 경로, 접속함 및 분야 간 인터페이스의 준비상태를 확인한다. 설치순서, 접근성 및 유지보수성을 고려하여 시공한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "construction_qa_qc_itp_hold_witness",
+      "statement": "계측 시공 QA/QC는 ITP 또는 동등한 검사계획으로 inspection point, hold/witness point, 책임·기록과 acceptance criterion을 정의하고 설치검사, continuity/insulation, tubing leak 등 적용 가능한 검사항목의 evidence를 남겨야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "mechanical_completion_punch_systemization",
+      "statement": "기계적 완성(Mechanical Completion)은 시스템·서브시스템별 설치완료, 검사·시험 및 문서상태를 확인하여 완료 증적을 작성한다. 미완료·결함은 미결사항 분류, 책임자, 기한 및 종결 증적으로 추적한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "precommissioning_loop_readiness_handoff",
+      "statement": "계측 Precommissioning은 전원·배선·tubing, instrument calibration status, loop continuity와 I/O interface readiness를 확인하여 commissioning 가능한 상태를 만들며, control software의 detailed loop test·SAT·site integration 절차는 기존 software project Topic으로 handoff한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_acceptance_criteria_evidence",
+      "statement": "프로젝트 인수는 범위 완료, 성능·품질 기준, 미결사항 상태 및 요구 문서, 인증서, 교육, 예비품, 준공도서 등 계약상 인수기준과 증적으로 판단한다. 단순 가동 성공으로 대체하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "asbuilt_handover_document_dossier",
+      "statement": "Handover Dossier는 최종 As-Built drawing, Instrument Index·datasheet·loop·cable/JB 문서, vendor manual·certificate, calibration/inspection record, punch closeout와 configuration reference를 포함해 운영조직이 실제 설치상태를 재현할 수 있도록 인계해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "operations_maintenance_handover_boundary",
+      "statement": "프로젝트 종료 시 초기 예비품, maintenance recommendation, warranty, vendor contact, training과 asset data를 운영조직에 인계하되, 인수 이후의 예방정비·검교정주기·CMMS·KPI 운영은 control_system_operations_maintenance_calibration_inspection_spares_kpi Topic으로 handoff한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.10,154,160,185,265–268,297",
+      "scope": "안전 수명주기, 범위·역할·조달·검사·설치·변경·문서 인계에 관련된 근거. 계장 EPC 상세 문서 목록, 책임 체계, 인수·조달·시공 단계별 일반 요구는 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "anchor_id": "project_closeout_lessons_learned",
+      "statement": "프로젝트 종결은 최종 비용, 일정, 범위, 변경, 클레임, 부적합·미결사항 및 잔여 의무를 정리한다. 교훈, 실제 수량, 공급업체 성과 및 추정 정확도를 다음 프로젝트 설계기준, 비용 추정 및 일정 위험관리에 반영한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "임계경로, 진도·원가관리, MTO/BOQ 및 프로젝트 종결 상세 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Conservative grouped screening; source is functional safety-specific, not general project management or OT normative evidence. Named external sources not reopened. No canonical approval."
+}

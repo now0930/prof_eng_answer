@@ -1,0 +1,201 @@
+{
+  "batch": 8,
+  "segment": 1,
+  "total": 14,
+  "source": {
+    "title": "Fisher FIELDVUE DVC6200 SIS Instruction Manual D103557X012 (Dec 2024); DVC6200 Product Bulletin D103415X012; Effective Use of FIELDVUE DVC6200 SIS Instrument Diagnostics D352726X012",
+    "edition": "official Emerson material; opened and inspected independently"
+  },
+  "reviewer_model": "gpt-6-luna",
+  "accessed_on": "2026-11-30",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 14
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "cycle_count_definition",
+      "statement": "사이클 계수에는 전체·부분 사이클, 방향 반전 및 계수 규칙의 정의가 필요하다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DVC6200 SIS Instruction Manual, glossary “Cycle Counter”, p.118 (PDF lines 5290–5292).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "DVC manual defines cycle count as direction changes after deadband, but not a universal whole/partial-cycle taxonomy.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "degradation_trend_lead_time",
+      "statement": "Predictive maintenance는 degradation trend와 actionable lead time을 제시하지만 exact failure date를 보장하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DVC6200 SIS Instruction Manual §6 (PDF line 3266).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Manual says predictive maintenance is available through ValveLink; it does not substantiate actionable lead time or forecast method.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "diagnostic_signal_data_chain",
+      "statement": "Command, actual travel, supply pressure, actuator pressure, output signal과 device status를 하나의 diagnostic data chain으로 연결한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DVC6200 SIS Instruction Manual §1.4 and Appendix A block diagram (PDF lines 116–121, 4520–4536).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Manual documents input, drive, pneumatic outputs and travel feedback; the broader proposed diagnostic chain is a synthesis, not a vendor-defined data chain.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "final_closed_loop_diagnostic_verification",
+      "statement": "최종 진단 검증에서는 기준자료, 추세, 경보, 물리적 검사, 수리 및 수리 후 상태를 연계하여 교차 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Effective Use of FIELDVUE DVC6200 SIS Instrument Diagnostics, steps 6–7 (PDF lines 30–32).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d352726x012.pdf"
+      ],
+      "reason": "Vendor guide instructs running PST/full-stroke signature, verifying success, saving results and verifying demand stroke time; not the complete generic cross-check sequence.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "offline_test_process_risk",
+      "statement": "오프라인 시그니처 시험은 공정 중단, 전체 행정에 따른 위험, 기계적 한계 및 안전 승인 여부를 검토하여 수행한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DVC6200 Product Bulletin, Performance Diagnostics paragraph, p.3.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103415x012.pdf"
+      ],
+      "reason": "Bulletin states full-stroke performance tests are performed while isolated from process; it does not establish the complete risk checklist or approval requirements.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "online_monitoring_offline_test_boundary",
+      "statement": "온라인 감시는 운전 중 추세를 관찰하고 오프라인 진단시험은 계획된 행정시험 또는 시그니처 시험을 수행한다. 두 활동의 목적과 공정 위험을 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DVC6200 SIS Instruction Manual §1.4 (PDF lines 118–121); Product Bulletin D103415X012, Performance Diagnostics paragraph, p.3.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103415x012.pdf"
+      ],
+      "reason": "Manual distinguishes continuous health monitoring and periodic tests; bulletin says cited full-stroke tests are performed isolated from process. Scope is device/mode-specific.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "smart_positioner_diagnostic_scope",
+      "statement": "스마트 포지셔너 진단은 기기 데이터, 밸브 시그니처, 운전 맥락, 고장 원인 분리 및 정비결과의 환류를 종합한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DVC6200 SIS Instruction Manual §1.4 (PDF lines 116–121).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Manual supports actuator modulation, periodic exercise of sticking-prone parts, continuous health monitoring and alerts; broader context, root-cause isolation and maintenance feedback are not established.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "trim_balance_seal_friction_handoff",
+      "statement": "Trim·balance-seal friction이 signature에 영향을 줄 수 있으나 구조와 물리 원인은 Topic 10 경계를 따른다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DVC6200 SIS Instruction Manual, PST parameters: valve signature includes high/low friction breakout pressure; says these represent higher/lower breakout force than configured (PDF lines 1908–1923). Does not identify trim or balance-seal friction as the cause.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Vendor primary source confirms friction-related breakout pressure is represented in a valve signature, supporting the general signature/friction relation. It does not attribute that friction to trim or balance seals; the specific component attribution and cross-topic ownership remain unresolved.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "vendor_variable_dictionary_verification",
+      "statement": "Available diagnostic variable, status code와 signature definition은 exact device manual과 vendor dictionary로 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DVC6200 SIS Instruction Manual §1.6 related documents (PDF lines 558–566) and glossary.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "The DVC manual gives device-specific diagnostic parameter names and definitions and points to ValveLink documentation, so the proposition is supported for this device. It does not establish the universal workflow for all vendors, fieldbuses, status codes and signature definitions in the full statement.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "device_status_event_configuration_history",
+      "statement": "기기 상태, 이벤트 로그, 경보 이력 및 설정 변경 이력을 함께 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§6.8 Technical Support Checklist, PDF pp.82–83 (lines 3896–3919).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "DVC6200 SIS manual’s troubleshooting checklist asks for input, drive signal, supply/output pressures, travel, operational status and alert event record; this supports checking device status/events but does not substantiate configuration-change history.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "feedback_sensor_drift_noise_dropout",
+      "statement": "행정 피드백센서의 드리프트, 잡음, 신호 소실 및 교정오차를 기계적 마찰과 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Alert definitions, PDF p.57, lines 2948–2950; PST-prohibited sensor conditions, lines 2158–2170.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Manual identifies Travel Sensor Failure, gives out-of-range criteria, and directs checking mounting, connection and sensor/PWB; it does not distinguish drift/noise/dropout/calibration error from mechanical friction.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "multi_evidence_failure_isolation",
+      "statement": "근본원인 분리는 행정, 압력, 공급조건, 공기 사용량, 시간정보, 기기 상태 및 공정 맥락에 대한 복수 근거를 활용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§6.8 Technical Support Checklist, PDF pp.82–83 (lines 3896–3919).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Vendor checklist combines input, drive, supply and actuator pressures, travel, operational status and alert events, showing multi-signal troubleshooting. It does not establish all listed evidence or a generic root-cause-isolation method.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "relay_pilot_fill_vent_health",
+      "statement": "릴레이, 파일럿단 및 충전·배기 경로의 이상은 압력응답, 응답의 비대칭성 및 행정시간 추세를 이용하여 진단한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Table 19 Instrument Troubleshooting, PDF p.82 (lines 3863–3876); technical checklist PDF p.83 (lines 3910–3919).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Manual troubleshooting lists defective relay for sluggish/oscillating performance and pressure/output checks; it does not establish pilot or fill/vent-path diagnosis via asymmetry and stroke-time trends.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/smart_positioner_diagnostics_valve_signature_predictive_maintenance/fact_anchor.json",
+      "anchor_id": "threshold_persistence_deadband",
+      "statement": "경고 및 경보에는 임계값뿐 아니라 지속시간, 리셋 로직 및 경보 불감대를 함께 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Glossary “Drive Signal Alert” and “Cycle Counter Deadband”, PDF pp.118–119 (lines 5318–5326, 5305–5306).",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Manual defines a Drive Signal Alert that requires a condition to persist for a configured time and clears when condition ceases; it also defines cycle counter deadband. It does not specify a general warning/alarm reset policy.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "39 pending smart_positioner_* rows only. Exact statements preserved. Emerson device-specific sources do not validate generic formulas, all vendors, or every listed diagnostic condition. UNVERIFIED remains unresolved; coverage is not technical completion. Unmatched claims are in companion pending-source file and remain unresolved."
+}

@@ -1,0 +1,383 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_valve_positioner_ip_converter_booster_accessories_calibration",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_15.json",
+  "applied_anchor_ids": [
+    "control_valve_positioner_accessory_scope",
+    "positioner_travel_feedback_controller",
+    "position_error_negative_feedback",
+    "electropneumatic_positioner_separate_ip_boundary",
+    "ip_converter_current_pressure_transduction",
+    "normalized_current_command",
+    "ip_linear_pressure_mapping",
+    "conventional_4_20ma_3_15psi_endpoints",
+    "ip_supply_air_dependency",
+    "positioner_direct_reverse_action",
+    "actuator_action_fail_action_separation",
+    "travel_feedback_linkage_cam_alignment",
+    "multipoint_upstroke_downstroke_verification",
+    "split_range_local_mapping",
+    "volume_booster_flow_capacity_function",
+    "filter_regulator_supply_conditioning",
+    "lockup_relay_supply_failure_holding",
+    "quick_exhaust_rapid_vent_function",
+    "solenoid_on_off_pneumatic_switching",
+    "tubing_output_capacity_pressure_drop",
+    "seat_endpoint_overtravel_mechanical_stop",
+    "command_pressure_travel_loop_test",
+    "air_quality_leakage_nozzle_restriction_failure",
+    "operating_pressure_case_calibration_validity",
+    "maintenance_bypass_manual_operation_boundary",
+    "vendor_action_cam_relay_setting_crosscheck"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "command_ip_positioner_actuator_feedback_chain",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "pneumatic_positioner_force_balance_mechanism",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "positioner_zero_span_travel_calibration",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "booster_pressure_follower_boundary",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "booster_bypass_hunting_topic3_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "volume_tank_energy_storage_response_tradeoff",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "bench_set_calibration_boundary",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "hysteresis_deadband_stiction_topic3_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "loss_signal_air_power_failure_response",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "as_found_as_left_traceability",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "smart_diagnostics_topic12_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "sis_esd_pst_topic15_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "package_workflow_topic16_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "final_signal_pressure_travel_fail_action_verification",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json": "7cb6d7680b3c6b7ee8a08c4cd2550f0397535c0e",
+    "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json": "51b7f7644cb1c29b223d7dacfc51eb774149065d",
+    "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/model_answer.json": "17800e229d9dd23bb0867d3c93dce9bb0fcef4ba",
+    "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/topic_importance.json": "594f5f183cd25271c6d9eff7a580431b567c75de"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "control_valve_positioner_accessory_scope",
+      "before": "제어밸브 positioner·I/P·booster package를 검토할 때는 선택된 기기의 signal interface, position/pressure feedback, direct·reverse 및 split-range mapping, calibration과 failure response를 서로 연결해 확인한다. 이 확인은 모델·배관·actuator 구성별 검증이며 모든 package가 같은 architecture나 fail action을 가진다는 뜻은 아니다.",
+      "after": "제어밸브의 포지셔너, I/P 변환기 및 부스터 조합은 신호 인터페이스, 위치·압력 피드백, 정·역동작, 분할범위 설정, 교정 및 고장 시 응답을 연계하여 확인한다. 모델, 배관 및 구동기 구성별 검증이며 모든 조합이 같은 구조와 고장 시 동작을 갖는 것은 아니다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "positioner_travel_feedback_controller",
+      "before": "Positioner는 command와 actual travel을 비교하여 local position error를 줄이는 feedback controller이다.",
+      "after": "포지셔너는 명령 위치와 실제 위치를 비교하여 위치오차를 줄이는 국부 피드백 제어기이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "position_error_negative_feedback",
+      "before": "Position error는 e=r-y이며 positioner output은 error magnitude를 줄이는 negative-feedback 방향이어야 한다.",
+      "after": "위치오차는 e=r−y로 나타내며 포지셔너 출력은 오차 크기를 줄이는 음의 피드백 방향으로 작용해야 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "electropneumatic_positioner_separate_ip_boundary",
+      "before": "Integrated electropneumatic positioner와 separate I/P+pneumatic positioner 구조를 구분한다.",
+      "after": "일체형 전공 포지셔너와 별도의 I/P 변환기 및 공압식 포지셔너를 조합한 구조를 구분한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "ip_converter_current_pressure_transduction",
+      "before": "I/P converter는 current-to-pressure transducer이며 valve travel feedback controller가 아니다.",
+      "after": "I/P 변환기는 전류를 압력으로 변환하는 장치이며 밸브 위치 피드백 제어기 자체는 아니다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "normalized_current_command",
+      "before": "Normalized current command는 x=(I-Imin)/(Imax-Imin)이며 Imax>Imin domain을 갖는다.",
+      "after": "정규화 전류 명령은 x=(I−Imin)/(Imax−Imin)으로 나타내며 Imax>Imin인 조건에서 적용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "ip_linear_pressure_mapping",
+      "before": "I/P linear mapping은 Pcmd=Pmin+x(Pmax-Pmin)이며 Pmax>Pmin domain을 갖는다.",
+      "after": "I/P의 선형 압력 매핑은 Pcmd=Pmin+x(Pmax−Pmin)이며 Pmax>Pmin인 조건에서 적용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "conventional_4_20ma_3_15psi_endpoints",
+      "before": "Conventional 4–20 mA·3–15 psi range에서 4·12·20 mA는 각각 3·9·15 psi에 대응한다.",
+      "after": "일반적인 4–20 mA 및 3–15 psi 범위에서 4·12·20 mA는 각각 3·9·15 psi에 대응한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "ip_supply_air_dependency",
+      "before": "I/P와 pneumatic positioner의 동작은 제품 규격에 맞는 supply-air 품질·압력과 actuator/output load에 의존한다. 허용조건과 영향 크기는 제품·package별 사양을 확인하며, air-quality 요구를 성능오차와 혼동하지 않는다.",
+      "after": "I/P 변환기와 공압식 포지셔너의 동작은 제품 규격에 맞는 공급공기의 품질·압력 및 구동기·출력 부하에 의존한다. 허용조건과 영향 크기는 제품 및 조합별 사양을 확인하며 공기품질 요구와 실제 성능오차를 구분한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "positioner_direct_reverse_action",
+      "before": "Fisher 3582에서는 Direct·reverse action을 입력 증가에 대한 actuator casing pneumatic pressure 방향으로 구분한다. Direct-acting은 압력을 증가시키고 reverse-acting은 감소시킨다. Valve open/close 또는 fail action은 actuator·valve 구성과 따로 확인한다.",
+      "after": "Fisher 3582는 입력 증가에 따른 구동기 케이싱 공압의 변화 방향으로 정동작과 역동작을 구분한다. 정동작은 압력이 증가하고 역동작은 감소한다. 밸브 개폐방향과 고장 시 동작은 구동기 및 밸브 구성에서 별도로 확인한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "actuator_action_fail_action_separation",
+      "before": "Positioner action, actuator air action, spring action과 valve fail action을 독립적으로 구분한다.",
+      "after": "포지셔너의 동작방향, 구동기의 공기압 동작방향, 스프링 동작방향 및 밸브의 고장 시 동작을 각각 구분한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "travel_feedback_linkage_cam_alignment",
+      "before": "Fisher 3582에서는 stem travel feedback cam·shaft arm·linkage의 올바른 설치와 정렬이 positioner 동작과 calibration에 필요하다. 부적절한 cam 설치나 느슨한 linkage는 시작 travel을 맞추지 못하는 원인으로 매뉴얼에 제시되며, 정량 선형성 오차는 제품별 자료 없이 일반화하지 않는다.",
+      "after": "Fisher 3582에서는 스템 위치 피드백 캠, 축 암 및 링크의 올바른 설치와 정렬이 동작과 교정에 필요하다. 매뉴얼은 부적절한 캠 설치나 느슨한 링크를 초기 행정 불일치의 원인으로 제시하며 정량적 선형성 오차는 제품별 자료 없이 일반화하지 않는다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "multipoint_upstroke_downstroke_verification",
+      "before": "IEC 62382:2024 Annex A.4의 control-stroke 예에서는 full-open·full-close와 중간 25·50·75% travel을 확인하고, 중간점은 증가·감소 방향 모두에서 검사해 hysteresis를 확인한다. 실제 loop의 시험점과 acceptance criteria는 project별 loop test plan에 정한다.",
+      "after": "IEC 62382:2024 Annex A.4의 제어밸브 행정시험 예는 완전 개방·폐쇄 및 중간 25·50·75% 위치를 확인하며 중간점은 증가·감소 방향에서 검사하여 히스테리시스를 확인한다. 실제 시험점과 합격 기준은 프로젝트별 루프시험 계획에 따른다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "split_range_local_mapping",
+      "before": "Split-range 각 segment는 own local current range로 normalization하고 gap·overlap·action을 확인한다.",
+      "after": "분할범위의 각 구간은 해당 구간의 전류범위로 정규화하고 구간 사이의 간격, 중첩 및 동작방향을 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "volume_booster_flow_capacity_function",
+      "before": "Volume booster는 actuator의 fill·vent pneumatic flow capacity를 높여 stroke speed를 개선할 수 있다.",
+      "after": "볼륨 부스터는 구동기에 대한 공기 공급 및 배기 유량 용량을 높여 행정속도를 개선할 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "filter_regulator_supply_conditioning",
+      "before": "Filter regulator는 구성된 filter element로 입자와 액상 응축수를 분리·배출하고 downstream pressure를 조절한다. 수증기 제거 성능이나 미세도는 장치 구성·등급에 따르며 일반화하지 않는다.",
+      "after": "필터 레귤레이터는 필터 요소로 입자와 액상 응축수를 분리·배출하고 하류압력을 조절한다. 수증기 제거 성능 및 여과 정밀도는 기기 구성과 등급에 따라 달라진다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "lockup_relay_supply_failure_holding",
+      "before": "Lock-up relay는 설정 조건에서 actuator chamber pressure를 hold할 수 있으며 결과는 package configuration에 의존한다.",
+      "after": "록업 릴레이는 설정 조건에서 구동기 압력실의 압력을 유지할 수 있다. 실제 동작 결과는 기기 조합에 따라 달라진다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "quick_exhaust_rapid_vent_function",
+      "before": "Quick-exhaust valve는 actuator chamber air를 local exhaust port로 빠르게 vent한다.",
+      "after": "급속배기밸브는 구동기 압력실의 공기를 가까운 배기구로 빠르게 배출한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "solenoid_on_off_pneumatic_switching",
+      "before": "Solenoid valve는 electrical command에 따라 pneumatic path를 on/off 또는 switch한다.",
+      "after": "솔레노이드밸브는 전기 명령에 따라 공압 유로를 개폐하거나 전환한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "tubing_output_capacity_pressure_drop",
+      "before": "공압 제어밸브의 actuator 충전·배기 응답은 actuator 요구 기체량과 positioner·booster·배관·fitting의 유량용량에 좌우된다. 유한한 유량에서 제한적이거나 과소 선정된 경로는 압력강하와 응답지연을 만들 수 있으므로, Fisher VBL 매뉴얼처럼 해당 기기 용량 요구에 맞게 배관과 actuator 연결부를 선정해야 한다. 실제 소요시간·압력강하는 모델과 설치조건으로 산정하며 보편 tube size를 가정하지 않는다.",
+      "after": "공압 제어밸브 구동기의 충전·배기 응답은 필요한 기체량과 포지셔너, 부스터, 배관 및 배관부속의 유량 용량에 좌우된다. 유량이 흐를 때 제한되거나 과소 선정된 경로는 압력강하와 응답지연을 유발할 수 있다. Fisher VBL 매뉴얼의 사례처럼 기기 용량 요구에 맞게 배관과 구동기 연결부를 선정하며 실제 시간과 압력강하는 모델 및 설치조건으로 산정한다. 모든 기기에 동일한 배관 크기를 가정하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "seat_endpoint_overtravel_mechanical_stop",
+      "before": "Positioner endpoint 설정은 장치별 지침에 따른다. Masoneilan SVI II ESD는 full stroke가 nominal valve travel보다 큰 경우 표시 100%를 nominal travel에 맞추는 STOP OP 보정을 제공한다. Fisher DVC2000은 Travel Cutoff Low가 seat load 확보에 쓰일 수 있다고 설명하고 해당 모델의 0.5% 설정을 권고한다. 이 기능·수치를 다른 모델에 일반화하지 않는다.",
+      "after": "포지셔너의 끝점은 장치별 지침에 따라 설정한다. Masoneilan SVI II ESD는 전체 행정이 공칭 밸브 행정보다 큰 경우 표시 100%를 공칭 행정에 맞추는 STOP OP 보정을 제공한다. Fisher DVC2000은 Travel Cutoff Low가 시트 하중 확보에 사용될 수 있다고 설명하고 해당 모델에서 0.5% 설정을 권고한다. 기능과 수치를 다른 모델에 일반화하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "command_pressure_travel_loop_test",
+      "before": "IEC 62382:2024의 loop functional check는 한 시험에서 loop의 모든 구성요소를 exercise하여 개별·통합 동작을 확인한다. Electropneumatic valve loop에서는 적용 구성에 따라 DCS command, loop current, I/P·positioner pressure, actuator pressure, travel 및 feedback point를 loop plan대로 교차 확인한다.",
+      "after": "IEC 62382:2024의 루프 기능시험은 루프의 모든 구성요소를 한 시험에서 작동시켜 개별 및 통합 동작을 확인한다. 전공 제어밸브 루프에서는 실제 구성과 시험 계획에 따라 DCS 명령, 루프 전류, I/P·포지셔너 압력, 구동기 압력, 행정 및 피드백점을 교차 확인한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "air_quality_leakage_nozzle_restriction_failure",
+      "before": "Air leakage, moisture, oil, particulate와 nozzle restriction은 positioner·I/P failure 원인이 될 수 있다.",
+      "after": "공기 누설, 수분, 오일, 입자 및 노즐 막힘은 포지셔너와 I/P 변환기의 고장 원인이 될 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "operating_pressure_case_calibration_validity",
+      "before": "Fisher 3570 positioner는 주문된 travel·input signal range·action으로 출고되며, 제조사는 operating condition 변경, 분해·재조립 또는 valve travel과 요구 input range 불일치 시 조정이 필요하다고 설명한다. 조정 전 nameplate의 input range와 valve travel을 현재 조건과 대조한다. 이는 모든 startup·shutdown 또는 ΔP 변화가 calibration을 무효화한다는 뜻은 아니다.",
+      "after": "Fisher 3570 포지셔너는 주문된 행정, 입력신호 범위 및 동작방향에 맞게 출고된다. 제조사는 운전조건 변경, 분해·재조립 또는 밸브 행정과 요구 입력범위의 불일치 시 조정이 필요하다고 설명한다. 조정 전 명판의 입력범위와 밸브 행정을 현재 조건과 대조한다. 모든 기동·정지 또는 차압 변화가 교정을 무효화한다는 뜻은 아니다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "maintenance_bypass_manual_operation_boundary",
+      "before": "Fisher 3570의 action 변경 절차는 valve assembly를 service에서 분리하기 전 임시 process control을 두고, control valve를 bypass하며 positioner input signal과 supply pressure를 차단하도록 한다. 변경 후에는 adjustment procedure에 따라 동작을 확인하고 action label을 갱신한다. 이는 3570 모델 절차이며 보편적인 manual-handwheel 복귀 순서는 아니다.",
+      "after": "Fisher 3570의 동작방향 변경 절차는 밸브 조립체를 운전에서 분리하기 전에 임시 공정제어를 확보하고 제어밸브를 바이패스하며 포지셔너 입력신호와 공급압력을 차단하도록 한다. 변경 후 조정 절차에 따라 동작을 확인하고 동작방향 표지를 갱신한다. 이는 3570 모델의 절차이며 일반적인 수동 핸드휠 복귀 순서가 아니다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "vendor_action_cam_relay_setting_crosscheck",
+      "before": "Fisher 3570의 제조사 설정은 주문된 travel·input range·action을 따른다. 이 모델에서 bias spring은 zero/시작점, range spring은 input range에 대한 전체 travel/span, relay-nozzle 조정은 steady-state output pressure를 정한다. 조정 전 명판의 input range와 valve travel을 현재 조건과 대조한다. 이는 보편적 cam·I/P·booster 설정을 뜻하지 않는다.",
+      "after": "Fisher 3570의 제조사 설정은 주문된 행정, 입력범위 및 동작방향에 따른다. 해당 모델의 바이어스 스프링은 영점과 시작 위치, 레인지 스프링은 입력범위에 대한 전체 행정과 스팬, 릴레이·노즐 조정은 정상상태 출력압력을 정한다. 조정 전 명판 입력범위와 밸브 행정을 현재 조건에 대조하며 모든 캠·I/P·부스터의 공통 설정으로 일반화하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "positioner_travel_feedback_controller",
+      "before": "Positioner는 command와 actual travel을 비교하여 local position error를 줄이는 feedback controller이다.",
+      "after": "포지셔너는 명령 위치와 실제 위치를 비교하여 위치오차를 줄이는 국부 피드백 제어기이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "position_error_negative_feedback",
+      "before": "Position error는 e=r-y이며 positioner output은 error magnitude를 줄이는 negative-feedback 방향이어야 한다.",
+      "after": "위치오차는 e=r−y로 나타내며 포지셔너 출력은 오차 크기를 줄이는 음의 피드백 방향으로 작용해야 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "electropneumatic_positioner_separate_ip_boundary",
+      "before": "Integrated electropneumatic positioner와 separate I/P+pneumatic positioner 구조를 구분한다.",
+      "after": "일체형 전공 포지셔너와 별도의 I/P 변환기 및 공압식 포지셔너를 조합한 구조를 구분한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "ip_converter_current_pressure_transduction",
+      "before": "I/P converter는 current-to-pressure transducer이며 valve travel feedback controller가 아니다.",
+      "after": "I/P 변환기는 전류를 압력으로 변환하는 장치이며 밸브 위치 피드백 제어기 자체는 아니다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "normalized_current_command",
+      "before": "Normalized current command는 x=(I-Imin)/(Imax-Imin)이며 Imax>Imin domain을 갖는다.",
+      "after": "정규화 전류 명령은 x=(I−Imin)/(Imax−Imin)으로 나타내며 Imax>Imin인 조건에서 적용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "ip_linear_pressure_mapping",
+      "before": "I/P linear mapping은 Pcmd=Pmin+x(Pmax-Pmin)이며 Pmax>Pmin domain을 갖는다.",
+      "after": "I/P의 선형 압력 매핑은 Pcmd=Pmin+x(Pmax−Pmin)이며 Pmax>Pmin인 조건에서 적용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "conventional_4_20ma_3_15psi_endpoints",
+      "before": "Conventional 4–20 mA·3–15 psi range에서 4·12·20 mA는 각각 3·9·15 psi에 대응한다.",
+      "after": "일반적인 4–20 mA 및 3–15 psi 범위에서 4·12·20 mA는 각각 3·9·15 psi에 대응한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "actuator_action_fail_action_separation",
+      "before": "Positioner action, actuator air action, spring action과 valve fail action을 독립적으로 구분한다.",
+      "after": "포지셔너의 동작방향, 구동기의 공기압 동작방향, 스프링 동작방향 및 밸브의 고장 시 동작을 각각 구분한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "split_range_local_mapping",
+      "before": "Split-range 각 segment는 own local current range로 normalization하고 gap·overlap·action을 확인한다.",
+      "after": "분할범위의 각 구간은 해당 구간의 전류범위로 정규화하고 구간 사이의 간격, 중첩 및 동작방향을 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "volume_booster_flow_capacity_function",
+      "before": "Volume booster는 actuator의 fill·vent pneumatic flow capacity를 높여 stroke speed를 개선할 수 있다.",
+      "after": "볼륨 부스터는 구동기에 대한 공기 공급 및 배기 유량 용량을 높여 행정속도를 개선할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "lockup_relay_supply_failure_holding",
+      "before": "Lock-up relay는 설정 조건에서 actuator chamber pressure를 hold할 수 있으며 결과는 package configuration에 의존한다.",
+      "after": "록업 릴레이는 설정 조건에서 구동기 압력실의 압력을 유지할 수 있다. 실제 동작 결과는 기기 조합에 따라 달라진다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "quick_exhaust_rapid_vent_function",
+      "before": "Quick-exhaust valve는 actuator chamber air를 local exhaust port로 빠르게 vent한다.",
+      "after": "급속배기밸브는 구동기 압력실의 공기를 가까운 배기구로 빠르게 배출한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "solenoid_on_off_pneumatic_switching",
+      "before": "Solenoid valve는 electrical command에 따라 pneumatic path를 on/off 또는 switch한다.",
+      "after": "솔레노이드밸브는 전기 명령에 따라 공압 유로를 개폐하거나 전환한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/logic_check.json",
+      "anchor_id": "air_quality_leakage_nozzle_restriction_failure",
+      "before": "Air leakage, moisture, oil, particulate와 nozzle restriction은 positioner·I/P failure 원인이 될 수 있다.",
+      "after": "공기 누설, 수분, 오일, 입자 및 노즐 막힘은 포지셔너와 I/P 변환기의 고장 원인이 될 수 있다.",
+      "occurrences": 1
+    }
+  ]
+}

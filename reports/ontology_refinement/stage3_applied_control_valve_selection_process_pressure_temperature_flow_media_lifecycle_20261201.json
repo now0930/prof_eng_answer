@@ -1,0 +1,73 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "control_valve_selection_process_pressure_temperature_flow_media_lifecycle",
+  "anchor_count": 1,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "preserved_other_consumer_paths": [
+    "$.anchors[8].core_terms[9]",
+    "$.anchors[8].keywords[9]",
+    "$.llm_profile.candidate_extraction.key_terms[142]"
+  ],
+  "rows": [
+    {
+      "topic_id": "control_valve_selection_process_pressure_temperature_flow_media_lifecycle",
+      "anchor_id": "startup_shutdown_upset_cleaning_cases",
+      "before_statement": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+      "before_sha256": "56d248e90798d90340562478daa1e6208a16ecf8770abe15480e22a4ecdcb0fa",
+      "after_statement": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
+      "after_sha256": "a70ef4fa6f19fb75a5687e46103adaca02bfc49354b6a4a3c7d6cfd5cceebee7",
+      "sources": [
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+          "locator": "Chapter 18, Feedwater Startup and Regulating Valves, printed pp.18-3–18-4/PDF pp.209–210. Startup and regulator duties may be combined only with corresponding startup and steady-state sizing.",
+          "accessed_on": "2026-12-01"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "review_report_sha256": "f8c468082cdc6c66489709ffb1916c6896578e6ad8dca7194bab52a64382aea2",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[8]",
+          "before": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+          "after": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[8].statement",
+          "before": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+          "after": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[8].accepted_explanations[0]",
+          "before": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+          "after": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[8].claim",
+          "before": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+          "after": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[8]",
+          "before": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+          "after": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
+          "source_path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json"
+        }
+      ]
+    }
+  ]
+}

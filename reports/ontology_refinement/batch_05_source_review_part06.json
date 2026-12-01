@@ -1,0 +1,721 @@
+{
+  "batch": 5,
+  "segment": 6,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 361,
+  "total": 70,
+  "source": [
+    "Kuphaldt Lessons In Industrial Instrumentation v2.32 retrieved passages",
+    "Fraden Handbook of Modern Sensors 4th ed. retrieved text"
+  ],
+  "counts": {
+    "PARTIALLY_SUPPORTED": 29,
+    "SUPPORTED_WITH_SCOPE": 23,
+    "UNVERIFIED": 18
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_level_system_structure",
+      "statement": "레이더식 레벨계는 송신·주파수생성부, 안테나, 수신·혼합부, 거리신호처리부, 레벨환산부 및 출력부로 구성되며 펄스식과 FMCW식 모두 표면 반사에코를 이용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_electromagnetic_wave_reflection",
+      "statement": "안테나는 마이크로파 전자기파를 방사하고 액면 또는 분체표면에서 반사된 에코를 수신하며 레이더식 레벨계는 음파가 아니라 전자기파를 사용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1471,1484–1486",
+      "scope": "전자기파 왕복시간, 유전율, gas phase 및 GWR 계면 전파 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_pulse_time_of_flight",
+      "statement": "펄스식 레이더는 송신펄스와 반사펄스 사이의 왕복 비행시간 τ를 측정하며 수신지연은 안테나와 표면 사이 왕복경로에 해당한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1471,1484–1486",
+      "scope": "전자기파 왕복시간, 유전율, gas phase 및 GWR 계면 전파 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_pulse_distance_equation",
+      "statement": "펄스식 자유공간 레이더에서 기준점부터 표면까지의 편도거리는 D=v_g·τ/2로 계산한다. v_g는 실제 전파경로인 기체공간의 전파속도이며 일반 공기에서는 c_0에 가깝다. 고압가스나 고밀도 증기에서는 전파속도 보정 가능성을 검토한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1471,1484–1486",
+      "scope": "전자기파 왕복시간, 유전율, gas phase 및 GWR 계면 전파 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_fmcw_linear_frequency_sweep",
+      "statement": "FMCW 레이더는 시간에 따라 주파수가 선형적으로 변하는 처프를 연속 송신하며 스윕 기울기는 S=Δf/T_s로 정의할 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "FMCW 및 명시 제조사/API 원문, 상세 안테나 조건 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_fmcw_beat_frequency_distance",
+      "statement": "정지표면과 이상적인 선형 처프에서 스윕 기울기 S=B/T_s, 비트주파수 f_b=Sτ이며 거리는 D=v_g·f_b/(2S)=v_g·f_b·T_s/(2B)이다. 실제 계기는 스윕 비선형, 신호처리와 기체공간 전파속도 영향을 함께 고려한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "FMCW 및 명시 제조사/API 원문, 상세 안테나 조건 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_bandwidth_range_resolution",
+      "statement": "FMCW의 이상적 거리 분해능은 ΔR≈v_g/(2B)이다. 이는 두 인접 반사면을 분리하는 능력이며 단일 표면의 측정 정확도, 반복성 또는 FFT bin 간격과 동일하지 않다. 정확도는 S/N비, 주파수·위상 추정, 보간, 스윕 선형성, 교정과 설치조건의 영향을 함께 받는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "FMCW 및 명시 제조사/API 원문, 상세 안테나 조건 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_level_reference_calculation",
+      "statement": "레이더가 측정한 기준점에서 표면까지의 거리 D와 빈 탱크 기준거리 E를 이용하여 레벨은 L=E-D로 계산하며 기준면과 탱크 기준점이 일치해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_dielectric_constant_reflection",
+      "statement": "상대유전율은 경계면 반사계수와 에코강도에 영향을 주며 공기에서 비자성 유전체로 수직입사할 때 전기장 진폭 반사계수는 Γ=(1-√ε_r)/(1+√ε_r)이며, 그 크기는 |Γ|=(√ε_r-1)/(√ε_r+1)이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_low_dielectric_echo_margin",
+      "statement": "저유전율 유체나 분체는 반사에코가 약할 수 있으므로 거리, 표면상태, 안테나 이득, 잡음 및 에코마진을 함께 검토해야 한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1471,1484–1486",
+      "scope": "전자기파 왕복시간, 유전율, gas phase 및 GWR 계면 전파 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_antenna_beam_footprint",
+      "statement": "안테나 빔각과 측정거리가 조사면적을 결정하며 빔 경로에 벽, 노즐 또는 내부구조물이 들어오면 허위에코 가능성이 증가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_frequency_antenna_tradeoff",
+      "statement": "같은 안테나 개구에서 높은 반송주파수는 좁은 빔과 소형 안테나 구현에 유리할 수 있다. 다만 FMCW 거리 분해능은 반송주파수 자체가 아니라 유효 변조 대역폭과 신호처리에 의해 결정되며 최대거리, 응축, 부착물, 공정창 및 비용을 함께 고려해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "FMCW 및 명시 제조사/API 원문, 상세 안테나 조건 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_blocking_distance_near_field",
+      "statement": "송신 누설, 수신기 포화, 내부반사 및 근거리 신호처리 한계로 블로킹 거리 또는 최소 측정거리가 발생할 수 있으며 최대레벨이 이 구간에 들어가지 않도록 해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "FMCW 및 명시 제조사/API 원문, 상세 안테나 조건 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_false_echo_multiple_reflection",
+      "statement": "노즐, 탱크 벽, 교반기, 보강재 및 가열코일은 허위에코를 만들 수 있고 탱크 구조와 표면 사이의 다중반사는 잘못된 거리피크를 만들 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_surface_foam_turbulence_slope",
+      "statement": "거품, 난류, 파동 및 경사진 분체표면은 에코의 방향·진폭·분포를 변화시키며 필터와 평균화는 응답속도와 안정성의 절충을 가진다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_vapor_pressure_temperature_effect",
+      "statement": "일반적인 증기와 온도변화의 영향은 초음파식보다 작을 수 있으나 고압가스, 고밀도 증기, 응축 및 특수 가스층의 영향까지 항상 0이라고 단정할 수 없다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1471,1484–1486",
+      "scope": "전자기파 왕복시간, 유전율, gas phase 및 GWR 계면 전파 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_mounting_nozzle_obstruction_error",
+      "statement": "긴 노즐, 작은 노즐직경, 안테나 매몰, 빔 경로 장애물 및 측정면을 향하지 않은 부적절한 정렬은 측정오차를 유발한다. 액체에서는 일반적으로 안테나 축을 액면에 수직으로 정렬하고, 분체에서는 경사진 표면을 향하도록 제조사 지침과 정렬장치에 따라 의도적으로 기울일 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_antenna_buildup_condensation",
+      "statement": "안테나의 부착물, 코팅, 응축 및 결로는 송수신 손실과 허위에코를 증가시킬 수 있으므로 퍼지, 가열, 적절한 재질과 예방정비를 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "FMCW 및 명시 제조사/API 원문, 상세 안테나 조건 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_echo_mapping_calibration_diagnostics",
+      "statement": "시운전 시 기준거리, 실제 레벨, 에코곡선, 에코마진과 허위에코 맵을 확인하고 거리창, 임계값, 추적설정 및 진단정보를 공정조건에 맞게 조정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_pulse_fmcw_application_selection",
+      "statement": "펄스식은 왕복시간을, FMCW식은 스윕 기울기와 비트주파수를 이용하며 방식 선정은 거리, 분해능, 유전율, 공정조건, 설치공간, 기존설비 연계 및 비용을 기준으로 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_point_target_equation_scope",
+      "statement": "단일 점표적 monostatic radar equation의 R⁻⁴ 관계는 링크 예산의 참고식이다. 탱크 액면과 분체표면은 안테나 빔 footprint를 가진 확장 반사면이므로 R⁻⁴를 레벨계의 보편 지배식으로 적용하지 않고 안테나 패턴, 표면 거칠기·기울기, 유전율과 수신처리를 함께 평가한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "FMCW 및 명시 제조사/API 원문, 상세 안테나 조건 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_echo_polarity_sign_convention",
+      "statement": "공기를 ε_r≈1로 보고 균질·비자성·무손실 매질에 수직입사할 때, 입사 방향에 대한 전기장 반사계수는 Γ=(1−√ε_r)/(1+√ε_r)이다. 실수 ε_r>1이면 Γ<0이어서 전기장 위상이 반전된다. 손실 매질의 계수와 계기가 표시하는 에코 부호는 각각 매질과 수신·표시 규약에 따라 판단한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_adaptive_threshold_echo_tracking",
+      "statement": "에코 임계값은 거리별 잡음과 감쇠를 고려해 후보 에코를 선별하는 진폭 기준이다. 고정 또는 적응형 임계곡선, 허위 에코 억제, 거리창 또는 추적의 사용 여부와 조합은 계기와 설정에 따라 달라진다. 최대 피크의 크기만으로 실제 표면을 확정할 수 없다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "radar_upper_null_zone_overfill_coordination",
+      "statement": "Rosemount 5408에서 Upper Null Zone은 송신기 가까이의 에코를 무시하도록 설정되는 영역이며, 그 안에서는 level 측정이 수행되지 않는다. 따라서 이 모델의 Upper Range Value와 요구 측정범위는 manual에 따라 UNZ와 대조해 설정해야 한다. Petroleum storage tank overfill protection은 적용범위와 API Std 2350 category를 따른다. API 2350 범위의 Category 3은 ATG와 독립 LAHH sensor를 함께 사용하지만, 이를 모든 탱크·서비스의 보편 요구사항으로 확대하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "FMCW 및 명시 제조사/API 원문, 상세 안테나 조건 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "gwr_tdr_guided_wave_principle",
+      "statement": "일반적인 산업용 GWR은 TDR 원리에 따라 저전력 나노초 마이크로파 펄스를 rod, cable 또는 coaxial probe를 따라 전송하고 임피던스가 변하는 제품표면의 반사 왕복시간으로 거리를 계산한다. 이를 자유공간 FMCW와 동일한 구조로 일반화하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1471,1484–1486",
+      "scope": "전자기파 왕복시간, 유전율, gas phase 및 GWR 계면 전파 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "gwr_effective_permittivity_propagation_path",
+      "statement": "GWR의 상부 액면 거리에는 기체·증기 구간의 왕복 전파를 적용한다. 계면 거리에는 상부 액체층 구간의 전파 지연도 반영한다. c₀/√ε_r는 균질·비자성·저손실 매질 근사이며, 실제 거리 환산에는 해당 프로브와 매질의 유효 전파속도를 적용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1471,1484–1486",
+      "scope": "전자기파 왕복시간, 유전율, gas phase 및 GWR 계면 전파 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "gwr_quasi_tem_return_path",
+      "statement": "Magnetrol Eclipse 706 manual은 single-rod GWR의 주변 전자기장이 설치·적용조건에 민감하며, 노즐의 임피던스 불연속과 가까운 금속 장애물이 추가 반사·허위에코 또는 오측정을 일으킬 수 있다고 설명한다. 같은 제품 구성에서 접지된 coaxial outer tube는 근접물체·노즐 영향이 줄어든다고 구분한다. 이 설명은 해당 제품의 probe 구성에 한정하며 모든 GWR probe의 전파모드를 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "FMCW 및 명시 제조사/API 원문, 상세 안테나 조건 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error/fact_anchor.json",
+      "blob": "741d0c23e06368d26fb70c1e7f5674f026d1649f",
+      "anchor_id": "gwr_interface_and_process_limitations",
+      "statement": "GWR은 자유공간 레이더보다 좁은 공간, 내부구조물, 난류와 일부 거품 조건에 유리할 수 있지만 공정 영향에 면역인 것은 아니다. 저유전율, 두꺼운 거품·에멀전, 프로브 부착물, 인장하중, 휨·접촉, 고압증기와 상·하부 매질의 유전율 차이를 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1484–1486",
+      "scope": "에코 진단 및 반사·설치 영향 일부; 전기장 부호식, FMCW 세부, 설치별 조건 직접 근거 추가 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_sensor_system_structure",
+      "statement": "초음파 거리·레벨 측정시스템은 송신구동부, 압전 송수신소자, 수신증폭부, 비행시간 계측부, 보상 및 출력처리부로 구성된다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "송수신과 에코·표면·매질 영향 일부; 압전 구조, 빔·설치 및 모델별 상세 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_piezoelectric_transduction",
+      "statement": "압전소자는 전기 펄스를 초음파 진동으로 변환하고 수신된 초음파 진동을 전기신호로 변환한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "송수신과 에코·표면·매질 영향 일부; 압전 구조, 빔·설치 및 모델별 상세 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_pulse_echo_time_of_flight",
+      "statement": "펄스 에코 방식은 초음파 송신시점부터 대상물에서 반사된 에코의 수신시점까지의 비행시간을 측정한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "반사 왕복시간과 음속 보상, top-mounted 거리 환산 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_round_trip_distance_equation",
+      "statement": "반사형 펄스 에코 방식에서는 초음파가 센서와 대상물 사이를 왕복하므로 거리는 \\(d=ct/2\\)로 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "반사 왕복시간과 음속 보상, top-mounted 거리 환산 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_sound_speed_medium_dependence",
+      "statement": "초음파 전파속도는 매질의 물성과 상태에 따라 달라지며 기체에서는 온도와 기체 조성의 영향이 중요하다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "반사 왕복시간과 음속 보상, top-mounted 거리 환산 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_air_temperature_compensation",
+      "statement": "공기 중 음속의 온도 의존성을 보상하지 않으면 비행시간을 거리로 환산할 때 측정오차가 발생한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "반사 왕복시간과 음속 보상, top-mounted 거리 환산 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_dead_zone_ringdown",
+      "statement": "송신 직후의 압전소자 링다운과 수신회로 회복시간 때문에 근거리 에코를 구분하지 못하는 사각지대가 생긴다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "링다운, 주파수 감쇠, 크로스토크, 반복주기 및 Rosemount 3100 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_beam_angle_footprint",
+      "statement": "초음파 빔은 유한한 빔각을 가지며 거리가 증가할수록 검출영역이 넓어져 주변 구조물이 에코에 포함될 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "송수신과 에코·표면·매질 영향 일부; 압전 구조, 빔·설치 및 모델별 상세 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_target_reflectivity_orientation",
+      "statement": "대상물의 크기, 경사, 표면 거칠기와 음향반사 특성은 에코 세기와 검출 안정성에 영향을 준다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "송수신과 에코·표면·매질 영향 일부; 압전 구조, 빔·설치 및 모델별 상세 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_frequency_range_resolution_tradeoff",
+      "statement": "높은 초음파 주파수는 일반적으로 분해능과 지향성에 유리하지만 공기 중 감쇠가 증가하여 최대 측정거리에는 불리할 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "링다운, 주파수 감쇠, 크로스토크, 반복주기 및 Rosemount 3100 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_attenuation_max_range",
+      "statement": "최대 측정거리는 송신출력, 주파수, 공기 중 흡수, 빔 확산, 대상물 반사특성과 수신감도의 영향을 받는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "송수신과 에코·표면·매질 영향 일부; 압전 구조, 빔·설치 및 모델별 상세 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_echo_amplitude_validity",
+      "statement": "에코 진폭은 유효 에코 판별에 활용할 수 있지만 거리의 기본 측정량은 에코 진폭이 아니라 비행시간이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "반사 왕복시간과 음속 보상, top-mounted 거리 환산 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_level_measurement_reference",
+      "statement": "탱크 레벨은 센서 기준점부터 액면까지의 측정거리를 탱크 기준높이 또는 빈 탱크 거리에서 빼서 계산한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "반사 왕복시간과 음속 보상, top-mounted 거리 환산 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_false_echo_multiple_reflection",
+      "statement": "노즐, 탱크 벽, 내부 구조물과 다중반사에서 발생한 허위에코는 실제 액면 에코와 경쟁하여 오검출을 일으킬 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "송수신과 에코·표면·매질 영향 일부; 압전 구조, 빔·설치 및 모델별 상세 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_foam_vapor_turbulence_error",
+      "statement": "거품, 증기, 난류, 파동과 분진은 초음파의 감쇠·산란·음속 또는 반사면 상태를 변화시켜 측정오차를 일으킬 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "송수신과 에코·표면·매질 영향 일부; 압전 구조, 빔·설치 및 모델별 상세 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_mounting_nozzle_obstruction_error",
+      "statement": "긴 노즐, 좁은 개구부, 장애물, 부적절한 설치각도와 센서축 정렬은 허위에코와 에코 손실의 원인이 된다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "송수신과 에코·표면·매질 영향 일부; 압전 구조, 빔·설치 및 모델별 상세 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_sensor_crosstalk",
+      "statement": "인접 초음파 센서가 동시에 송신하면 다른 센서의 펄스를 자신의 에코로 인식하는 크로스토크가 발생할 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "링다운, 주파수 감쇠, 크로스토크, 반복주기 및 Rosemount 3100 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_repetition_rate_response_averaging",
+      "statement": "송신 반복주기와 신호 평균화는 갱신속도, 최대 측정거리, 노이즈 억제와 동적 응답 사이의 절충관계를 가진다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "링다운, 주파수 감쇠, 크로스토크, 반복주기 및 Rosemount 3100 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_calibration_echo_mapping_diagnostics",
+      "statement": "Rosemount 3100 초음파 레벨 트랜스미터의 설치·고장진단에서는 수직 정렬과 기준거리 설정을 확인하고, 표시되는 target distance·echo size/count·온도 진단값을 이용해 반환 에코와 음속 보상 상태를 점검한다. 무에코 또는 약한 에코가 있으면 센서면 오염·결로, 정렬과 표면 상태를 확인한다. 이는 해당 제품군의 절차이며 모든 초음파 센서가 echo mapping이나 threshold 조정을 요구한다는 뜻은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "링다운, 주파수 감쇠, 크로스토크, 반복주기 및 Rosemount 3100 원문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/ultrasonic_sensor_time_of_flight_distance_level_temperature_compensation_reflection_error/fact_anchor.json",
+      "blob": "94240ca17ce023ca864a007ff3eece4b6fec936a",
+      "anchor_id": "ultrasonic_application_limits_comparison",
+      "statement": "초음파 레벨센서 선정에서는 모델별 측정범위와 blanking zone, 음향경로의 온도·기체·거품·증기·분진·난류·장애물 조건, 설치 정렬 및 응답시간 한계를 제조사 자료와 대조한다. 이 조건들은 반환 에코와 적용 가능성에 영향을 줄 수 있으므로, 해당 모델의 한계를 벗어나면 레이더 등 대체 원리를 공정조건별로 비교한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt §20.5 pp.1470–1476,1692",
+      "scope": "송수신과 에코·표면·매질 영향 일부; 압전 구조, 빔·설치 및 모델별 상세 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_differential_transformer_structure",
+      "statement": "LVDT는 중앙의 1차 코일, 대칭 배치된 두 2차 코일과 일반적으로 코일에 접촉하지 않는 가동 철심으로 구성되는 차동변압기식 변위센서이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_primary_ac_excitation",
+      "statement": "LVDT는 1차 코일에 교류 전압을 인가하여 교류 자속을 만들고 가동 철심을 통해 두 2차 코일에 유도전압을 발생시킨다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_secondary_series_opposition",
+      "statement": "두 2차 코일은 직렬 역접속하여 공통 유도성분을 상쇄하고 철심 위치에 따른 차동전압을 출력한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_core_position_mutual_inductance",
+      "statement": "가동 철심의 위치가 변하면 각 2차 코일과의 상호인덕턴스와 결합계수가 서로 반대 방향으로 변한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_differential_output_es1_es2",
+      "statement": "LVDT의 차동출력은 두 2차 유도전압의 벡터 차로 Eo=Es1-Es2와 같이 표현한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_null_position_voltage_balance",
+      "statement": "두 2차 전압은 페이저 또는 동일 기준의 순간신호로 비교한다. 이상적인 전기적 영점에서는 두 2차 전압의 크기와 위상이 같아 E_s1=E_s2가 되고 직렬 역접속 차동출력 E_o=E_s1-E_s2는 0이 된다. 두 2차 전압 각각이 0이 되는 것은 아니다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_output_amplitude_displacement",
+      "statement": "영점 부근의 규정 선형범위에서는 LVDT 출력 진폭이 영점으로부터의 변위 크기에 근사적으로 비례한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_output_phase_direction",
+      "statement": "두 이동 방향의 차동출력은 영점을 기준으로 약 180도의 상대 위상반전을 보인다. 실제 방향 판별은 센서, 케이블과 신호조절기의 위상지연을 고려한 기준위상 또는 동등한 극성 판별 방식으로 수행한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fraden §7.3.1 pp.287–290",
+      "scope": "위상검파, 필터, spring-loaded 구조 및 변위 측정 일부; 대안 복조, 오차 세부·추적성·비교 방식 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_linear_measurement_range",
+      "statement": "LVDT는 전체 철심 이동범위가 아니라 제조사가 규정한 영점 부근 범위에서만 출력과 변위의 충분한 선형성을 보장한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_null_residual_voltage",
+      "statement": "실제 LVDT의 전기적 영점에서는 권선 불균형, 내부 기생 정전용량 및 누설저항 등 비이상성 때문에 원시 차동 AC 출력에 잔류신호가 남을 수 있다. 이 잔류신호에는 여자 기본주파수 성분과 고조파가 포함될 수 있으며, DC 신호조절기의 영점 오프셋과 구분한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "잔류 AC 영점, 온도·포화·케이블 영향의 구체 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_demodulated_zero_offset",
+      "statement": "복조 후 DC zero offset은 기준위상 오차, 위상보상 불량, 증폭기 오프셋과 온도 드리프트 때문에 발생할 수 있다. 이는 센서 원시 AC null residual voltage와 구분하여 교정하고 진단한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fraden §7.3.1 pp.287–290",
+      "scope": "위상검파, 필터, spring-loaded 구조 및 변위 측정 일부; 대안 복조, 오차 세부·추적성·비교 방식 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_phase_sensitive_demodulation",
+      "statement": "위상민감 복조와 저역통과필터는 대표적인 부호 변위 복원 방식이다. 두 2차 신호를 개별 취득하여 정류·필터링한 뒤 V_A-V_B 또는 (V_A-V_B)/(V_A+V_B)를 계산하는 방식도 합 신호가 유효하고 적용조건을 설명하면 정답으로 인정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fraden §7.3.1 pp.287–290",
+      "scope": "위상검파, 필터, spring-loaded 구조 및 변위 측정 일부; 대안 복조, 오차 세부·추적성·비교 방식 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_low_pass_dc_output",
+      "statement": "동기검파 후 저역통과필터는 반송파와 고조파를 억제하여 부호가 있는 직류 변위출력을 생성하며 대역폭과 리플을 절충한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fraden §7.3.1 pp.287–290",
+      "scope": "위상검파, 필터, spring-loaded 구조 및 변위 측정 일부; 대안 복조, 오차 세부·추적성·비교 방식 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_excitation_frequency_voltage_sensitivity",
+      "statement": "LVDT 변위정보는 여자 반송파의 포락선에 실리므로 여자주파수는 요구 기계적 측정대역보다 충분히 높아야 한다. 구체적인 비율과 여자전압은 센서 및 신호조절기의 허용 주파수, 감도, 발열과 자기포화 사양을 함께 확인하여 선정한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_core_alignment_eccentricity_error",
+      "statement": "LVDT의 축 정렬 영향은 구조에 따라 다르다. Free-core 형식은 코어-보어 사이의 방사상 간극과 축방향 감도를 갖는 제품이 있어 일정한 횡방향 위치 오차가 출력에 거의 영향을 주지 않을 수 있다. Guided·spring-loaded 형식과 연결기구에서는 제조사의 설치·측면하중 한계를 따라야 하며, 모든 방사상 편심이 보편적으로 영점·히스테리시스·반복성 오차를 만든다고 단정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fraden §7.3.1 pp.287–290",
+      "scope": "위상검파, 필터, spring-loaded 구조 및 변위 측정 일부; 대안 복조, 오차 세부·추적성·비교 방식 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_temperature_coil_resistance_error",
+      "statement": "온도변화는 코일저항, 여자전류, 감도, 영점, 절연특성, 전자회로 오프셋과 설치구조의 열팽창을 변화시킨다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "잔류 AC 영점, 온도·포화·케이블 영향의 구체 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_magnetic_saturation_nonlinearity",
+      "statement": "LVDT 1차 권선의 여자를 과도하게 높이면 코어가 포화되어 2차 출력의 고조파가 증가할 수 있고, 자기재료의 포화는 규정 선형범위에서도 비선형을 일으킬 수 있다. 허용 여자 수준과 영향은 센서 모델별 정격·사양으로 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "잔류 AC 영점, 온도·포화·케이블 영향의 구체 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_cable_shield_grounding_error",
+      "statement": "케이블 정전용량, 신호 감쇠, EMI, 차폐 불량과 접지루프는 LVDT 출력의 진폭·위상·영점 안정성을 악화시킬 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "잔류 AC 영점, 온도·포화·케이블 영향의 구체 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_dynamic_response_frequency_bandwidth",
+      "statement": "복조 후 필터 대역폭을 높이면 응답은 빨라지지만 반송파 리플과 잡음이 증가할 수 있다. 대역폭을 낮추면 리플은 감소하지만 응답지연이 증가하므로 요구 동특성과 출력 리플을 함께 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fraden §7.3.1 pp.287–290",
+      "scope": "위상검파, 필터, spring-loaded 구조 및 변위 측정 일부; 대안 복조, 오차 세부·추적성·비교 방식 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "rvdt_rotary_angle_measurement",
+      "statement": "RVDT는 회전각을 차동출력으로 변환하지만 선형 각도범위와 허용 비선형은 제품의 자기회로, 권선과 기구 설계에 따라 달라진다. 특정 각도값을 모든 RVDT에 일반화하지 않고 제조사 교정범위와 데이터시트를 확인한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fraden 4th ed. §7.3.1 pp.287–290, Figs.7.11–7.12",
+      "scope": "차동변압기 구조·영점·선형범위·여자 및 RVDT 원리 확인; 구체 정격은 모델별.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_calibration_traceability_diagnostics",
+      "statement": "LVDT 특성화는 명시된 정격 여자 전압·주파수와 지정 stroke에서 기준 위치별 출력으로 선형성, 변환비, 위상, 영점 잔류전압 등을 평가할 수 있다. 측정결과의 계측학적 추적성은 측정시스템을 명시한 문서화된 교정사슬과 각 단계의 불확도로 뒷받침된다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fraden §7.3.1 pp.287–290",
+      "scope": "위상검파, 필터, spring-loaded 구조 및 변위 측정 일부; 대안 복조, 오차 세부·추적성·비교 방식 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/lvdt_rvdt_differential_transformer_demodulation_displacement_angle_error/fact_anchor.json",
+      "blob": "099146571023dabd09ac287a7c0c6bb4826de3cf",
+      "anchor_id": "lvdt_vs_strain_gauge_displacement_principle",
+      "statement": "LVDT는 교류 여자된 코일과 가동 철심의 자기결합 변화를 차동전압으로 측정한다. 스트레인 게이지식 변위측정은 변위에 따른 구조물 또는 탄성체의 변형을 게이지 저항 변화로 감지하며, 작은 저항변화는 일반적으로 Wheatstone bridge로 전압화한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fraden §7.3.1 pp.287–290",
+      "scope": "위상검파, 필터, spring-loaded 구조 및 변위 측정 일부; 대안 복조, 오차 세부·추적성·비교 방식 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Conservative grouped review; FMCW formulas and named vendor/API sources not reopened; cross-batch reconciliation pending."
+}

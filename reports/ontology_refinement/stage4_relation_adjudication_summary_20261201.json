@@ -1,0 +1,126 @@
+{
+  "title": "Stage 4: complete historical relation candidate scope adjudication",
+  "reviewed_commit": "e27a902b874a20be595e98c14c305aab2289c41f",
+  "consolidated_at": "06f8ff861af49f975781f6a1bd4e623c489f5f16",
+  "review_date": "2026-12-01",
+  "status": "RELATION_CANDIDATE_SCOPE_REVIEW_COMPLETE_NOT_APPLIED",
+  "stage3_exit": "NOT_COMPLETE",
+  "stage4_exit": "NOT_COMPLETE",
+  "score_effect": "none",
+  "approval": "NOT_APPROVED",
+  "runtime_changes": false,
+  "counts": {
+    "expected": 111,
+    "reviewed": 111,
+    "unique": 111,
+    "topics": 37,
+    "kinds": {
+      "ROUTING_ONLY": 56,
+      "TECHNICAL_PLUS_ROUTING": 23,
+      "TECHNICAL_PLUS_ACCEPTANCE": 1,
+      "FORMULA_RELATION": 2,
+      "ANALOGY_NOT_EQUALITY": 2,
+      "DIMENSION_RELATION": 1,
+      "DATA_HANDOFF": 5,
+      "STANDARD_SCOPED_PLUS_ROUTING": 2,
+      "WORKFLOW_HANDOFF": 18,
+      "DISTINCT_CONCEPT": 1
+    },
+    "proposed_documentation_links": 123,
+    "unique_directed_topic_pairs": 114,
+    "reciprocal_topic_pairs": 19
+  },
+  "parts": [
+    {
+      "path": "reports/ontology_refinement/stage4_relation_adjudication_part01_20261201.json",
+      "blob_sha": "3978b3428f8d6890789b8b6f9ea4f3040fd50314",
+      "rows": 13
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_relation_adjudication_part02_20261201.json",
+      "blob_sha": "341df68b51fdec387594155c3bffb1a83a8ba27b",
+      "rows": 36
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_relation_adjudication_part03_20261201.json",
+      "blob_sha": "9f2e0dd23596b9b40f42bf52edb5142a32236a99",
+      "rows": 29
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_relation_adjudication_part04a_20261201.json",
+      "blob_sha": "65c4a23b618c347ad00c7ab84b2ed9464178f2d3",
+      "rows": 13
+    },
+    {
+      "path": "reports/ontology_refinement/stage4_relation_adjudication_part04b_20261201.json",
+      "blob_sha": "c9012a873c82cf3d56fac7603b37a8aba3214cae",
+      "rows": 20
+    }
+  ],
+  "unresolved_scope_refs": [
+    {
+      "anchor_id": "loop_interaction_coordination",
+      "reason": "MPC owner unresolved; LQR target identified."
+    },
+    {
+      "anchor_id": "eem_metrology_boundary",
+      "reason": "No exact general metrology topic in 89-topic source inventory."
+    },
+    {
+      "anchor_id": "etc_emerging_technology_framework",
+      "reason": "IC-2027-W-5-2 not resolved as canonical Topic ID."
+    }
+  ],
+  "scope_policy": [
+    "Routing-only statements are documentation metadata candidates, not physical facts or new score units.",
+    "Mixed technical statements retain conditions, polarity, source and current anchor identity; only the documentation portion may be separated after approved migration.",
+    "Data and workflow handoffs must preserve source, inputs, assumptions, verification evidence and ownership; context-to-specialist owner links do not encode physical causality.",
+    "Formula/analogy/dimension claims require Stage 5 exact quantity and condition review. Do not force analogy into equivalent_to.",
+    "Reciprocal documentation edges are allowed; not duplicate credit or evidence of equal concepts."
+  ],
+  "validation": {
+    "current_anchor_identity_found": 111,
+    "exact_prior_statement_match": 111,
+    "duplicate": 0,
+    "missing": 0,
+    "proposed_target_topics_exist": true,
+    "self_edges": 0,
+    "reciprocal_documentation_edges": [
+      "control_valve_gas_sizing_choked_flow_critical_pressure_ratio→control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim",
+      "balanced_trim_unbalanced_trim_structure_sealing_applications→control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions",
+      "control_valve_cavitation_flashing_choked_flow_damage_prevention→control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim",
+      "control_valve_cavitation_flashing_choked_flow_damage_prevention→control_valve_severe_service_high_low_flow_temperature_cryogenic_particles",
+      "control_valve_positioner_ip_converter_booster_accessories_calibration→smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions→smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions→control_valve_selection_process_pressure_temperature_flow_media_lifecycle",
+      "final_control_element_sil_sis_esd_valve_partial_stroke_test→smart_positioner_diagnostics_valve_signature_predictive_maintenance",
+      "control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe→hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "control_hardware_lifecycle_panel_architecture_component_selection_production_verification→electronics_error_noise_drift_tolerance_aging_power_mitigation",
+      "control_hardware_lifecycle_panel_architecture_component_selection_production_verification→instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "control_hardware_lifecycle_panel_architecture_component_selection_production_verification→instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "control_software_project_engineering_documents_fat_sat_commissioning_acceptance→instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "control_software_project_engineering_documents_fat_sat_commissioning_acceptance→hmi_scada_alarm_setpoint_trip_interlock_soe_operator_information_management",
+      "electronics_error_noise_drift_tolerance_aging_power_mitigation→instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "electronics_error_noise_drift_tolerance_aging_power_mitigation→instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "industrial_network_realtime_determinism_time_synchronization_fault_recovery_resilience→industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection",
+      "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification→instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "instrumentation_installation_wiring_impulse_tubing_inspection_codes→instrumentation_power_grounding_shielding_ups_ground_loop_emc"
+    ],
+    "all_approvals_unchanged": true,
+    "json_parse": "PASS",
+    "global_contract_concept_predicate_reference_audit": "NOT_RUN",
+    "actual_runtime_tests": "NOT_RUN",
+    "full_pytest": "NOT_RUN",
+    "release": "NOT_RUN"
+  },
+  "next": [
+    "Audit global machine contract concept/predicate reference integrity and missing/ambiguous IDs, without changing protected contracts.",
+    "Review 57 designed alias regression cases and direction/conditional boundaries in executable tests, with baseline comparison.",
+    "Stage 5: trace formulas, units and quantities to exact anchor/source identities. No scoring admission without approved migration and release gates."
+  ],
+  "limitations": [
+    "Review-only, not independent technical fact approval. No current canonical source or contract modifications; no formal stage exit.",
+    "No repository execution environment in this connector session. Runtime regression and release gates remain unverified.",
+    "Three explicit documentation targets unresolved; generic context-dependent specialist handoffs intentionally remain unbound."
+  ]
+}

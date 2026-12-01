@@ -1,0 +1,100 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+  "anchor_count": 2,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "rows": [
+    {
+      "topic_id": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+      "anchor_id": "rtd_metal_resistance_temperature_principle",
+      "before_statement": "RTD는 R=ρl/A에서 금속 비저항 ρ가 온도에 따라 변하는 성질을 주된 변환원리로 이용하며, 백금은 안정성·재현성·내식성이 우수하여 널리 사용된다.",
+      "before_sha256": "327526c1223ecba38a55b3943d2311c2e31e594b6d00590db7f13e9b2f8e8460",
+      "after_statement": "금속 RTD는 금속 저항의 온도의존성을 이용한다. 균일 도체에서는 R=ρl/A로 비저항과 기하 영향을 구분한다. 백금 RTD의 적합성은 센서 구조, 스트레인, 온도 및 화학환경 조건에서 평가한다.",
+      "after_sha256": "6ae571df993dc03a6425a75dcd54756e31ccc9b5653c08ccea941f1833d3dbbd",
+      "sources": [
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf",
+          "locator": "§2.1 Resistance and resistivity; §§2.2 and 2.5.2–2.5.5 construction, range and environment; §4 performance limitations",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[1]",
+          "before": "[rtd_metal_resistance_temperature_principle] RTD는 R=ρl/A에서 금속 비저항 ρ가 온도에 따라 변하는 성질을 주된 변환원리로 이용하며, 백금은 안정성·재현성·내식성이 우수하여 널리 사용된다.",
+          "after": "[rtd_metal_resistance_temperature_principle] 금속 RTD는 금속 저항의 온도의존성을 이용한다. 균일 도체에서는 R=ρl/A로 비저항과 기하 영향을 구분한다. 백금 RTD의 적합성은 센서 구조, 스트레인, 온도 및 화학환경 조건에서 평가한다.",
+          "source_path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[1].statement",
+          "before": "RTD는 R=ρl/A에서 금속 비저항 ρ가 온도에 따라 변하는 성질을 주된 변환원리로 이용하며, 백금은 안정성·재현성·내식성이 우수하여 널리 사용된다.",
+          "after": "금속 RTD는 금속 저항의 온도의존성을 이용한다. 균일 도체에서는 R=ρl/A로 비저항과 기하 영향을 구분한다. 백금 RTD의 적합성은 센서 구조, 스트레인, 온도 및 화학환경 조건에서 평가한다.",
+          "source_path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json"
+        }
+      ]
+    },
+    {
+      "topic_id": "rtd_temperature_sensor_principle_pt100_wiring_compensation",
+      "anchor_id": "rtd_pt100_reference_resistance_alpha_standard",
+      "before_statement": "Pt100은 0℃에서 공칭저항이 100 Ω인 백금 RTD이며, 대표 산업용 표준 특성의 평균 온도계수 α는 약 0.00385/℃이다.",
+      "before_sha256": "fffd7952f4feb5aaefcdcb3c6922576647214f02ae5fc198de8133ebd61f7d1a",
+      "after_statement": "Pt100은 0°C에서 공칭저항 100Ω인 백금 저항온도계이다. 대표 IEC 계열 특성의 0–100°C 평균 α는 약 0.00385/°C이며 실제 적용 계수·허용오차는 해당 센서/규격으로 확인한다.",
+      "after_sha256": "dc7850183d45d090f2d9eb3d9d033cf11b159ee2b258aeba3ac5fae40df055c3",
+      "sources": [
+        {
+          "url": "https://www.bipm.org/documents/20126/41773843/BIPM_CCT_Guide_to_IPRTs.pdf",
+          "locator": "§1 Pt100; §2.4 and §2.4.2; Appendix A §§A1.1–A1.3 defining mean α over 0–100 °C and IEC curve",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        },
+        {
+          "url": "https://www.minco.com/resource-center/rtd-temperature-vs-resistance-table/",
+          "locator": "Platinum RTD table rows PA/PB/PD/PE/PM, base resistance and TCR; manufacturer table shows non-IEC curves as well",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[2]",
+          "before": "[rtd_pt100_reference_resistance_alpha_standard] Pt100은 0℃에서 공칭저항이 100 Ω인 백금 RTD이며, 대표 산업용 표준 특성의 평균 온도계수 α는 약 0.00385/℃이다.",
+          "after": "[rtd_pt100_reference_resistance_alpha_standard] Pt100은 0°C에서 공칭저항 100Ω인 백금 저항온도계이다. 대표 IEC 계열 특성의 0–100°C 평균 α는 약 0.00385/°C이며 실제 적용 계수·허용오차는 해당 센서/규격으로 확인한다.",
+          "source_path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[2].statement",
+          "before": "Pt100은 0℃에서 공칭저항이 100 Ω인 백금 RTD이며, 대표 산업용 표준 특성의 평균 온도계수 α는 약 0.00385/℃이다.",
+          "after": "Pt100은 0°C에서 공칭저항 100Ω인 백금 저항온도계이다. 대표 IEC 계열 특성의 0–100°C 평균 α는 약 0.00385/°C이며 실제 적용 계수·허용오차는 해당 센서/규격으로 확인한다.",
+          "source_path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS (existing warnings preserved)",
+    "integration_release": "BLOCKED: identical six managed approval-hash blockers as before this continuation",
+    "full_pytest": "Pending final candidate comparison",
+    "promotion": "NOT_RUN"
+  }
+}

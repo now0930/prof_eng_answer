@@ -1,0 +1,413 @@
+{
+  "reviewed_commit": "e27a902b874a20be595e98c14c305aab2289c41f",
+  "part": "04b",
+  "scope": "Historical RELATION_REVIEW batches 31–35; current anchor identity readback; routing targets checked against current topic inventory. Proposed owner links are not physical relations.",
+  "status": "REVIEW_ONLY",
+  "rows": [
+    {
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "anchor_id": "sw04_scope_general_lifecycle",
+      "prior_report": "stage2_3_wording_batch_31.json",
+      "prior_source_blob": "4db6335cfcaa6b15b5b8ec2d4a6c6acd45884aa5",
+      "current_source_blob": "fc3cd52188a7c7f3bfefc96fc7e4704c9abb400a",
+      "current_statement": "SW-04는 일반 계측제어 소프트웨어의 요구사항, 아키텍처, 상세설계, 구현, 시험, 추적성, 결함관리와 승인까지의 수명주기를 다룬다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [],
+      "direction": null,
+      "review_note": "General software lifecycle scope, not a claim that every project uses same process.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "anchor_id": "sw04_sw05_boundary",
+      "prior_report": "stage2_3_wording_batch_31.json",
+      "prior_source_blob": "4db6335cfcaa6b15b5b8ec2d4a6c6acd45884aa5",
+      "current_source_blob": "fc3cd52188a7c7f3bfefc96fc7e4704c9abb400a",
+      "current_statement": "SIS 안전 소프트웨어의 Safety Integrity, 독립성, 체계적 고장 통제와 Safety V&V는 SW-05로 이관한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "sis_sil_safety_software_independence_systematic_failure_verification_validation"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Safety integrity, systematic failures and independence separate from general lifecycle.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "anchor_id": "sw04_sw10_boundary",
+      "prior_report": "stage2_3_wording_batch_31.json",
+      "prior_source_blob": "4db6335cfcaa6b15b5b8ec2d4a6c6acd45884aa5",
+      "current_source_blob": "fc3cd52188a7c7f3bfefc96fc7e4704c9abb400a",
+      "current_statement": "FAT·SAT·Loop test·시운전·성능시험·Acceptance·Handover는 SW-10의 프로젝트 수행 및 인수 영역이다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "control_software_project_engineering_documents_fat_sat_commissioning_acceptance"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Project field tests and acceptance not interchangeable with software development tests.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_control_software_lifecycle_v_model_traceability_verification_validation",
+      "anchor_id": "sw04_mcdc_detailed_coverage_boundary",
+      "prior_report": "stage2_3_wording_batch_31.json",
+      "prior_source_blob": "4db6335cfcaa6b15b5b8ec2d4a6c6acd45884aa5",
+      "current_source_blob": "fc3cd52188a7c7f3bfefc96fc7e4704c9abb400a",
+      "current_statement": "SW-04는 일반 정적·동적 분석과 시험수명주기를 소유하되 Statement·Decision·Condition·MC/DC의 상세 구조적 커버리지 설계, Coverage Gap과 Code 처분은 전용 MC/DC Topic으로 이관한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Detailed structural coverage owner; no inference that coverage proves correctness.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_qualification_vs_field_troubleshooting",
+      "prior_report": "stage2_3_wording_batch_31.json",
+      "prior_source_blob": "42d0f3ee4b0e4add3501da1bee158a38d8a86f74",
+      "current_source_blob": "209a0ee6b95ea58830690a2eb2c20fd4c5aa342c",
+      "current_statement": "Qualification은 정의된 laboratory/test 조건에서 적합성을 입증하는 활동이고, 실제 plant의 EMI noise·ground loop 진단은 `instrumentation_power_grounding_shielding_ups_ground_loop_emc` Topic이 소유하므로 두 활동을 동일 절차로 취급하지 않는다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "TECHNICAL_PLUS_ROUTING",
+      "proposed_routing_targets": [
+        "instrumentation_power_grounding_shielding_ups_ground_loop_emc"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Qualification under defined representative conditions versus field diagnosis; no proof of all site conditions.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_topic2_boundary",
+      "prior_report": "stage2_3_wording_batch_31.json",
+      "prior_source_blob": "42d0f3ee4b0e4add3501da1bee158a38d8a86f74",
+      "current_source_blob": "209a0ee6b95ea58830690a2eb2c20fd4c5aa342c",
+      "current_statement": "Cable tray, gland, physical wiring, tubing과 field installation inspection은 `instrumentation_installation_wiring_impulse_tubing_inspection_codes` Topic이 소유하며, 본 Topic은 qualification setup이 승인된 representative installation condition을 재현하는지를 평가한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "TECHNICAL_PLUS_ROUTING",
+      "proposed_routing_targets": [
+        "instrumentation_installation_wiring_impulse_tubing_inspection_codes"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Representative installation for testing versus actual installation inspection.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_topic4_boundary",
+      "prior_report": "stage2_3_wording_batch_31.json",
+      "prior_source_blob": "42d0f3ee4b0e4add3501da1bee158a38d8a86f74",
+      "current_source_blob": "209a0ee6b95ea58830690a2eb2c20fd4c5aa342c",
+      "current_statement": "Hardware architecture, component selection, prototype·production verification의 전체 lifecycle은 `control_hardware_lifecycle_panel_architecture_component_selection_production_verification` Topic이 소유하며, 본 Topic은 그중 환경·EMC qualification evidence를 독립 소유한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "control_hardware_lifecycle_panel_architecture_component_selection_production_verification"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Lifecycle evidence versus environmental qualification.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+      "anchor_id": "ieeq_topic5_boundary",
+      "prior_report": "stage2_3_wording_batch_31.json",
+      "prior_source_blob": "42d0f3ee4b0e4add3501da1bee158a38d8a86f74",
+      "current_source_blob": "209a0ee6b95ea58830690a2eb2c20fd4c5aa342c",
+      "current_statement": "부품 tolerance, drift, aging, internal noise와 power variation의 component-level error chain은 `electronics_error_noise_drift_tolerance_aging_power_mitigation` Topic이 소유하며, 본 Topic은 환경 stress가 장비 기능에 미치는 qualification 결과를 소유한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "electronics_error_noise_drift_tolerance_aging_power_mitigation"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Component error mechanisms versus equipment function under qualification stresses.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_shield_execution_boundary",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "a57e614f5d114d0c91b66065b669bfdd21726ce3",
+      "current_source_blob": "d0ca6ca80200a06a138d3f9688fd742677d501e5",
+      "current_statement": "Shield의 one-end/both-end/360-degree termination 방식 자체는 전원·접지·EMC 설계 Topic의 결정사항이며, 설치 Topic은 승인된 shield termination drawing을 올바른 위치·방법으로 구현하고 continuity/분리 상태를 검사한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "WORKFLOW_HANDOFF",
+      "proposed_routing_targets": [
+        "instrumentation_power_grounding_shielding_ups_ground_loop_emc"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Verify approved shield termination and separation; no universal one-end/both-end/360-degree termination rule.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_fat_sat_boundary",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "a57e614f5d114d0c91b66065b669bfdd21726ce3",
+      "current_source_blob": "d0ca6ca80200a06a138d3f9688fd742677d501e5",
+      "current_statement": "FAT 합격은 field cable routing, gland, impulse tubing, support와 현장 시공품질을 증명하지 않으며, 전체 SAT/commissioning acceptance 절차는 `control_software_project_engineering_documents_fat_sat_commissioning_acceptance` Topic이 소유한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "TECHNICAL_PLUS_ROUTING",
+      "proposed_routing_targets": [
+        "control_software_project_engineering_documents_fat_sat_commissioning_acceptance"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "FAT pass alone does not evidence site installation quality; SAT scope defined separately.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_design_basis_boundary",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "a57e614f5d114d0c91b66065b669bfdd21726ce3",
+      "current_source_blob": "d0ca6ca80200a06a138d3f9688fd742677d501e5",
+      "current_statement": "어떤 법규·표준 edition과 프로젝트 specification을 채택하고 deviation을 승인하는 상위 governance는 `instrumentation_system_design_basis_codes_standards_specification_deviation_management` Topic이 소유하며, 본 Topic은 승인된 기준의 field implementation/inspection을 소유한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "instrumentation_system_design_basis_codes_standards_specification_deviation_management"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Applicable edition, spec and deviation approval versus site execution against approved criteria.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_pid_document_boundary",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "a57e614f5d114d0c91b66065b669bfdd21726ce3",
+      "current_source_blob": "d0ca6ca80200a06a138d3f9688fd742677d501e5",
+      "current_statement": "P&ID 계기기호·tag·loop/control narrative의 설계 자체는 `pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative` Topic이 소유하고, 본 Topic은 해당 승인도서와 hook-up/termination document를 현장에 구현한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Approved design information versus installation implementation; no automatic as-built equivalence.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_hazardous_area_boundary",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "a57e614f5d114d0c91b66065b669bfdd21726ce3",
+      "current_source_blob": "d0ca6ca80200a06a138d3f9688fd742677d501e5",
+      "current_statement": "위험장소 분류와 방폭/본질안전 기기 선정 자체는 `hazardous_area_explosion_protection_intrinsic_safety_equipment_selection` Topic이 소유하고, 본 Topic은 승인된 Ex/IS installation condition, gland/seal/segregation을 현장에서 보존한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "WORKFLOW_HANDOFF",
+      "proposed_routing_targets": [
+        "hazardous_area_explosion_protection_intrinsic_safety_equipment_selection"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Maintain approved Ex/IS conditions, glands/sealing/separation; scope depends on protection type and applicable standard.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_topic1_boundary",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "a57e614f5d114d0c91b66065b669bfdd21726ce3",
+      "current_source_blob": "d0ca6ca80200a06a138d3f9688fd742677d501e5",
+      "current_statement": "전원계통, grounding topology, shield termination philosophy와 EMC mitigation 선정은 `instrumentation_power_grounding_shielding_ups_ground_loop_emc` Topic이 소유하며, 본 Topic은 승인된 wiring/grounding/shield drawing의 물리적 시공 적합성을 검사한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "WORKFLOW_HANDOFF",
+      "proposed_routing_targets": [
+        "instrumentation_power_grounding_shielding_ups_ground_loop_emc"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Physical conformity inspection against approved grounding/shield drawings; not independent system design.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_production_management_planning_quality_cost_resources",
+      "anchor_id": "production_equipment_resource_availability",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "3abc1af601733975ea9d4aa3a912a2e4d6ecd5f3",
+      "current_source_blob": "acc3b08ff5d4f88659d04f805f00630589aae1c8",
+      "current_statement": "생산설비 자원계획은 생산에 실제 사용할 수 있는 설비의 가용시간, capability, tooling과 계획정지 정보를 반영하되, 고장정비 전략·MTBF·MTTR·예방정비 KPI 자체의 관리는 O&M Topic으로 handoff한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "TECHNICAL_PLUS_ROUTING",
+      "proposed_routing_targets": [
+        "control_system_operations_maintenance_calibration_inspection_spares_kpi"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Resource planning uses actual availability and capacity; MTBF/MTTR/KPI detail separate; no equivalence to utilization.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_project_management_basic_design_cost_schedule_documents_acceptance",
+      "anchor_id": "io_list_software_project_handoff",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "b961335944cdc32ef8bfd8ffcdb15c05c9ddc4c0",
+      "current_source_blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "current_statement": "I/O List는 field instrument와 control system 사이의 signal type, range, unit, channel·cabinet allocation 등 interface를 정의하되, software의 URS·FRS·FDS·SDS와 logic/HMI 상세설계는 기존 control software project Topic으로 handoff해야 한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "DATA_HANDOFF",
+      "proposed_routing_targets": [
+        "control_software_project_engineering_documents_fat_sat_commissioning_acceptance"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "I/O list defines interfaces within approved scope; detailed software specifications and logic separate.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_project_management_basic_design_cost_schedule_documents_acceptance",
+      "anchor_id": "vendor_inspection_acceptance_handoff",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "b961335944cdc32ef8bfd8ffcdb15c05c9ddc4c0",
+      "current_source_blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "current_statement": "제작품의 vendor inspection과 shop acceptance는 계약된 검사·성능·문서 기준으로 수행하고 nonconformance와 punch를 종결한 뒤 release해야 하며, software 기능의 상세 FAT/SAT 절차는 기존 control software project Topic으로 handoff한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "WORKFLOW_HANDOFF",
+      "proposed_routing_targets": [
+        "control_software_project_engineering_documents_fat_sat_commissioning_acceptance"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Inspection/acceptance to contracted scope; release and deviations per approved procedure; not universal unconditional closure.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_project_management_basic_design_cost_schedule_documents_acceptance",
+      "anchor_id": "precommissioning_loop_readiness_handoff",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "b961335944cdc32ef8bfd8ffcdb15c05c9ddc4c0",
+      "current_source_blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "current_statement": "계측 Precommissioning은 전원·배선·tubing, instrument calibration status, loop continuity와 I/O interface readiness를 확인하여 commissioning 가능한 상태를 만들며, control software의 detailed loop test·SAT·site integration 절차는 기존 software project Topic으로 handoff한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "WORKFLOW_HANDOFF",
+      "proposed_routing_targets": [
+        "control_software_project_engineering_documents_fat_sat_commissioning_acceptance"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Readiness checks are inputs to commissioning; not proof of full loop function or final acceptance.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "instrumentation_project_management_basic_design_cost_schedule_documents_acceptance",
+      "anchor_id": "operations_maintenance_handover_boundary",
+      "prior_report": "stage2_3_wording_batch_32.json",
+      "prior_source_blob": "b961335944cdc32ef8bfd8ffcdb15c05c9ddc4c0",
+      "current_source_blob": "b290e9267d2faf238ec4c4163bb296406d047538",
+      "current_statement": "프로젝트 종료 시 초기 예비품, maintenance recommendation, warranty, vendor contact, training과 asset data를 운영조직에 인계하되, 인수 이후의 예방정비·검교정주기·CMMS·KPI 운영은 control_system_operations_maintenance_calibration_inspection_spares_kpi Topic으로 handoff한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "WORKFLOW_HANDOFF",
+      "proposed_routing_targets": [
+        "control_system_operations_maintenance_calibration_inspection_spares_kpi"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "Transfer asset, spare, warranty, training and maintenance evidence; operation KPI owned separately.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    },
+    {
+      "topic_id": "sis_sil_safety_software_independence_systematic_failure_verification_validation",
+      "anchor_id": "sis_mcdc_structural_coverage_boundary",
+      "prior_report": "stage2_3_wording_batch_35.json",
+      "prior_source_blob": "cbe5bf9866f2334938d082bb74e5cc20fddd6d59",
+      "current_source_blob": "a18047c858af9ce216dc6bad611d17e4fbd24913",
+      "current_statement": "SW-05는 SIL 안전수명주기와 Safety V&V의 적용근거를 소유하되 MC/DC 독립 영향 Test Pair, Coverage Gap, Dead·Deactivated Code와 Compiler·Coverage Tool 증거의 상세는 전용 MC/DC Topic으로 이관한다.",
+      "prior_statement_match": true,
+      "prior_disposition": "RELATION_REVIEW",
+      "kind": "ROUTING_ONLY",
+      "proposed_routing_targets": [
+        "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis"
+      ],
+      "direction": "context_topic_to_specialist_owner (documentation only)",
+      "review_note": "SIL lifecycle and V&V context versus detailed MC/DC evidence; coverage alone cannot establish achieved SIL.",
+      "source_support": "RELATION_SCOPE_REVIEW_NOT_INDEPENDENT_FACT_APPROVAL",
+      "score_effect": "none",
+      "approval": "NOT_APPROVED",
+      "applied": false
+    }
+  ],
+  "validation": {
+    "count": 20,
+    "current_anchor_ids_found": 20,
+    "prior_statement_matches": 20,
+    "prior_statement_differences": 0,
+    "tests": "NOT_RUN"
+  }
+}

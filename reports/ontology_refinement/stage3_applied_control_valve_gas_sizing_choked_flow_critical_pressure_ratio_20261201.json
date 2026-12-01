@@ -1,0 +1,75 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+  "anchor_count": 1,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "preserved_other_consumer_paths": [],
+  "rows": [
+    {
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "subcritical_flow_behavior",
+      "before_statement": "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
+      "before_sha256": "c16849185d556447f6b16e040d71da60f79c5be9320816887198a5287b3142e6",
+      "after_statement": "입구 절대압력·온도, 가스 물성, 밸브 개도와 유량계수 및 배관 구성이 일정한 비초크 기체 유동에서 하류압력이 낮아지면 차압비 x=(p1−p2)/p1가 증가하고 팽창계수 Y는 감소한다. 이 조건에서 초크 경계 전까지 유량은 증가하며 초크 이후의 관계와 구분한다.",
+      "after_sha256": "7457bc67e1df00c8a64161a8b6abbb7fd033a5b8f7393c3e73d412956c2e39c2",
+      "sources": [
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+          "locator": "Chapter 5 gas sizing, printed pp.5-1–5-2/PDF pp.72–73. Y=1−x/(3Fk xT) (or xTP with fittings); x=ΔP/P1; critical flow at x≥Fk xT/xTP. Flow equation and monotonic conclusion bounded to fixed parameters and below critical boundary.",
+          "accessed_on": "2026-12-01"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "review_report_sha256": "f8c468082cdc6c66489709ffb1916c6896578e6ad8dca7194bab52a64382aea2",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[20]",
+          "before": "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
+          "after": "입구 절대압력·온도, 가스 물성, 밸브 개도와 유량계수 및 배관 구성이 일정한 비초크 기체 유동에서 하류압력이 낮아지면 차압비 x=(p1−p2)/p1가 증가하고 팽창계수 Y는 감소한다. 이 조건에서 초크 경계 전까지 유량은 증가하며 초크 이후의 관계와 구분한다.",
+          "source_path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[20].statement",
+          "before": "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
+          "after": "입구 절대압력·온도, 가스 물성, 밸브 개도와 유량계수 및 배관 구성이 일정한 비초크 기체 유동에서 하류압력이 낮아지면 차압비 x=(p1−p2)/p1가 증가하고 팽창계수 Y는 감소한다. 이 조건에서 초크 경계 전까지 유량은 증가하며 초크 이후의 관계와 구분한다.",
+          "source_path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[20].accepted_explanations[0]",
+          "before": "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
+          "after": "입구 절대압력·온도, 가스 물성, 밸브 개도와 유량계수 및 배관 구성이 일정한 비초크 기체 유동에서 하류압력이 낮아지면 차압비 x=(p1−p2)/p1가 증가하고 팽창계수 Y는 감소한다. 이 조건에서 초크 경계 전까지 유량은 증가하며 초크 이후의 관계와 구분한다.",
+          "source_path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[20].claim",
+          "before": "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
+          "after": "입구 절대압력·온도, 가스 물성, 밸브 개도와 유량계수 및 배관 구성이 일정한 비초크 기체 유동에서 하류압력이 낮아지면 차압비 x=(p1−p2)/p1가 증가하고 팽창계수 Y는 감소한다. 이 조건에서 초크 경계 전까지 유량은 증가하며 초크 이후의 관계와 구분한다.",
+          "source_path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[20]",
+          "before": "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
+          "after": "입구 절대압력·온도, 가스 물성, 밸브 개도와 유량계수 및 배관 구성이 일정한 비초크 기체 유동에서 하류압력이 낮아지면 차압비 x=(p1−p2)/p1가 증가하고 팽창계수 Y는 감소한다. 이 조건에서 초크 경계 전까지 유량은 증가하며 초크 이후의 관계와 구분한다.",
+          "source_path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS; pre-existing warnings preserved",
+    "integration_topic_release": "PASS (--all, no promotion; generated snapshot restored)",
+    "full_pytest": "Pending final candidate comparison"
+  }
+}

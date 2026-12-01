@@ -1,0 +1,48 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+  "rows": [
+    {
+      "fact_id": "hazop_lopa_lopa_scenario_boundary",
+      "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+      "anchor_id": "hazop_lopa_lopa_scenario_boundary",
+      "current_statement": "LOPA는 하나의 개시사건, 하나의 결과 종점 및 해당 운전조건으로 정의된 시나리오를 분석 단위로 한다.",
+      "restored_statement": "LOPA는 하나의 initiating event, 하나의 consequence endpoint와 명확한 운전조건을 갖는 scenario 단위로 수행해야 한다."
+    },
+    {
+      "fact_id": "hazop_lopa_lopa_frequency_equation",
+      "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+      "anchor_id": "hazop_lopa_lopa_frequency_equation",
+      "current_statement": "잔여 사고빈도는 개시사건 빈도에 해당 조건부 수정인자와 인정된 독립보호계층의 PFD를 곱하여 산정한다.",
+      "restored_statement": "LOPA의 residual scenario frequency는 initiating event frequency에 적용 가능한 조건부 수정인자와 독립보호계층의 PFD를 곱하여 산정한다."
+    },
+    {
+      "fact_id": "hazop_lopa_ipl_specificity",
+      "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+      "anchor_id": "hazop_lopa_ipl_specificity",
+      "current_statement": "보호수단은 분석 대상 시나리오에 대해 구체적인 위험감소 기능을 수행해야 한다. 일반적인 우수 설계나 교육만으로 IPL을 인정하지 않는다.",
+      "restored_statement": "IPL은 분석한 원인–결과 scenario에 실제로 작동하는 구체적 보호기능이어야 하며 일반적인 좋은 설계나 교육만으로 자동 credit할 수 없다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[1]",
+    "$.llm_profile.truth_schema[5]",
+    "$.llm_profile.truth_schema[9]",
+    "$.anchors[1].statement",
+    "$.anchors[1].accepted_explanations[0]",
+    "$.anchors[1].claim",
+    "$.anchors[1].description",
+    "$.anchors[5].statement",
+    "$.anchors[5].accepted_explanations[0]",
+    "$.anchors[5].claim",
+    "$.anchors[5].description",
+    "$.anchors[9].statement",
+    "$.anchors[9].accepted_explanations[0]",
+    "$.anchors[9].claim",
+    "$.anchors[9].description"
+  ],
+  "score_effect": "none"
+}

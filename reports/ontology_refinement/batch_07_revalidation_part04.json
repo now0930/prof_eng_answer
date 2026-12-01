@@ -1,0 +1,604 @@
+{
+  "batch": 7,
+  "segment": 4,
+  "total": 33,
+  "source": {
+    "title": "Google and scikit-learn, NASA, NIST, IDTA, OPC Foundation, Microsoft and OpenTelemetry",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 14,
+    "DERIVED_WITH_SCOPE": 7,
+    "PARTIALLY_SUPPORTED": 6,
+    "UNVERIFIED": 6
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "ai_ml_dl_hierarchy",
+      "statement": "AI는 지능적 과업을 수행하는 기술의 상위 개념이고 Machine Learning은 데이터에서 패턴을 학습하는 AI의 부분집합이며 Deep Learning은 다층 신경망을 사용하는 Machine Learning의 부분집합이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Google ML Crash Course and Glossary, ML fundamentals",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://developers.google.com/machine-learning/glossary"
+      ],
+      "reason": "AI 안에서 ML은 데이터로부터 모델을 학습하고, 딥러닝은 다층 신경망을 사용하는 범주임을 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "anomaly_detection_score_threshold",
+      "statement": "Anomaly Detection은 정상에서 벗어난 정도를 Score로 산출하고 Threshold로 경보를 결정하며 높은 Score가 특정 고장원인의 확정을 의미하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Google ML Crash Course and Glossary, ML fundamentals; NIST AI RMF 1.0, Map and Measure",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://developers.google.com/machine-learning/glossary",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+      ],
+      "reason": "예측 출력 또는 이상 점수를 문턱값으로 판정하는 설계가 가능하다. 점수는 이상 여부의 신호이며 독립 진단 증거 없이 고장원인을 결정할 수 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "calibration_and_uncertainty",
+      "statement": "예측확률은 Calibration을 확인해야 하며 Confidence 또는 Probability가 실제 발생빈도와 일치하지 않으면 Threshold와 Risk 판단이 왜곡될 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Google ML Crash Course and Glossary, ML fundamentals; NIST AI RMF 1.0, Map and Measure",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://developers.google.com/machine-learning/glossary",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+      ],
+      "reason": "점수·문턱값의 구분과 검증된 위험지표 필요성은 확인했다. 확률 구간별 관측빈도에 기반한 calibration의 구체 검증방법은 해당 발췌에서 직접 확인하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "chronological_group_split",
+      "statement": "산업 시계열은 시간순 분할과 설비·Batch·제품 단위 Group 분할을 적용하여 동일 Episode와 미래정보가 Train과 Test에 섞이지 않게 해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "scikit-learn Common Pitfalls and TimeSeriesSplit",
+      "source_urls": [
+        "https://scikit-learn.org/stable/common_pitfalls",
+        "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "chronological_group_split",
+          "statement": "산업 시계열에서는 시간순 분할과 설비·배치·제품 단위 그룹 분할을 이용하여 동일 사건이나 미래정보가 학습 집합과 시험 집합에 혼입되지 않도록 한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "scikit-learn Common Pitfalls and TimeSeriesSplit",
+          "source_urls": [
+            "https://scikit-learn.org/stable/common_pitfalls",
+            "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+          ],
+          "reason": "시간분할은 미래 데이터로 학습하는 문제를 막도록 설계된다. 같은 설비·배치·사건이 양쪽에 있으면 일반화 범위를 왜곡할 수 있어 그룹 경계도 검증 설계에 반영한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "class_imbalance",
+      "statement": "고장과 이상 Event가 희소한 Class Imbalance 문제에서는 Accuracy만으로 성능을 판단하지 말고 Sampling, Class Weight, Precision, Recall과 PR 관점으로 평가한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Google ML Crash Course classification, confusion and metrics; Google ML Crash Course and Glossary, ML fundamentals",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://developers.google.com/machine-learning/glossary"
+      ],
+      "reason": "희소 양성에서는 정확도가 다수 클래스로 편향될 수 있어 precision·recall과 문턱별 PR 평가를 확인했다. 표본 재조정·클래스 가중은 모델 학습 선택이며 원래 분포의 시험을 대체하지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "confusion_matrix",
+      "statement": "Binary Classification은 TP, FP, TN, FN의 Confusion Matrix로 결과를 구분하여 오경보와 미검출을 별도로 해석해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Google ML Crash Course classification, confusion and metrics",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "confusion_matrix",
+          "statement": "이진 분류의 혼동행렬은 결과를 TP, FP, TN 및 FN으로 구분하여 오경보와 미검출을 별도로 해석할 수 있게 한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Google ML Crash Course classification, confusion and metrics",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+            "https://developers.google.com/machine-learning/glossary/fundamentals"
+          ],
+          "reason": "혼동행렬이 예측과 실제의 조합으로 TP·FP·TN·FN을 나눈다. FP와 FN은 각각 오경보 및 미검출에 대응한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "data_leakage",
+      "statement": "데이터 누설은 예측시점에 사용할 수 없는 미래정보, 목표변수에서 파생된 정보 또는 동일 사건의 중복표본이 학습에 유입되어 성능을 과대평가하게 되는 현상이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "scikit-learn Common Pitfalls and TimeSeriesSplit",
+      "source_urls": [
+        "https://scikit-learn.org/stable/common_pitfalls",
+        "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+      ],
+      "reason": "예측시점에 이용 불가능한 정보로 생기는 낙관적 성능을 확인했다. 중복 사건 또는 결과 파생 변수는 이 원칙에 따라 분할과 특징생성에서 통제한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "f1_metric",
+      "statement": "F1 Score는 Precision과 Recall의 조화평균으로 두 지표의 균형을 요약하지만 비용과 운전조건을 단독으로 대체하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Google ML Crash Course classification, confusion and metrics",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "f1_metric",
+          "statement": "F1 점수는 정밀도와 재현율의 조화평균으로 두 지표의 균형을 요약한다. 비용 및 운전조건의 평가를 단독으로 대체하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Google ML Crash Course classification, confusion and metrics",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+            "https://developers.google.com/machine-learning/glossary/fundamentals"
+          ],
+          "reason": "F1=2PR/(P+R)로 정밀도·재현율의 조화평균이다. 위험, 확인 비용이나 운전부하에 대한 개별 손실을 반영하지 않는다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "false_alarm_miss_tradeoff",
+      "statement": "판정 임계값을 낮추면 일반적으로 재현율이 높아지고 오경보도 증가할 수 있다. 미검출 비용, 확인인력 및 정비부하를 함께 고려하여 임계값을 선정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Google ML Crash Course classification, confusion and metrics",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ],
+      "reason": "고정 점수에서 임계값을 낮추면 양성 판정 집합이 커져 TP와 FP가 감소하지 않는다. 선택은 미검출과 오경보 비용에 달려 있다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "feature_engineering_context",
+      "statement": "특징공학은 원시데이터를 공정지식과 시간적 맥락에 맞게 통계량, 변화율, 시간창, 주파수 또는 상태특징으로 변환하는 과정이다. 예측시점 이후의 정보는 포함하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Google ML Crash Course and Glossary, ML fundamentals; scikit-learn Common Pitfalls and TimeSeriesSplit",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://developers.google.com/machine-learning/glossary",
+        "https://scikit-learn.org/stable/common_pitfalls",
+        "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+      ],
+      "reason": "원천 입력의 특징 변환과 미래정보가 변환에 새어 들어가는 위험을 확인했다. 열거된 모든 주파수·상태 특징 변환을 일반 절차로 규정한 것은 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "precision_metric",
+      "statement": "Precision은 모델이 Positive로 판정한 사례 중 실제 Positive의 비율이며 오경보가 많은 경우 낮아진다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Google ML Crash Course classification, confusion and metrics",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ],
+      "reason": "precision은 TP/(TP+FP)이며 TP가 일정할 때 FP 증가가 지표를 낮춘다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "predictive_maintenance_scope",
+      "statement": "예지정비는 상태데이터로 고장 가능성, 열화상태 또는 정비시점을 추정하여 계획정비를 지원한다. 모든 고장을 제거하는 것은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA/SP-2016-6105 Supplement; NASA Prognostics Center uncertainty and RUL",
+      "source_urls": [
+        "https://ntrs.nasa.gov/api/citations/20170007239/downloads/20170007239.pdf",
+        "https://ntrs.nasa.gov/api/citations/20140008653/downloads/20140008653.pdf"
+      ],
+      "reason": "진단이 현재 이상을 가려내고 예후분석이 고장·열화 진행을 추정하여 의사결정을 지원함을 확인했다. 예측 결과만으로 고장을 방지할 수는 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "recall_metric",
+      "statement": "Recall은 실제 Positive 중 모델이 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Google ML Crash Course classification, confusion and metrics",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "recall_metric",
+          "statement": "재현율(recall)은 실제 양성 사례 중 모델이 양성으로 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Google ML Crash Course classification, confusion and metrics",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+            "https://developers.google.com/machine-learning/glossary/fundamentals"
+          ],
+          "reason": "recall은 TP/(TP+FN)이며 실제 양성에서 미검출을 별도로 추적할 수 있다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "remaining_useful_life_uncertainty",
+      "statement": "Remaining Useful Life는 현재 상태에서 정의된 고장기준까지 남은 시간 또는 Cycle의 추정치이며 불확실성, 신뢰구간과 적용조건을 함께 제시해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA/SP-2016-6105 Supplement; NASA Prognostics Center uncertainty and RUL",
+      "source_urls": [
+        "https://ntrs.nasa.gov/api/citations/20170007239/downloads/20170007239.pdf",
+        "https://ntrs.nasa.gov/api/citations/20140008653/downloads/20140008653.pdf"
+      ],
+      "reason": "RUL은 현재 상태에서 정의된 기능 한계 또는 수명 종료까지 남은 시간·사이클 추정이다. 운전조건과 모델 불확실성을 함께 다룬다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "supervised_learning",
+      "statement": "지도학습은 입력과 정답 라벨 사이의 관계를 학습하며 분류, 회귀 및 일부 예측 문제에 적용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Google ML Crash Course and Glossary, ML fundamentals",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://developers.google.com/machine-learning/glossary"
+      ],
+      "reason": "라벨과 입력의 관계를 학습하여 분류 또는 회귀하는 지도학습 정의를 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "task_type_selection",
+      "statement": "Classification은 범주를, Regression은 연속값을, Forecasting은 미래 시계열을 예측하므로 목표변수와 의사결정 방식에 맞게 문제를 정의해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Google ML Crash Course and Glossary, ML fundamentals",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://developers.google.com/machine-learning/glossary"
+      ],
+      "reason": "범주와 수치의 출력 차이 및 미래 시점의 목표가 있는 예측 문제의 구분을 확인했다. 시계열 예측도 목표에 따라 회귀 또는 분류 모델로 구현될 수 있다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "train_validation_test_separation",
+      "statement": "Training Set은 Parameter 학습에, Validation Set은 Model과 Hyperparameter 선택에, Test Set은 최종 일반화 성능 확인에 사용하며 역할을 분리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Google ML Crash Course and Glossary, ML fundamentals; scikit-learn Common Pitfalls and TimeSeriesSplit",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://developers.google.com/machine-learning/glossary",
+        "https://scikit-learn.org/stable/common_pitfalls",
+        "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+          "anchor_id": "train_validation_test_separation",
+          "statement": "학습 집합은 파라미터 학습에, 검증 집합은 모델과 하이퍼파라미터 선택에, 시험 집합은 최종 일반화 성능 평가에 사용한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Google ML Crash Course and Glossary, ML fundamentals; scikit-learn Common Pitfalls and TimeSeriesSplit",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course",
+            "https://developers.google.com/machine-learning/glossary",
+            "https://scikit-learn.org/stable/common_pitfalls",
+            "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+          ],
+          "reason": "학습·검증·최종 시험의 역할을 구분한다. 시험 데이터는 모델 선택과 전처리 적합에 사용하지 않아야 한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "unsupervised_learning",
+      "statement": "Unsupervised Learning은 정답 Label 없이 구조, 군집 또는 정상 패턴을 학습할 수 있으나 결과의 현장 타당성 검토와 별도 평가가 필요하다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Google ML Crash Course and Glossary, ML fundamentals; NIST AI RMF 1.0, Map and Measure",
+      "source_urls": [
+        "https://developers.google.com/machine-learning/crash-course",
+        "https://developers.google.com/machine-learning/glossary",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+      ],
+      "reason": "비지도 모델은 정답 라벨 없이 구조를 찾지만, 그 군집 또는 이상이 공정 의미를 갖는지는 독립 데이터와 현장 판단으로 평가해야 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_aas_open_model_optional",
+      "statement": "Asset Administration Shell(AAS) 같은 표준화된 digital representation은 asset identification, submodel과 property/relationship 구조를 이용해 cross-system exchange를 지원할 수 있으나, 특정 표준 하나를 사용했다는 사실만으로 semantic completeness나 interoperability가 자동 보장되는 것은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IDTA-01001 AAS Metamodel, asset information, administration, and identifiers",
+      "source_urls": [
+        "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2025/08/IDTA-01001-3-1-1_AAS-Specification_Part1_Metamodel.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+          "anchor_id": "iiot_aas_open_model_optional",
+          "statement": "자산관리셸(AAS)과 같은 표준화된 디지털 표현은 자산 식별정보, 서브모델, 속성 및 관계를 이용하여 시스템 간 교환을 지원할 수 있다. 특정 표준의 사용만으로 의미의 완전성이나 상호운용성이 보장되지는 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IDTA-01001 AAS Metamodel, asset information, administration, and identifiers",
+          "source_urls": [
+            "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2025/08/IDTA-01001-3-1-1_AAS-Specification_Part1_Metamodel.pdf"
+          ],
+          "reason": "AAS의 자산 식별, 서브모델·속성·관계를 확인했다. 실제 상호운용성에는 사용자가 일치시킨 의미 식별자와 교환 프로필이 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_api_event_interface_contract",
+      "statement": "플랫폼 인터페이스는 API, 이벤트·메시지, 파일·배치 등의 방식에 맞게 스키마, 버전, 멱등성, 순서, 재시도, 타임아웃 및 오류 처리를 정의하여 생산자와 소비자 사이의 계약을 명확히 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Azure Asynchronous Messaging and Competing Consumers architecture guidance; IDTA-01001 AAS Metamodel, asset information, administration, and identifiers",
+      "source_urls": [
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/messaging",
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
+        "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2025/08/IDTA-01001-3-1-1_AAS-Specification_Part1_Metamodel.pdf"
+      ],
+      "reason": "메시징 선택에 따라 순서·중복·재시도 특성이 다르다. API·배치까지 포함한 생산자-소비자 계약에는 실제 선택한 스키마 및 버전·실패 동작을 명시한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_asset_model_version_lifecycle",
+      "statement": "Asset Model과 schema는 설비 변경, firmware·configuration, software release와 engineering revision에 따라 version을 관리하고, 생산·분석 결과가 어떤 asset/model version과 연결되는지 추적할 수 있어야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IDTA-01001 AAS Metamodel, asset information, administration, and identifiers; NIST SP 800-82r3 §§2.3, 5.2.3, 6.2.4 and App. F",
+      "source_urls": [
+        "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2025/08/IDTA-01001-3-1-1_AAS-Specification_Part1_Metamodel.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "AAS 관리 속성의 version/revision 및 OT 구성변경 추적 근거를 확인했다. 생산 분석과 펌웨어 버전을 직접 연결하는 공통 레코드 규칙은 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_asset_namespace_identifier",
+      "statement": "자산 계층, 이름공간 및 전역 또는 조직 내에서 일관된 식별자를 정의하여 동일 자산의 기기, 엣지, MES, Historian, 클라우드 및 설계문서 표현을 연결하고 중복·충돌을 방지한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "IDTA-01001 AAS Metamodel, asset information, administration, and identifiers; OPC UA Part 4 DataValue and Part 8 EUInformation",
+      "source_urls": [
+        "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2025/08/IDTA-01001-3-1-1_AAS-Specification_Part1_Metamodel.pdf",
+        "https://reference.opcfoundation.org/specs/OPC-10000-4/7.11",
+        "https://reference.opcfoundation.org/specs/OPC-10000-8/5.6.4"
+      ],
+      "reason": "안정된 자산 식별자와 namespace로 모델 노드를 연결하는 방식이다. MES·히스토리언·설계문서 간 실제 연결은 프로젝트의 식별자 정책에서 결정한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_availability_resilience_rto_rpo",
+      "statement": "IIoT 서비스는 업무 중요도에 따라 다중화, 장애전환, 백업·복원 및 재해복구를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의한다. OT 제어 안전성은 플랫폼 가용성과 구분하여 보장한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 §§2.3, 5.2.3, 6.2.4 and App. F",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "복구 목표와 계층별 백업·복구, 가용성을 고려하는 OT 설계를 확인했다. 플랫폼 장애 복구와 보호작동의 안전시간은 별도 검증한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_data_contract_timestamp_quality_context",
+      "statement": "IIoT 데이터 계약은 값뿐 아니라 단위, 타임스탬프, 품질, 발생원 식별자, 계측범위, 자산·맥락정보 및 스키마 버전을 포함하여 계층 간 동일한 의미를 유지하도록 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "OPC UA Part 4 DataValue and Part 8 EUInformation; IDTA-01001 AAS Metamodel, asset information, administration, and identifiers",
+      "source_urls": [
+        "https://reference.opcfoundation.org/specs/OPC-10000-4/7.11",
+        "https://reference.opcfoundation.org/specs/OPC-10000-8/5.6.4",
+        "https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2025/08/IDTA-01001-3-1-1_AAS-Specification_Part1_Metamodel.pdf"
+      ],
+      "reason": "DataValue의 값·품질·타임스탬프와 엔지니어링 단위, AAS의 자산 맥락은 확인했다. 데이터 계약에 모든 항목이 반드시 포함된다는 공통 프로파일은 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_data_privacy_residency_governance",
+      "statement": "클라우드 및 사업장 간 데이터 이용에서는 산업기밀, 개인정보, 계약·규제 요구사항과 데이터 소재지를 고려하여 수집 최소화, 접근정책, 보존 및 외부 반출 경계를 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-144 cloud security/privacy, and SP 1800-36 trusted IoT onboarding",
+      "source_urls": [
+        "https://csrc.nist.gov/pubs/sp/800/144/final",
+        "https://csrc.nist.gov/pubs/sp/1800/36/final"
+      ],
+      "reason": "외부 클라우드의 데이터 소재지·법률·개인정보·접근 책임을 평가하는 NIST 원칙을 확인했다. 구체 보존과 반출 제한은 계약·관할에 따라 정한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_device_edge_fleet_management",
+      "statement": "대규모 IIoT 운영에서는 기기·엣지의 목록, 건전성, 연결성, 저장공간·CPU·메모리, 소프트웨어·펌웨어·구성 버전, 인증서 만료 및 알람을 집단 단위로 감시하고 일괄·순차 변경을 통제한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Azure IoT Hub monitoring, automatic management and device update deployments; Azure IoT Edge offline operation and production checklist",
+      "source_urls": [
+        "https://learn.microsoft.com/en-us/azure/iot-hub/monitor-iot-hub-reference",
+        "https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-automatic-device-management",
+        "https://learn.microsoft.com/en-us/azure/iot-hub-device-update/device-update-deployments",
+        "https://learn.microsoft.com/en-us/azure/iot-edge/offline-capabilities",
+        "https://learn.microsoft.com/en-us/azure/iot-edge/production-checklist"
+      ],
+      "reason": "등록 기기 수, 연결과 상태 지표, 태그 그룹의 집단 관리 및 일괄 배포를 확인했다. 모든 자원 지표와 인증서 수명 감시가 기본 제공된다는 증거는 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_edge_device_onboarding_identity",
+      "statement": "기기 등록(onboarding)은 자산 식별 확인, 자격증명·인증서 발급, 구성 기준선, 데이터 매핑 및 소유권 등록을 포함한다. 임의로 연결된 기기를 자동으로 신뢰하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-144 cloud security/privacy, and SP 1800-36 trusted IoT onboarding; NIST SP 800-82r3 §§2.3, 5.2.3, 6.2.4 and App. F",
+      "source_urls": [
+        "https://csrc.nist.gov/pubs/sp/800/144/final",
+        "https://csrc.nist.gov/pubs/sp/1800/36/final",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "신뢰된 네트워크 온보딩은 기기 식별과 자격증명을 확인·설정하며 임의 접속 장치에 신뢰를 부여하지 않는다. 소유권·데이터 매핑은 애플리케이션 정책이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_observability_logs_metrics_traces",
+      "statement": "IIoT 플랫폼은 기기·엣지·플랫폼의 지표, 로그, 이벤트 및 필요시 분산 추적·상관 ID를 이용하여 수집지연, 메시지 손실, 자원 포화, 인터페이스 오류 및 전체 데이터 경로의 상태를 관찰한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "OpenTelemetry Signals and Context propagation; Azure IoT Hub monitoring, automatic management and device update deployments",
+      "source_urls": [
+        "https://opentelemetry.io/docs/concepts/signals/",
+        "https://opentelemetry.io/docs/concepts/context-propagation/",
+        "https://learn.microsoft.com/en-us/azure/iot-hub/monitor-iot-hub-reference",
+        "https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-automatic-device-management",
+        "https://learn.microsoft.com/en-us/azure/iot-hub-device-update/device-update-deployments"
+      ],
+      "reason": "장치·서비스의 메트릭과 로그 및 분산 상관 식별을 계층간 지연과 오류 진단에 적용할 수 있다. 모든 손실 및 포화 지표를 자동 확보하는 것은 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_offline_degraded_mode",
+      "statement": "클라우드, WAN 또는 플랫폼 단절에 대비하여 엣지 버퍼 용량, 데이터 만료·우선순위, 현장 대체운전·기능저하 모드, 재접속 후 누적 데이터 재전송 및 상태 재동기화를 설계한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Azure IoT Edge offline operation and production checklist",
+      "source_urls": [
+        "https://learn.microsoft.com/en-us/azure/iot-edge/offline-capabilities",
+        "https://learn.microsoft.com/en-us/azure/iot-edge/production-checklist"
+      ],
+      "reason": "엣지의 로컬 저장과 오프라인 동작, TTL·디스크 제약, 연결 복구 후 전송을 확인했다. 현장 대체운전과 상태 동기화는 적용 시스템에 맞춰 별도 시험한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_ot_control_boundary",
+      "statement": "실시간 제어·Interlock·SIS처럼 결정성·안전성이 요구되는 기능은 통신 단절이나 Cloud 지연에 의존하지 않도록 OT 제어경계를 보존하고, IIoT 분석·최적화 계층은 제어 안정성을 침해하지 않는 방식으로 연계해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 §§2.3, 5.2.3, 6.2.4 and App. F; Azure IoT Edge offline operation and production checklist",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://learn.microsoft.com/en-us/azure/iot-edge/offline-capabilities",
+        "https://learn.microsoft.com/en-us/azure/iot-edge/production-checklist"
+      ],
+      "reason": "OT 응답기한 및 안전 가용성을 외부망 장애에서 보존해야 한다. 로컬 제어·인터록·SIS 경계를 유지하고 상위 분석을 분리하는 것은 이 요구의 설계 적용이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_remote_update_rollback",
+      "statement": "원격 software/firmware/configuration 배포는 compatibility, signed artifact·integrity, 단계적 rollout, health check와 rollback/recovery 경로를 가져야 하며 실패 시 제어기능의 안전한 상태와 현장 복구 가능성을 보존해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Azure IoT Hub monitoring, automatic management and device update deployments; NIST SP 800-82r3 §§2.3, 5.2.3, 6.2.4 and App. F",
+      "source_urls": [
+        "https://learn.microsoft.com/en-us/azure/iot-hub/monitor-iot-hub-reference",
+        "https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-automatic-device-management",
+        "https://learn.microsoft.com/en-us/azure/iot-hub-device-update/device-update-deployments",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "배포 그룹과 시용·실패 후 롤백, OT 변경 전 승인 원칙을 확인했다. 모든 플랫폼의 서명검증 및 현장 안전상태는 해당 구현에서 별도로 확인해야 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_scalability_capacity_multi_site",
+      "statement": "Platform scalability는 device/tag/event 수, sampling/message rate, storage growth, retention, concurrent consumer와 multi-site 연결을 기준으로 capacity를 계획하고, scale-out 시 ordering·partition·consistency와 비용 영향을 함께 검토해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Azure IoT Hub scaling and quotas; Azure Asynchronous Messaging and Competing Consumers architecture guidance",
+      "source_urls": [
+        "https://learn.microsoft.com/en-us/Azure/architecture/guide/iot/scale-iot-solution-azure",
+        "https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-devguide-quotas-throttling",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/messaging",
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers"
+      ],
+      "reason": "기기 수·메시지 발생률·소비 경로의 처리량과 한도를 계산한다. 파티션과 소비자 확대는 소비 순서 및 일관성·비용에 영향을 준다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_security_zero_trust_least_privilege",
+      "statement": "IIoT 보안은 자산 식별, 인증, 인가, 최소권한, 네트워크 분리, 암호화, 인증서·키 수명주기 및 감사를 계층별로 적용하고 OT의 가용성·안전성 요구와 함께 설계한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 §§2.3, 5.2.3, 6.2.4 and App. F; NIST SP 800-144 cloud security/privacy, and SP 1800-36 trusted IoT onboarding",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://csrc.nist.gov/pubs/sp/800/144/final",
+        "https://csrc.nist.gov/pubs/sp/1800/36/final"
+      ],
+      "reason": "자산과 신뢰된 등록, 역할별 접근, 분리, 암호보호와 감사 원칙을 확인했다. 각 통제는 OT 가용성·안전성 및 가능한 기기 기능에 맞춰 적용한다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "Partial Batch 07. Product and design examples are limited to the documented configuration or application scope."
+}

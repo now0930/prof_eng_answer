@@ -1,0 +1,53 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "vibratory_gyroscope_coriolis_angular_rate_sensing",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_09.json",
+  "applied_anchor_ids": [
+    "vibratory_gyroscope_coriolis_angular_rate_sensing_anchor_02",
+    "vibratory_gyroscope_coriolis_angular_rate_sensing_anchor_03",
+    "vibratory_gyroscope_coriolis_angular_rate_sensing_anchor_05"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "vibratory_gyroscope_coriolis_angular_rate_sensing_anchor_01",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "vibratory_gyroscope_coriolis_angular_rate_sensing_anchor_04",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/vibratory_gyroscope_coriolis_angular_rate_sensing/fact_anchor.json": "9269ceae07b77d40ac3341e1d8845b7c58c415da",
+    "rubrics/topic_packs/vibratory_gyroscope_coriolis_angular_rate_sensing/logic_check.json": "657d991874f0fa54ac820a2db5e408d063e34545",
+    "rubrics/topic_packs/vibratory_gyroscope_coriolis_angular_rate_sensing/model_answer.json": "78e0cb25c61effa0a21050a74591f4941fb0dc04",
+    "rubrics/topic_packs/vibratory_gyroscope_coriolis_angular_rate_sensing/topic_importance.json": "8fc2bf3b9d0cb770b7396a909a6c56de43d4f518"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/vibratory_gyroscope_coriolis_angular_rate_sensing/fact_anchor.json",
+      "anchor_id": "vibratory_gyroscope_coriolis_angular_rate_sensing_anchor_02",
+      "before": "진동 자이로에서는 구동 질량의 진동속도와 본체 회전각속도에 비례하는 코리올리 응답이 구동축과 직교하는 감지축에 나타난다.",
+      "after": "진동 자이로에서는 구동 질량의 진동속도와 본체의 회전각속도에 비례하는 코리올리 응답이 구동축과 직교하는 감지축에서 나타난다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/vibratory_gyroscope_coriolis_angular_rate_sensing/fact_anchor.json",
+      "anchor_id": "vibratory_gyroscope_coriolis_angular_rate_sensing_anchor_03",
+      "before": "Ω와 v(t)가 수직일 때 코리올리 힘의 순간 크기는 2m|Ω||v(t)|이며, |v(t)|가 0이 아닌 시점에는 |Ω|=|F_C(t)|/(2m|v(t)|)이다.",
+      "after": "Ω와 v(t)가 수직이면 순간 코리올리 힘의 크기는 2m|Ω||v(t)|이다. |v(t)|가 0이 아닌 시점에서 |Ω|=|F_C(t)|/(2m|v(t)|)로 나타낼 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/vibratory_gyroscope_coriolis_angular_rate_sensing/fact_anchor.json",
+      "anchor_id": "vibratory_gyroscope_coriolis_angular_rate_sensing_anchor_05",
+      "before": "대표적인 진동 자이로는 코리올리 응답에 따른 횡방향 변위·진동을 검출하고, 힘 재평형 방식은 교정된 피드백량을 이용할 수 있다. 구동·감지 동특성과 교정에 따라 각속도 출력이 정해진다.",
+      "after": "대표적인 진동 자이로는 코리올리 응답에 따른 횡방향 변위 또는 진동을 검출한다. 힘 재평형 방식은 교정된 피드백량을 이용할 수 있으며, 각속도 출력은 구동·감지 동특성과 교정에 따라 결정된다.",
+      "occurrences": 1
+    }
+  ]
+}

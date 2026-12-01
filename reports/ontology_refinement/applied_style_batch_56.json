@@ -1,0 +1,316 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+  "review_basis": "Direct before/after wording comparison; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_25.json",
+  "applied_anchor_ids": [
+    "etc_qubit_vs_classical_bit",
+    "etc_superposition_role",
+    "etc_interference_role",
+    "etc_gate_model",
+    "etc_annealing_boundary",
+    "etc_hybrid_quantum_classical",
+    "etc_problem_fit_first",
+    "etc_optimization_candidate",
+    "etc_estimation_candidate",
+    "etc_output_sampling_bottleneck",
+    "etc_noise_decoherence",
+    "etc_latency_determinism",
+    "etc_quantum_sensing_boundary",
+    "etc_classical_baseline_benchmark",
+    "etc_pilot_verification",
+    "etc_tco_skills_integration",
+    "etc_security_governance"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "etc_quantum_computing_definition",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "etc_measurement_readout",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "etc_entanglement_role",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "etc_offline_supervisory_boundary",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "etc_data_encoding_bottleneck",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "etc_error_mitigation_correction_boundary",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "etc_scale_quality_tradeoff",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "etc_plc_dcs_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "etc_readiness_maturity",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "etc_emerging_technology_framework",
+      "reason": "RELATION_REVIEW"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json": "f41a35096accf1227fd184445918e219daa4b2ad",
+    "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json": "cebd4880095f640e90d76d49cf04ef2cdd2ae2e3",
+    "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/model_answer.json": "6f2d2bd487a1930bcb9f0c051c377befb6eead93",
+    "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/topic_importance.json": "079994fe86bb62d002dd04a25c8a2dcd6f0f2c04"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_qubit_vs_classical_bit",
+      "before": "Classical bit는 측정 가능한 0 또는 1 상태를 사용하지만 qubit는 복소확률진폭으로 표현되는 양자상태를 가지며 측정 결과는 고전적 outcome으로 얻어진다.",
+      "after": "고전 비트는 0 또는 1의 상태를 사용한다. 큐비트는 복소확률진폭으로 표현되는 양자상태를 가지며, 측정하면 고전적인 결과를 얻는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_superposition_role",
+      "before": "Superposition은 여러 basis state의 amplitude가 결합된 양자상태 표현이며 계산상 유용성은 이후 gate와 interference가 원하는 outcome의 확률을 증폭하도록 구성될 때 나타난다.",
+      "after": "중첩은 여러 기저상태를 확률진폭의 선형결합으로 표현한 양자상태이다. 계산에 활용하려면 양자 게이트와 간섭을 통해 원하는 결과의 측정확률을 높이도록 연산을 구성한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_interference_role",
+      "before": "Quantum interference는 계산경로의 amplitude가 강화 또는 상쇄되도록 설계해 원하는 결과의 측정확률을 변화시키는 핵심 메커니즘이다.",
+      "after": "양자 간섭은 계산 경로에 대응하는 확률진폭의 보강과 상쇄를 이용하여 원하는 결과의 측정확률을 변화시키는 원리이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_gate_model",
+      "before": "Gate-based quantum computing은 초기화된 qubit에 quantum gate sequence를 적용하고 측정하는 회로모델로서 범용 알고리즘 표현을 지향한다.",
+      "after": "게이트 기반 양자컴퓨팅은 초기화된 큐비트에 일련의 양자 게이트를 적용하고 측정하는 회로모델이다. 범용 양자 알고리즘의 표현을 지향한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_annealing_boundary",
+      "before": "Quantum annealing은 주로 최적화 문제를 energy landscape의 낮은 상태 탐색으로 매핑하는 접근이며 gate-based quantum computing과 동일한 하드웨어·알고리즘 모델이 아니다.",
+      "after": "양자 어닐링은 주로 최적화 문제를 에너지 지형의 낮은 에너지 상태 탐색으로 변환하여 처리하는 방법이다. 게이트 기반 양자컴퓨팅과는 하드웨어 및 알고리즘 모델이 다르다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_hybrid_quantum_classical",
+      "before": "산업 적용에서는 문제 전처리·데이터관리·최적화 outer loop·검증을 classical system이 담당하고 quantum processor가 일부 subproblem을 처리하는 hybrid quantum-classical 구조가 현실적인 평가 단위가 될 수 있다.",
+      "after": "하이브리드 양자-고전 계산 구조에서는 고전 컴퓨터가 문제 전처리, 데이터 관리, 외부 최적화 반복 및 결과 검증을 담당하고 양자 프로세서는 일부 하위 문제를 처리한다. 산업 적용성 평가에서는 이러한 전체 계산 구조를 검토할 수 있다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_problem_fit_first",
+      "before": "양자컴퓨팅 도입은 기술 자체가 아니라 계산문제의 구조와 bottleneck을 먼저 정의하고 classical baseline 대비 개선 가능성이 있는 subproblem인지 판별하는 problem-fit 절차에서 시작해야 한다.",
+      "after": "양자컴퓨팅 도입을 검토할 때에는 계산문제의 구조와 병목을 먼저 정의하고, 기존 고전 계산 방법을 기준으로 개선 가능성이 있는 하위 문제인지 판단한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_optimization_candidate",
+      "before": "공정·생산·에너지·정비 계획의 조합최적화나 제한조건 최적화는 quantum 또는 quantum-inspired 접근을 검토할 수 있는 후보지만 실제 우위는 problem encoding, scale, hardware, algorithm, classical solver baseline으로 검증해야 한다.",
+      "after": "공정, 생산, 에너지 및 정비 계획의 조합최적화와 제약조건 최적화는 양자 또는 양자 모사(quantum-inspired) 접근법의 검토 후보이다. 실제 우위는 문제 인코딩, 규모, 하드웨어, 알고리즘 및 고전 최적화 방법과의 비교를 통해 검증한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_estimation_candidate",
+      "before": "Parameter estimation·state estimation·inverse problem·uncertainty evaluation과 같은 계산집약적 분석도 연구·실증 후보가 될 수 있으나 plant data 구조와 알고리즘 적합성, 정확도, 계산시간을 classical method와 비교해야 한다.",
+      "after": "파라미터 추정, 상태 추정, 역문제 및 불확도 평가 등 계산집약적 분석은 연구·실증 후보가 될 수 있다. 공정 데이터의 구조, 알고리즘 적합성, 정확도 및 계산시간을 고전 계산 방법과 비교한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_output_sampling_bottleneck",
+      "before": "Quantum processor의 결과는 measurement와 sampling을 거쳐 고전적 값으로 해석되므로 필요한 confidence와 shot 수, 후처리 비용을 end-to-end latency와 정확도 평가에 포함해야 한다.",
+      "after": "양자 프로세서의 출력은 측정과 표본추출을 통해 고전적인 값으로 해석된다. 요구 신뢰수준, 반복 측정 횟수(shot 수) 및 후처리 비용을 전체 처리 지연시간과 정확도 평가에 반영한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_noise_decoherence",
+      "before": "실제 quantum hardware는 gate·readout error, decoherence 등 noise 영향을 받으므로 circuit depth와 fidelity, 반복성, error mitigation 또는 correction 요구가 적용성에 직접 영향을 준다.",
+      "after": "실제 양자 하드웨어는 게이트 오류, 판독 오류 및 결어긋남(decoherence) 등의 영향을 받는다. 회로 깊이, 충실도, 반복성 및 오류 완화·오류 정정 요구는 적용성에 직접 영향을 준다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_latency_determinism",
+      "before": "제어 적용성 평가에서는 quantum execution time뿐 아니라 queue, network, state preparation, repeated shots, classical optimization loop를 포함한 end-to-end latency와 jitter·determinism 요구를 비교해야 한다.",
+      "after": "제어 적용성 평가에서는 양자 연산시간뿐 아니라 대기열, 네트워크, 상태 준비, 반복 측정 및 고전 최적화 반복을 포함한 전체 지연시간을 고려한다. 이를 요구 지연시간, 지터 및 결정성 조건과 비교한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_quantum_sensing_boundary",
+      "before": "Quantum sensing은 quantum state의 민감도를 이용하는 측정기술 영역이고 quantum computing은 계산처리 영역이므로 관련 신기술이라는 공통점이 있어도 동일 기술로 취급하지 않는다.",
+      "after": "양자 센싱은 양자상태의 민감도를 이용하는 측정기술이며, 양자컴퓨팅은 양자상태를 이용하는 계산기술이다. 관련 기술이라는 공통점은 있으나 동일한 기술은 아니다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_classical_baseline_benchmark",
+      "before": "Quantum approach의 가치판단은 동일 문제·동일 품질기준에서 검증된 classical solver 또는 existing control-analysis workflow와 accuracy, runtime, resource, robustness를 비교해야 한다.",
+      "after": "양자 접근법의 가치는 동일한 문제와 품질기준에서 검증된 고전 계산 방법 또는 기존 제어분석 절차와 비교하여 평가한다. 비교 항목에는 정확도, 실행시간, 자원 및 강건성이 포함된다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_pilot_verification",
+      "before": "현장 도입 전에는 representative dataset과 problem instance로 PoC/pilot을 수행하고 solution quality, repeatability, latency, failure handling, interface recovery를 acceptance criterion으로 검증해야 한다.",
+      "after": "현장 적용 전에 대표 데이터와 문제 사례를 이용해 개념검증(PoC) 또는 실증시험을 수행한다. 해의 품질, 반복성, 지연시간, 장애 대응 및 인터페이스 복구를 합격기준에 따라 검증한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_tco_skills_integration",
+      "before": "도입성 평가에는 compute access 비용뿐 아니라 network/interface, classical orchestration, data engineering, specialist skill, verification, support, migration과 legacy coexistence를 포함한 lifecycle TCO를 반영해야 한다.",
+      "after": "도입성 평가에서는 계산 자원 이용비용뿐 아니라 네트워크와 인터페이스, 고전 계산의 연계·조정, 데이터 엔지니어링, 전문인력, 검증, 지원, 전환 및 기존 시스템과의 공존에 필요한 수명주기 총소유비용(TCO)을 고려한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "anchor_id": "etc_security_governance",
+      "before": "신기술을 OT/IT 환경에 연결할 때는 data exposure, external compute dependency, access control, model/algorithm provenance, change control과 auditability를 architecture risk로 평가해야 한다.",
+      "after": "신기술을 OT/IT 환경에 연결할 때에는 데이터 노출, 외부 계산 자원 의존성, 접근제어, 모델 및 알고리즘의 출처·이력, 변경관리 및 감사 가능성을 시스템 구조의 위험요인으로 평가한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_qubit_vs_classical_bit",
+      "before": "Classical bit는 측정 가능한 0 또는 1 상태를 사용하지만 qubit는 복소확률진폭으로 표현되는 양자상태를 가지며 측정 결과는 고전적 outcome으로 얻어진다.",
+      "after": "고전 비트는 0 또는 1의 상태를 사용한다. 큐비트는 복소확률진폭으로 표현되는 양자상태를 가지며, 측정하면 고전적인 결과를 얻는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_superposition_role",
+      "before": "Superposition은 여러 basis state의 amplitude가 결합된 양자상태 표현이며 계산상 유용성은 이후 gate와 interference가 원하는 outcome의 확률을 증폭하도록 구성될 때 나타난다.",
+      "after": "중첩은 여러 기저상태를 확률진폭의 선형결합으로 표현한 양자상태이다. 계산에 활용하려면 양자 게이트와 간섭을 통해 원하는 결과의 측정확률을 높이도록 연산을 구성한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_interference_role",
+      "before": "Quantum interference는 계산경로의 amplitude가 강화 또는 상쇄되도록 설계해 원하는 결과의 측정확률을 변화시키는 핵심 메커니즘이다.",
+      "after": "양자 간섭은 계산 경로에 대응하는 확률진폭의 보강과 상쇄를 이용하여 원하는 결과의 측정확률을 변화시키는 원리이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_gate_model",
+      "before": "Gate-based quantum computing은 초기화된 qubit에 quantum gate sequence를 적용하고 측정하는 회로모델로서 범용 알고리즘 표현을 지향한다.",
+      "after": "게이트 기반 양자컴퓨팅은 초기화된 큐비트에 일련의 양자 게이트를 적용하고 측정하는 회로모델이다. 범용 양자 알고리즘의 표현을 지향한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_annealing_boundary",
+      "before": "Quantum annealing은 주로 최적화 문제를 energy landscape의 낮은 상태 탐색으로 매핑하는 접근이며 gate-based quantum computing과 동일한 하드웨어·알고리즘 모델이 아니다.",
+      "after": "양자 어닐링은 주로 최적화 문제를 에너지 지형의 낮은 에너지 상태 탐색으로 변환하여 처리하는 방법이다. 게이트 기반 양자컴퓨팅과는 하드웨어 및 알고리즘 모델이 다르다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_hybrid_quantum_classical",
+      "before": "산업 적용에서는 문제 전처리·데이터관리·최적화 outer loop·검증을 classical system이 담당하고 quantum processor가 일부 subproblem을 처리하는 hybrid quantum-classical 구조가 현실적인 평가 단위가 될 수 있다.",
+      "after": "하이브리드 양자-고전 계산 구조에서는 고전 컴퓨터가 문제 전처리, 데이터 관리, 외부 최적화 반복 및 결과 검증을 담당하고 양자 프로세서는 일부 하위 문제를 처리한다. 산업 적용성 평가에서는 이러한 전체 계산 구조를 검토할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_problem_fit_first",
+      "before": "양자컴퓨팅 도입은 기술 자체가 아니라 계산문제의 구조와 bottleneck을 먼저 정의하고 classical baseline 대비 개선 가능성이 있는 subproblem인지 판별하는 problem-fit 절차에서 시작해야 한다.",
+      "after": "양자컴퓨팅 도입을 검토할 때에는 계산문제의 구조와 병목을 먼저 정의하고, 기존 고전 계산 방법을 기준으로 개선 가능성이 있는 하위 문제인지 판단한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_optimization_candidate",
+      "before": "공정·생산·에너지·정비 계획의 조합최적화나 제한조건 최적화는 quantum 또는 quantum-inspired 접근을 검토할 수 있는 후보지만 실제 우위는 problem encoding, scale, hardware, algorithm, classical solver baseline으로 검증해야 한다.",
+      "after": "공정, 생산, 에너지 및 정비 계획의 조합최적화와 제약조건 최적화는 양자 또는 양자 모사(quantum-inspired) 접근법의 검토 후보이다. 실제 우위는 문제 인코딩, 규모, 하드웨어, 알고리즘 및 고전 최적화 방법과의 비교를 통해 검증한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_estimation_candidate",
+      "before": "Parameter estimation·state estimation·inverse problem·uncertainty evaluation과 같은 계산집약적 분석도 연구·실증 후보가 될 수 있으나 plant data 구조와 알고리즘 적합성, 정확도, 계산시간을 classical method와 비교해야 한다.",
+      "after": "파라미터 추정, 상태 추정, 역문제 및 불확도 평가 등 계산집약적 분석은 연구·실증 후보가 될 수 있다. 공정 데이터의 구조, 알고리즘 적합성, 정확도 및 계산시간을 고전 계산 방법과 비교한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_output_sampling_bottleneck",
+      "before": "Quantum processor의 결과는 measurement와 sampling을 거쳐 고전적 값으로 해석되므로 필요한 confidence와 shot 수, 후처리 비용을 end-to-end latency와 정확도 평가에 포함해야 한다.",
+      "after": "양자 프로세서의 출력은 측정과 표본추출을 통해 고전적인 값으로 해석된다. 요구 신뢰수준, 반복 측정 횟수(shot 수) 및 후처리 비용을 전체 처리 지연시간과 정확도 평가에 반영한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_noise_decoherence",
+      "before": "실제 quantum hardware는 gate·readout error, decoherence 등 noise 영향을 받으므로 circuit depth와 fidelity, 반복성, error mitigation 또는 correction 요구가 적용성에 직접 영향을 준다.",
+      "after": "실제 양자 하드웨어는 게이트 오류, 판독 오류 및 결어긋남(decoherence) 등의 영향을 받는다. 회로 깊이, 충실도, 반복성 및 오류 완화·오류 정정 요구는 적용성에 직접 영향을 준다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_latency_determinism",
+      "before": "제어 적용성 평가에서는 quantum execution time뿐 아니라 queue, network, state preparation, repeated shots, classical optimization loop를 포함한 end-to-end latency와 jitter·determinism 요구를 비교해야 한다.",
+      "after": "제어 적용성 평가에서는 양자 연산시간뿐 아니라 대기열, 네트워크, 상태 준비, 반복 측정 및 고전 최적화 반복을 포함한 전체 지연시간을 고려한다. 이를 요구 지연시간, 지터 및 결정성 조건과 비교한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_quantum_sensing_boundary",
+      "before": "Quantum sensing은 quantum state의 민감도를 이용하는 측정기술 영역이고 quantum computing은 계산처리 영역이므로 관련 신기술이라는 공통점이 있어도 동일 기술로 취급하지 않는다.",
+      "after": "양자 센싱은 양자상태의 민감도를 이용하는 측정기술이며, 양자컴퓨팅은 양자상태를 이용하는 계산기술이다. 관련 기술이라는 공통점은 있으나 동일한 기술은 아니다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_classical_baseline_benchmark",
+      "before": "Quantum approach의 가치판단은 동일 문제·동일 품질기준에서 검증된 classical solver 또는 existing control-analysis workflow와 accuracy, runtime, resource, robustness를 비교해야 한다.",
+      "after": "양자 접근법의 가치는 동일한 문제와 품질기준에서 검증된 고전 계산 방법 또는 기존 제어분석 절차와 비교하여 평가한다. 비교 항목에는 정확도, 실행시간, 자원 및 강건성이 포함된다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_pilot_verification",
+      "before": "현장 도입 전에는 representative dataset과 problem instance로 PoC/pilot을 수행하고 solution quality, repeatability, latency, failure handling, interface recovery를 acceptance criterion으로 검증해야 한다.",
+      "after": "현장 적용 전에 대표 데이터와 문제 사례를 이용해 개념검증(PoC) 또는 실증시험을 수행한다. 해의 품질, 반복성, 지연시간, 장애 대응 및 인터페이스 복구를 합격기준에 따라 검증한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_tco_skills_integration",
+      "before": "도입성 평가에는 compute access 비용뿐 아니라 network/interface, classical orchestration, data engineering, specialist skill, verification, support, migration과 legacy coexistence를 포함한 lifecycle TCO를 반영해야 한다.",
+      "after": "도입성 평가에서는 계산 자원 이용비용뿐 아니라 네트워크와 인터페이스, 고전 계산의 연계·조정, 데이터 엔지니어링, 전문인력, 검증, 지원, 전환 및 기존 시스템과의 공존에 필요한 수명주기 총소유비용(TCO)을 고려한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "anchor_id": "etc_security_governance",
+      "before": "신기술을 OT/IT 환경에 연결할 때는 data exposure, external compute dependency, access control, model/algorithm provenance, change control과 auditability를 architecture risk로 평가해야 한다.",
+      "after": "신기술을 OT/IT 환경에 연결할 때에는 데이터 노출, 외부 계산 자원 의존성, 접근제어, 모델 및 알고리즘의 출처·이력, 변경관리 및 감사 가능성을 시스템 구조의 위험요인으로 평가한다.",
+      "occurrences": 1
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "status": "FROZEN_SOURCE_RESTORED_FOR_EXISTING_CONTENT_REGRESSIONS",
+  "reason": "Fifteen observed existing content regressions check conditions and stable source vocabulary tied to approved Facts. Revert each complete unapproved wording edit to its frozen a4dc source; do not edit the tests, append keywords to new prose, alter approved Registry records, or refresh approval hashes.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
+  "rows": [
+    {
+      "test": "test_balance_seal_loading_fact_is_product_specific_not_universal",
+      "fact_id": "balanced_trim_seal_loading_is_construction_and_condition_specific",
+      "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
+      "anchor_id": "balance_seal_loading",
+      "current_statement": "평형 실의 하중은 차압, 초기 예압, 형상, 온도 및 마모에 따라 달라진다.",
+      "restored_statement": "Balance seal loading은 differential pressure, preload, geometry, temperature와 wear에 의존한다."
+    },
+    {
+      "test": "test_balanced_trim_actuator_force_benefit_is_case_specific",
+      "fact_id": "balanced_trim_force_advantage_is_case_specific_in_high_dp_or_large_valves",
+      "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
+      "anchor_id": "clean_high_dp_large_size_application",
+      "current_statement": "청정 유체의 높은 차압 조건이나 대형 밸브 적용에서는 평형형 트림을 통한 추력 저감의 이점을 운전조건에 맞추어 평가한다.",
+      "restored_statement": "Clean high-ΔP 또는 large-size service에서 balanced trim의 thrust-reduction 이점을 조건부로 평가한다."
+    },
+    {
+      "test": "test_vendor_force_seal_and_maintenance_data_are_model_specific",
+      "fact_id": "balanced_trim_selection_should_be_reconciled_with_vendor_force_and_seal_data",
+      "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
+      "anchor_id": "vendor_cutaway_force_table_crosscheck",
+      "current_statement": "제조사의 단면도, 유효면적·힘 자료, 밀봉 한계 및 정비자료를 교차 검증한다.",
+      "restored_statement": "Vendor cutaway, effective-area·force table, seal limit와 maintenance data를 교차 검증한다."
+    },
+    {
+      "test": "test_extreme_temperature_balanced_seal_checks_are_model_specific",
+      "fact_id": "balanced_trim_extreme_temperature_seal_checks_are_model_specific",
+      "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
+      "anchor_id": "high_temperature_cryogenic_seal_limit",
+      "current_statement": "고온 및 극저온 조건에서는 밀봉재질, 간극, 마찰 및 누설 한계를 확인한다.",
+      "restored_statement": "High-temperature와 cryogenic service에서는 seal material, clearance, friction과 leakage limit를 확인한다."
+    },
+    {
+      "test": "test_elastomer_seal_degradation_modes_are_conditional_not_universal",
+      "fact_id": "balanced_trim_elastomer_seal_compatibility_and_failure_modes_are_condition_specific",
+      "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
+      "anchor_id": "fluid_compatibility_seal_degradation",
+      "current_statement": "탄성체 실의 재료 적합성과 운전조건은 유체에 의한 팽윤·수축 및 물성 변화, 온도·압력·간극에 따른 압출 위험, 가스 투과·감압 손상 및 동적 마찰 마모 중 해당 재료와 구조에 관련된 항목으로 평가한다. 모든 밀봉재료와 구조에 같은 고장 양상이 나타난다고 일반화하지 않는다.",
+      "restored_statement": "탄성체 seal의 재료 적합성과 service 조건을 평가할 때 유체에 의한 팽윤·수축 및 물성 변화, 온도·압력·clearance에 따른 압출 위험, 가스 투과·감압 손상과 동적 마찰 마모를 실제 재료·구조에 해당하는 항목으로 확인한다. 이 고장 양상이 모든 seal 재료와 구조에 공통으로 적용된다고 일반화하지 않는다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[15]",
+    "$.llm_profile.truth_schema[30]",
+    "$.llm_profile.truth_schema[35]",
+    "$.llm_profile.truth_schema[32]",
+    "$.anchors[15].statement",
+    "$.anchors[15].accepted_explanations[0]",
+    "$.anchors[15].claim",
+    "$.core_facts[15]",
+    "$.anchors[30].statement",
+    "$.anchors[30].accepted_explanations[0]",
+    "$.anchors[30].claim",
+    "$.core_facts[30]",
+    "$.anchors[35].statement",
+    "$.anchors[35].accepted_explanations[0]",
+    "$.anchors[35].claim",
+    "$.core_facts[35]",
+    "$.anchors[32].statement",
+    "$.anchors[32].accepted_explanations[0]",
+    "$.anchors[32].claim",
+    "$.core_facts[32]",
+    "$.anchors[33].statement",
+    "$.anchors[33].claim"
+  ],
+  "score_effect": "none"
+}

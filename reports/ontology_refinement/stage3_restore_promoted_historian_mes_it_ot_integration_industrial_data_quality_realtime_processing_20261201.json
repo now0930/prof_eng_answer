@@ -1,0 +1,154 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "data_governance_assigns_accountability_for_definitions_quality_access_changes_and_remediation",
+      "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+      "anchor_id": "data_governance_ownership",
+      "statement_sha256": "3fb44aaae21e0591751c9e54f0942904048227a0a512d329e4455d9ab9f595e6",
+      "topic_source_sha256": "b7346b49e8068ad7e0288b03c870a2a1cfb06bfabdbc1bbfbe241314aced1580",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "GOVUK-DATA-OWNERSHIP-AND-STEWARDSHIP-MODEL"
+      ],
+      "changed_statement": "데이터 거버넌스는 데이터 소유자와 관리책임자, 데이터 정의, 품질규칙, 접근권한, 변경승인 및 문제조치 책임을 정한다.",
+      "restored_statement": "Data Governance는 데이터 Owner·Steward, 정의, 품질규칙, 접근권한, 변경승인과 문제조치 책임을 정한다."
+    },
+    {
+      "fact_id": "edge_gateway_supports_configured_protocol_translation_buffering_and_store_forward_without_enterprise_governance",
+      "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+      "anchor_id": "edge_gateway_role",
+      "statement_sha256": "27d5d49c028b40d162790a0ef33608a138272543567f3c53801e21dc50ad22f4",
+      "topic_source_sha256": "b7346b49e8068ad7e0288b03c870a2a1cfb06bfabdbc1bbfbe241314aced1580",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "MICROSOFT-AZURE-IOT-EDGE-GATEWAY-AND-OFFLINE-CAPABILITIES",
+        "OPC-FOUNDATION-CLOUD-REFERENCE-ARCHITECTURE-GOVERNANCE"
+      ],
+      "changed_statement": "엣지와 게이트웨이는 현장 프로토콜 처리, 버퍼링, 전처리, 품질 매핑 및 저장 후 전달을 수행할 수 있으나 중앙의 맥락정보와 데이터 관리체계를 대체하지 않는다.",
+      "restored_statement": "Edge와 Gateway는 현장 Protocol 수용, Buffering, 전처리, 품질 매핑과 Store-and-forward를 수행할 수 있으나 중앙 Context와 Governance를 대체하지 않는다."
+    },
+    {
+      "fact_id": "event_records_capture_transient_occurrences_while_state_values_describe_current_or_retained_state",
+      "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+      "anchor_id": "event_snapshot_distinction",
+      "statement_sha256": "c16c33b38078cadd816f5f65619bcd771ce3b980c5cf99b9af4f5ad678887f75",
+      "topic_source_sha256": "b7346b49e8068ad7e0288b03c870a2a1cfb06bfabdbc1bbfbe241314aced1580",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "OPC-UA-PART3-EVENT-MODEL",
+        "OPC-UA-PART9-CONDITION-STATE",
+        "OPC-UA-PART11-HISTORICAL-EVENT-ORDER"
+      ],
+      "changed_statement": "이벤트 기록과 상태 스냅샷은 목적이 다르다. 사건의 순서와 원인을 분석하려면 상태 변화 기록과 순서정보가 필요하다.",
+      "restored_statement": "Event와 상태 Snapshot은 목적이 다르며 Event 순서·원인 분석에는 상태 변화 기록과 Sequence 정보가 필요하다."
+    },
+    {
+      "fact_id": "historian_bad_uncertain_quality_propagation",
+      "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+      "anchor_id": "bad_uncertain_propagation",
+      "statement_sha256": "354f4bf823ca61b3c61f530997b6b55398ca7e2c9f5cc01c51737801df5f6ba7",
+      "topic_source_sha256": "b7346b49e8068ad7e0288b03c870a2a1cfb06bfabdbc1bbfbe241314aced1580",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "OPC-FOUNDATION-OPC10000-4-STATUSCODE-VALUE",
+        "OPC-FOUNDATION-OPC10000-13-AGGREGATE-QUALITY"
+      ],
+      "changed_statement": "Bad 또는 Uncertain 데이터는 정상 유효값이나 0으로 묵시적으로 변환하지 않는다. 원래 품질, 대체 규칙, 추정 여부와 사용 제한을 전달한다.",
+      "restored_statement": "Bad·Uncertain 데이터는 유효값이나 0으로 묵시 변환하지 말고 원 품질, 대체 규칙, 추정 여부와 사용 제한을 전파해야 한다."
+    },
+    {
+      "fact_id": "isa95_functional_information_boundaries_and_ot_security_require_layered_integration_design",
+      "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+      "anchor_id": "it_ot_layered_integration",
+      "statement_sha256": "f2cab89cc8429f994419b6e1c277f5b7dd0b114c229c60141c21b6165dedd58f",
+      "topic_source_sha256": "b7346b49e8068ad7e0288b03c870a2a1cfb06bfabdbc1bbfbe241314aced1580",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "ISA95-ENTERPRISE-CONTROL-INTEGRATION",
+        "NIST-SP800-82R3-OT-SECURITY",
+        "OPC-FOUNDATION-CLOUD-REFERENCE-ARCHITECTURE-GOVERNANCE"
+      ],
+      "changed_statement": "IT/OT 통합에서는 제어 안정성을 유지하면서 엣지, 게이트웨이, Historian, MES 및 ERP 사이의 책임, 데이터 계약과 보안 경계를 계층적으로 설계한다.",
+      "restored_statement": "IT/OT 통합은 제어 안정성을 보존하면서 Edge·Gateway·Historian·MES·ERP 사이의 책임, 데이터 계약과 보안 경계를 계층적으로 설계해야 한다."
+    },
+    {
+      "fact_id": "semantic_interoperability_requires_shared_meanings_metadata_and_quality_timestamp_mapping_beyond_transport",
+      "topic_id": "historian_mes_it_ot_integration_industrial_data_quality_realtime_processing",
+      "anchor_id": "semantic_interoperability",
+      "statement_sha256": "74412ccfe187b85cd0d250f2c5274f7b923d27fac3e652bba59b5c9fb723c7ed",
+      "topic_source_sha256": "b7346b49e8068ad7e0288b03c870a2a1cfb06bfabdbc1bbfbe241314aced1580",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "OPC-FOUNDATION-CLOUD-REFERENCE-ARCHITECTURE-SEMANTICS",
+        "OPC-UA-DATAVALUE-STATUS-TIMESTAMP",
+        "OPC-UA-ISA95-DOMAIN-INFORMATION-MODEL"
+      ],
+      "changed_statement": "통신 프로토콜의 연결에 성공하더라도 단위, 품질, 타임스탬프, 식별자 및 맥락정보의 의미가 일치하지 않으면 의미적 상호운용성을 확보할 수 없다.",
+      "restored_statement": "Protocol 연결이 성공해도 단위, 품질, Timestamp, 식별자와 Context가 일치하지 않으면 Semantic Interoperability는 달성되지 않는다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[21].claim",
+    "$.llm_profile.truth_schema[21].description",
+    "$.llm_profile.truth_schema[6].claim",
+    "$.llm_profile.truth_schema[6].description",
+    "$.llm_profile.truth_schema[26].claim",
+    "$.llm_profile.truth_schema[26].description",
+    "$.llm_profile.truth_schema[10].claim",
+    "$.llm_profile.truth_schema[10].description",
+    "$.llm_profile.truth_schema[5].claim",
+    "$.llm_profile.truth_schema[5].description",
+    "$.llm_profile.truth_schema[28].claim",
+    "$.llm_profile.truth_schema[28].description",
+    "$.anchors[21].statement",
+    "$.anchors[21].accepted_explanations[0]",
+    "$.anchors[21].claim",
+    "$.anchors[21].description",
+    "$.core_facts[21]",
+    "$.anchors[6].statement",
+    "$.anchors[6].accepted_explanations[0]",
+    "$.anchors[6].claim",
+    "$.anchors[6].description",
+    "$.core_facts[6]",
+    "$.anchors[26].statement",
+    "$.anchors[26].accepted_explanations[0]",
+    "$.anchors[26].claim",
+    "$.anchors[26].description",
+    "$.core_facts[26]",
+    "$.anchors[10].statement",
+    "$.anchors[10].accepted_explanations[0]",
+    "$.anchors[10].claim",
+    "$.anchors[10].description",
+    "$.core_facts[10]",
+    "$.anchors[5].statement",
+    "$.anchors[5].accepted_explanations[0]",
+    "$.anchors[5].claim",
+    "$.anchors[5].description",
+    "$.core_facts[5]",
+    "$.anchors[28].statement",
+    "$.anchors[28].accepted_explanations[0]",
+    "$.anchors[28].claim",
+    "$.anchors[28].description",
+    "$.core_facts[28]",
+    "$.recommended_outline[6].points[0]",
+    "$.routing_field_points[21]",
+    "$.recommended_outline[1].points[1]",
+    "$.routing_field_points[6]",
+    "$.recommended_outline[5].points[2]",
+    "$.routing_field_points[26]",
+    "$.recommended_outline[3].points[1]",
+    "$.routing_field_points[10]",
+    "$.recommended_outline[1].points[0]",
+    "$.routing_field_points[5]",
+    "$.recommended_outline[4].points[4]",
+    "$.routing_field_points[28]"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "thermocouple_temperature_sensor_seebeck_reference_junction_compensation",
+  "review_basis": "Direct before/after comparison of technical meaning, equations, conditions and polarity; user-directed wording application on draft branch. No new independent technical source approval or scoring eligibility claimed. Registry, identifiers, weights, required flags and keywords unchanged.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_02.json",
+  "applied_anchor_ids": [
+    "thermocouple_law_of_intermediate_metals",
+    "thermocouple_law_of_intermediate_temperatures",
+    "thermocouple_nonlinearity_reference_tables_polynomial_conversion",
+    "thermocouple_fault_diagnostics_open_polarity_cjc_validation"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "thermocouple_temperature_measurement_chain",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "thermocouple_seebeck_effect_dissimilar_conductors",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "thermocouple_measures_temperature_difference",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "thermocouple_reference_junction_compensation",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "thermocouple_type_material_range_atmosphere_selection",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "thermocouple_extension_compensating_wire_polarity",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "thermocouple_junction_construction_response_isolation",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "thermocouple_thermowell_installation_dynamic_error",
+      "reason": "발생한다에서 발생할 수 있다로 변경되어 단정 수준 재검토 필요."
+    },
+    {
+      "anchor_id": "thermocouple_signal_conditioning_noise_grounding",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "thermocouple_calibration_tolerance_uncertainty_drift",
+      "reason": "SPLIT_PROPOSAL"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json": "5ea6a5d552f19247f20b02e356f79d25fdda35e0",
+    "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/logic_check.json": "74e434e4ed1698d8e3c0a068c68a0abb9b6273c6",
+    "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/model_answer.json": "5f2bc9ac20f81de9a2e36b98321201c669d569ef",
+    "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/topic_importance.json": "e3a91d721e32eb952b42d51322197fa4641b4405"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+      "anchor_id": "thermocouple_law_of_intermediate_metals",
+      "before": "열전대 회로에 제3의 금속이 삽입되더라도 그 금속과 열전대 재료 사이에 형성된 두 접점이 동일한 온도에 있으면 순 열기전력은 변하지 않는다. 따라서 단자대, 커넥터와 계측기 내부 도체를 사용할 수 있다. 다만 두 접점의 온도가 다르거나 등온 조건이 깨지면 추가 오차가 발생할 수 있다.",
+      "after": "열전대 회로에 제3의 금속을 삽입하더라도 그 금속과 열전대 재료 사이의 두 접점 온도가 같으면 순 열기전력은 변하지 않는다. 이 원리에 따라 단자대, 커넥터 및 계측기 내부 도체를 사용할 수 있다. 두 접점의 온도가 다르거나 등온 조건이 성립하지 않으면 추가 오차가 발생할 수 있다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+      "anchor_id": "thermocouple_law_of_intermediate_temperatures",
+      "before": "열전대의 기준접점 온도를 변경할 때 열기전력은 중간온도 법칙에 따라 합성할 수 있다. E(T1,T3) = E(T1,T2) + E(T2,T3) 이 관계는 기준접점 보상과 표준 열기전력표 환산의 이론적 근거이다.",
+      "after": "열전대의 중간온도 법칙에 따르면 E(T1,T3)=E(T1,T2)+E(T2,T3)가 성립한다. 이 관계는 기준접점 온도 변경에 따른 열기전력 합성과 기준접점 보상 및 표준 열기전력표 환산의 근거이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+      "anchor_id": "thermocouple_nonlinearity_reference_tables_polynomial_conversion",
+      "before": "열전대 열기전력과 온도의 관계는 비선형이다. 따라서 열전대 종류별 표준 열기전력표 또는 표준 다항식을 사용하여 전압을 온도로 환산한다. 열전대 종류가 다르면 동일한 전압-온도 변환식을 사용할 수 없다. 다항식 적용 범위와 단위를 확인해야 하며, 범위 밖 외삽은 제한해야 한다.",
+      "after": "열전대의 열기전력과 온도 사이의 관계는 비선형이므로 형식별 표준 열기전력표 또는 표준 다항식으로 전압을 온도로 환산한다. 열전대 형식이 다르면 동일한 변환식을 사용할 수 없다. 다항식의 적용 범위와 단위를 확인하고 범위 밖 외삽은 제한한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+      "anchor_id": "thermocouple_fault_diagnostics_open_polarity_cjc_validation",
+      "before": "열전대 측정 loop의 이상을 진단할 때에는 transmitter/DAQ의 configured type, 극성과 extension/compensation wire의 적합성, 단자 접속 및 해당 장치의 cold-junction compensation 경로를 확인한다. Open-circuit detection은 장치가 이를 지원할 때 확인하고, 필요하면 기준 온도기·전압원과 비교하여 sensor, wiring, reference-junction compensation 및 readout 문제를 분리한다. 절연·접지·노이즈·열화 검사는 이상 증상과 설치조건에 관련되는 범위에서 선정한다.",
+      "after": "열전대 측정 루프의 이상을 진단할 때에는 트랜스미터 또는 데이터 수집장치의 설정 형식, 극성, 연장·보상도선의 적합성, 단자 접속 및 기준접점 보상 경로를 확인한다. 단선 감지는 장치가 해당 기능을 지원할 때 확인한다. 필요하면 기준온도계나 기준전압원과 비교하여 센서, 배선, 기준접점 보상 및 판독장치의 이상을 구분한다. 절연, 접지, 잡음 및 열화 검사는 이상 증상과 설치조건에 맞게 선정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/model_answer.json",
+      "anchor_id": "thermocouple_law_of_intermediate_metals",
+      "before": "열전대 회로에 제3의 금속이 삽입되더라도 그 금속과 열전대 재료 사이에 형성된 두 접점이 동일한 온도에 있으면 순 열기전력은 변하지 않는다. 따라서 단자대, 커넥터와 계측기 내부 도체를 사용할 수 있다. 다만 두 접점의 온도가 다르거나 등온 조건이 깨지면 추가 오차가 발생할 수 있다.",
+      "after": "열전대 회로에 제3의 금속을 삽입하더라도 그 금속과 열전대 재료 사이의 두 접점 온도가 같으면 순 열기전력은 변하지 않는다. 이 원리에 따라 단자대, 커넥터 및 계측기 내부 도체를 사용할 수 있다. 두 접점의 온도가 다르거나 등온 조건이 성립하지 않으면 추가 오차가 발생할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/model_answer.json",
+      "anchor_id": "thermocouple_law_of_intermediate_temperatures",
+      "before": "열전대의 기준접점 온도를 변경할 때 열기전력은 중간온도 법칙에 따라 합성할 수 있다. E(T1,T3) = E(T1,T2) + E(T2,T3) 이 관계는 기준접점 보상과 표준 열기전력표 환산의 이론적 근거이다.",
+      "after": "열전대의 중간온도 법칙에 따르면 E(T1,T3)=E(T1,T2)+E(T2,T3)가 성립한다. 이 관계는 기준접점 온도 변경에 따른 열기전력 합성과 기준접점 보상 및 표준 열기전력표 환산의 근거이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/model_answer.json",
+      "anchor_id": "thermocouple_nonlinearity_reference_tables_polynomial_conversion",
+      "before": "열전대 열기전력과 온도의 관계는 비선형이다. 따라서 열전대 종류별 표준 열기전력표 또는 표준 다항식을 사용하여 전압을 온도로 환산한다. 열전대 종류가 다르면 동일한 전압-온도 변환식을 사용할 수 없다. 다항식 적용 범위와 단위를 확인해야 하며, 범위 밖 외삽은 제한해야 한다.",
+      "after": "열전대의 열기전력과 온도 사이의 관계는 비선형이므로 형식별 표준 열기전력표 또는 표준 다항식으로 전압을 온도로 환산한다. 열전대 형식이 다르면 동일한 변환식을 사용할 수 없다. 다항식의 적용 범위와 단위를 확인하고 범위 밖 외삽은 제한한다.",
+      "occurrences": 1
+    }
+  ]
+}

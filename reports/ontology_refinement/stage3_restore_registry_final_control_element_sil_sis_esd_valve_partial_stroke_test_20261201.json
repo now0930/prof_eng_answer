@@ -1,0 +1,102 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+  "rows": [
+    {
+      "fact_id": "sif_final_element_package_can_include_actuator_solenoid_and_support",
+      "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+      "anchor_id": "valve_actuator_solenoid_architecture",
+      "current_statement": "ESD 밸브 조립체의 밸브, 트림, 구동기, 솔레노이드, 위치표시, 부속기기 및 유틸리티별 고장모드와 시험 가능성을 평가한다.",
+      "restored_statement": "ESD valve package는 valve body와 trim, actuator, solenoid-operated valve, position indication, accessories와 utility interface로 구성될 수 있다. 각 component의 failure mode와 testability를 분리해 평가한다."
+    },
+    {
+      "fact_id": "dormant_sis_valves_can_hide_sticking_degradation",
+      "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+      "anchor_id": "hidden_stuck_failure",
+      "current_statement": "장시간 움직이지 않는 밸브에는 부식, 침적, 스틱션, 마찰, 씰 열화 및 링크 고장이 잠재할 수 있으므로 진단과 정기시험을 통해 확인한다.",
+      "restored_statement": "Valve가 정상 운전 위치에 장기간 머물면 corrosion, deposit, stiction, packing friction, actuator seal degradation와 linkage fault가 demand 전까지 숨을 수 있다. Hidden failure는 diagnostics와 proof test의 핵심 대상이다."
+    },
+    {
+      "fact_id": "independent_series_sif_pfd_combines_by_complement_product",
+      "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+      "anchor_id": "series_subsystem_pfd",
+      "current_statement": "직렬 SIF의 PFDavg는 각 부분계통의 고장확률과 의존성을 고려하여 산정한다. 독립성 가정에 따른 정확식과 작은 고장확률에서의 근사식을 구분한다.",
+      "restored_statement": "Sensor, logic solver와 final element가 모두 성공해야 하는 series SIF에서 subsystem PFD를 결합한다. Exact independent expression과 small-probability approximation을 구분하고 dependency를 별도 검토한다."
+    },
+    {
+      "fact_id": "proof_test_coverage_is_tested_fraction_of_relevant_failures",
+      "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+      "anchor_id": "proof_test_coverage_definition",
+      "current_statement": "정기시험 커버리지(PTC)는 온라인 진단으로 검출되지 않은 위험고장 중 해당 정기시험으로 검출할 수 있는 부분을 나타낸다. 고장모드와 시험 단계의 대응을 근거로 평가한다.",
+      "restored_statement": "Proof Test Coverage(PTC)는 proof test가 otherwise undetected dangerous failure 중 검출 가능한 비율이다. Procedure 이름이 아니라 failure-mode-to-test-step mapping으로 근거를 제시한다."
+    },
+    {
+      "fact_id": "pst_detects_only_architecture_and_procedure_covered_fault_modes",
+      "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+      "anchor_id": "pst_detectable_failure_set",
+      "current_statement": "PST는 밸브 고착, 솔레노이드·구동기 경로 고장, 초기 이동 실패 및 위치 피드백 고장 중 시험 구조와 절차로 검출할 수 있는 일부를 확인한다.",
+      "restored_statement": "PST는 일부 sticking, solenoid 또는 actuator path fault, movement 시작 실패와 selected position-feedback fault를 검출할 수 있다. 실제 detectable set은 architecture와 procedure에 따라 달라진다."
+    },
+    {
+      "fact_id": "sif_acceptance_criteria_trace_to_defined_safety_requirements",
+      "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+      "anchor_id": "acceptance_criteria_and_srs_traceability",
+      "current_statement": "안전 방향, 트립시간, 최종 위치, 누설, 경보, 시험 커버리지 및 복구의 합격 기준을 SRS에 추적하며 시험 조건과 측정 불확도를 고려한다.",
+      "restored_statement": "Safe direction, trip time, final position, leakage, diagnostic alarm, test coverage와 restoration criterion은 SRS requirement에 trace한다. Pass/fail은 측정 uncertainty와 test condition을 포함해 정의한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.candidate_extraction.key_terms[78]",
+    "$.llm_profile.truth_schema[5]",
+    "$.llm_profile.candidate_extraction.key_terms[115]",
+    "$.llm_profile.truth_schema[10]",
+    "$.llm_profile.candidate_extraction.key_terms[166]",
+    "$.llm_profile.truth_schema[17]",
+    "$.llm_profile.candidate_extraction.key_terms[187]",
+    "$.llm_profile.truth_schema[20]",
+    "$.llm_profile.candidate_extraction.key_terms[202]",
+    "$.llm_profile.truth_schema[22]",
+    "$.llm_profile.candidate_extraction.key_terms[377]",
+    "$.llm_profile.truth_schema[46]",
+    "$.anchors[5].statement",
+    "$.anchors[5].keywords[5]",
+    "$.anchors[5].core_terms[5]",
+    "$.anchors[5].accepted_explanations[0]",
+    "$.anchors[5].claim",
+    "$.core_facts[5]",
+    "$.anchors[10].statement",
+    "$.anchors[10].keywords[5]",
+    "$.anchors[10].core_terms[5]",
+    "$.anchors[10].accepted_explanations[0]",
+    "$.anchors[10].claim",
+    "$.core_facts[10]",
+    "$.anchors[17].statement",
+    "$.anchors[17].keywords[5]",
+    "$.anchors[17].core_terms[5]",
+    "$.anchors[17].accepted_explanations[0]",
+    "$.anchors[17].claim",
+    "$.core_facts[17]",
+    "$.anchors[20].statement",
+    "$.anchors[20].keywords[5]",
+    "$.anchors[20].core_terms[5]",
+    "$.anchors[20].accepted_explanations[0]",
+    "$.anchors[20].claim",
+    "$.core_facts[20]",
+    "$.anchors[22].statement",
+    "$.anchors[22].keywords[5]",
+    "$.anchors[22].core_terms[5]",
+    "$.anchors[22].accepted_explanations[0]",
+    "$.anchors[22].claim",
+    "$.core_facts[22]",
+    "$.anchors[46].statement",
+    "$.anchors[46].keywords[5]",
+    "$.anchors[46].core_terms[5]",
+    "$.anchors[46].accepted_explanations[0]",
+    "$.anchors[46].claim",
+    "$.core_facts[46]"
+  ],
+  "score_effect": "none"
+}

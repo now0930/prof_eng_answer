@@ -1,0 +1,248 @@
+{
+  "batch": 6,
+  "segment": 3,
+  "total": 17,
+  "source": {
+    "title": "Official engineering publications, manufacturer guidance and technical standards documentation",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 10,
+    "PARTIALLY_SUPPORTED": 6,
+    "DERIVED_WITH_SCOPE": 1
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_derating_rule",
+      "statement": "Derating은 component stress를 rating 한계에서 충분히 떨어뜨려 reliability margin을 확보하는 설계수단이며 적용 비율은 부품종류·manufacturer data·프로젝트 requirement에 따라 정하므로 모든 부품에 하나의 고정 percentage를 적용하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA GSFC EEE-INST-002 §6.5 및 부품군별 Table 4",
+      "source_urls": [
+        "https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/EEE-INST-002_add1.pdf"
+      ],
+      "reason": "부품군별 스트레스 감액과 프로젝트 승인에 따른 별도 계획을 명시한다. GSFC 우주비행 부품에 대한 적용 사례이며 수치 자체를 제어패널에 이식할 근거는 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_dfm_dfa",
+      "statement": "양산 전 제조·조립 용이성(DFM/DFA)을 검토하여 부품 방향, 접근성, 공구·작업공간, 조립순서, 오삽입 방지, 검사 가능성, 작업 편차 및 수리·재작업 가능성을 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA NPR 7123.1C Appendix G §G.8 Production Readiness Review",
+      "source_urls": [
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all"
+      ],
+      "reason": "양산·조립 효율을 위한 DFM 검토와 생산절차 및 자료 준비를 확인했다. 공구 접근, 오삽입 방지, 재작업성 등 개별 체크항목 전부는 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_panel_layout",
+      "statement": "패널 배치는 전원·열·노이즈 발생원과 민감한 I/O의 위치, 정비 공간, 공기흐름, 단자 접근성, 케이블 인입 및 교체성을 고려하여 기능 분할과 물리 배치를 일치시킨다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Rockwell 1770-4.1, Raceway Layout Considerations; Rittal Industrial Enclosure Solutions, climate control",
+      "source_urls": [
+        "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf",
+        "https://www.rittal.com/us-en_US/Company/Rittal-Stories/Industrial-Enclosure-Solutions-A-Buying-Guide-for-Panel-Builders-Machine-Builders-System-Integrators"
+      ],
+      "reason": "Rockwell은 I/O 위치를 배선 경로 설계보다 먼저 정하고 도체 종류별로 분리하도록 안내한다. Rittal은 냉각경로와 열부하 검토를 뒷받침한다. 단자 접근성과 교체성의 구체 기준은 해당 설비의 설치지침이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_power_protection",
+      "statement": "Power input과 distribution에는 적용 requirement에 따라 overcurrent, reverse polarity, over/undervoltage, surge/transient, short-circuit 또는 branch isolation protection을 배치하고 protection coordination과 정상동작 영향도 함께 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Rockwell 1770-4.1, Power Distribution 및 Surge-suppression",
+      "source_urls": [
+        "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1770-in041_-en-p.pdf"
+      ],
+      "reason": "전원 배전과 유도성 부하의 서지 억제 필요성을 확인했다. 역극성·저전압 검출, 분기 단락 보호 및 상하위 보호협조를 하나로 규정하는 근거는 확보하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_prototype_not_production",
+      "statement": "시제품 기능시험 합격만으로 부품 공급, 허용오차 분포, 조립 편차, 공정능력, 생산시험 커버리지 및 형상관리가 입증되는 것은 아니므로 양산 준비 완료와 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA NPR 7123.1C Appendix G §G.8 Production Readiness Review",
+      "source_urls": [
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all"
+      ],
+      "reason": "NASA의 생산준비 검토는 중요 부품 및 BOM 외에도 제조·품질·조립 작업 준비를 확인한다. 기능시험 결과 하나로 양산 준비가 입증되지 않는다는 판단을 뒷받침하며, 세부 공정능력 입증 방식은 제품별이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_thermal_design",
+      "statement": "Panel/product thermal design은 component loss, enclosure 내부 heat accumulation, ambient condition, ventilation/cooling path와 hotspot을 고려하고 온도상승이 component rating·reliability를 침해하지 않는지 계산 또는 시험 evidence로 검증한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Rittal Industrial Enclosure Solutions, climate control; EPLAN, Calculation of the Total Power Dissipation of Switch Gears",
+      "source_urls": [
+        "https://www.rittal.com/us-en_US/Company/Rittal-Stories/Industrial-Enclosure-Solutions-A-Buying-Guide-for-Panel-Builders-Machine-Builders-System-Integrators",
+        "https://www.eplan.help/en-US/Infoportal/Content/Plattform/2027/Content/htm/cabinetgui_k_verlustleistungprinzip.htm"
+      ],
+      "reason": "설치 부품 손실, 외기와 함체 조건, 공기 흐름 및 냉각 방식으로 온도를 산정하는 설계를 확인했다. 국소 핫스팟과 부품별 신뢰성 한계의 검증 절차는 확인된 발췌에 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "anchor_id": "sw02_first_out",
+      "statement": "First-out은 연쇄 Trip에서 가장 먼저 발생한 유효 원인을 시간순으로 고정하여 후속 결과신호와 구분하는 기능이며, 원인진단과 복구 판단에 사용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt, ModEL Introduction to Instrumentation Ch. 2, process alarm annunciators; Lessons in Electric Circuits Vol. V Ch. 8, troubleshooting",
+      "source_urls": [
+        "https://ibiblio.org/kuphaldt/socratic/model/mod_introinst.pdf",
+        "https://www.ibiblio.org/kuphaldt/electricCircuits/Ref/REF_8.html"
+      ],
+      "reason": "첫 입력을 다른 연쇄 경보와 구별한다는 기능 및 트립 진단 용도를 확인했다. 가장 먼저 검출된 신호와 물리적 근본원인은 동일하다고 단정할 수 없다. 시간 분해능·동시 입력 판정과 복구 승인에 대한 근거는 별도다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_schedule_dependencies",
+      "statement": "Schedule은 설계승인, 구매·제작, 소프트웨어 구현, 시험환경, FAT, 현장설치, SAT, 시운전과 인수의 선후관계 및 critical path를 반영한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "GAO-16-89G Schedule Assessment Guide, Best Practices 1, 2 and 6",
+      "source_urls": [
+        "https://www.gao.gov/assets/gao-16-89g.pdf"
+      ],
+      "reason": "모든 활동의 포착, 선후행 연결, 주공정 경로 검증을 확인했다. FAT/SAT·시운전·인수의 선후행 정의는 이 일반 지침의 계측제어 프로젝트 적용이며 계약과 설비별 상세 순서가 달라진다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "calibration_program_traceability",
+      "statement": "NIST metrological traceability는 측정결과가 불확도를 기여하는 문서화된 끊김 없는 교정 사슬을 통해 기준과 연결되는 특성이다. 추적성만으로 용도 적합성이 보장되지는 않는다. 재교정 주기는 정확도 요구, 계약·법규, 기기 안정성, 환경과 과거 측정이력에 따라 정당화해야 하며 NIST가 보편 주기를 지정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST Metrological Traceability FAQ and Policy; Recommended Calibration Interval",
+      "source_urls": [
+        "https://www.nist.gov/metrology/metrological-traceability",
+        "https://www.nist.gov/calibrations/recommended-calibration-interval"
+      ],
+      "reason": "문서화된 무단절 교정 사슬과 단계별 불확도, 용도에 적합한 불확도 수준의 별도 판단을 확인했다. 재교정 주기는 계약·규정, 정확도, 기기 안정성·환경 및 측정 이력에 근거한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "deferred_maintenance_risk_control",
+      "statement": "영국 HSE Offshore Petroleum Regulator의 functional-safety inspection guide는 offshore SIS 구성품의 정비·수리·시험을 연기할 때 사업자가 정의된 deferral 관리절차를 두고, 검토·승인 역할, 위험평가, 검토·모니터링을 정하며, 예상 연기기간에 따른 위험감소 영향과 여러 SIS 구성품의 누적위험을 고려하도록 권고한다. 이는 해당 offshore SIS 지침이며 모든 산업·모든 정비에 동일한 연기기한·임시보호조치·승인체계를 법적 보편요건으로 두지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "HSE Offshore Functional Safety Inspection Guide p.30, Deferrals and Success Criteria",
+      "source_urls": [
+        "https://www.hse.gov.uk/offshore/assets/docs/functional-safety-inspection-guide.pdf"
+      ],
+      "reason": "연기 승인·검토 역할, 모니터링, 위험평가와 기간에 따른 위험감소 효과 및 복수 구성품의 누적위험을 확인했다. 해양 SIS 검사 가이드의 적용 범위다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "failure_coding_rca_bad_actor_feedback",
+      "statement": "ISO 14224:2016은 석유·천연가스·석유화학 산업의 신뢰성·정비 데이터 교환을 위해 고장 원인과 결과 등 failure data 범주 및 표준 형식을 제시하며, 정의된 failure mode를 정량·정성 분석에 활용할 수 있다고 설명한다. 이 표준은 분석·적용 방법 자체를 규정하지 않으므로 Bad Actor 기준, RCA 의무조건, 개선조치 환류 절차는 사업장·프로그램별로 정해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISO 14224:2016 공식 카탈로그 Abstract/Scope",
+      "source_urls": [
+        "https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/06/40/64076.html?browse=tc"
+      ],
+      "reason": "고장 원인·결과의 범주와 표준 교환 형식, 고장모드의 정량·정성 분석 활용 및 분석 방법 자체의 범위 제외를 확인했다. Bad Actor 및 RCA 실행 기준의 세부 사항은 이 범위에 포함되지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "inspection_findings_defect_priority_closeout",
+      "statement": "미국 OSHA 29 CFR 1910.119 적용 공정의 기계적 건전성 대상 설비에서 허용한계를 벗어난 결함은 공정안전정보에 정의된 한계를 기준으로 추가 사용 전에 시정하거나, 안전한 운전을 보장하는 필요한 조치를 취한 상태에서 안전하고 적시에 시정해야 한다. 이 규정은 모든 산업의 동일한 우선순위 산식·Work Order 형식·재시험 절차를 정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA 29 CFR 1910.119(j)(1), (j)(4)–(5)",
+      "source_urls": [
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119"
+      ],
+      "reason": "기계적 건전성 대상 설비에서 공정안전정보의 허용범위를 벗어난 결함은 추가 사용 전에 시정하거나 필요한 안전운전 조치를 갖춘 상태에서 안전하고 적시에 시정하도록 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "maintenance_configuration_backup_change_handoff",
+      "statement": "NIST SP 800-82 Rev. 3은 OT 구성 변경을 배포 전에 기록·시험·승인하고 변경을 추적하며 운전 영향을 고려하도록 권고한다. NIST SP 1339(2026)는 OT backup을 변경관리에 통합하고 정기 생성·시험 및 복구연습에서의 검토를 권고한다. 이는 지침이지 모든 정비작업 전후의 baseline 확인이나 backup 생성을 일괄 요구하는 것은 아니며, 변경통제 범위·영향받는 기록·backup 대상과 주기는 조직 및 시스템별로 정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 §§6.2.4.2–6.2.4.3; NIST SP 1339, Abstract and Manage Procedures for Backup and Recovery",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://csrc.nist.gov/pubs/sp/1339/final",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1339.pdf"
+      ],
+      "reason": "OT 변경 추적과 배포 전 기록·시험·승인, 백업의 변경관리 통합·정기 생성·시험·복구연습 검토를 확인했다. 적용 환경을 반영하도록 명시되어 있어 작업·자산별 범위와 주기를 정할 수 있다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "maintenance_criticality_risk_prioritization",
+      "statement": "정비 우선순위나 자산관리 자원배분에 위험기반 판단을 사용할 때에는 가능성만이 아니라 결과·영향과 조직이 정한 의사결정 기준도 고려해야 한다. ISO 55001은 자산관리 의사결정 기준 설정을 요구하지만, 모든 계측자산에 공통인 영향요소 목록이나 가중치를 지정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISO/TC 251, ISO 55001:2024 summary, §4.5 and planning changes",
+      "source_urls": [
+        "https://committee.iso.org/sites/tc251/home/projects/published/iso-55001.html"
+      ],
+      "reason": "의사결정 기준과 비용·위험·성과의 균형을 확인했다. 정비 우선순위의 가능성과 결과를 결합하는 구체 절차 또는 ISO 31000 해당 본문은 이 대조에서 확보하지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "maintenance_data_quality_cmms_taxonomy",
+      "statement": "ISO 14224:2016은 석유·천연가스·석유화학 산업의 RM 데이터 최소 범주(장비 taxonomy·속성, 고장 원인·결과, 정비조치·자원·결과·downtime), 표준 교환 형식 및 데이터 품질 지침을 제시한다. 이는 일관된 데이터 교환과 신뢰성·가용도 분석을 지원하지만, CMMS/EAM 사용·모든 사업장별 필드·KPI/RCA 결과의 재현성을 보장하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISO 14224:2016 공식 카탈로그 Abstract/Scope",
+      "source_urls": [
+        "https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/06/40/64076.html?browse=tc"
+      ],
+      "reason": "장비 분류·속성, 고장 원인·결과, 정비 조치·자원·결과·정지시간 및 품질관리와 교환 형식을 확인했다. 해당 산업의 데이터 범위이며 CMMS 채택이나 KPI 재현성의 보증 근거는 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "maintenance_roles_competence_permit_restoration",
+      "statement": "미국 OSHA 29 CFR 1910.147 적용범위에서 위험에너지에 노출될 수 있는 설비 정비 전에는 고용주가 에너지관리 절차·교육·정기점검을 갖추고, 권한 있는 작업자가 격리 상태를 확인해야 한다. 잠금/표찰 해제와 재가동 전에는 설비 구성품의 운전상태와 작업구역·작업자 안전을 확인하고 영향받는 작업자에게 통지한다. OSHA 29 CFR 1910.119 적용 공정에는 별도로 해당 공정의 안전작업수칙과 작업별 교육·협력사 통제가 적용된다. 이는 해당 규정의 범위에 한정되며 모든 정비에 공통인 작업허가·SIS bypass 승인·기능시험 체크리스트를 뜻하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA 29 CFR 1910.147(c)(1), (c)(7), (d)(6), (e)(1)–(2); 1910.119(f)(4), (g), (h), (j)(3)",
+      "source_urls": [
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119"
+      ],
+      "reason": "위험에너지 격리·무에너지 상태 확인, 복구 전 구성품·작업자 확인과 해제 후 기동 전 통지를 확인했다. PSM의 안전작업수칙, 교육, 계약업체 및 정비 교육 조항은 각 적용범위에서 별도로 성립한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "om_continuous_improvement_pdca_lifecycle_cost",
+      "statement": "ISO 55001:2024는 조직이 적용대상 자산을 정하고 자산관리시스템을 수립·실행·유지·개선하도록 요구하며, 자산관리 의사결정에서 비용·위험·성과의 균형을 고려한다. ISO 55000:2024는 자산수명주기 전반의 가치 실현을 강조한다. 이는 지속개선의 관리 틀을 제공하지만, 특정 KPI·교정 OOT·예비품 지표의 정기 검토와 정해진 후속조치·주기를 모든 조직에 동일하게 처방하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISO/TC 251 ISO 55001:2024 changes and ISO 55000:2024 launch notice; ISO official catalogue 55001:2024",
+      "source_urls": [
+        "https://committee.iso.org/sites/tc251/home/projects/published/iso-55001.html",
+        "https://committee.iso.org/sites/tc251/home/news/content-left-area/news-and-updates/iso-launches-new-standards-in-th.html",
+        "https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/08/30/83054.html"
+      ],
+      "reason": "자산관리시스템 범위와 지속개선 틀, 자산수명주기 가치 및 비용·위험·성과 균형을 확인했다. 특정 KPI 또는 OOT 검토 주기가 해당 문헌의 보편 요건이라는 근거는 없다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "Batch 06 partial. Items without individually assessable passages remain pending; partial support reflects specific verified subclaims. The first-out review used Kuphaldt's related published teaching materials."
+}

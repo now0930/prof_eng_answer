@@ -1,0 +1,24 @@
+{
+  "status": "FROZEN_SOURCE_RESTORED_FOR_EXISTING_CONTENT_REGRESSIONS",
+  "reason": "Fifteen observed existing content regressions check conditions and stable source vocabulary tied to approved Facts. Revert each complete unapproved wording edit to its frozen a4dc source; do not edit the tests, append keywords to new prose, alter approved Registry records, or refresh approval hashes.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "optical_laser_photoelectric_noncontact_measurement_tof_triangulation",
+  "rows": [
+    {
+      "test": "test_active_triangulation_uncertainty_fact_is_geometry_scoped_and_non_scoring",
+      "fact_id": "active_triangulation_distance_uncertainty_depends_on_geometry",
+      "topic_id": "optical_laser_photoelectric_noncontact_measurement_tof_triangulation",
+      "anchor_id": "triangulation_range_resolution_tradeoff",
+      "current_statement": "이상적 능동 삼각측량에서 거리 d가 초점거리 f보다 충분히 크면 d≈f·b/u로 나타낼 수 있다(b: 기선거리, u: 검출기 광점 좌표). 광점 좌표 불확도 δu에 의한 거리 불확도는 근사적으로 δd≈d²·δu/(f·b)이다. 동일 거리와 검출기 불확도에서는 기선거리 또는 초점거리가 커질수록 거리 불확도가 작아지고, 측정거리가 증가하면 불확도가 거리의 제곱에 비례하여 커진다. 해당 기하모델의 관계이며 제품 성능의 보증값은 아니다.",
+      "restored_statement": "이상적인 active triangulation에서 d가 초점거리 f보다 충분히 클 때 거리 d는 d≈f·b/u로 나타낼 수 있다(b: 기선거리, u: 검출기상의 spot 좌표). spot 좌표 불확도 δu에 의한 거리 불확도는 근사적으로 δd≈d²·δu/(f·b)이므로, 같은 거리와 검출기 불확도에서는 기선거리 또는 초점거리가 커질수록 거리 불확도가 작아지고, 거리가 멀어질수록 불확도가 거리의 제곱에 비례해 커진다. 이는 해당 기하 모델의 관계이며 제품의 성능 보증값은 아니다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[13]",
+    "$.anchors[13].statement",
+    "$.anchors[13].claim",
+    "$.anchors[13].description"
+  ],
+  "score_effect": "none"
+}

@@ -1,0 +1,372 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle",
+  "review_basis": "Direct before/after wording comparison; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_29.json",
+  "applied_anchor_ids": [
+    "supervised_learning",
+    "predictive_maintenance_scope",
+    "process_optimization_boundary",
+    "feature_engineering_context",
+    "representative_data",
+    "train_validation_test_separation",
+    "chronological_group_split",
+    "data_leakage",
+    "confusion_matrix",
+    "recall_metric",
+    "f1_metric",
+    "false_alarm_miss_tradeoff",
+    "decision_cost_and_lead_time",
+    "deployment_environment",
+    "model_version_traceability",
+    "production_monitoring",
+    "retraining_trigger",
+    "regression_and_champion_challenger",
+    "explainability_limits",
+    "human_review_fallback",
+    "mlops_lifecycle"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "ai_ml_dl_hierarchy",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "unsupervised_learning",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "task_type_selection",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "anomaly_detection_score_threshold",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "remaining_useful_life_uncertainty",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "class_imbalance",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "precision_metric",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "calibration_and_uncertainty",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "drift_types",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json": "5111481a99741a65584def04bcb12d224ce17193",
+    "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json": "e7efb494b962a7d2c599b3ef57dd93e590a57eaa",
+    "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/model_answer.json": "691465af1a223e8a48363dd466f66c54a40f534d",
+    "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/topic_importance.json": "857b13f2d57d80f9d9aad89c3595d6c27d93bbac"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "supervised_learning",
+      "before": "Supervised Learning은 입력과 정답 Label의 관계를 학습하며 Classification, Regression과 일부 Forecasting 문제에 사용한다.",
+      "after": "지도학습은 입력과 정답 라벨 사이의 관계를 학습하며 분류, 회귀 및 일부 예측 문제에 적용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "predictive_maintenance_scope",
+      "before": "Predictive Maintenance는 상태데이터를 이용해 고장 가능성, 열화상태 또는 정비시점을 추정하여 계획정비를 지원하지만 모든 고장을 제거하지 않는다.",
+      "after": "예지정비는 상태데이터로 고장 가능성, 열화상태 또는 정비시점을 추정하여 계획정비를 지원한다. 모든 고장을 제거하는 것은 아니다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "process_optimization_boundary",
+      "before": "Process Optimization Model은 품질, 생산량, 에너지와 제약조건의 Trade-off를 지원하며 제어출력 적용 전 안전범위, 제약, 승인과 Supervisory Control을 분리해야 한다.",
+      "after": "공정 최적화 모델은 품질, 생산량, 에너지 및 제약조건 사이의 절충을 지원한다. 제어출력을 적용하기 전에 안전범위, 제약조건, 승인 및 상위 제어의 역할을 구분한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "feature_engineering_context",
+      "before": "Feature Engineering은 원시데이터를 공정지식과 시간 Context에 맞는 통계량, 변화율, Window, 주파수 또는 상태특징으로 변환하며 미래정보를 포함해서는 안 된다.",
+      "after": "특징공학은 원시데이터를 공정지식과 시간적 맥락에 맞게 통계량, 변화율, 시간창, 주파수 또는 상태특징으로 변환하는 과정이다. 예측시점 이후의 정보는 포함하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "representative_data",
+      "before": "Training Data는 정상·고장·운전모드·제품·계절·정비상태와 Sensor 품질을 대표해야 하며 수집 편향과 Label 품질을 기록해야 한다.",
+      "after": "학습데이터는 정상·고장 상태, 운전모드, 제품, 계절, 정비상태 및 센서 품질을 대표하도록 구성하고 수집 편향과 라벨 품질을 기록한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "train_validation_test_separation",
+      "before": "Training Set은 Parameter 학습에, Validation Set은 Model과 Hyperparameter 선택에, Test Set은 최종 일반화 성능 확인에 사용하며 역할을 분리한다.",
+      "after": "학습 집합은 파라미터 학습에, 검증 집합은 모델과 하이퍼파라미터 선택에, 시험 집합은 최종 일반화 성능 평가에 사용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "chronological_group_split",
+      "before": "산업 시계열은 시간순 분할과 설비·Batch·제품 단위 Group 분할을 적용하여 동일 Episode와 미래정보가 Train과 Test에 섞이지 않게 해야 한다.",
+      "after": "산업 시계열에서는 시간순 분할과 설비·배치·제품 단위 그룹 분할을 이용하여 동일 사건이나 미래정보가 학습 집합과 시험 집합에 혼입되지 않도록 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "data_leakage",
+      "before": "Data Leakage는 예측시점에 사용할 수 없는 미래정보, Target 파생정보 또는 동일 사건의 중복표본이 학습에 유입되어 성능을 과대평가하는 현상이다.",
+      "after": "데이터 누설은 예측시점에 사용할 수 없는 미래정보, 목표변수에서 파생된 정보 또는 동일 사건의 중복표본이 학습에 유입되어 성능을 과대평가하게 되는 현상이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "confusion_matrix",
+      "before": "Binary Classification은 TP, FP, TN, FN의 Confusion Matrix로 결과를 구분하여 오경보와 미검출을 별도로 해석해야 한다.",
+      "after": "이진 분류의 혼동행렬은 결과를 TP, FP, TN 및 FN으로 구분하여 오경보와 미검출을 별도로 해석할 수 있게 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "recall_metric",
+      "before": "Recall은 실제 Positive 중 모델이 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+      "after": "재현율(recall)은 실제 양성 사례 중 모델이 양성으로 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "f1_metric",
+      "before": "F1 Score는 Precision과 Recall의 조화평균으로 두 지표의 균형을 요약하지만 비용과 운전조건을 단독으로 대체하지 않는다.",
+      "after": "F1 점수는 정밀도와 재현율의 조화평균으로 두 지표의 균형을 요약한다. 비용 및 운전조건의 평가를 단독으로 대체하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "false_alarm_miss_tradeoff",
+      "before": "Threshold를 낮추면 일반적으로 Recall은 증가하고 False Alarm도 증가할 수 있으므로 미검출 비용, 확인인력과 정비부하를 함께 최적화한다.",
+      "after": "판정 임계값을 낮추면 일반적으로 재현율이 높아지고 오경보도 증가할 수 있다. 미검출 비용, 확인인력 및 정비부하를 함께 고려하여 임계값을 선정한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "decision_cost_and_lead_time",
+      "before": "현장 성과는 Model Metric뿐 아니라 경보 Lead Time, 확인 소요, 정비 Action 가능성, Downtime과 오경보 비용으로 평가해야 한다.",
+      "after": "현장 성과는 모델 성능지표뿐 아니라 경보 선행시간, 확인 소요시간, 정비조치 가능성, 가동중단시간 및 오경보 비용으로 평가한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "deployment_environment",
+      "before": "Deployment 시 Training 환경과 현장 Runtime의 Sensor, 전처리, Library, Hardware, Latency와 입력 Schema 차이를 검증해야 한다.",
+      "after": "배포 시 학습환경과 현장 실행환경의 센서, 전처리, 라이브러리, 하드웨어, 지연시간 및 입력 스키마 차이를 검증한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "model_version_traceability",
+      "before": "Model, Dataset, Feature, Code, Hyperparameter, Threshold와 배포환경의 Version을 연결하여 결과 재현, Rollback과 Audit이 가능해야 한다.",
+      "after": "모델, 데이터셋, 특징, 코드, 하이퍼파라미터, 임계값 및 배포환경의 버전을 연결하여 결과 재현, 롤백 및 감사가 가능하도록 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "production_monitoring",
+      "before": "운영 중에는 입력 품질, Missing, Range, Latency, Prediction 분포, 성능, False Alarm, 사용자 조치와 System Health를 지속 Monitoring한다.",
+      "after": "운영 중에는 입력 품질, 결측값, 범위, 지연시간, 예측분포, 성능, 오경보, 사용자 조치 및 시스템 건전성을 지속적으로 감시한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "retraining_trigger",
+      "before": "Retraining은 일정주기만이 아니라 성능저하, Drift, 공정변경, Label 축적과 위험기준에 따른 Trigger로 수행하고 승인된 Data Window를 사용한다.",
+      "after": "재학습은 정기주기뿐 아니라 성능저하, 드리프트, 공정변경, 라벨 축적 및 위험기준에 따른 조건으로 실행하고 승인된 데이터 구간을 사용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "regression_and_champion_challenger",
+      "before": "새 Model은 기존 Champion과 동일 Test Set·현장 Replay·Stress Scenario로 비교하고 성능, 안정성, Latency와 운영비용의 Regression을 확인한다.",
+      "after": "신규 모델은 기존 운영 모델(champion)과 동일한 시험 집합, 현장 재현 데이터 및 스트레스 시나리오로 비교하여 성능, 안정성, 지연시간 및 운영비용의 퇴행 여부를 확인한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "explainability_limits",
+      "before": "Explainability는 입력과 예측의 관계를 해석하는 보조수단이며 설명 가능성이 인과성, 정확성 또는 안전성을 자동 증명하지 않는다.",
+      "after": "설명가능성은 입력과 예측의 관계를 해석하는 보조수단이며 인과관계, 정확성 또는 안전성을 자동으로 증명하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "human_review_fallback",
+      "before": "고위험 경보와 정비의사결정에는 Human Review, 확인절차, 불확실성 표시, Model 장애 시 Fallback과 Override 책임을 정의한다.",
+      "after": "고위험 경보와 정비 의사결정에는 사람의 검토, 확인절차, 불확실성 표시 및 모델 장애 시 대체수단과 오버라이드 책임을 정의한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/fact_anchor.json",
+      "anchor_id": "mlops_lifecycle",
+      "before": "MLOps는 Data·Feature·Model·Code의 Version, 자동화된 Test, Registry, Deployment, Monitoring, Approval, Rollback과 재학습을 연결하는 Model Lifecycle 운영체계다.",
+      "after": "MLOps는 데이터, 특징, 모델, 코드의 버전관리와 자동화 시험, 등록, 배포, 감시, 승인, 롤백 및 재학습을 연결하는 모델 수명주기 운영체계이다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "supervised_learning",
+      "before": "Supervised Learning은 입력과 정답 Label의 관계를 학습하며 Classification, Regression과 일부 Forecasting 문제에 사용한다.",
+      "after": "지도학습은 입력과 정답 라벨 사이의 관계를 학습하며 분류, 회귀 및 일부 예측 문제에 적용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "predictive_maintenance_scope",
+      "before": "Predictive Maintenance는 상태데이터를 이용해 고장 가능성, 열화상태 또는 정비시점을 추정하여 계획정비를 지원하지만 모든 고장을 제거하지 않는다.",
+      "after": "예지정비는 상태데이터로 고장 가능성, 열화상태 또는 정비시점을 추정하여 계획정비를 지원한다. 모든 고장을 제거하는 것은 아니다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "process_optimization_boundary",
+      "before": "Process Optimization Model은 품질, 생산량, 에너지와 제약조건의 Trade-off를 지원하며 제어출력 적용 전 안전범위, 제약, 승인과 Supervisory Control을 분리해야 한다.",
+      "after": "공정 최적화 모델은 품질, 생산량, 에너지 및 제약조건 사이의 절충을 지원한다. 제어출력을 적용하기 전에 안전범위, 제약조건, 승인 및 상위 제어의 역할을 구분한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "feature_engineering_context",
+      "before": "Feature Engineering은 원시데이터를 공정지식과 시간 Context에 맞는 통계량, 변화율, Window, 주파수 또는 상태특징으로 변환하며 미래정보를 포함해서는 안 된다.",
+      "after": "특징공학은 원시데이터를 공정지식과 시간적 맥락에 맞게 통계량, 변화율, 시간창, 주파수 또는 상태특징으로 변환하는 과정이다. 예측시점 이후의 정보는 포함하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "representative_data",
+      "before": "Training Data는 정상·고장·운전모드·제품·계절·정비상태와 Sensor 품질을 대표해야 하며 수집 편향과 Label 품질을 기록해야 한다.",
+      "after": "학습데이터는 정상·고장 상태, 운전모드, 제품, 계절, 정비상태 및 센서 품질을 대표하도록 구성하고 수집 편향과 라벨 품질을 기록한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "train_validation_test_separation",
+      "before": "Training Set은 Parameter 학습에, Validation Set은 Model과 Hyperparameter 선택에, Test Set은 최종 일반화 성능 확인에 사용하며 역할을 분리한다.",
+      "after": "학습 집합은 파라미터 학습에, 검증 집합은 모델과 하이퍼파라미터 선택에, 시험 집합은 최종 일반화 성능 평가에 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "chronological_group_split",
+      "before": "산업 시계열은 시간순 분할과 설비·Batch·제품 단위 Group 분할을 적용하여 동일 Episode와 미래정보가 Train과 Test에 섞이지 않게 해야 한다.",
+      "after": "산업 시계열에서는 시간순 분할과 설비·배치·제품 단위 그룹 분할을 이용하여 동일 사건이나 미래정보가 학습 집합과 시험 집합에 혼입되지 않도록 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "data_leakage",
+      "before": "Data Leakage는 예측시점에 사용할 수 없는 미래정보, Target 파생정보 또는 동일 사건의 중복표본이 학습에 유입되어 성능을 과대평가하는 현상이다.",
+      "after": "데이터 누설은 예측시점에 사용할 수 없는 미래정보, 목표변수에서 파생된 정보 또는 동일 사건의 중복표본이 학습에 유입되어 성능을 과대평가하게 되는 현상이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "confusion_matrix",
+      "before": "Binary Classification은 TP, FP, TN, FN의 Confusion Matrix로 결과를 구분하여 오경보와 미검출을 별도로 해석해야 한다.",
+      "after": "이진 분류의 혼동행렬은 결과를 TP, FP, TN 및 FN으로 구분하여 오경보와 미검출을 별도로 해석할 수 있게 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "recall_metric",
+      "before": "Recall은 실제 Positive 중 모델이 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+      "after": "재현율(recall)은 실제 양성 사례 중 모델이 양성으로 검출한 비율이며 위험 고장의 미검출이 중요한 경우 핵심 지표가 된다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "f1_metric",
+      "before": "F1 Score는 Precision과 Recall의 조화평균으로 두 지표의 균형을 요약하지만 비용과 운전조건을 단독으로 대체하지 않는다.",
+      "after": "F1 점수는 정밀도와 재현율의 조화평균으로 두 지표의 균형을 요약한다. 비용 및 운전조건의 평가를 단독으로 대체하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "false_alarm_miss_tradeoff",
+      "before": "Threshold를 낮추면 일반적으로 Recall은 증가하고 False Alarm도 증가할 수 있으므로 미검출 비용, 확인인력과 정비부하를 함께 최적화한다.",
+      "after": "판정 임계값을 낮추면 일반적으로 재현율이 높아지고 오경보도 증가할 수 있다. 미검출 비용, 확인인력 및 정비부하를 함께 고려하여 임계값을 선정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "decision_cost_and_lead_time",
+      "before": "현장 성과는 Model Metric뿐 아니라 경보 Lead Time, 확인 소요, 정비 Action 가능성, Downtime과 오경보 비용으로 평가해야 한다.",
+      "after": "현장 성과는 모델 성능지표뿐 아니라 경보 선행시간, 확인 소요시간, 정비조치 가능성, 가동중단시간 및 오경보 비용으로 평가한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "deployment_environment",
+      "before": "Deployment 시 Training 환경과 현장 Runtime의 Sensor, 전처리, Library, Hardware, Latency와 입력 Schema 차이를 검증해야 한다.",
+      "after": "배포 시 학습환경과 현장 실행환경의 센서, 전처리, 라이브러리, 하드웨어, 지연시간 및 입력 스키마 차이를 검증한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "model_version_traceability",
+      "before": "Model, Dataset, Feature, Code, Hyperparameter, Threshold와 배포환경의 Version을 연결하여 결과 재현, Rollback과 Audit이 가능해야 한다.",
+      "after": "모델, 데이터셋, 특징, 코드, 하이퍼파라미터, 임계값 및 배포환경의 버전을 연결하여 결과 재현, 롤백 및 감사가 가능하도록 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "production_monitoring",
+      "before": "운영 중에는 입력 품질, Missing, Range, Latency, Prediction 분포, 성능, False Alarm, 사용자 조치와 System Health를 지속 Monitoring한다.",
+      "after": "운영 중에는 입력 품질, 결측값, 범위, 지연시간, 예측분포, 성능, 오경보, 사용자 조치 및 시스템 건전성을 지속적으로 감시한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "retraining_trigger",
+      "before": "Retraining은 일정주기만이 아니라 성능저하, Drift, 공정변경, Label 축적과 위험기준에 따른 Trigger로 수행하고 승인된 Data Window를 사용한다.",
+      "after": "재학습은 정기주기뿐 아니라 성능저하, 드리프트, 공정변경, 라벨 축적 및 위험기준에 따른 조건으로 실행하고 승인된 데이터 구간을 사용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "regression_and_champion_challenger",
+      "before": "새 Model은 기존 Champion과 동일 Test Set·현장 Replay·Stress Scenario로 비교하고 성능, 안정성, Latency와 운영비용의 Regression을 확인한다.",
+      "after": "신규 모델은 기존 운영 모델(champion)과 동일한 시험 집합, 현장 재현 데이터 및 스트레스 시나리오로 비교하여 성능, 안정성, 지연시간 및 운영비용의 퇴행 여부를 확인한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "explainability_limits",
+      "before": "Explainability는 입력과 예측의 관계를 해석하는 보조수단이며 설명 가능성이 인과성, 정확성 또는 안전성을 자동 증명하지 않는다.",
+      "after": "설명가능성은 입력과 예측의 관계를 해석하는 보조수단이며 인과관계, 정확성 또는 안전성을 자동으로 증명하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "human_review_fallback",
+      "before": "고위험 경보와 정비의사결정에는 Human Review, 확인절차, 불확실성 표시, Model 장애 시 Fallback과 Override 책임을 정의한다.",
+      "after": "고위험 경보와 정비 의사결정에는 사람의 검토, 확인절차, 불확실성 표시 및 모델 장애 시 대체수단과 오버라이드 책임을 정의한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle/logic_check.json",
+      "anchor_id": "mlops_lifecycle",
+      "before": "MLOps는 Data·Feature·Model·Code의 Version, 자동화된 Test, Registry, Deployment, Monitoring, Approval, Rollback과 재학습을 연결하는 Model Lifecycle 운영체계다.",
+      "after": "MLOps는 데이터, 특징, 모델, 코드의 버전관리와 자동화 시험, 등록, 배포, 감시, 승인, 롤백 및 재학습을 연결하는 모델 수명주기 운영체계이다.",
+      "occurrences": 1
+    }
+  ]
+}

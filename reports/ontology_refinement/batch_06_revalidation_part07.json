@@ -1,0 +1,1919 @@
+{
+  "batch": 6,
+  "segment": 7,
+  "total": 100,
+  "source": {
+    "title": "Published manufacturer manuals, standards and public engineering guidance",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "DERIVED_WITH_SCOPE": 19,
+    "SUPPORTED_WITH_SCOPE": 20,
+    "UNVERIFIED": 31,
+    "PARTIALLY_SUPPORTED": 30
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "operating_case_noise_matrix",
+      "statement": "IEC 60534-8-3 기반 제어밸브 aerodynamic-noise 예측은 밸브의 측정 가능한 geometry와 적용 service condition을 입력으로 한다. 따라서 서로 다른 운전조건의 결과를 하나의 예측값으로 대체하지 말고 각 지정 case의 입력으로 평가한다. Minimum·normal·maximum과 startup·shutdown을 모두 포함할지는 프로젝트에서 정의한 credible operating cases에 따른다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "IEC 60534-8-3:2010 scope; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2474",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "§5.15의 유동조건별 공력 소음 예측을 각 설계 case에 적용한다. 정상·기동·정지의 고정 조합은 확인되지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "overall_spectrum_octave_distinction",
+      "statement": "전체 소음레벨, 주파수 스펙트럼 및 옥타브대역 레벨은 서로 다른 정보를 제공한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA OTM III.5 Sound Propagation, Octave Bands, Decibels and Noise Control",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "옥타브 대역은 주파수별 에너지 분포를, 전체 레벨은 대역 기여를 종합한 하나의 값을 나타낸다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "pipe_transmission_loss_dependency",
+      "statement": "Pipe transmission loss는 diameter, wall thickness, material, frequency와 service condition에 의존한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-8-3:2010 scope; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2474",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+          "anchor_id": "pipe_transmission_loss_dependency",
+          "statement": "배관의 음향 전달손실은 직경, 벽 두께, 재질, 주파수 및 운전조건에 따라 달라진다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "IEC 60534-8-3:2010 scope; Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/2474",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "밸브·인접 배관에서 발생한 소음이 관벽을 통해 전달되며 관 특성과 주파수의 영향을 받는다. 모든 재질·운전조건에 적용할 단일 전달손실은 확인되지 않았다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "prediction_measurement_gap_diagnosis",
+      "statement": "예측값과 측정값의 차이는 입력조건, 유동상태, 배관, 관측점, 반사 및 배경소음의 순서로 진단한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "OSHA OTM III.5 Sound Propagation, Octave Bands, Decibels and Noise Control; IEC 60534-8-3:2010 scope",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5",
+        "https://webstore.iec.ch/en/publication/2474"
+      ],
+      "reason": "예측 범위, 수음점과 반사·배경의 차이는 확인할 근거가 있다. 원인 진단의 제시된 순서는 원문 절차로 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "prediction_standard_vendor_method",
+      "statement": "소음 예측에는 적용 IEC·ISA 표준의 판본, 제조사 산정방법 및 관측조건을 명시한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "IEC 60534-8-3:2010 scope; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2474",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "공개 IEC는 적용 매질과 예측 위치를 제한한다. 사용 판본, 모델과 관측조건을 남기는 것은 계산 재현을 위한 적용이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "pressure_amplitude_doubling",
+      "statement": "같은 기준조건에서 음압 진폭이 두 배가 되면 음압레벨은 약 6.02 dB 증가한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "OSHA OTM III.5 Sound Propagation, Octave Bands, Decibels and Noise Control",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "같은 기준 및 실효값 정의에서 음압비 2의 차이는 20 log10(2)=6.02 dB다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "process_flow_vs_accessory_noise",
+      "statement": "Process-flow noise와 actuator·positioner·booster exhaust noise를 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60534-8-3:2010 scope; Fisher Control Valve Handbook; Festo SE/SEU Quick Exhaust Valves",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2474",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.festo.com/media/pim/052/D15000100123052.pdf"
+      ],
+      "reason": "유동에 의한 밸브 소음 예측과 구동기 인근 배기는 기원이 다르다. 특정 부속의 배기 소음 실측값은 확인하지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "silencer_insulation_enclosure_path_treatment",
+      "statement": "소음기, 방음 피복 및 차음 외함은 서로 다른 소음 전달경로 저감방법이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA OTM III.5 Sound Propagation, Octave Bands, Decibels and Noise Control",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "배기·덕트 소음기와 차음·외함은 전달경로에 적용하는 서로 다른 제어수단이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "sound_power_level_definition",
+      "statement": "Sound power level은 acoustic power ratio에 10·log10을 적용한 source-energy level이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA OTM III.5 Sound Propagation, Octave Bands, Decibels and Noise Control",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "음향 파워 레벨은 기준 파워 대비 비에 10 log10을 적용한 발생원 지표다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "sound_power_pressure_boundary",
+      "statement": "Sound power와 sound pressure는 area, directivity, distance, environment와 transmission loss 없이 직접 등치하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA OTM III.5 Sound Propagation, Octave Bands, Decibels and Noise Control",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "음압은 거리·방향·반사 환경에서 달라지며 발생원 파워만으로 수음점 음압을 정할 수 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "sound_pressure_level_definition",
+      "statement": "음압레벨은 실효 음압의 기준값에 대한 비에 20·log10을 적용한 관측점 레벨이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA OTM III.5 Sound Propagation, Octave Bands, Decibels and Noise Control",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "음압레벨은 실효 음압과 기준 음압의 비에 20 log10을 적용한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "vendor_crosscheck_noise",
+      "statement": "Vendor result는 source level, octave spectrum, external SPL, selected travel와 mitigation 조건으로 교차 검증한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-8-3:2010 scope; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2474",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+          "anchor_id": "vendor_crosscheck_noise",
+          "statement": "제조사 소음 예측 결과는 발생원 레벨, 옥타브 스펙트럼, 외부 음압레벨, 선정 개도 및 소음 저감조건으로 교차 검증한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "IEC 60534-8-3:2010 scope; Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/2474",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "외부 음압과 공정·밸브 입력을 대조할 수 있다. 모든 공급자에게 동일한 스펙트럼·발생원·개도 검증표를 요구하는 조항은 미확인이다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "as_found_as_left_traceability",
+      "statement": "Positioner calibration·diagnostic 작업에서는 조정 전 상태(as-found)와 조정·검증 후 상태(as-left)를 구분해 기록한다. Fisher DVC6200 문서는 calibration 전 signature 진단으로 as-found data를 확보할 수 있다고 설명하고, NIST는 calibration report에 pre/post calibration data를 포함할 것을 권고한다. 현재·압력·travel·hysteresis 항목과 acceptance 기준은 기기 및 적용 절차에 맞추며 보편적 고정 record set이라고 단정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST Recommended Calibration Interval",
+      "source_urls": [
+        "https://www.nist.gov/calibrations/recommended-calibration-interval"
+      ],
+      "reason": "NIST의 조정 전후 교정 데이터 기록 권고를 확인했다. 지목한 DVC6200 signature 기록 절은 이 대조에서 직접 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "command_ip_positioner_actuator_feedback_chain",
+      "statement": "Fisher 3582i 및 유사한 전공 변환 조합에서는 electrical current→I/P 변환→pneumatic positioner input→actuator pressure→stem travel feedback의 기능 chain을 구분한다. Converter의 장착 위치와 package 통합 여부는 선택한 구성별로 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher 3582/3582i/582i instruction manual D200138X012",
+      "source_urls": [
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3582_3582i.pdf"
+      ],
+      "reason": "3582i의 582i 변환기, 공압 포지셔너, 구동기 출력과 스템 피드백의 연결을 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "command_pressure_travel_loop_test",
+      "statement": "IEC 62382:2024의 루프 기능시험은 루프의 모든 구성요소를 한 시험에서 작동시켜 개별 및 통합 동작을 확인한다. 전공 제어밸브 루프에서는 실제 구성과 시험 계획에 따라 DCS 명령, 루프 전류, I/P·포지셔너 압력, 구동기 압력, 행정 및 피드백점을 교차 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "IEC 62382:2024 official scope and Annex A preview; Fisher 3582/3582i/582i instruction manual D200138X012",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/67573",
+        "https://cdn.standards.iteh.ai/samples/104569/954e455763a94f98b5f16dce4ef31098/IEC-62382-2024.pdf",
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3582_3582i.pdf"
+      ],
+      "reason": "개별 장치 및 통합 루프 확인 범위에 3582i 명령·변환·공압·행정 사슬을 적용한 시험점 선정이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "filter_regulator_supply_conditioning",
+      "statement": "필터 레귤레이터는 필터 요소로 입자와 액상 응축수를 분리·배출하고 하류압력을 조절한다. 수증기 제거 성능 및 여과 정밀도는 기기 구성과 등급에 따라 달라진다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher 67C regulator manual D102601X012",
+      "source_urls": [
+        "https://documentation.emersonprocess.com/intradoc-cgi/groups/public/documents/instruction_manuals/mdaz/nje5/~edisp/d102601x012.pdf"
+      ],
+      "reason": "67CF 계열 필터와 드레인 및 하류 조절압을 확인했다. 수증기 제거는 별도의 장치 성능이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "hysteresis_deadband_stiction_topic3_handoff",
+      "statement": "IEC 62382:2024 Annex A.4의 control-stroke 예는 중간 travel을 증가·감소 방향에서 비교해 hysteresis를 확인한다. Up/down 차이만으로 deadband 또는 stiction 원인을 단정하지 않으며, 상세 진단과 개선은 Topic 3에서 다룬다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 62382:2024 official scope and Annex A preview; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/67573",
+        "https://cdn.standards.iteh.ai/samples/104569/954e455763a94f98b5f16dce4ef31098/IEC-62382-2024.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "공개 루프시험 범위와 Fisher의 히스테리시스·불감대 구분을 확인했다. Annex A.4의 정확한 중간 행정 문구는 직접 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "loss_signal_air_power_failure_response",
+      "statement": "IEC 62382:2024 Annex A.4의 control-stroke 예는 actuator failure simulation(예: instrument air 또는 electrical signal loss) 후 올바른 reaction을 확인하도록 한다. 어떤 failure를 시험할지와 기대 fail position은 loop·actuator·accessory 구성 및 project criteria에 따라 정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 62382:2024 official scope and Annex A preview; Fisher 3582/3582i/582i instruction manual D200138X012",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/67573",
+        "https://cdn.standards.iteh.ai/samples/104569/954e455763a94f98b5f16dce4ef31098/IEC-62382-2024.pdf",
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3582_3582i.pdf"
+      ],
+      "reason": "시운전 전 통합 루프시험 범위와 포지셔너 구성별 동작이 확인된다. Annex A.4의 각 고장 모의 절차 및 합격 위치는 별도 확인이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "maintenance_bypass_manual_operation_boundary",
+      "statement": "Fisher 3570의 action 변경 절차는 valve assembly를 service에서 분리하기 전 임시 process control을 두고, control valve를 bypass하며 positioner input signal과 supply pressure를 차단하도록 한다. 변경 후에는 adjustment procedure에 따라 동작을 확인하고 action label을 갱신한다. 이는 3570 모델 절차이며 보편적인 manual-handwheel 복귀 순서는 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher 3570 instruction manual D200137X012",
+      "source_urls": [
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3570.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+          "anchor_id": "maintenance_bypass_manual_operation_boundary",
+          "statement": "Fisher 3570의 동작방향 변경 절차는 밸브 조립체를 운전에서 분리하기 전에 임시 공정제어를 확보하고 제어밸브를 바이패스하며 포지셔너 입력신호와 공급압력을 차단하도록 한다. 변경 후 조정 절차에 따라 동작을 확인하고 동작방향 표지를 갱신한다. 이는 3570 모델의 절차이며 일반적인 수동 핸드휠 복귀 순서가 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher 3570 instruction manual D200137X012",
+          "source_urls": [
+            "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3570.pdf"
+          ],
+          "reason": "3570의 Changing Action에서 공정 제어 확보·분리와 신호 및 공기 차단 뒤 재조정하는 모델별 절차를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "multipoint_upstroke_downstroke_verification",
+      "statement": "IEC 62382:2024 Annex A.4의 제어밸브 행정시험 예는 완전 개방·폐쇄 및 중간 25·50·75% 위치를 확인하며 중간점은 증가·감소 방향에서 검사하여 히스테리시스를 확인한다. 실제 시험점과 합격 기준은 프로젝트별 루프시험 계획에 따른다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 62382:2024 official scope and Annex A preview",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/67573",
+        "https://cdn.standards.iteh.ai/samples/104569/954e455763a94f98b5f16dce4ef31098/IEC-62382-2024.pdf"
+      ],
+      "reason": "루프시험과 예시 부속서의 존재는 확인됐다. 정확한 25·50·75% 점과 양방향 반복은 확보한 공개 범위에서 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "operating_pressure_case_calibration_validity",
+      "statement": "Fisher 3570 positioner는 주문된 travel·input signal range·action으로 출고되며, 제조사는 operating condition 변경, 분해·재조립 또는 valve travel과 요구 input range 불일치 시 조정이 필요하다고 설명한다. 조정 전 nameplate의 input range와 valve travel을 현재 조건과 대조한다. 이는 모든 startup·shutdown 또는 ΔP 변화가 calibration을 무효화한다는 뜻은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher 3570 instruction manual D200137X012",
+      "source_urls": [
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3570.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+          "anchor_id": "operating_pressure_case_calibration_validity",
+          "statement": "Fisher 3570 포지셔너는 주문된 행정, 입력신호 범위 및 동작방향에 맞게 출고된다. 제조사는 운전조건 변경, 분해·재조립 또는 밸브 행정과 요구 입력범위의 불일치 시 조정이 필요하다고 설명한다. 조정 전 명판의 입력범위와 밸브 행정을 현재 조건과 대조한다. 모든 기동·정지 또는 차압 변화가 교정을 무효화한다는 뜻은 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher 3570 instruction manual D200137X012",
+          "source_urls": [
+            "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3570.pdf"
+          ],
+          "reason": "공장 설정의 행정·신호범위·동작방향과 운전조건 또는 조립 변경 시 조정 범위를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "pneumatic_positioner_force_balance_mechanism",
+      "statement": "Pneumatic positioner 설계에는 nozzle–flapper와 pneumatic relay, bellows/beam 및 travel feedback linkage를 조합한 방식이 있다. Fisher 3582가 한 사례이며, Fisher 3582i의 582i 전공변환부는 별도의 force-balanced beam·nozzle–flapper 구조를 사용한다. 이 구성을 모든 positioner에 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher 3582/3582i/582i instruction manual D200138X012",
+      "source_urls": [
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3582_3582i.pdf"
+      ],
+      "reason": "3582의 공압 릴레이·플래퍼 피드백과 582i 전공변환부의 독립 힘평형 기구를 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "positioner_direct_reverse_action",
+      "statement": "Fisher 3582는 입력 증가에 따른 구동기 케이싱 공압의 변화 방향으로 정동작과 역동작을 구분한다. 정동작은 압력이 증가하고 역동작은 감소한다. 밸브 개폐방향과 고장 시 동작은 구동기 및 밸브 구성에서 별도로 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher 3582/3582i/582i instruction manual D200138X012",
+      "source_urls": [
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3582_3582i.pdf"
+      ],
+      "reason": "정동작은 입력 상승 시 출력압 상승, 역동작은 감소다. 밸브의 물리적 이동 방향은 구동기 조합에 따라 확인한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "positioner_zero_span_travel_calibration",
+      "statement": "Fisher 3582 calibration에서는 low-input endpoint로 zero를 맞추고 high-input endpoint에서 travel을 조정하며, travel 조정 뒤 zero 조정을 반복한다. 다른 모델의 조정 절차와 intermediate test point는 해당 제품 설명서와 승인된 acceptance 기준을 따른다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher 3582/3582i/582i instruction manual D200138X012",
+      "source_urls": [
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3582_3582i.pdf"
+      ],
+      "reason": "Calibration에서 저점 영점·고점 행정을 조정하며 상호 영향 때문에 영점을 재확인하도록 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "quick_exhaust_rapid_vent_function",
+      "statement": "급속배기밸브는 구동기 압력실의 공기를 가까운 배기구로 빠르게 배출한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Festo SE/SEU Quick Exhaust Valves",
+      "source_urls": [
+        "https://www.festo.com/media/pim/052/D15000100123052.pdf"
+      ],
+      "reason": "실린더 포트에 직접 장착하여 제어밸브를 통한 긴 배기경로를 피하는 제품 동작을 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "seat_endpoint_overtravel_mechanical_stop",
+      "statement": "Positioner endpoint 설정은 장치별 지침에 따른다. Masoneilan SVI II ESD는 full stroke가 nominal valve travel보다 큰 경우 표시 100%를 nominal travel에 맞추는 STOP OP 보정을 제공한다. Fisher DVC2000은 Travel Cutoff Low가 seat load 확보에 쓰일 수 있다고 설명하고 해당 모델의 0.5% 설정을 권고한다. 이 기능·수치를 다른 모델에 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher DVC2000 D103176X012, Detailed Setup",
+      "source_urls": [
+        "https://www.quicktimeonline.com/assets/images/pdf/Fisher%20Digital%20Valve%20Controller/DVC2000/Manual/Instruction%20Manual%20-%20Fisher%20FIELDVUE%20DVC2000%20Digital%20Valve%20Controller.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+          "anchor_id": "seat_endpoint_overtravel_mechanical_stop",
+          "statement": "포지셔너의 끝점은 장치별 지침에 따라 설정한다. Masoneilan SVI II ESD는 전체 행정이 공칭 밸브 행정보다 큰 경우 표시 100%를 공칭 행정에 맞추는 STOP OP 보정을 제공한다. Fisher DVC2000은 Travel Cutoff Low가 시트 하중 확보에 사용될 수 있다고 설명하고 해당 모델에서 0.5% 설정을 권고한다. 기능과 수치를 다른 모델에 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher DVC2000 D103176X012, Detailed Setup",
+          "source_urls": [
+            "https://www.quicktimeonline.com/assets/images/pdf/Fisher%20Digital%20Valve%20Controller/DVC2000/Manual/Instruction%20Manual%20-%20Fisher%20FIELDVUE%20DVC2000%20Digital%20Valve%20Controller.pdf"
+          ],
+          "reason": "DVC2000의 0.5% 저단 컷오프 권고와 차단 성능 목적은 확인했다. SVI II ESD STOP OP의 별도 수치와 동작은 확인되지 않았다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "solenoid_on_off_pneumatic_switching",
+      "statement": "솔레노이드밸브는 전기 명령에 따라 공압 유로를 개폐하거나 전환한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Ch.4 솔레노이드 부속 설명에 전기 자극으로 공급·배기 공압 경로를 바꾸는 기능이 명시된다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "travel_feedback_linkage_cam_alignment",
+      "statement": "Fisher 3582에서는 스템 위치 피드백 캠, 축 암 및 링크의 올바른 설치와 정렬이 동작과 교정에 필요하다. 매뉴얼은 부적절한 캠 설치나 느슨한 링크를 초기 행정 불일치의 원인으로 제시하며 정량적 선형성 오차는 제품별 자료 없이 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher 3582/3582i/582i instruction manual D200138X012",
+      "source_urls": [
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3582_3582i.pdf"
+      ],
+      "reason": "캠·축 암·피드백 연결의 설치 정렬과 느슨한 링크 점검을 확인했다. 수치 오차는 이 사례에서 일반화할 수 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "vendor_action_cam_relay_setting_crosscheck",
+      "statement": "Fisher 3570의 제조사 설정은 주문된 travel·input range·action을 따른다. 이 모델에서 bias spring은 zero/시작점, range spring은 input range에 대한 전체 travel/span, relay-nozzle 조정은 steady-state output pressure를 정한다. 조정 전 명판의 input range와 valve travel을 현재 조건과 대조한다. 이는 보편적 cam·I/P·booster 설정을 뜻하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher 3570 instruction manual D200137X012",
+      "source_urls": [
+        "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3570.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+          "anchor_id": "vendor_action_cam_relay_setting_crosscheck",
+          "statement": "Fisher 3570의 제조사 설정은 주문된 행정, 입력범위 및 동작방향에 따른다. 해당 모델의 바이어스 스프링은 영점과 시작 위치, 레인지 스프링은 입력범위에 대한 전체 행정과 스팬, 릴레이·노즐 조정은 정상상태 출력압력을 정한다. 조정 전 명판 입력범위와 밸브 행정을 현재 조건에 대조하며 모든 캠·I/P·부스터의 공통 설정으로 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher 3570 instruction manual D200137X012",
+          "source_urls": [
+            "https://www.askalon.com/uploads/downloads/instruction_manual_fisher_3570.pdf"
+          ],
+          "reason": "3570의 Bias Spring, Range Spring 및 Relay/Nozzle 조정이 각각 초기 동작, 신호 대비 행정, 정상 출력 설정에 관련된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_positioner_ip_converter_booster_accessories_calibration/fact_anchor.json",
+      "anchor_id": "volume_tank_energy_storage_response_tradeoff",
+      "statement": "같은 온도와 압력대역에서 volume tank의 저장 기체량 변화는 이상기체식 Δn=VΔP/(RT)에 비례한다. 따라서 동일한 공급 질량유량과 부하 조건에서는 탱크 용적이 커질수록 저장 공기량·잠재적 압력지원시간이 늘지만 충전시간도 길어진다. 실제 holding time과 actuator response는 누설, 부하, 압력대역 및 공급·배기 용량에 좌우된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook; Festo SE/SEU Quick Exhaust Valves",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.festo.com/media/pim/052/D15000100123052.pdf"
+      ],
+      "reason": "탱크를 같은 온도의 이상기체로 보면 Δn=VΔP/RT이고 동일 몰유량에서 충전시간이 용적에 비례한다. 포트·배기 용량과 누설이 실제 응답을 제한한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "bellows_backup_packing_boundary",
+      "statement": "Fisher ENVIRO-SEAL bellows bonnet은 stem seal을 통한 대기 방출을 줄이도록 설계되며, 해당 제품 구성도에는 bellows 위쪽의 packing이 표시된다. 적용 시 제조사가 제시한 pressure-temperature rating과 pressure·temperature·travel에 따른 cycle-life 조건을 확인하며, 이 특정 제품 자료를 모든 bellows 설계의 보편 보증으로 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher ENVIRO-SEAL bellows seal bonnet D101641X012",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/documents/product-bulletin-fisher-enviro-seal-bellows-seal-bonnets-en-11745790.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "bellows_backup_packing_boundary",
+          "statement": "Fisher ENVIRO-SEAL 벨로즈 보닛은 스템 밀봉부의 대기 방출을 줄이도록 설계되며 구성도에는 벨로즈 상부의 패킹이 표시된다. 해당 제품의 압력·온도 정격과 압력, 온도 및 행정에 따른 작동수명 조건을 확인한다. 특정 제품 자료를 모든 벨로즈 설계의 보편 보증으로 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher ENVIRO-SEAL bellows seal bonnet D101641X012",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/documents/product-bulletin-fisher-enviro-seal-bellows-seal-bonnets-en-11745790.pdf"
+          ],
+          "reason": "벨로즈 위 스템 패킹 단면과 사용 압력·온도 및 행정별 수명 고려를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "bubble_count_conversion",
+      "statement": "Bubble count를 volumetric leakage로 환산하려면 representative bubble volume, counting duration, test gas와 pressure·temperature condition을 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Catalog 12, Section 2, Seat Leakage Classifications",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "bubble_count_conversion",
+          "statement": "기포 수를 체적 누설량으로 환산하려면 대표 기포 체적, 계수 시간, 시험가스 및 압력·온도 조건을 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Fisher Catalog 12, Section 2, Seat Leakage Classifications",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf"
+          ],
+          "reason": "표의 시험가스·조건에서 기포수/시간을 대표 기포체적으로 곱하면 체적률을 얻는다. 기포크기에는 관 형상과 시험조건이 반영된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "class_test_condition_dependency",
+      "statement": "Fisher Control Valve Catalog 12의 ANSI/FCI 70-2 class 표는 class별 maximum leakage expression과 test medium, pressure 및 temperature 조건을 제시하며, 이를 factory acceptance test 조건으로 한정하고 very-low-leakage 결과를 다른 조건으로 외삽하면 오해를 낳을 수 있다고 경고한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Catalog 12, Section 2, Seat Leakage Classifications",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "class_test_condition_dependency",
+          "statement": "Fisher Control Valve Catalog 12의 ANSI/FCI 70-2 등급표는 등급별 최대 누설량 표현, 시험유체, 압력 및 온도조건을 제시한다. 제조사는 이를 공장 인수시험 조건으로 한정하며 매우 낮은 누설량 시험결과를 다른 조건으로 외삽하면 오해가 생길 수 있다고 경고한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Catalog 12, Section 2, Seat Leakage Classifications",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf"
+          ],
+          "reason": "등급별 허용 누설, 유체와 시험 압력·온도 및 공장 시험의 외삽 한계를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "concentration_mass_emission_boundary",
+      "statement": "Local concentration reading은 측정지점의 농도이고 mass-emission rate는 flow와 species mass를 포함하므로 동일한 물리량이 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "EPA Method 21 §§1, 6, 8.1–8.3",
+      "source_urls": [
+        "https://www.epa.gov/sites/production/files/2017-08/documents/method_21.pdf"
+      ],
+      "reason": "Method 21은 국부 농도 측정이다. 질량률을 구하려면 흐름 및 물질별 농도를 질량 단위로 환산하는 추가 정보가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "excessive_seat_load_damage",
+      "statement": "Control valve seating force와 travel은 valve·trim 제조사 지침에 맞춰 조정한다. Fisher HP/HPA의 지정 C-seal·bore-seal trim에서는 seat ring 접촉을 위한 초기 seating force가 seal 저항을 이겨야 하며, overtravel은 actuator seat load를 줄여 shutoff에 영향을 주거나 trim damage를 일으킬 수 있다. 이 사례를 모든 trim의 보편적인 force limit로 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "excessive_seat_load_damage",
+          "statement": "제어밸브의 착좌력과 행정은 밸브·트림 제조사 지침에 맞게 조정한다. Fisher HP/HPA의 지정 C-seal 및 bore-seal 트림에서는 시트 링에 접촉하기 위한 초기 착좌력이 실의 저항을 극복해야 한다. 과도한 행정은 구동기의 시트 하중을 줄여 차단 성능에 영향을 주거나 트림을 손상시킬 수 있다. 모든 트림의 보편적인 힘 한계로 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "§5.11 시트 하중이 차단 및 추력 선정에 중요함은 확인했다. HP/HPA 특정 보어 실의 초기 힘과 과행정 손상은 해당 트림 문서 확인이 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "false_pass_false_fail_background",
+      "statement": "EPA Method 21의 Type II ‘no detectable emissions’ 판정은 먼저 local ambient VOC concentration을 측정하고 source 표면 농도와 비교한다. 주변 emission이 ambient 측정을 간섭하면 더 가까운 위치에서 배경을 측정할 수 있지만 source에서 25 cm보다 가까워서는 안 된다. 이 절차는 해당 VOC fugitive-emission screening 방법에 한정되며 seat-leakage 시험이나 온도 drift 등 모든 오판 원인의 일반 규칙으로 확대하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "EPA Method 21 §§1, 6, 8.1–8.3",
+      "source_urls": [
+        "https://www.epa.gov/sites/production/files/2017-08/documents/method_21.pdf"
+      ],
+      "reason": "§8.3의 Type II 주변 VOC 및 표면 측정과 간섭 시 접근거리 하한 25 cm를 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "ideal_gas_reference_conversion",
+      "statement": "Gas volumetric leakage를 reference condition으로 환산할 때 absolute pressure와 absolute temperature를 사용하고 gas behavior 가정을 밝힌다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Catalog 12, Section 2, Seat Leakage Classifications",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "ideal_gas_reference_conversion",
+          "statement": "가스 체적 누설량을 기준상태로 환산할 때 절대압력과 절대온도를 사용하고 기체 거동에 대한 가정을 명시한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Fisher Catalog 12, Section 2, Seat Leakage Classifications",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf"
+          ],
+          "reason": "검사 가스 체적은 조건에 의존한다. 일정 몰유량의 이상기체 적용은 절대압과 절대온도 및 시험·기준상태 명시가 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "live_loaded_packing_function",
+      "statement": "Fisher ENVIRO-SEAL live-loaded packing은 spring loading으로 packing material 수명 동안 지속 하중을 제공하도록 설계되며, 제조사는 이를 통해 packing box 조정 필요를 줄이고 일부 적용에서는 없앨 수 있다고 설명한다. 이는 해당 제품의 성능 설명이며 모든 live-loaded packing이 무정비라는 뜻은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Packing Selection Guidelines D101986X012",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101986x012.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "live_loaded_packing_function",
+          "statement": "Fisher ENVIRO-SEAL의 스프링 가압형 패킹은 스프링 하중으로 패킹 재료의 수명 동안 지속적으로 힘을 가하도록 설계된다. 제조사는 패킹 상자의 재조정 필요성을 줄이고 일부 적용에서는 없앨 수 있다고 설명한다. 해당 제품의 설명이며 모든 스프링 가압형 패킹이 무정비라는 뜻은 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Packing Selection Guidelines D101986X012",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101986x012.pdf"
+          ],
+          "reason": "스프링 하중이 패킹에 지속 작용하여 재조정 수요를 줄이는 제품 목적을 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "low_emission_qualification_field_boundary",
+      "statement": "ISO 15848-1의 저배출 성능은 규정된 형식시험 조건에서 평가된다. 이 결과만으로 개별 현장 설치 상태, stem 상태와 유지보수 후 성능을 자동 보증하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "ISO 15848-1:2015 official scope",
+      "source_urls": [
+        "https://www.iso.org/standard/61441.html"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "low_emission_qualification_field_boundary",
+          "statement": "ISO 15848-1의 저배출 성능은 규정된 형식시험 조건에서 평가한다. 시험 결과만으로 개별 현장 설치상태, 스템 상태 및 유지보수 후 성능이 자동으로 보증되지는 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "ISO 15848-1:2015 official scope",
+          "source_urls": [
+            "https://www.iso.org/standard/61441.html"
+          ],
+          "reason": "출처는 외부 누출의 밸브 형식시험을 규정한다. 개별 설치품 또는 정비 후 현장 누출을 그 시험만으로 추정할 수 없다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "measurement_calibration_detection_uncertainty",
+      "statement": "미국 40 CFR Part 60 Appendix A-7 Method 21의 VOC equipment-leak screening은 instrument response factor, calibration precision과 response time을 평가한다. Calibration precision은 analyzer 투입 전 및 이후 3개월 또는 다음 사용 시점 중 늦은 때에 확인하고 calibration gas 값의 10% 이하로 하며, response time은 30초 이하로 한다. 이 기준은 Method 21에 따른 fugitive-emission screening에 한정하며 ANSI/FCI seat-leakage 시험이나 보편적 measurement-uncertainty 보고요건으로 확대하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "EPA Method 21 §§1, 6, 8.1–8.3",
+      "source_urls": [
+        "https://www.epa.gov/sites/production/files/2017-08/documents/method_21.pdf"
+      ],
+      "reason": "응답계수, 교정정밀도 10%와 응답시간 30초 요건 및 재확인 주기를 Method 21 적용 범위에서 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "misalignment_stem_guide_wear",
+      "statement": "Garlock packing manual은 stem runout·warping·deflection이 packing을 불균일하게 압축해 radial wear를 만들 수 있다고 설명한다. 수평 밸브에서는 stem 무게와 misalignment가 packing set의 한쪽을 더 압축할 수 있다. 이 내용은 stem-packing alignment 조건이며 seat-contact 전반의 보편 주장으로 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Garlock Low Emission Compression Packing owner manual",
+      "source_urls": [
+        "https://legacy.garlock.com/sites/default/files/documents/en/Garlock_Low%20Emissions%20Product%20Owner%20manual%20CMP%204-79_05.2016EN_NA.PDF"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "misalignment_stem_guide_wear",
+          "statement": "Garlock 패킹 매뉴얼은 스템의 흔들림, 휨 및 처짐이 패킹을 불균일하게 압축하여 반경 방향 마모를 발생시킬 수 있다고 설명한다. 수평 밸브에서는 스템의 무게와 정렬불량으로 패킹 한쪽이 더 압축될 수 있다. 스템·패킹 정렬 조건에 한정하며 모든 시트 접촉에 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Garlock Low Emission Compression Packing owner manual",
+          "source_urls": [
+            "https://legacy.garlock.com/sites/default/files/documents/en/Garlock_Low%20Emissions%20Product%20Owner%20manual%20CMP%204-79_05.2016EN_NA.PDF"
+          ],
+          "reason": "스템과 박스의 편심 및 수평 스템의 무게로 인한 불균일 패킹 접촉·마모를 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "packing_consolidation_relaxation",
+      "statement": "Garlock Low Emission Compression Packing manual은 stem cycling에 의한 packing consolidation이 gland-load loss 가능성을 줄이는 cycle-and-adjust procedure를 설명한다. packing style·valve design·installation·운전조건에 따라 추가 consolidation이 생길 수 있어 load/torque를 확인하고 필요 시 조정하라고 한다. 이는 해당 제조사 절차이며 모든 packing의 동일한 시간·열주기 거동을 단정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Garlock Low Emission Compression Packing owner manual",
+      "source_urls": [
+        "https://legacy.garlock.com/sites/default/files/documents/en/Garlock_Low%20Emissions%20Product%20Owner%20manual%20CMP%204-79_05.2016EN_NA.PDF"
+      ],
+      "reason": "스템 cycling 후 패킹 consolidation과 토크 재확인·조정 절차를 확인했다. 추가 정착량과 주기는 구성별이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "pressure_direction_sealing",
+      "statement": "Pressure direction은 pressure-assisted 또는 pressure-unbalanced sealing을 만들 수 있으므로 normal flow와 reverse-pressure condition을 분리하여 평가한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook; Fisher Catalog 12, Section 2, Seat Leakage Classifications",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "pressure_direction_sealing",
+          "statement": "압력방향은 압력이 밀봉을 돕거나 불평형력을 발생시키는 조건을 만들 수 있다. 정상 유동과 역압 조건을 구분하여 평가한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook; Fisher Catalog 12, Section 2, Seat Leakage Classifications",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf"
+          ],
+          "reason": "유동방향과 압력 작용면은 불평형 추력과 시트 시험조건을 바꾼다. 역압의 차단 증거는 별도 방향 시험으로 확인해야 한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "screening_bagging_quantification_methods",
+      "statement": "Sniffing·screening은 누설 source 탐지와 상대 비교에 사용하고 bagging·enclosure·flow measurement는 정량화를 위해 별도 조건과 장비가 필요하다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "EPA Method 21 §§1, 6, 8.1–8.3; ISO 15848-1:2015 official scope",
+      "source_urls": [
+        "https://www.epa.gov/sites/production/files/2017-08/documents/method_21.pdf",
+        "https://www.iso.org/standard/61441.html"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "screening_bagging_quantification_methods",
+          "statement": "스니핑 및 선별검사는 누설원 탐지와 상대 비교에 이용한다. 포집백, 밀폐공간 및 유량 측정에 의한 정량화에는 별도의 측정조건과 장비가 필요하다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "EPA Method 21 §§1, 6, 8.1–8.3; ISO 15848-1:2015 official scope",
+          "source_urls": [
+            "https://www.epa.gov/sites/production/files/2017-08/documents/method_21.pdf",
+            "https://www.iso.org/standard/61441.html"
+          ],
+          "reason": "스니핑은 국부 누출 탐지·선별이라는 점을 확인했다. 포집 질량률의 상세 장비·유량 보정 조건은 공개 발췌에서 확인하지 않았다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "seat_damage_erosion_wire_drawing",
+      "statement": "Emerson이 기록한 한 boiler-feedwater control-valve 사례에서는 entrained particulate에 의한 plug-tip erosion이 plug-seat 접촉을 방해해 shutoff 성능을 낮추고 추가 trim erosion을 가속했다. 이는 해당 유동·trim의 사례이며 모든 seat damage mechanism을 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Emerson D351913X012 boiler feedwater case",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d351913x012.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "seat_damage_erosion_wire_drawing",
+          "statement": "Emerson의 한 보일러 급수 제어밸브 사례에서는 유체에 포함된 입자가 플러그 끝을 침식시켜 플러그와 시트의 접촉을 방해하고 차단 성능을 저하시켜 추가 침식을 가속했다. 해당 유동 및 트림 사례에 한정하며 모든 시트 손상 메커니즘으로 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Emerson D351913X012 boiler feedwater case",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d351913x012.pdf"
+          ],
+          "reason": "해당 급수 사례에서 유체 중 입자에 의한 플러그·시트 손상과 누설 악순환이 문서화됐다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "special_service_sealing_boundary",
+      "statement": "Special-service sealing은 적용 서비스별 설계·시험 범위로 확인해야 한다. 예를 들어 ISO 10497 fire type test는 through-seat leakage, external leakage와 operability를 평가하고, ISO 21011은 rated temperature −40 °C 이하 cryogenic valve의 설계·제조·시험 요구사항을 다룬다. Fisher EH/EHA 자료는 temperature cycling에 따른 seat-ring distortion·leakage 위험을 줄이는 제품 설계를 설명한다. 이 예들은 서로 다른 qualification/design 범위이며 상세 package 설계는 Topic 14 소유다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISO 10497:2022 and ISO 21011:2008 scope; Fisher EHAS product information",
+      "source_urls": [
+        "https://www.iso.org/standard/78853.html",
+        "https://www.iso.org/standard/44851.html",
+        "https://www.emerson.com/en/final-control/products/fisher-ehas"
+      ],
+      "reason": "ISO 화재시험의 내부·외부 누출과 작동성 및 극저온 서비스 적용범위를 확인했다. EH/EHA 특정 반복온도 시트구조까지 같은 출처에서 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "specification_test_lifecycle_workflow",
+      "statement": "누설 관리는 사양 정의, 선정, 공장시험, 설치, 시운전, 감시, 정비 및 정비 후 검증으로 이어지는 업무 절차를 구성한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Fisher Catalog 12, Section 2, Seat Leakage Classifications; ISO 15848-1:2015 official scope; Garlock Low Emission Compression Packing owner manual",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf",
+        "https://www.iso.org/standard/61441.html",
+        "https://legacy.garlock.com/sites/default/files/documents/en/Garlock_Low%20Emissions%20Product%20Owner%20manual%20CMP%204-79_05.2016EN_NA.PDF"
+      ],
+      "reason": "공장 시트시험, 형식시험 및 정비패킹 재점검을 각 단계에 연결한 관리 업무 흐름이다. 하나의 표준이 전체 생애주기를 지정하지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "standard_edition_exact_citation",
+      "statement": "Leakage class, test procedure와 emission qualification은 적용 standard, edition, amendment와 purchaser requirement를 exact citation으로 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Fisher Catalog 12, Section 2, Seat Leakage Classifications; ISO 15848-1:2015 official scope",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/cat12_s2.pdf",
+        "https://www.iso.org/standard/61441.html"
+      ],
+      "reason": "FCI 시험표와 ISO 형식시험은 목적·조건이 다르므로 실제 판본과 구매요건을 명시해야 재현 가능한 비교가 된다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "stem_shaft_packing_leakage_paths",
+      "statement": "Fisher Control Valve Sourcebook은 rotary-shaft sealing의 기본 원리가 sliding-stem sealing과 같지만, rotary motion은 reciprocating sliding-stem motion처럼 packing을 packing box 밖으로 끌어내는 경향이 적다고 설명한다. Rotary service는 흔히 압력이 더 낮다는 설명도 해당 자료의 적용 관찰로 한정하며, 모든 밸브의 leakage path·wear mode 차이를 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook; Fisher Packing Selection Guidelines D101986X012",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101986x012.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "stem_shaft_packing_leakage_paths",
+          "statement": "Fisher Control Valve Sourcebook은 회전축과 직동식 스템의 밀봉 기본원리는 같지만 회전운동은 왕복 직선운동처럼 패킹을 패킹 상자 밖으로 끌어내는 경향이 작다고 설명한다. 회전형 서비스에서 흔히 압력이 낮다는 설명도 해당 자료의 적용 관찰로 한정하며 모든 밸브의 누설경로와 마모 형태에 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher Control Valve Handbook; Fisher Packing Selection Guidelines D101986X012",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101986x012.pdf"
+          ],
+          "reason": "회전형과 직동형 스템 밀봉 구조 차이는 확인했다. 지정 Sourcebook의 패킹 끌림 설명과 서비스 압력 관찰은 찾지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "surface_finish_lapping_hardness_coating",
+      "statement": "Garlock packing manual은 stem의 scratch, corrosion pitting과 거친 표면이 packing sealing surface를 손상시켜 누설과 seal wear를 늘릴 수 있다고 설명한다. 이 근거는 stem-packing 접촉면에 한정하며 valve-seat lapping·경도·coating 전체를 입증하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Garlock Low Emission Compression Packing owner manual",
+      "source_urls": [
+        "https://legacy.garlock.com/sites/default/files/documents/en/Garlock_Low%20Emissions%20Product%20Owner%20manual%20CMP%204-79_05.2016EN_NA.PDF"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "surface_finish_lapping_hardness_coating",
+          "statement": "Garlock 패킹 매뉴얼은 스템 표면의 긁힘, 부식 피팅 및 거친 표면이 패킹 밀봉면을 손상시켜 누설과 마모를 증가시킬 수 있다고 설명한다. 해당 근거는 스템·패킹 접촉면에 한정하며 밸브 시트 래핑, 경도 및 코팅 전체를 입증하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Garlock Low Emission Compression Packing owner manual",
+          "source_urls": [
+            "https://legacy.garlock.com/sites/default/files/documents/en/Garlock_Low%20Emissions%20Product%20Owner%20manual%20CMP%204-79_05.2016EN_NA.PDF"
+          ],
+          "reason": "스템 표면의 거칠기·손상 및 부식이 패킹 접촉 조건을 악화시킬 수 있음을 확인했다. 시트 코팅 등은 이 근거의 범위 밖이다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "anchor_id": "thermal_distortion_hot_leakage",
+      "statement": "Fisher EH/EHA 제어밸브 자료는 해당 제품의 seat-ring 설계가 온도 cycling에 따른 operational stress와 distortion 및 그로 인한 leakage 가능성을 줄이고, hung cage가 seat-ring gasket load에 영향을 주지 않고 열팽창하도록 설계되었다고 설명한다. 이는 Fisher 제품 설계의 설명이며 모든 밸브가 cold shop test 후 hot service에서 누설한다는 일반 법칙은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher EHAS product information; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/en/final-control/products/fisher-ehas",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+          "anchor_id": "thermal_distortion_hot_leakage",
+          "statement": "Fisher EH/EHA 자료는 해당 제품의 시트 링이 온도 반복 변화에 따른 응력과 변형 및 누설 가능성을 줄이고 현수형 케이지가 시트 링 개스킷 하중에 영향을 주지 않으면서 열팽창하도록 설계되었다고 설명한다. 해당 제품의 설계 설명이며 모든 밸브가 저온 공장시험 후 고온 운전에서 누설한다는 일반 법칙은 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher EHAS product information; Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/en/final-control/products/fisher-ehas",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "EH 구성의 케이지 개선과 일반 고온 선정 이슈는 확인했다. 현수 케이지와 개스킷 하중의 정확한 원문은 확보하지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "as_built_baseline_and_handover",
+      "statement": "As-built datasheet, drawing, configuration, calibration, test record, spare list, maintenance instruction 및 open item은 운영 조직에 완결된 baseline으로 인계한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6; NIST SP 800-82r3 §6.2.4.2",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "제품 전환과 구성 기준선 통제를 확인했다. 모든 인계 자료의 고정 필수 목록은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "datasheet_completeness_and_units",
+      "statement": "Datasheet는 모든 governing case, units, reference condition, property source, functional requirement, material, accessory, testing 및 documentation 항목을 빈칸 없이 disposition한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60534-7:2010 official datasheet scope; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2471",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "IEC 표준화 데이터시트와 sizing 운전조건을 확인했다. 모든 유체 출처·공란 처리 방식이 공통 요구라는 근거는 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "deviation_exception_risk_register",
+      "statement": "제조사 이탈사항과 예외는 요구 ID, 기술적 영향, 위험, 보완대책, 담당자, 기한 및 승인 상태를 이탈사항 등록부에서 관리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ],
+      "reason": "요구 검증의 이탈과 위험조치를 추적하는 원칙을 적용한 등록부 제안이다. 나열 필드가 모두 의무라는 뜻은 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "document_and_configuration_control",
+      "statement": "구매 이후 데이터시트, 도면, 계산서, 재료 목록, 펌웨어, 부속기기 모델 및 설정값 변경은 승인된 형상과 개정 이력으로 통제한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6; NIST SP 800-82r3 §6.2.4.2",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "승인 기준선, 변경 검토와 추적을 구매 후 장비 자료·설정에 적용한 판단이다. 개별 산출물은 형상 지정 범위에 따른다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "field_feedback_moc_revalidation",
+      "statement": "Demand, trip, control instability, wear, leakage, repair, diagnostic, as-found·as-left 및 vendor notice는 failure database에 반영하고 MOC와 periodic revalidation으로 선정 기준을 갱신한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §6.2.4.2",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "변경 전 기록·시험·승인과 추적의 근거는 있다. 나열된 진단 항목을 고장 DB 및 정기 선정 재검증에 강제하는 근거는 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "governing_document_hierarchy",
+      "statement": "선정 기준은 Process Design Basis, PFD, P&ID, control narrative, cause-and-effect, SRS, line list, equipment data 및 회사·법규 기준의 개정번호와 우선순위를 확인하여 충돌 없이 적용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ],
+      "reason": "요구 기준선과 상충 요구 검토를 확인했다. P&ID·SRS 등 나열 문서의 우선순위는 프로젝트에 따로 정해야 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "inspection_test_plan_and_hold_points",
+      "statement": "검사·시험계획(ITP)은 재료 입고, 가공, 조립, 압력시험, 누설시험, 기능시험, 도장, 포장 및 출하 단계의 입회·정지·검토 지점을 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6; ASME B16.34-2025 official scope",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf",
+        "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"
+      ],
+      "reason": "시험·검사와 제품 검증 근거는 있다. 공정별 입회·정지·출하 지점의 고정 ITP는 직접 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "installation_orientation_piping_load_accessibility",
+      "statement": "설치방향, 구동기 설치공간, 지지, 배관하중, 진동, 배수·벤트, 단열, 열선, 작업발판 접근성, 탈거 경로 및 인양 조건까지 고려하여 선정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic"
+      ],
+      "reason": "IC2의 설치방향·정비 접근 제약은 있으며 목록의 배관하중, 열선, 발판과 인양 조건 전부를 공통화할 근거는 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "material_certification_nde_traceability",
+      "statement": "Material certificate, heat number, positive material identification, NDE, weld·hardfacing procedure 및 traceability는 지정 class와 service criticality에 따라 검증한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ASME B16.34-2025 official scope",
+      "source_urls": [
+        "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"
+      ],
+      "reason": "ASME 범위에서 소재·NDE·시험·표시가 확인된다. heat number, PMI, 용접·하드페이싱 추적성의 세부 요구는 주문 등급별 문서가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "material_compatibility_and_corrosion",
+      "statement": "Emerson Control Valve Handbook §5.19의 valve-body material selection guidance는 pressure, temperature, corrosive properties 및 erosive properties of the flow media를 고려하며, erosion resistance와 corrosion resistance가 상충할 수 있다고 설명한다. 이는 valve body 선택 예시로 한정되며 trim, stem, seat, fastener 또는 모든 fluid chemistry에 대한 보편 재질 적합성 checklist를 제시하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "§5.19에 압력·온도와 부식·침식성 및 요구 특성 간 절충이 밸브 몸체 재질 선택의 고려사항으로 제시된다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "operating_case_matrix",
+      "statement": "운전조건별 유량, 상류·하류 압력, 온도, 상 상태, 조성, 물성자료 출처, 지속시간 및 발생빈도를 행렬로 관리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60534-7:2010 official datasheet scope; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2471",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "유량·압력·온도·유체 물성의 case별 입력은 확인됐다. 지속시간·발생빈도의 고정 형식은 프로젝트 요구다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "pressure_temperature_rating_and_class",
+      "statement": "ASME B16.34-2025는 적용 범위에 해당하는 신규 flanged, threaded, welding-end 및 wafer/flangeless valve construction에 대해 pressure-temperature ratings, materials, dimensions, examination, testing 및 marking을 규정한다. 선정 시 이 표준이 적용되는 valve scope와 해당 material/rating 조건을 확인하되, 이 조항을 flange·배관 전체의 보편적인 rating 표준으로 확대하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "ASME B16.34-2025 official scope",
+      "source_urls": [
+        "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+          "anchor_id": "pressure_temperature_rating_and_class",
+          "statement": "ASME B16.34-2025는 적용범위에 해당하는 신규 플랜지식, 나사식, 용접단 및 웨이퍼·플랜지 없는 밸브의 압력·온도 정격, 재료, 치수, 검사, 시험 및 표시를 규정한다. 밸브 적용범위와 재료·정격 조건을 확인하며 이를 플랜지와 배관 전체의 보편 정격 표준으로 확대하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "ASME B16.34-2025 official scope",
+          "source_urls": [
+            "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end"
+          ],
+          "reason": "신규 플랜지·나사·용접단 및 플랜지 없는 적용 밸브의 재료·정격·치수·NDE·시험·표시 기준이 확인된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "process_design_basis_traceability",
+      "statement": "각 선정 입력과 결과는 원 요구문서, 계산서, 데이터시트 항목, 제조사 응답, 시험기준 및 최종 승인 근거까지 양방향으로 추적할 수 있어야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ],
+      "reason": "양방향 요구 추적과 검증 매트릭스의 원리를 밸브 선정 문서에 적용하는 판단이다. 모든 사본 연결 방식은 프로젝트별이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "requirement_classification_mandatory_preferred",
+      "statement": "요구조건을 필수, 선호, 선택 및 정보 항목으로 구분하여 필수조건 미충족과 최적화 대상의 우선순위를 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ],
+      "reason": "의사결정의 필수 통과 기준과 평가·절충 기준을 분리하는 원리를 요구 등급에 적용한다. 4단계 명칭은 공통 표준으로 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "requisition_scope_and_guarantees",
+      "statement": "구매요청서는 공급 범위, 적용 규격, 검사, 시험, 인증, 보증성능, 예비품, 문서, 납기 및 보증을 명확하게 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60534-7:2010 official datasheet scope; NASA Systems Engineering Handbook §§4, 5, 6",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2471",
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ],
+      "reason": "밸브 규격의 데이터시트 항목과 제품 전환·검증 요건은 근거가 있다. 납품·보증의 공통 템플릿은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "response_time_and_availability_requirement",
+      "statement": "행정시간, 트립시간, 정착응답, 허용 정지시간, 요구 가용도, 수리시간 목표 및 바이패스 허용조건을 명시하여 구동기와 유지보수 전략에 반영한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook; IEC 62382:2024 official scope and Annex A preview",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://webstore.iec.ch/en/publication/67573",
+        "https://cdn.standards.iteh.ai/samples/104569/954e455763a94f98b5f16dce4ef31098/IEC-62382-2024.pdf"
+      ],
+      "reason": "행정 및 응답시간 시험은 근거가 있다. 가용도·정지·복구 목표와 바이패스 허용값은 별도 운영 요구로 정한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "safety_environmental_regulatory_requirements",
+      "statement": "Pressure containment, fire-safe, fugitive emission, hazardous area, noise, SIL·SIF·ESD, environmental release 및 적용 법규 요구를 selection matrix에 포함한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ASME B16.34-2025 official scope; ISO 15848-1:2015 official scope; ISO 10497:2022 and ISO 21011:2008 scope",
+      "source_urls": [
+        "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end",
+        "https://www.iso.org/standard/61441.html",
+        "https://www.iso.org/standard/78853.html",
+        "https://www.iso.org/standard/44851.html"
+      ],
+      "reason": "압력경계·화재시험·배출 시험은 서로 다른 적용 범위가 확인된다. SIL 및 환경배출 등 전체 선택표는 사업장별로 구성한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "selection_matrix_tradeoff",
+      "statement": "후보안의 용량, 제어성, 손상 위험, 안전, 배출, 정비성, 납기, 비용 및 근거 품질을 공통 척도로 비교한다. 필수조건을 충족하지 못한 후보는 가중점수로 보상하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ],
+      "reason": "필수 스크리닝 조건으로 부적격안을 거른 후 공통 의사결정 척도로 대안을 비교하는 적용이다. 밸브 가중치는 프로젝트별이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "solids_fouling_corrosion_contaminant",
+      "statement": "입자 크기·형상·농도, 오염·퇴적과 중합 경향, 부식성 물질, 수분, 오염물질 및 세정유체는 밸브 형상과 재료 선정의 입력으로 관리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook; Emerson D351913X012 boiler feedwater case",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d351913x012.pdf"
+      ],
+      "reason": "밸브 몸체의 부식·침식성과 입자에 의한 트림 손상은 확인된다. 모든 오염·중합·입도 항목과 시험방법은 같은 근거에서 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "spare_parts_interchangeability_obsolescence",
+      "statement": "권장 예비품은 중요도, 설치 수량, 조달기간, 호환성, 보관수명, 수리능력 및 단종 위험에 따라 선정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "DOE-OIG-24-30; NASA LL 724; NI product lifecycle",
+      "source_urls": [
+        "https://stage.energy.gov/ig/articles/audit-doe-oig-24-30",
+        "https://llis.nasa.gov/lesson/724",
+        "https://www.ni.com/en/support/hardware-product-life-cycle-policies.html.html"
+      ],
+      "reason": "중요자산 복구, 조달, 유효기간 및 제품지원 단계의 근거를 예비품 선정에 결합했다. 교환·수리 가능성은 개별 품목 자료가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "stakeholder_requirement_integration",
+      "statement": "공정, 배관, 계장, 기계, 안전, 운전, 정비 및 구매 요구를 동일한 요구사항 등록부에서 통합하고 담당자와 승인 상태를 지정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ],
+      "reason": "이해관계자 요구를 식별하고 요구 관리와 책임을 연결하는 원리를 프로젝트 등록부에 적용한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "startup_shutdown_upset_cleaning_cases",
+      "statement": "밸브의 용량과 trim은 해당 공정의 기동·정상 운전처럼 서로 다른 적용 운전조건에서 함께 평가한다. 각 조건의 유량·압력·온도와 실제 전환절차를 확인하여 단일 정상조건만으로 선정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Chapter 18, Feedwater Startup and Regulating Valves, printed pp.18-3–18-4/PDF pp.209–210. Startup and regulator duties may be combined only with corresponding startup and steady-state sizing.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf"
+      ],
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+          "anchor_id": "startup_shutdown_upset_cleaning_cases",
+          "statement": "Startup, shutdown, upset, depressuring, recycle, cleaning, flushing 및 standby 전환 조건은 정상 case와 별도로 선정·검증한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "대표 운전조건별 산정 필요성이 확인된다. 나열한 비정상·세정·대기 모드가 항상 적용되는 것은 아니다.",
+          "approval": "NOT_APPROVED"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_control_valve_selection_process_pressure_temperature_flow_media_lifecycle_20261201.json"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "tag_service_boundary",
+      "statement": "밸브 태그별 사용범위는 상류·하류 설비, 바이패스, 격리, 재순환, 제어루프 역할 및 정상·비정상 유로를 포함하여 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "경계·인터페이스를 정의하고 상하류 압력과 유량을 그 경계에 귀속하는 적용이다. 각 태그에 바이패스·재순환이 존재한다고 가정할 수 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "temperature_envelope_and_thermal_transient",
+      "statement": "온도 선정범위는 정상온도뿐 아니라 기동 열충격, 냉각, 열 침투, 극한 주위온도 및 열선·단열의 영향을 포함한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook; Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic"
+      ],
+      "reason": "운전 온도와 저온 확장 보닛 등의 내부·주위 조건 영향을 확인했다. 열충격·열선·단열 조건 전부는 프로젝트 정의가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "uncertainty_margin_and_double_margin",
+      "statement": "공정 불확실성, 계산 불확실성, 제조사 공차 및 프로젝트 여유를 구분하여 기록하고 동일한 위험에 여유를 중복 적용하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ],
+      "reason": "기술여유와 위험·불확실성 관리의 필요성은 확인된다. 밸브 산정에서 동일 위험의 여유를 구별하는 세부 계산 규칙은 찾지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_selection_process_pressure_temperature_flow_media_lifecycle/fact_anchor.json",
+      "anchor_id": "vendor_bid_technical_comparison",
+      "statement": "제조사 기술견적은 동일한 데이터시트 개정본과 운전조건 기준으로 비교하고 용량 산정, 재료, 구동기, 부속기기, 시험, 문서, 납기 및 수명주기 지원의 차이를 표로 정리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "IEC 60534-7:2010 official datasheet scope; NASA Systems Engineering Handbook §§4, 5, 6",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2471",
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ],
+      "reason": "표준 데이터시트와 공통 비교기준을 이용한 동등조건 평가다. 납기·수명지원 포함 여부는 구매범위에 의존한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "actuator_positioner_heat_isolation",
+      "statement": "고온 밸브는 연장 보닛, 요크, 단열 경계 및 차열판으로 구동기, 포지셔너 및 패킹의 열 노출을 제한할 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook; Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic"
+      ],
+      "reason": "확장 보닛의 온도격리 및 패킹 보호 근거는 있다. 차열판과 단열경계가 포지셔너에 제공하는 성능은 배치별 검증이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "corrosion_erosion_corrosion",
+      "statement": "Corrosion은 chemical·electrochemical material loss이고 erosion은 mechanical wear이며 erosion-corrosion은 두 mechanism의 상호작용이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "corrosion_erosion_corrosion",
+          "statement": "부식은 화학적·전기화학적 재료 손실, 침식은 기계적 마모이며 침식부식은 두 메커니즘의 상호작용이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "§5.19와 밸브 열화 설명에서 화학적 부식과 기계적 침식을 구분하고 소재 내식성과 내침식성의 절충을 다룬다. 두 작용은 동시에 진행될 수 있다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "cryogenic_thermal_contraction",
+      "statement": "Cryogenic service에서는 body, trim, stem와 seal material의 thermal contraction 차이가 clearance, alignment와 sealing load를 변화시킨다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; ISO 21011:2008 official preview",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+        "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A21011%3Aed-1%3Av1%3Aen"
+      ],
+      "reason": "극저온 구조와 재료 선택에 온도 영향을 고려하는 조건에서 서로 다른 수축 변형이 유효 간극·정렬을 바꾼다는 기계적 귀결이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "differential_growth_binding_leakage",
+      "statement": "서로 다른 material의 differential growth와 mechanical constraint는 binding, galling, stroke loss 또는 seat leakage를 유발할 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "구속된 이종재의 상대 성장으로 여유가 소진되면 간섭 또는 착좌 하중 변화가 가능하다. galling이나 누설의 발생은 재질·하중·형상 조건부다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "extended_bonnet_packing_isolation",
+      "statement": "Cryogenic extended bonnet은 packing과 actuator를 cold zone에서 분리하고 vapor space를 확보하기 위해 사용되며 required length와 orientation은 service별로 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; ISO 21011:2008 official preview",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+        "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A21011%3Aed-1%3Av1%3Aen"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "extended_bonnet_packing_isolation",
+          "statement": "극저온용 연장 보닛은 패킹과 구동기를 저온 영역에서 이격하고 증기 공간을 확보하기 위해 사용한다. 필요한 길이와 설치방향은 운전조건별로 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; ISO 21011:2008 official preview",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+            "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+            "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A21011%3Aed-1%3Av1%3Aen"
+          ],
+          "reason": "저온 유체와 패킹을 떨어뜨리는 연장 보닛 구성을 확인했다. 보닛 길이와 방향은 냉열 유입과 증기영역 유지의 제품 조건에 따른다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "fibrous_sticky_polymerizing_plugging",
+      "statement": "섬유질, 점착성 및 중합성 유체는 좁은 통로, 공동 및 정체 구간에서 브리징, 퇴적 및 막힘을 일으킬 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "작은 유로의 입자·오염에 의한 막힘 위험은 확인된다. 섬유 브리징과 자발 중합의 서비스별 판정 조건은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "high_temperature_material_strength_oxidation",
+      "statement": "High-temperature service는 body·trim material의 allowable strength, pressure derating, oxidation, scaling와 creep 가능성을 함께 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "ASME B16.34-2025 official scope; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "high_temperature_material_strength_oxidation",
+          "statement": "고온 운전에서는 밸브 몸체·트림 재질의 허용강도, 압력 정격 감소, 산화, 스케일 형성 및 크리프 가능성을 고려한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "ASME B16.34-2025 official scope; Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "고온 정격 및 재질 강도 고려를 확인했다. 산화·스케일 및 크리프 허용치의 적용은 재질별 별도 근거가 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "high_viscosity_non_newtonian_sizing",
+      "statement": "고점도 및 비뉴턴 유체는 겉보기 점도, 전단율, 항복 거동 및 층류 압력손실의 영향으로 일반 용량식의 적용이 제한된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "§5.8의 점성·비난류 보정은 확인됐다. 비뉴턴 유체의 항복응력·전단율 의존을 표준 액체식으로 대체할 근거는 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "icing_condensation_insulation_interface",
+      "statement": "극저온 운전은 결빙, 응축, 단열, 콜드박스 관통부 및 외부 수분 유입이 운전과 유지보수에 미치는 영향을 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic"
+      ],
+      "reason": "극저온 설치와 보닛 열격리 요구는 확인됐다. 콜드박스 관통, 결빙 및 외부 수분 제어의 상세 기준은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "low_reynolds_laminar_correction",
+      "statement": "Low flow, high viscosity와 small passage에서는 Reynolds effect와 laminar correction을 확인하고 일반 turbulent-flow sizing을 그대로 적용하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "low_reynolds_laminar_correction",
+          "statement": "저유량, 높은 점도 및 좁은 유로에서는 레이놀즈수 영향과 층류 보정을 확인하고 일반 난류 용량식을 그대로 적용하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "§5.8 액체 sizing에서 낮은 Reynolds 수의 보정이 필요하며 점도와 밸브 유로 조건을 사용한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "low_temperature_toughness_brittle_fracture",
+      "statement": "Low-temperature service는 material toughness, minimum design metal temperature와 brittle-fracture risk를 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "ASME B16.34-2025 official scope; Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; ISO 21011:2008 official preview",
+      "source_urls": [
+        "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end",
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+        "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A21011%3Aed-1%3Av1%3Aen"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "low_temperature_toughness_brittle_fracture",
+          "statement": "저온 운전에서는 재료의 인성, 최소 설계 금속온도 및 취성파괴 위험을 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "ASME B16.34-2025 official scope; Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; ISO 21011:2008 official preview",
+          "source_urls": [
+            "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end",
+            "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+            "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+            "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A21011%3Aed-1%3Av1%3Aen"
+          ],
+          "reason": "저온용 재료 및 압력-온도 적용은 근거가 있다. 인성 충격시험과 실제 MDMT 수치는 재질·설계 코드와 제품자료에서 확인해야 한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "min_normal_max_transient_cases",
+      "statement": "밸브 선정에서는 최소·정상·최대 정상 운전 및 해당 공정에 적용되는 기동 조건을 구분하여 용량과 허용 운전범위를 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Chapter 1 Rangeability, printed p.1-19/PDF p.26; wide-load/startup, normal and maximum conditions. Application-dependent scope.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf"
+      ],
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "min_normal_max_transient_cases",
+          "statement": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "정의된 서비스 조건별 용량 산정을 확인했다. 기동·정지·세정 등의 일률적인 포함과 검증 방식을 확인하지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_control_valve_severe_service_high_low_flow_temperature_cryogenic_particles_20261201.json"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "multiphase_entrained_gas_uncertainty",
+      "statement": "다상유체 및 가스 혼입 조건에서는 상분율, 상간 상대속도, 압축성 및 기화의 불확실성 때문에 단상 예측의 신뢰도가 낮아질 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "§5.8의 단일 성분 가정 및 혼합물 적용 주의를 확인했다. 상간 미끄럼 등을 반영한 다상 모델은 동일 절에서 검증되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "operating_case_envelope",
+      "statement": "가혹조건 밸브는 해당 적용에서 요구되는 최소·정상·최대 운전과 기동 등 과도조건의 유량·압력·온도를 확인하여 선정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Chapter 1 Rangeability, printed p.1-19/PDF p.26, describes certain applications needing wide rangeability for wide load swings/startup, normal and maximum; Chapter 18 startup example printed pp.18-3–18-4/PDF pp.209–210.",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf"
+      ],
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "operating_case_envelope",
+          "statement": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "지정 서비스 조건을 위험 관련 시나리오에 반복 적용해 범위를 구성할 수 있다. 포함할 조건은 설계에서 선정한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_control_valve_severe_service_high_low_flow_temperature_cryogenic_particles_20261201.json"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "orientation_flow_direction_self_cleaning",
+      "statement": "스템과 축의 설치방향, 유동방향, 하부·측면 유입 및 배수성은 입자 침강, 자정작용 및 갇힌 체적에 영향을 준다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; Emerson D351913X012 boiler feedwater case",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d351913x012.pdf"
+      ],
+      "reason": "설치방향의 제품 제약 및 입자 손상의 실제 사례를 확인했다. 배수·자가세정 효율의 방향별 관계는 별도 시험이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "particle_characterization",
+      "statement": "Particle service는 size distribution, concentration, hardness, shape, density, settling tendency와 chemical behavior를 함께 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Emerson D351913X012 boiler feedwater case; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d351913x012.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "particle_characterization",
+          "statement": "입자 함유 유체는 입자의 크기 분포, 농도, 경도, 형상, 밀도, 침강 경향 및 화학적 거동을 함께 정의한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Emerson D351913X012 boiler feedwater case; Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d351913x012.pdf",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "내침식 검토에 입자 함유와 운전조건이 중요함을 확인했다. 나열한 입도·밀도·형상 등의 범용 필수 입력은 확인되지 않았다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "purge_flushing_cleanout",
+      "statement": "퍼지, 세정, 드레인, 벤트 및 세정 접근부는 퇴적물과 입자 축적을 줄이기 위해 사용한다. 퍼지 유체, 유량, 압력 및 배출 처리 요구를 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic"
+      ],
+      "reason": "정비 가능한 구조와 배수·압력 해소의 제품 범위는 참조할 수 있으나 퍼지 유량·배출수를 정하는 보편 절차는 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "thermal_cycling_heat_soak",
+      "statement": "Thermal cycling과 heat soak는 clearance, bolt load, packing consolidation, actuator friction와 instrument temperature를 시간에 따라 변화시킨다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "열변형과 온도에 따른 선정 제한은 근거가 있다. 볼트하중·패킹·마찰의 시간응답 전체를 같은 문헌에서 확인하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "thermal_expansion_clearance",
+      "statement": "고온·저온 서비스에서는 재질별 열팽창 차이로 stem과 trim의 상대 위치 또는 plug–cage 간극이 달라질 수 있다. 적용 온도와 조립 기준 온도를 확인하고 제조사 설계 간극·허용범위를 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; ISO 21011:2008 official preview",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+        "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A21011%3Aed-1%3Av1%3Aen"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "thermal_expansion_clearance",
+          "statement": "고온·저온 운전에서는 재질별 열팽창 차이로 스템과 트림의 상대 위치 또는 플러그와 케이지 간극이 달라질 수 있다. 적용온도, 조립 기준온도 및 제조사 설계 간극·허용범위를 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection; ISO 21011:2008 official preview",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+            "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+            "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A21011%3Aed-1%3Av1%3Aen"
+          ],
+          "reason": "부품별 열변형은 상대 간극을 바꾸므로 설계온도와 조립 간극을 함께 확인해야 한다. 실제 허용 간극은 모델 도면·시험 자료가 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "trapped_liquid_cavity_pressure",
+      "statement": "Trapped cryogenic liquid가 warming되면 thermal expansion과 vaporization으로 cavity pressure가 상승할 수 있으므로 relief path와 cavity design을 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "ISO 21011:2008 official preview; Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection",
+      "source_urls": [
+        "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A21011%3Aed-1%3Av1%3Aen",
+        "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+          "anchor_id": "trapped_liquid_cavity_pressure",
+          "statement": "갇힌 극저온 액체가 가열되면 열팽창과 기화로 내부 공동의 압력이 증가할 수 있으므로 압력 해소경로 및 공동 설계를 검토한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "ISO 21011:2008 official preview; Fisher IC2 Cryogenic D104800X012; Fisher easy-e cryogenic selection",
+          "source_urls": [
+            "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A21011%3Aed-1%3Av1%3Aen",
+            "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/instruction-manual-fisher-ic2-cryogenic-top-entry-sliding-stem-control-valve-en.pdf",
+            "https://www.emerson.com/en/final-control/products/fisher-cryogenic"
+          ],
+          "reason": "극저온의 갇힌 액체가 따뜻해질 때 열팽창 및 기화로 압력이 커지는 조건부 해석이다. 압력해소 경로의 방식은 구조별 지침에 따른다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json",
+      "anchor_id": "vendor_qualification_purchaser_acceptance",
+      "statement": "제조사의 가혹조건 적격성, 유사 설치 실적 및 보증은 구매자의 운전범위, 재료 성적서 및 인수시험 절차에 맞추어 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA Systems Engineering Handbook §§4, 5, 6; IEC 60534-7:2010 official datasheet scope",
+      "source_urls": [
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf",
+        "https://webstore.iec.ch/en/publication/2471"
+      ],
+      "reason": "검증 기준·인계 자료 및 데이터시트의 공통 입력은 확인됐다. 유사 설치 실적과 정량 보증의 요구수준은 구매 사양에 따른다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "corrected_required_vs_available_trim",
+      "statement": "Piping과 Reynolds 보정 후 corrected required coefficient를 selected trim의 available rated coefficient와 다시 비교한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "corrected_required_vs_available_trim",
+          "statement": "배관과 레이놀즈수 보정 후 요구 유량계수를 선정한 트림의 가용 정격계수와 다시 비교한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "§5.8 선정 예제는 부속·Reynolds 보정 계수를 적용하고 선택 트림의 용량 및 대응 개도를 다시 검토한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "cv_kv_conversion_relation",
+      "statement": "Cv와 Kv는 서로 변환 가능하며 통상 Kv≈0.865Cv, Cv≈1.156Kv를 사용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook, Ch.5 conversion factors, publisher-authored copy",
+      "source_urls": [
+        "https://www.scalloncontrols.com/getattachment/0d59e518-18b3-4f03-8689-099a1eedc968/fisher-control-valve-handbook.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "cv_kv_conversion_relation",
+          "statement": "Cv와 Kv는 서로 환산할 수 있으며 통상 Kv≈0.865Cv, Cv≈1.156Kv를 사용한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook, Ch.5 conversion factors, publisher-authored copy",
+          "source_urls": [
+            "https://www.scalloncontrols.com/getattachment/0d59e518-18b3-4f03-8689-099a1eedc968/fisher-control-valve-handbook.pdf"
+          ],
+          "reason": "환산표의 Kv=0.865Cv를 확인했다. 역수는 약 1.156으로 동일 조건에서 계수를 변환한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "Partial support includes unverified clauses, numerical limits or service-specific requirements explicitly identified per row. Public standard previews were used where full text was unavailable."
+}

@@ -1,0 +1,32 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "dp_impulse_legs_should_balance_liquid_head_and_temperature",
+      "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
+      "anchor_id": "iiwic_dp_pair_symmetry",
+      "statement_sha256": "7d828c86704ed862b7963eb12724214ba86056e7ef47928841139450127dd094",
+      "topic_source_sha256": "7b9183b0bd6fbb2d15e18968f38baac7ecebd77ef89cc30b99cf3feadea98592",
+      "source_review": "reports/fact_anchor_independent_review_remaining_23_20261101.md",
+      "source_authorities": [
+        "ROSEMOUNT_3051S_DP_IMPULSE_LEGS"
+      ],
+      "changed_statement": "차압 측정의 고압측·저압측 도압관은 불필요한 길이, 높이 및 온도 차이를 줄이고 동일한 적용조건을 유지하여 양측 경로의 정수두·동적 편향이 과도하게 달라지지 않도록 한다.",
+      "restored_statement": "DP measurement의 high/low impulse paths는 불필요한 길이·elevation·thermal 차이를 최소화하고 동일 service condition을 유지하여 두 경로의 hydrostatic/dynamic bias가 과도하게 달라지지 않게 한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[19]",
+    "$.anchors[19].statement",
+    "$.anchors[19].accepted_explanations[0]",
+    "$.anchors[19].claim",
+    "$.core_facts[15]"
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": "ontology_refinement.stage6.baseline_triage.v1",
+  "date": "2026-12-01",
+  "status": "BASELINE_FAILED_TRIAGE_COMPLETE_RELEASE_HOLD",
+  "stage6_exit": "NOT_COMPLETE",
+  "approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "runtime_changes": false,
+  "refs": {
+    "integrated_head": "2aa6e73f0a0fb5d62ab381d17be78a6b8bdceb22",
+    "main": "df499ba8643dc29225a91bd852b3561dc94f54b5",
+    "stage5": "b2c47e277ee25ea37c401bce4b56c063a82cdbcf",
+    "pr": 52,
+    "run_id": 46535367547,
+    "job_id": 142259759189,
+    "run_url": "https://github.com/now0930/prof_eng_answer/actions/runs/46535367547",
+    "job_url": "https://github.com/now0930/prof_eng_answer/actions/runs/46535367547/job/142259759189"
+  },
+  "baseline": {
+    "python": "3.11.18",
+    "command": "python3 -B -m pytest -q --tb=short tests",
+    "passed": 1806,
+    "failed": 12,
+    "skipped": 2,
+    "seconds": 622.6,
+    "exit_code": 2,
+    "workflow_conclusion": "failure",
+    "protected_grading_contract": "PASS",
+    "tracked_private_paths": "PASS",
+    "topic_compatibility": "SKIPPED",
+    "validate_all": "NOT_ESTABLISHED",
+    "generated_freshness": "NOT_ESTABLISHED",
+    "release": "HOLD",
+    "main_comparator": "No runs returned by exact main SHA workflow query; main-only runtime comparison NOT_RUN."
+  },
+  "failures": [
+    {
+      "node_id": "tests/test_emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits_topic_pack.py::test_industrial_use_cases_require_problem_fit_and_classical_baseline",
+      "group": "WORDING_QUANTUM",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits_topic_pack.py::test_latency_determinism_preserve_plc_dcs_sis_ownership",
+      "group": "WORDING_QUANTUM",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits_topic_pack.py::test_readiness_pilot_tco_and_governance_form_adoption_chain",
+      "group": "WORDING_QUANTUM",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_fact_anchor_1290_reconciliation.py::test_1290_review_and_executable_holds_are_identical",
+      "group": "PROMOTION_RECONCILIATION",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_fact_anchor_1290_reconciliation.py::test_chatgpt_content_review_packet_is_complete_but_undecided",
+      "group": "PROMOTION_RECONCILIATION",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_fact_anchor_1290_reconciliation.py::test_completed_chatgpt_review_is_exact_and_does_not_promote_scoring",
+      "group": "PROMOTION_RECONCILIATION",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_humidity_measurement_capacitive_resistive_dew_point_selection_compensation_topic_pack.py::HumidityMeasurementTopicPackTest::test_03_humidity_parameter_definitions_and_temperature_dependence",
+      "group": "WORDING_HUMIDITY",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_humidity_measurement_capacitive_resistive_dew_point_selection_compensation_topic_pack.py::HumidityMeasurementTopicPackTest::test_07_hysteresis_drift_contamination_and_calibration_contract",
+      "group": "WORDING_HUMIDITY",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_ontology_refinement_preview.py::test_full_preview_has_complete_coverage_without_scoring_changes",
+      "group": "PREVIEW_PROVENANCE",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_priority_11_anchor_correction_paths.py::test_corrected_reference_is_used_by_requirement_evaluator[final_control_element_sil_sis_esd_valve_partial_stroke_test-fail_action_vs_safe_state-markers0]",
+      "group": "SOURCE_MARKER",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_priority_11_anchor_correction_paths.py::test_corrected_reference_is_used_by_requirement_evaluator[speed_rotation_measurement_encoder_proximity_tachometer_selection_error-counting_window_speed_equation-markers5]",
+      "group": "SOURCE_MARKER",
+      "status": "OPEN"
+    },
+    {
+      "node_id": "tests/test_telegram_export_grading_regression.py::TelegramExportGradingRegressionTests::test_actuator_comparison_does_not_activate_unrelated_entire_pack",
+      "group": "GRADING_BEHAVIOR",
+      "status": "OPEN"
+    }
+  ],
+  "triage": [
+    {
+      "group": "WORDING_QUANTUM",
+      "count": 3,
+      "observed": "Main-to-integrated Anchor comparison confirms classical baseline, latency/determinism, classical/pilot/auditability literal cues removed by translation. Related estimation, accuracy, runtime, robustness and hard real-time assertions also require review; only initial failed assertions actually executed.",
+      "anchors": [
+        "etc_problem_fit_first",
+        "etc_estimation_candidate",
+        "etc_classical_baseline_benchmark",
+        "etc_latency_determinism",
+        "etc_pilot_verification",
+        "etc_tco_skills_integration",
+        "etc_security_governance"
+      ],
+      "action": "Prefer restore exact known-compatible source (including mirrored references) for affected cues or independently adjudicated bilingual wording; preserve original technical scope and ledger chain. Do not weaken tests or assume all assertions pass."
+    },
+    {
+      "group": "WORDING_HUMIDITY",
+      "count": 2,
+      "observed": "Main RH formula includes spaces around '='; integrated RH formula omits them. Main long-term drift and chemical exposure are translated in capacitive_sensor_hysteresis_drift. Exact assertions are not a finding of invalid humidity physics.",
+      "anchors": [
+        "relative_humidity_definition",
+        "capacitive_sensor_hysteresis_drift"
+      ],
+      "action": "Restore compatible expression/technical terminology and mirrored sources through governed path; recheck all later assertions."
+    },
+    {
+      "group": "SOURCE_MARKER",
+      "count": 2,
+      "observed": "Both priority-11 failures occur at initial all(marker in statement) before evaluator invocation. Main fail_action_vs_safe_state retains 개방, 폐쇄, 유지; integrated omits examples. Main counting_window_speed_equation retains 절대 RPM step and 상대 quantization; integrated translates those cues.",
+      "anchors": [
+        "fail_action_vs_safe_state",
+        "counting_window_speed_equation"
+      ],
+      "action": "Reinstate reviewed source-owned detail without silently changing scoring eligibility; execute requirement evaluator tests after restoration."
+    },
+    {
+      "group": "PROMOTION_RECONCILIATION",
+      "count": 3,
+      "observed": "Two tests raise Canonical promotion ledger is stale, one detects review packet CSV render mismatch. Log includes changed source statements in DEFER rows (e.g. authority_system_boundary_definition, authority_simple_series_formula, flashing_classification, minimum_normal_maximum_gas_cases, rtd_temperature_measurement_chain). Exact complete mismatch set and causal dependency still require replay.",
+      "action": "Run read-only regeneration/diff of governed ledger and review CSV against pinned main and integrated baseline; reconcile exact source identities, restore unapproved drift or use established separately approved migration. Never overwrite frozen approval, HOLD/exclusion manifest or audit snapshot merely to pass."
+    },
+    {
+      "group": "PREVIEW_PROVENANCE",
+      "count": 1,
+      "observed": "stage_ontology_refinement.py verified_application_sources reconstructs pinned source using only applied_style_batch ledgers and checks exact bytes; current thermistor fact_anchor.json fails unrecorded source change. Stage 3 application/restoration history exists separately; complete causality and additional mismatches not yet executed.",
+      "action": "Validate ordered original style edits and Stage 3 per-topic records, including reversals and old/new blob or exact statement identity. Reject unrecorded changes; do not bypass byte guard or rewrite historical ledgers."
+    },
+    {
+      "group": "GRADING_BEHAVIOR",
+      "count": 1,
+      "observed": "Telegram export regression fails at line 184 pass_evidence_eligible=False; earlier topic selection, resolved scope, requirement-count and other preceding assertions did not fail. Main hydraulic anchor explicitly includes force, stiffness, leakage, contamination, accumulator/dump stored-energy path; integrated text is narrower/different. This is a candidate contributor, not established cause.",
+      "anchors": [
+        "hydraulic_actuator_force_and_stored_energy_fail_safe"
+      ],
+      "action": "Replay identical question/answer on exact main and integrated code; compare requirement IDs/status/evidence, scope, A–E and eligibility; inspect source and extractor diffs. Restore independently verified compatible source or minimal proven runtime defect fix; no threshold relaxation."
+    }
+  ],
+  "integration_sequence": [
+    {
+      "id": "6A",
+      "action": "Reproduce exact 12 failures on integrated checkout and same tests on pinned main; record per-node and fixture outputs; fail closed on absent baseline.",
+      "status": "PENDING_EXECUTION"
+    },
+    {
+      "id": "6B",
+      "action": "Repair source and provenance in small reversible topic commits. First isolate promotion/HOLD identity and preview replay; then 7 literal-marker failures; then actuator evidence regression. Run focused tests after each, record changed paths and approval requirements.",
+      "status": "PENDING"
+    },
+    {
+      "id": "6C",
+      "action": "Stage 3: retain 22 historically applied replacements only where compatible; revalidate 15 bounded revision candidates and four keep-current candidates, hold four unresolved source/standard cases; preserve original 23 historical HOLD identities until authorized, plus all protected exclusions. 930 unlogged rows were historical queue count, not a current approval count. OT six and gas revision remain deferred pending governed identity transition.",
+      "status": "PENDING"
+    },
+    {
+      "id": "6D",
+      "action": "Stage 4: run 57 designed alias tests across 26 collisions on integrated extractor/predicates; re-pin main changes to derived_by_ratio and does_not_guarantee; 111 relation candidates (56 routing-only) cannot create score units; 3 unresolved doc targets stay unresolved. Reproduce depends_on missing generic producer separately; 4 specialized quantity references stay unchanged. No blanket creation of 73 optional contracts.",
+      "status": "PENDING"
+    },
+    {
+      "id": "6E",
+      "action": "Stage 5: review 21 dimension and 35 quantity additions and six formulas in isolated non-scoring preview. Reuse volumetric_flow, mass_flow, phase_margin IDs only after namespace compatibility; retain diagnostic coverage normative HOLD, four scoped source-supported and two scoped derived formulas; distinguish frequency/PFH, energy/torque, angle/PFD, temperature/interval, target/actual PFD and scenario roles. Reject wrong conditions/directions and double credit.",
+      "status": "PENDING"
+    },
+    {
+      "id": "6F",
+      "action": "Run existing approved workflow and release validators after each applicable governed migration: protected contract, tracked private paths, focused regressions, full offline pytest, Topic compatibility, validate-all, generated freshness, all-topic pack release and PROMOTE_GENERATED=0 release validation. All required gates pass at exact release candidate SHA; compare main and candidate behavior; no new or unexplained score/eligibility differences.",
+      "status": "PENDING"
+    }
+  ],
+  "protected_policy": [
+    "No change to existing Anchor IDs, owner contracts, scoring eligibility, A–E weights, Golden tests, quarantine, HOLD/exclusion manifests, approved Registry, managed approval hashes or generated banks in this triage commit.",
+    "Do not turn evidence from review reports into approved fact/score units. Use approved migration for any necessary changes and rebuild generated data only through official commands.",
+    "PR remains open, review-ready only for existing CI; no merge, auto-merge or deployment."
+  ],
+  "limitations": [
+    "Connector-only session; no repository execution checkout or CI dispatch capability. Full workflow result retrieved from actual completed job, not reproduced locally. Main comparator has no returned run; classification is static except exact CI assertions. No source fix, runtime fix, approval or rerun result claimed.",
+    "Stage 6 preflight preceded main integration; older counts and status are historical. Candidate source scope unchanged by this report. No new independent textbook or normative source approval."
+  ]
+}

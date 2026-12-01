@@ -1,0 +1,191 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "lead_lag_compensator_phase_margin_steady_state_error",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_07.json",
+  "applied_anchor_ids": [
+    "lead_lag_design_objective",
+    "lead_lag_lead_pole_zero_geometry",
+    "lead_lag_lead_maximum_phase_relation",
+    "lead_lag_lead_phase_margin_design_sequence",
+    "lead_lag_lead_bandwidth_noise_effort_tradeoff",
+    "lead_lag_lag_pole_zero_geometry",
+    "lead_lag_lag_crossover_phase_loss",
+    "lead_lag_lag_gain_ratio_error_constant",
+    "lead_lag_combined_design",
+    "lead_lag_root_locus_frequency_consistency",
+    "lead_lag_implementation_validation"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "lead_lag_lead_center_frequency_magnitude",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "lead_lag_lag_steady_state_error_improvement",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "lead_lag_plant_robustness_limits",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json": "9d398ce0e96bcff6723292a4dbb5844f27bf89df",
+    "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json": "c64da73f3894844f81135bbd32d4a910459fa6cf",
+    "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/model_answer.json": "3cdef5e17c6b01b780bc3b9f29a239482c5b0fe4",
+    "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/topic_importance.json": "da9dee51b87113895af368acce1d7433873763b6"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_design_objective",
+      "before": "보상기는 plant G(s)와 구분되는 제어기 C(s)에 극점과 영점을 추가하여 L(s)=C(s)G(s)의 크기와 위상을 조정하며, 안정여유·대역폭·정상상태 오차·제어입력·노이즈·강인성의 상충관계를 종합 설계한다.",
+      "after": "보상기는 플랜트 G(s)와 구분되는 제어기 C(s)에 극점과 영점을 추가하여 L(s)=C(s)G(s)의 크기 및 위상을 조정한다. 안정여유, 대역폭, 정상상태 오차, 제어입력, 잡음 및 강인성 사이의 상충관계를 고려하여 설계한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_lead_pole_zero_geometry",
+      "before": "진상보상기 C_lead(s)=Kc(1+Ts)/(1+αTs), 0<α<1에서 영점은 -1/T, 극점은 -1/(αT)이므로 |p|>|z|이고 관심 주파수 구간에 양의 위상을 추가한다.",
+      "after": "진상보상기 C_lead(s)=Kc(1+Ts)/(1+αTs), 0<α<1에서 영점은 −1/T, 극점은 −1/(αT)이다. |p|>|z|이며 관심 주파수 구간에서 양의 위상을 추가한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_lead_maximum_phase_relation",
+      "before": "진상보상기의 최대 위상진상은 φmax=sin^-1((1-α)/(1+α))이며, 요구 φmax로부터 α=(1-sinφmax)/(1+sinφmax)를 계산한다.",
+      "after": "진상보상기의 최대 위상진상은 φmax=sin^-1((1−α)/(1+α))이다. 요구 최대 위상진상으로부터 α=(1−sinφmax)/(1+sinφmax)를 계산한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_lead_phase_margin_design_sequence",
+      "before": "진상 설계는 보상 전 위상여유와 교차주파수 계산, 요구 위상진상과 안전여유 산정, α 결정, 새 교차주파수 선정, ωm 배치, Kc 조정 및 보상 후 재검증 순으로 수행한다.",
+      "after": "진상보상기의 설계에서는 보상 전 위상여유와 교차주파수를 구하고, 요구 위상진상과 안전여유를 산정하여 α를 정한다. 새 교차주파수를 선정하고 ωm을 배치한 뒤 Kc를 조정하여 보상 후 특성을 다시 검증한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_lead_bandwidth_noise_effort_tradeoff",
+      "before": "진상보상기는 일반적으로 위상여유·교차주파수·대역폭과 응답속도를 높일 수 있지만, 고주파 이득 증가로 측정노이즈, 제어입력, 포화와 미모델 동특성 자극이 커질 수 있다.",
+      "after": "진상보상기는 일반적으로 위상여유, 교차주파수, 대역폭 및 응답속도를 높일 수 있다. 그러나 고주파 이득 증가로 측정잡음, 제어입력, 포화 및 미모델링 동특성의 자극이 증가할 수 있다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_lag_pole_zero_geometry",
+      "before": "지상보상기 C_lag(s)=Kc(1+Ts)/(1+βTs), β>1에서 영점은 -1/T, 극점은 -1/(βT)이므로 |p|<|z|이고 극점이 영점보다 원점에 더 가깝다.",
+      "after": "지상보상기 C_lag(s)=Kc(1+Ts)/(1+βTs), β>1에서 영점은 −1/T, 극점은 −1/(βT)이다. |p|<|z|이므로 극점이 영점보다 원점에 가깝다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_lag_crossover_phase_loss",
+      "before": "지상보상기의 극점과 영점을 목표 교차주파수보다 충분히 낮게 배치하면 교차주파수 부근의 위상손실을 제한할 수 있지만, 표준 지상부는 음의 위상을 추가하므로 최종 위상여유를 재계산한다.",
+      "after": "지상보상기의 극점과 영점을 목표 교차주파수보다 충분히 낮게 배치하면 교차주파수 부근의 위상손실을 제한할 수 있다. 표준 지상부는 음의 위상을 추가하므로 최종 위상여유를 다시 계산한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_lag_gain_ratio_error_constant",
+      "before": "표준 지상보상기에서 저주파 이득은 Kc, 고주파 이득은 Kc/β이므로 상대 이득비는 β이다. 요구 오차상수 개선비와 목표 교차주파수의 크기 조건을 함께 만족하도록 설계한다.",
+      "after": "표준 지상보상기의 저주파 이득은 Kc, 고주파 이득은 Kc/β이므로 상대 이득비는 β이다. 요구 오차상수 개선비와 목표 교차주파수의 크기조건을 함께 만족하도록 설계한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_combined_design",
+      "before": "진상·지상 결합보상기는 진상부로 위상여유·대역폭·과도응답을, 지상부로 저주파 이득·정상상태 오차를 개선하며 두 보상기의 상호작용을 반영해 전체 루프를 반복 검증한다.",
+      "after": "진상–지상 결합보상기는 진상부로 위상여유, 대역폭 및 과도응답을 개선하고 지상부로 저주파 이득과 정상상태 오차를 개선한다. 두 보상부의 상호작용을 반영하여 전체 루프를 반복 검증한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_root_locus_frequency_consistency",
+      "before": "진상·지상 보상기의 극점과 영점은 Bode 선도의 크기·위상과 근궤적의 형상을 동시에 변경하며 두 해석은 동일한 폐루프 특성을 주파수영역과 s평면에서 각각 평가한다.",
+      "after": "진상·지상보상기의 극점과 영점은 Bode 선도의 크기·위상 및 근궤적의 형상을 함께 변경한다. 두 해석은 동일한 폐루프 특성을 각각 주파수영역과 s평면에서 평가한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/fact_anchor.json",
+      "anchor_id": "lead_lag_implementation_validation",
+      "before": "Lead-lag 설계는 명시된 plant 모델과 설계 요구조건에 대해 관련 폐루프 시간응답 및 주파수응답을 검증해야 한다. GM·PM, crossover·대역폭, 정상상태 오차, sensitivity, 제어입력·포화, noise, 지연·불확실성 및 이산화 영향은 각각 설계 요구, 모델과 실제 구현에 관련되는 경우 검증항목으로 선택한다. 모든 설계에 동일한 전체 체크리스트가 적용되는 것은 아니다.",
+      "after": "진상–지상보상기 설계에서는 명시된 플랜트 모델과 설계 요구에 따라 폐루프 시간응답 및 주파수응답을 검증한다. 이득·위상여유, 교차주파수·대역폭, 정상상태 오차, 감도, 제어입력·포화, 잡음, 지연·불확실성 및 이산화 영향 중 실제 설계와 구현에 관련된 항목을 선택한다. 모든 설계에 동일한 체크리스트를 일률 적용하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_design_objective",
+      "before": "보상기는 plant G(s)와 구분되는 제어기 C(s)에 극점과 영점을 추가하여 L(s)=C(s)G(s)의 크기와 위상을 조정하며, 안정여유·대역폭·정상상태 오차·제어입력·노이즈·강인성의 상충관계를 종합 설계한다.",
+      "after": "보상기는 플랜트 G(s)와 구분되는 제어기 C(s)에 극점과 영점을 추가하여 L(s)=C(s)G(s)의 크기 및 위상을 조정한다. 안정여유, 대역폭, 정상상태 오차, 제어입력, 잡음 및 강인성 사이의 상충관계를 고려하여 설계한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_lead_pole_zero_geometry",
+      "before": "진상보상기 C_lead(s)=Kc(1+Ts)/(1+αTs), 0<α<1에서 영점은 -1/T, 극점은 -1/(αT)이므로 |p|>|z|이고 관심 주파수 구간에 양의 위상을 추가한다.",
+      "after": "진상보상기 C_lead(s)=Kc(1+Ts)/(1+αTs), 0<α<1에서 영점은 −1/T, 극점은 −1/(αT)이다. |p|>|z|이며 관심 주파수 구간에서 양의 위상을 추가한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_lead_maximum_phase_relation",
+      "before": "진상보상기의 최대 위상진상은 φmax=sin^-1((1-α)/(1+α))이며, 요구 φmax로부터 α=(1-sinφmax)/(1+sinφmax)를 계산한다.",
+      "after": "진상보상기의 최대 위상진상은 φmax=sin^-1((1−α)/(1+α))이다. 요구 최대 위상진상으로부터 α=(1−sinφmax)/(1+sinφmax)를 계산한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_lead_phase_margin_design_sequence",
+      "before": "진상 설계는 보상 전 위상여유와 교차주파수 계산, 요구 위상진상과 안전여유 산정, α 결정, 새 교차주파수 선정, ωm 배치, Kc 조정 및 보상 후 재검증 순으로 수행한다.",
+      "after": "진상보상기의 설계에서는 보상 전 위상여유와 교차주파수를 구하고, 요구 위상진상과 안전여유를 산정하여 α를 정한다. 새 교차주파수를 선정하고 ωm을 배치한 뒤 Kc를 조정하여 보상 후 특성을 다시 검증한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_lead_bandwidth_noise_effort_tradeoff",
+      "before": "진상보상기는 일반적으로 위상여유·교차주파수·대역폭과 응답속도를 높일 수 있지만, 고주파 이득 증가로 측정노이즈, 제어입력, 포화와 미모델 동특성 자극이 커질 수 있다.",
+      "after": "진상보상기는 일반적으로 위상여유, 교차주파수, 대역폭 및 응답속도를 높일 수 있다. 그러나 고주파 이득 증가로 측정잡음, 제어입력, 포화 및 미모델링 동특성의 자극이 증가할 수 있다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_lag_pole_zero_geometry",
+      "before": "지상보상기 C_lag(s)=Kc(1+Ts)/(1+βTs), β>1에서 영점은 -1/T, 극점은 -1/(βT)이므로 |p|<|z|이고 극점이 영점보다 원점에 더 가깝다.",
+      "after": "지상보상기 C_lag(s)=Kc(1+Ts)/(1+βTs), β>1에서 영점은 −1/T, 극점은 −1/(βT)이다. |p|<|z|이므로 극점이 영점보다 원점에 가깝다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_lag_crossover_phase_loss",
+      "before": "지상보상기의 극점과 영점을 목표 교차주파수보다 충분히 낮게 배치하면 교차주파수 부근의 위상손실을 제한할 수 있지만, 표준 지상부는 음의 위상을 추가하므로 최종 위상여유를 재계산한다.",
+      "after": "지상보상기의 극점과 영점을 목표 교차주파수보다 충분히 낮게 배치하면 교차주파수 부근의 위상손실을 제한할 수 있다. 표준 지상부는 음의 위상을 추가하므로 최종 위상여유를 다시 계산한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_lag_gain_ratio_error_constant",
+      "before": "표준 지상보상기에서 저주파 이득은 Kc, 고주파 이득은 Kc/β이므로 상대 이득비는 β이다. 요구 오차상수 개선비와 목표 교차주파수의 크기 조건을 함께 만족하도록 설계한다.",
+      "after": "표준 지상보상기의 저주파 이득은 Kc, 고주파 이득은 Kc/β이므로 상대 이득비는 β이다. 요구 오차상수 개선비와 목표 교차주파수의 크기조건을 함께 만족하도록 설계한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_combined_design",
+      "before": "진상·지상 결합보상기는 진상부로 위상여유·대역폭·과도응답을, 지상부로 저주파 이득·정상상태 오차를 개선하며 두 보상기의 상호작용을 반영해 전체 루프를 반복 검증한다.",
+      "after": "진상–지상 결합보상기는 진상부로 위상여유, 대역폭 및 과도응답을 개선하고 지상부로 저주파 이득과 정상상태 오차를 개선한다. 두 보상부의 상호작용을 반영하여 전체 루프를 반복 검증한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/lead_lag_compensator_phase_margin_steady_state_error/logic_check.json",
+      "anchor_id": "lead_lag_root_locus_frequency_consistency",
+      "before": "진상·지상 보상기의 극점과 영점은 Bode 선도의 크기·위상과 근궤적의 형상을 동시에 변경하며 두 해석은 동일한 폐루프 특성을 주파수영역과 s평면에서 각각 평가한다.",
+      "after": "진상·지상보상기의 극점과 영점은 Bode 선도의 크기·위상 및 근궤적의 형상을 함께 변경한다. 두 해석은 동일한 폐루프 특성을 각각 주파수영역과 s평면에서 평가한다.",
+      "occurrences": 1
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "batch": 6,
+  "segment": 9,
+  "total": 10,
+  "source": {
+    "title": "Lessons in Industrial Instrumentation v2.33, NIST and NASA Glenn",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 7,
+    "DERIVED_WITH_SCOPE": 3
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_coriolis_thermal_mass",
+      "statement": "코리올리스 방식은 진동 튜브의 유량 의존 응답으로 질량유량을 측정하고, 열식 방식은 유동에 따른 열전달 응답으로 유량을 추정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt v2.33 §§22.7.1–22.7.2",
+      "source_urls": [
+        "https://instrumentationtools.com/wp-content/uploads/PDF/Books/Lessons%20in%20Industrial%20Instrumentation.pdf"
+      ],
+      "reason": "진동 튜브의 Coriolis 효과는 질량유량에 비례한다. 열식 계기는 가열부의 열전달 응답을 유량으로 환산하며 유체 열물성에 의존한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_inventory_change_net_balance",
+      "statement": "저장량 변화율은 유입과 유출의 차이인 순유량을 나타내며, 유입·유출이 동시에 존재하면 저장량 변화만으로 각 개별 유로의 유량을 결정할 수 없다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Glenn, Mass Flow Rate Equations and conservation of mass",
+      "source_urls": [
+        "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate-equations/"
+      ],
+      "reason": "질량보존을 비정상 제어체적에 적용하면 축적률은 유입 질량률에서 유출 질량률을 뺀 값이다. 축적 하나로 두 미지 유량을 각각 결정할 수 없다. 체적 기준이면 밀도 조건을 함께 확인한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_laminar_pressure_relation",
+      "statement": "층류 저항식 유량계는 뉴턴 유체의 충분히 발달한 정상 층류 등 전제에서 Hagen–Poiseuille 관계에 따라 유량이 차압에 선형 비례한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST/Frontiers paper, Eq. 1; NIST Gas Properties for Flow Metering",
+      "source_urls": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=934688",
+        "https://www.nist.gov/programs-projects/gas-properties-flow-metering"
+      ],
+      "reason": "원형 일정 단면의 층류에서 Q=πr⁴ΔP/(8μL)로 차압에 선형이다. 실제 층류 소자의 입출구 및 기체 압축성 보정은 별도다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_laminar_regime_conditions",
+      "statement": "Hagen–Poiseuille 선형 관계는 충분히 발달한 뉴턴 유체의 정상 층류와 점도·관 기하 조건에서 적용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST/Frontiers paper, Hagen–Poiseuille Eq. 1",
+      "source_urls": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=934688"
+      ],
+      "reason": "비압축 뉴턴 유체, 원통 일정 단면의 층류 가정에서 점도와 관 길이·반경이 계수를 정한다. 입구부나 천이영역에는 그대로 적용할 수 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_mass_rate_density_relation",
+      "statement": "질량유량은 단면의 밀도와 법선속도 분포를 적분하며, 균일한 밀도 조건에서만 m_dot=rho*Q로 단순화된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Glenn, Mass Flow Rate Equations, density–velocity–area relation",
+      "source_urls": [
+        "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate-equations/"
+      ],
+      "reason": "단면 미소요소의 질량유량 ρvₙdA를 합산한다. ρ가 균일하면 적분 밖으로 뺄 수 있고, 비균일하면 단순 평균 대신 유량가중 밀도가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_pitot_local_velocity",
+      "statement": "피토관은 정압과 정체압의 차이를 이용해 해당 위치의 유속을 추정하며, 단일 지점 측정값은 자동으로 단면 평균유속이 되지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt v2.33 Ch.22, Pitot tube; NASA Glenn, Pitot Tube",
+      "source_urls": [
+        "https://instrumentationtools.com/wp-content/uploads/PDF/Books/Lessons%20in%20Industrial%20Instrumentation.pdf",
+        "https://www.grc.nasa.gov/www/k-12/BGP/pitot.html"
+      ],
+      "reason": "정체·정압 차로 탐침 위치의 속도를 구한다. 단일 지점은 속도분포의 평균을 보장하지 않아 횡단 측정 또는 별도 보정이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_positive_displacement_meter",
+      "statement": "용적식 유량계는 측정실에 포획·이송되는 정해진 체적의 반복 횟수 또는 기계적 응답을 세어 유량을 산출한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt v2.33 §22.5 p.1703",
+      "source_urls": [
+        "https://instrumentationtools.com/wp-content/uploads/PDF/Books/Lessons%20in%20Industrial%20Instrumentation.pdf"
+      ],
+      "reason": "한 주기에 정해진 체적을 이송하는 계기가 누적 주기 수로 체적을 구한다. 시간당 주기 수를 쓰면 체적유량을 얻는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_ultrasonic_transit_doppler",
+      "statement": "초음파 transit-time 방식은 흐름 방향·역방향 전파시간 차이를, Doppler 방식은 유체 내 반사체에서 생기는 주파수 이동을 이용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt v2.33 §22.4.4, Ultrasonic flowmeters pp.1691–1693",
+      "source_urls": [
+        "https://instrumentationtools.com/wp-content/uploads/PDF/Books/Lessons%20in%20Industrial%20Instrumentation.pdf"
+      ],
+      "reason": "순·역방향의 전달시간 차를 비교하거나, 기포·입자에서 반사된 신호의 주파수 이동으로 속도를 추정하는 두 원리를 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_variable_area_meter",
+      "statement": "가변면적식 유량계는 float의 유체력 평형 위치와 그 위치의 유효 유로면적을 이용해 유량을 지시한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt v2.33 §22.3.1, Rotameters pp.1655–1657",
+      "source_urls": [
+        "https://instrumentationtools.com/wp-content/uploads/PDF/Books/Lessons%20in%20Industrial%20Instrumentation.pdf"
+      ],
+      "reason": "유동으로 뜬 플로트의 평형 높이에서 환상 통과면적이 달라진다. 유체 밀도·점도와 계기 교정 조건이 눈금에 영향을 준다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/flow_measurement_meter_principles_velocity_selection/fact_anchor.json",
+      "anchor_id": "flow_volumetric_rate_area_integral",
+      "statement": "체적유량은 측정 단면에 수직인 국소 유속 성분의 면적 적분이며, 단면 평균유속을 사용하면 Q=A*v_bar이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NASA Glenn, flow area and axial speed; Kuphaldt v2.33 Ch.22, velocity-based measurement",
+      "source_urls": [
+        "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate-equations/",
+        "https://instrumentationtools.com/wp-content/uploads/PDF/Books/Lessons%20in%20Industrial%20Instrumentation.pdf"
+      ],
+      "reason": "단면의 작은 면적을 통과하는 체적률 vₙdA를 합하면 Q=∫vₙdA이다. 면적가중 평균속도로 쓰면 Q=A v̄다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "Partial checkpoint of the 300-item pass. Kuphaldt v2.33 was accessed through a public mirror."
+}

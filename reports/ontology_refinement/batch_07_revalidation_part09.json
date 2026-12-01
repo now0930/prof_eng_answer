@@ -1,0 +1,98 @@
+{
+  "batch": 7,
+  "segment": 9,
+  "total": 6,
+  "source": {
+    "title": "IEC 62443-3-2, Texas Instruments, MIT, OpenStax and NIST",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "SUPPORTED_WITH_SCOPE": 3,
+    "PARTIALLY_SUPPORTED": 1,
+    "DERIVED_WITH_SCOPE": 2
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json",
+      "anchor_id": "sw09_zone_conduit",
+      "statement": "IEC 62443-3-2:2020은 IACS의 System under Consideration(SUC)을 정의하고 이를 zones와 conduits로 분할한 뒤 각 zone·conduit의 risk를 평가하고 target security level과 보안요구를 문서화하도록 요구한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 62443-3-2:2020 official scope",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/30727"
+      ],
+      "reason": "SUC 정의와 zone·conduit 분할, 각 단위 위험평가 및 목표 보안수준과 요구사항 문서화가 공식 범위에 명시된다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_inductive_gap_eddy_current_conductivity",
+      "statement": "가변 릴럭턴스형 센서에서는 공극 g가 자기저항과 인덕턴스를 변화시키고, 와전류 센서에서는 대상체의 도전율·투자율·두께·주파수와 거리가 코일 복소 임피던스를 변화시킨다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "TI SNOA954D electrical model / MIT 6.622 Lecture 9",
+      "source_urls": [
+        "https://www.ti.com/lit/an/snoa954d/snoa954d.pdf",
+        "https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/mit6_622_s23_lec09_hand.pdf"
+      ],
+      "reason": "공극의 자기저항과 와전류의 거리 의존 결합 및 임피던스 변화는 확인했다. 두께·투자율·주파수의 개별 영향을 모든 대상 재료에서 정량화할 근거는 확보하지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_inductive_magnetic_circuit_permeability_relation",
+      "statement": "자기회로에서 R_m=l_m/(mu A), L=N^2/R_m이므로 인덕턴스는 투자율 mu, 권수 N, 자속면적 A와 자기회로 길이 l_m에 의해 결정된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "MIT 6.622 Lecture 9, Inductance and Magnetic Energy",
+      "source_urls": [
+        "https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/mit6_622_s23_lec09_hand.pdf"
+      ],
+      "reason": "균일한 단면과 투자율을 갖는 선형 자기경로에서 ℛ=ℓ/(μA), L=N²/ℛ를 확인했다. 여러 경로 요소가 있으면 등가 자기저항을 사용한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_inductive_voltage_impedance_readout",
+      "statement": "인덕턴스형 센서는 lambda=Li와 v=L di/dt+i dL/dt의 관계를 이용하며, AC 여기에서 전압·전류·위상·임피던스·공진주파수 또는 차동전압으로 검출한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "MIT 6.622 Lecture 9 / TI SNOA954D, electrical model",
+      "source_urls": [
+        "https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/mit6_622_s23_lec09_hand.pdf",
+        "https://www.ti.com/lit/an/snoa954d/snoa954d.pdf"
+      ],
+      "reason": "선형 관계 λ=Li를 시간에 대해 미분하면 이상 권선의 유도전압 식이 나온다. TI는 임피던스 및 공진 판독을 예시하며 실제 단자 전압에는 권선저항도 고려한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_mechanical_stress_strain_youngs_modulus",
+      "statement": "Young's modulus E는 선형 탄성영역에서 기계적 응력 sigma_m과 변형률 epsilon_m을 연결하며, 같은 응력에서 E가 클수록 기하학적 변형은 작다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OpenStax University Physics §12.3",
+      "source_urls": [
+        "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+      ],
+      "reason": "선형 단축 탄성영역에서 ε=σ/E다. 같은 응력에서 E가 크면 변형률이 작고, 절대 변위 비교에는 초기 치수도 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/passive_sensor_resistive_capacitive_inductive_transduction/fact_anchor.json",
+      "anchor_id": "sensor_rcl_sensitivity_linearity_environment",
+      "statement": "미분 가능한 변환단이 직렬로 연결된 센서에서 전체 국부감도 dy/dx는 각 단계 감도의 곱으로 계산된다(연쇄법칙). 감도, 측정범위, 선형성, 잡음, 포화 및 환경 안정성은 구분해 평가할 성능특성이며, 이들 사이의 상충 여부와 크기는 센서 구조·회로·사용조건에 따라 달라진다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NIST TN 1297 Appendix D1, sensitivity coefficients",
+      "source_urls": [
+        "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology"
+      ],
+      "reason": "한 입력과 한 출력의 미분 가능한 직렬 변환을 가정하면 각 국부 기울기의 곱이 전체 감도다. 포화 경계와 환경 의존성은 선택한 모델의 별도 검토 항목이다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "First checkpoint of the next 300-item pass."
+}

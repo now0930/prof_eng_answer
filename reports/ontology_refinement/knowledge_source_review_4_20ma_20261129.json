@@ -1,0 +1,197 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "topic_id": "analog_current_loop_4_20ma_two_wire_active_passive_troubleshooting",
+  "baseline_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "reviewed_commit": "a210954eec6efa2ad3bb75177d39d1d3b953b099",
+  "baseline_blob": "04b5dbed4defad4ed52aff57b285d7df73fb9c9e",
+  "reviewed_blob": "283ac56f03314c85cae2ac893fa0405eb44bf2e2",
+  "source": "Tony R. Kuphaldt, Lessons In Industrial Instrumentation, v2.32 (2019-01-04), chapter 13, printed page numbers",
+  "status": "SOURCE_REVIEW_CANDIDATES_NOT_APPROVED",
+  "scope": "One topic; direct review against retrieved textbook sections. No independent expert approval, no standards/manufacturer verification. Machine relation sketches are conceptual, not registered IDs or runtime contracts.",
+  "invariants": {
+    "anchor_ids_required_weights_keywords_expected_unchanged": true,
+    "score_admission": "DISABLED",
+    "score_effect": "none",
+    "hold_policy": "preserve existing 119 HOLD; no promotion",
+    "runtime_tests": "NOT_RUN"
+  },
+  "counts": {
+    "total": 10,
+    "wording_changed": 7,
+    "dispositions": {
+      "KEEP_WORDING_CANDIDATE": 5,
+      "REVIEW_SCOPE": 2,
+      "HOLD_SOURCE_DETAIL": 1,
+      "REVISE_PROPOSAL": 2
+    }
+  },
+  "rows": [
+    {
+      "anchor_id": "acl_current_loop_principle",
+      "baseline_statement": "4–20 mA 루프는 직렬 경로의 동일 전류를 측정변수에 대응시켜 원거리로 전송하는 아날로그 신호 방식이다.",
+      "current_statement": "4–20 mA 전류루프는 직렬회로의 동일한 전류를 측정변수에 대응시켜 원거리로 전송하는 아날로그 신호방식이다.",
+      "wording_changed": true,
+      "disposition": "KEEP_WORDING_CANDIDATE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§13.3 pp.888–889; §13.4 p.891; §13.5 p.893",
+      "scope_and_reason": "단일 직렬 루프의 동일 전류를 대상으로 한다. 서로 다른 PV·MV 루프의 전류가 동일하다는 뜻은 아니다.",
+      "proposed_statement": null,
+      "machine_relation_sketches": [
+        "series_loop → carries → same_loop_current",
+        "measurement_transmitter → encodes → measured_variable"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "anchor_id": "acl_live_zero_fault_discrimination",
+      "baseline_statement": "4 mA live zero는 정상 0% 공정값과 0 mA 근방의 단선·전원 상실을 구분하고 2선식 기기의 동작 전력을 제공한다.",
+      "current_statement": "4 mA 라이브제로는 정상 0% 공정값과 0 mA 부근의 단선·전원상실 상태를 구분할 수 있게 하며 2선식 계기의 동작전력을 제공한다.",
+      "wording_changed": true,
+      "disposition": "REVIEW_SCOPE",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§13.2 pp.867,883; §13.5 p.893",
+      "scope_and_reason": "정상 4–20 mA 범위의 0%와 2선식 동작전력은 확인. 0 mA 근방의 정확한 고장 원인 및 진단 임계값은 이 근거만으로 확정하지 않는다.",
+      "proposed_statement": "4 mA 라이브제로는 정상 신호 범위의 0%를 나타내며 2선식 계기에 동작전력을 제공할 수 있다. 0 mA 부근의 비정상 전류는 정상 0% 신호와 구분하되, 단선·전원 상실 등 원인은 별도 진단한다.",
+      "machine_relation_sketches": [
+        "4_mA → corresponds_to → zero_percent_normal_signal",
+        "loop_current_near_zero → indicates_candidate → abnormal_loop_state"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "anchor_id": "acl_two_wire_loop_powered",
+      "baseline_statement": "2선식 transmitter는 전원과 신호가 한 쌍을 공유하며 외부 loop supply에서 공급된 전류로 기기를 구동하고 측정값을 전송한다.",
+      "current_statement": "2선식 트랜스미터는 전원과 신호에 동일한 한 쌍의 배선을 사용한다. 외부 루프전원에서 공급된 전류로 동작하면서 측정값을 전송한다.",
+      "wording_changed": true,
+      "disposition": "KEEP_WORDING_CANDIDATE",
+      "source_support": "SUPPORTED",
+      "source_locator": "§13.5 p.893",
+      "scope_and_reason": "외부 전압원이 전류를 구동하고 트랜스미터는 전류 조절형 부하로 동작한다. 별도 루프와 전원 공급 주체를 혼동하지 않는다.",
+      "proposed_statement": null,
+      "machine_relation_sketches": [
+        "two_wire_loop_powered_transmitter → requires → external_loop_voltage_source",
+        "two_wire_loop_powered_transmitter → regulates → loop_current"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "anchor_id": "acl_active_source_output",
+      "baseline_statement": "Active 또는 sourcing 출력은 transmitter가 신호 루프에 전원과 전류를 공급하는 형식으로, passive input 또는 적합한 부하와 결선한다.",
+      "current_statement": "능동형 또는 소싱 출력은 트랜스미터가 신호루프에 전원과 전류를 공급하는 형식이다. 수동형 입력 또는 적합한 부하와 결선한다.",
+      "wording_changed": true,
+      "disposition": "KEEP_WORDING_CANDIDATE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§13.4 p.891; §13.6 p.895",
+      "scope_and_reason": "4선식 능동 전류 출력 인터페이스의 전원 공급 역할. 모든 디지털 I/O의 source/sink 정의로 일반화 금지.",
+      "proposed_statement": null,
+      "machine_relation_sketches": [
+        "active_analog_current_output → supplies → loop_energy",
+        "active_analog_current_output → compatible_with → passive_receiver_given_ratings"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "anchor_id": "acl_passive_sink_output",
+      "baseline_statement": "Passive 또는 sinking 출력은 신호 루프의 외부 전원을 받아 전류를 조절하는 형식으로, powered input 또는 별도 loop supply와 결선한다.",
+      "current_statement": "수동형 또는 싱킹 출력은 외부 루프전원을 받아 전류를 조절하는 형식이다. 전원을 공급하는 입력 또는 별도 루프전원과 결선한다.",
+      "wording_changed": true,
+      "disposition": "KEEP_WORDING_CANDIDATE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§13.6 p.895; §13.5 p.893",
+      "scope_and_reason": "수동 전류 출력은 별도 전원이 있는 4선식에서도 가능. 기기 자체 전원과 신호 루프 전원을 구별한다.",
+      "proposed_statement": null,
+      "machine_relation_sketches": [
+        "passive_analog_current_output → requires → external_loop_voltage_source",
+        "passive_analog_current_output → regulates → loop_current"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "anchor_id": "acl_source_sink_compatibility",
+      "baseline_statement": "송신부와 수신 카드의 source/sink 형식과 극성을 확인하지 않고 powered source를 직결하면 전원 충돌·오동작·손상이 발생할 수 있다.",
+      "current_statement": "송신부와 수신 카드의 source/sink 형식과 극성을 확인하지 않고 powered source를 직결하면 전원 충돌·오동작·손상이 발생할 수 있다.",
+      "wording_changed": false,
+      "disposition": "HOLD_SOURCE_DETAIL",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§13.4 p.891; §13.6 p.895",
+      "scope_and_reason": "출력·수신부의 전원 역할 구분은 확인. 전원 충돌에 따른 실제 손상 여부·허용 결선은 기기별 매뉴얼 검토 필요.",
+      "proposed_statement": null,
+      "machine_relation_sketches": [
+        "connection_compatibility → depends_on → supply_role_polarity_ratings"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "anchor_id": "acl_compliance_voltage_load_budget",
+      "baseline_statement": "루프는 공급전압이 transmitter의 최소 동작전압과 cable·barrier·indicator·input resistance의 최대 전압강하를 감당하는 compliance/load budget을 만족해야 한다.",
+      "current_statement": "공급전압은 트랜스미터의 최소 동작전압과 케이블, 배리어, 지시계 및 입력저항의 최대 전압강하를 충족해야 한다. 루프의 허용 전압 및 부하 조건을 확인한다.",
+      "wording_changed": true,
+      "disposition": "REVISE_PROPOSAL",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§13.7.5 pp.905–907",
+      "scope_and_reason": "합계 전압강하 이상의 최소 공급전압 확보라는 부등식 명시. 정상 최대전류 외에 요구되는 상한·고장전류는 기기 설정에 따라 별도 검토.",
+      "proposed_statement": "루프의 최소 공급전압은 트랜스미터의 최소 동작전압과 설계 최대 루프전류에서 발생하는 케이블·배리어·지시계·입력저항 등의 전압강하 합계 이상이어야 한다.",
+      "machine_relation_sketches": [
+        "V_supply_min >= V_tx_min + sum(V_drop_at_design_max_current)"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "anchor_id": "acl_resistor_voltage_measurement",
+      "baseline_statement": "수신저항 양단 전압을 안전하게 측정하면 I=V/R로 루프 전류를 확인할 수 있지만 저항값과 카드 구조를 먼저 확인해야 한다.",
+      "current_statement": "수신저항 양단의 전압을 안전하게 측정하면 I=V/R로 루프전류를 확인할 수 있다. 측정 전에 저항값과 입력카드의 구조를 확인한다.",
+      "wording_changed": true,
+      "disposition": "KEEP_WORDING_CANDIDATE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§13.7.4 p.903; §13.7.5 pp.904–905",
+      "scope_and_reason": "실제 알려진 저항과 해당 저항을 통과하는 전류에 적용. 임의 기기 단자전압이나 250 Ω 고정값으로 일반화 금지.",
+      "proposed_statement": null,
+      "machine_relation_sketches": [
+        "I_loop = V_shunt/R_shunt ; known_series_shunt_resistance"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "anchor_id": "acl_calibrator_isolation_workflow",
+      "baseline_statement": "Loop calibrator로 measure·source·2-wire simulate mode와 회로 전원 상태를 맞춰 사용하고, 수신부에 4·12·20 mA를 주입해 cable/input/scaling과 transmitter 구간을 분리한다.",
+      "current_statement": "Loop calibrator로 measure·source·2-wire simulate mode와 회로 전원 상태를 맞춰 사용하고, 수신부에 4·12·20 mA를 주입해 cable/input/scaling과 transmitter 구간을 분리한다.",
+      "wording_changed": false,
+      "disposition": "REVIEW_SCOPE",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§13.7.6 p.912",
+      "scope_and_reason": "simulate는 외부 루프 전원에 의존하여 전류 조절. 4·12·20 mA는 예시 점검값이며 이것만으로 모든 결함을 배제하지 못한다. measure/source 전체 모드와 절차는 추가 원문 확인 필요.",
+      "proposed_statement": null,
+      "machine_relation_sketches": [
+        "simulate_mode → requires → external_loop_voltage_source",
+        "known_current_injection → tests → receiver_wiring_scaling"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    },
+    {
+      "anchor_id": "acl_closed_loop_verification",
+      "baseline_statement": "복구 후에는 4·12·20 mA 주입값과 0·50·100% 표시, engineering-unit scaling, alarm·trip 방향을 끝단까지 재검증하고 복구 상태를 기록한다.",
+      "current_statement": "복구 후에는 4·12·20 mA 주입값과 0·50·100% 표시, engineering-unit scaling, alarm·trip 방향을 끝단까지 재검증하고 복구 상태를 기록한다.",
+      "wording_changed": false,
+      "disposition": "REVISE_PROPOSAL",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "§13.2 pp.867,883; §13.7.6 p.912",
+      "scope_and_reason": "4/12/20 mA는 신호 범위의 0/50/100%이며 공정 표시값은 설정된 변환·동작 방향에 따른다. alarm/trip은 설계 명세 및 복구 절차 필요. 주입만으로 센서 포함 전체 측정 경로 검증 완료라고 판단 금지.",
+      "proposed_statement": "복구 후 4·12·20 mA 등 시험전류로 신호 범위의 0·50·100% 및 설정된 공학단위 환산을 확인한다. 알람·트립 방향과 복구 상태는 설계 명세 및 시험 범위에 따라 검증하고 기록한다.",
+      "machine_relation_sketches": [
+        "signal_percent = 100*(I_mA-4)/16",
+        "engineering_value → depends_on → configured_scaling_and_direction"
+      ],
+      "approval": "NOT_APPROVED",
+      "score_effect": "none"
+    }
+  ]
+}

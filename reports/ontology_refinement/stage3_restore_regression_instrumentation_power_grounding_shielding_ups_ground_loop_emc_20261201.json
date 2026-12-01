@@ -1,0 +1,111 @@
+{
+  "status": "FROZEN_SOURCE_RESTORED_FOR_EXISTING_CONTENT_REGRESSIONS",
+  "reason": "Fifteen observed existing content regressions check conditions and stable source vocabulary tied to approved Facts. Revert each complete unapproved wording edit to its frozen a4dc source; do not edit the tests, append keywords to new prose, alter approved Registry records, or refresh approval hashes.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+  "rows": [
+    {
+      "test": "test_ground_loop_mitigation_preserves_pe_and_scopes_shield_termination",
+      "fact_id": "ipgse_ground_loop_mitigation_uses_signal_path_not_pe_lifting",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_ground_loop_safe_mitigation",
+      "current_statement": "접지루프 대책은 불필요한 신호 귀로를 줄이고 절연, 차동입력 및 적절한 차폐 종단을 적용하되 보호접지를 제거하지 않는다.",
+      "restored_statement": "Ground-loop 대책은 신호 경로의 불필요한 다중 귀로를 제거하고 절연·차동입력·적절한 차폐 접속을 적용하되 PE 같은 안전 접지를 제거하는 방식으로 해결하지 않는다."
+    },
+    {
+      "test": "test_vfd_and_signal_cable_separation_fact_is_coupling_scoped",
+      "fact_id": "ipgse_vfd_motor_and_signal_cable_separation_reduces_coupling",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_cable_separation_coupling",
+      "current_statement": "전력·VFD·모터 케이블과 저레벨 계장 케이블을 분리하고 평행 구간을 줄이며 교차 시 적절히 배치하여 용량성·유도성 결합을 줄인다.",
+      "restored_statement": "전력·VFD·motor cable과 저레벨 계장 cable의 물리적 분리, 평행구간 최소화와 불가피한 교차 시 적절한 배치는 capacitive·inductive coupling을 줄이는 기본 대책이다."
+    },
+    {
+      "test": "test_common_differential_mode_fact_scopes_filter_and_receiver_limits",
+      "fact_id": "ipgse_common_differential_noise_requires_mode_specific_mitigation",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_common_differential_mode",
+      "current_statement": "계장 잡음은 차동모드와 공통모드 성분을 구분하며 차동입력의 공통모드 제거비(CMRR), 절연, 필터 및 본딩의 효과는 결합 모드에 따라 달라진다.",
+      "restored_statement": "계장 잡음은 differential-mode와 common-mode 성분을 구분해야 하며 차동입력의 CMRR, 절연, 필터와 본딩 대책의 효과는 결합 모드에 따라 달라진다."
+    },
+    {
+      "test": "test_dc_supply_distribution_fact_is_load_and_installation_specific",
+      "fact_id": "ipgse_dc_distribution_capacity_drop_selectivity_and_return_path_review",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_dc_supply_distribution",
+      "current_statement": "DC 계장 전원은 전원장치 용량, 분배 전압강하, 퓨즈·분기 선택협조, 공통 귀로 임피던스 및 부하 과도변화를 함께 검토한다.",
+      "restored_statement": "DC 계장 전원은 power-supply capacity, distribution voltage drop, fuse/branch selectivity, common return impedance와 load transient를 함께 검토해야 한다."
+    },
+    {
+      "test": "test_emc_source_path_victim_fact_is_a_diagnostic_framework_not_universal_fix",
+      "fact_id": "ipgse_emc_source_path_victim_model_guides_layered_mitigation",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_source_path_victim_mitigation",
+      "current_statement": "EMC 대책은 간섭원 저감, 결합경로의 차단·감쇠 및 피해 기기의 내성 향상을 조합하여 적용하며 단일 필터나 접지 변경으로 모든 문제가 해결된다고 가정하지 않는다.",
+      "restored_statement": "EMC 대책은 source의 발생 저감, coupling path의 차단·감쇠, victim의 내성 향상을 조합하며 단일 필터나 단일 접지 변경만으로 모든 문제를 해결한다고 가정하지 않는다."
+    },
+    {
+      "test": "test_shield_termination_fact_keeps_examples_application_specific",
+      "fact_id": "ipgse_shield_termination_depends_on_coupling_and_bonding_context",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_shield_termination_frequency",
+      "current_statement": "저주파 아날로그 회로의 루프전류 억제와 고주파 EMC의 저임피던스 종단 요구를 구분한다. 차폐의 한쪽 또는 양쪽·360도 종단은 주파수와 본딩 조건에 따라 정한다.",
+      "restored_statement": "저주파 아날로그 회로의 loop-current 억제와 고주파 EMC의 낮은 임피던스 종단 요구는 다르므로 shield의 one-end 또는 both-end/360-degree termination은 주파수와 본딩 조건에 따라 결정한다."
+    },
+    {
+      "test": "test_emi_filter_installation_fact_uses_vendor_scoped_recommendations",
+      "fact_id": "ipgse_emi_filter_installation_controls_bypass_coupling_and_bond_impedance",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_filter_entry_bonding",
+      "current_statement": "전원선 EMI 필터는 외함 전원 인입부 가까이에 배치하고 필터 전후 배선을 분리하며 짧고 낮은 임피던스의 섀시 본딩을 확보하여 고주파 우회결합을 줄인다. 구체적 배치는 제품 지침과 설치구조에 따른다.",
+      "restored_statement": "Power-line EMI filter는 enclosure power entry 가까이에 설치하고, unfiltered input과 filtered output 배선을 분리하며, 짧고 낮은 임피던스의 chassis bond를 확보해 고주파 우회결합을 줄인다. 구체 배치는 제품 지침과 설치 구조에 따른다."
+    },
+    {
+      "test": "test_ups_neutral_bonding_fact_is_topology_specific_and_safety_scoped",
+      "fact_id": "ipgse_ups_neutral_ground_bonding_depends_on_topology_and_transfer_paths",
+      "topic_id": "instrumentation_power_grounding_shielding_ups_ground_loop_emc",
+      "anchor_id": "ipgse_ups_bypass_grounding",
+      "current_statement": "UPS의 정상·배터리·바이패스 운전 및 전환 시 중성선과 접지 기준이 설비의 접지 체계와 일치하는지 확인한다. 회로구조를 확인하지 않고 중성선을 임의 결선하지 않는다.",
+      "restored_statement": "UPS의 normal·battery·bypass 운전과 transfer 시 neutral/ground reference가 설비 접지 체계와 일관되는지 확인해야 하며 topology를 확인하지 않고 neutral을 임의 결선해서는 안 된다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[5]",
+    "$.llm_profile.truth_schema[9]",
+    "$.llm_profile.truth_schema[6]",
+    "$.llm_profile.truth_schema[15]",
+    "$.llm_profile.truth_schema[11]",
+    "$.llm_profile.truth_schema[8]",
+    "$.llm_profile.truth_schema[19]",
+    "$.anchors[5].statement",
+    "$.anchors[5].accepted_explanations[0]",
+    "$.anchors[5].claim",
+    "$.core_facts[5]",
+    "$.anchors[9].statement",
+    "$.anchors[9].accepted_explanations[0]",
+    "$.anchors[9].claim",
+    "$.anchors[6].statement",
+    "$.anchors[6].accepted_explanations[0]",
+    "$.anchors[6].claim",
+    "$.core_facts[6]",
+    "$.anchors[15].statement",
+    "$.anchors[15].accepted_explanations[0]",
+    "$.anchors[15].claim",
+    "$.anchors[11].statement",
+    "$.anchors[11].accepted_explanations[0]",
+    "$.anchors[11].claim",
+    "$.core_facts[10]",
+    "$.anchors[8].statement",
+    "$.anchors[8].accepted_explanations[0]",
+    "$.anchors[8].claim",
+    "$.core_facts[8]",
+    "$.anchors[12].statement",
+    "$.anchors[12].claim",
+    "$.anchors[19].statement",
+    "$.anchors[19].accepted_explanations[0]",
+    "$.anchors[19].claim",
+    "$.core_facts[14]"
+  ],
+  "score_effect": "none"
+}

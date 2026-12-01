@@ -1,0 +1,93 @@
+{
+  "schema_version": "ontology_refinement.stage6.compatibility_source_restore.v1",
+  "date": "2026-12-01",
+  "parent": "5e774deced5ee215225753ddeab40de628e694ed",
+  "source_main": "df499ba8643dc29225a91bd852b3561dc94f54b5",
+  "status": "BASELINE_SOURCE_RESTORATION_AWAITING_CI",
+  "reason": "Restore exact current-main source and companion files for five Topics implicated by eight failed CI node IDs. Seven literal compatibility failures are observed; actuator pass_evidence_eligible failure is behavioral, source restoration is a reversible diagnostic intervention, not proof of cause.",
+  "affected_topics": [
+    "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+    "humidity_measurement_capacitive_resistive_dew_point_selection_compensation",
+    "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+    "speed_rotation_measurement_encoder_proximity_tachometer_selection_error",
+    "control_valve_types_globe_rotary_body_actuator_selection"
+  ],
+  "paths": [
+    {
+      "topic": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/fact_anchor.json",
+      "old_blob": "007aef1982e7cf8c80c2cc9fc057a4530c377b8d",
+      "restored_blob": "f41a35096accf1227fd184445918e219daa4b2ad",
+      "mode": "100644"
+    },
+    {
+      "topic": "emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits",
+      "path": "rubrics/topic_packs/emerging_technology_quantum_computing_instrumentation_control_applications_readiness_limits/logic_check.json",
+      "old_blob": "1d0fac111ca3d7188b9a30a8cf85256b350daae4",
+      "restored_blob": "cebd4880095f640e90d76d49cf04ef2cdd2ae2e3",
+      "mode": "100644"
+    },
+    {
+      "topic": "humidity_measurement_capacitive_resistive_dew_point_selection_compensation",
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/fact_anchor.json",
+      "old_blob": "76cce2e3b91b7b35ceb5b0f9b35fbabd8eab905f",
+      "restored_blob": "3582e294a75d0501e56f121d69f6afec76fc6ca8",
+      "mode": "100644"
+    },
+    {
+      "topic": "humidity_measurement_capacitive_resistive_dew_point_selection_compensation",
+      "path": "rubrics/topic_packs/humidity_measurement_capacitive_resistive_dew_point_selection_compensation/logic_check.json",
+      "old_blob": "fe4244327f9131aa1e8847f4f4cdbdef818c5a11",
+      "restored_blob": "e373c6062821fd83c312abde7335abd10d9e12b4",
+      "mode": "100644"
+    },
+    {
+      "topic": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+      "path": "rubrics/topic_packs/final_control_element_sil_sis_esd_valve_partial_stroke_test/fact_anchor.json",
+      "old_blob": "e0c790ae3c93fded88dd0ef7150235b1069e8db4",
+      "restored_blob": "a02beebd919e14d8427b290f4ff268a60aab917b",
+      "mode": "100644"
+    },
+    {
+      "topic": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
+      "path": "rubrics/topic_packs/final_control_element_sil_sis_esd_valve_partial_stroke_test/logic_check.json",
+      "old_blob": "9323c0e3c064fc8d19c3e548c306fe72ef3e17b8",
+      "restored_blob": "be8e1812b30847f263c522dd4f42c979c246e70d",
+      "mode": "100644"
+    },
+    {
+      "topic": "speed_rotation_measurement_encoder_proximity_tachometer_selection_error",
+      "path": "rubrics/topic_packs/speed_rotation_measurement_encoder_proximity_tachometer_selection_error/fact_anchor.json",
+      "old_blob": "7ac44f723a538a1e538d3e80a15a11a3b9f10ba4",
+      "restored_blob": "caa53173881ed893e47a908ab4d30e60ea8bdc73",
+      "mode": "100644"
+    },
+    {
+      "topic": "speed_rotation_measurement_encoder_proximity_tachometer_selection_error",
+      "path": "rubrics/topic_packs/speed_rotation_measurement_encoder_proximity_tachometer_selection_error/logic_check.json",
+      "old_blob": "1dc96d0c1ee93fd9ff99db3268bd9a8f6e32dd9b",
+      "restored_blob": "04bf463f36191615a42bebf0013068c84b900681",
+      "mode": "100644"
+    },
+    {
+      "topic": "control_valve_types_globe_rotary_body_actuator_selection",
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "old_blob": "28716270152d4ddcc419b3a470c27d7eb37cd43a",
+      "restored_blob": "552f2fe544c01ea1bb129c8dcd53cfd190086906",
+      "mode": "100644"
+    },
+    {
+      "topic": "control_valve_types_globe_rotary_body_actuator_selection",
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/logic_check.json",
+      "old_blob": "61b09453e6bc0beb6f303411126c0ae96640b877",
+      "restored_blob": "05f57f9d8aa570c7711c59bea81e315ae11434da",
+      "mode": "100644"
+    }
+  ],
+  "policy": "Defer unapproved branch source changes in these five Topics, including hydraulic actuator revision; keep all review evidence and prior commits. Do not treat original source as a new technical approval; re-adjudicate any conditional engineering statements before later migration. Do not change tests, grading policy, Registry, approval hashes, HOLD or generated banks.",
+  "validation": {
+    "static": "Exact Git main blob selection; previous CI failure IDs in stage6_baseline_failure_triage_20261201.json",
+    "runtime": "NOT_RUN",
+    "release": "HOLD"
+  }
+}

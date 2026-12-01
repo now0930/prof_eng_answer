@@ -1,0 +1,27 @@
+{
+  "status": "PROTECTED_SOURCE_RESTORED_HOLD_UNCHANGED",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the immutable held-statement hash. Restore the exact matching historical statement rather than refreshing the manifest or admitting it to scoring.",
+  "manifest_sha256": "e252054e2b99fd93857544990ffd99a9ac8bd6a8c5b598471abc47eb44f153a6",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
+      "anchor_id": "trim_pressure_boundary_terms",
+      "statement_sha256": "9d4ea0c51c98d3181d4be0b5bfb94edabd168452c44324d3c033d42131420d9e",
+      "reason": "candidate_source_review_pending",
+      "changed_statement": "밸브 몸체, 플러그, 케이지, 시트, 스템, 평형실 및 실의 압력경계를 구분한다.",
+      "restored_statement": "Body, plug, cage, seat, stem, balance chamber와 seal의 pressure boundary를 구분한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[1]",
+    "$.anchors[1].statement",
+    "$.anchors[1].accepted_explanations[0]",
+    "$.anchors[1].claim",
+    "$.core_facts[1]"
+  ]
+}

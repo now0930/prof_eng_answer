@@ -1,0 +1,32 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "sw02_interlock_changes_or_inhibits_control_action",
+      "topic_id": "control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe",
+      "anchor_id": "sw02_interlock_definition",
+      "statement_sha256": "7dd3a62ceb93d05608cb213bc0a6f0e874eb0b7f2d1cb42b8cae2715990c6f13",
+      "topic_source_sha256": "70d75dfb01a9a51db2a5920ef96632f77c5c4933dd17362ed0cc130825a1055f",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "ISA_INTERLOCK_VS_PERMISSIVE_DEVICE_CONTROL",
+        "SIEMENS_INTERLOCK_SAFE_POSITION_CONTROL_LIBRARY"
+      ],
+      "changed_statement": "인터록(interlock)은 위험하거나 비정상적인 동작 조합을 방지하기 위해 동작을 금지하거나 운전 중 특정 출력을 강제하는 제약논리이며 단순 경보 표시와 구분한다.",
+      "restored_statement": "Interlock은 위험하거나 비정상적인 조합을 방지하기 위해 동작을 금지하거나 운전 중 특정 출력을 강제하는 제약논리이며, 단순 Alarm 표시와 구분된다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[6].correct_rule",
+    "$.anchors[6].statement",
+    "$.anchors[6].accepted_explanations[0]",
+    "$.core_facts[6]"
+  ]
+}

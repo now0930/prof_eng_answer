@@ -1,0 +1,346 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
+  "review_basis": "Direct before/after wording comparison; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_29.json",
+  "applied_anchor_ids": [
+    "iiot_layered_architecture_device_edge_platform_cloud",
+    "iiot_workload_placement_latency_bandwidth_cost",
+    "iiot_offline_degraded_mode",
+    "iiot_data_contract_timestamp_quality_context",
+    "iiot_information_model_asset_relationship",
+    "iiot_asset_namespace_identifier",
+    "iiot_aas_open_model_optional",
+    "iiot_digital_thread_definition",
+    "iiot_digital_thread_traceability_links",
+    "iiot_api_event_interface_contract",
+    "iiot_edge_device_onboarding_identity",
+    "iiot_device_edge_fleet_management",
+    "iiot_observability_logs_metrics_traces",
+    "iiot_security_zero_trust_least_privilege",
+    "iiot_data_privacy_residency_governance",
+    "iiot_availability_resilience_rto_rpo",
+    "iiot_value_use_case_kpi_architecture",
+    "iiot_incremental_brownfield_migration",
+    "iiot_lifecycle_governance_pdca"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "iiot_smart_factory_scope",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiot_ot_control_boundary",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiot_protocol_connectivity_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "iiot_edge_gateway_functions",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiot_historian_mes_data_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "iiot_syntactic_semantic_interoperability",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "iiot_asset_model_version_lifecycle",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiot_digital_twin_handoff",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "iiot_remote_update_rollback",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "iiot_scalability_capacity_multi_site",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json": "7a505d16b446142b2c223b7ee5240246a9b95012",
+    "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json": "f96375a626eeed02753b6829655fed0f3d3a941e",
+    "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/model_answer.json": "79b1a2cdd8625532eac33fc491a81fdaace142d9",
+    "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/topic_importance.json": "12bf9222531defdd40ec387419802e36d26e86a2"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_layered_architecture_device_edge_platform_cloud",
+      "before": "IIoT 아키텍처는 일반적으로 Device/Control, Edge/Gateway, Data/Platform, Application/Enterprise/Cloud 계층으로 역할을 분리하고, 각 계층의 책임·데이터 계약·보안·가용성 경계를 명시해야 한다.",
+      "after": "IIoT 아키텍처는 일반적으로 기기·제어, 엣지·게이트웨이, 데이터·플랫폼, 응용·기업·클라우드 계층으로 역할을 분리한다. 계층별 책임, 데이터 계약, 보안 및 가용성 경계를 명시한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_workload_placement_latency_bandwidth_cost",
+      "before": "Workload Placement는 latency·jitter·bandwidth, 데이터량, privacy/security, compute resource, 운영비용, 장애 시 요구동작과 중앙집중 관리 필요성을 비교하여 Device·Edge·Cloud 중 실행위치를 결정해야 한다.",
+      "after": "작업부하의 실행위치는 지연시간, 지터, 대역폭, 데이터량, 개인정보·보안, 계산자원, 운영비용, 장애 시 요구동작 및 중앙관리 필요성을 비교하여 기기·엣지·클라우드 중에서 선정한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_offline_degraded_mode",
+      "before": "Cloud·WAN·Platform 단절을 고려하여 Edge buffer 용량, 데이터 만료·우선순위, local fallback/degraded mode, 재접속 후 backlog 재전송과 state resynchronization을 설계해야 한다.",
+      "after": "클라우드, WAN 또는 플랫폼 단절에 대비하여 엣지 버퍼 용량, 데이터 만료·우선순위, 현장 대체운전·기능저하 모드, 재접속 후 누적 데이터 재전송 및 상태 재동기화를 설계한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_data_contract_timestamp_quality_context",
+      "before": "IIoT 데이터 계약은 value뿐 아니라 unit, timestamp, quality, source identity, engineering range, asset/context와 schema version을 포함하여 Edge·Platform·Cloud에서 동일한 의미로 해석되도록 해야 한다.",
+      "after": "IIoT 데이터 계약은 값뿐 아니라 단위, 타임스탬프, 품질, 발생원 식별자, 계측범위, 자산·맥락정보 및 스키마 버전을 포함하여 계층 간 동일한 의미를 유지하도록 한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_information_model_asset_relationship",
+      "before": "Information Model은 Asset, component, property, event, command와 관계를 구조화하고 identifier·unit·semantic definition을 연결하여 서로 다른 시스템이 동일한 제조 객체를 일관되게 해석하도록 한다.",
+      "after": "정보모델은 자산, 구성요소, 속성, 이벤트, 명령 및 관계를 구조화하고 식별자, 단위와 의미 정의를 연결하여 시스템 간 동일한 제조 객체를 일관되게 해석하도록 한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_asset_namespace_identifier",
+      "before": "Asset hierarchy·namespace와 globally 또는 조직 내에서 일관된 identifier를 정의하여 동일 자산의 Device, Edge, MES, Historian, Cloud와 engineering 문서 표현을 연결하고 중복·충돌을 방지해야 한다.",
+      "after": "자산 계층, 이름공간 및 전역 또는 조직 내에서 일관된 식별자를 정의하여 동일 자산의 기기, 엣지, MES, Historian, 클라우드 및 설계문서 표현을 연결하고 중복·충돌을 방지한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_aas_open_model_optional",
+      "before": "Asset Administration Shell(AAS) 같은 표준화된 digital representation은 asset identification, submodel과 property/relationship 구조를 이용해 cross-system exchange를 지원할 수 있으나, 특정 표준 하나를 사용했다는 사실만으로 semantic completeness나 interoperability가 자동 보장되는 것은 아니다.",
+      "after": "자산관리셸(AAS)과 같은 표준화된 디지털 표현은 자산 식별정보, 서브모델, 속성 및 관계를 이용하여 시스템 간 교환을 지원할 수 있다. 특정 표준의 사용만으로 의미의 완전성이나 상호운용성이 보장되지는 않는다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_digital_thread_definition",
+      "before": "Digital Thread는 요구·설계·구매·설치·시운전·운전·정비·변경에 걸친 동일 Asset의 identifier, model, configuration, document와 operational data를 추적 가능하게 연결하는 lifecycle data continuity 개념이다.",
+      "after": "디지털 스레드(Digital Thread)는 요구사항, 설계, 구매, 설치, 시운전, 운전, 정비 및 변경에 걸쳐 동일 자산의 식별자, 모델, 구성, 문서 및 운영데이터를 추적 가능하게 연결하는 수명주기 데이터 연속성 개념이다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_digital_thread_traceability_links",
+      "before": "Digital Thread는 object ID와 version을 기준으로 requirement, P&ID·datasheet·loop/cable document, vendor data, software/configuration, maintenance record와 operational event를 link하여 source와 변경이력을 추적할 수 있어야 한다.",
+      "after": "디지털 스레드는 객체 ID와 버전을 기준으로 요구사항, P&ID, 데이터시트, 루프·케이블 문서, 공급업체 자료, 소프트웨어·구성, 정비기록 및 운영 이벤트를 연결하여 출처와 변경이력을 추적한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_api_event_interface_contract",
+      "before": "Platform interface는 API, event/message, file/batch 등 사용 방식에 맞춰 schema, version, idempotency, ordering, retry, timeout와 error handling을 정의하여 생산자·소비자 간 계약을 명확히 해야 한다.",
+      "after": "플랫폼 인터페이스는 API, 이벤트·메시지, 파일·배치 등의 방식에 맞게 스키마, 버전, 멱등성, 순서, 재시도, 타임아웃 및 오류 처리를 정의하여 생산자와 소비자 사이의 계약을 명확히 한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_edge_device_onboarding_identity",
+      "before": "Device onboarding은 asset identity 확인, credential/ certificate 발급, configuration baseline, data mapping과 ownership 등록을 포함해야 하며, 임의 연결된 장비가 자동으로 신뢰된 자산이 되어서는 안 된다.",
+      "after": "기기 등록(onboarding)은 자산 식별 확인, 자격증명·인증서 발급, 구성 기준선, 데이터 매핑 및 소유권 등록을 포함한다. 임의로 연결된 기기를 자동으로 신뢰하지 않는다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_device_edge_fleet_management",
+      "before": "대규모 IIoT 운영은 device/edge inventory, health, connectivity, storage·CPU·memory, software/firmware/configuration version, certificate expiry와 alarm을 fleet 관점에서 관찰하고 batch/rolling change를 통제해야 한다.",
+      "after": "대규모 IIoT 운영에서는 기기·엣지의 목록, 건전성, 연결성, 저장공간·CPU·메모리, 소프트웨어·펌웨어·구성 버전, 인증서 만료 및 알람을 집단 단위로 감시하고 일괄·순차 변경을 통제한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_observability_logs_metrics_traces",
+      "before": "IIoT Platform은 device/edge/platform의 metrics, log, event와 필요 시 distributed trace·correlation ID를 이용해 수집지연, message loss, resource saturation, interface error와 end-to-end data path 상태를 관찰할 수 있어야 한다.",
+      "after": "IIoT 플랫폼은 기기·엣지·플랫폼의 지표, 로그, 이벤트 및 필요시 분산 추적·상관 ID를 이용하여 수집지연, 메시지 손실, 자원 포화, 인터페이스 오류 및 전체 데이터 경로의 상태를 관찰한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_security_zero_trust_least_privilege",
+      "before": "IIoT 보안은 asset identity, authentication, authorization, least privilege, network segmentation, encryption, certificate/key lifecycle와 audit를 계층별로 적용하고 OT availability·safety 요구와 함께 설계해야 한다.",
+      "after": "IIoT 보안은 자산 식별, 인증, 인가, 최소권한, 네트워크 분리, 암호화, 인증서·키 수명주기 및 감사를 계층별로 적용하고 OT의 가용성·안전성 요구와 함께 설계한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_data_privacy_residency_governance",
+      "before": "Cloud·cross-site 데이터 이용은 산업기밀, 개인정보, 계약·규제 요구와 data residency를 고려하여 수집 최소화, access policy, retention과 export boundary를 정의해야 한다.",
+      "after": "클라우드 및 사업장 간 데이터 이용에서는 산업기밀, 개인정보, 계약·규제 요구사항과 데이터 소재지를 고려하여 수집 최소화, 접근정책, 보존 및 외부 반출 경계를 정의한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_availability_resilience_rto_rpo",
+      "before": "IIoT 서비스는 업무 중요도에 따라 redundancy, failover, backup/restore와 disaster recovery를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의하되, OT 제어 안전성은 Platform 가용성과 분리하여 보장해야 한다.",
+      "after": "IIoT 서비스는 업무 중요도에 따라 다중화, 장애전환, 백업·복원 및 재해복구를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의한다. OT 제어 안전성은 플랫폼 가용성과 구분하여 보장한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_value_use_case_kpi_architecture",
+      "before": "스마트공장 아키텍처는 기술도입 자체가 아니라 traceability, downtime reduction, quality improvement, energy optimization, faster changeover, remote support 등 명확한 use case와 KPI를 기준으로 필요한 data·latency·availability·security 수준을 역으로 정의해야 한다.",
+      "after": "스마트공장 아키텍처는 기술 도입 자체보다 추적성, 가동중단 감소, 품질 개선, 에너지 최적화, 제품 전환시간 단축 및 원격지원 등의 활용 사례와 KPI를 기준으로 데이터, 지연시간, 가용성 및 보안 요구를 정의한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_incremental_brownfield_migration",
+      "before": "Brownfield 스마트공장 전환은 기존 PLC/DCS/SCADA·protocol·vendor tool·legacy tag와 생산중단 제약을 고려하여 gateway/adapter와 coexistence, pilot, 단계적 migration, rollback를 계획하고 기존 제어기능의 안정성을 보존해야 한다.",
+      "after": "기존 설비 기반 스마트공장 전환에서는 PLC·DCS·SCADA, 프로토콜, 공급업체 도구, 기존 태그 및 생산중단 제약을 고려한다. 게이트웨이·어댑터, 기존 시스템과의 공존, 실증, 단계적 전환 및 롤백을 계획하여 제어기능의 안정성을 유지한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/fact_anchor.json",
+      "anchor_id": "iiot_lifecycle_governance_pdca",
+      "before": "IIoT/Smart Factory 운영은 architecture, asset model, interface schema, security policy, device fleet, cost와 KPI를 정기 review하고 변경 영향과 technical debt를 관리하여 lifecycle 동안 표준화·확장성·운영성을 지속 개선해야 한다.",
+      "after": "IIoT·스마트공장의 운영에서는 아키텍처, 자산모델, 인터페이스 스키마, 보안정책, 기기 집단, 비용 및 KPI를 정기적으로 검토한다. 변경 영향과 기술부채를 관리하여 수명주기 동안 표준화, 확장성 및 운영성을 개선한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_layered_architecture_device_edge_platform_cloud",
+      "before": "IIoT 아키텍처는 일반적으로 Device/Control, Edge/Gateway, Data/Platform, Application/Enterprise/Cloud 계층으로 역할을 분리하고, 각 계층의 책임·데이터 계약·보안·가용성 경계를 명시해야 한다.",
+      "after": "IIoT 아키텍처는 일반적으로 기기·제어, 엣지·게이트웨이, 데이터·플랫폼, 응용·기업·클라우드 계층으로 역할을 분리한다. 계층별 책임, 데이터 계약, 보안 및 가용성 경계를 명시한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_workload_placement_latency_bandwidth_cost",
+      "before": "Workload Placement는 latency·jitter·bandwidth, 데이터량, privacy/security, compute resource, 운영비용, 장애 시 요구동작과 중앙집중 관리 필요성을 비교하여 Device·Edge·Cloud 중 실행위치를 결정해야 한다.",
+      "after": "작업부하의 실행위치는 지연시간, 지터, 대역폭, 데이터량, 개인정보·보안, 계산자원, 운영비용, 장애 시 요구동작 및 중앙관리 필요성을 비교하여 기기·엣지·클라우드 중에서 선정한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_offline_degraded_mode",
+      "before": "Cloud·WAN·Platform 단절을 고려하여 Edge buffer 용량, 데이터 만료·우선순위, local fallback/degraded mode, 재접속 후 backlog 재전송과 state resynchronization을 설계해야 한다.",
+      "after": "클라우드, WAN 또는 플랫폼 단절에 대비하여 엣지 버퍼 용량, 데이터 만료·우선순위, 현장 대체운전·기능저하 모드, 재접속 후 누적 데이터 재전송 및 상태 재동기화를 설계한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_data_contract_timestamp_quality_context",
+      "before": "IIoT 데이터 계약은 value뿐 아니라 unit, timestamp, quality, source identity, engineering range, asset/context와 schema version을 포함하여 Edge·Platform·Cloud에서 동일한 의미로 해석되도록 해야 한다.",
+      "after": "IIoT 데이터 계약은 값뿐 아니라 단위, 타임스탬프, 품질, 발생원 식별자, 계측범위, 자산·맥락정보 및 스키마 버전을 포함하여 계층 간 동일한 의미를 유지하도록 한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_information_model_asset_relationship",
+      "before": "Information Model은 Asset, component, property, event, command와 관계를 구조화하고 identifier·unit·semantic definition을 연결하여 서로 다른 시스템이 동일한 제조 객체를 일관되게 해석하도록 한다.",
+      "after": "정보모델은 자산, 구성요소, 속성, 이벤트, 명령 및 관계를 구조화하고 식별자, 단위와 의미 정의를 연결하여 시스템 간 동일한 제조 객체를 일관되게 해석하도록 한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_asset_namespace_identifier",
+      "before": "Asset hierarchy·namespace와 globally 또는 조직 내에서 일관된 identifier를 정의하여 동일 자산의 Device, Edge, MES, Historian, Cloud와 engineering 문서 표현을 연결하고 중복·충돌을 방지해야 한다.",
+      "after": "자산 계층, 이름공간 및 전역 또는 조직 내에서 일관된 식별자를 정의하여 동일 자산의 기기, 엣지, MES, Historian, 클라우드 및 설계문서 표현을 연결하고 중복·충돌을 방지한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_aas_open_model_optional",
+      "before": "Asset Administration Shell(AAS) 같은 표준화된 digital representation은 asset identification, submodel과 property/relationship 구조를 이용해 cross-system exchange를 지원할 수 있으나, 특정 표준 하나를 사용했다는 사실만으로 semantic completeness나 interoperability가 자동 보장되는 것은 아니다.",
+      "after": "자산관리셸(AAS)과 같은 표준화된 디지털 표현은 자산 식별정보, 서브모델, 속성 및 관계를 이용하여 시스템 간 교환을 지원할 수 있다. 특정 표준의 사용만으로 의미의 완전성이나 상호운용성이 보장되지는 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_digital_thread_definition",
+      "before": "Digital Thread는 요구·설계·구매·설치·시운전·운전·정비·변경에 걸친 동일 Asset의 identifier, model, configuration, document와 operational data를 추적 가능하게 연결하는 lifecycle data continuity 개념이다.",
+      "after": "디지털 스레드(Digital Thread)는 요구사항, 설계, 구매, 설치, 시운전, 운전, 정비 및 변경에 걸쳐 동일 자산의 식별자, 모델, 구성, 문서 및 운영데이터를 추적 가능하게 연결하는 수명주기 데이터 연속성 개념이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_digital_thread_traceability_links",
+      "before": "Digital Thread는 object ID와 version을 기준으로 requirement, P&ID·datasheet·loop/cable document, vendor data, software/configuration, maintenance record와 operational event를 link하여 source와 변경이력을 추적할 수 있어야 한다.",
+      "after": "디지털 스레드는 객체 ID와 버전을 기준으로 요구사항, P&ID, 데이터시트, 루프·케이블 문서, 공급업체 자료, 소프트웨어·구성, 정비기록 및 운영 이벤트를 연결하여 출처와 변경이력을 추적한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_api_event_interface_contract",
+      "before": "Platform interface는 API, event/message, file/batch 등 사용 방식에 맞춰 schema, version, idempotency, ordering, retry, timeout와 error handling을 정의하여 생산자·소비자 간 계약을 명확히 해야 한다.",
+      "after": "플랫폼 인터페이스는 API, 이벤트·메시지, 파일·배치 등의 방식에 맞게 스키마, 버전, 멱등성, 순서, 재시도, 타임아웃 및 오류 처리를 정의하여 생산자와 소비자 사이의 계약을 명확히 한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_edge_device_onboarding_identity",
+      "before": "Device onboarding은 asset identity 확인, credential/ certificate 발급, configuration baseline, data mapping과 ownership 등록을 포함해야 하며, 임의 연결된 장비가 자동으로 신뢰된 자산이 되어서는 안 된다.",
+      "after": "기기 등록(onboarding)은 자산 식별 확인, 자격증명·인증서 발급, 구성 기준선, 데이터 매핑 및 소유권 등록을 포함한다. 임의로 연결된 기기를 자동으로 신뢰하지 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_device_edge_fleet_management",
+      "before": "대규모 IIoT 운영은 device/edge inventory, health, connectivity, storage·CPU·memory, software/firmware/configuration version, certificate expiry와 alarm을 fleet 관점에서 관찰하고 batch/rolling change를 통제해야 한다.",
+      "after": "대규모 IIoT 운영에서는 기기·엣지의 목록, 건전성, 연결성, 저장공간·CPU·메모리, 소프트웨어·펌웨어·구성 버전, 인증서 만료 및 알람을 집단 단위로 감시하고 일괄·순차 변경을 통제한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_observability_logs_metrics_traces",
+      "before": "IIoT Platform은 device/edge/platform의 metrics, log, event와 필요 시 distributed trace·correlation ID를 이용해 수집지연, message loss, resource saturation, interface error와 end-to-end data path 상태를 관찰할 수 있어야 한다.",
+      "after": "IIoT 플랫폼은 기기·엣지·플랫폼의 지표, 로그, 이벤트 및 필요시 분산 추적·상관 ID를 이용하여 수집지연, 메시지 손실, 자원 포화, 인터페이스 오류 및 전체 데이터 경로의 상태를 관찰한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_security_zero_trust_least_privilege",
+      "before": "IIoT 보안은 asset identity, authentication, authorization, least privilege, network segmentation, encryption, certificate/key lifecycle와 audit를 계층별로 적용하고 OT availability·safety 요구와 함께 설계해야 한다.",
+      "after": "IIoT 보안은 자산 식별, 인증, 인가, 최소권한, 네트워크 분리, 암호화, 인증서·키 수명주기 및 감사를 계층별로 적용하고 OT의 가용성·안전성 요구와 함께 설계한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_data_privacy_residency_governance",
+      "before": "Cloud·cross-site 데이터 이용은 산업기밀, 개인정보, 계약·규제 요구와 data residency를 고려하여 수집 최소화, access policy, retention과 export boundary를 정의해야 한다.",
+      "after": "클라우드 및 사업장 간 데이터 이용에서는 산업기밀, 개인정보, 계약·규제 요구사항과 데이터 소재지를 고려하여 수집 최소화, 접근정책, 보존 및 외부 반출 경계를 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_availability_resilience_rto_rpo",
+      "before": "IIoT 서비스는 업무 중요도에 따라 redundancy, failover, backup/restore와 disaster recovery를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의하되, OT 제어 안전성은 Platform 가용성과 분리하여 보장해야 한다.",
+      "after": "IIoT 서비스는 업무 중요도에 따라 다중화, 장애전환, 백업·복원 및 재해복구를 설계하고 RTO·RPO 또는 동등한 복구목표를 정의한다. OT 제어 안전성은 플랫폼 가용성과 구분하여 보장한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_value_use_case_kpi_architecture",
+      "before": "스마트공장 아키텍처는 기술도입 자체가 아니라 traceability, downtime reduction, quality improvement, energy optimization, faster changeover, remote support 등 명확한 use case와 KPI를 기준으로 필요한 data·latency·availability·security 수준을 역으로 정의해야 한다.",
+      "after": "스마트공장 아키텍처는 기술 도입 자체보다 추적성, 가동중단 감소, 품질 개선, 에너지 최적화, 제품 전환시간 단축 및 원격지원 등의 활용 사례와 KPI를 기준으로 데이터, 지연시간, 가용성 및 보안 요구를 정의한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_incremental_brownfield_migration",
+      "before": "Brownfield 스마트공장 전환은 기존 PLC/DCS/SCADA·protocol·vendor tool·legacy tag와 생산중단 제약을 고려하여 gateway/adapter와 coexistence, pilot, 단계적 migration, rollback를 계획하고 기존 제어기능의 안정성을 보존해야 한다.",
+      "after": "기존 설비 기반 스마트공장 전환에서는 PLC·DCS·SCADA, 프로토콜, 공급업체 도구, 기존 태그 및 생산중단 제약을 고려한다. 게이트웨이·어댑터, 기존 시스템과의 공존, 실증, 단계적 전환 및 롤백을 계획하여 제어기능의 안정성을 유지한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread/logic_check.json",
+      "anchor_id": "iiot_lifecycle_governance_pdca",
+      "before": "IIoT/Smart Factory 운영은 architecture, asset model, interface schema, security policy, device fleet, cost와 KPI를 정기 review하고 변경 영향과 technical debt를 관리하여 lifecycle 동안 표준화·확장성·운영성을 지속 개선해야 한다.",
+      "after": "IIoT·스마트공장의 운영에서는 아키텍처, 자산모델, 인터페이스 스키마, 보안정책, 기기 집단, 비용 및 KPI를 정기적으로 검토한다. 변경 영향과 기술부채를 관리하여 수명주기 동안 표준화, 확장성 및 운영성을 개선한다.",
+      "occurrences": 2
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "batch": 7,
+  "segment": 6,
+  "total": 21,
+  "source": {
+    "title": "LEI, IFRS, ISA, OPC Foundation, SAP, ISO, NIST, Ford, GAO, NASA and US acquisition regulations",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "DERIVED_WITH_SCOPE": 2,
+    "SUPPORTED_WITH_SCOPE": 11,
+    "PARTIALLY_SUPPORTED": 8
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_changeover_sequence_batch_tradeoff",
+      "statement": "배치 크기는 준비작업 빈도, 재고 및 흐름 사이의 절충이다. 큰 배치는 준비작업 빈도를, 작은 배치는 평균 순환재고를 줄일 수 있다. 추가 준비작업이 병목 능력을 소모하면 작은 배치도 대기·리드타임을 증가시킬 수 있어 보편적 최적 방향은 없다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "LEI batch changeover and flow",
+      "source_urls": [
+        "https://www.lean.org/the-lean-post/articles/leveling-to-build-capacity-and-flexibility/"
+      ],
+      "reason": "동일 총수요에서 배치가 작아지면 회당 수량과 순환재고가 줄 수 있다. 전환 횟수 증가가 병목의 가용시간을 소모하는 효과는 전환시간과 부하에 따라 달라진다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_cost_structure",
+      "statement": "생산원가는 목적과 회계정책에 따라 직접재료비, 직접노무비, 제조간접비 및 에너지, 소모품, 불량·재작업 비용 등으로 구성할 수 있다. 단위원가에 포함하는 비용 기준을 일관되게 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IAS 2 §§10–16",
+      "source_urls": [
+        "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ias-2-inventories.pdf"
+      ],
+      "reason": "재고 전환원가의 직접노무 및 제조간접비와 구매원가를 확인했다. 비정상 낭비는 IAS 2의 재고원가에서 제외되므로 관리회계와 구분한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_erp_mes_role_boundary",
+      "statement": "ISA-95의 추상 계층 모델에서 Level 3은 MES 등을 포함하는 제조운영관리, Level 4는 ERP를 포함하는 business planning and logistics로 구분된다. 이는 통합을 위한 기능·정보교환 참조 모델이며 모든 사업장의 제품 경계나 계획·실행 책임을 고정하는 규칙은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISA-95 overview and OPC UA ISA-95 hierarchy",
+      "source_urls": [
+        "https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard",
+        "https://reference.opcfoundation.org/specs/OPC-10030/full"
+      ],
+      "reason": "Level 3의 제조운영관리와 Level 4의 사업계획·물류의 구분을 확인했다. MES와 ERP는 대표 시스템이며 기능 계층은 제품명으로 확정하지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_line_balancing_workload",
+      "statement": "라인 밸런싱은 작업요소와 표준시간을 작업장·설비에 배분하여 택트 요구를 만족시키고 공정 간 유휴·과부하 및 병목을 줄이는 활동이다. 작업 선후관계와 작업자·설비 제약을 함께 고려한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "LEI standardized work and operator balance",
+      "source_urls": [
+        "https://email.lean.org/hubfs/ebook%20files/Standardized-work-ebook-final.pdf"
+      ],
+      "reason": "작업순서와 작업시간을 표시한 표준작업 자료와 작업요소를 takt에 맞춰 배분하는 도표를 확인했다. 실제 자원·선후관계 제약을 함께 고려한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_mes_data_handoff",
+      "statement": "ISA-95는 Level 3 제조운영관리 시스템과 Level 4 business 시스템 사이의 정보 교환 인터페이스와 거래 모델을 정의한다. MES·Historian이 교환하는 구체 데이터와 의사결정 책임은 표준 계층 구분만으로 일률적으로 정해지지 않으며, 적용 프로파일과 사업장 설계에서 정해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISA-95 overview and OPC UA ISA-95 hierarchy",
+      "source_urls": [
+        "https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard",
+        "https://reference.opcfoundation.org/specs/OPC-10030/full"
+      ],
+      "reason": "기업과 제조운영 사이의 정보모델과 거래 범위가 확인된다. 개별 historian 배치와 책임은 구현 설계에서 정한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_oee_apq_formula_boundary",
+      "statement": "OEE는 통상 Availability×Performance×Quality의 곱으로 표현하며, 각 요소의 시간·속도·양품 기준을 동일한 planned production context에서 정의해야 하고, OEE 하나만으로 납기·원가·안전·수요대응을 모두 대표할 수는 없다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "SAP ME OEE calculation guide",
+      "source_urls": [
+        "https://help.sap.com/doc/6863c71dfbc64c9680df490247309a46/15.2/en-US/sap_me_oee_how_to_guide_en.pdf"
+      ],
+      "reason": "SAP OEE 구현에서 Availability·Performance·Quality와 계획시간 경계를 확인했다. 납기, 안전 및 원가에는 별도 지표가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_process_quality_feedback",
+      "statement": "SPC를 적용하는 공정에서는 Control Chart가 품질특성을 표본 순서나 시간에 따라 표시하며, 관리이탈 신호나 비랜덤 패턴은 원인조사와 해당 공정의 사전 정의된 반응절차를 촉발할 수 있다. Control Limit은 제품의 Specification/Acceptance Limit과 다르고, 점이 한 번 관리한계 안에 있다는 사실만으로 공정 적합성이 증명되지는 않는다. Ford IATF 공급자 범위의 2026 CSR은 규격 밖 측정에 대한 반응기록, 부적합품 출하 방지, 원인시정과 재발방지를 요구·기대한다. 차트 적용, sampling rule, containment 범위 및 복구방법은 공정·위험·고객 요구에 맞춰 정하며 보편 절차로 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST Engineering Statistics Handbook §6.3.2 / Ford IATF and PPAP customer-specific requirements, November 2026",
+      "source_urls": [
+        "https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+        "https://www.iatfglobaloversight.org/wp/wp-content/uploads/2026/11/Ford-IATF-CSR_Nov-2026-SCCAF.pdf",
+        "https://www.iatfglobaloversight.org/wp/wp-content/uploads/2026/11/Ford-Specifics-for-PPAP_Nov-2026-SCCAF.pdf"
+      ],
+      "reason": "NIST에서 관리한계와 규격한계의 차이 및 패턴 조사 근거를 확인했다. Ford의 관리계획 감시 요구를 확인했으나 나열된 2026 반응기록·차단·재발방지 조문 전체는 직접 대조하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_quality_plan_ctq_spec",
+      "statement": "Ford IATF 16949 공급자 범위에서는 제품·고객 요구와 특별특성을 FMEA 및 Control Plan으로 전개하고, 검사 빈도·공정 관리·부적합 반응을 적용 가능한 고객 요구와 승인된 제품·공정 revision에 맞춰 관리한다. CTQ 명칭, 표본계획, Control Plan 형식과 반응조치는 산업·고객·제품 위험에 따라 정하며 모든 제조현장에 동일한 의무나 서식을 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Ford IATF and PPAP customer-specific requirements, November 2026",
+      "source_urls": [
+        "https://www.iatfglobaloversight.org/wp/wp-content/uploads/2026/11/Ford-IATF-CSR_Nov-2026-SCCAF.pdf",
+        "https://www.iatfglobaloversight.org/wp/wp-content/uploads/2026/11/Ford-Specifics-for-PPAP_Nov-2026-SCCAF.pdf"
+      ],
+      "reason": "Ford 공급자 특별특성과 관리계획의 공정 안정성·능력 감시를 확인했다. 검사 빈도 및 변경별 모든 반응세부는 승인된 고객·제품 자료가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_schedule_adherence_delivery_kpi",
+      "statement": "생산 일정 준수·완료 KPI는 기준계획의 버전, 측정기간, 완료 판정, 분자와 분모를 정의한다. 계획 동결 시점을 사용하는 KPI에서는 동결 기준을 명시한다. ISO 22400의 KPI 기술 방식과 SAP의 Schedule Attainment 구현 예는 각각의 적용 범위에서 참고한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISO 22400-2:2014 §4",
+      "source_urls": [
+        "https://www.iso.org/obp/ui/?_escaped_fragment_=iso%253Astd%253A54497%253Aen"
+      ],
+      "reason": "ISO의 KPI 정의 구조는 확인했다. SAP Schedule Attainment의 동결시점 및 분모 정의는 이 검토에서 별도 원문을 확보하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_takt_cycle_time_boundary",
+      "statement": "Takt Time은 일반적으로 가용 생산시간을 고객 요구수량으로 나눈 수요 기준 속도이고, Cycle Time은 실제 공정 또는 설비가 한 단위를 처리하는 데 걸리는 시간 또는 단위 배출간격이므로 서로 구분하여 비교해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "LEI standardized work and operator balance",
+      "source_urls": [
+        "https://email.lean.org/hubfs/ebook%20files/Standardized-work-ebook-final.pdf"
+      ],
+      "reason": "takt는 주어진 생산 가능시간의 수요 기준이며 cycle은 현재 작업 수행 시간이다. 두 지표의 분모와 관측 경계를 일치시킨다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_production_management_planning_quality_cost_resources/fact_anchor.json",
+      "anchor_id": "production_unit_cost_volume_yield",
+      "statement": "단위원가는 총 생산비용을 적절한 양품 생산량으로 나누는 방식 등으로 관리할 수 있다. 생산량, 수율, 폐기 및 가동손실 변화가 분모와 비용구조에 미치는 영향을 함께 평가한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "IAS 2 §§10–16 / SAP ME OEE calculation guide",
+      "source_urls": [
+        "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ias-2-inventories.pdf",
+        "https://help.sap.com/doc/6863c71dfbc64c9680df490247309a46/15.2/en-US/sap_me_oee_how_to_guide_en.pdf"
+      ],
+      "reason": "운영 단위원가의 기준 비용을 적격 생산량으로 나누면 수율과 손실이 분모에 영향을 준다. IAS 2 고정비 배부의 정상조업도와 관리 목적 산식은 별도다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "anchor_id": "instrument_quantity_mto_boq",
+      "statement": "계측 MTO·BOQ는 Instrument Index와 layout·hook-up·cable routing 등 승인된 설계에서 기기, cable, gland, tray, JB, tubing·fitting, support 등 수량을 산출하고 revision 변경이 cost·procurement에 반영되도록 추적해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "GAO-20-195G cost estimating and EVM / NASA NPR 7123.1C configuration and technical data management",
+      "source_urls": [
+        "https://www.gao.gov/assets/gao-20-195g.pdf",
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all"
+      ],
+      "reason": "승인 기술 기준선과 품목별 산정 구조를 확인했다. 계측 MTO의 상세 자재별 수량 산출 규칙은 해당 도면과 계약의 적용 범위에 의존한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "anchor_id": "project_closeout_lessons_learned",
+      "statement": "프로젝트 종결은 최종 비용, 일정, 범위, 변경, 클레임, 부적합·미결사항 및 잔여 의무를 정리한다. 교훈, 실제 수량, 공급업체 성과 및 추정 정확도를 다음 프로젝트 설계기준, 비용 추정 및 일정 위험관리에 반영한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DOSAR 604.804-70 contract closeout / GAO-20-195G cost estimating and EVM",
+      "source_urls": [
+        "https://www.acquisition.gov/dosar/604.804-70-contract-closeout-procedures.",
+        "https://www.gao.gov/assets/gao-20-195g.pdf"
+      ],
+      "reason": "계약 종결과 추정치의 실제 비용 갱신을 확인했다. 모든 프로젝트의 클레임·교훈·업체 성과 환류를 묶은 의무 조문은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "anchor_id": "project_cost_baseline_commitment_actual_forecast",
+      "statement": "비용관리는 승인 예산 기준선에 따라 계약·발주 약정액, 실제 비용, 잔여 약정액 및 완료까지의 예상비용을 추적한다. 집행액뿐 아니라 최종 예상비용과 변경 영향을 비교한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "GAO-20-195G cost estimating and EVM",
+      "source_urls": [
+        "https://www.gao.gov/assets/gao-20-195g.pdf"
+      ],
+      "reason": "승인 성과 기준선, 실제 비용과 잔여 예상비용의 합인 완료예상비용 및 변경관리를 확인했다. 약정·미지급액은 회계 기준과 중복되지 않게 추적한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "anchor_id": "project_cost_estimate_basis_quantity_rate_contingency",
+      "statement": "계측 프로젝트의 비용 추정은 범위와 산정근거를 명시하고 기기, 패널, 케이블, 접속함, 자재 수량, 단가, 설계·검사·시공·공급업체 서비스 비용 및 합리적인 예비비를 반영한다. 가정과 제외항목을 기록한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "GAO-20-195G cost estimating and EVM",
+      "source_urls": [
+        "https://www.gao.gov/assets/gao-20-195g.pdf"
+      ],
+      "reason": "기술 기준선, WBS, 수량·단가, 가정, 위험과 예비비가 추정근거에 들어간다. 개별 계측 자재와 서비스는 범위에서 추적한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "anchor_id": "project_progress_measurement_forecast",
+      "statement": "진도는 문서 발행, 승인, 발주, 제작, 납품, 설치 및 검사완료 등 객관적 이정표와 가중치로 측정한다. 계획 대비 실적과 예측을 비교하여 지연원인, 잔여작업 및 완료예정일을 갱신한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "GAO-20-195G cost estimating and EVM / GAO-16-89G Schedule Assessment Guide",
+      "source_urls": [
+        "https://www.gao.gov/assets/gao-20-195g.pdf",
+        "https://www.gao.gov/assets/gao-16-89g.pdf"
+      ],
+      "reason": "객관적인 완료 이정표 및 가중 이정표 방식과 계획·실적·예측의 갱신을 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_project_management_basic_design_cost_schedule_documents_acceptance/fact_anchor.json",
+      "anchor_id": "project_schedule_milestone_dependency_critical_path",
+      "statement": "프로젝트 일정은 설계, 조달, 공급업체 자료, 제작, 시공, 완성 및 인도의 선후관계를 반영하여 주요 일정과 임계경로를 관리한다. 장기납기 품목과 현장 작업 가능시간의 영향을 추적한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "GAO-16-89G Schedule Assessment Guide",
+      "source_urls": [
+        "https://www.gao.gov/assets/gao-16-89g.pdf"
+      ],
+      "reason": "선후행 네트워크와 임계경로, 활동 기간과 일정 달력 및 계획 갱신을 확인했다. 장기납기 품목의 영향은 해당 네트워크에 반영한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "anchor_id": "applicability_edition_jurisdiction",
+      "statement": "표준의 적용 여부와 판본은 관할 법규, 계약, 발주처 기준, 프로젝트 기준일 및 적용범위에 따라 확정한다. 최신판이 항상 소급 적용되는 것은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "FAR 52.215-8 contract document precedence / NASA NPR 7123.1C configuration and technical data management",
+      "source_urls": [
+        "https://www.acquisition.gov/far/52.215-8",
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all"
+      ],
+      "reason": "적용 문서의 계약상 우선순위와 기준선 관리의 예시는 확인했다. 특정 판본의 소급 적용 여부는 관할 채택 문서 및 계약이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "anchor_id": "code_standard_spec_distinction",
+      "statement": "Code, Standard, Specification은 동일한 문서가 아니다. Code는 채택 주체에 따라 강제성이 생길 수 있고, Standard는 공통 기술기준을 제공하며, Specification은 특정 프로젝트·기기·서비스에 요구되는 검증 가능한 조건을 구체화한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "FAR 52.215-8 contract document precedence / NASA NPR 7123.1C configuration and technical data management",
+      "source_urls": [
+        "https://www.acquisition.gov/far/52.215-8",
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all"
+      ],
+      "reason": "계약 조항과 기술 사양의 역할 및 검증 요구 구분을 확인했다. 법적 효력과 코드·표준의 명칭은 관할과 채택 방식에 따라 달라진다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "anchor_id": "hierarchy_precedence_conflict",
+      "statement": "법규, 표준 및 사양 사이에 충돌이 발생할 수 있으므로 프로젝트의 문서 우선순위와 충돌 해결 절차를 명시한다. 최신 문서나 가장 엄격해 보이는 문서를 임의로 우선하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "FAR 52.215-8 contract document precedence",
+      "source_urls": [
+        "https://www.acquisition.gov/far/52.215-8"
+      ],
+      "reason": "FAR 해당 계약양식은 충돌 시 명시된 우선순위를 적용한다. 이 순위 자체는 지정된 미국 연방 조달 계약의 예시다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "anchor_id": "technical_bid_evaluation_traceability",
+      "statement": "Technical Bid Evaluation은 단순 가격비교가 아니라 각 핵심 요구사항에 대한 compliance, deviation, clarification과 최종 disposition을 추적하여 구매조건과 최종 vendor document에 반영해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "FAR 15.305 proposal evaluation / NASA NPR 7123.1C configuration and technical data management",
+      "source_urls": [
+        "https://www.acquisition.gov/far/15.305",
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all"
+      ],
+      "reason": "공고 평가요소에 따른 제안 평가와 기술 기준선 관리를 확인했다. 편차별 처분·최종 벤더 문서 반영 기록 형식은 계약에서 정한다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "Partial Batch 07 segment. Contracting and customer requirements are applied only within the documented bounds."
+}

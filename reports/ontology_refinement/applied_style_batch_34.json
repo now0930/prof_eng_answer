@@ -1,0 +1,275 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe",
+  "review_basis": "Direct before/after wording comparison; preserves existing claims and scoring metadata; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_14.json",
+  "applied_anchor_ids": [
+    "control_valve_moving_assembly_free_body_diagram",
+    "control_valve_pressure_force_surface_integration",
+    "control_valve_flow_direction_trim_geometry_dependency",
+    "control_valve_stem_area_pressure_force",
+    "control_valve_balanced_trim_residual_unbalance",
+    "control_valve_dynamic_flow_force_momentum_side_load",
+    "control_valve_packing_friction",
+    "control_valve_guide_friction_side_load",
+    "control_valve_breakaway_running_friction_hysteresis",
+    "control_valve_friction_opposes_motion_not_actuator",
+    "control_valve_seat_load_shutoff_class",
+    "control_valve_bench_set_operating_range_difference",
+    "control_valve_fail_close_force_balance",
+    "control_valve_fail_open_force_balance",
+    "control_valve_actuator_sizing_worst_case_conditions",
+    "control_valve_rotary_valve_torque_boundary",
+    "control_valve_stiction_deadband_diagnostics"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "control_valve_unbalance_force_effective_area_approximation",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "control_valve_pressure_tends_to_open_close_direction",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "control_valve_pneumatic_actuator_force_effective_area",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "control_valve_spring_preload_rate_travel_force",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "control_valve_balanced_trim_tradeoff_maintenance",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json": "97c4a6369857af41e71d180799a669107e05a66e",
+    "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json": "e29cd04fd04209e58820f4dba229048f0b8def55",
+    "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/model_answer.json": "35bfe44d367568cb42cd3ee9926c7c53946473f8",
+    "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/topic_importance.json": "26cedd2fb34dc183591e064efbf346c5f30884a1"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_moving_assembly_free_body_diagram",
+      "before": "직동식 제어밸브의 힘 해석에서는 플러그, 스템과 액추에이터 가동부를 하나의 자유물체로 고립하고 밸브 이동축 방향의 모든 외력을 표시한다.",
+      "after": "직동식 제어밸브의 힘을 해석할 때 플러그, 스템 및 구동기 가동부를 하나의 자유물체로 고립시키고 이동축 방향의 모든 외력을 표시한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_pressure_force_surface_integration",
+      "before": "밸브 가동부의 축방향 압력력은 젖은 표면의 국부압력과 표면 법선의 축방향 성분을 적분하여 구한다.",
+      "after": "밸브 가동부의 축방향 압력력은 접액 표면의 국부압력과 표면 법선의 축방향 성분을 적분하여 구한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_flow_direction_trim_geometry_dependency",
+      "before": "FTO와 FTC의 힘 방향은 배관의 상하 유동만이 아니라 플러그 폐쇄방향, 시트 위치, 트림 형상과 압력 작용면을 함께 확인하여 판단한다.",
+      "after": "유동 개방형(FTO)과 유동 폐쇄형(FTC)의 힘 방향은 배관의 상하 유동방향뿐 아니라 플러그의 폐쇄방향, 시트 위치, 트림 형상 및 압력 작용면을 함께 확인하여 판단한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_stem_area_pressure_force",
+      "before": "스템이 압력경계를 관통하면 스템 단면적에도 압력력이 작용하므로 순 불평형력에 스템 유효면적을 포함한다.",
+      "after": "스템이 압력경계를 관통하면 스템 단면적에도 압력력이 작용하므로 순불평형력 산정에 스템 유효면적을 포함한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_balanced_trim_residual_unbalance",
+      "before": "Balanced trim은 플러그의 반대 면에 압력을 전달하여 순 정적 불평형력을 줄이지만 잔류 압력력과 마찰을 완전히 제거하지는 않는다.",
+      "after": "평형형 트림은 플러그의 반대 면에 압력을 전달하여 순정적 불평형력을 줄이지만 잔류 압력력과 마찰력을 완전히 제거하지는 않는다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_dynamic_flow_force_momentum_side_load",
+      "before": "밸브가 열린 상태에서는 압력분포와 유체 운동량 변화로 축방향 동적 유체력과 비대칭 측면하중이 발생할 수 있다.",
+      "after": "밸브가 열린 상태에서는 압력분포 및 유체 운동량의 변화로 축방향 동적 유체력과 비대칭 측면하중이 발생할 수 있다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_packing_friction",
+      "before": "Fisher의 sliding-stem 선정 지침에서 패킹 마찰은 스템 크기, 패킹 종류와 공정압력 또는 볼팅이 가하는 압축하중에 따라 산정하며 완전히 반복 가능한 값은 아니다. 패킹 선택은 별도로 압력·온도 조건, 누설 요구 및 요구 수명을 고려한다.",
+      "after": "Fisher의 직동식 스템 밸브 선정 지침은 패킹 마찰력을 스템 크기, 패킹 종류, 공정압력 또는 볼팅에 의한 압축하중을 고려하여 산정하며 완전히 반복 가능한 값으로 보지 않는다. 패킹 선정 시 압력·온도 조건, 누설 요구 및 요구 수명도 별도로 고려한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_guide_friction_side_load",
+      "before": "Sliding-stem 제어밸브의 bushing과 cage는 stem·plug를 지지·정렬하거나 plug guiding을 제공한다. Globe valve에서 유동에 의한 transverse load는 valve 및 actuator guidance 부품의 wear 평가와 관련될 수 있으나 실제 하중은 형상과 운전조건에 따라 다르다.",
+      "after": "직동식 스템 제어밸브의 부싱과 케이지는 스템과 플러그를 지지·정렬하거나 플러그를 안내한다. 글로브밸브의 유동에 의한 횡하중은 밸브 및 구동기 가이드 부품의 마모와 관련될 수 있으나 실제 하중은 형상과 운전조건에 따라 달라진다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_breakaway_running_friction_hysteresis",
+      "before": "일부 공압 실린더 액추에이터 제어밸브에서는 밸브가 움직이기 시작한 직후 마찰계수가 크게 감소할 수 있어, breakaway friction이 초기 running friction보다 클 수 있다.",
+      "after": "일부 공압 실린더 구동기 제어밸브는 밸브가 움직이기 시작한 직후 마찰계수가 크게 감소할 수 있어 기동 마찰력이 초기 운동 마찰력보다 클 수 있다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_friction_opposes_motion_not_actuator",
+      "before": "마찰력은 액추에이터 힘의 반대 방향으로 고정되지 않고 실제 또는 임박한 밸브 이동방향의 반대로 작용한다.",
+      "after": "마찰력은 항상 구동기 힘의 반대 방향으로 고정되는 것이 아니라 실제 또는 임박한 밸브 이동방향의 반대로 작용한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_seat_load_shutoff_class",
+      "before": "시트 하중은 플러그가 시트에 접촉한 뒤 요구 차단등급을 확보하기 위해 유지해야 하는 접촉력이다.",
+      "after": "시트 하중은 플러그가 시트에 접촉한 상태에서 요구 차단등급을 확보하기 위해 유지해야 하는 접촉력이다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_bench_set_operating_range_difference",
+      "before": "Bench set은 공정압력과 실제 밸브부하가 없는 기준조건의 액추에이터 스트로크 압력범위이며 operating range와 다르다.",
+      "after": "벤치세트(bench set)는 공정압력 및 실제 밸브부하가 없는 기준조건에서의 구동기 행정 압력범위이며 실제 운전 압력범위와 다르다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_fail_close_force_balance",
+      "before": "Fail-Close 스프링은 공기 상실 시 폐쇄를 방해하는 불평형력과 기계적 마찰을 이기고 요구 시트 하중을 확보해야 한다.",
+      "after": "Fail-Close 스프링은 공기 공급이 상실되었을 때 밸브 폐쇄를 방해하는 불평형력과 기계적 마찰력을 극복하고 요구 시트 하중을 확보해야 한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_fail_open_force_balance",
+      "before": "Fail-Open 스프링은 공기 상실 시 개방을 방해하는 불평형력, 시트 이탈력과 기계적 마찰을 이겨야 한다.",
+      "after": "Fail-Open 스프링은 공기 공급이 상실되었을 때 밸브 개방을 방해하는 불평형력, 시트 이탈력 및 기계적 마찰력을 극복해야 한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_actuator_sizing_worst_case_conditions",
+      "before": "액추에이터 선정은 최대·최소 차압, 개도, 마찰, 시트 접촉과 이탈, 스프링 위치 및 공급압력을 조합한 최악조건별로 수행한다.",
+      "after": "구동기는 최대·최소 차압, 밸브 개도, 마찰, 시트 접촉과 이탈, 스프링 위치 및 공급압력을 조합한 최악 운전조건별로 선정한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_rotary_valve_torque_boundary",
+      "before": "볼밸브, 버터플라이밸브와 회전 플러그밸브는 축방향 힘 평형이 아니라 회전축에 대한 토크 평형으로 선정한다.",
+      "after": "볼밸브, 버터플라이밸브 및 회전 플러그밸브는 축방향 힘 평형이 아닌 회전축에 대한 토크 평형으로 선정한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_stiction_deadband_diagnostics",
+      "before": "패킹과 가이드 마찰이 증가하면 positioner 출력이 변해도 밸브가 정지하다가 임계힘을 넘을 때 급격히 이동하는 stiction이 나타날 수 있다.",
+      "after": "패킹과 가이드의 마찰력이 증가하면 포지셔너 출력이 변해도 밸브가 정지한 상태를 유지하다가 임계힘을 넘으면 급격히 움직이는 스틱션이 나타날 수 있다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_moving_assembly_free_body_diagram",
+      "before": "직동식 제어밸브의 힘 해석에서는 플러그, 스템과 액추에이터 가동부를 하나의 자유물체로 고립하고 밸브 이동축 방향의 모든 외력을 표시한다.",
+      "after": "직동식 제어밸브의 힘을 해석할 때 플러그, 스템 및 구동기 가동부를 하나의 자유물체로 고립시키고 이동축 방향의 모든 외력을 표시한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_pressure_force_surface_integration",
+      "before": "밸브 가동부의 축방향 압력력은 젖은 표면의 국부압력과 표면 법선의 축방향 성분을 적분하여 구한다.",
+      "after": "밸브 가동부의 축방향 압력력은 접액 표면의 국부압력과 표면 법선의 축방향 성분을 적분하여 구한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_flow_direction_trim_geometry_dependency",
+      "before": "FTO와 FTC의 힘 방향은 배관의 상하 유동만이 아니라 플러그 폐쇄방향, 시트 위치, 트림 형상과 압력 작용면을 함께 확인하여 판단한다.",
+      "after": "유동 개방형(FTO)과 유동 폐쇄형(FTC)의 힘 방향은 배관의 상하 유동방향뿐 아니라 플러그의 폐쇄방향, 시트 위치, 트림 형상 및 압력 작용면을 함께 확인하여 판단한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_stem_area_pressure_force",
+      "before": "스템이 압력경계를 관통하면 스템 단면적에도 압력력이 작용하므로 순 불평형력에 스템 유효면적을 포함한다.",
+      "after": "스템이 압력경계를 관통하면 스템 단면적에도 압력력이 작용하므로 순불평형력 산정에 스템 유효면적을 포함한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_balanced_trim_residual_unbalance",
+      "before": "Balanced trim은 플러그의 반대 면에 압력을 전달하여 순 정적 불평형력을 줄이지만 잔류 압력력과 마찰을 완전히 제거하지는 않는다.",
+      "after": "평형형 트림은 플러그의 반대 면에 압력을 전달하여 순정적 불평형력을 줄이지만 잔류 압력력과 마찰력을 완전히 제거하지는 않는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_dynamic_flow_force_momentum_side_load",
+      "before": "밸브가 열린 상태에서는 압력분포와 유체 운동량 변화로 축방향 동적 유체력과 비대칭 측면하중이 발생할 수 있다.",
+      "after": "밸브가 열린 상태에서는 압력분포 및 유체 운동량의 변화로 축방향 동적 유체력과 비대칭 측면하중이 발생할 수 있다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_friction_opposes_motion_not_actuator",
+      "before": "마찰력은 액추에이터 힘의 반대 방향으로 고정되지 않고 실제 또는 임박한 밸브 이동방향의 반대로 작용한다.",
+      "after": "마찰력은 항상 구동기 힘의 반대 방향으로 고정되는 것이 아니라 실제 또는 임박한 밸브 이동방향의 반대로 작용한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_seat_load_shutoff_class",
+      "before": "시트 하중은 플러그가 시트에 접촉한 뒤 요구 차단등급을 확보하기 위해 유지해야 하는 접촉력이다.",
+      "after": "시트 하중은 플러그가 시트에 접촉한 상태에서 요구 차단등급을 확보하기 위해 유지해야 하는 접촉력이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_bench_set_operating_range_difference",
+      "before": "Bench set은 공정압력과 실제 밸브부하가 없는 기준조건의 액추에이터 스트로크 압력범위이며 operating range와 다르다.",
+      "after": "벤치세트(bench set)는 공정압력 및 실제 밸브부하가 없는 기준조건에서의 구동기 행정 압력범위이며 실제 운전 압력범위와 다르다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_fail_close_force_balance",
+      "before": "Fail-Close 스프링은 공기 상실 시 폐쇄를 방해하는 불평형력과 기계적 마찰을 이기고 요구 시트 하중을 확보해야 한다.",
+      "after": "Fail-Close 스프링은 공기 공급이 상실되었을 때 밸브 폐쇄를 방해하는 불평형력과 기계적 마찰력을 극복하고 요구 시트 하중을 확보해야 한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_fail_open_force_balance",
+      "before": "Fail-Open 스프링은 공기 상실 시 개방을 방해하는 불평형력, 시트 이탈력과 기계적 마찰을 이겨야 한다.",
+      "after": "Fail-Open 스프링은 공기 공급이 상실되었을 때 밸브 개방을 방해하는 불평형력, 시트 이탈력 및 기계적 마찰력을 극복해야 한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_actuator_sizing_worst_case_conditions",
+      "before": "액추에이터 선정은 최대·최소 차압, 개도, 마찰, 시트 접촉과 이탈, 스프링 위치 및 공급압력을 조합한 최악조건별로 수행한다.",
+      "after": "구동기는 최대·최소 차압, 밸브 개도, 마찰, 시트 접촉과 이탈, 스프링 위치 및 공급압력을 조합한 최악 운전조건별로 선정한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_rotary_valve_torque_boundary",
+      "before": "볼밸브, 버터플라이밸브와 회전 플러그밸브는 축방향 힘 평형이 아니라 회전축에 대한 토크 평형으로 선정한다.",
+      "after": "볼밸브, 버터플라이밸브 및 회전 플러그밸브는 축방향 힘 평형이 아닌 회전축에 대한 토크 평형으로 선정한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/logic_check.json",
+      "anchor_id": "control_valve_stiction_deadband_diagnostics",
+      "before": "패킹과 가이드 마찰이 증가하면 positioner 출력이 변해도 밸브가 정지하다가 임계힘을 넘을 때 급격히 이동하는 stiction이 나타날 수 있다.",
+      "after": "패킹과 가이드의 마찰력이 증가하면 포지셔너 출력이 변해도 밸브가 정지한 상태를 유지하다가 임계힘을 넘으면 급격히 움직이는 스틱션이 나타날 수 있다.",
+      "occurrences": 2
+    }
+  ]
+}

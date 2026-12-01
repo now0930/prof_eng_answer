@@ -1,0 +1,69 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "hazop_lopa_alarm_operator_ipl",
+      "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+      "anchor_id": "hazop_lopa_alarm_operator_ipl",
+      "statement_sha256": "1323af45de29a0186217e77e8988017f3aeced1dd39802dd4acefd25bfa9ae04",
+      "topic_source_sha256": "9dcb4ac0c356443f6afd51f22495d2861118c89b04b4e8aa7ac89dc9c65c3b93",
+      "source_review": "reports/fact_anchor_independent_review_safety_20_20261101.md",
+      "source_authorities": [
+        "ISA-LOPA-Project-Report",
+        "ISA-Alarm-Safety-Systems"
+      ],
+      "changed_statement": "경보와 운전원 대응을 IPL로 인정하려면 독립된 검출, 명확한 경보, 충분한 대응시간, 검증된 절차와 훈련 및 성능 근거가 필요하다.",
+      "restored_statement": "Alarm과 operator response를 IPL로 credit하려면 독립된 감지, 명확한 경보, 충분한 진단·조치시간, 훈련된 절차와 성능검증이 필요하다."
+    },
+    {
+      "fact_id": "hazop_lopa_hazop_role",
+      "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+      "anchor_id": "hazop_lopa_hazop_role",
+      "statement_sha256": "9b2937c23523d88b0458f5d0fbb2a6cd96031ba3c407164367d62156a78b46fe",
+      "topic_source_sha256": "9dcb4ac0c356443f6afd51f22495d2861118c89b04b4e8aa7ac89dc9c65c3b93",
+      "source_review": "reports/fact_anchor_independent_review_safety_20_20261101.md",
+      "source_authorities": [
+        "AIChE-CCPS-HAZOP-LOPA-Glossary"
+      ],
+      "changed_statement": "HAZOP은 가이드워드를 이용하여 공정 편차, 원인, 결과 및 보호수단을 체계적으로 식별한다. HAZOP 자체가 목표 SIL을 직접 결정하는 것은 아니다.",
+      "restored_statement": "HAZOP은 guide word를 이용해 공정 의도에서 벗어난 deviation, 원인, 결과와 기존 safeguard를 체계적으로 식별하지만 그 자체가 목표 SIL을 직접 결정하지는 않는다."
+    },
+    {
+      "fact_id": "hazop_lopa_sif_allocation_boundary",
+      "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
+      "anchor_id": "hazop_lopa_sif_allocation_boundary",
+      "statement_sha256": "a3cb54db07198cda56eea0e59db3b74e45460ae82f5f2da4adfc09e98fcf3a9c",
+      "topic_source_sha256": "9dcb4ac0c356443f6afd51f22495d2861118c89b04b4e8aa7ac89dc9c65c3b93",
+      "source_review": "reports/fact_anchor_independent_review_safety_20_20261101.md",
+      "source_authorities": [
+        "IEC-61511-1-preview-2016"
+      ],
+      "changed_statement": "SIF는 센서, 로직 솔버, 최종제어요소와 함께 트립 설정값, 안전상태, 응답시간 및 공정안전시간을 정의한다.",
+      "restored_statement": "SIF 할당 시 Sensor, Logic Solver, Final Element, trip setpoint, safe state, response time와 process safety time의 전체 기능경계를 정의해야 한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[14]",
+    "$.llm_profile.truth_schema[0]",
+    "$.llm_profile.truth_schema[21]",
+    "$.anchors[14].statement",
+    "$.anchors[14].accepted_explanations[0]",
+    "$.anchors[14].claim",
+    "$.anchors[14].description",
+    "$.anchors[0].statement",
+    "$.anchors[0].accepted_explanations[0]",
+    "$.anchors[0].claim",
+    "$.anchors[0].description",
+    "$.anchors[22].statement",
+    "$.anchors[22].accepted_explanations[0]",
+    "$.anchors[22].claim",
+    "$.anchors[22].description"
+  ]
+}

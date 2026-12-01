@@ -1,0 +1,82 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "routh_first_two_rows_layout",
+      "topic_id": "routh_hurwitz_stability_criterion_gain_range",
+      "anchor_id": "routh_first_two_rows_layout",
+      "statement_sha256": "31894af686aa1f4b0e686fbeee3e1a4396e95c707fd84a4998006dc276fe2285",
+      "topic_source_sha256": "585f60725cd7791bfab639807e9f45f6e2ee926c3ed63f88c931da0c066e9c80",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "IITB-Routh-tutorial"
+      ],
+      "changed_statement": "Routh 배열의 첫 행에는 a_n, a_(n−2), a_(n−4), ...를, 둘째 행에는 a_(n−1), a_(n−3), a_(n−5), ...를 배치한다.",
+      "restored_statement": "첫 행에는 a_n, a_(n-2), a_(n-4), ...를 배치하고 둘째 행에는 a_(n-1), a_(n-3), a_(n-5), ...를 배치한다."
+    },
+    {
+      "fact_id": "routh_gain_boundary_requires_verification",
+      "topic_id": "routh_hurwitz_stability_criterion_gain_range",
+      "anchor_id": "gain_boundary_requires_verification",
+      "statement_sha256": "fd9022dda5af4428139f1a3a82bd4f7a306d7a0facbe7fb58fa7434dd1e65a2c",
+      "topic_source_sha256": "585f60725cd7791bfab639807e9f45f6e2ee926c3ed63f88c931da0c066e9c80",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "MIT-RES-6-010-Routh",
+        "routh-boundary-substitution"
+      ],
+      "changed_statement": "이득 K의 경계값에서는 허수축 근, 원점 근, 중복근 또는 차수 저하가 발생할 수 있다. 특성방정식 또는 보조다항식으로 경계의 유효성을 별도로 검증한다.",
+      "restored_statement": "K의 경계값은 허수축 근, 원점 근, 중복근 또는 차수 저하 가능성이 있으므로 특성방정식이나 보조다항식으로 별도 검증한다."
+    },
+    {
+      "fact_id": "routh_gain_interval_requires_robustness_and_feasibility_checks",
+      "topic_id": "routh_hurwitz_stability_criterion_gain_range",
+      "anchor_id": "field_gain_selection_requires_margin",
+      "statement_sha256": "ebac7cf1073e8453a379f01655d05d5a325d5e5db2f67c3c45815cbb65bcabc7",
+      "topic_source_sha256": "585f60725cd7791bfab639807e9f45f6e2ee926c3ed63f88c931da0c066e9c80",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "LTH-ENGINEERING-CONTROL-STABILITY-MARGINS",
+        "MIT-OCW-2-017-POLE-PLACEMENT-CONSTRAINTS",
+        "MIT-OCW-6-241J-PERFORMANCE-SPECIFICATIONS"
+      ],
+      "changed_statement": "수학적으로 안정한 K 범위가 모두 현장에서 사용할 수 있는 범위인 것은 아니다. 안정 경계에서 여유를 두고 운전점, 지연, 잡음 및 포화의 영향을 검증한다.",
+      "restored_statement": "수학적으로 안정한 K 범위 전체가 현장에서 바로 사용 가능한 범위는 아니며 안정 경계에서 여유를 두고 운전점, 지연, 잡음, 포화를 함께 검증해야 한다."
+    },
+    {
+      "fact_id": "routh_gain_range_first_column_inequalities",
+      "topic_id": "routh_hurwitz_stability_criterion_gain_range",
+      "anchor_id": "gain_range_first_column_inequalities",
+      "statement_sha256": "65684d6c29d477cc4ca6b736b19e4feb59f51b7920b918c41ee7f618289c420e",
+      "topic_source_sha256": "585f60725cd7791bfab639807e9f45f6e2ee926c3ed63f88c931da0c066e9c80",
+      "source_review": "reports/fact_anchor_independent_review_other_36_20261101.md",
+      "source_authorities": [
+        "Routh-gain-range-derivation",
+        "IITB-Routh-tutorial"
+      ],
+      "changed_statement": "특성다항식에 이득 K가 포함되면 Routh 배열 첫 열의 각 원소를 K의 식으로 나타낸다. 첫 열 원소가 동일한 부호를 유지하는 엄격 부등식의 교집합으로 점근안정 범위를 구한다.",
+      "restored_statement": "특성다항식에 이득 K가 포함되면 첫 열 원소를 K의 식으로 나타내고 같은 부호를 유지하는 엄격 부등식의 교집합으로 점근안정 범위를 구한다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[3]",
+    "$.llm_profile.truth_schema[9]",
+    "$.llm_profile.truth_schema[13]",
+    "$.llm_profile.truth_schema[8]",
+    "$.anchors[3].statement",
+    "$.core_facts[3]",
+    "$.anchors[9].statement",
+    "$.core_facts[9]",
+    "$.anchors[13].statement",
+    "$.core_facts[13]",
+    "$.anchors[8].statement",
+    "$.core_facts[8]"
+  ]
+}

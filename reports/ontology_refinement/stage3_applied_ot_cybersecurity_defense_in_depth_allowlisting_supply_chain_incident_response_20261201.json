@@ -1,0 +1,322 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+  "anchor_count": 6,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "rows": [
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_ids_ips_monitoring",
+      "before_statement": "NIST SP 800-82 Rev. 3은 네트워크 모니터링에서 IDS·IPS와 행동 이상탐지 도구가 비정상·의심 트래픽 경보를 지원하고, OT의 정상 통신 기준선과 센서 시험·튜닝이 중요하다고 설명한다. 센서의 장애 동작(fail-safe/fail-open)과 OT 성능영향도 배치 전에 고려한다.",
+      "before_sha256": "938ae5583b8a943e08920bf1dde270931b06f9ce75b9c9607b51a81bc6cc5a0a",
+      "after_statement": "IDS·IPS·행동 이상탐지는 정상 통신 기준선과 대조하여 의심 트래픽 경보를 지원한다. 배치 전 네트워크 센서의 고장 동작, 시험·튜닝 및 OT 성능 영향을 검토한다.",
+      "after_sha256": "788d8b2722113e0fdbfce8c1d9c1f3a6e06e520279a8732f3ab82d565b9d1349",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.3.2.1 Network Monitoring, printed pp.128–130/PDF pp.145–147 (normal-state baseline, IDS/IPS alerts, sensor test/tuning, OT impact, failure behavior)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[10]",
+          "before": "NIST SP 800-82 Rev. 3은 네트워크 모니터링에서 IDS·IPS와 행동 이상탐지 도구가 비정상·의심 트래픽 경보를 지원하고, OT의 정상 통신 기준선과 센서 시험·튜닝이 중요하다고 설명한다. 센서의 장애 동작(fail-safe/fail-open)과 OT 성능영향도 배치 전에 고려한다.",
+          "after": "IDS·IPS·행동 이상탐지는 정상 통신 기준선과 대조하여 의심 트래픽 경보를 지원한다. 배치 전 네트워크 센서의 고장 동작, 시험·튜닝 및 OT 성능 영향을 검토한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[10].statement",
+          "before": "NIST SP 800-82 Rev. 3은 네트워크 모니터링에서 IDS·IPS와 행동 이상탐지 도구가 비정상·의심 트래픽 경보를 지원하고, OT의 정상 통신 기준선과 센서 시험·튜닝이 중요하다고 설명한다. 센서의 장애 동작(fail-safe/fail-open)과 OT 성능영향도 배치 전에 고려한다.",
+          "after": "IDS·IPS·행동 이상탐지는 정상 통신 기준선과 대조하여 의심 트래픽 경보를 지원한다. 배치 전 네트워크 센서의 고장 동작, 시험·튜닝 및 OT 성능 영향을 검토한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[10].claim",
+          "before": "NIST SP 800-82 Rev. 3은 네트워크 모니터링에서 IDS·IPS와 행동 이상탐지 도구가 비정상·의심 트래픽 경보를 지원하고, OT의 정상 통신 기준선과 센서 시험·튜닝이 중요하다고 설명한다. 센서의 장애 동작(fail-safe/fail-open)과 OT 성능영향도 배치 전에 고려한다.",
+          "after": "IDS·IPS·행동 이상탐지는 정상 통신 기준선과 대조하여 의심 트래픽 경보를 지원한다. 배치 전 네트워크 센서의 고장 동작, 시험·튜닝 및 OT 성능 영향을 검토한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[10]",
+          "before": "NIST SP 800-82 Rev. 3은 네트워크 모니터링에서 IDS·IPS와 행동 이상탐지 도구가 비정상·의심 트래픽 경보를 지원하고, OT의 정상 통신 기준선과 센서 시험·튜닝이 중요하다고 설명한다. 센서의 장애 동작(fail-safe/fail-open)과 OT 성능영향도 배치 전에 고려한다.",
+          "after": "IDS·IPS·행동 이상탐지는 정상 통신 기준선과 대조하여 의심 트래픽 경보를 지원한다. 배치 전 네트워크 센서의 고장 동작, 시험·튜닝 및 OT 성능 영향을 검토한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        }
+      ]
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_authorization",
+      "before_statement": "NIST SP 800-82 Rev. 3은 논리적 접근통제가 시스템·데이터·네트워크 접근을 제한하며 ACL은 허용·거부 규칙, RBAC는 role·hierarchy·constraint, ABAC는 subject·object attribute에 따른 접근결정을 지원한다고 설명한다.",
+      "before_sha256": "cd7e50e29e4b1e0448a8635b8c47168a97dbcc27a717999e1d4ebd4cb26450c2",
+      "after_statement": "논리적 접근통제는 시스템·데이터·네트워크의 접근을 제한한다. ACL은 허용·거부 규칙, RBAC는 역할·계층·제약, ABAC는 주체·객체 속성에 따른 접근결정을 표현한다.",
+      "after_sha256": "c19fbd7bc13b9fcd820f850e267d0be3389f9427b5f783e53a6906f8ce8196d0",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.2.1.1 Logical Access Controls, printed pp.98–99/PDF pp.114–115 (logical controls; ACL, RBAC roles/hierarchies/constraints, ABAC attributes)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[14]",
+          "before": "NIST SP 800-82 Rev. 3은 논리적 접근통제가 시스템·데이터·네트워크 접근을 제한하며 ACL은 허용·거부 규칙, RBAC는 role·hierarchy·constraint, ABAC는 subject·object attribute에 따른 접근결정을 지원한다고 설명한다.",
+          "after": "논리적 접근통제는 시스템·데이터·네트워크의 접근을 제한한다. ACL은 허용·거부 규칙, RBAC는 역할·계층·제약, ABAC는 주체·객체 속성에 따른 접근결정을 표현한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[14].statement",
+          "before": "NIST SP 800-82 Rev. 3은 논리적 접근통제가 시스템·데이터·네트워크 접근을 제한하며 ACL은 허용·거부 규칙, RBAC는 role·hierarchy·constraint, ABAC는 subject·object attribute에 따른 접근결정을 지원한다고 설명한다.",
+          "after": "논리적 접근통제는 시스템·데이터·네트워크의 접근을 제한한다. ACL은 허용·거부 규칙, RBAC는 역할·계층·제약, ABAC는 주체·객체 속성에 따른 접근결정을 표현한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[14].claim",
+          "before": "NIST SP 800-82 Rev. 3은 논리적 접근통제가 시스템·데이터·네트워크 접근을 제한하며 ACL은 허용·거부 규칙, RBAC는 role·hierarchy·constraint, ABAC는 subject·object attribute에 따른 접근결정을 지원한다고 설명한다.",
+          "after": "논리적 접근통제는 시스템·데이터·네트워크의 접근을 제한한다. ACL은 허용·거부 규칙, RBAC는 역할·계층·제약, ABAC는 주체·객체 속성에 따른 접근결정을 표현한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[14]",
+          "before": "NIST SP 800-82 Rev. 3은 논리적 접근통제가 시스템·데이터·네트워크 접근을 제한하며 ACL은 허용·거부 규칙, RBAC는 role·hierarchy·constraint, ABAC는 subject·object attribute에 따른 접근결정을 지원한다고 설명한다.",
+          "after": "논리적 접근통제는 시스템·데이터·네트워크의 접근을 제한한다. ACL은 허용·거부 규칙, RBAC는 역할·계층·제약, ABAC는 주체·객체 속성에 따른 접근결정을 표현한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        }
+      ]
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_vulnerability_management",
+      "before_statement": "NIST SP 800-82 Rev. 3은 취약점 식별에 자동·수동 기법과 수동·능동 스캔을 사용할 수 있다고 설명한다. 스캔은 새 취약점 포착을 위해 지속 수행할 수 있으나, OT 구성요소·통신에 미칠 영향을 오프라인 사전시험 등으로 평가한 뒤 운영환경 적용 여부를 결정한다.",
+      "before_sha256": "df2c630cec26678876095b9a2fc9283058bfbf5cc9ae38779385144b460cbc92",
+      "after_statement": "취약점 관리는 자동·수작업 절차와 수동형 감시·능동형 스캔을 구별한다. 능동 스캔은 대상에 직접 질의하므로 OT 영향 사전시험과 운전조건에 따른 배치 판단이 필요하다.",
+      "after_sha256": "b093666378f7e772c10d9b7d3870ca1fcee303de373a9fdd1c580aa18f02e1dd",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.3.2.4 Vulnerability Scanning, printed pp.133–134; Appendix E.2.2–E.2.3, printed pp.209–210 (manual/passive/active distinctions, active scan risks and planned outage)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[20]",
+          "before": "NIST SP 800-82 Rev. 3은 취약점 식별에 자동·수동 기법과 수동·능동 스캔을 사용할 수 있다고 설명한다. 스캔은 새 취약점 포착을 위해 지속 수행할 수 있으나, OT 구성요소·통신에 미칠 영향을 오프라인 사전시험 등으로 평가한 뒤 운영환경 적용 여부를 결정한다.",
+          "after": "취약점 관리는 자동·수작업 절차와 수동형 감시·능동형 스캔을 구별한다. 능동 스캔은 대상에 직접 질의하므로 OT 영향 사전시험과 운전조건에 따른 배치 판단이 필요하다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[20].statement",
+          "before": "NIST SP 800-82 Rev. 3은 취약점 식별에 자동·수동 기법과 수동·능동 스캔을 사용할 수 있다고 설명한다. 스캔은 새 취약점 포착을 위해 지속 수행할 수 있으나, OT 구성요소·통신에 미칠 영향을 오프라인 사전시험 등으로 평가한 뒤 운영환경 적용 여부를 결정한다.",
+          "after": "취약점 관리는 자동·수작업 절차와 수동형 감시·능동형 스캔을 구별한다. 능동 스캔은 대상에 직접 질의하므로 OT 영향 사전시험과 운전조건에 따른 배치 판단이 필요하다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[20].claim",
+          "before": "NIST SP 800-82 Rev. 3은 취약점 식별에 자동·수동 기법과 수동·능동 스캔을 사용할 수 있다고 설명한다. 스캔은 새 취약점 포착을 위해 지속 수행할 수 있으나, OT 구성요소·통신에 미칠 영향을 오프라인 사전시험 등으로 평가한 뒤 운영환경 적용 여부를 결정한다.",
+          "after": "취약점 관리는 자동·수작업 절차와 수동형 감시·능동형 스캔을 구별한다. 능동 스캔은 대상에 직접 질의하므로 OT 영향 사전시험과 운전조건에 따른 배치 판단이 필요하다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[20]",
+          "before": "NIST SP 800-82 Rev. 3은 취약점 식별에 자동·수동 기법과 수동·능동 스캔을 사용할 수 있다고 설명한다. 스캔은 새 취약점 포착을 위해 지속 수행할 수 있으나, OT 구성요소·통신에 미칠 영향을 오프라인 사전시험 등으로 평가한 뒤 운영환경 적용 여부를 결정한다.",
+          "after": "취약점 관리는 자동·수작업 절차와 수동형 감시·능동형 스캔을 구별한다. 능동 스캔은 대상에 직접 질의하므로 OT 영향 사전시험과 운전조건에 따른 배치 판단이 필요하다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        }
+      ]
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_supplier_assurance",
+      "before_statement": "NIST SP 800-82 Rev. 3은 vendor OT hardware·software·firmware의 authenticity를 확인할 serial number, checksum, digital certificate·signature 등 식별정보를 기록·추적하고, OEM 또는 authorized reseller 경로를 고려하며 공급자를 지속적으로 평가·검토하도록 권고한다.",
+      "before_sha256": "3e7f2aca44efc9b2c75eb9465f387b36598527290eab0518a7b7796996440c3d",
+      "after_statement": "NIST는 식별정보·구매경로·공급자 평가를 함께 추적하는 공급망 위험관리를 권고한다. 체크섬/해시는 신뢰한 기준과의 무결성 비교에 사용하며 서명/인증서의 신원 확인과 구별한다.",
+      "after_sha256": "a4cb304ffe27af4fee106c8b548a4ba7e5a5238e5ab4bb0526a77dc9d9f6a8db",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.1.5 Supply Chain Risk Management, printed p.96/PDF p.112; Appendix E.3.3–E.3.4, printed p.211/PDF p.227 (supplier/provenance tracking, file hashes, signatures)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[25]",
+          "before": "NIST SP 800-82 Rev. 3은 vendor OT hardware·software·firmware의 authenticity를 확인할 serial number, checksum, digital certificate·signature 등 식별정보를 기록·추적하고, OEM 또는 authorized reseller 경로를 고려하며 공급자를 지속적으로 평가·검토하도록 권고한다.",
+          "after": "NIST는 식별정보·구매경로·공급자 평가를 함께 추적하는 공급망 위험관리를 권고한다. 체크섬/해시는 신뢰한 기준과의 무결성 비교에 사용하며 서명/인증서의 신원 확인과 구별한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[25].statement",
+          "before": "NIST SP 800-82 Rev. 3은 vendor OT hardware·software·firmware의 authenticity를 확인할 serial number, checksum, digital certificate·signature 등 식별정보를 기록·추적하고, OEM 또는 authorized reseller 경로를 고려하며 공급자를 지속적으로 평가·검토하도록 권고한다.",
+          "after": "NIST는 식별정보·구매경로·공급자 평가를 함께 추적하는 공급망 위험관리를 권고한다. 체크섬/해시는 신뢰한 기준과의 무결성 비교에 사용하며 서명/인증서의 신원 확인과 구별한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[25].claim",
+          "before": "NIST SP 800-82 Rev. 3은 vendor OT hardware·software·firmware의 authenticity를 확인할 serial number, checksum, digital certificate·signature 등 식별정보를 기록·추적하고, OEM 또는 authorized reseller 경로를 고려하며 공급자를 지속적으로 평가·검토하도록 권고한다.",
+          "after": "NIST는 식별정보·구매경로·공급자 평가를 함께 추적하는 공급망 위험관리를 권고한다. 체크섬/해시는 신뢰한 기준과의 무결성 비교에 사용하며 서명/인증서의 신원 확인과 구별한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[25]",
+          "before": "NIST SP 800-82 Rev. 3은 vendor OT hardware·software·firmware의 authenticity를 확인할 serial number, checksum, digital certificate·signature 등 식별정보를 기록·추적하고, OEM 또는 authorized reseller 경로를 고려하며 공급자를 지속적으로 평가·검토하도록 권고한다.",
+          "after": "NIST는 식별정보·구매경로·공급자 평가를 함께 추적하는 공급망 위험관리를 권고한다. 체크섬/해시는 신뢰한 기준과의 무결성 비교에 사용하며 서명/인증서의 신원 확인과 구별한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        }
+      ]
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_trusted_recovery",
+      "before_statement": "Trusted recovery를 위한 NIST SP 800-82 Rev. 3의 OT 복구 권고는 사이버 사고에 손상된 자산·서비스를 사고 전 상태로 되돌리고, 관련 system state·data·configuration·program을 정기 백업하며 복구계획을 조직에 적절한 주기로 시험하도록 한다.",
+      "before_sha256": "5ddb9b8ccd198fa0593b04e35ffd767031fadf2dd424411b15057fa87ebb7034",
+      "after_statement": "NIST는 사고로 손상된 OT 자산·서비스의 복구를 위해 관련 상태·자료·구성·프로그램의 백업과 복원 절차를 권고한다. 복구 목표는 안전을 우선하며 조직에 적합한 간격으로 계획을 시험한다.",
+      "after_sha256": "577e7c0746b5bc5238735c4bafa76d84bf334f87c2a26e1cfe9c5d0bba93169e",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§3.3.9 Recovery and Restoration, printed pp.42–43/PDF pp.59–60; §5.1.1 OT safety priority; §6.2.4.5 response/recovery plans and testing, printed pp.130–132",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[34]",
+          "before": "Trusted recovery를 위한 NIST SP 800-82 Rev. 3의 OT 복구 권고는 사이버 사고에 손상된 자산·서비스를 사고 전 상태로 되돌리고, 관련 system state·data·configuration·program을 정기 백업하며 복구계획을 조직에 적절한 주기로 시험하도록 한다.",
+          "after": "NIST는 사고로 손상된 OT 자산·서비스의 복구를 위해 관련 상태·자료·구성·프로그램의 백업과 복원 절차를 권고한다. 복구 목표는 안전을 우선하며 조직에 적합한 간격으로 계획을 시험한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/logic_check.json"
+        },
+        {
+          "json_path": "$.llm_profile.safe_conditions[23]",
+          "before": "Trusted recovery를 위한 NIST SP 800-82 Rev. 3의 OT 복구 권고는 사이버 사고에 손상된 자산·서비스를 사고 전 상태로 되돌리고, 관련 system state·data·configuration·program을 정기 백업하며 복구계획을 조직에 적절한 주기로 시험하도록 한다.",
+          "after": "NIST는 사고로 손상된 OT 자산·서비스의 복구를 위해 관련 상태·자료·구성·프로그램의 백업과 복원 절차를 권고한다. 복구 목표는 안전을 우선하며 조직에 적합한 간격으로 계획을 시험한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[34].statement",
+          "before": "Trusted recovery를 위한 NIST SP 800-82 Rev. 3의 OT 복구 권고는 사이버 사고에 손상된 자산·서비스를 사고 전 상태로 되돌리고, 관련 system state·data·configuration·program을 정기 백업하며 복구계획을 조직에 적절한 주기로 시험하도록 한다.",
+          "after": "NIST는 사고로 손상된 OT 자산·서비스의 복구를 위해 관련 상태·자료·구성·프로그램의 백업과 복원 절차를 권고한다. 복구 목표는 안전을 우선하며 조직에 적합한 간격으로 계획을 시험한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[34].claim",
+          "before": "Trusted recovery를 위한 NIST SP 800-82 Rev. 3의 OT 복구 권고는 사이버 사고에 손상된 자산·서비스를 사고 전 상태로 되돌리고, 관련 system state·data·configuration·program을 정기 백업하며 복구계획을 조직에 적절한 주기로 시험하도록 한다.",
+          "after": "NIST는 사고로 손상된 OT 자산·서비스의 복구를 위해 관련 상태·자료·구성·프로그램의 백업과 복원 절차를 권고한다. 복구 목표는 안전을 우선하며 조직에 적합한 간격으로 계획을 시험한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[34]",
+          "before": "Trusted recovery를 위한 NIST SP 800-82 Rev. 3의 OT 복구 권고는 사이버 사고에 손상된 자산·서비스를 사고 전 상태로 되돌리고, 관련 system state·data·configuration·program을 정기 백업하며 복구계획을 조직에 적절한 주기로 시험하도록 한다.",
+          "after": "NIST는 사고로 손상된 OT 자산·서비스의 복구를 위해 관련 상태·자료·구성·프로그램의 백업과 복원 절차를 권고한다. 복구 목표는 안전을 우선하며 조직에 적합한 간격으로 계획을 시험한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.safe_expressions[23]",
+          "before": "Trusted recovery를 위한 NIST SP 800-82 Rev. 3의 OT 복구 권고는 사이버 사고에 손상된 자산·서비스를 사고 전 상태로 되돌리고, 관련 system state·data·configuration·program을 정기 백업하며 복구계획을 조직에 적절한 주기로 시험하도록 한다.",
+          "after": "NIST는 사고로 손상된 OT 자산·서비스의 복구를 위해 관련 상태·자료·구성·프로그램의 백업과 복원 절차를 권고한다. 복구 목표는 안전을 우선하며 조직에 적합한 간격으로 계획을 시험한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        }
+      ]
+    },
+    {
+      "topic_id": "ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response",
+      "anchor_id": "sw09_backup_recovery_security",
+      "before_statement": "NIST SP 800-82 Rev. 3은 위험기반 OT backup plan에 백업 대상 파일, 주기, 복제본 수, 위치(예: offline 또는 off-site)와 보존기간을 정하도록 설명하며, immutable storage는 read-only 방식의 데이터 무결성 보강 선택지로 제시한다.",
+      "before_sha256": "958c0c010d9ab048b7184b8e188a8e4069d03bff8fea2c3302b21a72141db982",
+      "after_statement": "백업 계획은 위험에 따라 대상·주기·복제본·위치·보존기간을 정한다. 불변 저장의 구현과 위협모델을 확인하여 백업의 변경 방지와 복원 가능성을 평가한다.",
+      "after_sha256": "c68d92f9c6e518451e0093b9c36c3e19bd77b56d5517c5a6d1f1850c7e4b9372",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "locator": "§6.2.4.3 Backups, printed pp.112–113/PDF pp.127–129; Appendix E.3.1–E.3.4, printed pp.210–211/PDF pp.226–227 (risk-based plan, immutable/read-only storage, hash integrity, signatures)",
+          "accessed_on": "2026-12-01",
+          "retrieval": "DIRECTLY_REOPENED_PRIMARY_PUBLISHER_CONTENT"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "review_report_sha256": "a0f2961fa564b04e2fcbe965030bad49610e21430e0ca9a981bbbe9797dfe177",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[35]",
+          "before": "NIST SP 800-82 Rev. 3은 위험기반 OT backup plan에 백업 대상 파일, 주기, 복제본 수, 위치(예: offline 또는 off-site)와 보존기간을 정하도록 설명하며, immutable storage는 read-only 방식의 데이터 무결성 보강 선택지로 제시한다.",
+          "after": "백업 계획은 위험에 따라 대상·주기·복제본·위치·보존기간을 정한다. 불변 저장의 구현과 위협모델을 확인하여 백업의 변경 방지와 복원 가능성을 평가한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[35].statement",
+          "before": "NIST SP 800-82 Rev. 3은 위험기반 OT backup plan에 백업 대상 파일, 주기, 복제본 수, 위치(예: offline 또는 off-site)와 보존기간을 정하도록 설명하며, immutable storage는 read-only 방식의 데이터 무결성 보강 선택지로 제시한다.",
+          "after": "백업 계획은 위험에 따라 대상·주기·복제본·위치·보존기간을 정한다. 불변 저장의 구현과 위협모델을 확인하여 백업의 변경 방지와 복원 가능성을 평가한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[35].claim",
+          "before": "NIST SP 800-82 Rev. 3은 위험기반 OT backup plan에 백업 대상 파일, 주기, 복제본 수, 위치(예: offline 또는 off-site)와 보존기간을 정하도록 설명하며, immutable storage는 read-only 방식의 데이터 무결성 보강 선택지로 제시한다.",
+          "after": "백업 계획은 위험에 따라 대상·주기·복제본·위치·보존기간을 정한다. 불변 저장의 구현과 위협모델을 확인하여 백업의 변경 방지와 복원 가능성을 평가한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[35]",
+          "before": "NIST SP 800-82 Rev. 3은 위험기반 OT backup plan에 백업 대상 파일, 주기, 복제본 수, 위치(예: offline 또는 off-site)와 보존기간을 정하도록 설명하며, immutable storage는 read-only 방식의 데이터 무결성 보강 선택지로 제시한다.",
+          "after": "백업 계획은 위험에 따라 대상·주기·복제본·위치·보존기간을 정한다. 불변 저장의 구현과 위협모델을 확인하여 백업의 변경 방지와 복원 가능성을 평가한다.",
+          "source_path": "rubrics/topic_packs/ot_cybersecurity_defense_in_depth_allowlisting_supply_chain_incident_response/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS (existing warnings preserved)",
+    "integration_release": "BLOCKED: identical six managed approval-hash blockers as before this continuation",
+    "full_pytest": "Pending final candidate comparison",
+    "promotion": "NOT_RUN"
+  }
+}

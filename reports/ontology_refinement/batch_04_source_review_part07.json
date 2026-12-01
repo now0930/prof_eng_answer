@@ -1,0 +1,809 @@
+{
+  "batch": 4,
+  "segment": 7,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 79,
+  "source": "Kuphaldt v2.32 and Smith/Simpson Handbook 2016 retrieved passages",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 38,
+    "UNVERIFIED": 29,
+    "INTERNAL_POLICY": 11,
+    "SUPPORTED_WITH_SCOPE": 1
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_scope_chain",
+      "statement": "제어 Hardware Lifecycle은 요구사항을 hardware requirement로 분해하고 architecture·interface를 설계한 뒤 component selection, schematic/panel implementation, prototype/design verification, manufacturability·production control, production verification, configuration/release evidence로 추적하여 양산 가능한 설계 적합성을 입증하는 과정이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_requirement_traceability",
+      "statement": "하드웨어 요구사항에는 전원, I/O, 통신, 성능, 환경, 신뢰성, 유지보수성, 안전·적용 제약 및 기계·인터페이스 조건을 정의한다. 각 요구사항을 설계요소와 검증 증거에 연결한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_architecture_partitioning",
+      "statement": "하드웨어 아키텍처는 전원·보호, 처리장치, 아날로그·디지털 I/O, 통신, 절연, 단자·인터페이스 및 외함·열관리 영역을 기능별로 구분하여 고장 전파, 유지보수 및 검증 경계를 명확히 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_interface_definition",
+      "statement": "하드웨어 블록 간 인터페이스에는 신호 형식·범위, 전기적 레벨, 소스·부하 능력, 절연, 접속부, 시간·통신 조건 및 고장 시 동작을 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_power_budget",
+      "statement": "Hardware power design은 normal/peak/startup load, supply tolerance, conversion loss, protection device와 future margin을 포함해 power budget을 작성하고 branch별 voltage/current capability와 brownout·fault response를 검증한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_power_protection",
+      "statement": "Power input과 distribution에는 적용 requirement에 따라 overcurrent, reverse polarity, over/undervoltage, surge/transient, short-circuit 또는 branch isolation protection을 배치하고 protection coordination과 정상동작 영향도 함께 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_component_selection_multicriteria",
+      "statement": "부품 선정은 기능, 전기적 정격, 온도·환경, 허용오차·정확도, 디레이팅 여유, 인터페이스 호환성, 공급·수명주기, 유지보수성, 품질 등급 및 적용·안전 요구를 종합하여 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_derating_rule",
+      "statement": "Derating은 component stress를 rating 한계에서 충분히 떨어뜨려 reliability margin을 확보하는 설계수단이며 적용 비율은 부품종류·manufacturer data·프로젝트 requirement에 따라 정하므로 모든 부품에 하나의 고정 percentage를 적용하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_tolerance_stack_boundary",
+      "statement": "Hardware selection 단계에서는 tolerance·accuracy budget이 requirement를 만족하는지 확인하되, noise·drift·aging·power variation이 측정오차로 전파되는 상세 component-level error chain은 `electronics_error_noise_drift_tolerance_aging_power_mitigation` Topic이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_obsolescence_availability",
+      "statement": "장기 운영 제어시스템의 부품 선정에서는 수명주기 상태, 대체 공급원, 공급 지속성 및 교체 호환성을 검토하여 단종과 공급 중단 위험을 줄인다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_thermal_design",
+      "statement": "Panel/product thermal design은 component loss, enclosure 내부 heat accumulation, ambient condition, ventilation/cooling path와 hotspot을 고려하고 온도상승이 component rating·reliability를 침해하지 않는지 계산 또는 시험 evidence로 검증한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_panel_layout",
+      "statement": "패널 배치는 전원·열·노이즈 발생원과 민감한 I/O의 위치, 정비 공간, 공기흐름, 단자 접근성, 케이블 인입 및 교체성을 고려하여 기능 분할과 물리 배치를 일치시킨다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_grounding_emc_boundary",
+      "statement": "Grounding topology, shield termination philosophy, ground-loop mechanism과 EMC mitigation 원리는 `instrumentation_power_grounding_shielding_ups_ground_loop_emc` Topic이 소유하며, 본 Topic은 그 requirement를 panel/product architecture와 interface design에 반영하고 design verification에서 확인한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_field_installation_boundary",
+      "statement": "Cable tray, gland, field wiring, impulse tubing과 site installation inspection은 `instrumentation_installation_wiring_impulse_tubing_inspection_codes` Topic이 소유하며, 본 Topic은 panel 내부 wiring/terminal architecture, manufacturable assembly와 product-level production verification을 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_io_selection",
+      "statement": "I/O module과 signal-conditioning hardware는 signal type/range, input impedance or loading, output drive, isolation, conversion accuracy/resolution, update requirement, diagnostic capability와 fault state를 application requirement에 맞게 선정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_communication_interface",
+      "statement": "통신 하드웨어는 물리계층, 접속부·매체, 절연, 포트 수, 네트워크 부하·처리량, 이중화·복구 및 현장기기 호환성을 고려한다. 프로토콜 소프트웨어와 하드웨어 인터페이스의 책임을 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_connector_terminal_selection",
+      "statement": "Connector와 terminal은 current/voltage rating, conductor size, contact reliability, mating cycle, environmental condition, keying/polarity protection, serviceability와 production assembly error 가능성을 고려하여 선정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_prototype_not_production",
+      "statement": "시제품 기능시험 합격만으로 부품 공급, 허용오차 분포, 조립 편차, 공정능력, 생산시험 커버리지 및 형상관리가 입증되는 것은 아니므로 양산 준비 완료와 구분한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_design_review",
+      "statement": "Hardware design review는 requirement traceability, architecture/interface consistency, schematic/BOM/layout, power/thermal margin, failure risk, testability, manufacturability와 maintainability를 단계별로 검토하고 open action을 closure evidence로 관리한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_verification_plan",
+      "statement": "설계검증 계획은 각 하드웨어 요구사항에 대한 분석, 검사, 시험 또는 시연 방법과 시험대상 구성, 시험조건, 합격기준 및 증거 책임자를 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_verification_vs_validation",
+      "statement": "Verification은 설계가 명시된 requirement대로 구현되었는지를 확인하는 활동이고 validation은 최종 사용목적과 운용 요구에 적합한지를 확인하는 상위 활동이므로 두 용어를 동일하게 취급하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_prototype_design_verification",
+      "statement": "시제품·설계검증은 전원, I/O, 인터페이스, 보호, 고장응답, 열특성, 진단 경로 및 요구사항별 기능을 시험하여 설계 여유와 고장모드를 확인하고 결과를 요구사항에 연결한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_environmental_qualification_boundary",
+      "statement": "온도·습도·진동·EMC 시험의 구체적인 setup, stress category, monitoring과 pass/fail evidence는 `instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification` Topic이 소유하며, 본 Topic은 hardware lifecycle에서 해당 qualification requirement와 결과를 design release gate에 연결한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_dfm_dfa",
+      "statement": "양산 전 제조·조립 용이성(DFM/DFA)을 검토하여 부품 방향, 접근성, 공구·작업공간, 조립순서, 오삽입 방지, 검사 가능성, 작업 편차 및 수리·재작업 가능성을 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_bom_configuration",
+      "statement": "BOM, 도면, 회로도, PCB·패널 개정, 펌웨어 의존성 및 승인된 부품·공급원을 형상 기준선으로 관리하고 생산품의 설계 개정을 추적한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_incoming_material_control",
+      "statement": "Production control은 critical component와 assembly material의 part identity, approved source, revision, certificate/inspection requirement와 storage/handling 조건을 확인하여 잘못된 또는 미승인 부품 투입을 방지한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_work_instruction_process_control",
+      "statement": "생산 작업은 controlled drawing/BOM/work instruction에 따라 수행하고 crimp, torque, soldering, connector mating, labeling 등 품질에 영향을 주는 공정은 필요한 작업조건·검사방법·tool 상태와 operator evidence를 관리한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_production_test_coverage",
+      "statement": "생산검증은 설계검증 전체를 반복하는 것이 아니라 제조 편차, 오조립 및 부품 불량을 검출하기 위한 제품별 검사와 기능시험 범위를 정의하고 중요 경로의 시험 여부를 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_eol_test",
+      "statement": "End-of-line 또는 final production test는 적용 product requirement에 따라 power-up, supply current, I/O channels, communication ports, diagnostics, alarms, protection path와 calibration-related checks 중 필요한 항목을 검증하고 unit-specific result를 기록한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_test_fixture_control",
+      "statement": "Production test fixture와 test software는 version, calibration/verification 상태, known-good/reference check와 change control을 관리하여 fixture failure를 product defect로 오판하거나 반대로 defect를 놓치는 위험을 줄인다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "전원, 열, 디레이팅, 제조공정 및 생산시험 설계 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_nonconformance_rework",
+      "statement": "생산 부적합은 결함 분류, 격리, 처리 결정, 재작업 지시, 재검사·재시험 및 재발방지 증거를 기록하며 임의 수리 후 적합품으로 출하하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_fat_boundary",
+      "statement": "FAT는 프로젝트·시스템 acceptance의 한 단계일 수 있으나 hardware requirement traceability, component/thermal margin, design verification와 production process capability 전체를 대체하지 않으며 전체 FAT/SAT/commissioning acceptance는 `control_software_project_engineering_documents_fat_sat_commissioning_acceptance` Topic이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_software_lifecycle_boundary",
+      "statement": "Software requirement, implementation, software verification/validation과 V-model traceability는 `instrumentation_control_software_lifecycle_v_model_traceability_verification_validation` Topic이 소유하며, 본 Topic은 processor/I/O/interface/panel hardware lifecycle과 그 verification evidence를 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_change_impact",
+      "statement": "부품 대체, PCB·패널 배치, 전원 설계, 커넥터, 외함 또는 제조공정 변경 시 요구사항과 검증된 특성에 미치는 영향을 평가하여 설계 재검증, 환경 재적합성 시험 및 생산시험 갱신의 범위를 결정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "blob": "1229c833d029893ec42e2161e3e5db8ae413b8cd",
+      "anchor_id": "chl_release_gate",
+      "statement": "Hardware release는 open design action, unresolved nonconformance, requirement verification gap, obsolete/unapproved BOM item 또는 production-test gap이 남아 있지 않은지 확인하고 승인된 configuration과 evidence package를 baseline으로 고정한 뒤 수행한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,150–154,297",
+      "scope": "안전 수명주기와 설계·인터페이스·검증·조달 관련 근거 일부; 일반 하드웨어 양산 세부 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_scope_chain",
+      "statement": "아날로그 측정 신호체인의 성능을 평가할 때에는 실제 구성에 존재하는 센서·아날로그 단계·reference·ADC 등의 관련 오차와 잡음 기여를 식별하고, 회로 전달관계에 따라 공통 기준점(입력 또는 출력)으로 환산·결합해 전체 성능 요구와 비교한다. 보정·보상·신호처리로 줄일 수 있는 항목과 잔류 불확도는 신호체인 구조와 적용 조건에 따라 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_error_classification",
+      "statement": "전자오차는 반복 가능한 systematic error와 확률적 random error, 조건 또는 시간에 따라 변하는 drift 계열로 구분해야 하며 서로 다른 오차를 하나의 'noise'로 묶으면 원인과 대책을 잘못 선택할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_offset_error",
+      "statement": "Offset error는 입력이 기준값 또는 zero일 때 출력에 일정하게 더해지는 bias 성분으로, 증폭기 input offset, bias current에 의한 voltage drop, reference mismatch와 같은 회로원인으로 발생할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_gain_error",
+      "statement": "Gain error는 이상적인 transfer slope와 실제 slope의 차이로 입력 크기에 비례해 오차가 커지며 resistor ratio, amplifier gain accuracy, reference scale과 ADC full-scale path가 원인이 될 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_linearity_error",
+      "statement": "직선성 오차는 오프셋과 이득오차를 제거한 후에도 실제 전달특성이 정의된 이상 특성에서 벗어나는 정도이며 단순 영점·스팬 교정으로 완전히 제거되지 않을 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1259–1261",
+      "scope": "영점·스팬과 비직선성 교정 차이.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_random_noise",
+      "statement": "Random noise는 순간값이 불규칙하게 변하는 확률적 성분이며 thermal noise, shot noise, amplifier/input noise, reference noise, conversion noise와 외부 결합 성분이 측정 bandwidth 안으로 들어오면 분산과 repeatability를 악화시킨다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_noise_bandwidth",
+      "statement": "잡음의 영향은 스펙트럼 밀도와 측정 대역폭에 의존한다. 대역폭을 줄이면 적분 잡음을 감소시킬 수 있으나 응답시간 및 동적 신호 보존과의 상충관계를 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_snr_dynamic_range",
+      "statement": "신호대잡음비와 동적범위는 작은 유효신호를 잡음으로부터 구분할 수 있는지 평가하는 지표이다. ADC 비트 수를 늘리는 것만으로 아날로그 입력단의 잡음 바닥이 낮아지지는 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_drift_definition",
+      "statement": "VIM의 계측학적 의미에서 instrumental drift는 측정량이나 인식된 영향량 변화 때문이 아니라 계측기의 계량특성 변화 때문에 지시값이 시간에 따라 연속 또는 점진적으로 변하는 현상이다. 전자부품 자료가 온도에 따른 offset 변화를 ‘drift’로 표기할 수도 있으므로, 검토 시 시간변화와 온도·전원 등 영향량 의존성을 구분하고 각 사양의 조건을 함께 밝혀야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_temperature_coefficient",
+      "statement": "Temperature coefficient는 온도 변화에 따른 component parameter 또는 circuit output 변화 민감도를 나타내며 resistor ratio, reference, amplifier offset/gain과 sensor-interface network의 temperature drift가 전체 error budget에 누적될 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_tolerance_definition",
+      "statement": "허용오차는 부품의 공칭값 주변에 허용되는 편차를 뜻하며 동일 부품의 운전시간 또는 온도 변화에 따른 특성 변화와 구분한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_tolerance_propagation",
+      "statement": "부품 허용오차가 출력에 미치는 영향은 회로 민감도에 따라 전파된다. 최악조건 또는 적절한 통계적 방법으로 오차 예산을 구성하고 주요 기여항을 식별한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_aging_definition",
+      "statement": "노화는 사용·보관기간과 스트레스 이력에 따라 부품의 특성이 시간에 걸쳐 변화하는 현상이며 초기 허용오차와 단기 온도 특성을 충족하더라도 장기 교정 안정성을 저하시킬 수 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_aging_reliability_boundary",
+      "statement": "Voltage-reference의 장기 출력 drift는 부품이 즉시 기능고장하지 않더라도 시스템 accuracy를 제한할 수 있다. 따라서 장기 parametric drift를 catastrophic failure와 구분하고, 실제 정확도 요구·부품 안정성·환경에 따라 부품 선정과 교정/유지관리 필요성을 판단하되 보편적인 교정주기를 단정하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_power_supply_sensitivity",
+      "statement": "국부 전원 변동, 리플, 레귤레이터 잡음 및 접지·기준전위 변화는 증폭기, 기준전압, ADC 및 센서 여자 경로를 통해 출력에 전달될 수 있다. 전원 민감도와 제거 특성을 오차 경로별로 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_psrr",
+      "statement": "PSRR은 power-supply 변화가 회로 output 또는 input-referred error로 전달되는 정도를 나타내는 지표이며 주파수와 operating condition에 따라 달라질 수 있어 하나의 고정 수치만으로 모든 조건의 supply 영향이 제거된다고 볼 수 없다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_reference_error",
+      "statement": "Voltage/current reference의 initial accuracy, temperature coefficient, noise, load sensitivity와 aging은 gain/scale error와 drift의 공통원인이 될 수 있어 ADC reference와 excitation reference를 독립적인 error contributor로 관리한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_adc_quantization",
+      "statement": "ADC 양자화는 연속 입력을 유한한 코드로 표현할 때 발생하는 이산화 성분이다. 분해능과 관련되지만 오프셋, 이득, INL/DNL, 기준전압 오차 및 잡음을 포함한 전체 정확도와 동일하지 않다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_adc_resolution_accuracy",
+      "statement": "ADC 분해능은 구분 가능한 코드 간격 또는 비트 수와 관련되며 정확도는 실제 변환값이 참값에 가까운 정도와 관련된다. 높은 분해능이 높은 정확도를 보장하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_adc_aliasing_boundary",
+      "statement": "Sampling system에서는 Nyquist 조건과 anti-alias filtering이 필요하며 aliasing은 대역 밖 신호가 잘못된 저주파 성분으로 접혀 들어오는 오류로 단순 quantization noise와 구분한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_filter_noise_mitigation",
+      "statement": "Analog/digital filtering은 관심 대역 밖 noise를 줄일 수 있지만 cutoff와 order를 과도하게 제한하면 response delay, phase distortion 또는 유효 transient 손실이 생길 수 있어 signal bandwidth 기준으로 설계해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_filter_not_offset_fix",
+      "statement": "필터는 무작위 또는 대역 외 잡음을 줄일 수 있으나 일정 오프셋, 이득오차 및 결정론적 기준전압 오차를 자동으로 보정하지는 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_calibration_systematic",
+      "statement": "Calibration은 traceable reference와 비교하여 반복 가능한 offset/gain/scale error를 추정·보정하는 데 유효하지만 random noise, future drift와 aging을 영구 제거하는 수단은 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_calibration_interval",
+      "statement": "교정주기는 안정성 이력, 드리프트율, 요구 불확도, 환경, 사용 중요도 및 유지보수 비용을 고려하여 정하며 모든 전자기기에 동일한 주기를 적용하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_auto_zero_ratiometric",
+      "statement": "Auto-zero/chopper 증폭기는 특정 설계에서 offset과 offset drift를 낮출 수 있지만 chopping 주파수 성분의 switching artifact를 만들 수 있다. Ratiometric 측정은 센서 출력과 ADC 기준에 공통으로 작용하는 excitation/reference 변동을 적절한 비율 구조에서 상쇄할 수 있으나, Vsupply와 Vref가 다르면 별도 오차가 생길 수 있다. Differential amplifier의 matched resistor network는 저항비·온도추종을 통해 CMRR을 개선할 수 있다. 각 방법은 적용 회로와 신호 대역·오차항을 확인해 선택한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_layout_local_mitigation",
+      "statement": "PCB 수준의 noise mitigation은 회로 토폴로지에 맞는 부품 배치·return-current 경로 관리·저임피던스 전원/ground와 적절한 decoupling을 통해 coupling과 supply ripple을 줄이는 방식으로 설계한다. Analog/digital partition이나 ground split은 모든 보드에 일률 적용하지 않고 전류·신호경로·기기 권고를 확인한다. 고임피던스 입력은 누설이 유의한 조건에서 청결·절연과 적절한 guard 구조를 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_ground_emc_boundary",
+      "statement": "Facility/panel grounding topology, shield termination, ground-loop mechanism, cable coupling과 field EMC troubleshooting은 `instrumentation_power_grounding_shielding_ups_ground_loop_emc` Topic이 소유하며, 본 Topic은 PCB/local electronics 내부 error contributor와 local mitigation을 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_environment_qualification_boundary",
+      "statement": "Temperature·humidity·vibration·EMC qualification의 test setup, stress severity, monitoring과 qualification evidence는 `instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification` Topic이 소유하며, 본 Topic은 temperature/drift/aging 등이 전자오차를 만드는 mechanism을 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_hardware_lifecycle_boundary",
+      "statement": "Hardware architecture, component-selection governance, design verification, manufacturing과 production verification은 `control_hardware_lifecycle_panel_architecture_component_selection_production_verification` Topic이 소유하며, 본 Topic은 그 설계결정에 필요한 electronic error mechanism과 error budget을 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_sensor_specific_boundary",
+      "statement": "RTD, thermocouple, strain gauge/load cell, LVDT/RVDT, piezoelectric sensor 등 각 센서의 sensing principle과 sensor-specific compensation은 해당 센서 Topic이 소유하며, 본 Topic은 여러 센서 interface에 공통으로 나타나는 electronics error chain을 다룬다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_metrology_boundary",
+      "statement": "Accuracy, precision, repeatability, uncertainty와 calibration traceability의 일반 정의는 metrology/calibration Topic의 범위이고, 본 Topic은 그 결과에 기여하는 circuit-level offset/gain/noise/drift/tolerance/aging source를 구체적으로 분석한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_error_budget",
+      "statement": "오차 예산은 오프셋, 이득, 직선성, 허용오차, 온도 드리프트, 잡음, 기준원, ADC 및 전원 민감도 등의 기여항을 동일한 입력 환산 또는 출력 환산 기준으로 변환하여 전체 오차와 주요 원인을 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_rss_worstcase",
+      "statement": "서로 완전히 상관된 deterministic limit는 worst-case 합산이 보수적일 수 있고 독립적인 random contributor는 RSS와 같은 통계적 결합이 적절할 수 있으므로 오차의 상관성과 분포를 확인하지 않고 모든 항을 동일 방식으로 합산하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "VIM, ADC/샘플링, 부품 오차 및 잡음 이론의 정확한 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_diagnosis_chain",
+      "statement": "아날로그 계측에서 예상과 다른 오프셋 또는 잡음이 보이면 원인을 곧바로 특정 오차로 단정하지 않는다. DAQ 입력 단자의 실제 신호를 독립 계측기로 확인하고, 입력 설정·배선·센서·샘플링 조건 및 교정 상태를 점검해 신호원과 계측 경로의 문제를 단계적으로 분리한다. 구체적인 점검 항목과 허용 기준은 장치와 측정 조건에 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_mitigation_hierarchy",
+      "statement": "아날로그 측정 신호체인의 오차·잡음 대책은 확인된 기여항목과 회로 구조에 맞춰 선택한다. Calibration·compensation·signal processing은 일부 오차를 줄일 수 있지만 모든 오차를 제거하지는 않으며, 잔류 성분은 전체 성능·불확도 평가에 포함한다. 하나의 보편적인 대책 순서를 가정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/electronics_error_noise_drift_tolerance_aging_power_mitigation/fact_anchor.json",
+      "blob": "b18741e0384278f5118c5ee9c536dc4be092e552",
+      "anchor_id": "eem_residual_verification",
+      "statement": "측정시스템을 특성화하거나 요구사항 적합성을 확인할 때에는 표준값과 지시값을 비교하고, 적용되는 영향량·운전조건과 분해능·반복성을 함께 고려해야 한다. 보정·개선 후 잔류 성능의 검증 범위와 측정불확도 기록 방식은 시스템의 용도와 적용 기준에 맞춰 정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–616,1020,1259–1265, §34.8.5",
+      "scope": "측정 오차, 잡음, 차동 입력, 교정 및 진단 관련 일부 근거; 회로별 전체 기여항 및 조건 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "blob": "2d14e25e41cf58389f0b8b961579f04ad51bc684",
+      "anchor_id": "design_basis_purpose",
+      "statement": "설계기준(Design Basis)은 공정·운전조건, 성능목표, 환경·안전조건, 인터페이스 및 설계 가정을 일관된 설계 입력으로 정리하여 이후 사양, 도면 및 검증의 기준선을 제공한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,153–154,297",
+      "scope": "안전 요구사항과 설계 입력 일부; 일반 계장 프로젝트 적용 조건 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "blob": "2d14e25e41cf58389f0b8b961579f04ad51bc684",
+      "anchor_id": "governing_requirements_register",
+      "statement": "계측제어 설계에서는 적용 법규와 규제요건, 계약조건, 발주자·EPC 기준, 국제·산업표준 및 프로젝트 규격을 식별하여 적용 요구사항 목록 또는 동등한 관리목록에 기록한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,153–154,297",
+      "scope": "안전 요구사항과 설계 입력 일부; 일반 계장 프로젝트 적용 조건 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "blob": "2d14e25e41cf58389f0b8b961579f04ad51bc684",
+      "anchor_id": "code_standard_spec_distinction",
+      "statement": "Code, Standard, Specification은 동일한 문서가 아니다. Code는 채택 주체에 따라 강제성이 생길 수 있고, Standard는 공통 기술기준을 제공하며, Specification은 특정 프로젝트·기기·서비스에 요구되는 검증 가능한 조건을 구체화한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "규범 문서 정의·판본·충돌 우선순위 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "blob": "2d14e25e41cf58389f0b8b961579f04ad51bc684",
+      "anchor_id": "applicability_edition_jurisdiction",
+      "statement": "표준의 적용 여부와 판본은 관할 법규, 계약, 발주처 기준, 프로젝트 기준일 및 적용범위에 따라 확정한다. 최신판이 항상 소급 적용되는 것은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "규범 문서 정의·판본·충돌 우선순위 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "blob": "2d14e25e41cf58389f0b8b961579f04ad51bc684",
+      "anchor_id": "hierarchy_precedence_conflict",
+      "statement": "법규, 표준 및 사양 사이에 충돌이 발생할 수 있으므로 프로젝트의 문서 우선순위와 충돌 해결 절차를 명시한다. 최신 문서나 가장 엄격해 보이는 문서를 임의로 우선하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "규범 문서 정의·판본·충돌 우선순위 전용 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "blob": "2d14e25e41cf58389f0b8b961579f04ad51bc684",
+      "anchor_id": "process_design_conditions",
+      "statement": "설계기준은 정상·최소·최대·기동·정지·비정상 운전 등 주요 공정조건과 압력, 온도, 유량 및 조성 범위를 정의하고 계기 측정범위, 재질, 연결부 및 보호요건 선정의 입력으로 사용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,153–154,297",
+      "scope": "안전 요구사항과 설계 입력 일부; 일반 계장 프로젝트 적용 조건 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "blob": "2d14e25e41cf58389f0b8b961579f04ad51bc684",
+      "anchor_id": "measurement_performance_requirements",
+      "statement": "측정시스템 요구사항은 정확도뿐 아니라 측정범위, 턴다운비, 응답시간, 반복성, 안정성, 진단, 교정·시험 가능성 및 필요한 전체 루프 성능을 용도에 맞게 정의한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,153–154,297",
+      "scope": "안전 요구사항과 설계 입력 일부; 일반 계장 프로젝트 적용 조건 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_system_design_basis_codes_standards_specification_deviation_management/fact_anchor.json",
+      "blob": "2d14e25e41cf58389f0b8b961579f04ad51bc684",
+      "anchor_id": "environment_hazardous_safety_requirements",
+      "statement": "설계기준에는 주위온도, 습도, 진동, 부식, 침수·분진, 전자기환경과 위험장소·기능안전 등 적용 가능한 환경·안전 제약을 별도 입력으로 포함한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook pp.59–60,153–154,297",
+      "scope": "안전 요구사항과 설계 입력 일부; 일반 계장 프로젝트 적용 조건 전체 미확인.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Grouped conservative first-pass; design basis first eight only; dedicated electronics and production standards not reopened."
+}

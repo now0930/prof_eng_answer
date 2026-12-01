@@ -1,0 +1,23 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "humidity_measurement_capacitive_resistive_dew_point_selection_compensation",
+  "rows": [
+    {
+      "fact_id": "some_resistive_humidity_sensors_require_ac_excitation",
+      "topic_id": "humidity_measurement_capacitive_resistive_dew_point_selection_compensation",
+      "anchor_id": "resistive_sensor_ac_measurement",
+      "current_statement": "저항식 습도센서의 여자 방식은 소자 사양에 따른다. HDK는 HIS-08V를 포함한 HIS-08 계열의 저항식 소자에 교류 구동을 지정하고 직류 인가를 제한한다. 구동 파형, 주파수 및 판독회로는 해당 제품 지침을 확인한다.",
+      "restored_statement": "저항식 습도 센서의 여자 방식은 소자 사양에 따른다. HDK는 HIS-08V가 포함된 HIS-08 계열 저항식 소자에 AC 구동을 지정하고 DC 인가를 제한한다. 구동 파형·주파수와 판독 회로는 해당 제품 지침을 확인한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.anchors[11].statement",
+    "$.anchors[11].accepted_explanations[0]",
+    "$.anchors[11].claim",
+    "$.anchors[11].description"
+  ],
+  "score_effect": "none"
+}

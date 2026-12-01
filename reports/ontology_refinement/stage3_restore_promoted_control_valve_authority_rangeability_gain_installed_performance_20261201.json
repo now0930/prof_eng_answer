@@ -1,0 +1,67 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "closed_seat_leakage_is_distinct_from_minimum_controllable_flow",
+      "topic_id": "control_valve_authority_rangeability_gain_installed_performance",
+      "anchor_id": "seat_leakage_not_minimum_control_flow",
+      "statement_sha256": "206e9686ff901ddb7542d9f7f0dfe891bd8e32a0b551a307150fb4af51b630a5",
+      "topic_source_sha256": "6da3d6c66e4881b967fecd9a0828ce3d0bdf524460714a6b68e8c07f82a0d957",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "FISHER_SEAT_LEAKAGE_AND_RANGEABILITY_DEFINITIONS",
+        "FISHER_RANGEABILITY_CONVENTIONAL_DEFINITION"
+      ],
+      "changed_statement": "시트 누설량이 작거나 0에 가깝더라도 최소 제어 가능 유량이 0이 되는 것은 아니다. 밸브의 차단 성능과 조절 성능은 구분한다.",
+      "restored_statement": "Seat leakage가 작거나 0에 가깝더라도 최소 제어 가능 유량이 0이 되는 것은 아니며 차단 성능과 조절 성능을 구분한다."
+    },
+    {
+      "fact_id": "minimum_controllable_flow_is_distinct_from_seat_leakage_and_contextual",
+      "topic_id": "control_valve_authority_rangeability_gain_installed_performance",
+      "anchor_id": "minimum_controllable_flow_limits",
+      "statement_sha256": "372481b804b7f38be884de1a83a3fa635e1b82ea9dc0c3753d632d5fc87c688b",
+      "topic_source_sha256": "6da3d6c66e4881b967fecd9a0828ce3d0bdf524460714a6b68e8c07f82a0d957",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "EMERSON_FISHER_MINIMUM_CONTROLLABLE_FLOW_RANGEABILITY",
+        "SIEMENS_HYDRONIC_MINIMUM_CONTROLLABLE_LOAD"
+      ],
+      "changed_statement": "최소 제어 가능 유량은 시트 누설, 트림 형상, 레이놀즈수 영향, 구동기·밸브의 분해능, 불감대, 스틱션 및 측정잡음의 영향을 받는다.",
+      "restored_statement": "최소 제어 가능 유량은 seat leakage, trim 형상, Reynolds effect, actuator·valve resolution, deadband, stiction와 measurement noise의 영향을 받는다."
+    },
+    {
+      "fact_id": "rangeability_is_not_a_travel_ratio",
+      "topic_id": "control_valve_authority_rangeability_gain_installed_performance",
+      "anchor_id": "rangeability_not_travel_ratio",
+      "statement_sha256": "c0fb2b8936e94a73019a657a392808c53ced6700e569bdb40b23c84c3e16f5a2",
+      "topic_source_sha256": "6da3d6c66e4881b967fecd9a0828ce3d0bdf524460714a6b68e8c07f82a0d957",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "EMERSON-CONTROL-VALVE-HANDBOOK-RANGEABILITY"
+      ],
+      "changed_statement": "레인지어빌리티는 최대 개도와 최소 개도의 단순 비가 아니다.",
+      "restored_statement": "Rangeability는 최대 travel과 최소 travel의 단순 비가 아니다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[25]",
+    "$.llm_profile.truth_schema[24]",
+    "$.llm_profile.truth_schema[20]",
+    "$.anchors[25].statement",
+    "$.anchors[25].claim",
+    "$.core_facts[25]",
+    "$.anchors[24].statement",
+    "$.anchors[24].claim",
+    "$.core_facts[24]",
+    "$.anchors[20].statement",
+    "$.anchors[20].claim",
+    "$.core_facts[20]"
+  ]
+}

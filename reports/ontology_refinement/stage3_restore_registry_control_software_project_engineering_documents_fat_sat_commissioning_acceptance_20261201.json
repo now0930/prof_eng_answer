@@ -1,0 +1,52 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+  "rows": [
+    {
+      "fact_id": "fat_checks_approved_automation_baseline_at_supplier_site",
+      "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+      "anchor_id": "sw10_fat",
+      "current_statement": "공장인수시험(FAT)은 공급자 또는 통제된 시험환경에서 승인된 하드웨어·소프트웨어 구성 및 문서 기준선을 대상으로 기능, 시퀀스, HMI, 경보·인터록, 통신 및 복구를 검증한다.",
+      "restored_statement": "FAT는 공급자 또는 통제된 시험환경에서 승인된 하드웨어·소프트웨어 구성과 문서 baseline을 대상으로 기능, 시퀀스, HMI, Alarm·Interlock, 통신과 복구를 검증한다."
+    },
+    {
+      "fact_id": "fat_does_not_prove_actual_site_installation_and_process_load",
+      "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+      "anchor_id": "sw10_fat_limit",
+      "current_statement": "FAT에서는 시뮬레이션과 I/O 모사를 활용할 수 있으나 실제 현장 배선, 설치환경, 공정 부하 및 최종 인터페이스까지 완전히 입증할 수는 없다.",
+      "restored_statement": "FAT는 Simulation과 I/O 모사를 활용할 수 있으나 실제 현장 배선, 설치환경, 공정 부하와 최종 인터페이스를 완전히 증명하지 못한다."
+    },
+    {
+      "fact_id": "sat_checks_installed_site_interfaces_and_conditions",
+      "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+      "anchor_id": "sw10_sat",
+      "current_statement": "현장인수시험(SAT)은 설치 후 실제 배선, 전원, 네트워크, 설비 인터페이스 및 설치조건에서 기능, 통신, 경보·인터록 및 운전 연계를 확인한다.",
+      "restored_statement": "SAT는 현장 설치 후 실제 배선·전원·네트워크·설비 인터페이스와 설치조건에서 기능, 통신, Alarm·Interlock과 운전 연계를 확인한다."
+    },
+    {
+      "fact_id": "iec62382_loop_check_scope_and_boundaries",
+      "topic_id": "control_software_project_engineering_documents_fat_sat_commissioning_acceptance",
+      "anchor_id": "sw10_loop_test",
+      "current_statement": "루프시험은 해당 루프의 현장 입력·출력 종단, 배선, I/O, 스케일링, 제어기 및 HMI 사이의 신호 방향, 범위 및 동작을 확인한다. 폐루프 제어에서는 센서부터 제어기와 최종제어요소까지, 정보·감시 루프에서는 해당 입력 종단까지 확인한다.",
+      "restored_statement": "Loop test는 해당 Loop의 현장 입력 또는 출력 종단에서 배선·I/O·스케일링·제어기·HMI까지 신호의 방향, 범위와 동작을 종단 간 확인한다. 폐루프 제어 Loop는 센서부터 제어기와 최종요소까지 확인하며, 최종요소가 없는 정보·감시 Loop는 해당 입력 종단까지 확인한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[21].correct_rule",
+    "$.llm_profile.truth_schema[22].correct_rule",
+    "$.llm_profile.truth_schema[23].correct_rule",
+    "$.llm_profile.truth_schema[25].correct_rule",
+    "$.anchors[21].statement",
+    "$.core_facts[21]",
+    "$.anchors[22].statement",
+    "$.core_facts[22]",
+    "$.anchors[23].statement",
+    "$.core_facts[23]",
+    "$.anchors[25].statement",
+    "$.core_facts[25]"
+  ],
+  "score_effect": "none"
+}

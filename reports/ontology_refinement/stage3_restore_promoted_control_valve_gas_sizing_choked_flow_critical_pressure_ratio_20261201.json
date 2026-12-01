@@ -1,0 +1,51 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "gas_choking_limits_flow_increase_from_further_downstream_reduction",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "choked_flow_physical_meaning",
+      "statement_sha256": "a5a522ff306dd7c0563b91666642594797680494f7245771e1ac88a4d0e9f612",
+      "topic_source_sha256": "8d888b1901fc0ca0357e91ae475afecb1777d6420ee9189e33e74f882538a2e2",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "EMERSON_CONTROL_VALVE_HANDBOOK_TRADITIONAL_SIZING_METHOD"
+      ],
+      "changed_statement": "초크 유동은 밸브 내부 제한부에서 압축성 유동의 한계에 도달하여 하류압력 감소에 대한 질량유량의 감도가 크게 감소한 상태이다.",
+      "restored_statement": "Choked flow는 valve 내부 제한부에서 compressible-flow limit에 도달하여 downstream pressure 감소에 대한 mass-flow 민감도가 크게 줄어든 상태이다."
+    },
+    {
+      "fact_id": "gas_sizing_xt_is_product_and_travel_specific",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "xT_valve_style_trim_travel_dependency",
+      "statement_sha256": "2715276f21ecf7479df38a08421bc961365496a5c2277d2f69c2e78f825e9f18",
+      "topic_source_sha256": "8d888b1901fc0ca0357e91ae475afecb1777d6420ee9189e33e74f882538a2e2",
+      "source_review": "reports/fact_anchor_independent_review_control_valve_39_20261101.md",
+      "source_authorities": [
+        "FISHER_CATALOG12_XT_BY_VALVE_CONFIGURATION_AND_TRAVEL",
+        "FISHER_CATALOG12_COMPRESSIBLE_XT_ITERATION"
+      ],
+      "changed_statement": "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "restored_statement": "xT는 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[21]",
+    "$.llm_profile.truth_schema[11]",
+    "$.anchors[21].statement",
+    "$.anchors[21].accepted_explanations[0]",
+    "$.anchors[21].claim",
+    "$.core_facts[21]",
+    "$.anchors[11].statement",
+    "$.anchors[11].accepted_explanations[0]",
+    "$.anchors[11].claim",
+    "$.core_facts[11]"
+  ]
+}

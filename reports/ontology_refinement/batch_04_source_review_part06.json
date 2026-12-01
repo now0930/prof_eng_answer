@@ -1,0 +1,962 @@
+{
+  "batch": 4,
+  "segment": 6,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 94,
+  "source": [
+    "Kuphaldt Lessons In Industrial Instrumentation v2.32",
+    "Smith and Simpson The Safety Critical Systems Handbook 2016"
+  ],
+  "counts": {
+    "PARTIALLY_SUPPORTED": 50,
+    "SUPPORTED_WITH_SCOPE": 5,
+    "UNVERIFIED": 25,
+    "INTERNAL_POLICY": 14
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_scope_chain",
+      "statement": "계장 신호의 전자기 간섭을 진단할 때는 간섭원, 결합경로, 영향을 받는 신호·기기를 구분하고 실제 배선 및 측정을 통해 가능한 원인을 좁힌다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_pe_signal_reference_boundary",
+      "statement": "보호접지(PE)는 감전 방지 및 고장전류 경로를 위한 접지이고 신호접지는 계측 기준전위를 위한 접지이다. 잡음 저감을 이유로 보호접지를 임의 해제하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_bonding_impedance_frequency",
+      "statement": "EMC용 등전위 본딩망은 구성요소 사이의 고주파 공통모드 귀로 임피던스를 낮추는 데 쓰일 수 있다. 고주파 본딩에서는 접속의 길이·형상·접촉면적과 인덕턴스가 중요하며, 구체적 배치와 치수는 설비·주파수·보호요건에 맞춰 설계한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_single_multi_point_conditional",
+      "statement": "단일점 접지와 다중점 접지는 주파수, 시스템 규모, 공통모드 전류 및 구조에 따라 선정하며 한 방식이 모든 계장시스템에서 우월하지는 않다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_ground_loop_mechanism",
+      "statement": "Ground loop는 둘 이상의 도전성 귀로가 형성되고 지점 간 전위차가 존재할 때 순환전류가 흘러 신호 기준전위를 교란하는 현상으로 해석한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.613–614,622",
+      "scope": "접지루프 및 배선 분리 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_ground_loop_safe_mitigation",
+      "statement": "접지루프 대책은 불필요한 신호 귀로를 줄이고 절연, 차동입력 및 적절한 차폐 종단을 적용하되 보호접지를 제거하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_common_differential_mode",
+      "statement": "계장 잡음은 차동모드와 공통모드 성분을 구분하며 차동입력의 공통모드 제거비(CMRR), 절연, 필터 및 본딩의 효과는 결합 모드에 따라 달라진다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_shield_not_pe",
+      "statement": "계장 신호 cable shield와 drain wire는 전자기 결합을 줄이기 위한 경로이므로 기본적으로 보호접지 도체나 정상 부하전류의 귀로로 취급하지 않는다. 다만 특정 power cable의 shield/armor를 PE로 쓰려면 해당 케이블 구조와 도전율이 적용 안전기준의 고장전류·자동 차단 조건을 충족해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_shield_termination_frequency",
+      "statement": "저주파 아날로그 회로의 루프전류 억제와 고주파 EMC의 저임피던스 종단 요구를 구분한다. 차폐의 한쪽 또는 양쪽·360도 종단은 주파수와 본딩 조건에 따라 정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_cable_separation_coupling",
+      "statement": "전력·VFD·모터 케이블과 저레벨 계장 케이블을 분리하고 평행 구간을 줄이며 교차 시 적절히 배치하여 용량성·유도성 결합을 줄인다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.613–614,622",
+      "scope": "접지루프 및 배선 분리 원리 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_emi_coupling_paths",
+      "statement": "계장 신호의 대표적인 EMI 결합경로에는 공통 임피던스를 통한 전도성 결합, 전계에 의한 용량성 결합, 자계에 의한 유도성 결합, 전자기 방사에 의한 결합이 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_source_path_victim_mitigation",
+      "statement": "EMC 대책은 간섭원 저감, 결합경로의 차단·감쇠 및 피해 기기의 내성 향상을 조합하여 적용하며 단일 필터나 접지 변경으로 모든 문제가 해결된다고 가정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_filter_entry_bonding",
+      "statement": "전원선 EMI 필터는 외함 전원 인입부 가까이에 배치하고 필터 전후 배선을 분리하며 짧고 낮은 임피던스의 섀시 본딩을 확보하여 고주파 우회결합을 줄인다. 구체적 배치는 제품 지침과 설치구조에 따른다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "EMI 필터 배치, SPD, 전원품질, UPS 및 전원 분배 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_spd_coordination",
+      "statement": "Surge protection은 전원·신호 경로의 SPD를 설비의 접지·본딩 체계와 함께 조정하고 접속 리드의 임피던스를 줄여 잔류 과전압과 우회경로를 관리한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "EMI 필터 배치, SPD, 전원품질, UPS 및 전원 분배 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_power_quality_scope",
+      "statement": "계장 전원 이상을 분석할 때는 정격전압뿐 아니라 전압 강하·상승, 순간정전, 주파수 및 고조파 등 해당 설비에 관련된 전원품질 항목을 측정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "EMI 필터 배치, SPD, 전원품질, UPS 및 전원 분배 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_dc_supply_distribution",
+      "statement": "DC 계장 전원은 전원장치 용량, 분배 전압강하, 퓨즈·분기 선택협조, 공통 귀로 임피던스 및 부하 과도변화를 함께 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "EMI 필터 배치, SPD, 전원품질, UPS 및 전원 분배 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_redundant_supply_boundary",
+      "statement": "Redundant power supply는 단일 전원장치 고장에 대한 가용성을 높일 수 있지만 공통 입력전원, 공통 배선, ORing/diode module, 배터리와 분배반이 공통고장점이면 완전한 이중화가 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "EMI 필터 배치, SPD, 전원품질, UPS 및 전원 분배 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_ups_function_boundary",
+      "statement": "UPS는 정전 또는 전압 이상 시 요구 시간 동안 중요 계장 부하에 전원을 공급하는 장치이며 모든 EMC, 서지 및 갈바닉 절연 문제를 자동으로 해결하지는 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "EMI 필터 배치, SPD, 전원품질, UPS 및 전원 분배 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_ups_sizing_factors",
+      "statement": "UPS 선정에는 유효전력(W), 피상전력(VA), 역률, 효율, 돌입전류·파고 특성, 백업시간, 이중화, 배터리 노화 및 환경에 따른 디레이팅을 고려한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "EMI 필터 배치, SPD, 전원품질, UPS 및 전원 분배 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_ups_bypass_grounding",
+      "statement": "UPS의 정상·배터리·바이패스 운전 및 전환 시 중성선과 접지 기준이 설비의 접지 체계와 일치하는지 확인한다. 회로구조를 확인하지 않고 중성선을 임의 결선하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "EMI 필터 배치, SPD, 전원품질, UPS 및 전원 분배 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_symptom_frequency_correlation",
+      "statement": "50/60 Hz 성분은 전원선·ground-loop coupling의 후보 evidence가 될 수 있고, SMPS/VFD switching은 더 높은 주파수 성분이나 fast-edge transient를 만들 수 있으며, relay·contactor coil 개폐는 coil surge를 일으킬 수 있다. 주파수 스펙트럼과 설비 동작/증상 시각을 비교해 원인 후보를 좁히되 상관을 인과 증명으로 취급하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_measurement_reference_safety",
+      "statement": "접지·공통모드 측정 전에는 신호원과 계측기의 기준점, 입력 공통모드 범위 및 해당 전기 환경에 필요한 계측기·프로브 정격을 확인한다. 접지형 계측기의 연결이 추가 귀로를 만들 수 있으므로, 차동·절연 등 측정 방식은 신호 접지 구성과 계측기 사양에 맞게 선택한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_diagnostic_workflow",
+      "statement": "계장 신호 잡음의 원인을 찾을 때 FFT 등으로 주파수 특징을 살피고, 실제 배선·신호원·주변 설비를 조사한다. DAQ 단독 기준측정과 구성요소를 한 번에 하나씩 분리·비교하면 계측기·배선·신호원 후보를 구분하는 데 도움이 되며, 조치 후에는 원래 신호의 측정 조건과 성능을 다시 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_evidence_before_rewire",
+      "statement": "잡음 대책을 적용하기 전에는 원시 파형·주파수 spectrum과 관련 운전상태를 기록하고, 접지 기준 차이가 의심되면 해당 계측기의 정격 안에서 전위차와 사건 시각도 확인한다. 변경 후에는 가능한 한 같은 측정 구성·운전상태에서 비교해 대책 효과를 판단하며, 잡음 저감을 위해 보호접지를 임의 해제하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_topic2_boundary",
+      "statement": "Cable tray 시공, gland, terminal, impulse tubing, 설치 검사와 법규·기술기준의 상세 적용은 `instrumentation_installation_wiring_impulse_tubing_inspection_codes` Topic이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_topic3_boundary",
+      "statement": "EMC emission/immunity qualification 시험의 test method·severity와 temperature, humidity, vibration qualification은 `instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification` Topic이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_topic4_boundary",
+      "statement": "Panel architecture, component selection, hardware lifecycle, prototype·production verification의 전체 개발 절차는 `control_hardware_lifecycle_panel_architecture_component_selection_production_verification` Topic이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_topic5_boundary",
+      "statement": "전자회로 내부의 noise, drift, tolerance, aging과 power variation이 측정 오차로 전파되는 component-level error chain은 `electronics_error_noise_drift_tolerance_aging_power_mitigation` Topic이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_power_grounding_shielding_ups_ground_loop_emc/fact_anchor.json",
+      "blob": "8bd8023435857838105356659d642ab6f5fa4497",
+      "anchor_id": "ipgse_final_verification",
+      "statement": "간섭 대책 후에는 안전하고 비교 가능한 측정조건에서 신호 품질과 계측기 정확도·해상도 사양을 확인하고, 조치 전의 측정 기록과 비교하여 개선 여부를 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.613–625,1057,1203,1685",
+      "scope": "용량성·유도성 결합, 차동신호, 접지루프 및 차폐 사례 일부 확인; 보호접지 규정, 고주파 본딩, FFT 및 측정 안전 세부 미확인. 교재의 단일점 차폐 설명을 보편화하지 않음.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_scope_chain",
+      "statement": "계측기 환경 적격성 평가(qualification)는 사용환경과 요구사항을 정의하고 시험항목, 조건, 시험대상(DUT) 상태, 감시항목 및 합격기준을 정하는 데서 시작한다. 시험 전 기준선, 환경 스트레스 노출, 기능감시, 시험 후 검사, 고장분석·시정조치 및 재시험 증적으로 적합성을 입증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_requirement_traceability",
+      "statement": "환경 적격성 시험조건은 적용 제품규격, 프로젝트 사양, 설치환경 및 장비의 의도된 사용목적에 추적되어야 한다. 근거 없이 시험 강도나 지속시간을 정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_emc_emi_distinction",
+      "statement": "EMC는 장비가 허용 가능한 전자기 환경에서 과도한 방해를 발생시키지 않으면서 요구 기능을 수행하는 적합성 개념이고, EMI는 기능에 영향을 주는 전자기 간섭 현상을 의미하므로 두 용어를 동일 개념으로 취급하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_emission_immunity_distinction",
+      "statement": "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_emc_test_categories",
+      "statement": "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_test_setup_representative",
+      "statement": "EMC 시험구성은 적용 시험방법과 제품 요구에 따라 EUT 운전상태와 케이블 배치 등을 정한다. 전원·I/O·종단·접지·보조장비 등은 해당 방법과 설치 조건에서 관련된 항목만 기록하며, 모든 항목을 모든 시험의 보편 필수조건으로 보지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_operating_mode_worst_case",
+      "statement": "시험 중 DUT 운전모드는 실제 기능을 대표하고 방해 발생 또는 방해에 대한 취약성이 큰 상태를 포함하도록 선정한다. 유휴상태의 통과만으로 모든 운전모드를 대표하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_pretest_baseline",
+      "statement": "스트레스 노출 전에는 기능, 출력 정확도, 통신, 알람·상태, 절연 및 외관 등 필요한 기준선 정보를 기록하여 시험 중·후 변화와 비교한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_in_test_monitoring",
+      "statement": "Immunity·온도·습도·진동 시험에서는 단순히 시험 종료 후 전원이 켜지는지만 확인하지 말고 시험 중 요구기능, output deviation, reset, communication loss, alarm과 recovery behavior를 감시한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_acceptance_criteria_predefined",
+      "statement": "시험 전 합격기준에는 허용 기능저하, 자동복구 여부, 수동개입 허용 여부 및 시험 후 잔류 성능저하를 정의한다. 결과를 확인한 뒤 기준을 변경하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_temperature_operating_storage",
+      "statement": "온도 적격성 시험은 사용(비포장)과 운송·보관(포장) 조건, 통전 여부 및 발열 시편 여부를 구분해 냉·건열 시험을 선정한다. 온도 변화 자체의 영향은 IEC 60068-2-1/-2의 안정상태 시험과 별도 방법으로 평가한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_temperature_transition_boundary",
+      "statement": "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_humidity_failure_mechanisms",
+      "statement": "Humidity stress는 insulation resistance 저하, leakage, corrosion, condensation에 따른 short/creepage risk와 sensor/electronics drift 같은 failure mechanism을 유발할 수 있으므로 기능과 외관을 함께 평가한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_condensation_condition",
+      "statement": "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_humidity_recovery_check",
+      "statement": "습도 노출 후에는 요구된 회복시간과 표면상태를 고려하여 기능, 절연 및 부식 증거를 확인한다. 건조 후 정상복귀만으로 시험 중 일시적 고장을 무시하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_vibration_sine_random",
+      "statement": "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_vibration_mounting",
+      "statement": "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_vibration_functional_monitor",
+      "statement": "Vibration 중에는 intermittent contact, connector/terminal looseness, output noise, relay chatter, communication dropout과 structural resonance 징후를 기능감시 대상으로 포함한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_post_vibration_inspection",
+      "statement": "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_combined_environment_interaction",
+      "statement": "온도, 습도, 진동 및 EMC 스트레스는 현장에서 상호 영향을 줄 수 있다. 시험순서, 사전처리 및 이전 스트레스의 누적 영향을 기록하고 필요한 경우 요구사항에 따른 복합·순차 검증을 고려한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "IEC 60068 및 EMC 제품군 표준, 환경 스트레스 시험 상세 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_measurement_instrument_control",
+      "statement": "챔버, 전자기장 프로브, 가속도계, 전력분석기 및 기능 측정기기의 교정·검증 상태와 측정범위를 확인하여 시험 증적의 신뢰성을 확보한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_uncertainty_margin",
+      "statement": "Pass/fail 경계에 가까운 결과는 test equipment tolerance, setup repeatability와 measurement uncertainty를 고려하여 근거를 남기며 nominal reading 하나만으로 margin을 과대평가하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_failure_evidence_capture",
+      "statement": "적격성 시험 실패 시 스트레스 수준·시간, DUT 운전모드, 파형·로그, 오류코드, 리셋·복구 상태 및 재현조건을 보존하여 근본원인 분석에 활용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_failure_root_cause",
+      "statement": "고장분석은 스트레스 발생원, 결합경로 또는 물리적 메커니즘, 영향받은 회로·기능 및 관측 증상을 인과관계로 연결한다. 증상만으로 필터, 차폐 또는 감쇠재를 임의 추가하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_corrective_action_retest",
+      "statement": "시정조치 후 변경 영향범위를 평가하고 실패 시험뿐 아니라 변경의 영향을 받을 수 있는 관련 적격성 시험을 위험도에 따라 재검증하여 종결 증적을 남긴다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_qualification_vs_field_troubleshooting",
+      "statement": "Qualification은 정의된 laboratory/test 조건에서 적합성을 입증하는 활동이고, 실제 plant의 EMI noise·ground loop 진단은 `instrumentation_power_grounding_shielding_ups_ground_loop_emc` Topic이 소유하므로 두 활동을 동일 절차로 취급하지 않는다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권; 포함 기술적 설명 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_topic2_boundary",
+      "statement": "Cable tray, gland, physical wiring, tubing과 field installation inspection은 `instrumentation_installation_wiring_impulse_tubing_inspection_codes` Topic이 소유하며, 본 Topic은 qualification setup이 승인된 representative installation condition을 재현하는지를 평가한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권; 포함 기술적 설명 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_topic4_boundary",
+      "statement": "Hardware architecture, component selection, prototype·production verification의 전체 lifecycle은 `control_hardware_lifecycle_panel_architecture_component_selection_production_verification` Topic이 소유하며, 본 Topic은 그중 환경·EMC qualification evidence를 독립 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권; 포함 기술적 설명 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_topic5_boundary",
+      "statement": "부품 tolerance, drift, aging, internal noise와 power variation의 component-level error chain은 `electronics_error_noise_drift_tolerance_aging_power_mitigation` Topic이 소유하며, 본 Topic은 환경 stress가 장비 기능에 미치는 qualification 결과를 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 소유권; 포함 기술적 설명 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_standard_edition_policy",
+      "statement": "EMC·환경시험의 표준 판본, 시험수준, 강도, 유지시간, 스윕 범위 및 합격등급은 적용 규정, 제품군 및 프로젝트 사양에 따라 결정한다. 근거 없이 특정값을 고정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_traceable_report",
+      "statement": "적격성 시험보고서에는 요구사항 ID, DUT 구성과 일련번호 또는 개정번호, 소프트웨어·펌웨어 버전, 시험구성, 장비, 조건, 편차, 원시·요약 결과, 고장·시정조치 및 최종 판정을 추적 가능하게 기록한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "blob": "c2b523df4f088fdb22766d0cefc2341131d30d5c",
+      "anchor_id": "ieeq_change_control_requalification",
+      "statement": "Hardware, PCB, enclosure, cable/connector, firmware 또는 filter/bonding 변경이 qualification 결과에 영향을 줄 수 있으면 변경 영향평가를 통해 requalification 범위를 결정하고 이전 pass를 자동 승계하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Handbook Ch.4 integration and test; pp.153–154,297",
+      "scope": "안전 프로젝트 시험계획, 기록, 환경시험 및 변경 후 재시험 원리 일부 확인; 환경 적격성의 구체 시험방법 및 기준 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_scope_chain",
+      "statement": "계측설비의 설치 품질은 설계도서와 기기 요구사항을 현장 배치, 배선, 케이블 인입·단말처리, 도압관, 식별·접근성, 검사기록 및 준공 상태로 구현하고 검증하는 전체 설치 과정으로 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_document_hierarchy",
+      "statement": "설치 작업은 적용 법규와 인허가 요구, 프로젝트 설계기준과 사양, 승인도면, 공급업체 지침 및 표준의 관계를 확인하고 충돌 시 승인된 예외 또는 질의 절차로 해결한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_install_per_approved_drawings",
+      "statement": "기기 위치, elevation, orientation, tapping point, cable route와 tubing route는 승인도면 및 현장 간섭조건을 기준으로 시공하고 변경사항은 red-line과 as-built에 반영한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_accessibility_maintainability",
+      "statement": "계기는 운전, 교정, 분리, 배수, 배기 및 점검이 가능한 접근성을 확보하고 주변 구조물, 배관, 열원, 진동원과의 간섭 및 정비공간을 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_environment_installation_protection",
+      "statement": "외함, 케이블 글랜드, 전선관·튜빙 인입부 및 밀봉은 물, 먼지, 부식, 온도, 진동 등 현장조건에 적합하게 설치하고 승인된 보호등급과 인증조건을 유지한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "외함 인증, 글랜드, 예비 심선 및 IS 설치규정 상세 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_cable_route_mechanical_protection",
+      "statement": "계장 cable은 tray·conduit·support의 허용경로를 따르고 날카로운 모서리, 과도한 인장, 압착, 열원, 침수 가능부와 기계적 손상을 피하도록 배치한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_cable_separation_execution",
+      "statement": "전력·전동기·VFD 회로와 저레벨 계장·통신 회로의 분리거리와 교차방식은 승인된 배선·EMC 설계 및 프로젝트 기준에 따라 유지한다. 임의로 동일 트레이에 혼재시키지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_bend_radius_tension",
+      "statement": "Cable의 최소 bend radius와 허용 pulling tension은 cable 제작사와 프로젝트 기준을 따르며 과도한 굽힘·인장으로 conductor, insulation, shield 또는 optical element를 손상시키지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_gland_entry_integrity",
+      "statement": "Cable gland와 entry fitting은 cable 외경·armour/shield 구조·enclosure entry에 적합한 형식을 사용하고, 사용하지 않는 entry는 승인된 blanking/sealing 방식으로 닫아 enclosure integrity를 유지한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "외함 인증, 글랜드, 예비 심선 및 IS 설치규정 상세 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_terminal_quality",
+      "statement": "Terminal 작업은 승인된 stripping 길이, ferrule/lug와 체결방법을 적용하여 conductor 손상, loose strand, 과도한 노출, 접촉불량과 단락 가능성을 방지한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_wire_identification",
+      "statement": "케이블, 심선, 단자, 접속함 및 계기 태그는 도면과 일치하도록 식별하며 양단 식별과 변경이력을 유지하여 루프 추적 및 유지보수가 가능하도록 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_spare_core_treatment",
+      "statement": "예비 심선과 미사용 도체는 프로젝트 배선 원칙에 따라 식별·절연·정리하여 다른 단자 또는 외함에 우발적으로 접촉하지 않도록 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "외함 인증, 글랜드, 예비 심선 및 IS 설치규정 상세 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_shield_execution_boundary",
+      "statement": "Shield의 one-end/both-end/360-degree termination 방식 자체는 전원·접지·EMC 설계 Topic의 결정사항이며, 설치 Topic은 승인된 shield termination drawing을 올바른 위치·방법으로 구현하고 continuity/분리 상태를 검사한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계; 포함된 기술적 주장 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_intrinsic_safety_segregation_execution",
+      "statement": "본질안전 등 특별한 분리·식별이 필요한 회로는 승인된 위험장소·본질안전 설계와 적용 규정에 따라 케이블 경로, 단자, 글랜드 및 분리조건을 구현한다. 설치자가 회로 분류를 임의 변경하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "외함 인증, 글랜드, 예비 심선 및 IS 설치규정 상세 직접 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_impulse_line_general",
+      "statement": "도압관은 압력전달 지연, 오차 및 누설을 줄이도록 가능한 한 짧고 단순하게 배치하고 충분히 지지한다. 포켓, 고점·저점, 열영향, 진동 및 기계적 손상을 공정 유체 조건에 맞게 관리한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_impulse_slope_service_specific",
+      "statement": "도압관의 기울기와 전송기 설치높이는 기체, 액체, 증기 등 적용 유체와 응축수·기포의 거동에 따라 달라진다. 모든 적용에 동일한 기울기 방향을 사용하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_liquid_service_principle",
+      "statement": "액체 압력·차압 측정에서는 도압관을 액체로 유지하고 갇힌 기체가 측정오차를 일으키지 않도록 배관경로, 배기 및 전송기 위치를 적용조건에 맞게 구성한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1625,1640–1641",
+      "scope": "일반적인 DP flow 설치에서 유체상태에 따른 전송기 위치 및 응축수 적용 확인; 특수 서비스 예외 유지.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_gas_service_principle",
+      "statement": "기체 압력 측정에서는 응축수가 도압관에 고여 정수두 오차를 일으키지 않도록 배수 방향과 전송기 위치를 공정조건에 맞게 구성한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1625,1640–1641",
+      "scope": "일반적인 DP flow 설치에서 유체상태에 따른 전송기 위치 및 응축수 적용 확인; 특수 서비스 예외 유지.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_steam_service_principle",
+      "statement": "Steam service에서는 transmitter를 고온 steam에 직접 노출하지 않고 condensate를 이용한 pressure transmission과 양측 hydrostatic head의 일관성을 확보하도록 설치 철학을 적용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1625,1640–1641",
+      "scope": "일반적인 DP flow 설치에서 유체상태에 따른 전송기 위치 및 응축수 적용 확인; 특수 서비스 예외 유지.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_dp_pair_symmetry",
+      "statement": "차압 측정의 고압측·저압측 도압관은 불필요한 길이, 높이 및 온도 차이를 줄이고 동일한 적용조건을 유지하여 양측 경로의 정수두·동적 편향이 과도하게 달라지지 않도록 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_tubing_fittings_integrity",
+      "statement": "튜빙과 피팅은 재질, 치수, 압력·온도 정격 및 공정유체 적합성을 확인한다. 절단면 정리, 청정도 유지 및 올바른 피팅 조립으로 누설과 이물질 유입을 방지한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_root_manifold_drain_vent",
+      "statement": "루트밸브, 매니폴드, 배수·배기 지점은 P&ID, 설치 상세도 및 적용 요구에 맞추어 접근 가능하게 설치한다. 유동 방향, 포트 기능 및 태그가 현장 상태와 일치하는지 검사한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_support_thermal_vibration",
+      "statement": "도압관과 현장 케이블 지지대는 진동 피로, 처짐, 열팽창 및 노즐·계기에 전달되는 기계적 하중을 줄이도록 배치하고 과도한 강체 구속을 피한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_cleanliness_pressure_boundary",
+      "statement": "공정에 연결되는 도압관은 적용 유체에 필요한 청정도와 내부 이물질을 관리한다. 압력경계의 누설 확인은 승인된 시험·검사 절차 및 안전조건에 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_installation_inspection_sequence",
+      "statement": "시공검사는 문서·자재 적합성→위치/방향/접근성→배선·termination→tubing·support→tagging→누설/continuity 등 설치검사→punch closure→as-built evidence의 순서로 추적 가능하게 수행한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_continuity_insulation_boundary",
+      "statement": "케이블 연속성과 필요한 절연·루프 관련 검사는 회로 특성과 연결기기의 허용조건을 확인한 승인 절차에 따라 수행한다. 민감한 전자기기에 부적절한 시험전압을 임의 인가하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_punch_classification",
+      "statement": "검사 미결사항(punch)은 안전, 기능, 품질 및 시운전 가능 여부에 미치는 영향에 따라 분류한다. 담당자, 조치, 재검사 및 종결 증적을 남기며 단순 서명으로 미완료 사항을 종료하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_fat_sat_boundary",
+      "statement": "FAT 합격은 field cable routing, gland, impulse tubing, support와 현장 시공품질을 증명하지 않으며, 전체 SAT/commissioning acceptance 절차는 `control_software_project_engineering_documents_fat_sat_commissioning_acceptance` Topic이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계; 포함된 기술적 주장 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_design_basis_boundary",
+      "statement": "어떤 법규·표준 edition과 프로젝트 specification을 채택하고 deviation을 승인하는 상위 governance는 `instrumentation_system_design_basis_codes_standards_specification_deviation_management` Topic이 소유하며, 본 Topic은 승인된 기준의 field implementation/inspection을 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계; 포함된 기술적 주장 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_pid_document_boundary",
+      "statement": "P&ID 계기기호·tag·loop/control narrative의 설계 자체는 `pid_piping_instrumentation_diagram_symbols_tags_loops_control_narrative` Topic이 소유하고, 본 Topic은 해당 승인도서와 hook-up/termination document를 현장에 구현한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계; 포함된 기술적 주장 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_hazardous_area_boundary",
+      "statement": "위험장소 분류와 방폭/본질안전 기기 선정 자체는 `hazardous_area_explosion_protection_intrinsic_safety_equipment_selection` Topic이 소유하고, 본 Topic은 승인된 Ex/IS installation condition, gland/seal/segregation을 현장에서 보존한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계; 포함된 기술적 주장 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_topic1_boundary",
+      "statement": "전원계통, grounding topology, shield termination philosophy와 EMC mitigation 선정은 `instrumentation_power_grounding_shielding_ups_ground_loop_emc` Topic이 소유하며, 본 Topic은 승인된 wiring/grounding/shield drawing의 물리적 시공 적합성을 검사한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 경계; 포함된 기술적 주장 별도 검증.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_installation_wiring_impulse_tubing_inspection_codes/fact_anchor.json",
+      "blob": "ef4f3de146a77534d4d8ab91d090de46d3890064",
+      "anchor_id": "iiwic_asbuilt_final_acceptance",
+      "statement": "최종 설치 수락 시에는 현장 상태와 태그·단자·케이블·튜빙 기록, 미결사항 종결 및 준공도서가 일치해야 한다. 변경사항이 문서에 반영되지 않은 상태를 정상 완료로 보지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.582–583,593–600,613–614,631–632,1203,1385,1395,1625,1641; Handbook pp.153–154",
+      "scope": "설치 및 시험 관련 사례 확인; 상세 시공·검사 절차와 계약 조건 전체 직접 확인 불충분.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Grouped conservative first-pass; IEC EMC/environmental and installation standards not directly verified. No canonical approval."
+}

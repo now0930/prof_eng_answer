@@ -1,0 +1,789 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "batch": 2,
+  "segment": 3,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 500,
+  "total": 77,
+  "source": "Lessons In Industrial Instrumentation v2.32, retrieved printed pages",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 37,
+    "UNVERIFIED": 31,
+    "SUPPORTED_WITH_SCOPE": 6,
+    "INTERNAL_POLICY": 3
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "internal_external_leakage_boundary",
+      "statement": "시트를 통과하는 내부 누설은 닫힌 밸브의 트림을 통한 누설이다. 외부 대기 누설은 스템·축 패킹, 보닛 및 몸체 접합부를 통해 대기로 방출되는 누설이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "shutoff_class_purpose_scope",
+      "statement": "ANSI/FCI 70-2의 차단 누설등급은 정의된 시험조건에서 제어밸브 시트의 최대 허용 누설량을 규정한다. 사용자는 적용에 맞는 정격 누설량을 선정하고 제조자 시험결과를 비교할 수 있으나 다른 현장 운전조건의 누설을 보증하는 기준은 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "class_test_condition_dependency",
+      "statement": "Fisher Control Valve Catalog 12의 ANSI/FCI 70-2 등급표는 등급별 최대 누설량 표현, 시험유체, 압력 및 온도조건을 제시한다. 제조사는 이를 공장 인수시험 조건으로 한정하며 매우 낮은 누설량 시험결과를 다른 조건으로 외삽하면 오해가 생길 수 있다고 경고한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "shop_test_field_service_boundary",
+      "statement": "공장 차단 누설시험 결과와 현장 운전 누설량은 유체 물성, 온도, 차압, 오염 및 작동 이력이 다르므로 직접 동일시할 수 없다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "soft_metal_seat_tradeoff",
+      "statement": "Soft seat는 낮은 시험 누설에 유리할 수 있으나 temperature, chemical compatibility, extrusion과 wear 제한이 있고 metal seat는 harsh service 내구성과 temperature 범위에 유리하지만 허용 누설과 surface condition을 함께 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "single_double_seat_leakage_paths",
+      "statement": "단일 시트 및 이중 시트 트림은 시트 수, 힘 평형 및 누설경로가 다르다. 이중 시트는 두 접촉면의 동시 정렬과 누설량 합산을 고려한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "balanced_trim_additional_leakage_path",
+      "statement": "평형형 트림은 유체 불평형력을 줄이지만 평형 실, 피스톤 링 및 케이지 간극 등 추가적인 내부 누설경로를 가질 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.2091,2103",
+      "scope": "Balanced plug 추가 누설 경로 및 패킹 과압축에 따른 마찰 증가 확인. 구조별 적용.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "seat_contact_geometry",
+      "statement": "Seat ring, plug, ball, disc와 seal ring의 contact geometry, alignment와 contact width는 sealing stress와 leakage path를 결정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "seat_load_contact_stress_relation",
+      "statement": "착좌력과 시트 하중은 접촉면적에 밀봉 접촉응력을 형성한다. 필요한 값은 트림 형상, 압력방향, 시트 재질 및 운전조건에 따라 달라진다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "insufficient_seat_load_leakage",
+      "statement": "시트 하중이 부족하면 표면의 불규칙성과 압력력의 영향을 극복하지 못하여 차단 누설량이 증가할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "excessive_seat_load_damage",
+      "statement": "제어밸브의 착좌력과 행정은 밸브·트림 제조사 지침에 맞게 조정한다. Fisher HP/HPA의 지정 C-seal 및 bore-seal 트림에서는 시트 링에 접촉하기 위한 초기 착좌력이 실의 저항을 극복해야 한다. 과도한 행정은 구동기의 시트 하중을 줄여 차단 성능에 영향을 주거나 트림을 손상시킬 수 있다. 모든 트림의 보편적인 힘 한계로 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "pressure_direction_sealing",
+      "statement": "압력방향은 압력이 밀봉을 돕거나 불평형력을 발생시키는 조건을 만들 수 있다. 정상 유동과 역압 조건을 구분하여 평가한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "gas_liquid_test_medium_difference",
+      "statement": "ANSI/FCI 70-2의 시트 누설등급은 시험유체와 측정 기준을 명시하여 해석한다. Fisher Catalog 12는 Class V의 시험유체로 물을, Class VI에는 공기를 제시하며 Class VI 누설량을 포트 크기에 따른 기포 수 또는 체적 기준으로 표시한다. 시험유체, 방법 및 단위가 다른 결과를 같은 수치만으로 동등하게 비교하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "test_pressure_temperature_duration_stabilization",
+      "statement": "누설시험에서는 시험압력, 차압, 온도, 유지시간 및 온도·압력 안정화 조건을 기록한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "volumetric_mass_bubble_basis",
+      "statement": "누설률은 체적유량, 질량유량 또는 기포 계수 기준으로 표현할 수 있으며 단위와 기준상태를 명시한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "size_normalization_basis",
+      "statement": "허용 누설량은 호칭 크기, 포트 직경, 시트 직경 또는 정격 용량을 기준으로 정규화할 수 있으므로 적용 기준을 명시한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "ideal_gas_reference_conversion",
+      "statement": "가스 체적 누설량을 기준상태로 환산할 때 절대압력과 절대온도를 사용하고 기체 거동에 대한 가정을 명시한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "bubble_count_conversion",
+      "statement": "기포 수를 체적 누설량으로 환산하려면 대표 기포 체적, 계수 시간, 시험가스 및 압력·온도 조건을 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "seat_damage_erosion_wire_drawing",
+      "statement": "Emerson의 한 보일러 급수 제어밸브 사례에서는 유체에 포함된 입자가 플러그 끝을 침식시켜 플러그와 시트의 접촉을 방해하고 차단 성능을 저하시켜 추가 침식을 가속했다. 해당 유동 및 트림 사례에 한정하며 모든 시트 손상 메커니즘으로 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "cavitation_flashing_damage_handoff",
+      "statement": "Cavitation과 flashing이 seat·trim damage를 유발할 수 있으나 유동 regime와 방지 설계의 물리 원인은 Topic 8이 소유한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "foreign_material_contamination",
+      "statement": "이물질, 스케일, 중합 생성물 및 고형 입자가 시트 사이에 끼면 일시적 또는 반복적인 차단 누설이 발생할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "thermal_distortion_hot_leakage",
+      "statement": "Fisher EH/EHA 자료는 해당 제품의 시트 링이 온도 반복 변화에 따른 응력과 변형 및 누설 가능성을 줄이고 현수형 케이지가 시트 링 개스킷 하중에 영향을 주지 않으면서 열팽창하도록 설계되었다고 설명한다. 해당 제품의 설계 설명이며 모든 밸브가 저온 공장시험 후 고온 운전에서 누설한다는 일반 법칙은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "misalignment_stem_guide_wear",
+      "statement": "Garlock 패킹 매뉴얼은 스템의 흔들림, 휨 및 처짐이 패킹을 불균일하게 압축하여 반경 방향 마모를 발생시킬 수 있다고 설명한다. 수평 밸브에서는 스템의 무게와 정렬불량으로 패킹 한쪽이 더 압축될 수 있다. 스템·패킹 정렬 조건에 한정하며 모든 시트 접촉에 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "surface_finish_lapping_hardness_coating",
+      "statement": "Garlock 패킹 매뉴얼은 스템 표면의 긁힘, 부식 피팅 및 거친 표면이 패킹 밀봉면을 손상시켜 누설과 마모를 증가시킬 수 있다고 설명한다. 해당 근거는 스템·패킹 접촉면에 한정하며 밸브 시트 래핑, 경도 및 코팅 전체를 입증하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "special_service_sealing_boundary",
+      "statement": "Special-service sealing은 적용 서비스별 설계·시험 범위로 확인해야 한다. 예를 들어 ISO 10497 fire type test는 through-seat leakage, external leakage와 operability를 평가하고, ISO 21011은 rated temperature −40 °C 이하 cryogenic valve의 설계·제조·시험 요구사항을 다룬다. Fisher EH/EHA 자료는 temperature cycling에 따른 seat-ring distortion·leakage 위험을 줄이는 제품 설계를 설명한다. 이 예들은 서로 다른 qualification/design 범위이며 상세 package 설계는 Topic 14 소유다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "stem_shaft_packing_leakage_paths",
+      "statement": "Fisher Control Valve Sourcebook은 회전축과 직동식 스템의 밀봉 기본원리는 같지만 회전운동은 왕복 직선운동처럼 패킹을 패킹 상자 밖으로 끌어내는 경향이 작다고 설명한다. 회전형 서비스에서 흔히 압력이 낮다는 설명도 해당 자료의 적용 관찰로 한정하며 모든 밸브의 누설경로와 마모 형태에 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "packing_material_ring_arrangement",
+      "statement": "Fisher의 직동식 스템 패킹 자료는 적용 압력·온도 범위 및 요구 성능에 따라 패킹 시스템을 비교하며 제품별 단일·이중 배열, PTFE·흑연 패킹 및 랜턴 링·스페이서·압출 방지 부품 구성을 제시한다. 해당 제품 구성과 한계의 사례이며 모든 제조사의 화학적 적합성이나 운동방식별 보편 선정 규칙은 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "gland_geometry_compression",
+      "statement": "Garlock의 지정 패킹 설치절차는 스템, 패킹 상자 치수와 깊이를 측정하고 제조사 하중·토크 기준으로 패킹을 압축하며 글랜드 팔로워를 스템 중심에 맞추도록 한다. 불균일한 측하중과 스템 접촉 위험을 줄이는 제품별 절차이며 특정 수치나 압축률을 모든 패킹에 적용하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "packing_leakage_friction_tradeoff",
+      "statement": "패킹 압축을 높이면 누설량을 줄일 수 있으나 스템·축 마찰, 불감대, 구동기 요구 힘 및 마모가 증가할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.2091,2103",
+      "scope": "Balanced plug 추가 누설 경로 및 패킹 과압축에 따른 마찰 증가 확인. 구조별 적용.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "packing_consolidation_relaxation",
+      "statement": "Garlock Low Emission Compression Packing manual은 stem cycling에 의한 packing consolidation이 gland-load loss 가능성을 줄이는 cycle-and-adjust procedure를 설명한다. packing style·valve design·installation·운전조건에 따라 추가 consolidation이 생길 수 있어 load/torque를 확인하고 필요 시 조정하라고 한다. 이는 해당 제조사 절차이며 모든 packing의 동일한 시간·열주기 거동을 단정하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "live_loaded_packing_function",
+      "statement": "Fisher ENVIRO-SEAL의 스프링 가압형 패킹은 스프링 하중으로 패킹 재료의 수명 동안 지속적으로 힘을 가하도록 설계된다. 제조사는 패킹 상자의 재조정 필요성을 줄이고 일부 적용에서는 없앨 수 있다고 설명한다. 해당 제품의 설명이며 모든 스프링 가압형 패킹이 무정비라는 뜻은 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "bellows_backup_packing_boundary",
+      "statement": "Fisher ENVIRO-SEAL 벨로즈 보닛은 스템 밀봉부의 대기 방출을 줄이도록 설계되며 구성도에는 벨로즈 상부의 패킹이 표시된다. 해당 제품의 압력·온도 정격과 압력, 온도 및 행정에 따른 작동수명 조건을 확인한다. 특정 제품 자료를 모든 벨로즈 설계의 보편 보증으로 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "low_emission_qualification_field_boundary",
+      "statement": "ISO 15848-1의 저배출 성능은 규정된 형식시험 조건에서 평가한다. 시험 결과만으로 개별 현장 설치상태, 스템 상태 및 유지보수 후 성능이 자동으로 보증되지는 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "fugitive_emission_source_monitoring",
+      "statement": "비산배출 평가에서는 패킹, 보닛·몸체 접합부 및 부속기기 연결부의 배출원, 감시 지점, 배경농도 및 측정조건을 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "concentration_mass_emission_boundary",
+      "statement": "Local concentration reading은 측정지점의 농도이고 mass-emission rate는 flow와 species mass를 포함하므로 동일한 물리량이 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "screening_bagging_quantification_methods",
+      "statement": "스니핑 및 선별검사는 누설원 탐지와 상대 비교에 이용한다. 포집백, 밀폐공간 및 유량 측정에 의한 정량화에는 별도의 측정조건과 장비가 필요하다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "packing_adjustment_replacement_inspection",
+      "statement": "Packing leakage 조치는 controlled gland adjustment, packing replacement, stem·shaft surface와 packing-box inspection을 포함하며 과도한 조임을 피한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "as_found_as_left_leakage",
+      "statement": "밸브 정비 전후 누설시험을 비교할 때는 as-found와 as-left 결과를 구분하고, 시험유체·차압·온도·측정방법·단위와 적용 누설등급 등 시험기준의 비교 가능성을 확인한다. 조건이 다르면 누설 수치 차이만으로 정비 효과를 단정하지 않는다. 기록의 필수 항목은 적용 규격과 프로젝트 절차에 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "seat_packing_acceptance_separation",
+      "statement": "시트 누설과 패킹 비산배출은 누설경로, 시험방법, 단위 및 적용 요구사항이 다르므로 각각의 합격 기준으로 판정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "orientation_thermal_cycle_history",
+      "statement": "밸브 설치방향, 온도상태, 압력 반복 이력, 행정 반복 이력 및 장기 운전 이력은 시트·패킹 누설 평가의 현장 조건이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "specification_test_lifecycle_workflow",
+      "statement": "누설 관리는 사양 정의, 선정, 공장시험, 설치, 시운전, 감시, 정비 및 정비 후 검증으로 이어지는 업무 절차를 구성한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "measurement_calibration_detection_uncertainty",
+      "statement": "미국 40 CFR Part 60 Appendix A-7 Method 21의 VOC equipment-leak screening은 instrument response factor, calibration precision과 response time을 평가한다. Calibration precision은 analyzer 투입 전 및 이후 3개월 또는 다음 사용 시점 중 늦은 때에 확인하고 calibration gas 값의 10% 이하로 하며, response time은 30초 이하로 한다. 이 기준은 Method 21에 따른 fugitive-emission screening에 한정하며 ANSI/FCI seat-leakage 시험이나 보편적 measurement-uncertainty 보고요건으로 확대하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "false_pass_false_fail_background",
+      "statement": "EPA Method 21의 Type II ‘no detectable emissions’ 판정은 먼저 local ambient VOC concentration을 측정하고 source 표면 농도와 비교한다. 주변 emission이 ambient 측정을 간섭하면 더 가까운 위치에서 배경을 측정할 수 있지만 source에서 25 cm보다 가까워서는 안 된다. 이 절차는 해당 VOC fugitive-emission screening 방법에 한정되며 seat-leakage 시험이나 온도 drift 등 모든 오판 원인의 일반 규칙으로 확대하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "standard_edition_exact_citation",
+      "statement": "Leakage class, test procedure와 emission qualification은 적용 standard, edition, amendment와 purchaser requirement를 exact citation으로 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "특정 제조사, 법규, 표준, 정량 기준 또는 상세 메커니즘 직접 근거 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "vendor_purchase_spec_alignment",
+      "statement": "제조사 데이터시트, 견적 보증, 구매사양 및 인수시험 절차의 등급, 시험유체, 압력, 단위 및 시험방향을 일치시킨다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2091,2102–2103,2111–2112",
+      "scope": "시트와 패킹의 기능 및 누설 등급·시험 조건에 관한 일반 근거만 확인. 개별 문장의 상세 조건, 명명된 표준·제품 자료 및 시험 절차는 별도 확인 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "topic1_topic3_topic10_boundary",
+      "statement": "Actuator thrust와 fail-safe spring sizing은 Topic 1, packing friction·stiction·dynamic response는 Topic 3, balanced·unbalanced trim과 balance-seal mechanics는 Topic 10이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 내부 담당 범위.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "topic11_topic12_topic14_boundary",
+      "statement": "Positioner·I/P calibration은 Topic 11, valve signature와 predictive diagnostics는 Topic 12, severe-service material·cryogenic·high-temperature package design은 Topic 14가 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 내부 담당 범위.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_seat_leakage_shutoff_class_packing_fugitive_emissions/fact_anchor.json",
+      "blob": "b54f8356f4dea7504b821465edb28d0e749106e5",
+      "anchor_id": "topic15_topic16_standard_boundary",
+      "statement": "이 Topic은 seat-leakage와 packing-emission 평가를 다룬다. SIS·ESD final-element integrity, PST와 proof-test credit는 final-element safety Topic이, control-valve package selection과 lifecycle economics는 valve selection/lifecycle Topic이 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "source_locator": null,
+      "scope": "Topic 내부 담당 범위.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "sliding_stem_rotary_motion_classification",
+      "statement": "제어밸브 본체는 폐쇄 부재의 운동에 따라 직동식 스템형(sliding-stem)과 회전형(rotary)으로 크게 구분한다. 이 구분은 유로 구조와 구동기 결합 방식의 기본 분류가 된다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.2085,2096,2188–2189,2122",
+      "scope": "글로브와 회전형 운동 구분, 저용량 트림 구조, 선형 운동과 회전 운동 변환 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "single_port_globe_throttling_structure",
+      "statement": "단일 포트 글로브밸브는 하나의 시트와 플러그를 사용하며 플러그의 직선운동으로 유로면적을 조절한다. 일반적인 유량 조절과 차단 요구에 폭넓게 적용된다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.2085,2096,2188–2189,2122",
+      "scope": "글로브와 회전형 운동 구분, 저용량 트림 구조, 선형 운동과 회전 운동 변환 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "angle_valve_flow_direction_change",
+      "statement": "앵글밸브는 입구와 출구의 방향을 바꾸는 본체 형식으로 배관 엘보의 기능과 유량 조절 기능을 하나의 몸체에 결합할 수 있다. 유동방향과 침식 위치를 함께 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "post_guided_plug_alignment",
+      "statement": "포스트 가이드형은 플러그 또는 스템의 가이드 부분으로 정렬을 유지한다. 가이드 면의 위치와 길이는 횡하중, 진동 및 마모에 영향을 준다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "port_guided_plug_alignment",
+      "statement": "포트 가이드형 플러그는 밸브 몸체의 포트에 의해 정렬된다. Emerson은 포스트·포트 가이드형 몸체가 높은 차압에서 진동에 취약할 수 있다고 설명하며, 제품 및 운전조건에 따라 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "cage_guided_alignment_and_flow_path",
+      "statement": "케이지 가이드형은 케이지가 플러그를 안내하고 유로를 형성한다. 케이지 교체로 일부 유량특성, 용량 또는 소음 대책을 변경할 수 있으나 모든 입자 함유 유체에 자동으로 적합한 것은 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "double_port_capacity_force_balance_limit",
+      "statement": "Double-port valve는 두 개의 port를 사용하여 유량 용량과 유체력 상쇄에 유리할 수 있으나 두 seat의 동시 접촉 때문에 tight shutoff와 완전한 힘 상쇄에는 한계가 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "three_way_mixing_diverting_function",
+      "statement": "3방 밸브는 두 유로를 혼합하거나 하나의 유로를 두 방향으로 분기하여 배관과 밸브 수를 줄일 수 있다. 혼합과 분기의 방향은 몸체 구조 및 압력조건에 맞게 적용한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "sanitary_valve_cleanability_drainability",
+      "statement": "위생용 밸브는 청정성, 배수성, 표면 상태 및 오염 방지를 중시한다. 식품·제약·생명공정에서는 세척과 멸균 요구도 검토한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "butterfly_compact_high_capacity",
+      "statement": "Butterfly valve는 disc의 회전으로 유량을 조절하며 구조가 compact하고 대구경에서 중량과 설치 공간에 유리할 수 있으나 seat와 disc 구조에 따라 throttling과 shutoff 성능이 달라진다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "high_performance_butterfly_eccentric_sealing",
+      "statement": "고성능 버터플라이밸브는 편심 구조를 이용하여 디스크와 시트의 접촉을 제어함으로써 밀봉, 마모 및 작동토크 특성을 개선할 수 있다. 압력방향과 시트 구조를 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "segmented_v_notch_ball_throttling",
+      "statement": "세그먼트 볼밸브 또는 V-노치 볼밸브는 회전운동과 형상화된 유로를 이용하여 높은 용량과 비교적 넓은 유량 조절범위를 제공할 수 있다. 볼의 형상과 시트가 제어특성 및 차단 성능을 결정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "eccentric_plug_noncontact_rotation",
+      "statement": "Eccentric plug valve는 회전 중 plug와 seat의 지속 접촉을 줄이는 구조를 사용할 수 있어 마모, 침식성 또는 오염 유체 적용에 유리할 수 있으며 실제 적용은 seat와 유로 형상을 확인해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "full_port_ball_low_restriction_scope",
+      "statement": "풀포트 볼밸브는 완전 개방 시 배관과 유사한 유로를 제공하여 낮은 유동저항 및 피깅 요구에 유리할 수 있다. 모든 정밀 유량 조절에 최적인 것은 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "multiport_selector_flow_routing",
+      "statement": "다중 포트 선택밸브는 하나의 몸체에서 여러 유로를 선택하거나 전환하여 유량 분배와 배관 단순화에 유리하다. 내부 포트 정렬과 차단·격리 성능을 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "end_connection_threaded_flanged_welded",
+      "statement": "나사식, 플랜지식 및 용접식 배관 접속은 설치, 분해, 누설경로 및 압력·온도 조건이 다르다. 유지보수성과 배관 건전성을 함께 고려하여 선정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "standard_bonnet_pressure_boundary",
+      "statement": "표준 보닛은 스템 관통부와 패킹 상자를 형성하고 밸브 몸체와 함께 압력경계를 구성한다. 트림에 대한 접근 및 유지보수 기능도 제공한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "extension_bonnet_temperature_isolation",
+      "statement": "연장 보닛은 패킹을 고온 또는 극저온 공정유체의 영향으로부터 이격시킨다. 필요한 길이와 방향은 실제 온도, 단열 및 응축조건에 따라 결정한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "bellows_seal_bonnet_emission_barrier",
+      "statement": "Bellows-seal bonnet은 stem 이동부에 추가적인 밀봉 장벽을 제공하여 독성 또는 비산 배출 저감에 유리할 수 있으나 bellows 수명과 보조 packing 요구를 함께 검토해야 한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "해당 형식·재질·본체·보닛 등의 세부 설명을 직접 확인하지 못함.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "plug_guiding_alignment_and_side_load",
+      "statement": "스템 가이드, 상부 가이드, 케이지 가이드 및 상·하부 가이드의 플러그 정렬 방식은 서로 다르다. 유체 횡하중, 진동, 마찰 및 마모를 고려하여 선정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "reduced_capacity_trim_match_required_flow",
+      "statement": "저용량 트림은 같은 밸브 몸체에서 유효 유로를 줄여 요구 용량에 맞추는 방법이다. 낮은 정상 개도 및 과대 선정 문제를 줄일 수 있으나 정량적인 Cv 계산을 대신하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.2085,2096,2188–2189,2122",
+      "scope": "글로브와 회전형 운동 구분, 저용량 트림 구조, 선형 운동과 회전 운동 변환 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "spring_diaphragm_actuator_force_and_fail_safe",
+      "statement": "Spring-diaphragm actuator는 공기압을 직선 force로 변환하고 구조가 단순하며 spring을 이용한 fail action을 구현하기 쉽지만 가용 force와 stroke 범위를 확인해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "piston_actuator_high_force_and_speed",
+      "statement": "피스톤 구동기는 실린더 압력과 피스톤 면적을 이용하여 힘을 발생시킨다. 높은 힘이나 빠른 행정이 필요한 경우 유리할 수 있으며 고장안전 동작에는 스프링, 어큐뮬레이터 또는 별도 설계가 필요할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "rack_pinion_rotary_torque_conversion",
+      "statement": "Rack-and-pinion actuator는 piston의 직선 운동을 회전 torque로 변환하여 ball, butterfly와 plug 등 rotary valve에 주로 결합하며 공기압, 회전각과 torque 곡선을 확인해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "electric_actuator_motor_gear_control",
+      "statement": "전동 구동기는 전동기와 기어열로 힘 또는 토크를 발생시킨다. 전원, 속도, 운전율, 정전 시 동작 및 방폭 요구를 검토하며 계장공기가 없는 경우에만 사용하는 장치는 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "manual_actuator_local_operation_limit",
+      "statement": "수동 구동기는 핸드휠 또는 레버로 밸브를 조작하여 격리, 정비 및 비상 현장 조작에 사용할 수 있다. 연속 원격 자동제어의 기본 구동기로 간주하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "actuator_output_matches_valve_motion",
+      "statement": "직동식 스템 밸브는 직선 힘을, 회전형 밸브는 회전토크를 필요로 한다. 구동기와 링크는 밸브의 운동방식, 행정 또는 회전각에 맞아야 한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "pp.2085,2096,2188–2189,2122",
+      "scope": "글로브와 회전형 운동 구분, 저용량 트림 구조, 선형 운동과 회전 운동 변환 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "body_actuator_selection_multi_criteria",
+      "statement": "밸브와 구동기 조합은 유체, 압력·온도, 용량, 차단 성능, 힘·토크, 속도, 고장안전 요구, 동력원, 설치공간, 유지보수 및 수명주기 비용을 고려하여 선정한다. 하나의 형식이 모든 조건에서 최적일 수는 없다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "blob": "a54431c8b1e78908ceaa46bd6fce594c44b68585",
+      "anchor_id": "hydraulic_actuator_force_and_stored_energy_fail_safe",
+      "statement": "Hydraulic actuator는 pump 또는 hydraulic power unit, control valve와 cylinder의 유압으로 큰 force와 높은 stiffness를 제공하지만 누유·오염·배관 유지관리가 필요하며, 에너지원 상실 시 accumulator와 dump 회로 등 저장에너지 경로로 안전 위치를 구현한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp.2085–2091,2096,2103,2111–2112,2122,2188–2189",
+      "scope": "해당 구조 및 일부 작동 원리 확인. 세부 적용, 성능, 설치, 구동기 선정 및 안전 조건은 별도 근거 필요.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN"
+}

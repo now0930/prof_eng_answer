@@ -1,0 +1,376 @@
+{
+  "batch": 8,
+  "segment": "02b",
+  "total": 23,
+  "source": {
+    "title": "NIST SP 800-82r3 OT Security; NIST SP 800-128 Security-Focused Configuration Management; NIST SP 800-34 Rev.1 Contingency Planning; CISA ICS Patch Management; OSHA PSM 29 CFR 1910.119",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "reviewer_model": "gpt-6-luna",
+  "accessed_on": "2026-11-30",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 15,
+    "SUPPORTED_WITH_SCOPE": 5,
+    "UNVERIFIED": 3
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_as_built_consistency",
+      "statement": "형상관리에서는 승인된 형상 문서가 실제 제작·설치된 구성(as-built)을 반영하도록 대조·조정한다. OT 백업은 복구에 필요한 설정정보를 포함해 목록화하고 신뢰성·무결성을 가능한 경우 확인한다. 백업은 시점이 기록된 복구 사본이므로 현재 온라인 형상과 항상 동일하다고 가정하지 말고 버전·시점 및 차이를 추적한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §6.2.4.3; NIST SP 800-128 §2.3.7",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+      ],
+      "reason": "NIST baseline guidance supports maintaining a reviewed current configuration baseline; OT guidance calls for listing backup configuration information and checking reliability/integrity when technically possible. Neither inspected section states that online live state and a timestamped backup must always coincide. Version/time and as-built reconciliation are sound controls but the full wording is only partly supported.",
+      "remaining_action": "Compare approved drawings/baseline against site as-built records and maintain dated asset-specific backup inventory; confirm whether backup-to-live differences are tracked by the local CM procedure.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_backup_integrity_separation_retention",
+      "statement": "백업은 무결성 확인, 접근통제, 원본 장애와 분리된 보관, 세대별 보존 및 보존기간 관리를 적용하여 정상본이 손상본으로 덮어써지지 않도록 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §6.2.4.3; CISA Recommended Practice for Patch Management §2.1.1",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://www.cisa.gov/sites/default/files/2023-01/RP_Patch_Management_S508C.pdf"
+      ],
+      "reason": "Both sources recommend integrity/reliability checks and physically separate secondary backup storage for ICS. Access protection is supported generally by configuration control. The inspected text did not establish a universal generation count, retention period, or anti-overwrite scheme, so those are organization-defined controls rather than a universal rule.",
+      "remaining_action": "Confirm site retention schedule, access roles, offline/secondary-copy separation and anti-overwrite controls; cited sources do not fix retention generations or period.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_backup_scope_and_consistency",
+      "statement": "OT 백업 범위는 자산·위험·복구목표와 의존성을 기준으로 정한다. 필요한 경우 프로그램·로직·설정정보, I/O 목록, firmware, HMI 파일, license key, vendor 도구, OS/VM image와 지원 문서·소프트웨어를 식별하고, 백업을 날짜·시간 및 자산 식별정보와 함께 관리한다. integrity 확인과 비운전계 restore 시험은 적용 가능한 기술·위험 조건에 맞춰 수행한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 §6.2.4.3 Backups",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST explicitly recommends an OT backup inventory including installation media, license keys and configuration information, reliability/integrity verification if technically possible, and secondary storage protected from the same incident. Risk/prioritization and exact list of logic, HMI, firmware, VM and offline restore testing remain asset- and recovery-specific; wording already says identify when needed.",
+      "remaining_action": "Map recovery dependencies for each OT asset and specify which files/media are required; perform technically feasible integrity and isolated restore checks.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_baseline_approved_reference",
+      "statement": "형상 기준선(baseline)은 검토와 승인을 거쳐 이후 변경의 기준으로 확정한 특정 시점의 형상 집합이며 단순한 최신 파일이나 최근 백업과 구분한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-128 §2.3.7 Baseline Configuration",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+      ],
+      "reason": "NIST defines baseline as formally reviewed and agreed specifications at a point in time, changed only through change control, and used for future builds/releases/changes. It separately describes retained older baselines for review or rollback. Scope is security-focused IT configuration management, used here as a general CM concept and supplemented by OT procedure.",
+      "remaining_action": "Use the applicable OT/project CM standard to identify authorized baseline owner and records; NIST directly supports reviewed baseline semantics.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_change_implementation_plan",
+      "statement": "변경 실행계획은 적용 규정·사업장 절차와 변경별 위험·운전제약에 맞춰 작성하며, 해당되는 기술·안전 검토, 실행창, 영향받는 인력의 통보, 사전시험·사후검증, backup/복구 또는 rollback 준비를 반영한다. OSHA PSM covered process 변경은 사전 검토항목과 직원 통보·교육 요건을 따른다. NIST OT 지침은 변경의 사전 문서화·시험·승인과, 운영영향을 고려한 변경시점 선정을 권고한다. 열거된 계획항목은 모든 변경에 동일하게 요구되는 보편 체크리스트가 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 OT configuration change guidance; OSHA 29 CFR 1910.119(l)(2), (g)(1), (i)",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119"
+      ],
+      "reason": "NIST recommends documenting, testing and approving changes before OT deployment and considering operational impact when choosing change windows. OSHA PSM requires pre-change technical basis, safety/health impact, procedure changes, time period and authorization, plus affected employee information/training for covered process changes. Checklist varies by system and regulatory applicability; not universal.",
+      "remaining_action": "Apply OSHA 1910.119 only to covered processes; otherwise verify site risk review, operational window, affected-person notice, test/verification and recovery steps in approved MOC.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_change_request_problem_objective",
+      "statement": "변경요청에는 현상, 목적, 대상 형상항목, 기대효과, 위험, 우선순위, 요청자 및 완료기준을 명시한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-128 §2.3.8 Configuration Change Control",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+      ],
+      "reason": "NIST describes systematic proposal, justification, implementation, test/evaluation, review and disposition, including named roles/authorities. This supports request rationale and target change tracking. Exact fields such as expected benefit, priority, requester and completion criterion are not prescribed by inspected excerpt and remain local workflow choices.",
+      "remaining_action": "Compare mandatory request fields against the adopted project MOC form; source supports justification and change lifecycle, not every proposed data field.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_configuration_identification_relationship",
+      "statement": "형상식별은 형상항목의 고유 식별자, 버전, 위치, 소유자, 의존관계, 승인상태 및 적용 설비를 정의하여 추적할 수 있게 하는 활동이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-128 §§2.3.7–2.3.8; NIST SP 800-82r3 OT change tracking",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "The sources support identifying system/configuration items, baselines and change records, with centralized OT change tracking recommended. The exact field set (owner, dependency, approval state, deployed asset/location) is not fully enumerated in the retrieved passages; define it according to the site inventory and traceability needs.",
+      "remaining_action": "Validate the local inventory includes identifiers, versions, locations, ownership and dependencies needed to trace each deployed OT CI; no universal field set proven.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_configuration_item_scope",
+      "statement": "형상항목(CI)은 식별, 변경 및 상태기록의 통제 대상이 되는 하드웨어, 소프트웨어, 펌웨어, 설정값, 화면, 데이터 구조, 인터페이스, 문서 및 라이선스 등의 관리 단위이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-128 §§2.3.7–2.3.8; CISA Patch Management §2.1.1",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+        "https://www.cisa.gov/sites/default/files/2023-01/RP_Patch_Management_S508C.pdf"
+      ],
+      "reason": "NIST describes system/CIs and controlled changes to components/settings; CISA OT guidance enumerates software libraries, hardware inventory, network schematics and configuration documentation. Exact extension to all screens, data structures, licenses and interfaces is implementation-dependent; treat the list as examples, not exhaustive normative CI categories.",
+      "remaining_action": "Define CI boundary per system architecture and inventory practice; verify licenses, screens, data and interface examples only where they are controlled configuration.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_disaster_recovery_objectives",
+      "statement": "재해복구는 시스템 중요도와 공정 허용중단에 따라 복구 우선순위, 목표 복구시간, 허용 데이터 손실, 대체운전 및 인력·장비·예비품·통신체계를 정의한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-34 Rev.1 §3.2; NIST CSRC RTO/RPO definitions",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-34r1.pdf"
+      ],
+      "reason": "NIST distinguishes RTO (maximum tolerable unavailability objective) and RPO (recoverable data point/loss tolerance) and relates recovery strategies to business impact. Priority and alternative operating/resource arrangements are planning choices; exact staffing, spares, communications and process downtime values require asset-specific BIA and OT recovery plan.",
+      "remaining_action": "Perform asset/process business impact analysis to set RTO/RPO and define site-specific alternate operation/resource arrangements.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_firmware_compatibility_control",
+      "statement": "OT 펌웨어·소프트웨어 변경 전에 현재 구성과 버전을 기록하고 제조사 호환성 자료 및 대표 환경의 회귀시험을 통해 엔지니어링 도구, 제어기 및 응용프로그램에 미치는 영향을 확인한다. 모든 제품에 동일한 주 버전 규칙을 적용하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 OT change documentation/testing guidance; NIST SP 800-128 §2.3.8",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+      ],
+      "reason": "Sources support documenting and testing OT configuration changes before deployment and evaluating changes to system components. Manufacturer compatibility evidence and a representative regression test are prudent item-specific verification, but not an explicit universal prescribed sequence in the retrieved text.",
+      "remaining_action": "Check manufacturer compatibility statements and execute change-specific bench/site regression tests; these specifics exceed NIST’s general predeployment test recommendation.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_legacy_system_risk_based_management",
+      "statement": "Legacy system은 오래되었다는 이유만으로 즉시 폐기하거나 무기한 유지할 대상이 아니라 고장·지원·보안·예비품·지식·호환성·중단위험을 평가하여 유지, 보강, 격리, 교체 또는 Migration을 결정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3, OT security risk/change guidance",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST OT guidance frames security and operational changes around the OT environment and risk, supporting tailored controls. The precise decision set (retain, reinforce, isolate, replace, migrate) and all listed factors are not established as an exhaustive standard taxonomy by retrieved passages; assess supportability, threat, safety/availability and lifecycle risks per site.",
+      "remaining_action": "Document asset-specific support, security, availability and safety constraints before choosing retain, reinforce, isolate, replace or migrate.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_obsolescence_proactive_process",
+      "statement": "Obsolescence 관리는 단종 공지 이후 구매하는 활동이 아니라 수명주기 상태를 감시하고 영향·발생시점·대안을 평가하여 사전 계획하는 지속적 프로세스이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "NIST SP 800-82r3 source checked; no direct obsolescence lifecycle clause retrieved",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "The inspected NIST OT text supports lifecycle and risk management generally but does not directly substantiate the claim that obsolescence management must continuously monitor supplier lifecycle announcements and plan alternatives before discontinuance. Need an accessible primary lifecycle/obsolescence standard or manufacturer-neutral official guidance; keep unresolved.",
+      "remaining_action": "Find an official primary lifecycle/obsolescence reference that directly supports proactive monitoring and alternatives; current evidence insufficient.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_pre_change_backup_restore_readiness",
+      "statement": "변경 전 Backup은 대상 CI와 의존 데이터를 포함해 복구 가능한 형태로 확보하고, 사용 도구·버전·권한·매체와 Restore 절차의 실행 가능성을 확인해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-82r3 §6.2.4.3; NIST SP 800-128 §2.3.8",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+      ],
+      "reason": "NIST recommends maintaining/test backups and checking reliability/integrity where technically possible; its OT guidance inventories installation media, licenses and configuration info. The retrieved text does not explicitly require validating every tool version, credential, media and restore step before each change; site procedure should establish that based on change risk.",
+      "remaining_action": "For the proposed change, list required CI/dependency backups, verify accessible media/tools/credentials and demonstrate restore feasibility proportionate to risk.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_release_acceptance_and_asbuilt_update",
+      "statement": "릴리스 완료에는 설치 성공뿐 아니라 기능, 경보, 인터페이스 및 운전성 확인, 이상 감시, 문서와 준공 형상 갱신, 사용자 인수 및 변경종결이 포함된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-128 §§2.3.7–2.3.8; OSHA 29 CFR 1910.119(i) for covered processes",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119"
+      ],
+      "reason": "NIST supports testing/reviewing changes and updating the baseline; OSHA PSM requires a pre-startup safety review for qualifying new/significantly modified facilities, including conformity to design specs, procedures, hazard review and training. Full operational acceptance, alarms/interfaces/user acceptance/monitoring are not prescribed as a universal release checklist in these sources.",
+      "remaining_action": "Apply OSHA pre-startup review only where covered/triggered; check site-specific functional acceptance and update approved as-built baseline after deployment.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_release_control_authorized_artifact",
+      "statement": "Release control은 정의된 프로젝트·사이트 절차에 따라 승인된 release 범위와 버전을 식별하고, master 및 전달본의 일치성을 확인하며, 저장·전달·설치 이력을 통제한다. 구체적 승인·검증 절차는 적용 체계에 따른다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-128 §§2.3.7–2.3.8; NIST SP 800-82r3 OT change management",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "Sources support approved baselines, documented change review, testing and approval before OT deployment. Exact master-delivery equality checks and artifact custody trail are not directly stated in the retrieved extracts, so they are project/site release controls rather than a universal rule.",
+      "remaining_action": "Verify release procedure defines approved artifact identity, version, distribution integrity and installation records for this system.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_release_package_content",
+      "statement": "릴리스 패키지는 승인된 실행물과 소스, 버전·체크섬, 변경목록, 의존성, 설치절차, 시험결과, 백업·롤백 절차, 알려진 제약 및 승인기록을 포함한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-128 §2.3.8; NIST SP 800-82r3 §§6.2.4.3 and OT change guidance",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "The retrieved sources support controlled proposed changes, testing/evaluation and disposition, plus backup inventory/configuration information. They do not establish the entire enumerated release package (source, checksum, dependency list, known limits, etc.) as universally mandatory; retain as a recommended package tailored to risk and release procedure.",
+      "remaining_action": "Tailor release manifest to risk and site procedure; cite an applicable product/configuration release standard before treating the full enumerated package as required.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_restore_rollback_distinction",
+      "statement": "Restore는 백업 사본에서 데이터·설정 또는 시스템 상태를 복구하는 행위다. Rollback은 변경의 문제를 해소하기 위해 이전의 승인 형상이나 안정 상태로 변경을 되돌리는 절차다. Rollback을 위해 backup restore를 사용할 수 있지만 두 용어는 동의어가 아니며, 적용 방식은 복구대상과 변경·복구 절차에 따른다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "NIST SP 800-34 Rev.1 recovery planning; NIST SP 800-128 §2.3.7",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-34r1.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "remaining_action": "Align terms with project recovery/change procedure and document when restore from backup implements rollback versus other restoration.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+          "anchor_id": "sw06_restore_rollback_distinction",
+          "statement": "복원(restore)은 백업 사본으로부터 데이터, 설정 또는 시스템 상태를 복구하는 행위이다. 롤백(rollback)은 변경의 문제를 해소하기 위해 이전 승인 형상이나 안정 상태로 되돌리는 절차이다. 복원이 롤백 수단이 될 수 있으나 두 용어는 동의어가 아니며 적용 방법은 복구대상과 변경·복구 절차에 따른다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "NIST SP 800-34 Rev.1 recovery planning; NIST SP 800-128 §2.3.7",
+          "source_urls": [
+            "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-34r1.pdf",
+            "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+          ],
+          "reason": "NIST separately describes contingency recovery after disruption and retention of earlier approved baselines for review or rollback. The precise lexical distinction in the anchor is a useful operational synthesis: restoration uses a backup/recovery source, rollback returns to an earlier controlled state. Method can overlap; do not imply these terms are mutually exclusive actions.",
+          "remaining_action": "Align terms with project recovery/change procedure and document when restore from backup implements rollback versus other restoration.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_restore_test_recovery_evidence",
+      "statement": "백업의 유효성은 정기 복원시험 또는 대표 복구훈련을 통해 확인하고 복구시간, 누락된 의존성, 절차 오류 및 결과 증거를 기록한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 §6.2.4.3 Backups; NIST SP 800-34 Rev.1 contingency testing",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-34r1.pdf"
+      ],
+      "reason": "NIST calls conducting, maintaining and testing backups a critical recovery outcome and recommends reliability/integrity verification when technically possible. Recovery-plan test/evidence detail should follow the system recovery objective; the source does not mandate one universal test interval or report field set.",
+      "remaining_action": "Set test frequency and recovery evidence from site recovery plan and safety/availability requirements; cited sources do not define universal cadence.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_risk_based_approval_authority",
+      "statement": "변경 승인권한과 검토 수준은 위험도, 설비 중요도, 변경 범위 및 가역성에 따라 정하며 요청·검토·승인·배포 역할을 가능한 범위에서 분리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-128 §2.3.8; OSHA 29 CFR 1910.119(l) where applicable",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119"
+      ],
+      "reason": "NIST says responsibilities and authorities of roles should be articulated throughout controlled change; OSHA PSM requires authorization and other pre-change items for covered processes. Risk-tiered review and separation of requester/reviewer/approver/deployer are reasonable governance design, but not a blanket rule proved for every OT change by these sources.",
+      "remaining_action": "Confirm required approvers and role separation in the applicable MOC/CM procedure; apply OSHA authorization requirements only to PSM-covered changes.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_risk_based_regression",
+      "statement": "소프트웨어 변경 후 회귀시험은 변경 전 정상 동작하던 기능이 유지되고 결함이 새로 유입되지 않았는지 확인한다. 시험 집합은 변경 영향과 위험을 고려해 선정하며, 변경 기능뿐 아니라 영향 가능한 인터페이스·의존 기능도 해당 범위에 포함한다. OT 변경은 NIST 권고에 따라 배포 전에 문서화·시험·승인하고, 실제 시험범위와 운전 시나리오는 시스템 위험 및 적용 사업장 절차에 맞춘다. 이는 모든 OT 변경에 동일한 고정 시험목록을 요구한다는 뜻이 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NIST SP 800-82r3 OT configuration change guidance; NIST SP 800-128 §2.3.8",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf"
+      ],
+      "reason": "NIST recommends OT changes be documented, tested and approved before deployment and configuration change control include testing/evaluation. Selecting regression scope based on affected components, operational impact and risk follows that guidance; exact test cases are system/site-specific, not one fixed mandatory checklist.",
+      "remaining_action": "Choose and record test cases tied to affected functions, interfaces and operational risk before deployment; there is no fixed universal OT list.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_rollback_preplanned_criteria",
+      "statement": "변경관리 절차는 문제가 발생했을 때 적용할 Rollback 요건을 정해야 한다. 해당 변경에 Rollback이 가능한 경우에는 적용 조건과 복귀할 이전의 승인·안정 형상을 변경별로 식별하고 실행 가능성을 검토한다. 허용시간, 데이터 처리와 세부 결정권한은 시스템 영향 및 적용 조직·사업장 절차에 맞추며, 모든 변경에 동일한 항목이나 일률적 Rollback을 요구하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-128 §2.3.7; NIST SP 800-82r3 backup/change guidance",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST states approved older baselines are maintained and made available for rollback, and advises change documentation/testing with backup recovery capability. This supports planning a rollback where feasible. Criteria, execution window and data reconciliation remain change-specific; sources do not establish all listed rollback details as universal.",
+      "remaining_action": "For each reversible change, identify prior approved baseline, trigger, responsible authority, and data/state handling; test feasibility where safe.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_vendor_lockin_lifecycle_risk",
+      "statement": "공급업체 종속은 특정 공급업체 사용 자체를 금지하는 개념이 아니라 데이터·설정 내보내기, 개방형 인터페이스, 대체품, 서비스조건, 소스·도구 접근성 및 전환비용으로 관리해야 할 수명주기 위험이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "No source retrieved directly supports the complete vendor-lock-in risk-factor list",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+        "https://www.cisa.gov/sites/default/files/2023-01/RP_Patch_Management_S508C.pdf"
+      ],
+      "reason": "NIST/CISA materials consulted support controlled inventories/configurations and recovery preparation, but do not establish the anchor’s specific vendor-lock-in framing or its proposed mitigations (exportability, open interfaces, service terms, tool/source access, transition costs). Keep unverified pending primary procurement/interoperability/lifecycle source.",
+      "remaining_action": "Retrieve manufacturer-neutral standards or public procurement/lifecycle guidance directly supporting each named lock-in factor and mitigation before asserting this claim.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_version_control_status_accounting",
+      "statement": "Version control은 변경 이력과 작성자를 기록하는 도구이고, 형상상태기록은 승인·배포·설치·폐기 상태까지 보고해야 하므로 Version control만으로 전체 형상관리가 완성되지는 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NIST SP 800-128 §§2.3.7–2.3.8; NIST SP 800-82r3 OT change tracking",
+      "source_urls": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NIST materials distinguish baseline configuration from change-control records, and NIST OT recommends central tracking/documentation for changes. That supports the central distinction that file version history alone is not the complete deployed configuration/change record. Exact status-accounting definition and required status fields need the governing CM standard; scope here is conceptual.",
+      "remaining_action": "Verify definitions/mandatory fields in the adopted configuration-management standard; retain distinction between source revision history and deployed approval/install status.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "reviewed_commit": "c0149de7e2f20b78b8276aadcc85b6d1b52f56d7"
+}

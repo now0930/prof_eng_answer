@@ -1,0 +1,400 @@
+{
+  "batch": 6,
+  "segment": 5,
+  "total": 18,
+  "source": {
+    "title": "IEC published scope and Emerson/Fisher handbook, product manuals and bulletins",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "UNVERIFIED": 9,
+    "SUPPORTED_WITH_SCOPE": 6,
+    "PARTIALLY_SUPPORTED": 2,
+    "DERIVED_WITH_SCOPE": 1
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "improvement_verify_same_test_and_process_result",
+      "statement": "IEC 60534-9은 응답시험의 valve·actuator·positioner 구성과 결과에 영향을 주는 조건을 기록하고, baseline·small-step·response-time 시험 및 측정 변수를 정한다. 개선 전후 비교에서는 해당 configuration과 시험조건을 비교 가능하게 유지해야 한다. 실제 PV variability·품질·에너지·air consumption은 공정별로 선정할 application KPI이며, 표준이 모든 현장에 공통으로 요구하는 목록은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-9:2007, official scope; Fisher Handbook §2.1.3",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2477",
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "improvement_verify_same_test_and_process_result",
+          "statement": "IEC 60534-9은 응답시험의 밸브, 구동기 및 포지셔너 구성과 결과에 영향을 주는 조건을 기록하고 기준시험, 소신호 계단시험, 응답시간 시험 및 측정변수를 정한다. 개선 전후 비교에서는 해당 구성과 시험조건의 비교 가능성을 유지한다. 실제 PV 변동성, 품질, 에너지 및 공기 소비량은 공정별로 선정할 성능지표이며 모든 현장에 대한 표준의 공통 의무 목록이 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "IEC 60534-9:2007, official scope; Fisher Handbook §2.1.3",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/2477",
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "IEC 공개 범위에서 개루프 계단응답의 시험·측정·보고를 확인했다. Fisher는 흐름 조건에서 밸브 입력과 공정변수 변화를 함께 비교한다. IEC의 개별 시험조건 및 기록항목 목록 전체는 공개 범위로 확인되지 않았다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "oscillation_requires_differential_diagnosis",
+      "statement": "Emerson/Fisher Control Valve Handbook은 hunting을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하고, 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 control system 또는 valve positioner의 불안정으로 actuator loading pressure가 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나를 제시하며 모든 현장 진동의 원인을 확정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Handbook Ch. 1, Hunting",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "oscillation_requires_differential_diagnosis",
+          "statement": "Emerson/Fisher Control Valve Handbook은 헌팅을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하며 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 제어시스템 또는 포지셔너의 불안정에 의해 구동기 부하압력이 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나이며 모든 현장 진동의 원인을 확정하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Handbook Ch. 1, Hunting",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "외부 자극이 사라진 뒤에도 지속되는 유의한 진동을 안정한계 근처 운전의 징후로 설명한다. 밸브 적용에서는 구동기 부하압력 진동이 가능한 관측 양상이다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "pneumatic_supply_tubing_spool_capacity",
+      "statement": "Fisher FIELDVUE DVC6200 SIS의 공압 연결·용량 요구는 relay 구성별로 다르다. 제조사는 Low Bleed Relay에 3/8 in tubing을 권장하고, High Cv relay에는 port connection size 이상 tubing을 권장하며, relay별 출력용량과 허용 공급압력도 별도로 규정한다. 이 제품별 사양만으로 모든 positioner의 배관 길이·내경과 응답시간 관계를 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher FIELDVUE DVC6200 SIS, Specifications, Connections",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "pneumatic_supply_tubing_spool_capacity",
+          "statement": "Fisher FIELDVUE DVC6200 SIS의 공압 연결과 용량 요구는 릴레이 구성에 따라 다르다. 제조사는 Low Bleed Relay에 3/8 in 배관을, High Cv Relay에는 포트 연결부 크기 이상의 배관을 권장하며 릴레이별 출력 용량과 허용 공급압력을 별도로 규정한다. 해당 제품 사양을 모든 포지셔너의 배관 길이·내경과 응답시간 관계로 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher FIELDVUE DVC6200 SIS, Specifications, Connections",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+          ],
+          "reason": "Low Bleed Relay의 3/8 in 튜빙 권고와 High Cv 구성별 포트 규격 차이를 확인했다. 확보한 원문 위치에서 High Cv 배관 최소 크기 권고와 릴레이별 압력·출력 용량 조건을 모두 대조하지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "positioner_gain_speed_stability_tradeoff",
+      "statement": "Fisher FIELDVUE DVC6200 SIS의 travel tuning set은 C에서 가장 느린 응답, M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 response를 낮추고 sluggish하면 response를 높이도록 안내하며, 사전 설정값은 초기값이므로 실제 valve·actuator 응답을 확인해 조정해야 한다. 이는 해당 제품의 튜닝 지침이며 모든 positioner의 gain–air-consumption 관계를 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher FIELDVUE DVC6200 SIS, Detailed Setup, Travel Tuning",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "positioner_gain_speed_stability_tradeoff",
+          "statement": "Fisher FIELDVUE DVC6200 SIS의 행정 튜닝 설정은 C에서 가장 느리고 M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 응답속도를 낮추고 둔하면 높이도록 안내한다. 사전 설정값은 초기값이며 실제 밸브와 구동기의 응답을 확인하여 조정한다. 모든 포지셔너의 이득과 공기 소비량 관계를 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher FIELDVUE DVC6200 SIS, Detailed Setup, Travel Tuning",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/instruction-manual-fisher-fieldvue-dvc6200-sis-digital-valve-controller-en.pdf"
+          ],
+          "reason": "C는 가장 느린, M은 가장 빠른 사전 이득 설정이다. 제조사 설명은 설정값을 실제 밸브·구동기 조립체의 안정성과 응답에 맞춰 선택하는 제품별 절차다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "volume_booster_flow_capacity_feedback_condition",
+      "statement": "Fisher VBL은 positioner와 함께 throttling valve actuator의 stroking speed를 높이며, 큰 입력 변화에는 booster가 공급·배기 포트를 열어 고유량을 전달한다. 안정성을 위해 integral bypass를 조정해 큰 변화에는 booster가 동작하고 작은 positioner 신호는 bypass를 통해 전달되도록 한다. 제조사는 부적절한 구성의 positioner saturation 가능성도 명시한다. 이는 Fisher VBL의 제품별 동작·조정 지침이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher VBL Volume Booster, Product Bulletin, June 2024, p.1",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103393x012.pdf"
+      ],
+      "reason": "큰 신호 변화의 고유량 공급과 빠른 행정, 작은 입력의 제어를 위한 바이패스 조정, 부적절한 부스터 구성의 포지셔너 포화 문제를 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_balanced_trim_tradeoff_maintenance",
+      "statement": "Fisher balanced sliding-stem trim은 정적 불평형 추력을 줄일 수 있지만 seal/piston-ring 마찰은 액추에이터 선정에 포함해야 하며, 가능한 shutoff class는 제품 construction에 따라 다르다. Fisher EDR/ETR에서는 압력 평형구멍을 분해정비 때마다 검사하고 막힘을 제거해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Handbook §§5.11.1.1–5.11.1.4",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "평형 밸브의 잔류 불평형 면적 및 구조별 마찰·추력 검토를 확인했다. EDR/ETR 분해정비 시 평형 구멍 점검 절차 및 각 구조의 차단 등급은 해당 모델 매뉴얼에서 추가 확인이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_flow_direction_trim_geometry_dependency",
+      "statement": "유동 개방형(FTO)과 유동 폐쇄형(FTC)의 힘 방향은 배관의 상하 유동방향뿐 아니라 플러그의 폐쇄방향, 시트 위치, 트림 형상 및 압력 작용면을 함께 확인하여 판단한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Fisher Handbook §5.11.1.1, unbalance force",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "상향 유동 단일 시트와 하향 유동 평형 밸브의 불평형 면적이 다르며 스템 면적도 구조에 따라 영향을 준다. 따라서 유동 방향 표시만으로 개방·폐쇄 방향을 결정할 수 없으며 시트 기준의 힘 방향을 판단해야 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_stem_area_pressure_force",
+      "statement": "스템이 압력경계를 관통하면 스템 단면적에도 압력력이 작용하므로 순불평형력 산정에 스템 유효면적을 포함한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Handbook §5.11.1.1 p.123",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "제조사 지침은 형상에 따라 순불평형 면적에 스템 면적을 포함할 수 있음을 명시한다. 압력 작용 방향과 해당 구조의 유효면적으로 판단한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "choked_pressure_ratio_limit",
+      "statement": "Common relation에서 choked pressure-ratio limit는 bare valve에서 FγxT, fitting assembly에서 FγxTP로 표현된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Handbook §§5.9.1–5.9.2 pp.117–118",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "choked_pressure_ratio_limit",
+          "statement": "일반적인 산정 관계에서 초크 한계 압력강하비는 밸브 단독의 경우 FγxT, 부착 배관부속을 포함한 조립체의 경우 FγxTP로 나타낸다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Handbook §§5.9.1–5.9.2 pp.117–118",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+          ],
+          "reason": "부속 포함 xchoked=Fγ xTP. 부속이 없으면 xTP=xT가 되어 Fγ xT로 환원된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "compressibility_factor_meaning",
+      "statement": "Z1은 inlet condition에서 real-gas behavior가 ideal-gas relation에서 벗어나는 정도를 보정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Handbook Ch. 5 Symbols and Terminology; §5.9",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "compressibility_factor_meaning",
+          "statement": "압축성계수 Z1은 입구조건에서 실제 기체가 이상기체 관계를 벗어나는 정도를 보정한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Handbook Ch. 5 Symbols and Terminology; §5.9",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "Z1은 입구 조건의 무차원 압축성계수이고, 압축성 유체 용량식에서 이상기체 가정으로부터의 편차를 반영한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "expansion_factor_bounds",
+      "statement": "Common standard relation에서 Y는 1 이하이고 choked limit에서 2/3에 도달한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Handbook §5.9.2 pp.117–118",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "expansion_factor_bounds",
+          "statement": "일반적인 표준 산정 관계에서 팽창계수 Y는 1 이하이며 초크 한계에서 2/3에 도달한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Handbook §5.9.2 pp.117–118",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+          ],
+          "reason": "적용 관계에서 압력강하비가 0에 접근하면 Y는 1에 접근하고 초크 한계에서 2/3으로 제한된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "expansion_factor_subcritical_relation",
+      "statement": "Common subcritical relation에서 Y=1-xsizing/(3FγxT) 또는 fitting-adjusted xTP 형태를 사용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Handbook §5.9.2 pp.117–118",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "expansion_factor_subcritical_relation",
+          "statement": "일반적인 비초크 조건에서는 Y=1−xsizing/(3FγxT) 또는 부착 배관부속을 반영한 xTP 형태의 식을 사용한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Handbook §5.9.2 pp.117–118",
+          "source_urls": [
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+          ],
+          "reason": "Y는 1에서 xsizing/(3 xchoked)를 뺀 값이다. xchoked에 부속 포함 시 Fγ xTP, 미포함 시 Fγ xT를 사용한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "fail_open_maximum_flow_case",
+      "statement": "Fail-open valve는 credible maximum upstream pressure와 minimum downstream pressure에서 choked possibility와 maximum gas flow를 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Handbook §§5.9.2–5.9.4; §5.11.1.1",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "절대압 기준 압력강하비와 초크 한계 및 기체 용량을 계산할 수 있다. 최대 입구압과 최소 출구압의 동시 발생 및 최대 유량은 고장 시나리오, 온도·밀도 및 실제 개도 조건으로 별도 검토해야 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "heat_capacity_ratio_factor",
+      "statement": "비열비 보정계수 Fγ는 기체 비열비가 초크 한계 및 팽창특성에 미치는 영향을 보정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Handbook §5.9.2 pp.117–118",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+      ],
+      "reason": "비열비 기반 Fγ가 초크 한계에 들어가고, 그 한계를 사용하는 Y에 반영된다. 액체의 FF와는 다른 계수다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "mass_flow_formula_structure",
+      "statement": "Mass-flow equation은 FP·C·Y와 sqrt(xsizing·P1·ρ1) 구조를 갖는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Handbook §5.9.3, mass flow and density equation",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf",
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "mass_flow_formula_structure",
+          "statement": "질량유량 기준의 산정식은 FP·C·Y와 √(xsizing·P1·ρ1)의 구조를 가진다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Handbook §5.9.3, mass flow and density equation",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf",
+            "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "입구 밀도형의 식을 질량유량 기준으로 정리하면 W=N6 FP Cv Y √(xsizing P1 ρ1)이다. N6은 단위계 상수이며 P1은 절대압이다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "no_fitting_reference_condition",
+      "statement": "적용 산정법의 조건에서 부착 배관부속의 영향이 없으면 일반적으로 FP=1, xTP=xT로 취급할 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Handbook §5.9, sizing step 3",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "직결 부속이 없는 경우 FP=1, xTP=xT가 되어 부속 보정이 사라진다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "piping_geometry_factor_gas_service",
+      "statement": "가스 용량 산정의 배관 형상계수 FP는 직접 연결된 축소관, 확대관 및 기타 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Handbook §§5.8.1, 5.9.1",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "기체의 FP는 액체와 같은 방법으로 산정하며, 밸브 접속부의 축소관·확대관 등 부속 저항을 반영한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "selected_travel_xT_iteration",
+      "statement": "선정 트림 및 개도에서 xT 또는 xTP가 초기 가정과 달라지면 요구 유량계수와 개도를 반복 계산한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Handbook §§5.9.3–5.9.4",
+      "source_urls": [
+        "https://stage.www.emerson.com/content/dam/emerson/en/final-control-fctl/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+      ],
+      "reason": "계산 Cv가 최초 추정과 다를 때 선정 개도의 xT로 반복한다. 부속이 있는 경우에는 이 xT와 Cv에 대응하는 xTP도 갱신한다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "Partial Batch 06 segment. IEC full text was not accessible for all called-out requirements; unreviewed catalogue entries remain pending."
+}

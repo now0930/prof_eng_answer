@@ -1,0 +1,836 @@
+{
+  "batch": 6,
+  "segment": 6,
+  "total": 50,
+  "source": {
+    "title": "Named standards, official engineering guidance, vendor manuals and published audit reports",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "UNVERIFIED": 9,
+    "PARTIALLY_SUPPORTED": 21,
+    "DERIVED_WITH_SCOPE": 6,
+    "SUPPORTED_WITH_SCOPE": 14
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/configuration_change_release_backup_rollback_migration_obsolescence_management/fact_anchor.json",
+      "anchor_id": "sw06_license_entitlement_continuity",
+      "statement": "DoD SD-22 DMSMS Guidebook은 license downgrade를 공급자와 협의해 구버전 사용권한을 연장하는 사례와, life-of-need 기간 동안 필요한 software licensing/support를 확보하는 resolution 예시를 제시한다. 이 접근은 공급자가 해당 기간 동안 존속할 수 있다는 전제를 명시하며, license 이전·가상화·비상복구 권한을 일반적으로 보장하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "DLA ASSIST SD-22 Scope",
+      "source_urls": [
+        "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=275490"
+      ],
+      "reason": "공식 레코드에서 공급 중단 위험과 소프트웨어 포함 범위는 확인했다. 라이선스 다운그레이드, 공급자 존속 전제 및 life-of-need 사례의 본문 구절은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_connector_terminal_selection",
+      "statement": "Connector와 terminal은 current/voltage rating, conductor size, contact reliability, mating cycle, environmental condition, keying/polarity protection, serviceability와 production assembly error 가능성을 고려하여 선정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA-STD-8739.4A Ch.12; NASA NPR 7123.1C App. G §G.8",
+      "source_urls": [
+        "https://standards.nasa.gov/sites/default/files/standards/NASA/A/4/nasa-std-87394a_w_change_4_0.pdf",
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all"
+      ],
+      "reason": "접점·전선·공구 규격 일치, 조립 전 접점 검사 및 양산 조립성은 확인했다. 전압·전류·수명·환경·키잉을 모두 확인하려면 선정 모델의 자료가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_obsolescence_availability",
+      "statement": "장기 운영 제어시스템의 부품 선정에서는 수명주기 상태, 대체 공급원, 공급 지속성 및 교체 호환성을 검토하여 단종과 공급 중단 위험을 줄인다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "NI Hardware Product Lifecycle Policies; DLA ASSIST SD-22 Scope",
+      "source_urls": [
+        "https://www.ni.com/en/support/hardware-product-life-cycle-policies.html.html",
+        "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=275490"
+      ],
+      "reason": "NI의 단계별 대체품과 지원 가능성 및 DLA의 생애주기 공급 위험을 조합하면 부품 선정 위험검토의 근거가 된다. 실제 공급원과 호환성은 별도 제품 자료가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_power_budget",
+      "statement": "Hardware power design은 normal/peak/startup load, supply tolerance, conversion loss, protection device와 future margin을 포함해 power budget을 작성하고 branch별 voltage/current capability와 brownout·fault response를 검증한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Rockwell 1756-UM540 App. B; Rockwell 1756-TD005 Power Load and Transformer Sizing",
+      "source_urls": [
+        "https://literature.rockwellautomation.com/idc/groups/literature/documents/um/1756-um540_-en-p.pdf",
+        "https://literature.rockwellautomation.com/idc/groups/literature/documents/td/1756-td005_-en-e.pdf"
+      ],
+      "reason": "백플레인 전압별 부하와 정격, 모듈 출력에 필요한 공급기 입력 및 변압기 용량을 대조했다. 기동·브라운아웃·향후 여유의 공통 검증 조건은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_test_fixture_control",
+      "statement": "Production test fixture와 test software는 version, calibration/verification 상태, known-good/reference check와 change control을 관리하여 fixture failure를 product defect로 오판하거나 반대로 defect를 놓치는 위험을 줄인다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA NPR 7123.1C App. G §G.8; NASA-STD-8739.4A Ch.12",
+      "source_urls": [
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all",
+        "https://standards.nasa.gov/sites/default/files/standards/NASA/A/4/nasa-std-87394a_w_change_4_0.pdf"
+      ],
+      "reason": "양산 준비 단계의 시험장비 준비 및 압착 공구 교정을 확인했다. 시험 소프트웨어 버전·known-good 주기·치구 고장 오판까지 규정하는 직접 근거는 확보하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_hardware_lifecycle_panel_architecture_component_selection_production_verification/fact_anchor.json",
+      "anchor_id": "chl_work_instruction_process_control",
+      "statement": "생산 작업은 controlled drawing/BOM/work instruction에 따라 수행하고 crimp, torque, soldering, connector mating, labeling 등 품질에 영향을 주는 공정은 필요한 작업조건·검사방법·tool 상태와 operator evidence를 관리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "NASA NPR 7123.1C App. G §G.8; NASA-STD-8739.4A Ch.12",
+      "source_urls": [
+        "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all",
+        "https://standards.nasa.gov/sites/default/files/standards/NASA/A/4/nasa-std-87394a_w_change_4_0.pdf"
+      ],
+      "reason": "관리된 생산 절차 및 작업 전 압착 접점 검사와 공구 교정을 확인했다. 나열된 납땜·토크·라벨·작업자 증빙의 세부조건은 공정별 자료가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "anchor_id": "sw02_abnormal_transition_prevention",
+      "statement": "비정상 전이 방지는 허용 전이표, Mutual exclusion, One-hot state, 전이 중 재명령 차단, Timeout, Debounce, 입력 품질검사 및 Illegal-state recovery를 조합하여 구현한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "MathWorks Stateflow Transition Between Operating Modes",
+      "source_urls": [
+        "https://www.mathworks.com/help/stateflow/ug/transitions.html"
+      ],
+      "reason": "출발·도착 상태, 유효화 조건과 시간 한정 전이의 구현 예를 확인했다. one-hot, 상호배제, 비정상 상태 복귀 전부를 채택해야 한다는 근거는 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_logic_sequence_interlock_permissive_trip_state_transition_fail_safe/fact_anchor.json",
+      "anchor_id": "sw02_debounce_hysteresis",
+      "statement": "접점 채터링과 임계값 주변의 진동은 디바운스, 온·오프 지연, 히스테리시스 및 지속시간 조건으로 억제한다. 보호응답 지연과 신호 누락 위험을 함께 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Siemens S7-200 SMART System Manual §8.1.3; MathWorks Stateflow Transition Between Operating Modes",
+      "source_urls": [
+        "https://support.industry.siemens.com/cs/attachments/109978364/S7-200_SMART_system_manual_en-US.pdf?download=true",
+        "https://www.mathworks.com/help/stateflow/ug/transitions.html"
+      ],
+      "reason": "입력 필터와 유효 조건의 지속시간 적용을 확인했다. 필터보다 짧은 실제 입력도 누락될 수 있으므로 응답예산이 필요하다. 히스테리시스 및 보호 검증 기준까지 동일 자료에서 확인하지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_software_project_engineering_documents_fat_sat_commissioning_acceptance/fact_anchor.json",
+      "anchor_id": "sw10_cost_change_control",
+      "statement": "비용에는 인력, 장비, 라이선스, 시험, 현장지원, 예비품 및 교육을 포함한다. 범위 변경은 영향분석과 승인 후 예산·일정 기준선에 반영한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "GAO-09-3SP life-cycle cost and EVM guidance; GAO-16-89G Best Practice 10",
+      "source_urls": [
+        "https://www.gao.gov/assets/gao-09-3sp.pdf",
+        "https://www.gao.gov/assets/gao-16-89g.pdf"
+      ],
+      "reason": "생애주기 비용 범위와 기준 일정 변경관리 근거를 확인했다. 열거한 라이선스·현장지원 등 비용은 실제 작업분류에 포함되는 경우 반영하며 공통 항목으로 확정할 근거는 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "kpi_gaming_single_metric_tradeoff",
+      "statement": "성과지표는 목표와 연계되고 명확한 정의를 가져야 하며, 지표 집합은 핵심 우선순위를 균형 있게 포함해야 한다. 단일 성과지표에 과도하게 의존하거나 이를 보상·자원배분과 연결하면 목표와 어긋난 행동 및 지표 조작 유인이 생길 수 있다. GAO의 일반 성과측정 지침이며 정비 KPI에 대한 특정 사례나 보편 산식을 규정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "GAO-10-594R Table 1",
+      "source_urls": [
+        "https://www.gao.gov/assets/gao-10-594r.pdf"
+      ],
+      "reason": "목표 연계, 명확성, 핵심 우선순위의 균형 및 균형 결여가 만드는 왜곡된 유인을 확인했다. GAO 일반 성과측정의 적용 사례다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "kpi_mttr_definition_boundary",
+      "statement": "ISO 14224:2016 및 ISO/TR 12489는 MTTR(mean time to repair, 고장품을 수리하는 데 필요한 기대시간)과 MTTRes(mean time to restoration, 고장 검출·수리 시작 전 경과·실제 수리·운전복귀 가능 상태가 될 때까지의 시간을 포함)를 구분한다. ISO 14224에서 검출시간은 0이거나 알려지지 않을 수 있으므로 지표에 사용할 표준 정의와 시작·종료 경계를 명시하고, MTTR과 전체 복구시간을 같은 뜻으로 혼용하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISO/TR 12489:2013 terms; ISO 14224:2016 official scope",
+      "source_urls": [
+        "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3Atr%3A12489%3Aed-1%3Av1%3Aen",
+        "https://www.iso.org/standard/64076.html"
+      ],
+      "reason": "ISO/TR 12489에서 수리시간과 복구시간의 정의 구분을 확인했다. ISO 14224의 검출시간 0 또는 미상 조건은 공개 카탈로그에서 대조하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "maintenance_plan_task_interval_basis",
+      "statement": "ISO 14224:2016은 maintenance plan을 유지보수에 필요한 활동·절차·자원·기간을 포함하는 구조화되고 문서화된 task 집합으로 정의한다. 구체적인 자산별 작업·주기·안전조치·정지창과 완료기준은 적용되는 법규 및 사업장 정비계획에서 결정해야 하며 이 정의가 보편 주기를 정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISO 14224:2016 official scope; ISO/TR 12489:2013 terms",
+      "source_urls": [
+        "https://www.iso.org/standard/64076.html",
+        "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3Atr%3A12489%3Aed-1%3Av1%3Aen"
+      ],
+      "reason": "ISO 14224 공식 공개 범위에서 정비계획을 확인했다. 활동·절차·자원·기간의 정확한 §3.54 문구와 프로젝트별 안전조치 조건은 이 범위에서 직접 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "om_asset_register_system_boundary",
+      "statement": "ISO 14224의 석유·천연가스·석유화학 설비 맥락에서 장비 태그는 기능과 물리적 위치를 식별하는 데 쓰고, 제조 일련번호는 개별 장비와 교체 이력을 식별하는 데 쓴다. 신뢰성·정비 데이터 항목은 해당 분류체계와 분석 목적에 맞춰 정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "ISO 14224:2016 official scope",
+      "source_urls": [
+        "https://www.iso.org/standard/64076.html"
+      ],
+      "reason": "ISO 공식 범위의 설비 분류와 특성 자료는 확인했다. 태그와 제조 일련번호의 역할을 규정한 두 세부 정의는 공개 범위에서 확인하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "spares_criticality_classification",
+      "statement": "Critical Spare 선정은 해당 부품이 중요 자산을 복구하는 데 필요한지와 그 자산의 고장 결과(안전·환경·운영·임무 영향), redundancy나 대체수단, 조달 및 수리 lead time을 고려하는 자산별 위험판단이다. NASA 시설 RCM 지침은 안전·환경·임무 결과와 redundancy를 고려하고, 높은 수리비나 과도한 spare 조달시간을 높은 criticality의 예로 든다. DOE OIG도 credible failure 뒤 critical asset을 복구하는 데 필요한 부품과 합리적 조달 lead time을 critical spare 맥락에서 설명한다. 과거 사용빈도나 구매가격 하나만으로 분류하지 않으며, 범주·가중치와 repairability·substitution·obsolescence 추가기준은 자산·사업장별로 정한다. 인용 근거가 하나의 보편 분류 알고리즘을 규정하는 것은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "DOE-OIG-24-30 background",
+      "source_urls": [
+        "https://stage.energy.gov/ig/articles/audit-doe-oig-24-30"
+      ],
+      "reason": "DOE OIG 사례에서 예상 마모와 합리적으로 예상되는 고장 뒤 중요 자산을 복구하는 데 필요한 품목을 확인했다. NASA의 redundancy 및 조달기간 세부 분류는 이 판정에서 대조하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "spares_obsolescence_substitution_moc",
+      "statement": "제품 단종 대응은 공급자별 제품 lifecycle 상태에 따라 달라진다. 예를 들어 NI는 Mature, Last Time Buy, support 단계와 discontinued를 구분하고, 일부 단계에서 후속품 또는 제한된 repair/support 가능성을 안내한다. OT 구성품의 대체·변경은 승인된 baseline을 유지하고 배포 전 변경을 문서화·시험·승인하는 구성변경 통제를 적용해야 한다고 NIST SP 800-82 Rev. 3은 권고한다. 따라서 LTB·수리·대체·migration 선택과 필요한 호환성 시험은 해당 제품 및 현장 위험에 맞춰 정하며, 이 자료들은 모든 대체품에 공통인 I/O·통신·전원 등 단일 체크리스트나 보편적 변경 순서를 제시하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NI Hardware Product Lifecycle Policies; NIST SP 800-82r3 §6.2.4.2",
+      "source_urls": [
+        "https://www.ni.com/en/support/hardware-product-life-cycle-policies.html.html",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"
+      ],
+      "reason": "NI의 단계별 후속품·구매·지원 체계 및 NIST의 기준선과 배포 전 변경 기록·시험·승인 지침을 확인했다. 대체 방식과 호환성 검증 범위는 설치 조건에 따라 정한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "spares_preservation_shelf_life_rotation",
+      "statement": "NASA Lessons Learned 724의 우주 시스템 예시에서는 shelf-life가 제한된 예비품을 식별해 주기적으로 조달하고, 만료된 품목은 제거·교체하도록 권고한다. 따라서 shelf-life가 있는 품목은 재고수량과 별도로 만료시점·교체계획을 관리할 수 있다. 이 자료는 특정 보관환경, 방습·방진, 정기 기능시험, firmware/license 확인 또는 FIFO/rotation을 모든 계장 예비품에 공통 요구사항으로 정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "NASA Lessons Learned 724 Recommendation",
+      "source_urls": [
+        "https://llis.nasa.gov/lesson/724"
+      ],
+      "reason": "유효기간 제한 예비품의 식별과 주기적 구매 및 만료품 처리 권고를 확인했다. NASA 우주시스템 사례로, 모든 계장 예비품에 동일 보관조건을 부과하지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "spares_stock_policy_reorder_leadtime",
+      "statement": "예비품 보충수준은 품목별 수요와 조달 Lead Time 동안의 수요, 운전·수리 중 공급완충 필요를 고려해 정할 수 있다. Reorder point는 보유·발주 재고가 설정 임계치에 도달했을 때 보충을 촉발하는 한 방법이며, 주문량은 주문비용과 보유비용의 균형을 고려할 수 있다. GAO의 미 해군 재고 사례는 reorder point에 운전요건·조달 Lead Time 요건·안전수준·수리주기 재고를 반영한다. 정확한 산식·수준·주문방식은 품목과 조직의 운영조건에 따라 정하며, 이 근거가 모든 플랜트에 공통인 min/max·MOQ·공용화 규칙을 정하는 것은 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "GAO-09-103 Background",
+      "source_urls": [
+        "https://www.gao.gov/assets/a284150.html"
+      ],
+      "reason": "미 해군 사례에서 보충기준의 운영수요·조달기간 수요·안전재고·수리주기 재고 반영과 경제 주문량의 비용 절충을 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_system_operations_maintenance_calibration_inspection_spares_kpi/fact_anchor.json",
+      "anchor_id": "work_order_history_closed_loop",
+      "statement": "ISO 14224 적용범위의 신뢰성·정비 데이터에는 고장자료(원인·결과)와 정비자료(정비조치·사용자원·정비결과·downtime)가 포함된다. 이를 일관된 taxonomy와 데이터 형식으로 기록하면 정비·신뢰성 정보의 교환과 분석에 사용할 수 있다. 이 표준은 모든 사업장의 Work Order 승인·허가·시험·복구 workflow나 as-found/as-left 필드를 보편적으로 정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "ISO 14224:2016 official scope",
+      "source_urls": [
+        "https://www.iso.org/standard/64076.html"
+      ],
+      "reason": "고장 원인·결과와 정비 조치·자원·결과·정지시간을 표준 형식으로 수집·교환한다. 적용 범위에 정비허가 및 작업지시의 사업장별 승인 흐름은 포함되지 않는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "anchor_id": "cavitation_inception_development_damage_levels",
+      "statement": "초기, 발달 및 손상성 공동현상은 운전조건과 제조사의 평가 기준에 따라 구분하며 하나의 보편적인 임계값으로 고정하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60534-8-2:2011 official scope; Emerson Cavitation in Control Valves",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2473",
+        "https://www.emerson.com/en/final-control/catalog/products-and-software/valves/control-valves/severe-service-control-valves/cavitation"
+      ],
+      "reason": "IEC는 공동현상 개시 시 소음 증가의 측정방법을, 제조사는 발생에 따른 손상·소음 등 영향을 설명한다. 초기·발달·손상성에 대한 단일 3단계 문턱값은 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "opening_closing_response_asymmetry",
+      "statement": "Emerson/Fisher Control Valve Handbook Figure 2.4는 Valve A의 같은 크기 step에서 opening과 closing 응답시간을 각각 측정하며, 2% step의 예에서는 Td가 각각 0.25 s와 0.50 s, T63이 0.34 s와 0.74 s로 다르다. 따라서 이 사례에서는 응답방향을 구분해 보고해야 한다. 수치는 해당 valve assembly와 시험조건의 예이며 보편적 비대칭 크기나 원인을 뜻하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook, Ch.2 Figure 2.4",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "opening_closing_response_asymmetry",
+          "statement": "Emerson/Fisher Control Valve Handbook Figure 2.4는 Valve A에 같은 크기의 계단입력을 가하여 개방 및 폐쇄 응답시간을 각각 측정한다. 2% 계단입력의 예에서 Td는 각각 0.25 s와 0.50 s, T63은 0.34 s와 0.74 s이다. 해당 사례에서는 응답방향을 구분하여 보고하며 수치를 보편적인 비대칭 크기 또는 원인으로 일반화하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook, Ch.2 Figure 2.4",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "Ch.2 Figure 2.4의 Valve A 2% 개방 및 폐쇄에서 Td 0.25/0.50 s와 T63 0.34/0.74 s를 확인했다. 특정 조립체의 계단응답이다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "positioner_cannot_remove_mechanical_backlash",
+      "statement": "Fisher 3660 positioner는 feedback lever와 range spring으로 stem 움직임을 positioner에 되돌려 pressure 출력을 조절한다. 별도로 Fisher 1052 actuator는 clamped shaft lever와 single-pivot linkage로 actuator–valve lost motion을 줄인다. 따라서 positioner feedback/tuning과 기계적 linkage lost motion은 서로 다른 문제이며, 해당 자료는 positioner 조정이 유격을 물리적으로 제거한다고 말하지 않는다. 이 설명은 문서화된 Fisher 구성에 한정된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher 3660/3661 D101402X012 feedback assembly; Fisher 1052 Key Features",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101402x012.pdf",
+        "https://www.emerson.com/en/final-control/products/fisher-1051-and-1052"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "positioner_cannot_remove_mechanical_backlash",
+          "statement": "Fisher 3660 포지셔너는 피드백 레버와 레인지 스프링으로 스템 움직임을 되돌려 공압 출력을 조절한다. Fisher 1052 구동기는 클램프형 축 레버 및 단일 피벗 링크로 구동기와 밸브 사이의 유실운동을 줄인다. 포지셔너 피드백·조정과 기계적 링크 유실운동은 서로 다른 문제이며 해당 자료가 포지셔너 조정으로 유격을 물리적으로 제거할 수 있다고 설명하는 것은 아니다. 이는 문서화된 Fisher 구성의 사례이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher 3660/3661 D101402X012 feedback assembly; Fisher 1052 Key Features",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d101402x012.pdf",
+            "https://www.emerson.com/en/final-control/products/fisher-1051-and-1052"
+          ],
+          "reason": "3660의 피드백 레버·레인지 스프링과 1052의 클램프형 레버·단일 연결부를 확인했다. 피드백과 기계적 유실운동 저감 수단은 각 구성에 따로 존재한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "positioner_cannot_replace_actuator_thrust",
+      "statement": "Positioner는 actuator에 전달되는 pressure를 조절하지만 actuator 자체의 가용 thrust를 대체하지 않는다. Fisher 685SR sizing 사례는 서비스 하중·unbalance·seat load·packing friction으로 필요한 valve thrust를 산정하고, 공급압력·actuator 크기·spring 조건에서의 가용 thrust와 비교한다. 가용 thrust가 부족하면 더 큰 actuator를 선정해 sizing을 반복해야 한다. 수치는 해당 밸브·액추에이터·서비스 조건에 한정된다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher 685SR Catalog 14 B-27.3; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103428x012.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "요구 추력의 불평형·시트·패킹 항과 685SR의 공급압력·스프링 조건별 상향·하향 가용 추력을 비교한다. 추력 부족 시 액추에이터 크기를 다시 선정하는 절차를 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "reversal_test_deadband_hysteresis",
+      "statement": "IEC 60534-4의 dead-band test는 약 25%, 50%, 75% rated travel 위치에서 입력 방향을 반전시켜 stem/shaft 움직임을 반전시키는 데 필요한 operating-signal 변화를 측정한다. 표준은 dead band와 hysteresis를 별도 정의하므로 두 값을 같은 용어로 취급하지 않는다. 이는 정해진 시험 구성의 시험이며 모든 process-loaded 성능을 직접 보증하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-4:2021 §5.4 preview and official scope; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://cdn.standards.iteh.ai/sist-preview/21844/8d7a1475d9d342ac98b6f11dccf39e5a/IEC-60534-4-2021.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Restore the exact protected HOLD source snapshot; no HOLD release or technical approval. The prior judgment concerns the later edited wording and is retained in previous_reviews; the restored wording remains unverified and excluded.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "reversal_test_deadband_hysteresis",
+          "statement": "IEC 60534-4의 불감대 시험은 약 25%, 50%, 75% 정격 행정 위치에서 입력방향을 반전하여 스템·축의 운동을 반전시키는 데 필요한 작동신호 변화를 측정한다. 불감대와 히스테리시스는 표준에서 별도로 정의하며 정해진 시험 구성의 결과가 모든 실제 공정 부하 성능을 직접 보증하는 것은 아니다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "IEC 60534-4:2021 §5.4 preview and official scope; Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://cdn.standards.iteh.ai/sist-preview/21844/8d7a1475d9d342ac98b6f11dccf39e5a/IEC-60534-4-2021.pdf",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "IEC의 검사 및 시험 범위와 입출력 반전 시 불감대 개념은 확인했다. 해당 IEC 판의 25/50/75% 시험점 및 히스테리시스 정의 원문은 확보한 발췌로 대조하지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "anchor_id": "step_sensitivity_not_resolution_only",
+      "statement": "IEC 60534-9은 valve resolution을 같은 방향 입력에서 출력 움직임이 관찰되는 최소 입력 step으로 정의하고, instrument resolution은 valve resolution의 1/3 이하(권장 1/10 이하)로 구별해 제시한다. 따라서 측정기 신호 분해능과 밸브 자체의 step-movement 특성을 같은 값으로 취급하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-9:2007 official scope; Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://webstore.iec.ch/en/publication/2477",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+          "anchor_id": "step_sensitivity_not_resolution_only",
+          "statement": "IEC 60534-9은 밸브 분해능을 동일한 방향의 입력에서 출력 움직임이 관찰되는 최소 입력 계단 크기로 정의한다. 계측기 분해능은 밸브 분해능의 1/3 이하(권장 1/10 이하)로 별도 제시한다. 계측기의 신호 분해능과 밸브 자체의 최소 이동 특성을 동일시하지 않는다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "IEC 60534-9:2007 official scope; Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://webstore.iec.ch/en/publication/2477",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "계단입력 응답 시험 범위와 밸브 분해능을 따로 평가해야 한다는 개념을 확인했다. 장비 분해능 1/3 및 권장 1/10의 IEC 본문 수치는 직접 확인하지 못했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_moving_assembly_free_body_diagram",
+      "statement": "직동식 제어밸브의 힘을 해석할 때 플러그, 스템 및 구동기 가동부를 하나의 자유물체로 고립시키고 이동축 방향의 모든 외력을 표시한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "§5.11.1은 축방향 불평형력, 시트 하중, 패킹 등 항목을 구분한다. 플러그·스템·구동기 가동부의 합성 자유물체는 이 하중을 동일한 부호 규약으로 정리하는 해석 선택이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_packing_friction",
+      "statement": "Fisher의 직동식 스템 밸브 선정 지침은 패킹 마찰력을 스템 크기, 패킹 종류, 공정압력 또는 볼팅에 의한 압축하중을 고려하여 산정하며 완전히 반복 가능한 값으로 보지 않는다. 패킹 선정 시 압력·온도 조건, 누설 요구 및 요구 수명도 별도로 고려한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "§5.11.1.3은 패킹 마찰이 스템과 패킹 구성 및 압축하중에 좌우되어 완전히 반복되지 않음을 설명한다. 압력·온도·밀봉 등 선정 조건과 제조사 추력 데이터를 적용한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_pressure_force_surface_integration",
+      "statement": "밸브 가동부의 축방향 압력력은 접액 표면의 국부압력과 표면 법선의 축방향 성분을 적분하여 구한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "§5.11.1.1의 압력차와 불평형 유효면적의 곱은 압력 표면력의 축성분을 균일 압력 영역별로 합한 근사다. 비균일 압력에서 접액면 적분으로 일반화할 때 표면 법선의 방향을 일관되게 정의해야 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "anchor_id": "control_valve_pressure_tends_to_open_close_direction",
+      "statement": "Pressure-Tends-to-Open은 순 압력력이 플러그를 시트에서 이탈시키는 방향이고 Pressure-Tends-to-Close는 플러그를 시트 방향으로 이동시키는 상태이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "§5.11.1.1의 불평형 하중 방향을 시트에 대한 축방향 이동으로 해석한다. 순압력력이 시트에서 벗어나는 쪽이면 개방 경향, 반대면 폐쇄 경향이며 공압 상실 시 안전위치와는 별개다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "sizing_ratio_minimum_selection",
+      "statement": "용량 산정용 압력강하비는 실제 압력강하비 x와 초크 한계 중 작은 값을 사용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+      ],
+      "reason": "§5.9.2 용량 계산에는 실제 x와 초크 한계 xchoked 중 작은 값을 넣는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "standard_volume_formula_structure",
+      "statement": "Standard-volume gas equation은 FP·C·P1·Y와 sqrt(xsizing/(M·T1·Z1)) 또는 대응 gas-specific-gravity term의 구조를 갖는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "standard_volume_formula_structure",
+          "statement": "표준체적유량 기준의 가스 산정식은 FP·C·P1·Y와 √(xsizing/(M·T1·Z1)) 또는 이에 대응하는 가스 비중 항의 구조를 가진다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+          ],
+          "reason": "§5.9.3 표준체적유량·압축성식에서 FP·Cv·P1·Y와 √(xsizing/(M·T1·Z1))의 구조를 확인했다. 표준 상태 및 단위 상수는 별도 적용한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "valve_pressure_drop_ratio_factor_meaning",
+      "statement": "xT는 bare valve의 choked-flow pressure-ratio 특성을 나타내는 manufacturer coefficient이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "valve_pressure_drop_ratio_factor_meaning",
+          "statement": "압력강하비 계수 xT는 밸브 단독의 초크 유동 압력비 특성을 나타내는 제조사 계수이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+          ],
+          "reason": "§§5.9.1–5.9.2 및 기호표에서 xT는 부속 미포함 밸브의 초크 압력강하비 특성이다. 실제 기체의 한계에는 비열비 보정이 적용된다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "xT_valve_style_trim_travel_dependency",
+      "statement": "xT는 valve style, trim geometry, flow direction과 travel에 따라 달라질 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "xT_valve_style_trim_travel_dependency",
+          "statement": "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "Fisher Control Valve Handbook",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "§§5.9.4, 5.10.2의 밸브 형식 및 개도별 xT 차이를 확인했다. 해당 트림 및 역방향 유동의 수치는 제조사 시험자료가 필요하다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "anchor_id": "xTP_fitting_adjusted_factor",
+      "statement": "xTP는 attached fittings의 영향을 포함한 pressure-drop-ratio factor이다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+          "anchor_id": "xTP_fitting_adjusted_factor",
+          "statement": "xTP는 부착 배관부속의 영향을 반영한 압력강하비 계수이다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook; Fisher Control Valve Handbook, French edition",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.emerson.com/is/content/emerson/fr/final-control/documents/FR-D101881X012_Aug23_CVH_webrev-10-11-2023.pdf"
+          ],
+          "reason": "§5.9.1의 xTP는 직결 부속을 포함해 조정한 초크 특성의 압력강하비 계수다. 실제 초크 한계는 Fγ xTP로 산정한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "cleaning_contamination_control",
+      "statement": "유체 특성에 맞게 세정하며 이물질의 재유입과 밀봉면 손상을 방지한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher D104358X012, easy-e Trim Cartridge",
+      "source_urls": [
+        "https://documentation.emersonprocess.com/intradoc-cgi/groups/public/documents/instruction_manuals/d104358x012.pdf"
+      ],
+      "reason": "조립 시 개스킷 밀봉면을 보호하고 관련 면을 관리하는 절차를 확인했다. 서비스 유체별 세정제와 재오염 관리 절차는 자료에서 확인하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "controlled_removal_marking",
+      "statement": "배관응력과 설치방향을 관리하고 스템, 플러그, 시트 및 구동기 커플링의 위치를 표시한 후 지정 절차로 분리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher D104358X012, easy-e Trim Cartridge",
+      "source_urls": [
+        "https://documentation.emersonprocess.com/intradoc-cgi/groups/public/documents/instruction_manuals/d104358x012.pdf"
+      ],
+      "reason": "카트리지와 보닛을 지정 순서로 제거하는 제품 사례를 확인했다. 배관응력 평가와 스템·플러그·시트·커플링의 전부 표시를 일률적으로 요구하는 근거는 없다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "dimensional_acceptance_criteria",
+      "statement": "stem runout, guide clearance, seat contact, surface finish 등 치수·상태를 허용기준과 비교한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher D104358X012, easy-e Trim Cartridge",
+      "source_urls": [
+        "https://documentation.emersonprocess.com/intradoc-cgi/groups/public/documents/instruction_manuals/d104358x012.pdf"
+      ],
+      "reason": "지정 부품·개스킷 및 설치 적합성 점검은 확인했다. runout, guide clearance와 surface finish의 제품별 허용치는 해당 도면 또는 정비 규격이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "disassembly_sequence_traceability",
+      "statement": "부품의 순서 및 방향을 추적할 수 있도록 기록하고 지정된 절차에 따라 분해한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher D104358X012, easy-e Trim Cartridge",
+      "source_urls": [
+        "https://documentation.emersonprocess.com/intradoc-cgi/groups/public/documents/instruction_manuals/d104358x012.pdf"
+      ],
+      "reason": "카트리지 분리 순서와 부품 정렬 상태를 규정하는 절차를 확인했다. 작업자가 모든 부품의 순서·방향을 별도 기록해야 한다는 문구는 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "pressure_boundary_test",
+      "statement": "정비 후 shell·pressure boundary 건전성을 지정 압력·유지시간·안전조건으로 시험한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60534-4:2021 §5.4 preview and official scope; Fisher D104358X012, easy-e Trim Cartridge",
+      "source_urls": [
+        "https://cdn.standards.iteh.ai/sist-preview/21844/8d7a1475d9d342ac98b6f11dccf39e5a/IEC-60534-4-2021.pdf",
+        "https://documentation.emersonprocess.com/intradoc-cgi/groups/public/documents/instruction_manuals/d104358x012.pdf"
+      ],
+      "reason": "IEC는 설계 코드 또는 규정에 따른 셸 수압시험을 명시한다. 루틴 제조시험을 모든 정비 후의 재시험 의무로 확대할 수 없으며 압력·시간은 수리 범위의 적용 규격을 확인해야 한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "reassembly_alignment_torque",
+      "statement": "스템, 플러그, 시트, 케이지 및 구동기의 정렬과 지정된 체결 순서·토크를 관리한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher D104358X012, easy-e Trim Cartridge",
+      "source_urls": [
+        "https://documentation.emersonprocess.com/intradoc-cgi/groups/public/documents/instruction_manuals/d104358x012.pdf"
+      ],
+      "reason": "easy-e 카트리지의 조립 위치와 보닛 볼팅 순서·토크 표를 확인했다. 독립 플러그와 스템·구동기 커플링 조정까지 동일 매뉴얼에 포함되는 것은 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "anchor_id": "work_permit_isolation_depressurization",
+      "statement": "작업허가, 에너지 격리, 감압·배출·세정 후 안전 상태를 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA 29 CFR 1910.147; OSHA 29 CFR 1910.119; Fisher D104358X012, easy-e Trim Cartridge",
+      "source_urls": [
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119",
+        "https://documentation.emersonprocess.com/intradoc-cgi/groups/public/documents/instruction_manuals/d104358x012.pdf"
+      ],
+      "reason": "적용 정비에서 에너지 격리 및 확인, 적용 공정의 설비 개방 안전작업수칙, 제조사 감압·배출 지침을 확인했다. 허가와 세정의 적용 범위는 작업·서비스 조건에 의존한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "a_weighting_dba_meaning",
+      "statement": "dBA는 사람의 청감특성을 근사한 주파수 가중 레벨이며 가중하지 않은 dB와 동일하지 않다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA Technical Manual §III, Ch.5",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "Frequency Weighting에서 A 가중은 청각 민감도에 맞춰 주파수 성분을 다르게 반영한다. 비가중 SPL과 구분한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "decibel_logarithmic_scale",
+      "statement": "dB는 로그 비율을 나타내며 여러 레벨을 단순 산술합으로 더하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA Technical Manual §III, Ch.5",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "Decibels와 Appendix B에서 로그 레벨은 단순 산술합이 되지 않음을 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "external_spl_observation_condition",
+      "statement": "External SPL은 distance, directivity, reflection, enclosure와 measurement location에 의존한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA Technical Manual §III, Ch.5",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "Noise Propagation, Directivity 및 Sound Fields에 따라 거리·방향과 반사·설치 환경을 포함한 수음점 조건에 SPL이 의존한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "field_measurement_background_correction",
+      "statement": "현장 소음측정 시 측정위치, 주파수 가중, 운전조건 및 배경소음 보정 내용을 기록한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "OSHA Technical Manual §III, Ch.5",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "측정 장비의 가중 설정과 위치, 반사·주변소음 등 현장 영향의 고려를 확인했다. 모든 측정 목적에 동일한 배경 보정과 기재 형식을 요구하는 직접 근거는 아니다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "flashing_two_phase_noise",
+      "statement": "Control-valve flashing 및 liquid-gas two-phase service의 noise prediction은 확립도가 제한적이다. Fisher Sourcebook은 flashing/two-phase/out-gassing 조건의 noise prediction methods가 잘 확립되지 않았다고 밝히며, IEC 60534-8-4:2015의 hydrodynamic prediction method는 normal turbulence와 liquid cavitation을 다루고 flashing conditions 및 unstable flow noise는 고려하지 않는다고 명시한다. 따라서 이 표준의 예측값을 flashing noise·vibration의 검증으로 간주하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "IEC 60534-8-4:2015 §1 preview",
+      "source_urls": [
+        "https://cdn.standards.iteh.ai/samples/25330/410edba9013245e580dab866c109fc7d/SIST-EN-60534-8-4-2016.pdf"
+      ],
+      "reason": "IEC 60534-8-4 §1은 flashing과 불안정 유동 또는 기계진동에 의한 소음을 예측 범위에서 제외한다. 인용된 Fisher Sourcebook의 별도 평가 문구는 이 판정에서 확인하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "identical_source_doubling",
+      "statement": "동일한 레벨의 독립 소음원 두 개를 합하면 전체 레벨은 약 3.01 dB 증가한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "OSHA Technical Manual §III, Ch.5",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "Appendix B의 소음원 에너지 합에서 동등한 비상관 소음의 증가량은 10 log10(2)=3.0103 dB다. 동일 평가점, 가중 및 기준이 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "independent_source_logarithmic_sum",
+      "statement": "독립적인 소음원의 레벨 Li는 10·log10[Σ10^(Li/10)]의 관계로 합산한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "OSHA Technical Manual §III, Ch.5",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "Appendix B의 로그 합산 원리에서 각 레벨을 공통 기준의 에너지비 10^(Li/10)로 환산해 합친 뒤 10 log10을 취한다. 비상관 및 동일 기준이 전제다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "low_noise_trim_capacity_rangeability_tradeoff",
+      "statement": "저소음 트림의 소음저감과 유량용량 관계는 설계별로 다르다. Emerson은 전통적인 복잡형 저소음 트림에서 더 높은 소음저감이 통상 더 낮은 유량용량 및 더 높은 비용과 동반될 수 있다고 설명하지만, WhisperFlo 및 Whisper NXG 사례처럼 용량을 높이면서 소음저감을 제공하는 제품도 제시한다. 따라서 보편적인 고정 tradeoff로 단정하지 말고 해당 밸브·트림의 제조사 용량·범위 및 소음자료로 선정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher WhisperFlo Key Features; Fisher Whisper NXG Product Description",
+      "source_urls": [
+        "https://www.emerson.com/en/final-control/products/fisher-whisperflo",
+        "https://www.emerson.com/en/final-control/products/fisher-nxg"
+      ],
+      "reason": "WhisperFlo의 특정 비교설계 대비 높은 용량과 NXG의 소음·용량 개선 사례를 확인했다. 전통형 트림 전체의 비용·용량 경향 및 제품별 범위는 별도 증거가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "multiple_source_parallel_bypass_combination",
+      "statement": "병렬 밸브·바이패스의 소음이 서로 비상관이고 동일 수음점에서 같은 기준·주파수대역·가중치로 평가된 음압레벨 L_i이면 합성 음압레벨은 L_total=10 log10(Σ_i 10^(L_i/10)) dB로 계산한다. 서로 다른 위치의 음압레벨이나 음압레벨과 음향파워레벨을 혼합하여 합산하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Appendix B.3, Combining and Averaging Sound Levels, lines 1907–1919; logarithmic total formula. Formula applies to common reported level metric/receiver and incoherent source energies; do not combine mismatched pressure/power metrics.",
+      "source_urls": [
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+          "anchor_id": "multiple_source_parallel_bypass_combination",
+          "statement": "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "OSHA Technical Manual §III, Ch.5",
+          "source_urls": [
+            "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+          ],
+          "reason": "병렬 밸브 및 바이패스에 Appendix B를 적용하려면 동일 평가점에서 각 경로의 소음 기여를 구하고 비상관임을 전제한다. 압력파가 결합한 소음에 자동 적용할 수 없다.",
+          "approval": "NOT_APPROVED"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim_20261201.json"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "anchor_id": "occupational_limit_local_standard",
+      "statement": "직업적 소음 노출한계는 적용 국가, 노출시간 및 회사 기준을 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "OSHA 29 CFR 1910.95 Tables G-16/G-16a; OSHA Technical Manual §III, Ch.5",
+      "source_urls": [
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95",
+        "https://www.osha.gov/otm/section-3-health-hazards/chapter-5"
+      ],
+      "reason": "미국 일반산업 기준에서 노출지속시간에 따라 허용 수준이 달라지는 사례를 확인했다. 국제 공통 수치로 적용할 근거가 없으므로 관할 요건과 별도 사업장 기준을 확인한다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "50 source-review judgments. UNVERIFIED records an active direct-source search with no item-specific verification; it is excluded from the verified-evidence subtotal."
+}

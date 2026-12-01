@@ -1,0 +1,65 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "fiber_optic_link_modes_dispersion_loss_otdr_diagnostics",
+  "review_basis": "Direct before/after wording comparison; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_24.json",
+  "applied_anchor_ids": [
+    "fiber_mode_dispersion_relation",
+    "single_mode_residual_dispersion",
+    "insertion_loss_test_role",
+    "otdr_distance_and_event_role",
+    "otdr_limit_and_acceptance"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "fiber_total_internal_reflection",
+      "reason": "TECHNICAL_REVIEW"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/fiber_optic_link_modes_dispersion_loss_otdr_diagnostics/fact_anchor.json": "84d6d094bb4092e4e05c39986f39dedae869cf1e",
+    "rubrics/topic_packs/fiber_optic_link_modes_dispersion_loss_otdr_diagnostics/logic_check.json": "129bc22632816e5117bac29aff5366c1c336f84b",
+    "rubrics/topic_packs/fiber_optic_link_modes_dispersion_loss_otdr_diagnostics/model_answer.json": "1e9c7de43bfb0c8d972606e5e33234edfd31c9d0",
+    "rubrics/topic_packs/fiber_optic_link_modes_dispersion_loss_otdr_diagnostics/topic_importance.json": "1e4d1fb8ed7b9268aaf5a9dcf383218db3d98b79"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/fiber_optic_link_modes_dispersion_loss_otdr_diagnostics/fact_anchor.json",
+      "anchor_id": "fiber_mode_dispersion_relation",
+      "before": "Multimode modal dispersion은 모드별 경로와 도착시간 차이이며 graded-index는 굴절률 분포로 그 차이를 줄인다.",
+      "after": "다중모드 광섬유의 모드 분산은 각 모드의 전파경로 및 도달시간 차이로 발생한다. 점진형 굴절률(graded-index)은 굴절률 분포를 이용하여 모드 간 도달시간 차이를 줄인다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/fiber_optic_link_modes_dispersion_loss_otdr_diagnostics/fact_anchor.json",
+      "anchor_id": "single_mode_residual_dispersion",
+      "before": "Single-mode는 modal dispersion을 크게 줄이지만 chromatic dispersion과 polarization-mode dispersion까지 0으로 만들지는 않는다.",
+      "after": "단일모드 광섬유는 모드 분산을 크게 줄이지만 색분산과 편광모드 분산까지 제거하는 것은 아니다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/fiber_optic_link_modes_dispersion_loss_otdr_diagnostics/fact_anchor.json",
+      "anchor_id": "insertion_loss_test_role",
+      "before": "안정된 광원과 power meter는 입력·출력 power를 비교하여 링크 전체 insertion loss를 측정한다.",
+      "after": "안정된 광원과 광파워미터로 링크의 입력·출력 광파워를 비교하여 전체 삽입손실을 측정한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/fiber_optic_link_modes_dispersion_loss_otdr_diagnostics/fact_anchor.json",
+      "anchor_id": "otdr_distance_and_event_role",
+      "before": "OTDR은 짧은 pulse의 반사·후방산란과 왕복시간으로 event 위치를 추정하며 d=cΔt/(2ng)를 사용한다.",
+      "after": "광시간영역반사계(OTDR)는 짧은 광펄스의 반사·후방산란 신호와 왕복시간으로 이벤트 위치를 추정한다. 거리식은 d=cΔt/(2ng)이다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/fiber_optic_link_modes_dispersion_loss_otdr_diagnostics/fact_anchor.json",
+      "anchor_id": "otdr_limit_and_acceptance",
+      "before": "OTDR 결과는 launch/receive cable, dead zone, 공간분해능과 설정을 고려하고 insertion-loss 결과와 함께 판정한다.",
+      "after": "OTDR 측정결과는 송신·수신용 광케이블, 데드존, 공간분해능 및 측정 설정을 고려하여 삽입손실 측정결과와 함께 판정한다.",
+      "occurrences": 1
+    }
+  ]
+}

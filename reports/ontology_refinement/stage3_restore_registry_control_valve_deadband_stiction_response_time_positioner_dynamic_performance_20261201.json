@@ -1,0 +1,135 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+  "rows": [
+    {
+      "fact_id": "iec60534_9_reproducible_configuration_reporting_and_application_kpis",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "improvement_verify_same_test_and_process_result",
+      "current_statement": "IEC 60534-9은 응답시험의 밸브, 구동기 및 포지셔너 구성과 결과에 영향을 주는 조건을 기록하고 기준시험, 소신호 계단시험, 응답시간 시험 및 측정변수를 정한다. 개선 전후 비교에서는 해당 구성과 시험조건의 비교 가능성을 유지한다. 실제 PV 변동성, 품질, 에너지 및 공기 소비량은 공정별로 선정할 성능지표이며 모든 현장에 대한 표준의 공통 의무 목록이 아니다.",
+      "restored_statement": "IEC 60534-9은 응답시험의 valve·actuator·positioner 구성과 결과에 영향을 주는 조건을 기록하고, baseline·small-step·response-time 시험 및 측정 변수를 정한다. 개선 전후 비교에서는 해당 configuration과 시험조건을 비교 가능하게 유지해야 한다. 실제 PV variability·품질·에너지·air consumption은 공정별로 선정할 application KPI이며, 표준이 모든 현장에 공통으로 요구하는 목록은 아니다."
+    },
+    {
+      "fact_id": "fisher_positioner_feedback_and_actuator_linkage_lost_motion_are_distinct",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "positioner_cannot_remove_mechanical_backlash",
+      "current_statement": "Fisher 3660 포지셔너는 피드백 레버와 레인지 스프링으로 스템 움직임을 되돌려 공압 출력을 조절한다. Fisher 1052 구동기는 클램프형 축 레버 및 단일 피벗 링크로 구동기와 밸브 사이의 유실운동을 줄인다. 포지셔너 피드백·조정과 기계적 링크 유실운동은 서로 다른 문제이며 해당 자료가 포지셔너 조정으로 유격을 물리적으로 제거할 수 있다고 설명하는 것은 아니다. 이는 문서화된 Fisher 구성의 사례이다.",
+      "restored_statement": "Fisher 3660 positioner는 feedback lever와 range spring으로 stem 움직임을 positioner에 되돌려 pressure 출력을 조절한다. 별도로 Fisher 1052 actuator는 clamped shaft lever와 single-pivot linkage로 actuator–valve lost motion을 줄인다. 따라서 positioner feedback/tuning과 기계적 linkage lost motion은 서로 다른 문제이며, 해당 자료는 positioner 조정이 유격을 물리적으로 제거한다고 말하지 않는다. 이 설명은 문서화된 Fisher 구성에 한정된다."
+    },
+    {
+      "fact_id": "iec60534_9_distinguishes_valve_resolution_from_instrument_resolution",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "step_sensitivity_not_resolution_only",
+      "current_statement": "IEC 60534-9은 밸브 분해능을 동일한 방향의 입력에서 출력 움직임이 관찰되는 최소 입력 계단 크기로 정의한다. 계측기 분해능은 밸브 분해능의 1/3 이하(권장 1/10 이하)로 별도 제시한다. 계측기의 신호 분해능과 밸브 자체의 최소 이동 특성을 동일시하지 않는다.",
+      "restored_statement": "IEC 60534-9은 valve resolution을 같은 방향 입력에서 출력 움직임이 관찰되는 최소 입력 step으로 정의하고, instrument resolution은 valve resolution의 1/3 이하(권장 1/10 이하)로 구별해 제시한다. 따라서 측정기 신호 분해능과 밸브 자체의 step-movement 특성을 같은 값으로 취급하지 않는다."
+    },
+    {
+      "fact_id": "fisher_handbook_reports_direction_specific_valve_response_time",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "opening_closing_response_asymmetry",
+      "current_statement": "Emerson/Fisher Control Valve Handbook Figure 2.4는 Valve A에 같은 크기의 계단입력을 가하여 개방 및 폐쇄 응답시간을 각각 측정한다. 2% 계단입력의 예에서 Td는 각각 0.25 s와 0.50 s, T63은 0.34 s와 0.74 s이다. 해당 사례에서는 응답방향을 구분하여 보고하며 수치를 보편적인 비대칭 크기 또는 원인으로 일반화하지 않는다.",
+      "restored_statement": "Emerson/Fisher Control Valve Handbook Figure 2.4는 Valve A의 같은 크기 step에서 opening과 closing 응답시간을 각각 측정하며, 2% step의 예에서는 Td가 각각 0.25 s와 0.50 s, T63이 0.34 s와 0.74 s로 다르다. 따라서 이 사례에서는 응답방향을 구분해 보고해야 한다. 수치는 해당 valve assembly와 시험조건의 예이며 보편적 비대칭 크기나 원인을 뜻하지 않는다."
+    },
+    {
+      "fact_id": "fisher_handbook_defines_hunting_and_positioner_instability_symptom",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "oscillation_requires_differential_diagnosis",
+      "current_statement": "Emerson/Fisher Control Valve Handbook은 헌팅을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하며 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 제어시스템 또는 포지셔너의 불안정에 의해 구동기 부하압력이 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나이며 모든 현장 진동의 원인을 확정하지 않는다.",
+      "restored_statement": "Emerson/Fisher Control Valve Handbook은 hunting을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하고, 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 control system 또는 valve positioner의 불안정으로 actuator loading pressure가 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나를 제시하며 모든 현장 진동의 원인을 확정하지 않는다."
+    },
+    {
+      "fact_id": "dvc6200_sis_relay_capacity_and_tubing_requirements_are_variant_specific",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "pneumatic_supply_tubing_spool_capacity",
+      "current_statement": "Fisher FIELDVUE DVC6200 SIS의 공압 연결과 용량 요구는 릴레이 구성에 따라 다르다. 제조사는 Low Bleed Relay에 3/8 in 배관을, High Cv Relay에는 포트 연결부 크기 이상의 배관을 권장하며 릴레이별 출력 용량과 허용 공급압력을 별도로 규정한다. 해당 제품 사양을 모든 포지셔너의 배관 길이·내경과 응답시간 관계로 일반화하지 않는다.",
+      "restored_statement": "Fisher FIELDVUE DVC6200 SIS의 공압 연결·용량 요구는 relay 구성별로 다르다. 제조사는 Low Bleed Relay에 3/8 in tubing을 권장하고, High Cv relay에는 port connection size 이상 tubing을 권장하며, relay별 출력용량과 허용 공급압력도 별도로 규정한다. 이 제품별 사양만으로 모든 positioner의 배관 길이·내경과 응답시간 관계를 일반화하지 않는다."
+    },
+    {
+      "fact_id": "dvc6200_sis_tuning_response_adjustment_is_assembly_specific",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "positioner_gain_speed_stability_tradeoff",
+      "current_statement": "Fisher FIELDVUE DVC6200 SIS의 행정 튜닝 설정은 C에서 가장 느리고 M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 응답속도를 낮추고 둔하면 높이도록 안내한다. 사전 설정값은 초기값이며 실제 밸브와 구동기의 응답을 확인하여 조정한다. 모든 포지셔너의 이득과 공기 소비량 관계를 일반화하지 않는다.",
+      "restored_statement": "Fisher FIELDVUE DVC6200 SIS의 travel tuning set은 C에서 가장 느린 응답, M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 response를 낮추고 sluggish하면 response를 높이도록 안내하며, 사전 설정값은 초기값이므로 실제 valve·actuator 응답을 확인해 조정해야 한다. 이는 해당 제품의 튜닝 지침이며 모든 positioner의 gain–air-consumption 관계를 일반화하지 않는다."
+    },
+    {
+      "fact_id": "full_stroke_test_measures_directional_total_travel_time_only",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "large_step_test_pneumatic_capacity",
+      "current_statement": "100% 전체 행정 계단시험은 지정된 방향의 입력 변화에 따라 밸브 조립체가 전체 행정을 완료하는 시간을 측정한다. 결과는 시험방향과 계단조건을 명시한다. 공압 공급·배기 제한이나 포화의 원인은 행정 및 구동기 압력·공급조건을 함께 조사하며 전체 행정시간만으로 원인이나 소신호 성능을 확정하지 않는다.",
+      "restored_statement": "100% full-stroke step test는 지정된 방향의 입력 변화에 대해 valve assembly가 전체 travel을 완료하는 시간을 측정한다. 결과는 시험한 stroke direction과 step 조건으로 보고하고, 공압 공급·배기 제한이나 saturation의 원인은 travel과 actuator pressure/supply condition을 함께 조사해 진단한다. Full-stroke time만으로 그 원인이나 작은 신호 성능을 확정할 수 없다."
+    },
+    {
+      "fact_id": "small_step_response_assesses_control_region_not_full_stroke_speed",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "small_step_test_control_resolution",
+      "current_statement": "소신호 계단응답 시험은 실제 제어에 가까운 작은 입력 변화에 대한 스템·축의 응답으로 불감대, 분해능 및 응답특성을 평가한다. 100% 전체 행정시험은 전체 행정속도를 평가하며 소신호 제어성능 시험을 대신하지 않는다.",
+      "restored_statement": "Small-step response 시험은 실제 제어에 가까운 작은 input step에 대한 valve stem/shaft 응답을 측정해 작은 신호에서의 deadband, resolution 및 response 특성을 평가한다. 100% full-stroke time 시험은 전체 stroke 속도를 평가하며, 일반적인 작은 제어변화에 대한 성능을 대신하지 않는다."
+    },
+    {
+      "fact_id": "control_valve_response_time_separates_dead_time_and_dynamic_time",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "response_time_dead_dynamic_separation",
+      "current_statement": "밸브 응답시간은 명령 변화 후 움직임이 시작될 때까지의 불감시간과 움직임 시작 후 목표 변화에 접근하는 동적 시간으로 구분할 수 있다.",
+      "restored_statement": "Valve response time은 command 변화 후 움직임 시작 전 dead time과 움직임 시작 후 목표 변화에 접근하는 dynamic time으로 구분할 수 있다."
+    },
+    {
+      "fact_id": "stiction_can_induce_conditional_limit_cycles_deadband_is_not_universal",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "stiction_limit_cycle_path",
+      "current_statement": "스틱션이 있는 밸브는 제어입력이 변해도 정지하다가 마찰 한계를 넘으면 위치가 급변할 수 있다. 특정 공정과 제어기 동특성의 조합에서는 폐루프 공정변수의 진동 또는 한계주기가 발생할 수 있다. 불감대만으로 항상 한계주기가 발생하는 것은 아니며 플랜트 적분기가 없는 PI 루프에서 순수 불감대 또는 백래시가 한계주기를 만들지 않는 조건도 보고되어 있다.",
+      "restored_statement": "Stiction이 있는 밸브는 제어 입력이 변해도 정지해 있다가 마찰 한계를 넘으면 위치가 jump할 수 있고, 특정 공정·제어기 동특성 조합에서는 폐루프 process-variable oscillation 또는 limit cycle을 유발할 수 있다. Deadband만으로 limit cycle이 항상 생긴다고 일반화할 수 없으며, PI loop에서 plant integrator가 없는 경우 순수 deadband/backlash는 limit cycle을 만들지 않는 조건도 보고되어 있다."
+    },
+    {
+      "fact_id": "control_valve_positioner_uses_position_feedback_to_modulate_actuator_pressure",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "positioner_closed_loop_position_feedback",
+      "current_statement": "포지셔너는 명령 위치와 실제 스템·축 위치의 차이를 이용하여 구동기 압력을 조절하는 위치 피드백 장치이다.",
+      "restored_statement": "Positioner는 command와 실제 stem 또는 shaft position의 차이를 이용해 actuator pressure를 조절하는 위치 피드백 장치이다."
+    },
+    {
+      "fact_id": "control_valve_deadband_signal_range_is_distinct_from_dead_time_interval",
+      "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
+      "anchor_id": "deadband_not_dead_time",
+      "current_statement": "밸브 행정을 출력으로 관측하는 시험에서 불감대는 입력 방향을 반전한 후에도 출력 변화가 시작되지 않는 입력신호의 범위이다. 불감시간(dead time)은 계단입력 시작부터 최초 관측 가능한 응답까지의 시간이다. 전자는 신호 크기의 범위, 후자는 시간 간격이며 시험의 입력·출력을 명시하여 구분한다.",
+      "restored_statement": "밸브 travel을 관측 출력으로 하는 시험에서 deadband는 입력 방향을 반전한 뒤에도 관측 출력 변화가 시작되지 않는 입력 신호 범위이며, dead time은 step 입력을 시작한 때부터 첫 관측 가능한 응답이 나올 때까지의 시간이다. 따라서 deadband는 신호 크기 범위, dead time은 시간 간격이며 시험의 입력·출력 변수를 명시해 서로 구분한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[10]",
+    "$.llm_profile.truth_schema[16]",
+    "$.llm_profile.truth_schema[2]",
+    "$.anchors[23].statement",
+    "$.anchors[23].claim",
+    "$.anchors[17].statement",
+    "$.anchors[17].claim",
+    "$.anchors[15].statement",
+    "$.anchors[15].claim",
+    "$.anchors[11].statement",
+    "$.anchors[11].claim",
+    "$.anchors[9].statement",
+    "$.anchors[9].claim",
+    "$.anchors[20].statement",
+    "$.anchors[20].claim",
+    "$.anchors[19].statement",
+    "$.anchors[19].claim",
+    "$.anchors[13].statement",
+    "$.anchors[13].claim",
+    "$.anchors[12].statement",
+    "$.anchors[12].claim",
+    "$.anchors[10].statement",
+    "$.anchors[10].claim",
+    "$.core_facts[10]",
+    "$.anchors[8].statement",
+    "$.anchors[8].claim",
+    "$.anchors[16].statement",
+    "$.anchors[16].claim",
+    "$.core_facts[16]",
+    "$.anchors[2].statement",
+    "$.anchors[2].claim",
+    "$.core_facts[2]"
+  ],
+  "score_effect": "none"
+}

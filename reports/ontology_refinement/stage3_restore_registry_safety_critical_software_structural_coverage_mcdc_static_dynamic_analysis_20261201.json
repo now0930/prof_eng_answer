@@ -1,0 +1,155 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+  "rows": [
+    {
+      "fact_id": "mcdc_dynamic_test_evidence_requires_oracle_and_traceability",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_dynamic_analysis_relation",
+      "current_statement": "동적분석은 실행 중 경로, 타이밍, 자원 및 반응을 관찰하고 커버리지 계측으로 MC/DC 증거를 수집할 수 있다. 예상결과 판정기준(test oracle) 및 요구사항 추적성이 별도로 필요하다.",
+      "restored_statement": "동적분석은 실제 실행 중 경로, Timing, Resource와 반응을 관찰하고 Coverage Instrumentation을 통해 MC/DC 증거를 수집할 수 있으나 시험 Oracle과 요구사항 추적이 별도로 필요하다."
+    },
+    {
+      "fact_id": "mcdc_structural_and_requirement_coverage_are_complementary",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_structural_vs_requirements_coverage",
+      "current_statement": "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 평가하고 요구사항 커버리지는 각 요구사항이 시험과 결과로 검증되었는지 확인한다. 두 증거는 상호보완적이며 서로 대체하지 않는다.",
+      "restored_statement": "구조적 커버리지는 구현된 코드 구조가 시험되었는지를 측정하고 요구사항 커버리지는 각 요구가 시험과 결과로 검증되었는지를 확인하므로 두 증거는 상호보완적이며 서로 대체하지 않는다."
+    },
+    {
+      "fact_id": "mcdc_inactive_boolean_branch_masks_other_condition_effect",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_masked_inactive_condition",
+      "current_statement": "OR 식의 이미 참인 조건이나 AND 식의 이미 거짓인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 시험쌍을 선정할 때 각 조건이 결과에 영향을 미칠 수 있는 상태인지 확인한다.",
+      "restored_statement": "OR 식에서 이미 True인 조건이나 AND 식에서 이미 False인 조건은 다른 조건의 영향을 마스킹하므로 독립 영향 Pair 선정 시 각 조건의 활성 상태를 확인해야 한다."
+    },
+    {
+      "fact_id": "mcdc_structural_coverage_complements_requirements_based_tests",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_requirements_based_testing_first",
+      "current_statement": "MC/DC는 요구사항 기반 시험을 수행한 후 구현 구조에 남은 미실행 부분을 식별하는 보완 증거이다. 코드 구조만을 기준으로 한 시험이 요구사항 기반 시험을 대체하지 않는다.",
+      "restored_statement": "MC/DC는 요구사항 기반 시험을 먼저 수행한 뒤 구현 구조에 남은 미실행 경로를 찾는 보완 증거이며 코드 구조만 보고 시험을 만드는 것으로 요구사항 시험을 대체하지 않는다."
+    },
+    {
+      "fact_id": "mcdc_unique_cause_pair_holds_other_conditions_fixed",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_unique_cause",
+      "current_statement": "Unique-cause MC/DC는 대상 조건만 변경하고 나머지 조건을 모두 고정한 두 시험 사례로 독립 영향을 입증하는 방식이다.",
+      "restored_statement": "Unique-cause MC/DC는 대상 조건만 변경하고 다른 모든 조건을 고정한 두 Test Case로 독립 영향을 입증하는 방식이다."
+    },
+    {
+      "fact_id": "mcdc_masking_allows_non_target_changes_when_effect_masked",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_masking",
+      "current_statement": "Masking MC/DC는 다른 조건의 값도 달라질 수 있으나 불리언 마스킹으로 해당 조건들이 결정 결과에 영향을 줄 수 없음을 보이고 대상 조건의 독립 영향을 입증하는 방식이다.",
+      "restored_statement": "Masking MC/DC는 다른 조건도 값이 달라질 수 있으나 Boolean 마스킹으로 그 조건들이 Decision 결과에 영향을 줄 수 없음을 보인 상태에서 대상 조건의 독립 영향을 입증한다."
+    },
+    {
+      "fact_id": "static_analysis_complements_but_does_not_supply_execution_coverage_evidence",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_static_analysis_relation",
+      "current_statement": "정적분석은 프로그램을 실행하지 않고 제어 흐름, 데이터 흐름, 복잡도, 코딩규칙 및 잠재적 도달불가 코드를 분석한다. MC/DC의 실행 증거를 직접 대체하지 않는다.",
+      "restored_statement": "정적분석은 프로그램을 실행하지 않고 Control Flow, Data Flow, 복잡도, Coding Rule과 잠재적 도달불가 코드를 찾으며 MC/DC 실행 증거를 직접 대체하지 않는다."
+    },
+    {
+      "fact_id": "coverage_instrumentation_can_add_runtime_overhead_and_change_observed_execution",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_instrumentation_effect",
+      "current_statement": "커버리지 계측은 실행시간, 메모리, 태스크 스케줄링 및 최적화에 영향을 줄 수 있다. 대상 실행환경의 대표성, 계측 영향(probe effect) 및 결과 재현성을 평가한다.",
+      "restored_statement": "Coverage Instrumentation은 실행시간, 메모리, Task Scheduling과 최적화에 영향을 줄 수 있으므로 Target 환경 대표성, Probe Effect와 결과 재현성을 평가해야 한다."
+    },
+    {
+      "fact_id": "coverage_test_environment_represents_target_hardware_and_timing_conditions",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_target_environment",
+      "current_statement": "커버리지 시험은 가능한 한 대상 프로세서, 컴파일러, 실행환경 및 실제 스케줄링을 대표해야 한다. 호스트 시험만 수행하는 경우 하드웨어, 컴파일러 및 타이밍 차이를 별도로 보완한다.",
+      "restored_statement": "Coverage 시험은 가능한 한 Target Processor, Compiler, Runtime과 실제 Scheduling을 대표해야 하며 Host 시험만 사용하면 Hardware·Compiler·Timing 차이를 별도 보완해야 한다."
+    },
+    {
+      "fact_id": "structural_mcdc_coverage_is_one_vv_evidence_not_a_lifecycle_substitute",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_lifecycle_vv_boundary",
+      "current_statement": "MC/DC는 소프트웨어 수명주기의 검증·확인에 사용하는 구조적 커버리지 증거이며 요구사항 추적성, 독립성 및 검증·확인 활동을 대체하지 않는다.",
+      "restored_statement": "MC/DC는 소프트웨어 수명주기 검증·확인에서 사용하는 구조적 커버리지 증거이며, 요구사항 추적성·독립성·검증·확인 활동을 대체하지 않는다."
+    },
+    {
+      "fact_id": "mcdc_decision_coverage_does_not_replace_other_data_timing_and_boundary_analyses",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_control_data_flow_complement",
+      "current_statement": "MC/DC는 불리언 결정의 구조에 집중하는 평가이다. 초기화 누락, 데이터 결합, 경계값, 오버플로, 타이밍 및 경쟁조건은 정적분석, 데이터 흐름 분석 및 동적시험으로 보완한다.",
+      "restored_statement": "MC/DC는 Boolean Decision의 구조를 집중 평가하므로 초기화 누락, Data Coupling, 경계값, Overflow, Timing과 Race Condition은 정적분석·Data Flow·동적시험으로 별도 보완해야 한다."
+    },
+    {
+      "fact_id": "software_changes_trigger_regression_and_coverage_impact_review",
+      "topic_id": "safety_critical_software_structural_coverage_mcdc_static_dynamic_analysis",
+      "anchor_id": "mcdc_regression_change",
+      "current_statement": "불리언 식, 컴파일러, 생성도구, 라이브러리 또는 구성이 변경되면 영향을 받는 요구사항과 결정의 시험쌍 및 커버리지 보고서를 갱신하고 회귀시험을 수행한다.",
+      "restored_statement": "Boolean 식, Compiler, 생성도구, Library 또는 Configuration이 변경되면 영향받는 요구사항과 Decision의 Test Pair 및 Coverage Report를 갱신하고 회귀시험해야 한다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[25]",
+    "$.llm_profile.truth_schema[1]",
+    "$.llm_profile.truth_schema[13]",
+    "$.llm_profile.truth_schema[14]",
+    "$.llm_profile.truth_schema[7]",
+    "$.llm_profile.truth_schema[8]",
+    "$.llm_profile.truth_schema[24]",
+    "$.llm_profile.truth_schema[22]",
+    "$.llm_profile.truth_schema[27]",
+    "$.llm_profile.truth_schema[32]",
+    "$.llm_profile.truth_schema[26]",
+    "$.llm_profile.truth_schema[28]",
+    "$.anchors[25].statement",
+    "$.anchors[25].accepted_explanations[0]",
+    "$.anchors[25].claim",
+    "$.anchors[25].description",
+    "$.anchors[1].statement",
+    "$.anchors[1].accepted_explanations[0]",
+    "$.anchors[1].claim",
+    "$.anchors[1].description",
+    "$.anchors[13].statement",
+    "$.anchors[13].accepted_explanations[0]",
+    "$.anchors[13].claim",
+    "$.anchors[13].description",
+    "$.anchors[14].statement",
+    "$.anchors[14].accepted_explanations[0]",
+    "$.anchors[14].claim",
+    "$.anchors[14].description",
+    "$.anchors[7].statement",
+    "$.anchors[7].accepted_explanations[0]",
+    "$.anchors[7].claim",
+    "$.anchors[7].description",
+    "$.anchors[8].statement",
+    "$.anchors[8].accepted_explanations[0]",
+    "$.anchors[8].claim",
+    "$.anchors[8].description",
+    "$.anchors[24].statement",
+    "$.anchors[24].accepted_explanations[0]",
+    "$.anchors[24].claim",
+    "$.anchors[24].description",
+    "$.anchors[22].statement",
+    "$.anchors[22].accepted_explanations[0]",
+    "$.anchors[22].claim",
+    "$.anchors[22].description",
+    "$.anchors[27].statement",
+    "$.anchors[27].accepted_explanations[0]",
+    "$.anchors[27].claim",
+    "$.anchors[27].description",
+    "$.anchors[32].statement",
+    "$.anchors[32].claim",
+    "$.anchors[32].description",
+    "$.anchors[26].statement",
+    "$.anchors[26].accepted_explanations[0]",
+    "$.anchors[26].claim",
+    "$.anchors[26].description",
+    "$.anchors[28].statement",
+    "$.anchors[28].accepted_explanations[0]",
+    "$.anchors[28].claim",
+    "$.anchors[28].description"
+  ],
+  "score_effect": "none"
+}

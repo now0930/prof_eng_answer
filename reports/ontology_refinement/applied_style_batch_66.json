@@ -1,0 +1,369 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification",
+  "review_basis": "Direct before/after wording comparison; ambiguous scope deferred. JSON parse and exact reverse transformation checked. No independent technical approval or pytest claimed.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_31.json",
+  "applied_anchor_ids": [
+    "ieeq_scope_chain",
+    "ieeq_requirement_traceability",
+    "ieeq_emission_immunity_distinction",
+    "ieeq_emc_test_categories",
+    "ieeq_operating_mode_worst_case",
+    "ieeq_pretest_baseline",
+    "ieeq_acceptance_criteria_predefined",
+    "ieeq_temperature_transition_boundary",
+    "ieeq_condensation_condition",
+    "ieeq_humidity_recovery_check",
+    "ieeq_vibration_sine_random",
+    "ieeq_vibration_mounting",
+    "ieeq_post_vibration_inspection",
+    "ieeq_combined_environment_interaction",
+    "ieeq_measurement_instrument_control",
+    "ieeq_failure_evidence_capture",
+    "ieeq_failure_root_cause",
+    "ieeq_corrective_action_retest",
+    "ieeq_standard_edition_policy",
+    "ieeq_traceable_report"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "ieeq_emc_emi_distinction",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "ieeq_test_setup_representative",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "ieeq_in_test_monitoring",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "ieeq_temperature_operating_storage",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "ieeq_humidity_failure_mechanisms",
+      "reason": "TECHNICAL_REVIEW"
+    },
+    {
+      "anchor_id": "ieeq_vibration_functional_monitor",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "ieeq_uncertainty_margin",
+      "reason": "EQUIVALENCE_RECHECK"
+    },
+    {
+      "anchor_id": "ieeq_qualification_vs_field_troubleshooting",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "ieeq_topic2_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "ieeq_topic4_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "ieeq_topic5_boundary",
+      "reason": "RELATION_REVIEW"
+    },
+    {
+      "anchor_id": "ieeq_change_control_requalification",
+      "reason": "EQUIVALENCE_RECHECK"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json": "42d0f3ee4b0e4add3501da1bee158a38d8a86f74",
+    "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json": "54db5320b70cc9f749341566b974eca55b238184",
+    "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/model_answer.json": "b8119b4124aead488f069144a9e5750c7e8e13ba",
+    "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/topic_importance.json": "52c103a807c0aba68a8b21c123b2f546a732c7f6"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_scope_chain",
+      "before": "계측기 환경 Qualification은 사용환경과 적용 요구를 정의하고 시험항목·조건·DUT 상태·감시항목·합격기준을 정한 뒤 pre-test baseline→stress exposure→functional monitoring→post-test inspection→failure analysis/corrective action→re-test evidence로 적합성을 입증하는 과정이다.",
+      "after": "계측기 환경 적격성 평가(qualification)는 사용환경과 요구사항을 정의하고 시험항목, 조건, 시험대상(DUT) 상태, 감시항목 및 합격기준을 정하는 데서 시작한다. 시험 전 기준선, 환경 스트레스 노출, 기능감시, 시험 후 검사, 고장분석·시정조치 및 재시험 증적으로 적합성을 입증한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_requirement_traceability",
+      "before": "Qualification 시험조건은 적용 제품규격, 프로젝트 specification, 설치환경과 equipment intended use에서 추적되어야 하며 근거 없이 severity나 duration을 임의 선정하지 않는다.",
+      "after": "환경 적격성 시험조건은 적용 제품규격, 프로젝트 사양, 설치환경 및 장비의 의도된 사용목적에 추적되어야 한다. 근거 없이 시험 강도나 지속시간을 정하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_emission_immunity_distinction",
+      "before": "EMC qualification은 장비가 외부로 발생시키는 disturbance를 제한하는 emission과 외부 disturbance 하에서 기능을 유지하는 immunity를 구분하여 평가한다.",
+      "after": "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_emc_test_categories",
+      "before": "EMC 시험은 적용 요구에 따라 conducted/radiated emission, radiated/conducted RF immunity, ESD, EFT/burst, surge 및 전원·자기장 관련 immunity 같은 시험군에서 필요한 항목을 선택하며 모든 장비에 모든 시험을 동일 level로 적용하지 않는다.",
+      "after": "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_operating_mode_worst_case",
+      "before": "Qualification 중 DUT operating mode는 실제 기능을 대표하고 disturbance 발생 또는 susceptibility가 큰 상태를 포함하도록 선정하며, idle 상태 한 가지의 통과만으로 모든 운전모드를 대표한다고 보지 않는다.",
+      "after": "시험 중 DUT 운전모드는 실제 기능을 대표하고 방해 발생 또는 방해에 대한 취약성이 큰 상태를 포함하도록 선정한다. 유휴상태의 통과만으로 모든 운전모드를 대표하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_pretest_baseline",
+      "before": "Stress 적용 전에는 기능, output accuracy, communication, alarm/status, insulation/visual condition 등 필요한 baseline을 기록하여 시험 중·후 변화와 비교할 기준을 확보한다.",
+      "after": "스트레스 노출 전에는 기능, 출력 정확도, 통신, 알람·상태, 절연 및 외관 등 필요한 기준선 정보를 기록하여 시험 중·후 변화와 비교한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_acceptance_criteria_predefined",
+      "before": "합격기준은 시험 전에 허용 가능한 기능저하, 자동 recovery 여부, 수동 intervention 허용 여부와 시험 후 residual degradation을 정의해야 하며 결과를 본 뒤 기준을 바꾸지 않는다.",
+      "after": "시험 전 합격기준에는 허용 기능저하, 자동복구 여부, 수동개입 허용 여부 및 시험 후 잔류 성능저하를 정의한다. 결과를 확인한 뒤 기준을 변경하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_temperature_transition_boundary",
+      "before": "온도 환경시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 cycle이나 온도 변화율을 모든 계측기에 보편적으로 적용하지 않는다.",
+      "after": "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_condensation_condition",
+      "before": "Humidity qualification에서 condensation이 허용되는 시험인지 비응축 조건인지 구분해야 하며, 두 조건을 동일한 환경 stress로 취급하지 않는다.",
+      "after": "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_humidity_recovery_check",
+      "before": "습도 노출 후에는 요구된 recovery period와 표면상태를 고려하여 기능·insulation·corrosion evidence를 확인하며 건조 후 정상복귀만으로 시험 중 일시 failure를 무시하지 않는다.",
+      "after": "습도 노출 후에는 요구된 회복시간과 표면상태를 고려하여 기능, 절연 및 부식 증거를 확인한다. 건조 후 정상복귀만으로 시험 중 일시적 고장을 무시하지 않는다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_vibration_sine_random",
+      "before": "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다.",
+      "after": "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_vibration_mounting",
+      "before": "Vibration 시험의 fixture, mounting torque, orientation, cable restraint와 sensor location은 실제 설치조건을 대표해야 하며 fixture resonance나 과도한 cable support가 DUT 결과를 왜곡하지 않도록 한다.",
+      "after": "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_post_vibration_inspection",
+      "before": "Vibration 후에는 fastener/connector loosening, crack, fretting, cable/PCB/support damage와 calibration shift를 확인하여 단순 functional pass만으로 기계적 손상을 누락하지 않는다.",
+      "after": "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_combined_environment_interaction",
+      "before": "온도·습도·진동·EMC stress는 실제 현장에서 상호 영향을 줄 수 있으므로 qualification 결과 해석 시 test sequence, preconditioning과 이전 stress의 누적 영향을 기록하고 필요 시 requirement 기반 combined/sequential verification을 고려한다.",
+      "after": "온도, 습도, 진동 및 EMC 스트레스는 현장에서 상호 영향을 줄 수 있다. 시험순서, 사전처리 및 이전 스트레스의 누적 영향을 기록하고 필요한 경우 요구사항에 따른 복합·순차 검증을 고려한다.",
+      "occurrences": 3
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_measurement_instrument_control",
+      "before": "Qualification에 사용하는 chamber, field probe, accelerometer, power analyzer와 functional measurement instrument는 필요한 calibration/verification 상태와 measurement range를 확인하여 test evidence의 신뢰성을 확보한다.",
+      "after": "챔버, 전자기장 프로브, 가속도계, 전력분석기 및 기능 측정기기의 교정·검증 상태와 측정범위를 확인하여 시험 증적의 신뢰성을 확보한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_failure_evidence_capture",
+      "before": "Qualification failure 시에는 stress level/time, DUT mode, waveform/log, error code, reset/recovery 상태와 재현조건을 보존하여 root cause analysis가 가능한 evidence를 확보한다.",
+      "after": "적격성 시험 실패 시 스트레스 수준·시간, DUT 운전모드, 파형·로그, 오류코드, 리셋·복구 상태 및 재현조건을 보존하여 근본원인 분석에 활용한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_failure_root_cause",
+      "before": "Failure 분석은 source/stress→coupling or physical mechanism→affected circuit/function→observed symptom의 인과 chain으로 수행하고 증상만 보고 filter, shield, damping 재료를 임의 추가하지 않는다.",
+      "after": "고장분석은 스트레스 발생원, 결합경로 또는 물리적 메커니즘, 영향받은 회로·기능 및 관측 증상을 인과관계로 연결한다. 증상만으로 필터, 차폐 또는 감쇠재를 임의 추가하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_corrective_action_retest",
+      "before": "Corrective action 후에는 변경 영향 범위를 확인하고 실패 시험의 재시험뿐 아니라 변경으로 영향을 받을 수 있는 관련 qualification을 risk 기반으로 재검증하여 closure evidence를 남긴다.",
+      "after": "시정조치 후 변경 영향범위를 평가하고 실패 시험뿐 아니라 변경의 영향을 받을 수 있는 관련 적격성 시험을 위험도에 따라 재검증하여 종결 증적을 남긴다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_standard_edition_policy",
+      "before": "EMC·환경시험의 표준 edition, test level, severity, dwell time, sweep range와 acceptance class는 적용 규정·제품군·프로젝트 specification에서 결정되므로 출처 없이 특정 값을 고정하지 않는다.",
+      "after": "EMC·환경시험의 표준 판본, 시험수준, 강도, 유지시간, 스윕 범위 및 합격등급은 적용 규정, 제품군 및 프로젝트 사양에 따라 결정한다. 근거 없이 특정값을 고정하지 않는다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/fact_anchor.json",
+      "anchor_id": "ieeq_traceable_report",
+      "before": "Qualification report는 requirement ID, DUT configuration/serial or revision, software/firmware version, setup, test equipment, conditions, deviations, raw/summary result, failure/corrective action과 final disposition을 추적 가능하게 남긴다.",
+      "after": "적격성 시험보고서에는 요구사항 ID, DUT 구성과 일련번호 또는 개정번호, 소프트웨어·펌웨어 버전, 시험구성, 장비, 조건, 편차, 원시·요약 결과, 고장·시정조치 및 최종 판정을 추적 가능하게 기록한다.",
+      "occurrences": 4
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_scope_chain",
+      "before": "계측기 환경 Qualification은 사용환경과 적용 요구를 정의하고 시험항목·조건·DUT 상태·감시항목·합격기준을 정한 뒤 pre-test baseline→stress exposure→functional monitoring→post-test inspection→failure analysis/corrective action→re-test evidence로 적합성을 입증하는 과정이다.",
+      "after": "계측기 환경 적격성 평가(qualification)는 사용환경과 요구사항을 정의하고 시험항목, 조건, 시험대상(DUT) 상태, 감시항목 및 합격기준을 정하는 데서 시작한다. 시험 전 기준선, 환경 스트레스 노출, 기능감시, 시험 후 검사, 고장분석·시정조치 및 재시험 증적으로 적합성을 입증한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_requirement_traceability",
+      "before": "Qualification 시험조건은 적용 제품규격, 프로젝트 specification, 설치환경과 equipment intended use에서 추적되어야 하며 근거 없이 severity나 duration을 임의 선정하지 않는다.",
+      "after": "환경 적격성 시험조건은 적용 제품규격, 프로젝트 사양, 설치환경 및 장비의 의도된 사용목적에 추적되어야 한다. 근거 없이 시험 강도나 지속시간을 정하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_emission_immunity_distinction",
+      "before": "EMC qualification은 장비가 외부로 발생시키는 disturbance를 제한하는 emission과 외부 disturbance 하에서 기능을 유지하는 immunity를 구분하여 평가한다.",
+      "after": "EMC 적격성 평가는 장비가 외부에 발생시키는 방해의 방출(emission)과 외부 방해에 대해 기능을 유지하는 내성(immunity)을 구분한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_emc_test_categories",
+      "before": "EMC 시험은 적용 요구에 따라 conducted/radiated emission, radiated/conducted RF immunity, ESD, EFT/burst, surge 및 전원·자기장 관련 immunity 같은 시험군에서 필요한 항목을 선택하며 모든 장비에 모든 시험을 동일 level로 적용하지 않는다.",
+      "after": "EMC 시험은 적용 요구에 따라 전도·복사 방출, 전도·복사 RF 내성, ESD, EFT/burst, 서지, 전원 및 자기장 관련 내성 등 필요한 시험을 선정한다. 모든 장비에 동일 항목과 수준을 적용하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_operating_mode_worst_case",
+      "before": "Qualification 중 DUT operating mode는 실제 기능을 대표하고 disturbance 발생 또는 susceptibility가 큰 상태를 포함하도록 선정하며, idle 상태 한 가지의 통과만으로 모든 운전모드를 대표한다고 보지 않는다.",
+      "after": "시험 중 DUT 운전모드는 실제 기능을 대표하고 방해 발생 또는 방해에 대한 취약성이 큰 상태를 포함하도록 선정한다. 유휴상태의 통과만으로 모든 운전모드를 대표하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_pretest_baseline",
+      "before": "Stress 적용 전에는 기능, output accuracy, communication, alarm/status, insulation/visual condition 등 필요한 baseline을 기록하여 시험 중·후 변화와 비교할 기준을 확보한다.",
+      "after": "스트레스 노출 전에는 기능, 출력 정확도, 통신, 알람·상태, 절연 및 외관 등 필요한 기준선 정보를 기록하여 시험 중·후 변화와 비교한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_acceptance_criteria_predefined",
+      "before": "합격기준은 시험 전에 허용 가능한 기능저하, 자동 recovery 여부, 수동 intervention 허용 여부와 시험 후 residual degradation을 정의해야 하며 결과를 본 뒤 기준을 바꾸지 않는다.",
+      "after": "시험 전 합격기준에는 허용 기능저하, 자동복구 여부, 수동개입 허용 여부 및 시험 후 잔류 성능저하를 정의한다. 결과를 확인한 뒤 기준을 변경하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_temperature_transition_boundary",
+      "before": "온도 환경시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 cycle이나 온도 변화율을 모든 계측기에 보편적으로 적용하지 않는다.",
+      "after": "온도시험의 종류와 수준은 제품의 운용·보관 조건 및 적용 요구에 따라 정한다. 특정 사이클이나 온도변화율을 모든 계측기에 공통 적용하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_condensation_condition",
+      "before": "Humidity qualification에서 condensation이 허용되는 시험인지 비응축 조건인지 구분해야 하며, 두 조건을 동일한 환경 stress로 취급하지 않는다.",
+      "after": "습도 적격성 시험에서는 결로가 허용되는 조건과 비응축 조건을 구분한다. 두 조건을 동일한 환경 스트레스로 취급하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_humidity_recovery_check",
+      "before": "습도 노출 후에는 요구된 recovery period와 표면상태를 고려하여 기능·insulation·corrosion evidence를 확인하며 건조 후 정상복귀만으로 시험 중 일시 failure를 무시하지 않는다.",
+      "after": "습도 노출 후에는 요구된 회복시간과 표면상태를 고려하여 기능, 절연 및 부식 증거를 확인한다. 건조 후 정상복귀만으로 시험 중 일시적 고장을 무시하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_vibration_sine_random",
+      "before": "Vibration qualification은 적용 환경에 따라 sine sweep/resonance search, endurance 또는 random vibration 등 필요한 profile을 선택하며 시험 profile과 axis는 requirement에 추적되어야 한다.",
+      "after": "진동 적격성 시험은 적용환경에 따라 정현파 스윕·공진 탐색, 내구시험 또는 랜덤 진동 등 필요한 프로파일을 선정한다. 시험 프로파일과 축은 요구사항에 추적되어야 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_vibration_mounting",
+      "before": "Vibration 시험의 fixture, mounting torque, orientation, cable restraint와 sensor location은 실제 설치조건을 대표해야 하며 fixture resonance나 과도한 cable support가 DUT 결과를 왜곡하지 않도록 한다.",
+      "after": "진동시험의 치구, 체결 토크, 방향, 케이블 구속 및 센서 위치는 실제 설치조건을 대표하도록 구성한다. 치구 공진이나 과도한 케이블 지지가 DUT 결과를 왜곡하지 않도록 한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_post_vibration_inspection",
+      "before": "Vibration 후에는 fastener/connector loosening, crack, fretting, cable/PCB/support damage와 calibration shift를 확인하여 단순 functional pass만으로 기계적 손상을 누락하지 않는다.",
+      "after": "진동시험 후에는 체결부·커넥터 풀림, 균열, 프레팅, 케이블·PCB·지지부 손상 및 교정값 이동을 확인한다. 기능시험 합격만으로 기계적 손상을 배제하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_combined_environment_interaction",
+      "before": "온도·습도·진동·EMC stress는 실제 현장에서 상호 영향을 줄 수 있으므로 qualification 결과 해석 시 test sequence, preconditioning과 이전 stress의 누적 영향을 기록하고 필요 시 requirement 기반 combined/sequential verification을 고려한다.",
+      "after": "온도, 습도, 진동 및 EMC 스트레스는 현장에서 상호 영향을 줄 수 있다. 시험순서, 사전처리 및 이전 스트레스의 누적 영향을 기록하고 필요한 경우 요구사항에 따른 복합·순차 검증을 고려한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_measurement_instrument_control",
+      "before": "Qualification에 사용하는 chamber, field probe, accelerometer, power analyzer와 functional measurement instrument는 필요한 calibration/verification 상태와 measurement range를 확인하여 test evidence의 신뢰성을 확보한다.",
+      "after": "챔버, 전자기장 프로브, 가속도계, 전력분석기 및 기능 측정기기의 교정·검증 상태와 측정범위를 확인하여 시험 증적의 신뢰성을 확보한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_failure_evidence_capture",
+      "before": "Qualification failure 시에는 stress level/time, DUT mode, waveform/log, error code, reset/recovery 상태와 재현조건을 보존하여 root cause analysis가 가능한 evidence를 확보한다.",
+      "after": "적격성 시험 실패 시 스트레스 수준·시간, DUT 운전모드, 파형·로그, 오류코드, 리셋·복구 상태 및 재현조건을 보존하여 근본원인 분석에 활용한다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_failure_root_cause",
+      "before": "Failure 분석은 source/stress→coupling or physical mechanism→affected circuit/function→observed symptom의 인과 chain으로 수행하고 증상만 보고 filter, shield, damping 재료를 임의 추가하지 않는다.",
+      "after": "고장분석은 스트레스 발생원, 결합경로 또는 물리적 메커니즘, 영향받은 회로·기능 및 관측 증상을 인과관계로 연결한다. 증상만으로 필터, 차폐 또는 감쇠재를 임의 추가하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_corrective_action_retest",
+      "before": "Corrective action 후에는 변경 영향 범위를 확인하고 실패 시험의 재시험뿐 아니라 변경으로 영향을 받을 수 있는 관련 qualification을 risk 기반으로 재검증하여 closure evidence를 남긴다.",
+      "after": "시정조치 후 변경 영향범위를 평가하고 실패 시험뿐 아니라 변경의 영향을 받을 수 있는 관련 적격성 시험을 위험도에 따라 재검증하여 종결 증적을 남긴다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_standard_edition_policy",
+      "before": "EMC·환경시험의 표준 edition, test level, severity, dwell time, sweep range와 acceptance class는 적용 규정·제품군·프로젝트 specification에서 결정되므로 출처 없이 특정 값을 고정하지 않는다.",
+      "after": "EMC·환경시험의 표준 판본, 시험수준, 강도, 유지시간, 스윕 범위 및 합격등급은 적용 규정, 제품군 및 프로젝트 사양에 따라 결정한다. 근거 없이 특정값을 고정하지 않는다.",
+      "occurrences": 1
+    },
+    {
+      "path": "rubrics/topic_packs/instrumentation_environmental_emc_emi_temperature_humidity_vibration_qualification/logic_check.json",
+      "anchor_id": "ieeq_traceable_report",
+      "before": "Qualification report는 requirement ID, DUT configuration/serial or revision, software/firmware version, setup, test equipment, conditions, deviations, raw/summary result, failure/corrective action과 final disposition을 추적 가능하게 남긴다.",
+      "after": "적격성 시험보고서에는 요구사항 ID, DUT 구성과 일련번호 또는 개정번호, 소프트웨어·펌웨어 버전, 시험구성, 장비, 조건, 편차, 원시·요약 결과, 고장·시정조치 및 최종 판정을 추적 가능하게 기록한다.",
+      "occurrences": 1
+    }
+  ]
+}

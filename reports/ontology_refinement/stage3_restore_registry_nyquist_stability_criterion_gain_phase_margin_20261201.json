@@ -1,0 +1,82 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+  "rows": [
+    {
+      "fact_id": "nyquist_negative_feedback_characteristic_equation",
+      "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+      "anchor_id": "closed_loop_characteristic_equation",
+      "current_statement": "표준 음의 피드백 시스템의 폐루프 특성방정식은 1+L(s)=0이다.",
+      "restored_statement": "표준 음의 피드백에서 폐루프 특성방정식은 1+L(s)=0이다."
+    },
+    {
+      "fact_id": "nyquist_contour_and_mapping",
+      "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+      "anchor_id": "nyquist_contour_and_mapping",
+      "current_statement": "Nyquist 경로(contour)는 열린 우반평면을 둘러싸며, 이 경로를 루프 전달함수 L(s)에 의해 복소평면에 사상한다.",
+      "restored_statement": "Nyquist contour는 열린 우반평면을 둘러싸고 그 경로를 L(s) 평면에 사상한다."
+    },
+    {
+      "fact_id": "open_loop_rhp_poles_count",
+      "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+      "anchor_id": "open_loop_rhp_poles_count",
+      "current_statement": "P는 루프 전달함수 L(s)의 열린 우반평면 극점 수이며 중복도를 포함한다.",
+      "restored_statement": "P는 L(s)의 열린 우반평면 극점 수이며 중복도를 포함해 계산한다."
+    },
+    {
+      "fact_id": "imaginary_axis_pole_indentation",
+      "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+      "anchor_id": "imaginary_axis_pole_indentation",
+      "current_statement": "개루프 극점이 허수축 위에 있으면 Nyquist 경로가 해당 극점을 지나지 않도록 작은 반원으로 우회한다.",
+      "restored_statement": "허수축 위 개루프 극점은 Nyquist contour가 극점을 통과하지 않도록 작은 반원으로 우회한다."
+    },
+    {
+      "fact_id": "conjugate_symmetry",
+      "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+      "anchor_id": "conjugate_symmetry",
+      "current_statement": "실계수 전달함수는 L(−jω)=L(jω)*를 만족하므로 음의 주파수 궤적은 양의 주파수 궤적과 실수축에 대해 대칭이다.",
+      "restored_statement": "실계수 전달함수는 L(-jω)=L(jω)*이므로 음의 주파수 궤적이 실수축 대칭이다."
+    },
+    {
+      "fact_id": "gain_margin_definition",
+      "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+      "anchor_id": "gain_margin_definition",
+      "current_statement": "이득여유는 위상교차주파수에서 GM=1/|L(jω_pc)|로 계산한다.",
+      "restored_statement": "gain margin은 phase crossover frequency에서 GM=1/|L(jω_pc)|로 계산한다."
+    },
+    {
+      "fact_id": "time_delay_phase_effect",
+      "topic_id": "nyquist_stability_criterion_gain_phase_margin",
+      "anchor_id": "time_delay_phase_effect",
+      "current_statement": "순수 시간지연 e^(−sT)의 주파수응답 크기는 1이며 위상은 −ωT만큼 지연된다.",
+      "restored_statement": "순수 시간지연 e^(-sT)는 크기가 1이고 위상을 -ωT만큼 추가 지연시킨다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[0]",
+    "$.llm_profile.truth_schema[1]",
+    "$.llm_profile.truth_schema[4]",
+    "$.llm_profile.truth_schema[7]",
+    "$.llm_profile.truth_schema[8]",
+    "$.llm_profile.truth_schema[9]",
+    "$.llm_profile.truth_schema[12]",
+    "$.anchors[0].statement",
+    "$.core_facts[0]",
+    "$.anchors[1].statement",
+    "$.core_facts[1]",
+    "$.anchors[4].statement",
+    "$.core_facts[4]",
+    "$.anchors[7].statement",
+    "$.core_facts[7]",
+    "$.anchors[8].statement",
+    "$.core_facts[8]",
+    "$.anchors[9].statement",
+    "$.core_facts[9]",
+    "$.anchors[12].statement",
+    "$.core_facts[12]"
+  ],
+  "score_effect": "none"
+}

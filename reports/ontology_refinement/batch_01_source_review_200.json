@@ -1,0 +1,2020 @@
+{
+  "schema_version": "engineering_knowledge_review.v1",
+  "batch": 1,
+  "status": "FIRST_PASS_TRIAGE_COMPLETE_NOT_APPROVED",
+  "source": "Lessons In Industrial Instrumentation v2.32, retrieved passages; printed pages",
+  "queue_blob": "90e161b5f9b43ef2d1f7036f2be49af4c0576a71",
+  "total": 200,
+  "counts": {
+    "UNVERIFIED": 73,
+    "SUPPORTED_WITH_SCOPE": 34,
+    "PARTIALLY_SUPPORTED": 85,
+    "INTERNAL_POLICY": 5,
+    "DERIVED_WITH_SCOPE": 3
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "valve_authority_physical_meaning",
+      "statement": "밸브 권한(Valve Authority)은 정의된 운전점과 시스템 경계에서 가변 압력강하 중 제어밸브가 담당하는 비율이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "authority_simple_series_formula",
+      "statement": "단순 직렬 배관계의 설계점에서 밸브 권한은 밸브 압력강하를 밸브와 나머지 가변 시스템 저항의 압력강하 합으로 나눈 값으로 표현할 수 있다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "authority_system_boundary_definition",
+      "statement": "밸브 권한을 계산하기 전에 밸브, 배관저항, 펌프곡선, 정수두, 바이패스 및 병렬분기를 포함한 시스템 경계를 정의한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "pressure_drop_redistribution_with_flow",
+      "statement": "유량이 변하면 밸브와 배관계 사이의 압력강하 분배도 변한다. 배관 마찰손실은 일반적으로 유량 변화에 따라 크게 달라진다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "low_authority_installed_characteristic_distortion",
+      "statement": "밸브 권한이 낮으면 밸브 개도와 실제 유량 사이의 관계가 고유특성에서 크게 벗어날 수 있다. 왜곡의 방향과 크기는 밸브 고유특성과 시스템 저항에 따라 달라진다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "authority_not_fixed_universal_target",
+      "statement": "권장 밸브 권한은 제어목적, 에너지 소비, 펌프 여유, 운전범위 및 허용 이득변동에 따라 달라지므로 단일 고정값을 모든 계통의 합격 기준으로 사용하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "oversizing_low_normal_travel",
+      "statement": "과대 선정된 밸브는 요구 유량을 낮은 개도에서 처리하게 된다. 낮은 정상 운전 개도는 유효 행정의 활용도와 실제 제어 분해능을 저하시킬 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 pp.2186–2187; §27.13 pp.2200–2202",
+      "scope": "Oversizing and variable sensitivity discussed; low-travel resolution and local gain effects require application-specific evidence."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "oversizing_reduces_effective_valve_drop",
+      "statement": "같은 유량에서 과도하게 큰 유량 용량은 밸브 저항과 밸브 압력강하를 낮출 수 있으며 그 결과 Authority와 설치 특성이 불리해질 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "oversizing_increases_local_gain_sensitivity",
+      "statement": "밸브 과대 선정은 낮은 개도에서 국부 설치이득을 크게 하거나 불균일하게 만들 수 있으며 불감대와 분해능의 상대적 영향도 증가시킬 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 pp.2186–2187; §27.13 pp.2200–2202",
+      "scope": "Oversizing and variable sensitivity discussed; low-travel resolution and local gain effects require application-specific evidence."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "inherent_gain_constant_pressure_drop",
+      "statement": "고유 밸브 이득은 밸브 차압을 일정하게 유지한 시험조건에서 개도에 대한 고유 유량 또는 유량계수의 국부 기울기이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "installed_gain_actual_system_slope",
+      "statement": "설치 밸브 이득은 실제 시스템에서 밸브 개도에 대한 실제 유량의 국부 변화율이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "installed_gain_operating_point_dependency",
+      "statement": "설치이득은 유량, 개도, 밸브 차압 및 시스템 저항의 변화에 따라 달라지므로 전체 운전범위에서 하나의 상수로 취급하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "installed_gain_differs_from_inherent_gain",
+      "statement": "밸브 차압이 개도와 유량에 따라 변하므로 설치이득과 고유이득은 서로 다를 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "process_gain_operating_point_dependency",
+      "statement": "공정이득은 유량, 부하, 열·물질수지 및 운전점에 따라 달라질 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "Ch.30 p.2420; §27.13 pp.2200–2202",
+      "scope": "Process dynamics and sensitivity illustrated; full operating-point dependence or gain-product formulation not explicitly recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "loop_gain_component_product",
+      "statement": "루프의 정적 민감도는 controller, actuator·positioner, installed valve, process와 measurement gain의 결합으로 해석할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "Ch.30 p.2420; §27.13 pp.2200–2202",
+      "scope": "Process dynamics and sensitivity illustrated; full operating-point dependence or gain-product formulation not explicitly recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "valve_process_gain_compensation",
+      "statement": "설치 밸브 이득의 변화와 공정이득의 변화가 서로 보상되면 운전범위에 따른 루프이득 변동을 줄일 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "equal_percentage_compensation_is_conditional",
+      "statement": "등비율특성은 유량 증가에 따라 감소하는 공정이득이나 변화하는 밸브 차압을 보상하는 데 유리할 수 있으나 모든 공정의 루프이득을 완전히 일정하게 만들지는 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "gain_variation_affects_control_performance",
+      "statement": "운전점별 루프이득의 변화가 크면 한 운전점에서 조정한 제어기가 다른 운전점에서 과민하거나 둔감하게 동작할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "control_range_gain_acceptance_concept",
+      "statement": "Control range는 정의한 gain 또는 성능 허용 기준을 만족하며 제어 가능한 운전 범위로 해석할 수 있으며 허용 기준은 공정과 평가 방법에 따라 명시한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "rangeability_controllable_cv_ratio",
+      "statement": "정격 또는 고유 레인지어빌리티(rangeability)는 명시된 시험조건에서 최대 제어 가능 Cv와 최소 제어 가능 Cv의 비이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "rangeability_not_travel_ratio",
+      "statement": "레인지어빌리티는 최대 개도와 최소 개도의 단순 비가 아니다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "installed_rangeability_flow_ratio",
+      "statement": "설치 레인지어빌리티는 실제 계통에서 안정적이고 반복 가능하게 제어할 수 있는 최대 유량과 최소 유량의 비이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "installed_rangeability_differs_from_rated",
+      "statement": "가변 차압, 배관 저항, actuator·valve 비선형성과 측정 한계 때문에 installed rangeability는 catalog rangeability보다 작거나 다를 수 있다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "process_turndown_distinct_from_rangeability",
+      "statement": "공정 턴다운비는 공정이 요구하는 최대 운전량과 최소 운전량의 비이며 밸브 레인지어빌리티와 구분한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "minimum_controllable_flow_limits",
+      "statement": "최소 제어 가능 유량은 시트 누설, 트림 형상, 레이놀즈수 영향, 구동기·밸브의 분해능, 불감대, 스틱션 및 측정잡음의 영향을 받는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "seat_leakage_not_minimum_control_flow",
+      "statement": "시트 누설량이 작거나 0에 가깝더라도 최소 제어 가능 유량이 0이 되는 것은 아니다. 밸브의 차단 성능과 조절 성능은 구분한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "min_normal_max_operating_point_validation",
+      "statement": "Installed performance는 minimum, normal과 maximum flow에서 travel, pressure drop, gain과 제어 여유를 모두 검증해야 한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2204 (related only)",
+      "scope": "Exact authority/rangeability definition, limits or acceptance procedure not recovered; no source approval."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_authority_rangeability_gain_installed_performance/fact_anchor.json",
+      "blob": "04dd33f0af9f6077cb26bc7dccaa1884858aa903",
+      "anchor_id": "gain_curve_installed_curve_final_verification",
+      "statement": "최종 선정은 설치 유량특성곡선, 설치이득곡선, 공정이득 및 실제 운전점 자료를 종합하여 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "liquid_pressure_profile_scope",
+      "statement": "액체 제어밸브의 공동현상, 플래싱 및 초크 유동을 해석하려면 P1, Pvc, P2, Pv 및 Pc의 압력관계를 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "absolute_pressure_basis_liquid_phase_change",
+      "statement": "P1, P2, Pvc, Pv 및 Pc는 동일한 압력단위의 절대압력으로 나타낸다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "vapor_pressure_operating_temperature",
+      "statement": "Pv는 운전온도에서 액체의 증기압이며 온도가 변하면 다시 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "thermodynamic_critical_pressure_meaning",
+      "statement": "Pc는 액체의 열역학적 임계압력이며 밸브의 압력회복계수가 아니다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "vena_contracta_minimum_pressure",
+      "statement": "밸브의 제한부를 통과하는 액체의 국부 최저압력은 베나 콘트랙타 부근의 압력 Pvc로 나타낸다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213",
+      "scope": "Pressure minimum, local vapor formation and recovery directly illustrated; applies to throttled liquid."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "vapor_formation_condition",
+      "statement": "Pvc가 Pv보다 낮으면 국부적으로 증기가 발생할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213",
+      "scope": "Pressure minimum, local vapor formation and recovery directly illustrated; applies to throttled liquid."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "downstream_pressure_recovery",
+      "statement": "베나 콘트랙타 이후에는 운동에너지의 일부가 정압으로 회복되어 압력이 P2까지 상승한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213",
+      "scope": "Pressure minimum, local vapor formation and recovery directly illustrated; applies to throttled liquid."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "pressure_recovery_factor_fl_meaning",
+      "statement": "FL은 밸브 단독의 압력회복 특성을 나타내는 제조사 계수이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14 p.2222",
+      "scope": "Pressure recovery factor and staged pressure drops are illustrated; manufacturer-specific values and actual stage margins require design data."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "fl_direction_and_cavitation_susceptibility",
+      "statement": "낮은 FL은 큰 압력회복 및 낮은 Pvc를 의미할 수 있으므로 공동현상 발생 가능성을 증가시킬 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "fl_style_trim_travel_dependency",
+      "statement": "FL은 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "critical_pressure_ratio_factor_ff",
+      "statement": "일반적인 관계에서 FF는 Pv/Pc의 함수이며 열역학적 임계압력의 영향을 보정한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "bare_valve_liquid_choked_limit",
+      "statement": "일반적인 밸브 단독의 액체 초크 한계 차압은 FL²(P1−FF·Pv)의 형태로 나타낸다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "piping_geometry_factor_fp_liquid",
+      "statement": "액체 밸브 용량 산정의 FP는 밸브에 직접 연결된 축소관, 확대관 및 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "combined_recovery_factor_flp",
+      "statement": "FLP는 밸브와 직접 연결된 배관부속을 포함한 조립체의 압력회복 특성을 나타낸다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "fitting_adjusted_liquid_choked_limit",
+      "statement": "일반적인 배관부속 포함 액체 초크 한계 차압은 (FLP/FP)²(P1−FF·Pv)의 형태로 나타낸다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "effective_liquid_sizing_pressure_drop",
+      "statement": "액체 용량 산정에 사용하는 유효 차압 ΔPsizing은 실제 차압과 액체 초크 한계 차압 중 작은 값이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "liquid_choked_flow_capacity_limit",
+      "statement": "액체 초크 유동은 하류압력을 낮춰도 유량 증가가 제한되는 유량 용량의 한계이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213",
+      "scope": "Liquid vapor expansion limits flow capacity; exact downstream-pressure plateau not explicitly established in retrieved passage."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "liquid_choked_flow_not_zero",
+      "statement": "액체 초크 유동은 유량이 정지하거나 0이 되는 상태가 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213",
+      "scope": "Liquid vapor expansion limits flow capacity; exact downstream-pressure plateau not explicitly established in retrieved passage."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "cavitation_classification",
+      "statement": "Pvc<Pv이고 P2>Pv이면 vapor bubble이 형성된 뒤 downstream pressure recovery로 collapse하는 cavitation이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "flashing_classification",
+      "statement": "Pvc<Pv이고 P2<Pv이면 증기가 하류까지 지속되는 플래싱(flashing)이다. P2=Pv는 포화 경계이며 이 등식만으로 지속 플래싱을 단정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "cavitation_flashing_commonality",
+      "statement": "Cavitation과 flashing은 모두 Pvc<Pv에서 local vapor formation이 시작된다는 공통점이 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "cavitation_flashing_difference",
+      "statement": "공동현상은 압력회복에 따른 기포 붕괴가, 플래싱은 하류에서 지속되는 증기 유동이 핵심이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "cavitation_inception_development_damage_levels",
+      "statement": "초기, 발달 및 손상성 공동현상은 운전조건과 제조사의 평가 기준에 따라 구분하며 하나의 보편적인 임계값으로 고정하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "cavitation_damage_mechanism",
+      "statement": "Cavitation bubble collapse는 local microjet와 shock pressure를 만들어 pitting, vibration, erosion과 trim·body damage를 유발할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "flashing_damage_mechanism",
+      "statement": "Flashing은 persistent two-phase high-velocity jet와 liquid-droplet impact에 의해 downstream erosion을 유발할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "choked_vapor_damage_axes_separated",
+      "statement": "초크 유동 여부, 증기 발생 여부 및 물리적 손상 정도는 서로 다른 판단 기준이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "liquid_phase_change_operating_cases",
+      "statement": "액체 제어밸브의 상변화 검토는 설계에서 정의한 최소·정상·최대 및 기타 운전조건별 유량, 압력 및 온도를 적용한다. 기동·정지 조건은 해당 운전이 설계범위에 포함되고 상변화 또는 용량 산정에 영향을 줄 때 평가하며 모든 변수 조합을 근거 없이 의무화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "increase_downstream_pressure_prevention",
+      "statement": "Process에서 가능한 경우 downstream pressure를 높이면 bubble collapse risk를 줄이거나 vapor formation margin을 개선할 수 있다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "reduce_liquid_temperature_prevention",
+      "statement": "물의 액체–증기 평형 범위에서 온도를 낮추면 포화증기압 Pv가 낮아진다. 조성과 절대압력 분포가 같다면 Pvc·P2와 Pv 사이의 압력 여유가 증가할 수 있다. 이 사실만으로 공동현상, 플래싱 또는 손상 방지를 보장하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "reduce_total_pressure_drop_prevention",
+      "statement": "밸브 전후의 전체 차압을 줄이면 베나 콘트랙타의 압력 저하와 액체 초크 유동의 가능성을 줄일 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "pressure_drop_staging_prevention",
+      "statement": "직렬 제한부 또는 다단 트림으로 차압을 분할하면 각 단계의 국부압력이 Pv 아래로 과도하게 떨어지는 것을 줄일 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14 p.2222",
+      "scope": "Pressure recovery factor and staged pressure drops are illustrated; manufacturer-specific values and actual stage margins require design data."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "higher_fl_low_recovery_selection",
+      "statement": "FL이 큰 저압력회복형 밸브 또는 트림은 동일한 공정조건에서 공동현상에 대한 저항성을 높일 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "flashing_service_geometry_location",
+      "statement": "Flashing은 밸브 출구압력이 액체 증기압보다 낮아 기액 2상으로 남는 계통현상이며, 밸브가 이를 단독으로 방지할 수는 없다. 손상 저감설계에서는 적용 유량·압력·유체 조건을 고려하고, 하류 유속과 충돌을 줄이는 적절한 outlet/body geometry, 하류 배관조건과 침식이 발생하는 재질·표면을 적용상 검토한다. 손상 크기를 하나의 보편식이나 고정된 배관형상으로 단정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "anti_cavitation_trim_not_flashing_cure",
+      "statement": "공동현상 방지 트림은 차압을 분할하여 공동현상을 억제한다. 이미 하류에 지속되는 플래싱 증기를 재응축하는 장치는 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.2 p.2213; §27.14 pp.2218,2222",
+      "scope": "Vapor formation, recovery, damage and low-FL susceptibility supported in part; precise phase boundaries, complete pressure variables, thermal dependence or design constraints not all established. Textbook uses flashing for initial local boiling; do not silently equate terminology."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "vendor_crosscheck_liquid_phase_change",
+      "statement": "Vendor result는 Pv, Pc, FF, FL, FP, FLP, selected travel, pressure cases와 hand calculation으로 교차 검증한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 p.2190; §27.14 pp.2213,2222 (related only)",
+      "scope": "Exact IEC/ISA sizing coefficients, thresholds, design review rules or mitigation claim require direct source. For downstream-pressure mitigation distinguish suppressing formation from increasing collapse of existing bubbles."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_cavitation_flashing_choked_flow_damage_prevention/fact_anchor.json",
+      "blob": "5cb03eb9d54f43f24e691d28357c6f9adc8d33a6",
+      "anchor_id": "topic9_topic14_handoff",
+      "statement": "이 저장소의 Topic 소유권 계약에서 hydrodynamic-noise prediction은 현재 control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim인 Topic 9가, hardfacing alloy와 severe-service material 상세는 현재 control_valve_severe_service_high_low_flow_temperature_cryogenic_particles인 Topic 14가 담당한다. 이는 저장소 내부 handoff이며 보편적인 공학 규칙은 아니다.",
+      "source_support": "INTERNAL_POLICY",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Repository ownership/handoff wording, not universal engineering fact; contract not independently checked."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_inherent_characteristic_definition",
+      "statement": "고유 유량특성(Inherent Flow Characteristic)은 유체조건과 밸브 전후 차압을 일정한 기준조건으로 유지했을 때 밸브 개도와 유량계수 또는 이에 비례하는 유량 사이의 관계이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_installed_characteristic_definition",
+      "statement": "설치 유량특성(Installed Flow Characteristic)은 밸브를 실제 배관계에 설치했을 때 밸브 개도와 실제 유량 사이에 나타나는 관계이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_inherent_installed_distinction",
+      "statement": "고유특성은 밸브와 트림 자체의 기준특성이고 설치특성은 밸브와 공정 시스템의 결합특성이므로 두 개념을 구분한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_normalized_travel_relative_capacity",
+      "statement": "유량특성곡선은 일반적으로 정규화 개도 x=l/l_rated와 상대 유량계수 y=Cv/Cv_rated의 관계로 비교한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_flow_valve_dp_dependency_boundary",
+      "statement": "비압축성·비초크 조건에서 유량은 정성적으로 Q∝Cv(x)√(ΔPv(x)/SG)의 관계를 따른다. 실제 유량은 밸브 유량계수와 차압의 결합 결과이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_linear_characteristic_definition",
+      "statement": "이상적인 선형특성은 밸브 개도가 동일한 크기로 증가할 때마다 유량계수가 같은 절대량만큼 증가하는 특성이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_equal_percentage_characteristic_definition",
+      "statement": "등비율특성은 동일한 개도 증가마다 현재 유량계수에 대해 같은 비율로 증가하는 특성이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2204,2206",
+      "scope": "Illustrated equal-percentage and quick-opening curves support qualitative shape; exact incremental definition/exponential expression not recovered verbatim."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_equal_percentage_exponential_relation",
+      "statement": "이상적인 Equal Percentage 곡선은 y=R^(x-1)과 같이 relative Cv가 travel에 대해 지수적으로 증가하는 형태로 표현할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2204,2206",
+      "scope": "Illustrated equal-percentage and quick-opening curves support qualitative shape; exact incremental definition/exponential expression not recovered verbatim."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_equal_percentage_absolute_increment",
+      "statement": "등비율특성에서는 유량계수가 같은 비율로 증가하므로 동일한 개도 변화에 대한 절대 Cv 증가량은 저개도에서 작고 고개도에서 크다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2204,2206",
+      "scope": "Illustrated equal-percentage and quick-opening curves support qualitative shape; exact incremental definition/exponential expression not recovered verbatim."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_quick_opening_characteristic_definition",
+      "statement": "Quick Opening Characteristic는 초기 travel에서 큰 capacity 증가가 발생하고 이후 travel 증가에 따른 추가 capacity 증가가 작아지는 특성이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2204,2206",
+      "scope": "Illustrated equal-percentage and quick-opening curves support qualitative shape; exact incremental definition/exponential expression not recovered verbatim."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_inherent_constant_pressure_drop_condition",
+      "statement": "Inherent Characteristic는 valve differential pressure와 유체 조건을 일정하게 유지하는 기준조건에서 정의되며 이 조건에서 flow 변화는 trim Cv 곡선을 더 직접적으로 따른다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_installed_pressure_drop_redistribution",
+      "statement": "실제 시스템에서는 유량 변화에 따라 배관과 기기의 압력손실 및 밸브 차압의 분배가 변하므로 설치특성이 고유특성과 달라질 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_system_resistance_flow_squared_relation",
+      "statement": "난류영역의 일반적인 배관 및 기기 마찰손실은 정성적으로 ΔPsystem≈KQ²로 증가하여 유량 증가 시 밸브에 배분되는 차압을 변화시킨다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_pump_curve_installed_characteristic_effect",
+      "statement": "원심펌프의 공급수두는 일반적으로 유량이 증가하면 감소하므로 펌프곡선은 운전점별 가용 압력과 밸브 차압에 영향을 준다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_static_head_installed_characteristic_effect",
+      "statement": "정수두는 유량에 직접 비례하지 않는 압력 요구로 작용하므로 마찰손실이 지배적인 계통과 다른 밸브 차압 분배를 만들 수 있다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12 pp.2186–2187",
+      "scope": "Hydrostatic head depends on density and elevation, not directly on flow; comparison of system load curves is inference."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_linear_installed_distortion",
+      "statement": "선형 고유특성의 트림이라도 유량 증가에 따라 밸브 차압이 감소하면 실제 설치 유량은 모든 개도에서 선형적으로 증가하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_equal_percentage_partial_compensation",
+      "statement": "등비율특성의 고유 기울기는 개도 증가에 따라 커진다. 이는 감소하는 밸브 차압이나 변화하는 공정감도를 부분적으로 보상하여 넓은 부하범위의 제어에 유리할 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13.1–4 pp.2193–2204",
+      "scope": "Fixed-pressure inherent characteristic versus actual load curve; local slopes and operating-point dependence apply to the illustrated steady liquid system; instability is not inevitable."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_characteristic_selection_criteria",
+      "statement": "밸브 유량특성은 최소·정상·최대 유량, 밸브 차압, 펌프 또는 압력원, 정수두, 시스템 저항, 부하범위, 제어정밀도 및 사용목적을 고려하여 선정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_application_mapping_is_conditional",
+      "statement": "선형, 등비율 및 급개특성의 공정별 적용은 일반적인 경향이다. 시스템 조건과 제어목적을 확인하지 않은 절대적인 대응관계로 사용하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_installed_local_slope_topic_boundary",
+      "statement": "Installed curve의 국부기울기는 운전점별 installed valve gain의 정성적 의미를 나타내지만 Authority, Rangeability와 정량 gain 설계는 Topic 3이 담당한다.",
+      "source_support": "INTERNAL_POLICY",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Repository ownership/handoff wording, not universal engineering fact; contract not independently checked."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_manufacturer_curve_system_model_verification",
+      "statement": "최종 유량특성 선정 시 제조사의 고유특성곡선과 예상 펌프·시스템 압력모델을 결합하여 최소·정상·최대 운전점의 설치특성곡선을 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_characteristics_inherent_installed_equal_percentage_linear_quick_opening/fact_anchor.json",
+      "blob": "44b0a4952ac4f52021a177df4fd17689d9327c01",
+      "anchor_id": "control_valve_commissioning_characteristic_verification",
+      "statement": "현장에서 설치 유량특성과 이득을 평가할 때에는 밸브 조립체 입력, 실제 개도 및 유량을 운전범위에서 비교하고 변화하는 압력강하를 함께 고려한다. 명령에 따른 밸브 행정 확인만으로는 설치 상태의 개도–유량 관계가 입증되지 않는다. 현장 평가는 시운전·성능확인 범위, 공정안전 및 계측 가능성에 따라 계획하며 모든 시운전에 전체 유량곡선 시험이 요구되는 것은 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.13 pp.2193–2206",
+      "scope": "Underlying pressure/characterization relationship supported; additional definition, system-specific selection or field-test requirements not established by retrieved passages."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "final_control_element_variability_path",
+      "statement": "제어기 출력은 포지셔너, 구동기, 밸브 행정 및 유량을 거쳐 공정변수에 전달된다. 최종제어요소의 비선형성과 지연은 공정변동성을 증가시킬 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§30.1.8; §30.2.3 p.2459; §27.10 p.2161",
+      "scope": "Observed hysteresis, step tests and friction support general diagnosis; exact terminology, timing tests, limit-cycle conditions or full procedure require further source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "deadband_definition_direction_reversal",
+      "statement": "불감대(deadband)는 입력이 변해도 출력 또는 밸브 위치가 반응하지 않는 입력 범위이다. 방향 반전 시 링크의 유격과 마찰 때문에 두드러질 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.10 p.2161; §30.1.8 (hysteresis); §27.14 p.2211",
+      "scope": "Friction, direction reversal, jerky travel and position feedback are supported; distinguish mechanism from diagnostic certainty."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "deadband_not_dead_time",
+      "statement": "밸브 행정을 출력으로 관측하는 시험에서 불감대는 입력 방향을 반전한 후에도 출력 변화가 시작되지 않는 입력신호의 범위이다. 불감시간(dead time)은 계단입력 시작부터 최초 관측 가능한 응답까지의 시간이다. 전자는 신호 크기의 범위, 후자는 시간 간격이며 시험의 입력·출력을 명시하여 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§30.1.8; §30.2.3 p.2459; §27.10 p.2161",
+      "scope": "Observed hysteresis, step tests and friction support general diagnosis; exact terminology, timing tests, limit-cycle conditions or full procedure require further source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "backlash_mechanical_clearance",
+      "statement": "백래시는 링크, 기어 및 연결부의 기계적 유격이다. 운동방향이 바뀌면 반대쪽 접촉면이 맞물릴 때까지 출력축이 움직이지 않을 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§30.1.8; §30.2.3 p.2459; §27.10 p.2161",
+      "scope": "Observed hysteresis, step tests and friction support general diagnosis; exact terminology, timing tests, limit-cycle conditions or full procedure require further source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "hysteresis_direction_dependent_output",
+      "statement": "히스테리시스는 동일한 입력에서도 증가·감소 방향 등 접근 이력에 따라 출력이 달라지는 현상이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.10 p.2161; §30.1.8 (hysteresis); §27.14 p.2211",
+      "scope": "Friction, direction reversal, jerky travel and position feedback are supported; distinguish mechanism from diagnostic certainty."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "static_friction_starting_force",
+      "statement": "Static friction은 정지 상태에서 stem 또는 shaft의 움직임을 시작하기 전에 극복해야 하는 마찰력이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.10 p.2161; §30.1.8 (hysteresis); §27.14 p.2211",
+      "scope": "Friction, direction reversal, jerky travel and position feedback are supported; distinguish mechanism from diagnostic certainty."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "stiction_stick_then_jump",
+      "statement": "Control valve stiction 양상에서는 정지마찰을 극복할 구동력이 형성되기 전 밸브 travel이 정지할 수 있고, 저항을 넘으면 travel이 갑자기 변할 수 있다. 이는 밸브·positioner·actuator의 해당 구성에서 관찰되는 동작이며, 모든 지연이나 갑작스러운 움직임의 원인을 stiction으로 단정하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.10 p.2161; §30.1.8 (hysteresis); §27.14 p.2211",
+      "scope": "Friction, direction reversal, jerky travel and position feedback are supported; distinguish mechanism from diagnostic certainty."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "stick_slip_repeated_motion",
+      "statement": "Control valve stiction의 stick-slip travel 양상에서는 입력이 변하는 동안 stem/travel이 일정 구간 정지해 있다가 정지마찰을 넘으면 slip-jump로 급변하는 국면이 나타나며, 이 정지·급변이 반복될 수 있다. 단일 jump만으로 반복주기나 공정변동을 단정하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.10 p.2161; §30.1.8 (hysteresis); §27.14 p.2211",
+      "scope": "Friction, direction reversal, jerky travel and position feedback are supported; distinguish mechanism from diagnostic certainty."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "stiction_limit_cycle_path",
+      "statement": "스틱션이 있는 밸브는 제어입력이 변해도 정지하다가 마찰 한계를 넘으면 위치가 급변할 수 있다. 특정 공정과 제어기 동특성의 조합에서는 폐루프 공정변수의 진동 또는 한계주기가 발생할 수 있다. 불감대만으로 항상 한계주기가 발생하는 것은 아니며 플랜트 적분기가 없는 PI 루프에서 순수 불감대 또는 백래시가 한계주기를 만들지 않는 조건도 보고되어 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§30.1.8; §30.2.3 p.2459; §27.10 p.2161",
+      "scope": "Observed hysteresis, step tests and friction support general diagnosis; exact terminology, timing tests, limit-cycle conditions or full procedure require further source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "oscillation_requires_differential_diagnosis",
+      "statement": "Emerson/Fisher Control Valve Handbook은 헌팅을 외부 자극이 사라진 뒤에도 지속되는 유의한 진동으로 정의하며 안정한계 부근의 운전을 나타낼 수 있다고 설명한다. 제어밸브에서는 제어시스템 또는 포지셔너의 불안정에 의해 구동기 부하압력이 진동하는 형태로 나타날 수 있다. 이는 가능한 원인 중 하나이며 모든 현장 진동의 원인을 확정하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "response_time_dead_dynamic_separation",
+      "statement": "밸브 응답시간은 명령 변화 후 움직임이 시작될 때까지의 불감시간과 움직임 시작 후 목표 변화에 접근하는 동적 시간으로 구분할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§30.1.8; §30.2.3 p.2459; §27.10 p.2161",
+      "scope": "Observed hysteresis, step tests and friction support general diagnosis; exact terminology, timing tests, limit-cycle conditions or full procedure require further source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "opening_closing_response_asymmetry",
+      "statement": "Emerson/Fisher Control Valve Handbook Figure 2.4는 Valve A에 같은 크기의 계단입력을 가하여 개방 및 폐쇄 응답시간을 각각 측정한다. 2% 계단입력의 예에서 Td는 각각 0.25 s와 0.50 s, T63은 0.34 s와 0.74 s이다. 해당 사례에서는 응답방향을 구분하여 보고하며 수치를 보편적인 비대칭 크기 또는 원인으로 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "small_step_test_control_resolution",
+      "statement": "소신호 계단응답 시험은 실제 제어에 가까운 작은 입력 변화에 대한 스템·축의 응답으로 불감대, 분해능 및 응답특성을 평가한다. 100% 전체 행정시험은 전체 행정속도를 평가하며 소신호 제어성능 시험을 대신하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§30.1.8; §30.2.3 p.2459; §27.10 p.2161",
+      "scope": "Observed hysteresis, step tests and friction support general diagnosis; exact terminology, timing tests, limit-cycle conditions or full procedure require further source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "large_step_test_pneumatic_capacity",
+      "statement": "100% 전체 행정 계단시험은 지정된 방향의 입력 변화에 따라 밸브 조립체가 전체 행정을 완료하는 시간을 측정한다. 결과는 시험방향과 계단조건을 명시한다. 공압 공급·배기 제한이나 포화의 원인은 행정 및 구동기 압력·공급조건을 함께 조사하며 전체 행정시간만으로 원인이나 소신호 성능을 확정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§30.1.8; §30.2.3 p.2459; §27.10 p.2161",
+      "scope": "Observed hysteresis, step tests and friction support general diagnosis; exact terminology, timing tests, limit-cycle conditions or full procedure require further source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "reversal_test_deadband_hysteresis",
+      "statement": "IEC 60534-4의 불감대 시험은 약 25%, 50%, 75% 정격 행정 위치에서 입력방향을 반전하여 스템·축의 운동을 반전시키는 데 필요한 작동신호 변화를 측정한다. 불감대와 히스테리시스는 표준에서 별도로 정의하며 정해진 시험 구성의 결과가 모든 실제 공정 부하 성능을 직접 보증하는 것은 아니다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "step_sensitivity_not_resolution_only",
+      "statement": "IEC 60534-9은 밸브 분해능을 동일한 방향의 입력에서 출력 움직임이 관찰되는 최소 입력 계단 크기로 정의한다. 계측기 분해능은 밸브 분해능의 1/3 이하(권장 1/10 이하)로 별도 제시한다. 계측기의 신호 분해능과 밸브 자체의 최소 이동 특성을 동일시하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "positioner_closed_loop_position_feedback",
+      "statement": "포지셔너는 명령 위치와 실제 스템·축 위치의 차이를 이용하여 구동기 압력을 조절하는 위치 피드백 장치이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.10 p.2161; §30.1.8 (hysteresis); §27.14 p.2211",
+      "scope": "Friction, direction reversal, jerky travel and position feedback are supported; distinguish mechanism from diagnostic certainty."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "positioner_cannot_remove_mechanical_backlash",
+      "statement": "Fisher 3660 포지셔너는 피드백 레버와 레인지 스프링으로 스템 움직임을 되돌려 공압 출력을 조절한다. Fisher 1052 구동기는 클램프형 축 레버 및 단일 피벗 링크로 구동기와 밸브 사이의 유실운동을 줄인다. 포지셔너 피드백·조정과 기계적 링크 유실운동은 서로 다른 문제이며 해당 자료가 포지셔너 조정으로 유격을 물리적으로 제거할 수 있다고 설명하는 것은 아니다. 이는 문서화된 Fisher 구성의 사례이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "positioner_cannot_replace_actuator_thrust",
+      "statement": "Positioner는 actuator에 전달되는 pressure를 조절하지만 actuator 자체의 가용 thrust를 대체하지 않는다. Fisher 685SR sizing 사례는 서비스 하중·unbalance·seat load·packing friction으로 필요한 valve thrust를 산정하고, 공급압력·actuator 크기·spring 조건에서의 가용 thrust와 비교한다. 가용 thrust가 부족하면 더 큰 actuator를 선정해 sizing을 반복해야 한다. 수치는 해당 밸브·액추에이터·서비스 조건에 한정된다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "positioner_gain_speed_stability_tradeoff",
+      "statement": "Fisher FIELDVUE DVC6200 SIS의 행정 튜닝 설정은 C에서 가장 느리고 M에서 가장 빠른 응답을 제공한다. 제조사는 밸브 조립체가 불안정하면 응답속도를 낮추고 둔하면 높이도록 안내한다. 사전 설정값은 초기값이며 실제 밸브와 구동기의 응답을 확인하여 조정한다. 모든 포지셔너의 이득과 공기 소비량 관계를 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "pneumatic_supply_tubing_spool_capacity",
+      "statement": "Fisher FIELDVUE DVC6200 SIS의 공압 연결과 용량 요구는 릴레이 구성에 따라 다르다. 제조사는 Low Bleed Relay에 3/8 in 배관을, High Cv Relay에는 포트 연결부 크기 이상의 배관을 권장하며 릴레이별 출력 용량과 허용 공급압력을 별도로 규정한다. 해당 제품 사양을 모든 포지셔너의 배관 길이·내경과 응답시간 관계로 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "volume_booster_flow_capacity_feedback_condition",
+      "statement": "Fisher VBL은 positioner와 함께 throttling valve actuator의 stroking speed를 높이며, 큰 입력 변화에는 booster가 공급·배기 포트를 열어 고유량을 전달한다. 안정성을 위해 integral bypass를 조정해 큰 변화에는 booster가 동작하고 작은 positioner 신호는 bypass를 통해 전달되도록 한다. 제조사는 부적절한 구성의 positioner saturation 가능성도 명시한다. 이는 Fisher VBL의 제품별 동작·조정 지침이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "hunting_multicausal_diagnosis",
+      "statement": "헌팅은 외부 자극이 사라진 후에도 지속되는 유의한 진동이며 안정한계 부근의 운전을 나타낼 수 있다. 제어시스템 또는 포지셔너 불안정이 구동기 부하압력 진동으로 나타날 수 있으므로 관측된 헌팅만으로 원인을 단정하지 않고 제어기 출력, 구동기 압력, 행정 및 PV의 추세를 비교한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§30.1.8; §30.2.3 p.2459; §27.10 p.2161",
+      "scope": "Observed hysteresis, step tests and friction support general diagnosis; exact terminology, timing tests, limit-cycle conditions or full procedure require further source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_deadband_stiction_response_time_positioner_dynamic_performance/fact_anchor.json",
+      "blob": "6d4b50c09fedfd1d0c6d0c3a6c2bf22929c65293",
+      "anchor_id": "improvement_verify_same_test_and_process_result",
+      "statement": "IEC 60534-9은 응답시험의 밸브, 구동기 및 포지셔너 구성과 결과에 영향을 주는 조건을 기록하고 기준시험, 소신호 계단시험, 응답시간 시험 및 측정변수를 정한다. 개선 전후 비교에서는 해당 구성과 시험조건의 비교 가능성을 유지한다. 실제 PV 변동성, 품질, 에너지 및 공기 소비량은 공정별로 선정할 성능지표이며 모든 현장에 대한 표준의 공통 의무 목록이 아니다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Named Fisher/IEC documents or numerical examples not directly reopened; no manufacturer/standard claim accepted."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_moving_assembly_free_body_diagram",
+      "statement": "직동식 제어밸브의 힘을 해석할 때 플러그, 스템 및 구동기 가동부를 하나의 자유물체로 고립시키고 이동축 방향의 모든 외력을 표시한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086–2091 (related only)",
+      "scope": "Exact free-body/pressure integration, direction conventions, stem area or named Fisher construction instructions need direct evidence."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_pressure_force_surface_integration",
+      "statement": "밸브 가동부의 축방향 압력력은 접액 표면의 국부압력과 표면 법선의 축방향 성분을 적분하여 구한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086–2091 (related only)",
+      "scope": "Exact free-body/pressure integration, direction conventions, stem area or named Fisher construction instructions need direct evidence."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_unbalance_force_effective_area_approximation",
+      "statement": "유체 불평형력은 단순한 조건에서 Fu≈ΔP·Aeff로 근사할 수 있지만 Aeff는 트림 형상과 압력경계로 결정되는 유효 투영면적이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_pressure_tends_to_open_close_direction",
+      "statement": "Pressure-Tends-to-Open은 순 압력력이 플러그를 시트에서 이탈시키는 방향이고 Pressure-Tends-to-Close는 플러그를 시트 방향으로 이동시키는 상태이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086–2091 (related only)",
+      "scope": "Exact free-body/pressure integration, direction conventions, stem area or named Fisher construction instructions need direct evidence."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_flow_direction_trim_geometry_dependency",
+      "statement": "유동 개방형(FTO)과 유동 폐쇄형(FTC)의 힘 방향은 배관의 상하 유동방향뿐 아니라 플러그의 폐쇄방향, 시트 위치, 트림 형상 및 압력 작용면을 함께 확인하여 판단한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086–2091 (related only)",
+      "scope": "Exact free-body/pressure integration, direction conventions, stem area or named Fisher construction instructions need direct evidence."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_stem_area_pressure_force",
+      "statement": "스템이 압력경계를 관통하면 스템 단면적에도 압력력이 작용하므로 순불평형력 산정에 스템 유효면적을 포함한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086–2091 (related only)",
+      "scope": "Exact free-body/pressure integration, direction conventions, stem area or named Fisher construction instructions need direct evidence."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_balanced_trim_residual_unbalance",
+      "statement": "평형형 트림은 플러그의 반대 면에 압력을 전달하여 순정적 불평형력을 줄이지만 잔류 압력력과 마찰력을 완전히 제거하지는 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086,2090–2091; §27.10 p.2161",
+      "scope": "Balanced plug reduces pressure load; guides and friction direction/jerky movement explained; actual loads remain construction-specific."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_dynamic_flow_force_momentum_side_load",
+      "statement": "밸브가 열린 상태에서는 압력분포 및 유체 운동량의 변화로 축방향 동적 유체력과 비대칭 측면하중이 발생할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_packing_friction",
+      "statement": "Fisher의 직동식 스템 밸브 선정 지침은 패킹 마찰력을 스템 크기, 패킹 종류, 공정압력 또는 볼팅에 의한 압축하중을 고려하여 산정하며 완전히 반복 가능한 값으로 보지 않는다. 패킹 선정 시 압력·온도 조건, 누설 요구 및 요구 수명도 별도로 고려한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086–2091 (related only)",
+      "scope": "Exact free-body/pressure integration, direction conventions, stem area or named Fisher construction instructions need direct evidence."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_guide_friction_side_load",
+      "statement": "직동식 스템 제어밸브의 부싱과 케이지는 스템과 플러그를 지지·정렬하거나 플러그를 안내한다. 글로브밸브의 유동에 의한 횡하중은 밸브 및 구동기 가이드 부품의 마모와 관련될 수 있으나 실제 하중은 형상과 운전조건에 따라 달라진다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086,2090–2091; §27.10 p.2161",
+      "scope": "Balanced plug reduces pressure load; guides and friction direction/jerky movement explained; actual loads remain construction-specific."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_breakaway_running_friction_hysteresis",
+      "statement": "일부 공압 실린더 구동기 제어밸브는 밸브가 움직이기 시작한 직후 마찰계수가 크게 감소할 수 있어 기동 마찰력이 초기 운동 마찰력보다 클 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_friction_opposes_motion_not_actuator",
+      "statement": "마찰력은 항상 구동기 힘의 반대 방향으로 고정되는 것이 아니라 실제 또는 임박한 밸브 이동방향의 반대로 작용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086,2090–2091; §27.10 p.2161",
+      "scope": "Balanced plug reduces pressure load; guides and friction direction/jerky movement explained; actual loads remain construction-specific."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_seat_load_shutoff_class",
+      "statement": "시트 하중은 플러그가 시트에 접촉한 상태에서 요구 차단등급을 확보하기 위해 유지해야 하는 접촉력이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_pneumatic_actuator_force_effective_area",
+      "statement": "공압식 다이어프램 또는 피스톤 액추에이터의 기본 힘은 Fair=Pa·Aa이며 Aa는 액추에이터 유효 압력면적이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_spring_preload_rate_travel_force",
+      "statement": "선형 근사에서 스프링 힘은 Fs(x)=Fpreload+kx이며 초기 예압, 스프링 레이트와 스트로크 위치를 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_bench_set_operating_range_difference",
+      "statement": "벤치세트(bench set)는 공정압력 및 실제 밸브부하가 없는 기준조건에서의 구동기 행정 압력범위이며 실제 운전 압력범위와 다르다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_fail_close_force_balance",
+      "statement": "Fail-Close 스프링은 공기 공급이 상실되었을 때 밸브 폐쇄를 방해하는 불평형력과 기계적 마찰력을 극복하고 요구 시트 하중을 확보해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_fail_open_force_balance",
+      "statement": "Fail-Open 스프링은 공기 공급이 상실되었을 때 밸브 개방을 방해하는 불평형력, 시트 이탈력 및 기계적 마찰력을 극복해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_actuator_sizing_worst_case_conditions",
+      "statement": "구동기는 최대·최소 차압, 밸브 개도, 마찰, 시트 접촉과 이탈, 스프링 위치 및 공급압력을 조합한 최악 운전조건별로 선정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_rotary_valve_torque_boundary",
+      "statement": "볼밸브, 버터플라이밸브 및 회전 플러그밸브는 축방향 힘 평형이 아닌 회전축에 대한 토크 평형으로 선정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2091; §27.6 p.2123; §27.7 pp.2131–2132; §27.10 p.2161",
+      "scope": "General force, spring, pressure and fail-position principles supported; exact effective area, load combinations, seat force or sizing rule not fully recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_stiction_deadband_diagnostics",
+      "statement": "패킹과 가이드의 마찰력이 증가하면 포지셔너 출력이 변해도 밸브가 정지한 상태를 유지하다가 임계힘을 넘으면 급격히 움직이는 스틱션이 나타날 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086,2090–2091; §27.10 p.2161",
+      "scope": "Balanced plug reduces pressure load; guides and friction direction/jerky movement explained; actual loads remain construction-specific."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe/fact_anchor.json",
+      "blob": "886c7c95425289d9eb8b483e007b9b6855d7a86e",
+      "anchor_id": "control_valve_balanced_trim_tradeoff_maintenance",
+      "statement": "Fisher balanced sliding-stem trim은 정적 불평형 추력을 줄일 수 있지만 seal/piston-ring 마찰은 액추에이터 선정에 포함해야 하며, 가능한 shutoff class는 제품 construction에 따라 다르다. Fisher EDR/ETR에서는 압력 평형구멍을 분해정비 때마다 검사하고 막힘을 제거해야 한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 pp.2086–2091 (related only)",
+      "scope": "Exact free-body/pressure integration, direction conventions, stem area or named Fisher construction instructions need direct evidence."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "compressible_control_valve_sizing_scope",
+      "statement": "압축성 유체 제어밸브 sizing은 single-phase gas, vapor와 steam의 required flow coefficient 및 trim capacity를 결정하는 절차이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "flow_basis_standard_actual_mass_distinction",
+      "statement": "Standard·normal volumetric flow, actual volumetric flow와 mass flow는 서로 다른 flow basis이며 같은 숫자로 취급하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "standard_condition_definition_required",
+      "statement": "Standard 또는 normal volumetric flow를 사용할 때는 base pressure와 base temperature를 함께 정의해야 한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "absolute_pressure_required",
+      "statement": "가스 밸브 용량 산정의 P1, P2 및 압력비에는 절대압력을 사용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190",
+      "scope": "Simple subcritical gas equation explicitly uses absolute P1/P2, absolute temperature and gas specific gravity; not a universal choked sizing equation."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "absolute_temperature_required",
+      "statement": "가스 밸브 용량 산정의 상류온도 T1에는 절대온도를 사용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190",
+      "scope": "Simple subcritical gas equation explicitly uses absolute P1/P2, absolute temperature and gas specific gravity; not a universal choked sizing equation."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "pressure_drop_ratio_definition",
+      "statement": "압력강하비는 x=(P1−P2)/P1=ΔP/P1로 정의한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190",
+      "scope": "Algebraic dimensionless pressure-drop ratio and monotonic change at fixed positive P1; exact sizing notation not directly given."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "pressure_ratio_direction",
+      "statement": "P1이 일정하면 P2가 감소할수록 실제 압력강하비 x가 증가한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190",
+      "scope": "Algebraic dimensionless pressure-drop ratio and monotonic change at fixed positive P1; exact sizing notation not directly given."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "gas_property_input_selection",
+      "statement": "가스 밸브 용량 산정에는 선택한 산정식에 따라 분자량, 가스 비중 또는 입구 밀도를 사용한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190",
+      "scope": "Simple subcritical gas equation explicitly uses absolute P1/P2, absolute temperature and gas specific gravity; not a universal choked sizing equation."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "compressibility_factor_meaning",
+      "statement": "압축성계수 Z1은 입구조건에서 실제 기체가 이상기체 관계를 벗어나는 정도를 보정한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "heat_capacity_ratio_factor",
+      "statement": "비열비 보정계수 Fγ는 기체 비열비가 초크 한계 및 팽창특성에 미치는 영향을 보정한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "valve_pressure_drop_ratio_factor_meaning",
+      "statement": "압력강하비 계수 xT는 밸브 단독의 초크 유동 압력비 특성을 나타내는 제조사 계수이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "xT_valve_style_trim_travel_dependency",
+      "statement": "xT는 밸브 형식, 트림 형상, 유동 방향 및 개도에 따라 달라질 수 있다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "piping_geometry_factor_gas_service",
+      "statement": "가스 용량 산정의 배관 형상계수 FP는 직접 연결된 축소관, 확대관 및 기타 배관부속이 조립체 용량에 미치는 영향을 보정한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "xTP_fitting_adjusted_factor",
+      "statement": "xTP는 부착 배관부속의 영향을 반영한 압력강하비 계수이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "no_fitting_reference_condition",
+      "statement": "적용 산정법의 조건에서 부착 배관부속의 영향이 없으면 일반적으로 FP=1, xTP=xT로 취급할 수 있다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "choked_pressure_ratio_limit",
+      "statement": "일반적인 산정 관계에서 초크 한계 압력강하비는 밸브 단독의 경우 FγxT, 부착 배관부속을 포함한 조립체의 경우 FγxTP로 나타낸다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "sizing_ratio_minimum_selection",
+      "statement": "용량 산정용 압력강하비는 실제 압력강하비 x와 초크 한계 중 작은 값을 사용한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "expansion_factor_physical_meaning",
+      "statement": "팽창계수 Y는 가스가 밸브를 통과하면서 팽창하여 밀도가 감소하는 영향을 보정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "expansion_factor_subcritical_relation",
+      "statement": "일반적인 비초크 조건에서는 Y=1−xsizing/(3FγxT) 또는 부착 배관부속을 반영한 xTP 형태의 식을 사용한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "expansion_factor_bounds",
+      "statement": "일반적인 표준 산정 관계에서 팽창계수 Y는 1 이하이며 초크 한계에서 2/3에 도달한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "subcritical_flow_behavior",
+      "statement": "Subcritical flow에서는 downstream pressure가 감소하여 x가 증가하면 flow가 증가하며 Y는 감소한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "choked_flow_physical_meaning",
+      "statement": "초크 유동은 밸브 내부 제한부에서 압축성 유동의 한계에 도달하여 하류압력 감소에 대한 질량유량의 감도가 크게 감소한 상태이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "choked_flow_not_zero_flow",
+      "statement": "초크 유동은 유량이 정지하거나 0이 되는 현상이 아니다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "choked_flow_downstream_independence",
+      "statement": "초크 한계 이후 동일한 상류조건과 밸브 상태에서 하류압력을 더 낮춰도 유량이 무한히 증가하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "standard_volume_formula_structure",
+      "statement": "표준체적유량 기준의 가스 산정식은 FP·C·P1·Y와 √(xsizing/(M·T1·Z1)) 또는 이에 대응하는 가스 비중 항의 구조를 가진다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "mass_flow_formula_structure",
+      "statement": "질량유량 기준의 산정식은 FP·C·Y와 √(xsizing·P1·ρ1)의 구조를 가진다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "unit_constant_equation_dependency",
+      "statement": "산정식의 상수 N은 유량 기준, 압력·온도 단위, 분자량·밀도의 표현방식 및 산정식 형태에 따라 선택한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "required_vs_rated_gas_coefficient",
+      "statement": "요구 Cv 또는 Kv는 공정 가스조건에서 필요한 용량이며 정격계수는 선정 트림의 카탈로그 용량이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "selected_travel_xT_iteration",
+      "statement": "선정 트림 및 개도에서 xT 또는 xTP가 초기 가정과 달라지면 요구 유량계수와 개도를 반복 계산한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "minimum_normal_maximum_gas_cases",
+      "statement": "최소·정상·최대 가스유량 조건에서 압력, 온도, 물성 및 요구 유량계수를 각각 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "fail_open_maximum_flow_case",
+      "statement": "Fail-open valve는 credible maximum upstream pressure와 minimum downstream pressure에서 choked possibility와 maximum gas flow를 검토한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 p.2190; §27.14 pp.2225–2226 (related only)",
+      "scope": "Textbook explicitly excludes choked sizing procedures; exact coefficients, equations and fail-open calculation require IEC/ISA or manufacturer source."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "steam_vapor_property_boundary",
+      "statement": "Saturated 또는 superheated single-phase steam·vapor는 일관된 thermodynamic properties를 사용하고 wet-steam two-phase condition은 별도 method를 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "aerodynamic_noise_handoff",
+      "statement": "Gas sizing 결과의 pressure ratio와 choked condition은 aerodynamic noise 검토 입력이지만 상세 noise prediction과 low-noise trim은 Topic 9가 소유한다.",
+      "source_support": "INTERNAL_POLICY",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Repository ownership/handoff wording, not universal engineering fact; contract not independently checked."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_gas_sizing_choked_flow_critical_pressure_ratio/fact_anchor.json",
+      "blob": "923c01a60ed059cc45f8c6f93a56b0aed2862bf4",
+      "anchor_id": "vendor_hand_calculation_crosscheck_gas",
+      "statement": "Vendor sizing result는 flow basis, absolute pressure·temperature, gas properties, FP, xT/xTP, Y, selected travel과 hand calculation으로 교차 검증한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.12.3 pp.2190–2191; §27.14 pp.2225–2226,2229",
+      "scope": "Compressibility, SCFH basis, gas properties and fixed choked nozzle example support part; detailed standard equations, steam methods or validation procedure not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "maintenance_scope_boundary",
+      "statement": "정비 실행 범위와 인접 Topic hand-off 경계를 먼저 선언한다.",
+      "source_support": "INTERNAL_POLICY",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Repository ownership/handoff wording, not universal engineering fact; contract not independently checked."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "work_permit_isolation_depressurization",
+      "statement": "작업허가, 에너지 격리, 감압·배출·세정 후 안전 상태를 확인한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Maintenance safety and procedural requirements require direct site/OEM/standard source; not approved by analogy."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "as_found_condition_record",
+      "statement": "분해 전에 설치상태, 태그, 설치방향, 신호, 공급조건, 행정, 누설 및 소음·진동을 정비 전 상태(as-found)로 기록한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "symptom_failure_mode_triage",
+      "statement": "스틱슬립, 불감대, 헌팅, 내부·외부 누설, 느린 응답 및 고장 시 동작 불량을 증상별로 분류한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "external_cause_elimination",
+      "statement": "공기원, 신호, 배관, 포지셔너, 구동기 및 공정 외란 등 외부 원인을 먼저 확인하여 배제한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "controlled_removal_marking",
+      "statement": "배관응력과 설치방향을 관리하고 스템, 플러그, 시트 및 구동기 커플링의 위치를 표시한 후 지정 절차로 분리한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Maintenance safety and procedural requirements require direct site/OEM/standard source; not approved by analogy."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "disassembly_sequence_traceability",
+      "statement": "부품의 순서 및 방향을 추적할 수 있도록 기록하고 지정된 절차에 따라 분해한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Maintenance safety and procedural requirements require direct site/OEM/standard source; not approved by analogy."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "cleaning_contamination_control",
+      "statement": "유체 특성에 맞게 세정하며 이물질의 재유입과 밀봉면 손상을 방지한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Maintenance safety and procedural requirements require direct site/OEM/standard source; not approved by analogy."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "trim_stem_guide_body_inspection",
+      "statement": "플러그, 시트, 케이지, 스템, 가이드 및 몸체의 침식, 부식, 공동현상 손상, 갤링, 휨 및 균열을 검사한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "dimensional_acceptance_criteria",
+      "statement": "stem runout, guide clearance, seat contact, surface finish 등 치수·상태를 허용기준과 비교한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Maintenance safety and procedural requirements require direct site/OEM/standard source; not approved by analogy."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "repair_replace_lapping_decision",
+      "statement": "손상 원인, 잔여수명, 수리한계 및 부품 가용성을 근거로 수리, 교체 또는 래핑 여부를 결정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "packing_gasket_seal_restoration",
+      "statement": "패킹, 개스킷 및 실은 적합한 재질, 방향 및 예압으로 복원하여 과도한 마찰을 방지한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "reassembly_alignment_torque",
+      "statement": "스템, 플러그, 시트, 케이지 및 구동기의 정렬과 지정된 체결 순서·토크를 관리한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Maintenance safety and procedural requirements require direct site/OEM/standard source; not approved by analogy."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "seat_endpoint_travel_restoration",
+      "statement": "시트 끝점, 정격 행정, 기계적 스토퍼 및 커플링을 복원하고 초과 행정을 방지한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "pressure_boundary_test",
+      "statement": "정비 후 shell·pressure boundary 건전성을 지정 압력·유지시간·안전조건으로 시험한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Maintenance safety and procedural requirements require direct site/OEM/standard source; not approved by analogy."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "seat_leakage_test",
+      "statement": "요구 차압, 시험유체, 방향 및 측정조건에서 시트 누설을 시험하고 허용 기준과 비교한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "stroke_friction_hysteresis_test",
+      "statement": "전 구간 증가·감소 방향의 행정과 마찰, 히스테리시스, 불감대 및 응답을 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "fail_action_accessory_function_test",
+      "statement": "신호, 계장공기 및 전원 상실 시 고장 위치와 솔레노이드·부스터 등 부속기기의 기능을 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "root_cause_evidence_handoff",
+      "statement": "반복고장이나 선정·공정·설계 원인은 증거, limitation, reviewer와 함께 specialist Topic으로 hand-off한다.",
+      "source_support": "INTERNAL_POLICY",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Repository ownership/handoff wording, not universal engineering fact; contract not independently checked."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_maintenance_inspection_troubleshooting_overhaul_reassembly_testing/fact_anchor.json",
+      "blob": "c83ff1dbbceaddf7e1908288b68d985df7e895e3",
+      "anchor_id": "return_to_service_as_left_record",
+      "statement": "보호장치 복구, 누설·stroke 최종 확인, as-left 값, 교체부품, 시험결과, 승인자를 기록한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.1 p.2090; §27.5 p.2112; §27.10 p.2161; §27.14 pp.2211,2218; §30.2.3 p.2459",
+      "scope": "Examples of inspection, leakage bench tests, friction diagnostics, bench-set and fail mode support parts; comprehensive maintenance checklist and acceptance criteria not established."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "control_valve_noise_scope",
+      "statement": "제어밸브 소음은 음향물리량, 소음 발생 메커니즘, 전달경로, 저감방법 및 현장 검증을 종합하여 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.5 p.2226",
+      "scope": "Turbulence, sonic flow, noise transmission and trim mitigation discussed; full acoustic framework, jet/shock mechanism and accounting not explicitly recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "process_flow_vs_accessory_noise",
+      "statement": "Process-flow noise와 actuator·positioner·booster exhaust noise를 구분한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "source_path_receiver_hierarchy",
+      "statement": "소음 저감은 발생원, 전달경로 및 수음자 단계로 구분하며 저감 효과를 중복 산정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.5 p.2226",
+      "scope": "Turbulence, sonic flow, noise transmission and trim mitigation discussed; full acoustic framework, jet/shock mechanism and accounting not explicitly recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "sound_power_level_definition",
+      "statement": "Sound power level은 acoustic power ratio에 10·log10을 적용한 source-energy level이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "sound_pressure_level_definition",
+      "statement": "음압레벨은 실효 음압의 기준값에 대한 비에 20·log10을 적용한 관측점 레벨이다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "decibel_logarithmic_scale",
+      "statement": "dB는 로그 비율을 나타내며 여러 레벨을 단순 산술합으로 더하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "independent_source_logarithmic_sum",
+      "statement": "독립적인 소음원의 레벨 Li는 10·log10[Σ10^(Li/10)]의 관계로 합산한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "identical_source_doubling",
+      "statement": "동일한 레벨의 독립 소음원 두 개를 합하면 전체 레벨은 약 3.01 dB 증가한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "pressure_amplitude_doubling",
+      "statement": "같은 기준조건에서 음압 진폭이 두 배가 되면 음압레벨은 약 6.02 dB 증가한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "overall_spectrum_octave_distinction",
+      "statement": "전체 소음레벨, 주파수 스펙트럼 및 옥타브대역 레벨은 서로 다른 정보를 제공한다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "a_weighting_dba_meaning",
+      "statement": "dBA는 사람의 청감특성을 근사한 주파수 가중 레벨이며 가중하지 않은 dB와 동일하지 않다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "sound_power_pressure_boundary",
+      "statement": "Sound power와 sound pressure는 area, directivity, distance, environment와 transmission loss 없이 직접 등치하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "approval": "NOT_APPROVED",
+      "source_locator": null,
+      "scope": "Acoustic definitions, logarithmic formulas and source classification not directly recovered from requested source; mathematical familiarity alone is not source verification."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "aerodynamic_turbulent_jet_noise",
+      "statement": "공기역학적 소음은 고속 압축성 제트의 난류 혼합과 하류 유동의 상호작용에서 발생한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.5 p.2226",
+      "scope": "Turbulence, sonic flow, noise transmission and trim mitigation discussed; full acoustic framework, jet/shock mechanism and accounting not explicitly recovered."
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim/fact_anchor.json",
+      "blob": "984d0b5b2065b651f293d87518e60293c485f252",
+      "anchor_id": "aerodynamic_expansion_shock_noise",
+      "statement": "높은 압력비 또는 초크 유동의 가스 조건에서는 팽창과 충격파 관련 소음이 발생할 수 있다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "approval": "NOT_APPROVED",
+      "source_locator": "§27.14.5 p.2226",
+      "scope": "Turbulence, sonic flow, noise transmission and trim mitigation discussed; full acoustic framework, jet/shock mechanism and accounting not explicitly recovered."
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "First-pass evidence triage, not independent validation; grouped evidence notes; exact standards and manufacturer documents not reopened; partial and unverified remain open."
+}

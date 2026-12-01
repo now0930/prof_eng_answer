@@ -1,0 +1,180 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+  "rows": [
+    {
+      "fact_id": "control_valve_gas_sizing_uses_absolute_upstream_temperature",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "absolute_temperature_required",
+      "current_statement": "가스 밸브 용량 산정의 상류온도 T1에는 절대온도를 사용한다.",
+      "restored_statement": "Gas sizing의 upstream temperature T1은 absolute temperature로 사용한다."
+    },
+    {
+      "fact_id": "control_valve_gas_pressure_drop_ratio_increases_as_downstream_pressure_falls",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "pressure_ratio_direction",
+      "current_statement": "P1이 일정하면 P2가 감소할수록 실제 압력강하비 x가 증가한다.",
+      "restored_statement": "동일 P1에서 P2가 감소하면 actual pressure-drop ratio x는 증가한다."
+    },
+    {
+      "fact_id": "control_valve_gas_choked_flow_is_a_nonzero_limiting_flow_condition",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "choked_flow_not_zero_flow",
+      "current_statement": "초크 유동은 유량이 정지하거나 0이 되는 현상이 아니다.",
+      "restored_statement": "Choked flow는 유량이 정지하거나 0이 되는 현상이 아니다."
+    },
+    {
+      "fact_id": "control_valve_gas_choked_flow_does_not_increase_with_further_downstream_pressure_reduction",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "choked_flow_downstream_independence",
+      "current_statement": "초크 한계 이후 동일한 상류조건과 밸브 상태에서 하류압력을 더 낮춰도 유량이 무한히 증가하지 않는다.",
+      "restored_statement": "Choked limit 이후 downstream pressure를 더 낮춰도 동일 upstream condition과 valve state에서 flow가 무한히 증가하지 않는다."
+    },
+    {
+      "fact_id": "control_valve_gas_sizing_z1_corrects_real_gas_nonideality",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "compressibility_factor_meaning",
+      "current_statement": "압축성계수 Z1은 입구조건에서 실제 기체가 이상기체 관계를 벗어나는 정도를 보정한다.",
+      "restored_statement": "Z1은 inlet condition에서 real-gas behavior가 ideal-gas relation에서 벗어나는 정도를 보정한다."
+    },
+    {
+      "fact_id": "control_valve_xt_is_bare_valve_choked_pressure_drop_ratio_parameter",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "valve_pressure_drop_ratio_factor_meaning",
+      "current_statement": "압력강하비 계수 xT는 밸브 단독의 초크 유동 압력비 특성을 나타내는 제조사 계수이다.",
+      "restored_statement": "xT는 bare valve의 choked-flow pressure-ratio 특성을 나타내는 manufacturer coefficient이다."
+    },
+    {
+      "fact_id": "control_valve_xtp_adjusts_choked_pressure_drop_ratio_for_attached_fittings",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "xTP_fitting_adjusted_factor",
+      "current_statement": "xTP는 부착 배관부속의 영향을 반영한 압력강하비 계수이다.",
+      "restored_statement": "xTP는 attached fittings의 영향을 포함한 pressure-drop-ratio factor이다."
+    },
+    {
+      "fact_id": "control_valve_gas_choked_pressure_ratio_limit_uses_specific_heat_factor_and_xt",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "choked_pressure_ratio_limit",
+      "current_statement": "일반적인 산정 관계에서 초크 한계 압력강하비는 밸브 단독의 경우 FγxT, 부착 배관부속을 포함한 조립체의 경우 FγxTP로 나타낸다.",
+      "restored_statement": "Common relation에서 choked pressure-ratio limit는 bare valve에서 FγxT, fitting assembly에서 FγxTP로 표현된다."
+    },
+    {
+      "fact_id": "control_valve_gas_sizing_y_expansion_factor_subcritical_relation",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "expansion_factor_subcritical_relation",
+      "current_statement": "일반적인 비초크 조건에서는 Y=1−xsizing/(3FγxT) 또는 부착 배관부속을 반영한 xTP 형태의 식을 사용한다.",
+      "restored_statement": "Common subcritical relation에서 Y=1-xsizing/(3FγxT) 또는 fitting-adjusted xTP 형태를 사용한다."
+    },
+    {
+      "fact_id": "control_valve_gas_sizing_y_bounds_are_one_to_two_thirds_at_choke",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "expansion_factor_bounds",
+      "current_statement": "일반적인 표준 산정 관계에서 팽창계수 Y는 1 이하이며 초크 한계에서 2/3에 도달한다.",
+      "restored_statement": "Common standard relation에서 Y는 1 이하이고 choked limit에서 2/3에 도달한다."
+    },
+    {
+      "fact_id": "control_valve_gas_standard_volume_equation_structure_uses_selected_gas_property_basis",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "standard_volume_formula_structure",
+      "current_statement": "표준체적유량 기준의 가스 산정식은 FP·C·P1·Y와 √(xsizing/(M·T1·Z1)) 또는 이에 대응하는 가스 비중 항의 구조를 가진다.",
+      "restored_statement": "Standard-volume gas equation은 FP·C·P1·Y와 sqrt(xsizing/(M·T1·Z1)) 또는 대응 gas-specific-gravity term의 구조를 갖는다."
+    },
+    {
+      "fact_id": "control_valve_gas_mass_flow_density_equation_structure",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "mass_flow_formula_structure",
+      "current_statement": "질량유량 기준의 산정식은 FP·C·Y와 √(xsizing·P1·ρ1)의 구조를 가진다.",
+      "restored_statement": "Mass-flow equation은 FP·C·Y와 sqrt(xsizing·P1·ρ1) 구조를 갖는다."
+    },
+    {
+      "fact_id": "control_valve_gas_sizing_selects_property_input_by_equation_form",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "gas_property_input_selection",
+      "current_statement": "가스 밸브 용량 산정에는 선택한 산정식에 따라 분자량, 가스 비중 또는 입구 밀도를 사용한다.",
+      "restored_statement": "Gas sizing은 선택한 equation form에 따라 molecular weight, gas specific gravity 또는 inlet density를 사용한다."
+    },
+    {
+      "fact_id": "gas_required_coefficient_differs_from_published_rated_capacity",
+      "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
+      "anchor_id": "required_vs_rated_gas_coefficient",
+      "current_statement": "요구 Cv 또는 Kv는 공정 가스조건에서 필요한 용량이며 정격계수는 선정 트림의 카탈로그 용량이다.",
+      "restored_statement": "Required Cv 또는 Kv는 process gas condition에서 필요한 capacity이고 rated coefficient는 selected trim이 제공하는 catalog capacity이다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[4]",
+    "$.llm_profile.truth_schema[6]",
+    "$.llm_profile.truth_schema[22]",
+    "$.llm_profile.truth_schema[23]",
+    "$.llm_profile.truth_schema[8]",
+    "$.llm_profile.truth_schema[10]",
+    "$.llm_profile.truth_schema[13]",
+    "$.llm_profile.truth_schema[15]",
+    "$.llm_profile.truth_schema[18]",
+    "$.llm_profile.truth_schema[19]",
+    "$.llm_profile.truth_schema[24]",
+    "$.llm_profile.truth_schema[25]",
+    "$.llm_profile.truth_schema[7]",
+    "$.llm_profile.truth_schema[27]",
+    "$.anchors[4].statement",
+    "$.anchors[4].accepted_explanations[0]",
+    "$.anchors[4].claim",
+    "$.core_facts[4]",
+    "$.anchors[6].statement",
+    "$.anchors[6].accepted_explanations[0]",
+    "$.anchors[6].claim",
+    "$.core_facts[6]",
+    "$.anchors[22].statement",
+    "$.anchors[22].accepted_explanations[0]",
+    "$.anchors[22].claim",
+    "$.core_facts[22]",
+    "$.anchors[23].statement",
+    "$.anchors[23].accepted_explanations[0]",
+    "$.anchors[23].claim",
+    "$.core_facts[23]",
+    "$.anchors[8].statement",
+    "$.anchors[8].accepted_explanations[0]",
+    "$.anchors[8].claim",
+    "$.core_facts[8]",
+    "$.anchors[10].statement",
+    "$.anchors[10].accepted_explanations[0]",
+    "$.anchors[10].claim",
+    "$.core_facts[10]",
+    "$.anchors[13].statement",
+    "$.anchors[13].accepted_explanations[0]",
+    "$.anchors[13].claim",
+    "$.core_facts[13]",
+    "$.anchors[15].statement",
+    "$.anchors[15].accepted_explanations[0]",
+    "$.anchors[15].claim",
+    "$.core_facts[15]",
+    "$.anchors[18].statement",
+    "$.anchors[18].accepted_explanations[0]",
+    "$.anchors[18].claim",
+    "$.core_facts[18]",
+    "$.anchors[19].statement",
+    "$.anchors[19].accepted_explanations[0]",
+    "$.anchors[19].claim",
+    "$.core_facts[19]",
+    "$.anchors[24].statement",
+    "$.anchors[24].accepted_explanations[0]",
+    "$.anchors[24].claim",
+    "$.core_facts[24]",
+    "$.anchors[25].statement",
+    "$.anchors[25].accepted_explanations[0]",
+    "$.anchors[25].claim",
+    "$.core_facts[25]",
+    "$.anchors[7].statement",
+    "$.anchors[7].accepted_explanations[0]",
+    "$.anchors[7].claim",
+    "$.core_facts[7]",
+    "$.anchors[27].statement",
+    "$.anchors[27].accepted_explanations[0]",
+    "$.anchors[27].claim",
+    "$.core_facts[27]"
+  ],
+  "score_effect": "none"
+}

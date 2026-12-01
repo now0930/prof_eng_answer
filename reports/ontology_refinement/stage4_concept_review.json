@@ -1,0 +1,2489 @@
+{
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "source_blob_sha": "b70a99c8cdc4e069d2dcf32c18a5efbdafa921ad",
+  "review_status": "PROPOSED_NOT_APPLIED",
+  "score_effect": "none",
+  "concept_count": 180,
+  "types": {
+    "quantity_role": 11,
+    "classification_axis": 1,
+    "property": 12,
+    "activity": 14,
+    "condition": 7,
+    "document": 3,
+    "classification_member": 4,
+    "method": 3,
+    "concept": 3,
+    "quantity_group": 1,
+    "relation_pattern": 4,
+    "entity": 7,
+    "composite_pattern": 17,
+    "artifact": 2,
+    "artifact_group": 1,
+    "system": 7,
+    "function": 6,
+    "classification_role": 3,
+    "expression": 10,
+    "event": 4,
+    "domain": 1,
+    "scenario": 1,
+    "data_group": 3,
+    "protection_measure": 1,
+    "expression_pattern": 1,
+    "classification_range": 1,
+    "metric": 1,
+    "mathematical_object": 4,
+    "device_model": 2,
+    "quantity": 9,
+    "parameter": 3,
+    "device": 23,
+    "material_class": 4,
+    "phenomenon": 1,
+    "signal_type": 2,
+    "placeholder": 1,
+    "event_group": 1,
+    "classification_group": 1
+  },
+  "alias_collisions": [
+    {
+      "alias": "f_residual",
+      "concept_ids": [
+        "initiating_event_frequency",
+        "residual_frequency"
+      ]
+    },
+    {
+      "alias": "잔여 사건빈도",
+      "concept_ids": [
+        "initiating_event_frequency",
+        "residual_frequency"
+      ]
+    },
+    {
+      "alias": "high demand",
+      "concept_ids": [
+        "demand_mode",
+        "high_demand"
+      ]
+    },
+    {
+      "alias": "low demand",
+      "concept_ids": [
+        "demand_mode",
+        "low_demand"
+      ]
+    },
+    {
+      "alias": "단위시험",
+      "concept_ids": [
+        "software_test",
+        "unit_test"
+      ]
+    },
+    {
+      "alias": "단위 시험",
+      "concept_ids": [
+        "software_test",
+        "unit_test"
+      ]
+    },
+    {
+      "alias": "| 단위 |",
+      "concept_ids": [
+        "software_test",
+        "unit_test"
+      ]
+    },
+    {
+      "alias": "통합시험",
+      "concept_ids": [
+        "integration_test",
+        "software_test"
+      ]
+    },
+    {
+      "alias": "통합 시험",
+      "concept_ids": [
+        "integration_test",
+        "software_test"
+      ]
+    },
+    {
+      "alias": "시스템시험",
+      "concept_ids": [
+        "software_test",
+        "system_test"
+      ]
+    },
+    {
+      "alias": "시스템 시험",
+      "concept_ids": [
+        "software_test",
+        "system_test"
+      ]
+    },
+    {
+      "alias": "| 통합 |",
+      "concept_ids": [
+        "integration_test",
+        "software_test"
+      ]
+    },
+    {
+      "alias": "| 시스템 |",
+      "concept_ids": [
+        "software_test",
+        "system_test"
+      ]
+    },
+    {
+      "alias": "목표 sil",
+      "concept_ids": [
+        "sil_requirement",
+        "target_sil"
+      ]
+    },
+    {
+      "alias": "요구 sil",
+      "concept_ids": [
+        "sil_requirement",
+        "target_sil"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "target_probability",
+      "existing_aliases": [
+        "PFDavg",
+        "PFD_avg",
+        "PFD",
+        "PFD target",
+        "목표 PFD",
+        "PFDavg 목표"
+      ],
+      "type": "quantity_role",
+      "definition": "특정 안전기능에 요구되는 목표 실패확률. 일반 PFD 및 PFDavg와 구분.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "tolerable_event_frequency",
+      "existing_aliases": [
+        "F_H,max",
+        "FH,max",
+        "F_tolerable",
+        "허용 고장 빈도",
+        "허용 사건빈도",
+        "최대 허용 고장 빈도"
+      ],
+      "type": "quantity_role",
+      "definition": "허용 위험 기준에 따른 사건 발생빈도의 상한.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "initiating_event_frequency",
+      "existing_aliases": [
+        "F_D",
+        "F_residual",
+        "F_unmitigated",
+        "설비 고장 빈도",
+        "기초 사건빈도",
+        "잔여 사건빈도",
+        "개시사건 빈도",
+        "개시 사건 빈도"
+      ],
+      "type": "quantity_role",
+      "definition": "위험 시나리오를 시작시키는 개시사건의 빈도. 잔여빈도와 구분.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "demand_mode",
+      "existing_aliases": [
+        "high demand",
+        "low demand",
+        "고수요 모드",
+        "저수요 모드",
+        "요구 모드",
+        "demand mode"
+      ],
+      "type": "classification_axis",
+      "definition": "안전기능의 요구빈도와 운전 형태에 따른 운전 모드 분류.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "fault_detectability",
+      "existing_aliases": [
+        "고장 즉시",
+        "고장 확인",
+        "고장 여부",
+        "점검 주기까지",
+        "fault detection",
+        "detectability"
+      ],
+      "type": "property",
+      "definition": "특정 고장을 진단이나 시험으로 발견할 수 있는 성질.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "partial_stroke_test",
+      "existing_aliases": [
+        "PST",
+        "partial stroke test",
+        "부분행정시험",
+        "부분 스트로크 시험"
+      ],
+      "type": "activity",
+      "definition": "밸브 등의 부분 행정으로 일부 고장을 검출하는 시험.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "full_proof_test",
+      "existing_aliases": [
+        "full proof test",
+        "full-stroke proof test",
+        "전체 proof test",
+        "완전 기능시험"
+      ],
+      "type": "activity",
+      "definition": "정의된 안전기능 및 시험 범위에 대한 전체 정기 기능시험.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "repair_time",
+      "existing_aliases": [
+        "MTTR",
+        "평균 수리시간",
+        "repair time"
+      ],
+      "type": "quantity_role",
+      "definition": "고장 발생 또는 검출 후 정의된 수리·복구 과정에 소요되는 시간. MTTR의 평균 의미 구분.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "certificate_assumption",
+      "existing_aliases": [
+        "인증 시",
+        "인증 수준",
+        "인증서",
+        "certificate"
+      ],
+      "type": "condition",
+      "definition": "인증의 평가 범위와 유효성을 뒷받침하는 가정 또는 적용조건.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "operating_test_interval",
+      "existing_aliases": [
+        "점검 주기",
+        "시험주기",
+        "proof test interval",
+        "test interval"
+      ],
+      "type": "quantity_role",
+      "definition": "현장에서 시행하는 시험 사이의 시간 간격.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "coding_guideline",
+      "existing_aliases": [
+        "MISRA",
+        "MISRA C",
+        "코딩 지침",
+        "coding guideline"
+      ],
+      "type": "document",
+      "definition": "코드 작성에 적용하는 규칙이나 지침.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "unit_test",
+      "existing_aliases": [
+        "단위시험",
+        "단위 시험",
+        "unit test",
+        "| 단위 |"
+      ],
+      "type": "activity",
+      "definition": "개별 소프트웨어 단위의 동작을 검증하는 시험.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "software_test",
+      "existing_aliases": [
+        "단위시험",
+        "단위 시험",
+        "통합시험",
+        "통합 시험",
+        "시스템시험",
+        "시스템 시험",
+        "software test",
+        "| 단위 |",
+        "| 통합 |",
+        "| 시스템 |"
+      ],
+      "type": "activity",
+      "definition": "소프트웨어의 동작이나 요구사항 충족 여부를 확인하는 시험 활동의 총칭.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "random_hardware_integrity",
+      "existing_aliases": [
+        "Random Integrity",
+        "Random Hardware Integrity",
+        "무작위 하드웨어 무결성"
+      ],
+      "type": "property",
+      "definition": "무작위 하드웨어 고장과 관련한 안전무결성 측면.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "integration_test",
+      "existing_aliases": [
+        "통합시험",
+        "통합 시험",
+        "integration test",
+        "| 통합 |"
+      ],
+      "type": "activity",
+      "definition": "결합된 요소 간 인터페이스와 상호작용을 시험하는 활동.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "hardware_fault_tolerance",
+      "existing_aliases": [
+        "HFT",
+        "hardware fault tolerance",
+        "Architectural Constraints",
+        "아키텍처 제약"
+      ],
+      "type": "property",
+      "definition": "정의된 수의 하드웨어 고장에도 요구 기능을 수행할 수 있는 능력.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "sil4_scope",
+      "existing_aliases": [
+        "SIL 4",
+        "SIL4",
+        "SIL 3/4",
+        "SIL3/4"
+      ],
+      "type": "classification_member",
+      "definition": "SIL 4에 해당하는 안전무결성 수준의 적용 범위.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "mcdc",
+      "existing_aliases": [
+        "MC/DC",
+        "MCDC",
+        "modified condition decision coverage"
+      ],
+      "type": "method",
+      "definition": "각 조건의 독립적 영향에 대한 구조적 커버리지 기준.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "applicability_qualifier",
+      "existing_aliases": [
+        "적용 표준에 따라",
+        "적용 표준과",
+        "Safety Plan으로",
+        "Safety Plan에 따라",
+        "요구수준에 따라",
+        "표준에서 요구하는 경우",
+        "where required by the standard"
+      ],
+      "type": "condition",
+      "definition": "표준이나 적용범위를 제한하는 조건 표현.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "low_demand",
+      "existing_aliases": [
+        "low demand",
+        "low-demand",
+        "저수요",
+        "저 요구"
+      ],
+      "type": "classification_member",
+      "definition": "저요구 운전 모드.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "high_demand",
+      "existing_aliases": [
+        "high demand",
+        "high-demand",
+        "고수요",
+        "고 요구"
+      ],
+      "type": "classification_member",
+      "definition": "고요구 운전 모드.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "continuous_demand",
+      "existing_aliases": [
+        "continuous demand",
+        "continuous-demand",
+        "연속수요",
+        "연속 요구"
+      ],
+      "type": "classification_member",
+      "definition": "연속 운전 모드. 요구빈도 표현과 혼동하지 않는다.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "systematic_fault",
+      "existing_aliases": [
+        "systematic fault",
+        "systematic failure",
+        "체계적 오류",
+        "체계적 고장"
+      ],
+      "type": "concept",
+      "definition": "특정 원인이나 설계·구현 조건과 관련해 재현 가능한 체계적 결함 또는 고장. fault/failure 구분 검토.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "event_frequencies",
+      "existing_aliases": [
+        "event frequencies",
+        "사건빈도 비",
+        "빈도의 비",
+        "주파수 비",
+        "F_tolerable/F_residual",
+        "F_H,max/F_D",
+        "Fr.max / FD",
+        "Fr.max/FD",
+        "F_target / (F_D × product(P_i))",
+        "F_target/(F_D*product(P_i))"
+      ],
+      "type": "quantity_group",
+      "definition": "사건 발생빈도들의 집합. 빈도 비와 구분.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "demand_frequency",
+      "existing_aliases": [
+        "demand frequency",
+        "요구빈도",
+        "요구 빈도"
+      ],
+      "type": "quantity_role",
+      "definition": "안전기능이 요구되는 빈도.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "sif_calculation",
+      "existing_aliases": [
+        "SIF 계산",
+        "SIL 계산",
+        "PFDavg 계산",
+        "정량 계산"
+      ],
+      "type": "activity",
+      "definition": "정의된 안전계장기능의 정량 지표를 산출하는 활동.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "v_model",
+      "existing_aliases": [
+        "V-Model",
+        "V Model",
+        "V모델"
+      ],
+      "type": "method",
+      "definition": "개발 산출물과 대응하는 검증·시험 활동을 연결하는 수명주기 모델.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "development_test_correspondence",
+      "existing_aliases": [
+        "개발단계와 시험단계의 대응",
+        "각 개발 단계에서 시험",
+        "좌측 개발",
+        "우측 시험",
+        "대응관계",
+        "corresponding test"
+      ],
+      "type": "relation_pattern",
+      "definition": "개발 단계와 해당 검증 또는 시험 단계 사이의 대응 관계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "early_test_planning",
+      "existing_aliases": [
+        "조기 시험계획",
+        "개발 초기 시험계획",
+        "시험기준을 개발 초기에",
+        "early test planning"
+      ],
+      "type": "activity",
+      "definition": "개발 초기부터 시험 활동과 기준을 계획하는 활동.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "software_unit",
+      "existing_aliases": [
+        "소프트웨어 모듈",
+        "단일 모듈",
+        "모듈/유니트",
+        "모듈",
+        "유니트",
+        "함수",
+        "function block"
+      ],
+      "type": "entity",
+      "definition": "개별적으로 정의하거나 시험할 수 있는 소프트웨어 단위.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "boundary_error_paths",
+      "existing_aliases": [
+        "정상·경계·오류 경로",
+        "경계값과 오류경로",
+        "경계 조건과 오류 경로",
+        "boundary and error paths"
+      ],
+      "type": "composite_pattern",
+      "definition": "정상 경로, 경계 조건 및 오류 경로에 관한 시험 범위 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "module_interfaces",
+      "existing_aliases": [
+        "모듈 간 인터페이스",
+        "인터페이스 및 상호작용",
+        "모듈 상호작용",
+        "module interfaces"
+      ],
+      "type": "entity",
+      "definition": "소프트웨어 모듈 사이의 상호작용 경계와 계약.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "timing_error_propagation",
+      "existing_aliases": [
+        "타이밍과 오류전파",
+        "순서·타이밍·오류전파",
+        "timing and error propagation"
+      ],
+      "type": "composite_pattern",
+      "definition": "실행 타이밍과 오류 전파를 묶어 표현한 분석 대상.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "system_test",
+      "existing_aliases": [
+        "시스템시험",
+        "시스템 시험",
+        "system test",
+        "| 시스템 |"
+      ],
+      "type": "activity",
+      "definition": "통합된 시스템의 명시 요구사항을 시험하는 활동.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "system_requirements",
+      "existing_aliases": [
+        "시스템 요구사항",
+        "안전 요구사항",
+        "전체 시스템 요구",
+        "system requirements"
+      ],
+      "type": "document",
+      "definition": "시스템이 충족해야 하는 명시된 요구사항.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "operating_modes_recovery",
+      "existing_aliases": [
+        "운전모드와 장애복구",
+        "성능·장애복구·외부 인터페이스",
+        "operating modes and recovery"
+      ],
+      "type": "composite_pattern",
+      "definition": "운전 모드와 장애복구 등 시스템 시험 대상의 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "verification",
+      "existing_aliases": [
+        "Verification",
+        "검증"
+      ],
+      "type": "activity",
+      "definition": "산출물이 명시된 요구사항을 충족하는지 확인하는 활동.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "validation",
+      "existing_aliases": [
+        "Validation",
+        "확인"
+      ],
+      "type": "activity",
+      "definition": "시스템이나 결과물이 의도된 용도와 요구에 적합한지 확인하는 활동.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "specification_conformance",
+      "existing_aliases": [
+        "요구사항에 적합",
+        "명세 적합",
+        "명세와 설계기준",
+        "절차에 맞",
+        "specification conformance"
+      ],
+      "type": "property",
+      "definition": "명시된 명세의 요구사항을 충족하는 상태.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "intended_use",
+      "existing_aliases": [
+        "의도된 사용목적",
+        "사용목적과 운전환경",
+        "사용자 요구",
+        "intended use"
+      ],
+      "type": "condition",
+      "definition": "시스템이 사용되도록 의도된 목적과 사용 환경.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "traceability_matrix",
+      "existing_aliases": [
+        "Traceability Matrix",
+        "Requirement Traceability Matrix",
+        "추적성 매트릭스",
+        "추적 매트릭스",
+        "RTM"
+      ],
+      "type": "document",
+      "definition": "요구사항과 관련 산출물 사이의 추적 관계를 기록한 행렬.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "implementation_traceability",
+      "existing_aliases": [
+        "요구사항에서 코드로의 추적",
+        "요구사항과 실제 코드",
+        "요구사항-설계-코드",
+        "requirements to code"
+      ],
+      "type": "relation_pattern",
+      "definition": "요구사항과 구현 산출물 사이의 추적 관계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "bidirectional_traceability",
+      "existing_aliases": [
+        "양방향 추적",
+        "순방향과 역방향",
+        "forward and backward traceability"
+      ],
+      "type": "property",
+      "definition": "두 방향으로 참조·추적할 수 있는 관계의 성질.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "configuration_baseline",
+      "existing_aliases": [
+        "Configuration Management",
+        "형상 관리",
+        "구성관리",
+        "Baseline",
+        "baseline"
+      ],
+      "type": "artifact",
+      "definition": "공식적으로 확정된 형상 항목의 기준 상태. 형상관리 활동 자체와 구분.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "versioned_artifacts",
+      "existing_aliases": [
+        "컴파일러 버전",
+        "CPU 버전",
+        "라이브러리 버전",
+        "도구·환경 버전",
+        "versioned artifacts"
+      ],
+      "type": "artifact_group",
+      "definition": "버전이 식별된 설계·구현·검증 산출물의 묶음.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "change_revalidation",
+      "existing_aliases": [
+        "변경 영향과 재검증",
+        "변경 시점과 재검증",
+        "변경 시 재검증",
+        "변경관리와 회귀시험",
+        "change revalidation"
+      ],
+      "type": "activity",
+      "definition": "변경 영향에 따라 필요한 유효성 확인을 다시 수행하는 활동. 재검증 구분.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "safety_instrumented_system",
+      "existing_aliases": [
+        "SIS",
+        "Safety Instrumented System",
+        "안전계장시스템"
+      ],
+      "type": "system",
+      "definition": "하나 이상의 안전계장기능을 구현하는 안전계장시스템.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "safety_instrumented_function",
+      "existing_aliases": [
+        "SIF",
+        "각 SIF",
+        "개별 SIF",
+        "SIF별"
+      ],
+      "type": "function",
+      "definition": "지정된 위험에 대해 안전상태를 달성하거나 유지하는 안전계장기능.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "sil_requirement",
+      "existing_aliases": [
+        "SIL",
+        "목표 SIL",
+        "요구 SIL"
+      ],
+      "type": "classification_role",
+      "definition": "안전기능에 요구되는 안전무결성 수준. 목표 SIL과 실제 달성 수준 구분.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "inverse_target_probability",
+      "existing_aliases": [
+        "1/PFDavg",
+        "1/PFD_avg",
+        "1 / PFDavg",
+        "1 / PFD_avg"
+      ],
+      "type": "expression",
+      "definition": "목표 실패확률의 역수 표현.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "required_rrf",
+      "existing_aliases": [
+        "RRF_required",
+        "RRF required",
+        "요구 위험감소계수 RRF",
+        "위험감소계수 RRF",
+        "RRF"
+      ],
+      "type": "quantity_role",
+      "definition": "요구되는 위험감소계수.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "achieved_sil",
+      "existing_aliases": [
+        "Achieved SIL",
+        "achieved SIL",
+        "달성 SIL"
+      ],
+      "type": "classification_role",
+      "definition": "안전기능에 대해 달성한 것으로 평가되는 안전무결성 수준.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "sif_verification_inputs",
+      "existing_aliases": [
+        "센서-로직솔버-최종요소 전체 경계",
+        "센서·logic solver·final element",
+        "전체 SIF의 PFDavg 또는 PFH",
+        "PFD_avg 또는 PFH, HFT, CCF"
+      ],
+      "type": "composite_pattern",
+      "definition": "안전계장기능 검증에 필요한 경계, 지표 및 제약의 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "safety_change",
+      "existing_aliases": [
+        "변경 부품",
+        "부품 변경",
+        "안전 관련 변경",
+        "공정·위험·시험주기·부품·software 변경"
+      ],
+      "type": "event",
+      "definition": "안전기능이나 안전 관련 설계에 영향을 줄 수 있는 변경.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "moc_revalidation",
+      "existing_aliases": [
+        "MOC, 영향평가와 재검증",
+        "MOC와 재검증",
+        "MOC를 거쳐 LOPA와 SIL verification을 재검증"
+      ],
+      "type": "composite_pattern",
+      "definition": "변경관리와 변경 영향에 따른 재검증·유효성 확인 활동의 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "ai_generated_change",
+      "existing_aliases": [
+        "AI 생성 코드",
+        "AI가 작성한 코드",
+        "AI 도구"
+      ],
+      "type": "event",
+      "definition": "AI가 생성하거나 보조한 코드·설계 변경.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "safety_lifecycle_controls",
+      "existing_aliases": [
+        "기능안전 lifecycle",
+        "IEC 61508/61511 수명주기",
+        "요구사항 추적성, 독립 검증과 승인경계"
+      ],
+      "type": "composite_pattern",
+      "definition": "기능안전 수명주기에 적용되는 관리 및 보증 활동의 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "ot_security",
+      "existing_aliases": [
+        "OT 보안",
+        "OT cybersecurity",
+        "IEC 62443"
+      ],
+      "type": "domain",
+      "definition": "운영기술 시스템의 사이버보안 분야.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "functional_safety_interaction",
+      "existing_aliases": [
+        "기능안전과의 상호영향",
+        "SIF availability·independence·systematic capability",
+        "기능안전 영향"
+      ],
+      "type": "relation_pattern",
+      "definition": "기능안전과 다른 시스템·활동 사이의 상호 영향.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "lopa_scenario",
+      "existing_aliases": [
+        "LOPA scenario",
+        "LOPA 시나리오",
+        "scenario",
+        "사고 시나리오",
+        "과압 시나리오"
+      ],
+      "type": "scenario",
+      "definition": "보호계층분석에서 정의한 원인·결과 및 보호수단의 시나리오.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "initiating_event",
+      "existing_aliases": [
+        "initiating event",
+        "개시사건",
+        "원인 사건",
+        "과압 원인"
+      ],
+      "type": "event",
+      "definition": "위험 시나리오를 시작시키는 사건.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "consequence_endpoint",
+      "existing_aliases": [
+        "consequence endpoint",
+        "결과 endpoint",
+        "최종 결과",
+        "결과 심각도",
+        "사고 결과"
+      ],
+      "type": "event",
+      "definition": "위험 시나리오에서 평가하는 결과의 종점.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "operating_reliability_data",
+      "existing_aliases": [
+        "설비 이력과 신뢰성 자료",
+        "운전 이력과 신뢰성 자료",
+        "operating history and reliability data"
+      ],
+      "type": "data_group",
+      "definition": "운전 이력과 신뢰성 평가에 사용하는 데이터의 묶음.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "independent_protection_layer",
+      "existing_aliases": [
+        "IPL",
+        "independent protection layer",
+        "독립보호계층",
+        "기존 IPL"
+      ],
+      "type": "protection_measure",
+      "definition": "정의된 시나리오에 대해 독립성 등 인정 기준을 충족하는 보호계층.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "independent_verifiable_protection",
+      "existing_aliases": [
+        "독립성과 검증가능성",
+        "독립된 보호수단",
+        "independence, dependability and auditability",
+        "독립성·특정성·신뢰성·감사가능성",
+        "독립성과 PFD",
+        "독립성"
+      ],
+      "type": "composite_pattern",
+      "definition": "보호수단의 독립성과 검증가능성 조건 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "residual_frequency",
+      "existing_aliases": [
+        "F_residual",
+        "residual frequency",
+        "잔여 사건빈도",
+        "잔여빈도",
+        "잔여 위험"
+      ],
+      "type": "quantity_role",
+      "definition": "고려한 보호수단과 조건을 반영한 뒤 남는 사건빈도.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "initiating_modifiers_ipls",
+      "existing_aliases": [
+        "initiating event frequency와 조건부 수정인자 및 인정 가능한 기존 IPL의 PFD",
+        "개시사건 빈도와 조건부 수정계수 및 기존 IPL PFD",
+        "initiating frequency, modifiers and IPL PFD"
+      ],
+      "type": "expression_pattern",
+      "definition": "개시사건 빈도, 수정인자 및 기존 보호계층의 실패확률을 포함한 계산 입력 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "residual_tolerable_frequency_ratio",
+      "existing_aliases": [
+        "F_residual / F_tolerable",
+        "F_residual/F_tolerable",
+        "residual frequency / tolerable frequency",
+        "잔여빈도를 허용빈도로 나눈 값",
+        "잔여 위험 / 허용 위험",
+        "잔여 위험/허용 위험"
+      ],
+      "type": "expression",
+      "definition": "잔여 사건빈도를 허용 사건빈도로 나눈 비.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "inverse_required_rrf",
+      "existing_aliases": [
+        "1/RRF_required",
+        "1/RRF",
+        "1 / RRF_required",
+        "1 / RRF",
+        "1/필요 RRF",
+        "1 / 필요 RRF"
+      ],
+      "type": "expression",
+      "definition": "요구 위험감소계수의 역수.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "target_sil",
+      "existing_aliases": [
+        "target SIL",
+        "목표 SIL",
+        "요구 SIL"
+      ],
+      "type": "classification_role",
+      "definition": "안전기능에 요구되는 목표 안전무결성 수준.",
+      "flags": [
+        "ALIAS_COLLISION"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "sil_integrity_band",
+      "existing_aliases": [
+        "PFDavg·PFH SIL 구간",
+        "PFDavg 범위",
+        "PFH 범위",
+        "표준의 SIL 구간",
+        "PFDavg 또는 PFH가 해당하는 구간",
+        "PFDavg와 PFH 구간"
+      ],
+      "type": "classification_range",
+      "definition": "안전무결성 수준에 대응하는 정량 지표의 범위.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "overall_sif_failure",
+      "existing_aliases": [
+        "전체 실패 확률",
+        "전체 SIF 고장",
+        "overall SIF failure"
+      ],
+      "type": "property",
+      "definition": "전체 안전계장기능의 실패 특성. 확률과 빈도는 분리.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "sensor_logic_final_element",
+      "existing_aliases": [
+        "센서, 로직, FCE",
+        "Sensor–Logic Solver–Final Element",
+        "센서·로직솔버·최종요소",
+        "sensor, logic solver and final element",
+        "센서, 로직 솔버, 최종 요소",
+        "센서, 로직 솔버, 최종요소"
+      ],
+      "type": "composite_pattern",
+      "definition": "센서, 로직솔버 및 최종요소라는 안전계장기능 구성 요소 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "sif_functional_boundary",
+      "existing_aliases": [
+        "SIF 할당",
+        "전체 SIF 경계",
+        "전체 기능경계"
+      ],
+      "type": "condition",
+      "definition": "안전계장기능을 평가할 때 포함하는 기능과 구성요소의 경계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "safe_function_constraints",
+      "existing_aliases": [
+        "trip setpoint, safe state, response time와 process safety time",
+        "trip setpoint·safe state·response time·process safety time",
+        "trip 설정점과 안전상태 및 응답시간"
+      ],
+      "type": "composite_pattern",
+      "definition": "설정값, 안전상태, 응답시간 등 안전기능의 제약 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "lopa_result",
+      "existing_aliases": [
+        "LOPA 결과",
+        "목표 SIL 결정 결과",
+        "위험분석 결과"
+      ],
+      "type": "artifact",
+      "definition": "보호계층분석에서 산출한 위험감소 요구와 관련 결과.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "srs_inputs",
+      "existing_aliases": [
+        "SRS 입력",
+        "SRS 요구사항",
+        "원인·감지변수·trip 조건·safe state·목표 SIL·응답시간·proof test·bypass·reset·운전모드"
+      ],
+      "type": "data_group",
+      "definition": "안전요구사항 명세서 작성에 필요한 입력 정보.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "cause_occurrence_frequency",
+      "existing_aliases": [
+        "원인 사건이 발생하는 빈도",
+        "개시사건이 발생하는 빈도",
+        "cause occurrence frequency"
+      ],
+      "type": "quantity_role",
+      "definition": "지정된 원인 사건의 발생빈도.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "structural_coverage",
+      "existing_aliases": [
+        "구조적 커버리지",
+        "structural coverage"
+      ],
+      "type": "metric",
+      "definition": "소프트웨어 구조의 특정 요소가 시험 또는 분석으로 다뤄진 정도를 나타내는 지표.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "independent_condition_effect",
+      "existing_aliases": [
+        "각 원자 조건의 독립 영향",
+        "각 조건의 독립 영향",
+        "Decision 결과에 독립적으로 영향",
+        "independent condition effect"
+      ],
+      "type": "property",
+      "definition": "다른 조건과 구분되어 결정 결과에 미치는 특정 조건의 독립적 영향.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "total_sil_assurance",
+      "existing_aliases": [
+        "전체 SIL 달성",
+        "전체 안전무결성 달성",
+        "total SIL assurance"
+      ],
+      "type": "composite_pattern",
+      "definition": "정량·정성 요건을 포함한 안전무결성 달성 보증 활동 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "software_lifecycle_vv",
+      "existing_aliases": [
+        "소프트웨어 수명주기 활동",
+        "요구사항 추적성·독립성·검증·확인 활동",
+        "software lifecycle V&V"
+      ],
+      "type": "composite_pattern",
+      "definition": "소프트웨어 수명주기의 검증 및 유효성 확인 활동 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "static_analysis",
+      "existing_aliases": [
+        "정적분석",
+        "정적 분석",
+        "정적·동적 분석",
+        "static analysis"
+      ],
+      "type": "activity",
+      "definition": "프로그램을 실행하지 않고 소스나 관련 산출물을 분석하는 활동.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "static_defect_scope",
+      "existing_aliases": [
+        "규칙위반·데이터흐름·제어흐름과 잠재 결함",
+        "규칙위반, 데이터흐름, 제어흐름, 복잡도와 잠재 결함",
+        "static defect scope"
+      ],
+      "type": "composite_pattern",
+      "definition": "정적 분석에서 다루는 규칙위반·흐름·잠재 결함의 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "dynamic_analysis",
+      "existing_aliases": [
+        "동적분석",
+        "동적 분석",
+        "dynamic analysis"
+      ],
+      "type": "activity",
+      "definition": "프로그램 실행 중의 동작을 관찰하고 분석하는 활동.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "runtime_behavior_scope",
+      "existing_aliases": [
+        "실행 중 경로·시간·자원·인터페이스와 실제 반응",
+        "실행 경로, timing, resource와 반응",
+        "runtime behavior scope"
+      ],
+      "type": "composite_pattern",
+      "definition": "실행 경로, 타이밍, 자원 및 인터페이스 등 실행 동작 분석 범위.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "nyquist_critical_point",
+      "existing_aliases": [
+        "Nyquist 임계점",
+        "Nyquist critical point"
+      ],
+      "type": "concept",
+      "definition": "나이퀴스트 안정성 판별에서 사용하는 임계점.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "minus_one_point",
+      "existing_aliases": [
+        "-1+j0",
+        "-1점",
+        "minus one point"
+      ],
+      "type": "mathematical_object",
+      "definition": "복소평면에서 실수부 −1, 허수부 0인 점.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "origin_point",
+      "existing_aliases": [
+        "원점",
+        "origin point"
+      ],
+      "type": "mathematical_object",
+      "definition": "복소평면에서 실수부와 허수부가 모두 0인 점.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "open_loop_rhp_poles",
+      "existing_aliases": [
+        "개루프 우반평면 극점",
+        "open-loop RHP poles"
+      ],
+      "type": "mathematical_object",
+      "definition": "개루프 전달함수의 우반평면 극점.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "nyquist_encirclement",
+      "existing_aliases": [
+        "Nyquist 선회수",
+        "순선회수",
+        "encirclement count"
+      ],
+      "type": "quantity_role",
+      "definition": "정의된 방향 규약에 따른 나이퀴스트 궤적의 순선회수.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "closed_loop_rhp_poles",
+      "existing_aliases": [
+        "폐루프 우반평면 극점",
+        "closed-loop RHP poles"
+      ],
+      "type": "mathematical_object",
+      "definition": "폐루프 전달함수의 우반평면 극점.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "lead_compensator",
+      "existing_aliases": [
+        "lead compensator",
+        "진상 보상기",
+        "진상보상"
+      ],
+      "type": "device_model",
+      "definition": "위상 진상 특성을 제공하도록 설계하는 보상기.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "lag_compensator",
+      "existing_aliases": [
+        "lag compensator",
+        "지상 보상기",
+        "지상보상"
+      ],
+      "type": "device_model",
+      "definition": "위상 지상 특성을 갖는 보상기.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "phase_margin",
+      "existing_aliases": [
+        "phase margin",
+        "위상여유",
+        "위상 여유"
+      ],
+      "type": "quantity",
+      "definition": "이득 교차주파수에서 정의하는 위상여유.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "steady_state_accuracy",
+      "existing_aliases": [
+        "steady-state accuracy",
+        "정상상태 정확도",
+        "정상상태 오차 감소"
+      ],
+      "type": "property",
+      "definition": "정상상태에서 목표값에 대한 응답의 정확도.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "lqr_gain",
+      "existing_aliases": [
+        "LQR gain",
+        "LQR 이득",
+        "최적 상태피드백 이득"
+      ],
+      "type": "parameter",
+      "definition": "선형 이차 조절기에서 상태에 적용하는 피드백 이득.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "riccati_equation",
+      "existing_aliases": [
+        "Riccati equation",
+        "리카티 방정식",
+        "대수 Riccati 방정식"
+      ],
+      "type": "expression",
+      "definition": "선형 이차 최적제어의 해를 구하는 데 사용하는 리카티 방정식.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "q_weight",
+      "existing_aliases": [
+        "Q weight",
+        "Q 가중치",
+        "상태 가중행렬 Q"
+      ],
+      "type": "parameter",
+      "definition": "LQR 비용함수에서 상태에 부여하는 가중행렬.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "r_weight",
+      "existing_aliases": [
+        "R weight",
+        "R 가중치",
+        "입력 가중행렬 R"
+      ],
+      "type": "parameter",
+      "definition": "LQR 비용함수에서 제어입력에 부여하는 가중행렬.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "state_penalty",
+      "existing_aliases": [
+        "state penalty",
+        "상태 편차 페널티",
+        "상태 오차 페널티"
+      ],
+      "type": "expression",
+      "definition": "비용함수에서 상태 또는 상태 편차에 대응하는 항.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "control_effort",
+      "existing_aliases": [
+        "control effort",
+        "제어입력 크기",
+        "제어 노력"
+      ],
+      "type": "property",
+      "definition": "제어입력에 필요한 크기 또는 비용의 측면.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "hipps",
+      "existing_aliases": [
+        "HIPPS",
+        "High Integrity Pressure Protection System"
+      ],
+      "type": "system",
+      "definition": "과압 방지를 위한 고무결성 압력보호시스템.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "relief_system",
+      "existing_aliases": [
+        "PSV",
+        "pressure relief system",
+        "압력방출장치",
+        "안전밸브"
+      ],
+      "type": "system",
+      "definition": "과압 시 유체 등을 방출하여 압력을 완화하는 시스템. PSV 단품과 구분.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "overpressure_prevention",
+      "existing_aliases": [
+        "과압 예방",
+        "overpressure prevention",
+        "과압원을 차단"
+      ],
+      "type": "function",
+      "definition": "허용 압력을 초과하는 상황을 방지하는 기능.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "post_event_relief",
+      "existing_aliases": [
+        "사후 방출",
+        "post-event relief",
+        "압력을 방출"
+      ],
+      "type": "function",
+      "definition": "정해진 압력조건에서 압력을 완화하는 방출 기능. 사후라는 표현의 범위 검토.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "plc",
+      "existing_aliases": [
+        "PLC",
+        "programmable logic controller"
+      ],
+      "type": "device",
+      "definition": "프로그램 가능한 논리 제어기.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "dcs",
+      "existing_aliases": [
+        "DCS",
+        "distributed control system"
+      ],
+      "type": "system",
+      "definition": "제어 기능이 분산 배치된 공정제어시스템.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "scada",
+      "existing_aliases": [
+        "SCADA",
+        "supervisory control and data acquisition"
+      ],
+      "type": "system",
+      "definition": "원격 감시·감독제어와 데이터 수집을 수행하는 시스템.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "discrete_sequence_control",
+      "existing_aliases": [
+        "discrete sequence control",
+        "이산 시퀀스 제어",
+        "논리·시퀀스 제어"
+      ],
+      "type": "function",
+      "definition": "이산 상태와 순서에 따른 제어 기능.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "continuous_process_control",
+      "existing_aliases": [
+        "continuous process control",
+        "연속 공정제어",
+        "연속 PID 제어"
+      ],
+      "type": "function",
+      "definition": "연속 공정변수를 제어하는 기능.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "supervisory_monitoring",
+      "existing_aliases": [
+        "supervisory monitoring",
+        "원격 감시·감독제어",
+        "광역 원격 감시"
+      ],
+      "type": "function",
+      "definition": "하위 시스템의 상태를 감시하고 감독 수준에서 제어하는 기능.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "volumetric_flow",
+      "existing_aliases": [
+        "체적유량",
+        "체적 유량",
+        "volumetric flow"
+      ],
+      "type": "quantity",
+      "definition": "단위시간에 단면을 통과하는 유체 체적.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "mass_flow",
+      "existing_aliases": [
+        "질량유량",
+        "질량 유량",
+        "mass flow"
+      ],
+      "type": "quantity",
+      "definition": "단위시간에 단면을 통과하는 유체 질량.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "area_average_velocity_product",
+      "existing_aliases": [
+        "단면적과 단면 평균유속의 곱",
+        "단면적과 평균유속의 곱",
+        "area times average velocity"
+      ],
+      "type": "expression",
+      "definition": "단면적과 단면 평균 법선유속의 곱.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "density_volume_flow_product",
+      "existing_aliases": [
+        "밀도와 체적유량의 곱",
+        "밀도와 체적 유량의 곱",
+        "density times volumetric flow"
+      ],
+      "type": "expression",
+      "definition": "밀도와 체적유량의 곱.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "uniform_density",
+      "existing_aliases": [
+        "밀도가 균일한",
+        "균일한 밀도",
+        "uniform density"
+      ],
+      "type": "condition",
+      "definition": "관련 단면에서 밀도가 균일하다는 조건.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "pitot_tube",
+      "existing_aliases": [
+        "피토관",
+        "피토 튜브",
+        "pitot tube"
+      ],
+      "type": "device",
+      "definition": "정체압과 정압 관계를 이용하여 국소 유속을 추정하는 계측기.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "total_static_pressure_difference",
+      "existing_aliases": [
+        "전압과 정압의 차",
+        "정체압과 정압의 차",
+        "total-static pressure difference"
+      ],
+      "type": "quantity",
+      "definition": "정체압에서 정압을 뺀 차압. 전압(電壓)과 구분.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "variable_area_flow_meter",
+      "existing_aliases": [
+        "가변면적식 유량계",
+        "가변 면적 유량계",
+        "rotameter"
+      ],
+      "type": "device",
+      "definition": "유로 면적 변화와 감지 요소 위치를 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "float_equilibrium_position",
+      "existing_aliases": [
+        "float 평형위치",
+        "플로트 평형 위치",
+        "float equilibrium position"
+      ],
+      "type": "property",
+      "definition": "플로트에 작용하는 힘이 평형을 이루는 위치.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "positive_displacement_flow_meter",
+      "existing_aliases": [
+        "용적식 유량계",
+        "positive displacement flow meter"
+      ],
+      "type": "device",
+      "definition": "정해진 체적의 반복 포획·이송을 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "metering_chamber_cycles",
+      "existing_aliases": [
+        "측정실의 반복 체적",
+        "포획 체적의 반복 횟수",
+        "metering chamber cycles"
+      ],
+      "type": "quantity",
+      "definition": "측정실에서 정해진 체적을 반복 계량하는 횟수. 체적 자체와 구분.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "electromagnetic_flow_meter",
+      "existing_aliases": [
+        "전자기 유량계",
+        "electromagnetic flow meter",
+        "magnetic flow meter"
+      ],
+      "type": "device",
+      "definition": "도전성 유체의 운동에 의해 유도되는 전기 신호를 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "conductive_fluid",
+      "existing_aliases": [
+        "도전성 유체",
+        "전기 전도성 유체",
+        "conductive fluid"
+      ],
+      "type": "material_class",
+      "definition": "전기전도성을 가진 유체.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "nonconductive_fluid",
+      "existing_aliases": [
+        "비전도성 유체",
+        "전기 비전도성 유체",
+        "nonconductive fluid"
+      ],
+      "type": "material_class",
+      "definition": "전기전도성이 없거나 적용 계기의 요구 전도성에 미달하는 유체. 적용 조건에 유의.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "ultrasonic_transit_time_flow_meter",
+      "existing_aliases": [
+        "초음파 transit-time 유량계",
+        "초음파 통과시간 유량계",
+        "transit-time flow meter"
+      ],
+      "type": "device",
+      "definition": "초음파 전파시간 차를 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "transit_time_difference",
+      "existing_aliases": [
+        "흐름 방향과 역방향의 전파시간 차",
+        "전파시간 차이",
+        "transit-time difference"
+      ],
+      "type": "quantity",
+      "definition": "두 전파 경로의 초음파 통과시간 차.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "ultrasonic_doppler_flow_meter",
+      "existing_aliases": [
+        "초음파 Doppler 유량계",
+        "도플러 초음파 유량계",
+        "ultrasonic Doppler flow meter"
+      ],
+      "type": "device",
+      "definition": "산란체에서 반사된 초음파의 도플러 이동을 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "doppler_frequency_shift",
+      "existing_aliases": [
+        "반사체의 도플러 주파수 이동",
+        "도플러 주파수 이동",
+        "Doppler frequency shift"
+      ],
+      "type": "quantity",
+      "definition": "상대 운동에 의해 발생하는 관측 주파수 변화.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "flowmeter_primary_element",
+      "existing_aliases": [
+        "차압식 유량계 primary element",
+        "차압 primary element",
+        "flowmeter primary element"
+      ],
+      "type": "device",
+      "definition": "유량 검출에 필요한 물리적 측정 신호를 발생시키는 1차 요소. 현재 차압식 범위 명시 필요.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "differential_pressure_flow_meter",
+      "existing_aliases": [
+        "차압식 유량계",
+        "차압식 오리피스",
+        "오리피스 유량계",
+        "differential pressure flow meter"
+      ],
+      "type": "device",
+      "definition": "유량에 관련된 차압을 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "laminar_flow_meter",
+      "existing_aliases": [
+        "층류식 유량계",
+        "층류 저항식 유량계",
+        "laminar flow meter"
+      ],
+      "type": "device",
+      "definition": "층류 조건의 유동저항과 차압 관계를 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "square_root_pressure_difference",
+      "existing_aliases": [
+        "차압의 제곱근",
+        "압력차의 제곱근",
+        "ΔP의 제곱근",
+        "√ΔP",
+        "square root of differential pressure"
+      ],
+      "type": "expression",
+      "definition": "압력차의 제곱근.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "pressure_difference_flow_basis",
+      "existing_aliases": [
+        "차압",
+        "압력차",
+        "ΔP",
+        "pressure difference"
+      ],
+      "type": "quantity_role",
+      "definition": "유량 환산에 사용하는 압력차.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "dp_conversion_conditions",
+      "existing_aliases": [
+        "방출계수와 베타비",
+        "방출계수",
+        "beta ratio",
+        "유체 밀도와 방출계수"
+      ],
+      "type": "composite_pattern",
+      "definition": "차압식 유량 환산에 필요한 유체·기하·유동·보정 조건 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "laminar_viscosity_geometry_conditions",
+      "existing_aliases": [
+        "점도와 관 길이",
+        "점도와 관 반지름",
+        "점도와 기하",
+        "viscosity and geometry"
+      ],
+      "type": "composite_pattern",
+      "definition": "층류 유동저항 관계에 필요한 점도와 유로 형상 조건 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "rectangular_weir",
+      "existing_aliases": [
+        "직사각형 위어",
+        "직사각형 웨어",
+        "rectangular weir"
+      ],
+      "type": "device",
+      "definition": "직사각형 개구 형상의 위어.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "v_notch_weir",
+      "existing_aliases": [
+        "V-notch 위어",
+        "V-notch 웨어",
+        "삼각 노치 위어",
+        "V노치 위어",
+        "V-notch weir"
+      ],
+      "type": "device",
+      "definition": "V형 개구 형상의 위어.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "head_three_halves",
+      "existing_aliases": [
+        "수두의 3/2 제곱",
+        "H^(3/2)",
+        "H^1.5",
+        "head to the three halves"
+      ],
+      "type": "expression",
+      "definition": "수두의 3/2제곱.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "head_five_halves",
+      "existing_aliases": [
+        "수두의 5/2 제곱",
+        "H^(5/2)",
+        "H^2.5",
+        "head to the five halves"
+      ],
+      "type": "expression",
+      "definition": "수두의 5/2제곱.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "open_channel_flume",
+      "existing_aliases": [
+        "개수로 플룸",
+        "플룸",
+        "Parshall flume",
+        "flume"
+      ],
+      "type": "device",
+      "definition": "개수로 유량 측정에 사용하는 플룸.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "submergence_correction",
+      "existing_aliases": [
+        "수몰 보정",
+        "잠김률 보정",
+        "하류 수위 보정",
+        "submergence correction"
+      ],
+      "type": "method",
+      "definition": "수몰 상태가 계측 관계에 미치는 영향을 보정하는 방법.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "orifice_plate",
+      "existing_aliases": [
+        "오리피스",
+        "오리피스 플레이트",
+        "orifice plate"
+      ],
+      "type": "device",
+      "definition": "유로를 제한하는 개구를 가진 오리피스 판.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "flow_nozzle",
+      "existing_aliases": [
+        "유량 노즐",
+        "flow nozzle"
+      ],
+      "type": "device",
+      "definition": "유로를 수축시키는 노즐형 차압식 유량 측정 요소.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "venturi_tube",
+      "existing_aliases": [
+        "벤투리관",
+        "벤츄리관",
+        "Venturi tube"
+      ],
+      "type": "device",
+      "definition": "수축부·목부·확대부를 사용하는 차압식 유량 측정 요소.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "incompressible_low_speed_flow",
+      "existing_aliases": [
+        "비압축성 저속 유동",
+        "비압축성·저속 유동",
+        "incompressible low-speed flow"
+      ],
+      "type": "condition",
+      "definition": "비압축성 근사와 저속 조건을 적용하는 유동 범위.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "turbine_flow_meter",
+      "existing_aliases": [
+        "터빈 유량계",
+        "turbine flow meter"
+      ],
+      "type": "device",
+      "definition": "유체 흐름에 따른 회전체의 회전을 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "rotor_rotation_frequency",
+      "existing_aliases": [
+        "rotor 회전 주파수",
+        "회전 주파수",
+        "rotor rotation frequency"
+      ],
+      "type": "quantity",
+      "definition": "회전체의 단위시간당 회전수.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "vortex_flow_meter",
+      "existing_aliases": [
+        "와류 유량계",
+        "와류식 유량계",
+        "vortex flow meter"
+      ],
+      "type": "device",
+      "definition": "유동에 따른 와류 방출 주파수를 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "vortex_shedding_frequency",
+      "existing_aliases": [
+        "와류 방출 주파수",
+        "vortex shedding frequency"
+      ],
+      "type": "quantity",
+      "definition": "단위시간당 와류 방출 횟수.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "coriolis_flow_meter",
+      "existing_aliases": [
+        "코리올리스 유량계",
+        "Coriolis flow meter"
+      ],
+      "type": "device",
+      "definition": "유체가 흐르는 진동관의 코리올리 효과를 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "vibrating_tube_phase_response",
+      "existing_aliases": [
+        "진동 튜브의 위상 응답",
+        "진동 튜브 위상 응답",
+        "진동관 위상차",
+        "vibrating tube phase response"
+      ],
+      "type": "property",
+      "definition": "진동관 운동 신호의 위상 특성.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "thermal_flow_meter",
+      "existing_aliases": [
+        "열식 유량계",
+        "thermal flow meter"
+      ],
+      "type": "device",
+      "definition": "유동에 따른 열전달 변화를 이용하는 유량계.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "flow_induced_heat_transfer",
+      "existing_aliases": [
+        "유동에 따른 열전달",
+        "유량에 따른 열전달",
+        "flow-induced heat transfer"
+      ],
+      "type": "phenomenon",
+      "definition": "유체의 운동이 열전달에 미치는 현상.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "rectifier",
+      "existing_aliases": [
+        "정류기",
+        "AC-DC converter",
+        "AC-DC 변환기",
+        "rectifier"
+      ],
+      "type": "device",
+      "definition": "교류를 직류로 변환하는 전력변환 장치.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "inverter",
+      "existing_aliases": [
+        "인버터",
+        "DC-AC converter",
+        "DC-AC 변환기",
+        "inverter"
+      ],
+      "type": "device",
+      "definition": "직류를 교류로 변환하는 전력변환 장치.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "alternating_current",
+      "existing_aliases": [
+        "교류",
+        "AC",
+        "alternating current"
+      ],
+      "type": "signal_type",
+      "definition": "방향이 주기적으로 바뀌는 전류.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "direct_current",
+      "existing_aliases": [
+        "직류",
+        "DC",
+        "direct current"
+      ],
+      "type": "signal_type",
+      "definition": "전류의 방향이 바뀌지 않는 전류.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "hydraulic_system",
+      "existing_aliases": [
+        "유압 시스템",
+        "유압시스템",
+        "hydraulic system"
+      ],
+      "type": "system",
+      "definition": "액체의 압력과 흐름을 이용하여 동력을 전달하는 시스템.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "pneumatic_system",
+      "existing_aliases": [
+        "공압 시스템",
+        "공압시스템",
+        "pneumatic system"
+      ],
+      "type": "system",
+      "definition": "기체의 압력과 흐름을 이용하여 동력을 전달하는 시스템.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "liquid",
+      "existing_aliases": [
+        "액체",
+        "액상 유체",
+        "liquid"
+      ],
+      "type": "material_class",
+      "definition": "액체 상태의 물질.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "gas",
+      "existing_aliases": [
+        "기체",
+        "가스",
+        "공기",
+        "압축공기",
+        "gas",
+        "air"
+      ],
+      "type": "material_class",
+      "definition": "기체 상태의 물질.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "unspecified_detail",
+      "existing_aliases": [
+        "unspecified detail"
+      ],
+      "type": "placeholder",
+      "definition": "의미 미확정 항목을 나타내는 표식. 공학적 개념이나 승인 사실로 취급하지 않는다.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_protective_earth",
+      "existing_aliases": [
+        "보호접지",
+        "protective earth",
+        "PE"
+      ],
+      "type": "entity",
+      "definition": "감전 보호 등을 위한 보호접지.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_signal_reference",
+      "existing_aliases": [
+        "signal/reference ground",
+        "신호접지",
+        "계측 기준전위"
+      ],
+      "type": "entity",
+      "definition": "신호 전압의 기준으로 사용하는 접지 또는 기준 전위.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_shield",
+      "existing_aliases": [
+        "차폐 케이블",
+        "cable shield",
+        "shield termination",
+        "shield"
+      ],
+      "type": "entity",
+      "definition": "전자기 결합을 줄이기 위해 배치하는 차폐 요소.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_frequency_bonding",
+      "existing_aliases": [
+        "주파수와 본딩 구조",
+        "주파수·본딩 조건",
+        "주파수"
+      ],
+      "type": "composite_pattern",
+      "definition": "주파수와 본딩 구조 등 EMC 적용 조건의 묶음.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_ups",
+      "existing_aliases": [
+        "UPS",
+        "무정전전원장치"
+      ],
+      "type": "device",
+      "definition": "전원 이상 시 지정된 부하에 전력을 지속 공급하기 위한 무정전전원장치.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_problem",
+      "existing_aliases": [
+        "EMC 문제",
+        "EMI 문제",
+        "전자기 간섭 문제",
+        "ground loop",
+        "서지 문제"
+      ],
+      "type": "concept",
+      "definition": "전자기 양립성 또는 간섭과 관련된 문제.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_interference_source",
+      "existing_aliases": [
+        "간섭원",
+        "잡음 발생원",
+        "EMI source"
+      ],
+      "type": "entity",
+      "definition": "전자기 간섭을 발생시키는 원천.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_coupling_path",
+      "existing_aliases": [
+        "결합경로",
+        "coupling path",
+        "간섭 전달경로"
+      ],
+      "type": "relation_pattern",
+      "definition": "간섭원에서 피해 대상까지 에너지가 전달되는 경로.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_victim",
+      "existing_aliases": [
+        "피해기기",
+        "영향을 받는 신호·기기",
+        "피해 신호",
+        "victim"
+      ],
+      "type": "entity",
+      "definition": "전자기 간섭의 영향을 받는 기기 또는 신호.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_power_quality",
+      "existing_aliases": [
+        "계장 전원 이상",
+        "전원품질",
+        "power quality"
+      ],
+      "type": "property",
+      "definition": "전원 전압·주파수·파형 등 공급 특성의 품질.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_power_events",
+      "existing_aliases": [
+        "전압 강하·상승",
+        "순간정전",
+        "전원품질 항목",
+        "voltage sag",
+        "power interruption"
+      ],
+      "type": "event_group",
+      "definition": "전압 강하·상승 및 정전 등 전원 이상 사건의 묶음.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_coupling_modes",
+      "existing_aliases": [
+        "conducted/radiated/capacitive/inductive",
+        "전도성·용량성·유도성·방사성",
+        "전도성 결합, 전계에 의한 용량성 결합",
+        "conducted, radiated, capacitive, inductive"
+      ],
+      "type": "classification_group",
+      "definition": "전도·방사·용량성·유도성 등 전자기 결합 형태의 묶음.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_source_path_victim",
+      "existing_aliases": [
+        "source-path-victim",
+        "간섭원·결합경로·피해기기",
+        "간섭원-결합경로-피해기기"
+      ],
+      "type": "composite_pattern",
+      "definition": "간섭원, 결합경로, 피해 대상의 분석 구조.",
+      "flags": [
+        "SEPARATE_FROM_ATOMIC_CONCEPT"
+      ],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_mitigation",
+      "existing_aliases": [
+        "간섭 대책",
+        "노이즈 대책",
+        "대책",
+        "잡음 개선"
+      ],
+      "type": "activity",
+      "definition": "전자기 간섭을 줄이기 위한 조치.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_repeat_conditions",
+      "existing_aliases": [
+        "동일 조건에서 재검증",
+        "비교 가능한 측정조건",
+        "동일 운전 조건",
+        "원래 측정 조건"
+      ],
+      "type": "condition",
+      "definition": "조치 전후 측정을 비교할 수 있도록 유지하는 시험 조건.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    },
+    {
+      "id": "emc_before_after_evidence",
+      "existing_aliases": [
+        "조치 전의 측정 기록",
+        "조치 전후 기록",
+        "before/after evidence",
+        "전후 측정"
+      ],
+      "type": "data_group",
+      "definition": "대책 적용 전후의 비교 측정 및 검증 기록.",
+      "flags": [],
+      "status": "PROPOSED_NOT_APPLIED"
+    }
+  ]
+}

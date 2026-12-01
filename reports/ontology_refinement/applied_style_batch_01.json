@@ -1,0 +1,187 @@
+{
+  "schema_version": "ontology_style_application.v1",
+  "baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization",
+  "review_basis": "Direct before/after comparison; no independent technical approval claimed. Explicit user direction to implement meaning-preserving edits. Existing registry evidence, fact IDs, keywords, weights, requirements, and fatal conditions preserved.",
+  "status": "CANONICAL_SOURCE_EDITED_ON_DRAFT_BRANCH",
+  "generated_banks": "REBUILD_REQUIRED_BEFORE_FINAL_PR",
+  "proposal_file": "stage2_3_wording_batch_02.json",
+  "applied_anchor_ids": [
+    "thermistor_temperature_measurement_chain",
+    "thermistor_semiconductor_resistance_temperature_principle",
+    "thermistor_ntc_negative_temperature_coefficient",
+    "thermistor_ntc_beta_equation",
+    "thermistor_steinhart_hart_linearization",
+    "thermistor_voltage_divider_bridge_current_measurement",
+    "thermistor_adc_reference_ratiometric_conversion",
+    "thermistor_self_heating_dissipation_constant",
+    "thermistor_tolerance_interchangeability_calibration",
+    "thermistor_operating_range_material_selection_stability"
+  ],
+  "deferred": [
+    {
+      "anchor_id": "thermistor_thermal_time_constant_installation",
+      "reason": "결정한다→영향을 준다: 단정 수준 변경, 별도 검토"
+    },
+    {
+      "anchor_id": "thermistor_wiring_contact_moisture_noise_effects",
+      "reason": "오차를 만든다→유발할 수 있다: 단정 수준 변경, 별도 검토"
+    },
+    {
+      "anchor_id": "thermistor_ptc_positive_temperature_coefficient_switching",
+      "reason": "SPLIT_PROPOSAL"
+    },
+    {
+      "anchor_id": "thermistor_fault_diagnostics_open_short_range_fail_safe",
+      "reason": "TECHNICAL_REVIEW"
+    }
+  ],
+  "source_blobs": {
+    "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json": "c08ca3113034445c5f732c9cd6532e7eaa783e63",
+    "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json": "b5e6b78bb59c1031ec6ddbd7ef8c9b0b6949f87d",
+    "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/model_answer.json": "503b7e43231a333169cd912e421561f580e09cec",
+    "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/topic_importance.json": "90c37a9240a0a7e6c3b5dcc9aaafcd7b8f9eec84"
+  },
+  "replacements": [
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_temperature_measurement_chain",
+      "before": "Thermistor 온도 측정은 감온 소자의 저항 변화, 여기 및 측정회로, ADC 변환, 저항-온도 환산과 보정으로 구성된다.",
+      "after": "서미스터의 온도 측정은 감온소자의 저항 변화, 여기 및 측정회로, A/D 변환, 저항-온도 환산과 보정으로 이루어진다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_semiconductor_resistance_temperature_principle",
+      "before": "Thermistor는 반도체 세라믹 또는 고분자 재료의 전하 운반자와 전도 메커니즘이 온도에 따라 변하는 저항형 온도센서이다.",
+      "after": "서미스터는 반도체 세라믹이나 고분자 재료의 전하 운반자 및 전도 메커니즘이 온도에 따라 변하는 특성을 이용한 저항형 온도센서이다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_ntc_negative_temperature_coefficient",
+      "before": "NTC Thermistor는 일반적으로 온도가 상승하면 저항이 감소하는 음의 온도계수 특성을 갖는다.",
+      "after": "NTC 서미스터는 일반적으로 온도가 상승하면 저항이 감소하는 음의 온도계수 특성을 갖는다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_ntc_beta_equation",
+      "before": "NTC의 제한된 온도범위에서는 B-상수 식으로 저항과 절대온도의 관계를 근사할 수 있다.",
+      "after": "NTC 서미스터의 저항과 절대온도 사이의 관계는 제한된 온도범위에서 B상수식으로 근사할 수 있다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_steinhart_hart_linearization",
+      "before": "넓은 온도범위 또는 높은 정확도가 필요하면 Steinhart-Hart 식, 다항식, 표준표나 다점 보정을 사용하여 비선형성을 보상한다.",
+      "after": "넓은 온도범위 또는 높은 정확도가 요구되면 Steinhart–Hart 식, 다항식, 표준표 또는 다점 보정을 이용하여 비선형성을 보상한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_voltage_divider_bridge_current_measurement",
+      "before": "Thermistor 저항은 전압분배기, 브리지 또는 정전류 여기회로를 이용하여 측정 가능한 전압으로 변환한다.",
+      "after": "서미스터의 저항은 전압분배기, 브리지 또는 정전류 여기회로를 이용하여 측정 가능한 전압으로 변환한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_adc_reference_ratiometric_conversion",
+      "before": "ADC 기준전압과 센서 여기전압을 함께 사용하는 비율측정 방식은 전원 변동의 영향을 줄일 수 있다.",
+      "after": "ADC의 기준전압과 센서의 여기전압을 공통으로 사용하는 비율측정 방식은 전원전압 변동의 영향을 줄일 수 있다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_self_heating_dissipation_constant",
+      "before": "Thermistor에 인가한 측정전력은 자기발열을 발생시켜 소자온도를 공정온도보다 높이고 측정오차를 만들 수 있다.",
+      "after": "서미스터의 측정전력은 자기발열을 발생시켜 소자 온도를 공정온도보다 높이고 측정오차를 유발할 수 있다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_tolerance_interchangeability_calibration",
+      "before": "Thermistor 정확도는 기준저항 공차, B 값 또는 곡선계수 공차, 회로 오차와 교정 불확도의 영향을 함께 받는다.",
+      "after": "서미스터의 측정 정확도는 기준저항 공차, B값 또는 곡선계수의 공차, 회로 오차 및 교정 불확도의 영향을 받는다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/fact_anchor.json",
+      "anchor_id": "thermistor_operating_range_material_selection_stability",
+      "before": "Thermistor는 요구 온도범위, 감도, 장기 안정성, 사용분위기와 패키지에 맞춰 선정해야 한다.",
+      "after": "서미스터는 요구 온도범위, 감도, 장기 안정성, 사용 분위기 및 패키지 구조를 고려하여 선정한다.",
+      "occurrences": 5
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_temperature_measurement_chain",
+      "before": "Thermistor 온도 측정은 감온 소자의 저항 변화, 여기 및 측정회로, ADC 변환, 저항-온도 환산과 보정으로 구성된다.",
+      "after": "서미스터의 온도 측정은 감온소자의 저항 변화, 여기 및 측정회로, A/D 변환, 저항-온도 환산과 보정으로 이루어진다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_semiconductor_resistance_temperature_principle",
+      "before": "Thermistor는 반도체 세라믹 또는 고분자 재료의 전하 운반자와 전도 메커니즘이 온도에 따라 변하는 저항형 온도센서이다.",
+      "after": "서미스터는 반도체 세라믹이나 고분자 재료의 전하 운반자 및 전도 메커니즘이 온도에 따라 변하는 특성을 이용한 저항형 온도센서이다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_ntc_negative_temperature_coefficient",
+      "before": "NTC Thermistor는 일반적으로 온도가 상승하면 저항이 감소하는 음의 온도계수 특성을 갖는다.",
+      "after": "NTC 서미스터는 일반적으로 온도가 상승하면 저항이 감소하는 음의 온도계수 특성을 갖는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_ntc_beta_equation",
+      "before": "NTC의 제한된 온도범위에서는 B-상수 식으로 저항과 절대온도의 관계를 근사할 수 있다.",
+      "after": "NTC 서미스터의 저항과 절대온도 사이의 관계는 제한된 온도범위에서 B상수식으로 근사할 수 있다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_steinhart_hart_linearization",
+      "before": "넓은 온도범위 또는 높은 정확도가 필요하면 Steinhart-Hart 식, 다항식, 표준표나 다점 보정을 사용하여 비선형성을 보상한다.",
+      "after": "넓은 온도범위 또는 높은 정확도가 요구되면 Steinhart–Hart 식, 다항식, 표준표 또는 다점 보정을 이용하여 비선형성을 보상한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_voltage_divider_bridge_current_measurement",
+      "before": "Thermistor 저항은 전압분배기, 브리지 또는 정전류 여기회로를 이용하여 측정 가능한 전압으로 변환한다.",
+      "after": "서미스터의 저항은 전압분배기, 브리지 또는 정전류 여기회로를 이용하여 측정 가능한 전압으로 변환한다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_adc_reference_ratiometric_conversion",
+      "before": "ADC 기준전압과 센서 여기전압을 함께 사용하는 비율측정 방식은 전원 변동의 영향을 줄일 수 있다.",
+      "after": "ADC의 기준전압과 센서의 여기전압을 공통으로 사용하는 비율측정 방식은 전원전압 변동의 영향을 줄일 수 있다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_self_heating_dissipation_constant",
+      "before": "Thermistor에 인가한 측정전력은 자기발열을 발생시켜 소자온도를 공정온도보다 높이고 측정오차를 만들 수 있다.",
+      "after": "서미스터의 측정전력은 자기발열을 발생시켜 소자 온도를 공정온도보다 높이고 측정오차를 유발할 수 있다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_tolerance_interchangeability_calibration",
+      "before": "Thermistor 정확도는 기준저항 공차, B 값 또는 곡선계수 공차, 회로 오차와 교정 불확도의 영향을 함께 받는다.",
+      "after": "서미스터의 측정 정확도는 기준저항 공차, B값 또는 곡선계수의 공차, 회로 오차 및 교정 불확도의 영향을 받는다.",
+      "occurrences": 2
+    },
+    {
+      "path": "rubrics/topic_packs/thermistor_temperature_sensor_ntc_ptc_characteristics_measurement_linearization/logic_check.json",
+      "anchor_id": "thermistor_operating_range_material_selection_stability",
+      "before": "Thermistor는 요구 온도범위, 감도, 장기 안정성, 사용분위기와 패키지에 맞춰 선정해야 한다.",
+      "after": "서미스터는 요구 온도범위, 감도, 장기 안정성, 사용 분위기 및 패키지 구조를 고려하여 선정한다.",
+      "occurrences": 2
+    }
+  ]
+}

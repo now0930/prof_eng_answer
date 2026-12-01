@@ -1,0 +1,439 @@
+{
+  "batch": 5,
+  "segment": 5,
+  "status": "PARTIAL_BATCH_FIRST_PASS",
+  "target": 361,
+  "total": 42,
+  "source": "Kuphaldt Lessons In Industrial Instrumentation v2.32 retrieved passages",
+  "counts": {
+    "PARTIALLY_SUPPORTED": 18,
+    "SUPPORTED_WITH_SCOPE": 16,
+    "DERIVED_WITH_SCOPE": 3,
+    "UNVERIFIED": 5
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_hydrostatic_pressure_principle",
+      "statement": "정지 유체에서 위쪽을 양의 `z`로 잡으면 `dP/dz=−ρg`이다. 아래점과 위점의 압력차 `P_b−P_t`는 두 높이 사이의 `ρg` 적분이며, 밀도가 일정하면 `ρgΔh`이다. 전송기의 지시 부호는 실제 H/L 연결과 각 측의 수두를 기준으로 판단한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_open_tank_equation",
+      "statement": "개방탱크에서 고압측은 탱크 하부에 연결하고 저압측은 대기에 개방한다. 동일한 대기압이 상쇄되므로 ΔP=ρ_pgh이며 설치배관의 고정수두는 LRV와 URV에 반영한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1444",
+      "scope": "정수두 및 보상관, 밀도·높이 관계; 일정 밀도 및 실제 연결 조건.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_closed_tank_vapor_pressure_cancellation",
+      "statement": "밀폐탱크에서 고압측은 P_v+ρ_pgh이고 저압측이 기상부 P_v를 전달하면 ΔP=(P_v+ρ_pgh)-P_v=ρ_pgh로 기상부 압력이 상쇄된다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1444",
+      "scope": "정수두 및 보상관, 밀도·높이 관계; 일정 밀도 및 실제 연결 조건.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_reference_elevation_and_span",
+      "statement": "측정차압은 가변 공정수두와 배관·설치에 의한 고정 기준수두의 합이다. Span은 0%와 100%의 가변수두 차이이며 LRV와 URV에는 모든 고정수두를 부호와 함께 반영한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1444",
+      "scope": "정수두 및 보상관, 밀도·높이 관계; 일정 밀도 및 실제 연결 조건.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_dry_leg_configuration",
+      "statement": "Dry Leg는 밀폐탱크 저압측 도압관을 기상부에 연결하고 도압관을 기체 또는 증기상태로 유지하는 방식이다. 기체 수두가 무시 가능한 조건에서 기상부 압력만 전달한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1444",
+      "scope": "정수두 및 보상관, 밀도·높이 관계; 일정 밀도 및 실제 연결 조건.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_dry_leg_condensation_error",
+      "statement": "Dry Leg에 응축수가 생기면 저압측에 가변 액주수두가 형성되어 측정차압이 감소한다. 지시레벨이 낮아지거나 영점이 불안정해지므로 Wet Leg 또는 Remote Seal을 검토한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1444",
+      "scope": "정수두 및 보상관, 밀도·높이 관계; 일정 밀도 및 실제 연결 조건.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_wet_leg_reference_head",
+      "statement": "Wet Leg는 저압측 도압관을 일정 밀도의 기준액으로 채워 기준수두를 형성한다. 기준액 높이 H_w와 밀도 ρ_w를 사용하면 ΔP=ρ_pgh-ρ_wgH_w이다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1444",
+      "scope": "정수두 및 보상관, 밀도·높이 관계; 일정 밀도 및 실제 연결 조건.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_wet_leg_zero_elevation",
+      "statement": "Wet leg의 0% 레벨에서 LRV는 실제 설치 조건의 고압측 압력에서 저압측 압력을 뺀 값이다. 일정 밀도에서 공정액의 양의 수두가 `ρ_p·g·h_min`, 저압측 기준액 수두가 `ρ_w·g·H_w`이면 `LRV=ρ_p·g·h_min−ρ_w·g·H_w+C`이다. `C`는 두 수두에 포함되지 않은 설치 오프셋의 부호 있는 합이다. 계산한 LRV가 음수일 때 zero elevation을 적용한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3, §20.4.3 p.1466",
+      "scope": "정수두 합과 일정 기준수두에서 대수적으로 도출; 탭 침수 및 밀도 조건 유지.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_density_compensation",
+      "statement": "고정수두를 보정한 뒤 h_ind=ΔP/(ρ_calg)=(ρ_actual/ρ_cal)h_actual이다. 실제밀도가 교정밀도보다 크면 지시레벨이 실제보다 높아진다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1444",
+      "scope": "정수두 및 보상관, 밀도·높이 관계; 일정 밀도 및 실제 연결 조건.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_process_temperature_density_error",
+      "statement": "공정 유체의 온도, 조성 및 압력 변화는 밀도를 바꾸어 동일 레벨에서도 차압을 변화시킨다. 운전밀도를 사용하고 필요하면 온도·밀도 보정을 적용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_zero_suppression_and_elevation",
+      "statement": "Zero Suppression은 0% 입력에서 LRV>0인 경우이고, Zero Elevation은 LRV<0인 경우이다. 트랜스미터의 물리적 설치위치가 아니라 0% 입력차압의 부호로 구분한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_remote_seal_structure",
+      "statement": "Remote Diaphragm Seal은 격리막과 액체 충전액으로 공정압력을 분리·전달하며, capillary형은 충전액을 통해 차압셀에 압력을 전달한다. 고온·부식·점착 공정의 계기를 공정매체로부터 격리하는 데 사용할 수 있지만, 충전액·온도·모세관 길이와 설치수두에 따른 오차와 응답 한계를 검토한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_remote_seal_fill_fluid_head",
+      "statement": "두 Remote Seal 측에 같은 충전액이 정지한 연속 액주를 이룰 때, 센서의 signed 차압에는 seal elevation 차에 따른 충전액 수두가 포함된다. z를 위쪽 양(+)으로 두면 ΔP_head=ρ_f g(z_H−z_L)이며, 실제 고압·저압 측 고도와 부호를 적용해 LRV·URV를 산정한다. 충전액 밀도·온도 및 구성은 해당 모델 사양을 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_remote_seal_temperature_error",
+      "statement": "Emerson/Rosemount DP Level remote-seal manual은 fill-fluid 온도 변화가 체적 팽창·수축을 일으켜 격리막이 이를 흡수하고 transmitter back-pressure 및 지시값 이동이 생길 수 있다고 설명한다. 또한 ambient 온도에 따른 fill-fluid specific-gravity 변화가 head pressure를 바꾸며, seal 크기·형식·격리막 두께와 capillary 길이·내경이 seal temperature effect에 영향을 준다고 명시한다. 영향 크기는 구성별 계산이 필요하다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시 Rosemount 모델별 매뉴얼 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_capillary_length_symmetry",
+      "statement": "Rosemount는 balanced remote-seal system을 고압·저압 측의 같은 seal과 같은 길이 capillary를 쓰는 대칭 구성으로 정의한다. 대칭은 이상적으로 양측 fill-fluid 양과 seal temperature effect를 상쇄·감소시키지만 head-temperature effect는 남는다. 다른 tuned-system 구성은 비대칭 길이·seal을 의도적으로 사용해 전체 영향을 줄일 수도 있으므로 대칭은 모든 적용의 무조건적 최적해가 아니다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시 Rosemount 모델별 매뉴얼 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_capillary_response_time",
+      "statement": "Rosemount Model 1159 remote diaphragm seal manual은 capillary 길이가 증가하면 fill-fluid volume과 temperature effect가 증가하고, response time도 증가한다고 설명한다. 이 제품자료의 관계를 모든 remote-seal 설계의 정량 예측식으로 일반화하지 않는다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시 Rosemount 모델별 매뉴얼 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_interface_density_difference",
+      "statement": "전체 액주높이 H가 일정하고 하부 중액 높이가 h_i이면 ΔP=C+g[ρ_LH+(ρ_H-ρ_L)h_i]이다. 계면 감도는 g(ρ_H-ρ_L)이므로 밀도차가 작으면 측정 span이 감소한다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3, §20.4.3 p.1466",
+      "scope": "정수두 합과 일정 기준수두에서 대수적으로 도출; 탭 침수 및 밀도 조건 유지.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_interface_total_level_condition",
+      "statement": "계면 측정은 전체 액주높이 또는 고정 탭 간격, 각 탭의 침수상태와 두 유체의 운전밀도가 정의되어야 한다. 단일 하부압 측정에서 전체 레벨이 미지수로 변하면 계면을 유일하게 결정하기 어렵다. 두 탭 차압은 상부 탭이 경액에 잠겨 공통수두가 상쇄될 때 전체 액면 변동을 보상할 수 있다. 두꺼운 에멀전층은 명확한 두 층 모델의 한계이다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_tank_geometry_volume_conversion",
+      "statement": "차압으로 산출한 level을 volume으로 바꾸려면 level-to-volume 관계에 탱크 geometry를 반영해야 한다. Rosemount 3051은 표준 tank geometry 또는 user-entered strapping table로 volume 출력을 구성한다. 수평 원통의 volume은 잠긴 원형 단면적에 따라 level에 비선형으로 변하고, 실제 형상이 표준 모델에 맞지 않으면 해당 탱크의 level-volume table을 사용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_impulse_line_blockage_leak_bubble",
+      "statement": "Rosemount 3051 manual은 impulse piping의 오차원인으로 압력전달 오류, 누설, 마찰손실, 액체 배관의 trapped gas, 가스 배관의 액체, 양측 밀도 차이를 열거한다. 같은 manual은 충분한 관경으로 blockage·마찰을 피하고, 액체 배관의 gas vent, 침전 방지, 양측 같은 온도와 같은 head를 권고한다. 구체적인 drain·flush·equalize 절차는 서비스와 매니폴드 설계에 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_impulse_line_freezing_and_heat_tracing",
+      "statement": "Emerson은 impulse piping이 material buildup 또는 freezing으로 막히면 transmitter가 process에서 격리되어 변화에 응답하지 못할 수 있다고 설명한다. Rosemount 3051 설치안내는 process fluid가 process flange에서 얼 수 있는 조건을 피하고 양측 impulse leg의 온도와 head를 맞추라고 한다. 일부 옥외·온도변동 application은 heat tracing/wrap을 사용할 수 있지만, 필요성·설계·위험성은 공정과 설치조건별로 결정한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_transmitter_mounting_elevation_error",
+      "statement": "Rosemount Model 1159 remote diaphragm seal manual은 seal과 transmitter를 서로 다른 높이에 설치하면 static-head zero error가 생긴다고 설명하며, 해당 configuration을 calibration한 뒤 rezero하면 그 offset을 제거할 수 있다고 한다. 허용 높이차는 transmitter zero-suppression capability와 fill-fluid pressure/state limits에 제한되므로 model/application-specific limits를 확인한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_calibration_lrv_urv",
+      "statement": "DP level ranging에서 LRV는 설정 최소 level의 signed differential pressure(4 mA point), URV는 최대 level의 signed differential pressure(20 mA point)이며 span은 |URV−LRV|이다. 각 endpoint의 ΔP=P_H−P_L은 실제 process density와 해당 설치에 존재하는 wet-leg, impulse-line, remote-seal 및 elevation head만 포함해 계산한다. 따라서 LRV는 0일 필요가 없고, 모든 가능한 head 항을 무조건 합산하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_overpressure_and_static_pressure_effect",
+      "statement": "Rosemount 3051SHP의 차압 측정에서 Maximum Working Pressure는 정상 운전 중 허용되는 static line pressure이며, 한쪽 포트에 full static pressure가 걸리도록 잘못 밸브 조작하면 출력 이동이 생겨 재영점 조정이 필요하다. 허용 정압과 과압 한계는 해당 모델 번호의 사양으로 확인한다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "명시 Rosemount 모델별 매뉴얼 미조회.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_selection_against_radar_gwr",
+      "statement": "차압식 액면은 액주 정수압에서 높이를 환산하므로 유체 비중/밀도 변화가 정확도에 영향을 주며 보상이 필요할 수 있다. 비접촉 radar는 표면 echo를 이용하고 제조사 자료는 매질 밀도변화가 정확도에 영향을 주지 않는다고 설명하지만, echo와 설치조건은 별도 검토한다. GWR은 probe를 따라 진행한 펄스가 유전율 경계에서 반사되는 원리이므로 매질의 유전율과 probe/application 조건을 확인한다. 이 원리 차이만으로 보편적 우열을 단정하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1453, p.2653",
+      "scope": "일반 정수두 및 설치 영향 일부; 제조사 문구, 정확한 정의, 구성별 한계 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_three_pressure_density",
+      "statement": "Tank Expert System에서 하부와 중간 압력탭의 수직 간격 x>0이 고정되고 두 탭이 같은 균일 밀도 액체에 잠겨 있을 때 ρ=(P_bottom-P_middle)/(gx)이다. 설치수두는 보정하며 중간 탭 노출·층분리 시 이 밀도 계산을 그대로 적용하지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1444",
+      "scope": "정수두 및 보상관, 밀도·높이 관계; 일정 밀도 및 실제 연결 조건.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_three_pressure_level",
+      "statement": "밀도가 액주 전체에 대표성을 갖고 압력 기준과 설치수두를 보정하면 h=(P_bottom-P_top)/(ρg)로 하부 탭 기준 액면 높이를 계산한다. P_top은 기상부 압력이며 압력 하나만으로 미지의 밀도와 높이를 동시에 결정할 수 없다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3 pp.1423–1444",
+      "scope": "정수두 및 보상관, 밀도·높이 관계; 일정 밀도 및 실제 연결 조건.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "blob": "4cbcc983bd430491cbd1a626b96e625fca106b49",
+      "anchor_id": "dp_level_interface_compensated_taps",
+      "statement": "정지한 두 비혼화 액체에서 하부·상부 탭 간격 H가 고정되고 두 탭이 모두 잠긴 채 계면 높이 h_i가 두 탭 사이(0≤h_i≤H)에 있으면, 하부-상부 공정 차압은 g[ρ_L H+(ρ_H-ρ_L)h_i]이다. 두 탭 위의 동일한 기상압과 경액 수두는 차압에서 상쇄된다. 고정된 충전계·설치수두를 포함한 측정차압은 상수 C를 더할 수 있으며, 탭 노출·계면 범위 이탈·밀도층 변화에는 이 식을 그대로 적용하지 않는다.",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "Kuphaldt Ch.20 §20.3, §20.4.3 p.1466",
+      "scope": "정수두 합과 일정 기준수두에서 대수적으로 도출; 탭 침수 및 밀도 조건 유지.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/displacer_level_buoyancy_torque_tube_density_interface_calibration/fact_anchor.json",
+      "blob": "23ae898870b6dd2e1e71f3ead09038688ba6fc3a",
+      "anchor_id": "displacer_buoyancy",
+      "statement": "균일한 액체에서 침수체적 V_sub의 부력은 F_b = rho g V_sub이다. 액위 변화가 침수체적과 겉보기 무게를 바꾼다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1454–1459,1466",
+      "scope": "부력·밀도·등가 하중·완전 침수 계면 조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/displacer_level_buoyancy_torque_tube_density_interface_calibration/fact_anchor.json",
+      "blob": "23ae898870b6dd2e1e71f3ead09038688ba6fc3a",
+      "anchor_id": "displacer_signal_chain",
+      "statement": "지지된 displacer의 부력 변화는 토크튜브에 전달되어 비틀림·각도 변화를 만들고 전송기 또는 제어기 출력으로 변환된다. 출력 방향은 장치 구성에 따른다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.1454–1459,1466",
+      "scope": "토크튜브 및 cage 구조 확인; 출력 방향, 설치 정격 및 float 비교 세부 추가 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/displacer_level_buoyancy_torque_tube_density_interface_calibration/fact_anchor.json",
+      "blob": "23ae898870b6dd2e1e71f3ead09038688ba6fc3a",
+      "anchor_id": "displacer_density_error",
+      "statement": "설계 액체 밀도와 실제 밀도가 달라지면 같은 잠김 체적의 부력이 달라져 레벨 지시가 편향될 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1454–1459,1466",
+      "scope": "부력·밀도·등가 하중·완전 침수 계면 조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/displacer_level_buoyancy_torque_tube_density_interface_calibration/fact_anchor.json",
+      "blob": "23ae898870b6dd2e1e71f3ead09038688ba6fc3a",
+      "anchor_id": "displacer_interface_density_difference",
+      "statement": "두 비혼합 액체의 계면 측정은 각 액체의 밀도와 침수체적 배분에 의존한다. 전체 침수·균일 밀도 조건이면 F_b = g(rho_L V_L + rho_U V_U)이고 V_L+V_U는 일정해 계면 감도가 밀도차에 비례한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1454–1459,1466",
+      "scope": "부력·밀도·등가 하중·완전 침수 계면 조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/displacer_level_buoyancy_torque_tube_density_interface_calibration/fact_anchor.json",
+      "blob": "23ae898870b6dd2e1e71f3ead09038688ba6fc3a",
+      "anchor_id": "displacer_wet_dry_calibration",
+      "statement": "Wet calibration은 적절한 비중의 시험액으로 응답을 확인하고 다른 비중이면 침수량을 환산한다. Dry calibration은 제조사 절차의 등가 하중·추로 부력을 모사하며 실제 운전 유체 검증과 구별한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1454–1459,1466",
+      "scope": "부력·밀도·등가 하중·완전 침수 계면 조건 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/displacer_level_buoyancy_torque_tube_density_interface_calibration/fact_anchor.json",
+      "blob": "23ae898870b6dd2e1e71f3ead09038688ba6fc3a",
+      "anchor_id": "displacer_installation_maintenance",
+      "statement": "Caged/외부 챔버와 cageless/용기 내 설치의 공정 연결·격리·접근성을 구별하고 침적·부착·마찰, 압력·온도 정격을 점검한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.1454–1459,1466",
+      "scope": "토크튜브 및 cage 구조 확인; 출력 방향, 설치 정격 및 float 비교 세부 추가 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/displacer_level_buoyancy_torque_tube_density_interface_calibration/fact_anchor.json",
+      "blob": "23ae898870b6dd2e1e71f3ead09038688ba6fc3a",
+      "anchor_id": "displacer_float_boundary",
+      "statement": "고정·현수된 displacer는 부력에 따른 힘 변화를 검출하고 자유 Float는 액면을 따라 움직이는 위치를 검출한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.1454–1459,1466",
+      "scope": "토크튜브 및 cage 구조 확인; 출력 방향, 설치 정격 및 float 비교 세부 추가 확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation/fact_anchor.json",
+      "blob": "d26db53634db7d55790aa738db8325bd8c05f4b9",
+      "anchor_id": "manifold_normal_state",
+      "statement": "표준 3-valve manifold의 정상운전은 H/L block open, equalizing closed이며 bleed는 transmitter flange의 별도 fitting일 수 있다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1363–1365,1369,1371",
+      "scope": "정상 밸브 상태, 시험 차압 형성 및 vent/drain 위치 확인; 현장 승인 절차 전제.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation/fact_anchor.json",
+      "blob": "d26db53634db7d55790aa738db8325bd8c05f4b9",
+      "anchor_id": "manifold_isolation_sequence",
+      "statement": "Rosemount 2051의 해당 3밸브 매니폴드 영점 확인 절차에서 차단 밸브 두 개와 평형 밸브 한 개를 구분한다. 해당 구성의 전송기에 별도로 설치된 drain/vent는 매니폴드의 평형 밸브와 다른 기능이다. 영점 확인과 감압에는 설치 구성에 맞는 제조사 및 현장 승인 절차를 적용한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.1363–1366,1369",
+      "scope": "매니폴드 및 복귀 원리 일부; Rosemount 2051 원문 및 seal 세부 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation/fact_anchor.json",
+      "blob": "d26db53634db7d55790aa738db8325bd8c05f4b9",
+      "anchor_id": "manifold_return_sequence",
+      "statement": "Rosemount 2051 3-valve zero check 후 복귀 예에서는 equalizing valve를 먼저 닫고 LP isolation을 연다. 정상 측정 상태는 H/L isolation open, equalizing closed이며, 이 제조사 절차를 다른 모델의 보편 순서로 일반화하지 않는다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.1363–1366,1369",
+      "scope": "매니폴드 및 복귀 원리 일부; Rosemount 2051 원문 및 seal 세부 미확인.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation/fact_anchor.json",
+      "blob": "d26db53634db7d55790aa738db8325bd8c05f4b9",
+      "anchor_id": "dp_pressure_test_reference",
+      "statement": "DP pressure test는 process를 격리하고 H에 시험압, L에 reference를 두며 equalizing open 상태에서는 PH=PL이 되어 span 시험이 되지 않는다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1363–1365,1369,1371",
+      "scope": "정상 밸브 상태, 시험 차압 형성 및 vent/drain 위치 확인; 현장 승인 절차 전제.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation/fact_anchor.json",
+      "blob": "d26db53634db7d55790aa738db8325bd8c05f4b9",
+      "anchor_id": "bleed_vent_service_location",
+      "statement": "Liquid service의 trapped gas는 상부에서, gas service의 condensed liquid는 하부에서 vent 또는 drain한다.",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Kuphaldt pp.1363–1365,1369,1371",
+      "scope": "정상 밸브 상태, 시험 차압 형성 및 vent/drain 위치 확인; 현장 승인 절차 전제.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation/fact_anchor.json",
+      "blob": "d26db53634db7d55790aa738db8325bd8c05f4b9",
+      "anchor_id": "pulsation_damping_tradeoff",
+      "statement": "Snubber 또는 damper의 restriction은 빠른 pressure pulsation을 줄이지만 damping과 response speed 사이 trade-off가 있다.",
+      "source_support": "UNVERIFIED",
+      "source_locator": null,
+      "scope": "snubber 직접 본문 미확보.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation/fact_anchor.json",
+      "blob": "d26db53634db7d55790aa738db8325bd8c05f4b9",
+      "anchor_id": "process_isolation_fill_fluid",
+      "statement": "Isolating diaphragm은 process fluid의 직접 접촉을 막고 fill fluid로 pressure를 전달하므로 호환성·온도·응답 영향을 평가한다.",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Kuphaldt pp.1363–1366,1369",
+      "scope": "매니폴드 및 복귀 원리 일부; Rosemount 2051 원문 및 seal 세부 미확인.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "runtime_tests": "NOT_RUN",
+  "limitations": "Conservative grouped review; named vendor manuals not reopened; cross-batch reconciliation pending."
+}

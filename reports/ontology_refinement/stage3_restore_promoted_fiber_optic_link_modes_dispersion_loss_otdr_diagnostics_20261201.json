@@ -1,0 +1,74 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "insertion_loss_test_role",
+      "topic_id": "fiber_optic_link_modes_dispersion_loss_otdr_diagnostics",
+      "anchor_id": "insertion_loss_test_role",
+      "statement_sha256": "213ad61ccbfcf59d68f17a6718357d05013574d9a085642d8f13f59f8a372393",
+      "topic_source_sha256": "8a5fede942a7484b94ba26510f13fb762125f90aa2f6a01e738f8100ac3a4ad8",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "Corning-fiber-link-testing",
+        "Corning-standard-procedure-003-709"
+      ],
+      "changed_statement": "안정된 광원과 광파워미터로 링크의 입력·출력 광파워를 비교하여 전체 삽입손실을 측정한다.",
+      "restored_statement": "안정된 광원과 power meter는 입력·출력 power를 비교하여 링크 전체 insertion loss를 측정한다."
+    },
+    {
+      "fact_id": "otdr_distance_and_event_role",
+      "topic_id": "fiber_optic_link_modes_dispersion_loss_otdr_diagnostics",
+      "anchor_id": "otdr_distance_and_event_role",
+      "statement_sha256": "d298a5cde6191567e8c4df4beab51666c31aec04895f88902bda929bf714d5ea",
+      "topic_source_sha256": "8a5fede942a7484b94ba26510f13fb762125f90aa2f6a01e738f8100ac3a4ad8",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "VIAVI-fiber-guide-OTDR",
+        "FOA-OTDR-reference"
+      ],
+      "changed_statement": "광시간영역반사계(OTDR)는 짧은 광펄스의 반사·후방산란 신호와 왕복시간으로 이벤트 위치를 추정한다. 거리식은 d=cΔt/(2ng)이다.",
+      "restored_statement": "OTDR은 짧은 pulse의 반사·후방산란과 왕복시간으로 event 위치를 추정하며 d=cΔt/(2ng)를 사용한다."
+    },
+    {
+      "fact_id": "otdr_limit_and_acceptance",
+      "topic_id": "fiber_optic_link_modes_dispersion_loss_otdr_diagnostics",
+      "anchor_id": "otdr_limit_and_acceptance",
+      "statement_sha256": "9c5713774ba57f30b4162d70c280045cd2853b1b7fc06468800f9094e9ccbe51",
+      "topic_source_sha256": "8a5fede942a7484b94ba26510f13fb762125f90aa2f6a01e738f8100ac3a4ad8",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "Corning-OTDR-vs-Tier1",
+        "VIAVI-fiber-guide-OTDR"
+      ],
+      "changed_statement": "OTDR 측정결과는 송신·수신용 광케이블, 데드존, 공간분해능 및 측정 설정을 고려하여 삽입손실 측정결과와 함께 판정한다.",
+      "restored_statement": "OTDR 결과는 launch/receive cable, dead zone, 공간분해능과 설정을 고려하고 insertion-loss 결과와 함께 판정한다."
+    },
+    {
+      "fact_id": "single_mode_residual_dispersion",
+      "topic_id": "fiber_optic_link_modes_dispersion_loss_otdr_diagnostics",
+      "anchor_id": "single_mode_residual_dispersion",
+      "statement_sha256": "445eaa9cb4a853a6b55a299ec045f2b467342a76b6ef8c5529a7e7627c0cf3a1",
+      "topic_source_sha256": "8a5fede942a7484b94ba26510f13fb762125f90aa2f6a01e738f8100ac3a4ad8",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "ITU-T-G652-2024",
+        "ITU-G-Supplement-47"
+      ],
+      "changed_statement": "단일모드 광섬유는 모드 분산을 크게 줄이지만 색분산과 편광모드 분산까지 제거하는 것은 아니다.",
+      "restored_statement": "Single-mode는 modal dispersion을 크게 줄이지만 chromatic dispersion과 polarization-mode dispersion까지 0으로 만들지는 않는다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.anchors[3].statement",
+    "$.anchors[4].statement",
+    "$.anchors[5].statement",
+    "$.anchors[2].statement"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "batch": 8,
+  "segment": 3,
+  "total": 7,
+  "source": {
+    "title": "NI, Engineer’s Guide to Accurate Sensor Measurements (retrieved PDF text; reviewed pp. 2–12)",
+    "retrieval_note": "Primary manufacturer technical guide text retrieved and read via PDF lines. Support is deliberately partial: the guide supplies broad measurement-system evidence, not proof of every detailed claim."
+  },
+  "counts": {
+    "PARTIALLY_SUPPORTED": 3,
+    "UNVERIFIED": 2,
+    "SUPPORTED_WITH_SCOPE": 2
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/rtd_temperature_sensor_principle_pt100_wiring_compensation/fact_anchor.json",
+      "anchor_id": "rtd_wiring_method_selection_tradeoff",
+      "statement": "RTD의 2선식, 3선식 및 4선식은 요구 측정불확도, 배선거리, 비용, 단자 수, 트랜스미터 위치 및 유지보수성을 종합적으로 고려하여 선정한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "p. 6, “Connecting to Hardware Using 2-, 3-, and 4-Wire Configurations (RTDs only),” lines 120–122",
+      "source_urls": [
+        "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+      ],
+      "reason": "The source confirms three RTD wiring configurations and says DAQ hardware must accommodate the application’s RTD wiring and resistance. It does not compare uncertainty, lead resistance, cost, transmitter location, or maintainability; those tradeoff components remain unsupported.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "instrumentation_amplifier_adc_signal_chain",
+      "statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기에서 증폭한 뒤 필터링하고 ADC로 변환한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "pp. 9–10, “Amplification,” lines 195–197",
+      "source_urls": [
+        "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+          "anchor_id": "instrumentation_amplifier_adc_signal_chain",
+          "statement": "로드셀의 작은 차동 브리지 출력은 계측증폭기로 증폭하고 필터링한 뒤 ADC로 변환한다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "pp. 9–10, “Amplification,” lines 195–197",
+          "source_urls": [
+            "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+          ],
+          "reason": "The guide states strain-gage output is small and bridge signal conditioners typically amplify it; it also describes measurement-device acquisition. It does not prescribe the complete amplifier-filter-ADC order or mandate an instrumentation amplifier.",
+          "approval": "NOT_APPROVED",
+          "reviewer_model": "gpt-6-luna",
+          "accessed_on": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+      "anchor_id": "load_cell_excitation_ratiometric_output",
+      "statement": "로드셀의 브리지 출력은 여자전압에 비례하며 일반적으로 정격하중에서의 감도를 mV/V 단위로 표시한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "p. 9, “Excitation” and “Amplification,” lines 192–197",
+      "source_urls": [
+        "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/strain_gauge_load_cell_wheatstone_bridge_temperature_compensation_error/fact_anchor.json",
+          "anchor_id": "load_cell_excitation_ratiometric_output",
+          "statement": "로드셀 브리지의 출력은 여자전압에 비례하며 일반적으로 정격하중에서 감도를 mV/V로 표시한다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "p. 9, “Excitation” and “Amplification,” lines 192–197",
+          "source_urls": [
+            "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+          ],
+          "reason": "The guide states bridge-based sensors require constant voltage excitation and gives strain-gage bridge output in mV/V. It does not directly establish every load-cell rating convention or a strict ratiometric conversion architecture.",
+          "approval": "NOT_APPROVED",
+          "reviewer_model": "gpt-6-luna",
+          "accessed_on": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+      "anchor_id": "thermocouple_fault_diagnostics_open_polarity_cjc_validation",
+      "statement": "열전대 측정 루프의 이상을 진단할 때에는 트랜스미터 또는 데이터 수집장치의 설정 형식, 극성, 연장·보상도선의 적합성, 단자 접속 및 기준접점 보상 경로를 확인한다. 단선 감지는 장치가 해당 기능을 지원할 때 확인한다. 필요하면 기준온도계나 기준전압원과 비교하여 센서, 배선, 기준접점 보상 및 판독장치의 이상을 구분한다. 절연, 접지, 잡음 및 열화 검사는 이상 증상과 설치조건에 맞게 선정한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "p. 7, “Detecting Disconnected Thermocouples,” lines 154–160; conclusion lines 162–169",
+      "source_urls": [
+        "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+      ],
+      "reason": "The guide documents open-thermocouple detection as a supported measurement-device feature and CJC/offset concerns. It does not document polarity, extension-wire, terminal, or reference-voltage diagnostic procedure claims; those remain unsupported.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+      "anchor_id": "thermocouple_nonlinearity_reference_tables_polynomial_conversion",
+      "statement": "열전대의 열기전력과 온도 사이의 관계는 비선형이므로 형식별 표준 열기전력표 또는 표준 다항식으로 전압을 온도로 환산한다. 열전대 형식이 다르면 동일한 변환식을 사용할 수 없다. 다항식의 적용 범위와 단위를 확인하고 범위 밖 외삽은 제한한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "pp. 3–4, “Linearization,” lines 30–41 and 94–112",
+      "source_urls": [
+        "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+      ],
+      "reason": "The source explicitly states temperature response is nonlinear and describes type-specific lookup tables and NIST-coefficient polynomials. It supports the nonlinearity and type-specific conversion need; exact permitted range/extrapolation limits are not covered in the cited passage.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30"
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+      "anchor_id": "thermocouple_reference_junction_compensation",
+      "statement": "측정 단자의 기준접점 온도를 측정하여 해당 열전대 형식의 기준 열기전력을 측정 전압에 더한 뒤 온도로 역변환한다. 보상 센서와 기준접점의 온도 불일치 및 열적 추종 오차는 보상 오차를 일으킨다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "§4.6; §4.7.1 equations (8)–(9); §5.5; Cold Junction Compensation; Figure 7 and text on CJC sensor temperature tracking and isothermal placement",
+      "source_urls": [
+        "https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part1.pdf/d23088f8-3bab-bacc-0cae-7358eb2666b4",
+        "https://www.analog.com/en/resources/app-notes/an-28f.html"
+      ],
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+          "anchor_id": "thermocouple_reference_junction_compensation",
+          "statement": "현대의 냉접점 보상은 기준접점을 실제 0°C로 유지하는 방식만을 의미하지 않는다. 일반적으로 입력 단자 주변의 온도를 별도 센서로 측정하고, 해당 기준접점 온도에 대응하는 열기전력을 계산하여 측정 열기전력과 결합한 뒤 측정접점 온도로 환산한다. CJC 센서 위치, 단자대의 등온성, 내부 온도구배와 보상 알고리즘은 오차에 영향을 준다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "p. 6, “Cold-Junction Compensation (CJC),” lines 135–138; p. 7, lines 144–146",
+          "source_urls": [
+            "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+          ],
+          "reason": "The source explains the parasitic junction at instrument terminals and the need for a reference/cold-junction measurement. It does not establish the full stated modern algorithm, sensor placement, isothermal terminal requirement, or temperature-gradient error.",
+          "approval": "NOT_APPROVED",
+          "reviewer_model": "gpt-6-luna",
+          "accessed_on": "2026-11-30"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_thermocouple_temperature_sensor_seebeck_reference_junction_compensation_20261201.json"
+    },
+    {
+      "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+      "anchor_id": "thermocouple_signal_conditioning_noise_grounding",
+      "statement": "열전대의 낮은 전압을 측정할 때 오프셋, 공통모드와 EMI 및 접지경로 영향을 고려한다. 필요한 신호처리 기능은 형식별 보상·선형화와 필터·진단·절연·출력 형식을 포함하여 해당 회로 요구에 맞게 선택한다.",
+      "prior_support": "PARTIALLY_SUPPORTED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Signal Conditioning Issues; Cold Junction Compensation; Amplifier Selection; Signal Conditioning Issues on common-mode, noise, filtering and isolation; §3B47 data sheet pp.1–3, example of CJC, linearization, filtering, isolation, open-input indication and standardized outputs; product-specific example only",
+      "source_urls": [
+        "https://www.analog.com/en/resources/app-notes/an-28f.html",
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/3b47.pdf"
+      ],
+      "reason": "Exact current draft replacement independently checked against the cited primary passages; prior wording/judgment preserved in previous_reviews. Source revision review is not Topic approval or scoring admission.",
+      "approval": "NOT_APPROVED",
+      "reviewer_model": "gpt-6-luna",
+      "accessed_on": "2026-11-30",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+          "anchor_id": "thermocouple_signal_conditioning_noise_grounding",
+          "statement": "열전대 출력은 보통 mV 수준이므로 증폭기 입력 offset, 공통모드 전압, EMI, 접지전위차와 절연저하의 영향을 받기 쉽다. 신호처리기는 다음 기능을 수행할 수 있다. 저수준 차동전압 측정 냉접점 온도 측정 열전대 종류별 선형화 단선 감지 필터링 절연 4–20 mA 또는 digital signal 변환 차폐와 접지는 설치환경과 주파수 특성을 고려하여 적용해야 한다.",
+          "prior_support": "PARTIALLY_SUPPORTED",
+          "source_support": "PARTIALLY_SUPPORTED",
+          "source_locator": "pp. 2–3, “Filtering” and “Isolation,” lines 22–29; p. 6, “Amplification,” lines 124–130",
+          "source_urls": [
+            "https://download.ni.com/evaluation/daq/25188_Sensor_WhitePaper_IA.pdf"
+          ],
+          "reason": "The source supports low-level thermocouple signal amplification, cable-coupled noise concerns, filtering and isolation. It does not support all listed offset/common-mode/EMI/ground-potential/insulation failure mechanisms or universal shielding/grounding advice.",
+          "approval": "NOT_APPROVED",
+          "reviewer_model": "gpt-6-luna",
+          "accessed_on": "2026-11-30"
+        }
+      ],
+      "revision_review_report": "reports/ontology_refinement/stage3_source_revision_review_20261201.json",
+      "revision_application_report": "reports/ontology_refinement/stage3_applied_thermocouple_temperature_sensor_seebeck_reference_junction_compensation_20261201.json"
+    }
+  ],
+  "score_effect": "none",
+  "status": "REVIEW_ONLY / NOT_APPROVED",
+  "review_notes": [
+    "This is a deliberately narrow evidence-backed subset, not coverage of the assigned queue. Forty-four candidate rows were initially screened; only these eight have relevant passages in the retrieved source. The other 36 are omitted from this ledger and remain pending; generic topical relevance was not counted as support.",
+    "Support statements identify the passage-backed component and unsupported remainder. No row is approved."
+  ],
+  "reviewer_model": "gpt-6-luna",
+  "accessed_on": "2026-11-30"
+}

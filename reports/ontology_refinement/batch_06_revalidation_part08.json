@@ -1,0 +1,516 @@
+{
+  "batch": 6,
+  "segment": 8,
+  "total": 26,
+  "source": {
+    "title": "IEC valve sizing annex, Fisher valve and Rosemount transmitter publications, and WIKA snubber data",
+    "queue_commit": "b769ca86afd9632e2788f4a634da2243b7ca9130"
+  },
+  "counts": {
+    "UNVERIFIED": 9,
+    "SUPPORTED_WITH_SCOPE": 10,
+    "DERIVED_WITH_SCOPE": 2,
+    "PARTIALLY_SUPPORTED": 5
+  },
+  "rows": [
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "kv_reference_definition_metric_units",
+      "statement": "Kv는 지정된 기준상태의 물이 밸브 전후 1 bar 차압에서 흐르는 m³/h 유량을 기준으로 하며 정확한 기준온도 wording은 적용 표준과 제조사 문서를 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Spirax Sarco Control Valve Capacity, flow coefficient definitions",
+      "source_urls": [
+        "https://www.spiraxsarco.com/learn-about-steam/control-hardware-electric-pneumatic-actuation/control-valve-capacity"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "kv_reference_definition_metric_units",
+          "statement": "Kv는 지정된 기준상태의 물이 밸브 전후 1 bar의 차압에서 흐르는 유량(m³/h)을 기준으로 한다. 정확한 기준온도 정의는 적용 표준과 제조사 자료를 확인한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Spirax Sarco Control Valve Capacity, flow coefficient definitions",
+          "source_urls": [
+            "https://www.spiraxsarco.com/learn-about-steam/control-hardware-electric-pneumatic-actuation/control-valve-capacity"
+          ],
+          "reason": "Kv는 규정 온도에서 물이 1 bar 차압으로 흐를 때의 m³/h 기준이다. 온도 기준은 문서·판본에 맞춘다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "piping_factor_geometry_dependency",
+      "statement": "Fp는 valve size, pipe size, fitting type, reducer·expander geometry와 selected valve coefficient에 따라 달라질 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5; IEC 60534-2-1:2011 Annex A, publisher text preview",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+        "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "piping_factor_geometry_dependency",
+          "statement": "Fp는 밸브와 배관의 크기, 배관부속의 형식, 축소관·확대관의 형상 및 선정 밸브의 유량계수에 따라 달라질 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5; IEC 60534-2-1:2011 Annex A, publisher text preview",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+            "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+            "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+          ],
+          "reason": "액체 sizing에서 부속 저항, 밸브·관 직경비 및 선택 Cv를 반영하여 Fp를 구한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "piping_factor_reduces_effective_capacity",
+      "statement": "Fp<1이면 부착 fitting을 포함한 assembly의 effective capacity가 bare valve capacity보다 작아진다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "piping_factor_reduces_effective_capacity",
+          "statement": "Fp<1이면 부착 배관부속을 포함한 조립체의 유효 용량은 밸브 단독 용량보다 작다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "동일 차압과 비초크 난류 조건에서 유량식은 FP에 비례한다. 따라서 FP가 1보다 작으면 해당 비교점의 조립체 유량이 작다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "piping_geometry_factor_meaning",
+      "statement": "Fp는 밸브에 직접 연결된 reducer, expander, elbow 또는 tee 등의 부착 fitting이 effective flow capacity에 미치는 영향을 보정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "piping_geometry_factor_meaning",
+          "statement": "배관 형상계수 Fp는 밸브에 직접 연결된 축소관, 확대관, 엘보 또는 티 등 부착 배관부속이 유효 유량 용량에 미치는 영향을 보정한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5",
+          "source_urls": [
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "§5.8.1의 FP는 직결 reducer, expander, elbow, tee의 영향을 반영한다. 떨어져 있는 일반 배관저항 전체를 이 계수에 넣지 않는다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "reynolds_correction_iteration",
+      "statement": "Corrected coefficient, selected trim과 valve Reynolds number가 상호 의존하면 FR 계산을 반복하여 수렴시켜야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+      "source_urls": [
+        "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+        "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "reynolds_correction_iteration",
+          "statement": "보정 유량계수, 선정 트림 및 밸브 레이놀즈수가 서로 의존하면 FR을 반복 계산하여 수렴시킨다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+          "source_urls": [
+            "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+            "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+          ],
+          "reason": "Annex A의 비난류 계산에서는 유량계수에 따라 밸브 Re와 FR이 바뀐다. 보정된 요구계수를 재입력하여 적절한 일치 및 선정 용량을 확인한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "reynolds_correction_not_arbitrary_constant",
+      "statement": "FR은 임의의 고정 상수가 아니며 valve Reynolds number, valve style과 적용 standard correlation으로 결정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+      "source_urls": [
+        "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+        "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "reynolds_correction_not_arbitrary_constant",
+          "statement": "FR은 임의의 고정 상수가 아니라 밸브 레이놀즈수, 밸브 형식 및 적용 표준의 상관식에 따라 결정한다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+          "source_urls": [
+            "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+            "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+          ],
+          "reason": "Annex A의 Re 및 trim 구분별 FR 계산은 Fd와 유로 특성의 영향을 반영한다. 고정 상수가 아니다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "reynolds_factor_correction_direction",
+      "statement": "비난류 조건에서 FR<1이면 동일 유량을 확보하기 위한 corrected required Cv 또는 Kv는 기본 난류식 결과보다 증가한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+      "source_urls": [
+        "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+        "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "reynolds_factor_correction_direction",
+          "statement": "비난류 조건에서 FR<1이면 같은 유량을 확보하는 데 필요한 보정 Cv 또는 Kv는 기본 난류식의 결과보다 커진다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "DERIVED_WITH_SCOPE",
+          "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+          "source_urls": [
+            "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+            "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+          ],
+          "reason": "같은 유량과 압력차에서 FR이 1 미만이면 요구 유량계수는 1/FR만큼 증가한다. 보정은 해당 비난류 적용조건에 한정한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "small_flow_trim_special_review",
+      "statement": "IEC 60534-2-1 Annex A.7은 정격계수비 C_rated/(d²N18)가 0.016 이상이면 full-size trim, 미만이면 reduced trim으로 구분한다. Annex A.8a/A.8b는 trim별 n 산정식을 다르게 정하고, 이 n은 A.6/A.7의 Reynolds factor FR 계산에 사용되므로 reduced trim에 full-size trim의 n 식을 대입하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+      "source_urls": [
+        "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+        "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+      ],
+      "reason": "Annex A.7의 정격 계수비 0.016 경계와 trim별 n 상관식 적용을 확인했다. N18과 밸브 지름의 단위 기준을 같은 식에서 적용한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "valve_reynolds_number_meaning",
+      "statement": "Valve Reynolds number는 IEC 제어밸브 sizing에서 비난류 유동 여부와 보정계수 산정에 사용하며, 그 식은 유량계수·밸브 형식계수 Fd·액체 압력회복계수 FL·유량·점도·배관 직경을 포함한다. 따라서 일반 배관 유동의 Reynolds 식을 그대로 대입하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+      "source_urls": [
+        "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+        "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+      ],
+      "reason": "Annex A의 밸브 Re 계산은 유량, 계수, Fd, FL, 동점도와 배관 지름을 사용한다. 일반 직관 Re와 다른 정의다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "valve_style_modifier_dependency",
+      "statement": "Valve Reynolds 계산과 FR 보정에는 valve style, trim geometry, flow passage와 pressure recovery 특성을 나타내는 계수가 포함될 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+      "source_urls": [
+        "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+        "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+      ],
+      "reason": "Exact previously approved Registry/Topic statement identity restored from the matching frozen source snapshot. Later wording review is retained in previous_reviews; this ledger makes no fresh technical verification or new approval claim.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "valve_style_modifier_dependency",
+          "statement": "밸브 레이놀즈수 계산과 FR 보정에는 밸브 형식, 트림 및 유로 형상과 압력회복 특성을 나타내는 계수가 포함될 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview",
+          "source_urls": [
+            "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+            "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf"
+          ],
+          "reason": "Re 식의 Fd와 FL 및 FR의 trim별 분기가 형상 및 압력회복 특성을 반영한다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+      "anchor_id": "viscosity_low_reynolds_trigger",
+      "statement": "고점도, 저유량, 소형 trim 또는 작은 flow coefficient에서는 valve Reynolds number가 낮아져 난류식의 오차가 커질 수 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "UNVERIFIED",
+      "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview; Fisher Control Valve Handbook Ch.3 and Ch.5",
+      "source_urls": [
+        "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+        "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Restore the exact previously approved promotion source snapshot; no new scoring admission or fresh source verification. The prior judgment concerns the later edited wording and is retained in previous_reviews; the promotion snapshot is restored, with prior review history retained; this ledger does not confer new approval.",
+      "approval": "NOT_APPROVED",
+      "previous_reviews": [
+        {
+          "path": "rubrics/topic_packs/control_valve_sizing_cv_kv_reynolds_liquid_selection/fact_anchor.json",
+          "anchor_id": "viscosity_low_reynolds_trigger",
+          "statement": "고점도, 저유량, 소형 트림 또는 작은 유량계수에서는 밸브 레이놀즈수가 낮아져 난류식의 오차가 커질 수 있다.",
+          "prior_support": "UNVERIFIED",
+          "source_support": "SUPPORTED_WITH_SCOPE",
+          "source_locator": "IEC 60534-2-1:2011 Annex A, publisher text preview; Fisher Control Valve Handbook Ch.3 and Ch.5",
+          "source_urls": [
+            "https://www.normsplash.com/FreeDownload/167851136/IEC-60534-2-1-2011-en-fr.pdf",
+            "https://www.normsplash.com/FreeDownload/252124113/IEC-60534-2-1-2011-en-fr.pdf",
+            "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+          ],
+          "reason": "Annex A의 낮은 Re와 Fisher 액체 sizing에서 고점도·낮은 유량 및 작은 유로의 비난류 가능성을 확인했다.",
+          "approval": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "angle_valve_flow_direction_change",
+      "statement": "앵글밸브는 입구와 출구의 방향을 바꾸는 본체 형식으로 배관 엘보의 기능과 유량 조절 기능을 하나의 몸체에 결합할 수 있다. 유동방향과 침식 위치를 함께 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Ch.3 앵글 본체는 직각 전환과 스로틀링을 결합한다. Ch.5의 flashing 사례는 고속 유체 충돌과 침식 위치가 유로에 따라 달라짐을 보여준다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "bellows_seal_bonnet_emission_barrier",
+      "statement": "Bellows-seal bonnet은 stem 이동부에 추가적인 밀봉 장벽을 제공하여 독성 또는 비산 배출 저감에 유리할 수 있으나 bellows 수명과 보조 packing 요구를 함께 검토해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Bellows Seal Bonnets D101641X012",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/documents/product-bulletin-fisher-enviro-seal-bellows-seal-bonnets-en-11745790.pdf"
+      ],
+      "reason": "벨로즈 장벽과 위쪽 패킹, 압력·온도와 행정에 의존하는 벨로즈 수명 자료를 확인했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "eccentric_plug_noncontact_rotation",
+      "statement": "Eccentric plug valve는 회전 중 plug와 seat의 지속 접촉을 줄이는 구조를 사용할 수 있어 마모, 침식성 또는 오염 유체 적용에 유리할 수 있으며 실제 적용은 seat와 유로 형상을 확인해야 한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5; Emerson Eccentric Plug Valves",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf",
+        "https://www.emerson.com/en/final-control/catalog/products-and-software/valves/eccentric-plug-valves"
+      ],
+      "reason": "편심 회전 플러그의 구조와 Fisher의 침식·코킹 유체 용도를 확인했다. 실제 시트 접촉과 유로는 모델별이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "end_connection_threaded_flanged_welded",
+      "statement": "나사식, 플랜지식 및 용접식 배관 접속은 설치, 분해, 누설경로 및 압력·온도 조건이 다르다. 유지보수성과 배관 건전성을 함께 고려하여 선정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "ASME B16.34 scope; Fisher Control Valve Handbook Ch.3 and Ch.5",
+      "source_urls": [
+        "https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end",
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "끝단별 압력·온도 정격과 설치 형식의 차이는 확인된다. 분해와 누설경로 비교는 지정 볼팅·용접절차 및 관 설계를 적용할 때 성립한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "extension_bonnet_temperature_isolation",
+      "statement": "연장 보닛은 패킹을 고온 또는 극저온 공정유체의 영향으로부터 이격시킨다. 필요한 길이와 방향은 실제 온도, 단열 및 응축조건에 따라 결정한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher easy-e Cryogenic Control Valve; Fisher Bellows Seal Bonnets D101641X012",
+      "source_urls": [
+        "https://www.emerson.com/en/final-control/products/fisher-cryogenic",
+        "https://www.emerson.com/is/content/emerson/en/final-control/documents/product-bulletin-fisher-enviro-seal-bellows-seal-bonnets-en-11745790.pdf"
+      ],
+      "reason": "극저온 연장부의 패킹 열격리는 확인했다. 고온·응축·단열 조건별 필요 길이는 동일 자료에서 확정되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "high_performance_butterfly_eccentric_sealing",
+      "statement": "고성능 버터플라이밸브는 편심 구조를 이용하여 디스크와 시트의 접촉을 제어함으로써 밀봉, 마모 및 작동토크 특성을 개선할 수 있다. 압력방향과 시트 구조를 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Ch.3 고성능 디스크·시트 구조와 차단 특성을 확인했다. 편심량·차압 방향별 토크와 마모 감소량은 제품 성능표가 필요하다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "multiport_selector_flow_routing",
+      "statement": "다중 포트 선택밸브는 하나의 몸체에서 여러 유로를 선택하거나 전환하여 유량 분배와 배관 단순화에 유리하다. 내부 포트 정렬과 차단·격리 성능을 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Ch.10 다중 포트 플러그 밸브 도면이 포트 배열로 여러 유로를 선택하는 구조를 예시한다. 차단 성능은 해당 포트 구성별이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "post_guided_plug_alignment",
+      "statement": "포스트 가이드형은 플러그 또는 스템의 가이드 부분으로 정렬을 유지한다. 가이드 면의 위치와 길이는 횡하중, 진동 및 마모에 영향을 준다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "Ch.3에서 가이드가 플러그 정렬을 유지하는 구성은 있다. 가이드 위치·길이와 횡하중·마모의 공통 관계는 확인되지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "sanitary_valve_cleanability_drainability",
+      "statement": "위생용 밸브는 청정성, 배수성, 표면 상태 및 오염 방지를 중시한다. 식품·제약·생명공정에서는 세척과 멸균 요구도 검토한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Fisher Control Valve Handbook Ch.3 and Ch.5",
+      "source_urls": [
+        "https://www.emerson.com/is/content/emerson/en/final-control/isolation-valves/documents/control-valve-handbook-en-3661206.pdf"
+      ],
+      "reason": "위생 서비스의 밸브 적용은 일반 분류와 부합하나 청정·배수·표면·멸균 요구를 확정할 서비스별 위생 규격을 확보하지 못했다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/control_valve_types_globe_rotary_body_actuator_selection/fact_anchor.json",
+      "anchor_id": "three_way_mixing_diverting_function",
+      "statement": "3방 밸브는 두 유로를 혼합하거나 하나의 유로를 두 방향으로 분기하여 배관과 밸브 수를 줄일 수 있다. 혼합과 분기의 방향은 몸체 구조 및 압력조건에 맞게 적용한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Emerson Three-Way Control Valves; Fisher YD/YS",
+      "source_urls": [
+        "https://www.emerson.com/en/final-control/catalog/products-and-software/valves/control-valves/3-way-control-valves",
+        "https://www.emerson.com/en/final-control/products/fisher-yd-and-ys"
+      ],
+      "reason": "혼합은 두 유입의 합류, 분기는 두 출구로의 전환이다. YD/YS의 적용 방향과 허용 조건은 제품 구조와 함께 확인한다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "anchor_id": "dp_level_capillary_length_symmetry",
+      "statement": "Rosemount는 balanced remote-seal system을 고압·저압 측의 같은 seal과 같은 길이 capillary를 쓰는 대칭 구성으로 정의한다. 대칭은 이상적으로 양측 fill-fluid 양과 seal temperature effect를 상쇄·감소시키지만 head-temperature effect는 남는다. 다른 tuned-system 구성은 비대칭 길이·seal을 의도적으로 사용해 전체 영향을 줄일 수도 있으므로 대칭은 모든 적용의 무조건적 최적해가 아니다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Rosemount DP Level and Diaphragm Seal Systems 00809-0100-4002",
+      "source_urls": [
+        "https://www.emerson.cn/is/content/emerson/en/measurement-instrumentation/technical/products/dp-level/documents/doc-rosemount-dp-00809-0100-4002.pdf"
+      ],
+      "reason": "Balanced vs. Tuned-System에서 양측 seal/모세관을 맞춰 seal 온도 영향을 줄이는 구성과 의도적 비대칭 보정을 대조했다. 헤드 온도 영향은 별도로 남는다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "anchor_id": "dp_level_capillary_response_time",
+      "statement": "Rosemount Model 1159 remote diaphragm seal manual은 capillary 길이가 증가하면 fill-fluid volume과 temperature effect가 증가하고, response time도 증가한다고 설명한다. 이 제품자료의 관계를 모든 remote-seal 설계의 정량 예측식으로 일반화하지 않는다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Rosemount 1159 Remote Diaphragm Seals manual, Capillary",
+      "source_urls": [
+        "https://manuzoid.com/manuals/qepe0-Rosemount%20Model%201159%20Remote%20Diaphragm%20Seals%20Owner%27s%20manual"
+      ],
+      "reason": "1159 매뉴얼에서 더 긴 모세관의 충전 유체량·온도 영향·응답시간 증가 방향을 확인했다. 정량 값은 구성별이다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "anchor_id": "dp_level_overpressure_and_static_pressure_effect",
+      "statement": "Rosemount 3051SHP의 차압 측정에서 Maximum Working Pressure는 정상 운전 중 허용되는 static line pressure이며, 한쪽 포트에 full static pressure가 걸리도록 잘못 밸브 조작하면 출력 이동이 생겨 재영점 조정이 필요하다. 허용 정압과 과압 한계는 해당 모델 번호의 사양으로 확인한다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "PARTIALLY_SUPPORTED",
+      "source_locator": "Rosemount 3051SHP product data and reference manual",
+      "source_urls": [
+        "https://mme-ae.com/wp-content/uploads/Rosemount-3051S-High-Static-DP-Transmitter.pdf",
+        "https://www.instrumart.com/assets/Rosemount-3051SHP-Manual-Foundation-Fieldbus.pdf"
+      ],
+      "reason": "3051SHP의 최대 운전압이 정압임과 정압에서의 영점 보정은 확인했다. 한쪽 포트 전정압 인가 직후의 이동·재조정 조건은 해당 절에서 직접 확인하지 않았다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error/fact_anchor.json",
+      "anchor_id": "dp_level_remote_seal_temperature_error",
+      "statement": "Emerson/Rosemount DP Level remote-seal manual은 fill-fluid 온도 변화가 체적 팽창·수축을 일으켜 격리막이 이를 흡수하고 transmitter back-pressure 및 지시값 이동이 생길 수 있다고 설명한다. 또한 ambient 온도에 따른 fill-fluid specific-gravity 변화가 head pressure를 바꾸며, seal 크기·형식·격리막 두께와 capillary 길이·내경이 seal temperature effect에 영향을 준다고 명시한다. 영향 크기는 구성별 계산이 필요하다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "SUPPORTED_WITH_SCOPE",
+      "source_locator": "Rosemount DP Level and Diaphragm Seal Systems 00809-0100-4002",
+      "source_urls": [
+        "https://www.emerson.cn/is/content/emerson/en/measurement-instrumentation/technical/products/dp-level/documents/doc-rosemount-dp-00809-0100-4002.pdf"
+      ],
+      "reason": "충전액 팽창과 다이어프램 변위가 만드는 seal 온도 영향 및 비중 변화가 만드는 정수두 효과를 구분한다. seal 형상과 모세관 치수가 계산에 영향을 준다.",
+      "approval": "NOT_APPROVED"
+    },
+    {
+      "path": "rubrics/topic_packs/dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation/fact_anchor.json",
+      "anchor_id": "pulsation_damping_tradeoff",
+      "statement": "Snubber 또는 damper의 restriction은 빠른 pressure pulsation을 줄이지만 damping과 response speed 사이 trade-off가 있다.",
+      "prior_support": "UNVERIFIED",
+      "source_support": "DERIVED_WITH_SCOPE",
+      "source_locator": "WIKA AC 09.03 and 910.12 snubber documents",
+      "source_urls": [
+        "https://www.wika.com/media/Data-sheets/Pressure/Valves-and-protective-devices/ds_ac0903_en_co.pdf",
+        "https://www.wika.com/media/Data-sheets/Pressure/Valves-and-protective-devices/ds_910.12.200_en_us.pdf"
+      ],
+      "reason": "WIKA의 제한 유로가 압력 맥동을 감쇠한다는 설명을 확인했다. 같은 계측부에서 제한을 높일수록 빠른 실제 변화의 전달도 늦어지는 조건부 귀결이다.",
+      "approval": "NOT_APPROVED"
+    }
+  ],
+  "score_effect": "none",
+  "limitations": "Partial checkpoint of the requested 300-record review. Where an exact standard, model, or clause was unavailable, the unresolved component is recorded in the row."
+}

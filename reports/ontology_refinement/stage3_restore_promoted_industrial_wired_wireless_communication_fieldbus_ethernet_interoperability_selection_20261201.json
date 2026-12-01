@@ -1,0 +1,69 @@
+{
+  "status": "APPROVED_SOURCE_PIN_RESTORED_NO_NEW_ADMISSION",
+  "source_baseline": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "candidate_baseline": "69eedd9",
+  "reason": "Prior wording edits drifted from the previously approved promotion statement hash. Restore the exact matching approved source snapshot rather than refreshing approval hashes or weakening evidence gates.",
+  "manifest_sha256": "4a5fbaace66185e5f2323519739096f582e690e8473011a0a4621c945137fb17",
+  "hold_release": false,
+  "technical_approval": "NOT_APPROVED",
+  "score_effect": "none",
+  "rows": [
+    {
+      "fact_id": "device_profile_standardizes_class_specific_interfaces_and_capabilities",
+      "topic_id": "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection",
+      "anchor_id": "sw07_device_profile",
+      "statement_sha256": "d214008d0a0cdec2b9fb744cb79fda8869c451e8e8c304997a0fa61036807024",
+      "topic_source_sha256": "989149d43ef9f152a4852748778fb59e85009710bd08787ff223590b6e56c239",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "PI_PROFINET_FIELD_DEVICES_APPLICATION_PROFILE_DEFINITION",
+        "PI_PROFIdrive_PROFILE_CONFORMANCE_TEST_SCOPE"
+      ],
+      "changed_statement": "장치 프로파일은 장치 클래스별 필수·선택 기능, 파라미터, 상태 및 동작규칙을 공통화하여 호스트와 여러 공급업체 장치 간 기능 상호운용성을 높인다.",
+      "restored_statement": "Device profile은 장치 class별 필수·선택 기능, parameter, status와 동작규칙을 공통화하여 host와 다중 vendor 장치의 기능 상호운용성을 높인다."
+    },
+    {
+      "fact_id": "fieldbus_digital_field_device_and_control_system_communication_scope",
+      "topic_id": "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection",
+      "anchor_id": "sw07_fieldbus_concept",
+      "statement_sha256": "97003fc6de81abe5ea05b1143b015bee17c7ecebbafa0d93d69e72a68e4ff632",
+      "topic_source_sha256": "989149d43ef9f152a4852748778fb59e85009710bd08787ff223590b6e56c239",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "FIELDCOMM_FOUNDATION_FIELDBUS_TECHNOLOGY_SCOPE",
+        "FIELDCOMM_FIELD_DIAGNOSTICS_PROFILE"
+      ],
+      "changed_statement": "필드버스는 여러 현장장치와 제어시스템 사이에서 측정값, 명령, 상태 및 진단정보를 디지털로 교환하고 장치 구성 및 자산정보 통합을 지원하는 산업 통신체계이다.",
+      "restored_statement": "Fieldbus는 다수의 현장장치와 제어시스템 사이에 측정값·명령·상태·진단을 디지털로 교환하고 장치구성 및 자산정보를 통합할 수 있게 하는 산업 통신체계이다."
+    },
+    {
+      "fact_id": "industrial_communication_layers_do_not_imply_automatic_interoperability",
+      "topic_id": "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection",
+      "anchor_id": "sw07_layered_view",
+      "statement_sha256": "a3bdc032a793ecb86cff29f631180c1a38f81198982eb3e9435e0947a91f9ad0",
+      "topic_source_sha256": "989149d43ef9f152a4852748778fb59e85009710bd08787ff223590b6e56c239",
+      "source_review": "reports/fact_anchor_independent_review_remaining_27_20261101.md",
+      "source_authorities": [
+        "MODBUS_APPLICATION_PROTOCOL_V1_1B3_LAYER_POSITION",
+        "MODBUS_TCP_MESSAGING_IMPLEMENTATION_GUIDE",
+        "OPCUA_PART1_SPECIFICATION_LAYERS_PROFILES_INFORMATION_MODELS"
+      ],
+      "changed_statement": "통신시스템은 물리매체, 신호·링크, 전송·응용 프로토콜, 장치 프로파일 및 정보모델로 구분한다. 동일한 케이블이나 이더넷을 사용해도 상위 계층이 다르면 직접 상호운용되지 않을 수 있다.",
+      "restored_statement": "통신시스템은 물리매체, 신호·링크, 전송·응용 프로토콜, 장치 프로파일과 정보모델의 계층으로 나누어 보아야 하며, 같은 케이블이나 Ethernet을 사용해도 상위 계층이 다르면 직접 상호운용되지 않을 수 있다."
+    }
+  ],
+  "mirror_json_paths": [
+    "$.llm_profile.truth_schema[28]",
+    "$.llm_profile.truth_schema[9]",
+    "$.llm_profile.truth_schema[1]",
+    "$.anchors[28].statement",
+    "$.anchors[28].claim",
+    "$.core_facts[28]",
+    "$.anchors[9].statement",
+    "$.anchors[9].claim",
+    "$.core_facts[9]",
+    "$.anchors[1].statement",
+    "$.anchors[1].claim",
+    "$.core_facts[1]"
+  ]
+}

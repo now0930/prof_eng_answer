@@ -1,0 +1,131 @@
+{
+  "reviewed_commit": "187129a15d6f753b781f855f70edfb4e91937017",
+  "status": "DRAFT_SOURCE_REVISIONS_APPLIED_NOT_PROMOTED",
+  "topic_id": "control_valve_severe_service_high_low_flow_temperature_cryogenic_particles",
+  "anchor_count": 2,
+  "new_anchor_ids": 0,
+  "scoring_metadata_changes": 0,
+  "question_contract_changes": 0,
+  "managed_approval_changes": 0,
+  "generated_changes": 0,
+  "exclusion_changes": 0,
+  "score_effect": "none",
+  "preserved_other_consumer_paths": [
+    "$.llm_profile.candidate_extraction.key_terms[270]",
+    "$.llm_profile.candidate_extraction.key_terms[41]"
+  ],
+  "rows": [
+    {
+      "topic_id": "control_valve_severe_service_high_low_flow_temperature_cryogenic_particles",
+      "anchor_id": "operating_case_envelope",
+      "before_statement": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+      "before_sha256": "ec32bf3be870b78d12a81d040b472ec70121cef158ffaeae7be20fe49d89ede0",
+      "after_statement": "가혹조건 밸브는 해당 적용에서 요구되는 최소·정상·최대 운전과 기동 등 과도조건의 유량·압력·온도를 확인하여 선정한다.",
+      "after_sha256": "3c7956092ab2e2c4d3d8cac9b9d4adc88ce9d2cbee623898edf7b9b74a4ba6b3",
+      "sources": [
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+          "locator": "Chapter 1 Rangeability, printed p.1-19/PDF p.26, describes certain applications needing wide rangeability for wide load swings/startup, normal and maximum; Chapter 18 startup example printed pp.18-3–18-4/PDF pp.209–210.",
+          "accessed_on": "2026-12-01"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "review_report_sha256": "f8c468082cdc6c66489709ffb1916c6896578e6ad8dca7194bab52a64382aea2",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[1]",
+          "before": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+          "after": "가혹조건 밸브는 해당 적용에서 요구되는 최소·정상·최대 운전과 기동 등 과도조건의 유량·압력·온도를 확인하여 선정한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[1].statement",
+          "before": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+          "after": "가혹조건 밸브는 해당 적용에서 요구되는 최소·정상·최대 운전과 기동 등 과도조건의 유량·압력·온도를 확인하여 선정한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[1].accepted_explanations[0]",
+          "before": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+          "after": "가혹조건 밸브는 해당 적용에서 요구되는 최소·정상·최대 운전과 기동 등 과도조건의 유량·압력·온도를 확인하여 선정한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[1].claim",
+          "before": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+          "after": "가혹조건 밸브는 해당 적용에서 요구되는 최소·정상·최대 운전과 기동 등 과도조건의 유량·압력·온도를 확인하여 선정한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[1]",
+          "before": "Severe-service 검토는 minimum, normal, maximum, startup, shutdown, cleaning와 upset condition을 하나의 operating envelope로 구성한다.",
+          "after": "가혹조건 밸브는 해당 적용에서 요구되는 최소·정상·최대 운전과 기동 등 과도조건의 유량·압력·온도를 확인하여 선정한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json"
+        }
+      ]
+    },
+    {
+      "topic_id": "control_valve_severe_service_high_low_flow_temperature_cryogenic_particles",
+      "anchor_id": "min_normal_max_transient_cases",
+      "before_statement": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+      "before_sha256": "929cac92b70f3939e15390ae30277380d69a2ea59a7ec57ed5ed1bb64f2c16d3",
+      "after_statement": "밸브 선정에서는 최소·정상·최대 정상 운전 및 해당 공정에 적용되는 기동 조건을 구분하여 용량과 허용 운전범위를 확인한다.",
+      "after_sha256": "958a56deeb8a927d898f1920cbf7d0b89628a347aa59399f9a8876da9e3ca1c6",
+      "sources": [
+        {
+          "url": "https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d103540x012.pdf",
+          "locator": "Chapter 1 Rangeability, printed p.1-19/PDF p.26; wide-load/startup, normal and maximum conditions. Application-dependent scope.",
+          "accessed_on": "2026-12-01"
+        }
+      ],
+      "decision": "APPLIED_TO_DRAFT_SOURCE",
+      "review_report": "reports/ontology_refinement/stage3_valve_source_revision_review_20261201.json",
+      "review_report_sha256": "f8c468082cdc6c66489709ffb1916c6896578e6ad8dca7194bab52a64382aea2",
+      "canonical_approval": "NOT_APPROVED",
+      "score_admission": "UNCHANGED",
+      "score_effect": "none",
+      "mirror_changes": [
+        {
+          "json_path": "$.llm_profile.truth_schema[40]",
+          "before": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+          "after": "밸브 선정에서는 최소·정상·최대 정상 운전 및 해당 공정에 적용되는 기동 조건을 구분하여 용량과 허용 운전범위를 확인한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/logic_check.json"
+        },
+        {
+          "json_path": "$.anchors[40].statement",
+          "before": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+          "after": "밸브 선정에서는 최소·정상·최대 정상 운전 및 해당 공정에 적용되는 기동 조건을 구분하여 용량과 허용 운전범위를 확인한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[40].accepted_explanations[0]",
+          "before": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+          "after": "밸브 선정에서는 최소·정상·최대 정상 운전 및 해당 공정에 적용되는 기동 조건을 구분하여 용량과 허용 운전범위를 확인한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json"
+        },
+        {
+          "json_path": "$.anchors[40].claim",
+          "before": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+          "after": "밸브 선정에서는 최소·정상·최대 정상 운전 및 해당 공정에 적용되는 기동 조건을 구분하여 용량과 허용 운전범위를 확인한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json"
+        },
+        {
+          "json_path": "$.core_facts[40]",
+          "before": "Valve selection은 minimum·normal·maximum steady cases뿐 아니라 startup, shutdown, cleaning, depressurization와 upset transient를 포함한다.",
+          "after": "밸브 선정에서는 최소·정상·최대 정상 운전 및 해당 공정에 적용되는 기동 조건을 구분하여 용량과 허용 운전범위를 확인한다.",
+          "source_path": "rubrics/topic_packs/control_valve_severe_service_high_low_flow_temperature_cryogenic_particles/fact_anchor.json"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "PASS",
+    "quality": "PASS; pre-existing warnings preserved",
+    "integration_topic_release": "PASS (--all, no promotion; generated snapshot restored)",
+    "full_pytest": "Pending final candidate comparison"
+  }
+}

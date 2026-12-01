@@ -1,0 +1,23 @@
+{
+  "status": "EXISTING_APPROVED_REGISTRY_SOURCE_CONSISTENCY_RESTORED",
+  "reason": "The same source/Registry identity mismatch caused 157 existing Registry regressions. Restore only statements that exactly match both approved+verified Registry records and frozen a4dc source. No Registry update, approval refresh, new scoring eligibility or test edits.",
+  "registry_sha256_unchanged": "f628dc9f47137c52cdc3d8c1151485eee4e20d3a0b3db21a3a28df001bf86c13",
+  "frozen_source_commit": "a4dccee12f185254bb9286c73a1f88c38d69daa2",
+  "topic_id": "control_valve_selection_process_pressure_temperature_flow_media_lifecycle",
+  "rows": [
+    {
+      "fact_id": "asme_b16_34_2025_valve_scope_and_pressure_temperature_ratings",
+      "topic_id": "control_valve_selection_process_pressure_temperature_flow_media_lifecycle",
+      "anchor_id": "pressure_temperature_rating_and_class",
+      "current_statement": "ASME B16.34-2025는 적용범위에 해당하는 신규 플랜지식, 나사식, 용접단 및 웨이퍼·플랜지 없는 밸브의 압력·온도 정격, 재료, 치수, 검사, 시험 및 표시를 규정한다. 밸브 적용범위와 재료·정격 조건을 확인하며 이를 플랜지와 배관 전체의 보편 정격 표준으로 확대하지 않는다.",
+      "restored_statement": "ASME B16.34-2025는 적용 범위에 해당하는 신규 flanged, threaded, welding-end 및 wafer/flangeless valve construction에 대해 pressure-temperature ratings, materials, dimensions, examination, testing 및 marking을 규정한다. 선정 시 이 표준이 적용되는 valve scope와 해당 material/rating 조건을 확인하되, 이 조항을 flange·배관 전체의 보편적인 rating 표준으로 확대하지 않는다."
+    }
+  ],
+  "mirror_paths": [
+    "$.llm_profile.truth_schema[29]",
+    "$.anchors[29].statement",
+    "$.anchors[29].claim",
+    "$.core_facts[29]"
+  ],
+  "score_effect": "none"
+}
