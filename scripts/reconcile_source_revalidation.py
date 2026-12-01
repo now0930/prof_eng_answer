@@ -6,9 +6,13 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .stage_ontology_refinement import BASELINE, RESTORATION_HEAD, RUNTIME_SOURCE_BASELINE, anchor_index, git, git_blobs, source_path
+    from .stage_ontology_refinement import (
+        BASELINE, RESTORATION_HEAD, anchor_index, git, git_blobs, source_path, verified_approval_restoration,
+    )
 else:
-    from stage_ontology_refinement import BASELINE, RESTORATION_HEAD, RUNTIME_SOURCE_BASELINE, anchor_index, git, git_blobs, source_path
+    from stage_ontology_refinement import (
+        BASELINE, RESTORATION_HEAD, anchor_index, git, git_blobs, source_path, verified_approval_restoration,
+    )
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = Path("reports/ontology_refinement")
@@ -25,6 +29,7 @@ def identity(row):
 
 def reconcile(root=ROOT):
     reports = root / REPORTS
+    recorded_restoration = verified_approval_restoration(root)
     queue = load(reports / "source_revalidation_queue_1644.json")
     queued = [row for batch in queue["batches"] for row in batch["rows"]]
     expected = {identity(row) for row in queued}
@@ -78,10 +83,10 @@ def reconcile(root=ROOT):
                     snapshots = git_blobs(root, [f"{commit}:{name}" for commit in [*commits, BASELINE]])
                     historical_sources[name] = [anchor_index(json.loads(raw)) for raw in snapshots.values()]
                 if name not in restored_sources:
-                    raw = git(root, "show", f"{RUNTIME_SOURCE_BASELINE}:{name}")
-                    if source_path(root, name).read_bytes() != raw:
-                        raise ValueError(f"unrecorded source change: {name}")
-                    restored_sources[name] = anchor_index(json.loads(raw))
+                    restored = recorded_restoration.get(name)
+                    if restored is None:
+                        restored = git(root, "show", f"{RESTORATION_HEAD}:{name}")
+                    restored_sources[name] = anchor_index(json.loads(restored))
                 reviewed = row["statement"]
                 recorded = any(anchors.get(row["anchor_id"], {}).get("statement") == reviewed
                                for anchors in historical_sources[name])

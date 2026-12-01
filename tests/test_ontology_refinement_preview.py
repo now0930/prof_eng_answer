@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from scripts import stage_ontology_refinement as preview
 from scripts.stage_ontology_refinement import (
     ROOT, BASELINE, PreviewError, blob_sha, build, build_topic_candidate, digest,
     anchor_index, export, serialized, statement_field, walk_exact,
@@ -127,3 +128,14 @@ def test_full_preview_has_complete_coverage_without_scoring_changes(tmp_path):
         export(ROOT, ROOT / "candidate")
     with pytest.raises(PreviewError):
         export(ROOT, tmp_path)
+
+
+def test_approval_restoration_rejects_unrecorded_anchor_changes(tmp_path, monkeypatch):
+    ledger = json.loads((ROOT / preview.APPROVAL_RESTORE_LEDGER).read_bytes())
+    changed = next(row for row in ledger["paths"] if row.get("changed_anchor_ids"))
+    changed["changed_anchor_ids"].pop()
+    tampered = tmp_path / "restoration.json"
+    tampered.write_bytes(serialized(ledger))
+    monkeypatch.setattr(preview, "APPROVAL_RESTORE_LEDGER", tampered)
+    with pytest.raises(PreviewError, match="ledger does not match recorded blobs and anchor IDs"):
+        preview.verified_approval_restoration(ROOT)
