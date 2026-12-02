@@ -33,6 +33,7 @@ _DIRECTIONAL_TERM_VARIANTS = {
     "상승": ("높이", "올리", "증가", "increase", "raise", "higher"),
     "증가": ("높이", "올리", "상승", "increase", "raise", "higher"),
 }
+_DIAGNOSTIC_QUESTION_CUES = ("진단", "diagnos", "troubleshoot")
 
 
 # Four EMC requirements have explicit canonical fact relations. Their old
@@ -155,6 +156,21 @@ def _question_similarity(left: str, right: str) -> float:
     return max(token_score, gram_score)
 
 
+def _requests_diagnostic_scope(question_text: str) -> bool:
+    normalized = _normalize(question_text)
+    return any(cue in normalized for cue in _DIAGNOSTIC_QUESTION_CUES)
+
+
+def _requests_impulse_blockage_diagnosis(question_text: str) -> bool:
+    normalized = _normalize(question_text)
+    impulse_line = re.search(
+        r"(?:도압관|도파관|impulse[\s_-]*(?:line|piping))",
+        normalized,
+    )
+    blockage = re.search(r"(?:막힘|blockage|clog|plug)", normalized)
+    return bool(impulse_line and blockage and _requests_diagnostic_scope(normalized))
+
+
 def _derived_anchor_scope(topic_path: Path, question_text: str) -> tuple[set[str], dict[str, Any]]:
     """Derive a bounded anchor set from question-owned concept terms."""
     anchor_path = topic_path / "fact_anchor.json"
@@ -212,9 +228,20 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
         pattern = str(row.get("pattern") or row.get("question") or "")
         candidates.append((_question_similarity(question_text, pattern), -index, row))
     if not candidates:
+        if _requests_impulse_blockage_diagnosis(question_text):
+            return set(), {
+                "mode": "scope_unresolved",
+                "reason": "diagnostic_question_contract_unavailable",
+            }
         return _derived_anchor_scope(topic_path, question_text)
     similarity, _, selected = max(candidates, key=lambda row: (row[0], row[1]))
     if similarity < 0.2:
+        if _requests_impulse_blockage_diagnosis(question_text):
+            return set(), {
+                "mode": "scope_unresolved",
+                "reason": "diagnostic_question_contract_unmatched",
+                "best_pattern_similarity": round(similarity, 6),
+            }
         required, derived = _derived_anchor_scope(topic_path, question_text)
         return required, {
             **derived,
@@ -332,6 +359,8 @@ _ANCHOR_FACET_MARKERS = {
     # Anchor IDs only provide a scope diagnostic; they are never proof of facts.
     "principle": ("formation_condition", "classification", "pressure_recovery", "principle", "primary_element", "pressure_relation", "measurement"),
     "comparison": ("difference", "commonality", "comparison"),
+    "symptoms": ("impulse_line_blockage", "impulse_line_failure", "pressure_transfer_error"),
+    "diagnostic_methods": ("impulse_line_diagnostic", "impulse_line_troubleshoot", "impulse_line_inspection"),
     "impact": ("damage_mechanism", "erosion", "damage_effect", "failure_effect"),
     "accuracy_factors": ("accuracy", "error", "condition", "correction", "installation", "calibration"),
     "improvement_methods": ("prevention", "mitigation", "anti_cavitation_trim", "maintenance", "diagnostic", "correction", "improvement"),
@@ -359,7 +388,12 @@ def _composite_question_scope_diagnostic(
         facet for facet, cues in _QUESTION_REQUEST_FACETS.items()
         if any(cue in normalized for cue in cues)
     ]
-    if len(requested) < 3:
+    if _requests_impulse_blockage_diagnosis(question_text):
+        requested.extend(("symptoms", "diagnostic_methods"))
+    has_symptom_and_diagnosis = {
+        "symptoms", "diagnostic_methods",
+    }.issubset(requested)
+    if len(requested) < 3 and not has_symptom_and_diagnosis:
         return {"status": "NOT_APPLICABLE", "score_effect": "none"}
     available = [
         facet for facet in requested
@@ -377,7 +411,7 @@ def _composite_question_scope_diagnostic(
     ]
     unsupported = [facet for facet in requested if facet not in available]
     missing = [facet for facet in requested if facet not in represented]
-    return {
+    diagnostic = {
         "status": "INCOMPLETE_COMPOSITE_SCOPE" if missing else "COVERED",
         "requested_facets": requested,
         "available_facets": available,
@@ -389,6 +423,12 @@ def _composite_question_scope_diagnostic(
         "authority": "diagnostic_only",
         "selection_mode": selection_mode,
     }
+    if _requests_impulse_blockage_diagnosis(question_text) and unsupported:
+        diagnostic.update({
+            "evidence_status": "HOLD",
+            "held_facets": unsupported,
+        })
+    return diagnostic
 
 
 # Bounded evidence gate for the source-owned encoder frequency-selection Anchor.
