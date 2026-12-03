@@ -1,0 +1,356 @@
+{
+  "topic_id": "flow_measurement_meter_principles_velocity_selection",
+  "title": "유량·유속 계측의 원리, 유량계 종류 및 선정",
+  "anchors": [
+    {
+      "anchor_id": "flow_volumetric_rate_area_integral",
+      "statement": "체적유량은 측정 단면에 수직인 국소 유속 성분의 면적 적분이며, 단면 평균유속을 사용하면 Q=A*v_bar이다.",
+      "expected": "Q=∫A(v·n)dA로 정의하고, 전 단면 평균 법선속도 v_bar,n에 대해 Q=A*v_bar,n임을 설명한다. 국소 유속과 단면 평균유속을 구분한다.",
+      "keywords": [
+        "체적유량",
+        "단면 평균유속",
+        "Q=A*v_bar",
+        "면적 적분"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_mass_rate_density_relation",
+      "statement": "질량유량은 단면의 밀도와 법선속도 분포를 적분하며, 균일한 밀도 조건에서만 m_dot=rho*Q로 단순화된다.",
+      "expected": "m_dot=∫A(rho*v_n)dA를 제시하거나 의미를 설명하고, 밀도가 균일할 때 m_dot=rho*Q임을 구분한다. 체적유량과 질량유량을 같은 물리량으로 취급하지 않는다.",
+      "keywords": [
+        "질량유량",
+        "밀도",
+        "m_dot=rho Q",
+        "체적유량"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_dp_primary_element_conditions",
+      "statement": "차압식 primary element는 유동 수축·속도 변화에 따른 차압을 유량과 연결하며, 환산은 유체·유동·기하 및 적용 보정조건에 의존한다.",
+      "expected": "차압과 유량의 관계 및 일반적인 제곱근 경향을 설명하되, 오리피스·노즐·벤투리 등 primary-element 형상과 beta ratio, 방출계수, 유체 밀도·압축성/팽창 보정, Reynolds 및 적용 표준을 고려한다. 특정 계산식은 해당 전제에서만 사용하며, 차압 primary element와 DP transmitter를 구분한다.",
+      "keywords": [
+        "차압식 유량계",
+        "오리피스",
+        "노즐",
+        "벤투리",
+        "primary element",
+        "beta ratio",
+        "방출계수",
+        "기체 팽창 보정",
+        "DP transmitter"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_pitot_local_velocity",
+      "statement": "피토관은 정압과 정체압의 차이를 이용해 해당 위치의 유속을 추정하며, 단일 지점 측정값은 자동으로 단면 평균유속이 되지 않는다.",
+      "expected": "차압으로 국소 속도를 추정하는 원리를 설명하고, 비압축성·저속 등 적용 전제에서 v=sqrt(2*Δp/rho) 관계를 제시할 수 있다. 밀도·유동 조건 및 속도분포에 따라 traverse/profile 적용이 필요함을 언급한다.",
+      "keywords": [
+        "피토관",
+        "정압",
+        "정체압",
+        "국소 유속",
+        "속도압",
+        "traverse"
+      ],
+      "required": true,
+      "weight": 0.9
+    },
+    {
+      "anchor_id": "flow_variable_area_meter",
+      "statement": "가변면적식 유량계는 float의 유체력 평형 위치와 그 위치의 유효 유로면적을 이용해 유량을 지시한다.",
+      "expected": "rotameter 계열의 float 위치와 tapered tube/유로의 면적 변화에 따른 평형 원리를 설명한다. 설치방향과 유체 물성·기종별 교정의 영향을 고려하고, 모든 가변면적식이 동일한 눈금 특성을 가진다고 일반화하지 않는다.",
+      "keywords": [
+        "가변면적식",
+        "rotameter",
+        "float",
+        "유효 유로면적",
+        "평형"
+      ],
+      "required": true,
+      "weight": 0.9
+    },
+    {
+      "anchor_id": "flow_positive_displacement_meter",
+      "statement": "용적식 유량계는 측정실에 포획·이송되는 정해진 체적의 반복 횟수 또는 기계적 응답을 세어 유량을 산출한다.",
+      "expected": "positive-displacement 원리를 설명하고 이를 유속 기반 추정과 구분한다. 누설·마모, 점도와 기포 등 계기 구조와 운전조건에 따른 적용 영향을 함께 고려한다.",
+      "keywords": [
+        "용적식 유량계",
+        "positive displacement",
+        "포획 체적",
+        "반복 계수",
+        "누설"
+      ],
+      "required": true,
+      "weight": 0.9
+    },
+    {
+      "anchor_id": "flow_meter_principle_taxonomy",
+      "statement": "유량계 방식은 서로 다른 물리량을 감지한다: 터빈은 rotor 회전, 와류식은 bluff body 후류의 shedding, 전자기식은 도전성 유체의 유도전압을 이용한다.",
+      "expected": "각 원리를 분리해 설명하고 와류의 유속-주파수 관계가 적용 가능한 운전조건에 종속됨과 전자기식의 도전성 유체 요구를 함께 설명한다.",
+      "keywords": [
+        "터빈 유량계",
+        "와류 유량계",
+        "전자기 유량계",
+        "rotor",
+        "vortex shedding"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_ultrasonic_transit_doppler",
+      "statement": "초음파 transit-time 방식은 흐름 방향·역방향 전파시간 차이를, Doppler 방식은 유체 내 반사체에서 생기는 주파수 이동을 이용한다.",
+      "expected": "두 방식의 측정원리와 반사체 적합성 차이를 구분한다. 센서 경로·설치기하와 유체 조건이 계측에 미치는 영향을 언급하고, 거리측정용 왕복 펄스 식을 유량식으로 혼동하지 않는다.",
+      "keywords": [
+        "초음파 유량계",
+        "transit-time",
+        "Doppler",
+        "반사체",
+        "배관 유속"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_coriolis_thermal_mass",
+      "statement": "코리올리스 방식은 진동 튜브의 유량 의존 응답으로 질량유량을 측정하고, 열식 방식은 유동에 따른 열전달 응답으로 유량을 추정한다.",
+      "expected": "코리올리스와 열식의 감지 원리 및 측정 대상 차이를 설명한다. 열식은 유체 조성·열물성·교정 조건이 환산에 영향을 줄 수 있음을 언급한다.",
+      "keywords": [
+        "코리올리스 유량계",
+        "질량유량",
+        "열식 유량계",
+        "열전달",
+        "열물성"
+      ],
+      "required": true,
+      "weight": 0.9
+    },
+    {
+      "anchor_id": "flow_meter_selection_tradeoffs",
+      "statement": "유량계 선정은 유체 상태와 물성, 유량범위, 측정량, 정확도·응답, 압력손실, 설치조건, 출력 및 유지관리 요구의 종합 비교다.",
+      "expected": "요구 측정량(체적/질량, 순간/적산), 유체·운전범위, 필요한 성능, 설치 가능성, 압력손실, 출력·교정·유지보수를 근거로 선택을 정당화한다.",
+      "keywords": [
+        "유량계 선정",
+        "유체 물성",
+        "유량범위",
+        "압력손실",
+        "설치조건",
+        "유지보수"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_profile_installation_error",
+      "statement": "유동 profile, swirl, 상류 배관 교란 및 설치조건은 속도 기반 측정과 일부 유량계의 성능에 영향을 줄 수 있다.",
+      "expected": "단일 지점 속도와 단면 평균 차이 및 계기별 설치 민감성을 고려한다. 직관부 요구나 보정은 기종·구성별 지침을 확인하며 모든 계기에 같은 값을 적용하지 않는다.",
+      "keywords": [
+        "유동 profile",
+        "swirl",
+        "배관 교란",
+        "직관부",
+        "설치 오차"
+      ],
+      "required": true,
+      "weight": 0.9
+    },
+    {
+      "anchor_id": "flow_process_condition_maintenance",
+      "statement": "기포·고형물·오염·마모·점도/밀도 변화·펄세이션 및 교정 상태는 방식별 측정 신뢰성과 유지관리에 영향을 줄 수 있다.",
+      "expected": "대표 공정조건을 실제 선정 방식의 측정원리와 연결해 예상 영향을 설명하고, 계기별 진단·교정·유지관리 대책을 제시한다. 모든 영향이 모든 방식에 동일하다고 일반화하지 않는다.",
+      "keywords": [
+        "기포",
+        "고형물",
+        "오염",
+        "마모",
+        "점도",
+        "밀도",
+        "펄세이션",
+        "교정"
+      ],
+      "required": false,
+      "weight": 0.8
+    },
+    {
+      "anchor_id": "flow_laminar_pressure_relation",
+      "statement": "층류 저항식 유량계는 뉴턴 유체의 충분히 발달한 정상 층류 등 전제에서 Hagen–Poiseuille 관계에 따라 유량이 차압에 선형 비례한다.",
+      "expected": "원형 관의 이상적인 층류에서는 Q=πr^4Δp/(8μL)이며, 정해진 기하·점도 조건에서 Q∝Δp다. 점도·관 반지름/길이·온도·Reynolds 적용 범위를 고려하고 조임부 차압식의 제곱근 관계와 구분한다.",
+      "keywords": [
+        "층류식 유량계",
+        "Hagen-Poiseuille",
+        "차압에 비례",
+        "점도",
+        "관 길이"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_dp_conversion_conditions",
+      "statement": "조임부 차압식의 제곱근 관계를 적용할 때 형상·방출계수·beta ratio와 밀도·Reynolds·기체 팽창 보정을 검토한다.",
+      "expected": "차압식 유량 환산의 형상·계수·유체 상태 적용 범위를 명시하며, 이상적인 제곱근 관계를 모든 운전범위의 보편식으로 취급하지 않는다.",
+      "keywords": [
+        "방출계수",
+        "베타비",
+        "밀도",
+        "레이놀즈"
+      ],
+      "required": true,
+      "weight": 0.9
+    },
+    {
+      "anchor_id": "flow_inventory_change_net_balance",
+      "statement": "저장량 변화율은 유입과 유출의 차이인 순유량을 나타내며, 유입·유출이 동시에 존재하면 저장량 변화만으로 각 개별 유로의 유량을 결정할 수 없다.",
+      "expected": "질량수지 dM/dt=Σṁ_in−Σṁ_out를 질량유량 단위로 설명한다. 체적수지 dV/dt=ΣQ_in−ΣQ_out는 저장 체적의 변화를 대표하고 밀도·압축성 변화와 미계상 유입·유출이 없거나 보정되는 조건에서 적용한다. 유출 한 경로만 있고 유입이 없다면 유출 질량유량의 크기는 −dM/dt지만, 여러 경로가 있으면 개별 유량이 아닌 순유량만 알 수 있음을 구분한다.",
+      "keywords": [
+        "저장량 변화",
+        "질량수지",
+        "유입",
+        "유출",
+        "순유량"
+      ],
+      "required": false,
+      "weight": 0.8
+    },
+    {
+      "anchor_id": "flow_laminar_regime_conditions",
+      "statement": "Hagen–Poiseuille 선형 관계는 충분히 발달한 뉴턴 유체의 정상 층류와 점도·관 기하 조건에서 적용한다.",
+      "expected": "층류 조건, 점도 μ, 관 반지름 r 및 길이 L의 영향을 설명하고 온도·Reynolds 변화나 비뉴턴성으로 적용 범위가 달라질 수 있음을 한정한다.",
+      "keywords": [
+        "층류",
+        "점도",
+        "관 길이",
+        "반지름"
+      ],
+      "required": true,
+      "weight": 0.9
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_blockage_response",
+      "statement": "도압관의 부분 폐색은 압력 전달의 지연 또는 변동 감쇠를 일으킬 수 있으며, 완전 폐색은 해당 압력 전달을 제한하거나 차단하여 공정 변화 추종성을 잃게 할 수 있다.",
+      "expected": "부분 폐색의 응답 지연·감쇠 및 완전 폐색의 압력 전달 상실을 구분한다. 정상처럼 보이는 일정 지시도 고장일 수 있다. 기포, 누설, 온도, 관로 특성에 따른 응답 차이를 허용한다.",
+      "keywords": [
+        "도압관 막힘",
+        "압력 전달",
+        "응답 지연",
+        "압력 고정",
+        "변동 감쇠"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_blockage_single_side_error",
+      "statement": "편측 완전 폐색에서 막힌 측 압력이 일정하게 갇히고 보정 수두가 불변인 이상화 조건에서는 측정 차압이 갇힌 압력과 열린 측의 현재 압력으로 정해지므로 실제 차압에 대한 오차는 양 또는 음이 될 수 있다.",
+      "expected": "HP 폐색 ΔP_m=P_H(t0)-P_L(t), LP 폐색 ΔP_m=P_H(t)-P_L(t0) 관계 또는 동등한 설명을 인정한다. 압력 변화에 따라 유량 과대·과소가 가능하며, 과소 가능성만 진술한 경우 부분 근거로 보고 항상 과소라고 단정하는 표현과 구별한다. 정상 제곱근 환산은 양의 차압 및 계수·밀도 조건을 전제로 한다.",
+      "keywords": [
+        "편측 폐색",
+        "고압측",
+        "저압측",
+        "갇힌 압력",
+        "과대",
+        "과소"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_blockage_both_side_error",
+      "statement": "양측 완전 폐색으로 두 압력이 일정하게 갇히고 보정 수두가 변하지 않으면 측정 차압은 폐색 시점 값에 머물 수 있어 실제 유량 변화가 지시값에 반영되지 않는다.",
+      "expected": "양측 압력이 일정하게 갇히는 이상화 조건에서 ΔP_m=P_H(t0)-P_L(t0)임을 설명한다. 실제 계기의 누설·온도·유체 압축성 등을 고려해 모든 양측 폐색에서 정확히 고정된다고 단정하지 않는다.",
+      "keywords": [
+        "양측 폐색",
+        "갇힌 압력",
+        "차압 고정",
+        "공정 변화"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_diagnostic_pressure_variation",
+      "statement": "도압관 폐색은 전달되는 압력 신호의 동특성과 변동성에 영향을 주므로 유사한 정상 운전 조건에서 차압 또는 취득 가능한 정압의 응답·변동을 비교하여 이상을 감시할 수 있다.",
+      "expected": "충분한 공정 변동 또는 승인된 시험 입력이 있는 조건에서 기준 신호와 비교한다. 차압의 변동성·응답 지연·감쇠, 취득 가능한 HP/LP 정압의 변화 비교 등 물리적으로 타당한 대체 진단을 인정한다. 특정 통계량 또는 제품 기능을 필수로 요구하지 않는다.",
+      "keywords": [
+        "압력 변동",
+        "정상 기준",
+        "응답 비교",
+        "차압",
+        "정압"
+      ],
+      "required": true,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_blockage_common_mode",
+      "statement": "양측에 동일하게 전달되는 공통 압력 변동은 차압에서 상쇄되지만 도압관 폐색으로 전달 특성이 달라지면 차압 변동의 상쇄 정도가 달라질 수 있다.",
+      "expected": "공통 성분 n_c가 (H+n_c+n_H)-(L+n_c+n_L)에서 상쇄됨을 설명한다. 편측 폐색에서는 증가 또는 감소가 가능하고 양측의 전달 상실에서는 감소할 수 있다. 변동 방향은 유체·폐색 및 배관 동특성에 의존한다.",
+      "keywords": [
+        "공통모드",
+        "차압",
+        "변동",
+        "상쇄",
+        "폐색"
+      ],
+      "required": false,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_diagnostic_cv",
+      "statement": "양의 평균 차압이 충분히 0에서 떨어진 운전 구간에서 변동계수 CV=σ/μ는 평균에 대한 표준편차의 상대 크기를 나타내므로 정상 기준과 비교하는 통계적 이상 감시 지표로 사용할 수 있다.",
+      "expected": "평균과 산포를 구별하고 CV=σ/μ 또는 백분율 표현을 제시한다. 비교 가능한 운전점·샘플링·필터 조건을 전제로 하고 평균 0 부근, 기동·정지, 공정 변동 변화의 영향을 설명한다. CV만 필수적인 진단법으로 일반화하지 않는다.",
+      "keywords": [
+        "변동계수",
+        "CV",
+        "표준편차",
+        "평균 차압",
+        "정상 기준"
+      ],
+      "required": false,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_diagnostic_limits",
+      "statement": "압력 변동성의 증가 또는 감소만으로 도압관 폐색 유무와 위치를 단정할 수 없으며 공정 상태 변화 등 다른 원인을 고려해야 한다.",
+      "expected": "진단 경보를 이상 후보로 해석하고 유사 운전점 비교, 취득 가능한 각 측 정압, 독립 유량 또는 운전 정보와 교차 확인하는 방법을 제시한다. 모든 전송기가 각 측 정압을 개별 제공한다고 가정하지 않는다.",
+      "keywords": [
+        "변동성",
+        "오경보",
+        "운전 조건",
+        "교차 확인",
+        "막힘 위치"
+      ],
+      "required": false,
+      "weight": 1
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_diagnostic_baseline",
+      "statement": "통계적 폐색 감시는 정상 상태의 대표 변동을 기준으로 학습·검증하고 비교 가능한 운전 구간에서 관측값을 기준과 비교하여 이상을 감시할 수 있다.",
+      "expected": "정상 데이터 확보, 충분한 변동 및 정상성 확인, 필터·관측 구간 선정, 정상 기준과 임계값 비교, 공정 변화 확인의 순서를 설명한다. 임계값·학습시간은 현장 조건에 따라 결정하며 보편 수치로 단정하지 않는다.",
+      "keywords": [
+        "정상 데이터",
+        "기준값",
+        "변동성",
+        "임계값",
+        "이상 경보"
+      ],
+      "required": false,
+      "weight": 1
+    }
+  ],
+  "revision_notes": [
+    "Managed draft source. Fact content is a review candidate; verify technical claims and conditions against authoritative references before human approval.",
+    "Local WordPress evidence reviewed: posts 6428, 6497, 7317, and 7886; limitations are recorded in the Topic Sheet and README.",
+    "LLM review resolution: added explicit variable-area and positive-displacement meter anchors and strengthened primary-element geometry/correction requirements.",
+    "Self-review resolution: named orifice/nozzle/Venturi examples and bounded Pitot velocity-pressure equation to stated flow assumptions.",
+    "Chapter 22 candidate: laminar-resistance pressure relation added for explicit DP-versus-laminar questions; pending renewed human approval.",
+    "2026-11-06: Chapter 22-2 §22.9 net-flow conservation fact added only for explicit inventory-change questions; original author source https://www.ibiblio.org/kuphaldt/socratic/sinst/book/liii_3v00.pdf §22.9.",
+    "2026-12-03: DP-flow impulse-line diagnostic extension; source-reviewed candidate only, not admitted to scoring. Existing anchors unchanged."
+  ]
+}

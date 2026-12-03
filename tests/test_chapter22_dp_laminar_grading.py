@@ -144,19 +144,49 @@ def test_symbolic_dp_formula_variants_are_recognized_as_partial_without_inferred
             assert candidate["dimension_check"] == "not_inferred"
 
 
-def test_symbolic_linear_dp_formula_is_wrong_but_counts_as_addressed_for_b():
+def test_nested_latex_formula_and_pressure_definition_remain_partial():
     result = grade_deterministically(
         question_text="차압식 유량계의 원리와 유량 환산 시 적용조건을 설명하시오.",
-        answer_text="Q=K·ΔP",
+        answer_text=r"Q = k\sqrt{\frac{\Delta P}{\rho}}, where \Delta P = P_1 - P_2",
     )
     row = next(
         row for row in result["requirements"]
         if row["requirement_id"] == "flow_dp_primary_element_conditions"
     )
-    assert row["status"] == "WRONG"
-    assert result["deterministic_score"]["score_breakdown"]["B_requirement_completeness"] == 3.0
-    assert result["deterministic_score"]["score_breakdown"]["C_fact_correctness"] == 0.0
+    assert row["status"] == "PARTIAL"
+    assert result["symbolic_formula_evidence"][0]["candidate_status"] == "PARTIAL"
+    assert result["symbolic_formula_evidence"][0]["unstated_conditions_inferred"] is False
+    assert result["total_score"] < 15.0
     assert result["provider_calls"] == 0
+
+
+def test_pressure_difference_definition_alone_does_not_satisfy_flow_relation():
+    result = grade_deterministically(
+        question_text="차압식 유량계의 원리와 유량 환산 시 적용조건을 설명하시오.",
+        answer_text=r"\Delta P = P_1 - P_2",
+    )
+    row = next(
+        row for row in result["requirements"]
+        if row["requirement_id"] == "flow_dp_primary_element_conditions"
+    )
+    assert row["status"] == "MISSING"
+    assert result["symbolic_formula_evidence"] == []
+
+
+def test_symbolic_linear_dp_formula_is_wrong_but_counts_as_addressed_for_b():
+    for answer in ("Q=K·ΔP", "Q ∝ ΔP"):
+        result = grade_deterministically(
+            question_text="차압식 유량계의 원리와 유량 환산 시 적용조건을 설명하시오.",
+            answer_text=answer,
+        )
+        row = next(
+            row for row in result["requirements"]
+            if row["requirement_id"] == "flow_dp_primary_element_conditions"
+        )
+        assert row["status"] == "WRONG"
+        assert result["deterministic_score"]["score_breakdown"]["B_requirement_completeness"] == 3.0
+        assert result["deterministic_score"]["score_breakdown"]["C_fact_correctness"] == 0.0
+        assert result["provider_calls"] == 0
 
 
 def test_composite_dp_question_is_provisional_when_approved_scope_covers_only_some_demands():

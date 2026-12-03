@@ -45,6 +45,84 @@ _CLAUSE_BOUNDARY = re.compile(r";", re.I)
 _NEW_KOREAN_SUBJECT = re.compile(r"^\s*[가-힣A-Za-z0-9·_-]{2,32}(?:은|는|이|가)\s")
 
 
+def _latex_group(expression: str, start: int) -> tuple[str, int] | None:
+    while start < len(expression) and expression[start].isspace():
+        start += 1
+    if start >= len(expression) or expression[start] != "{":
+        return None
+    depth = 1
+    cursor = start + 1
+    while cursor < len(expression) and depth:
+        if expression[cursor] == "{":
+            depth += 1
+        elif expression[cursor] == "}":
+            depth -= 1
+        cursor += 1
+    if depth:
+        return None
+    return expression[start + 1:cursor - 1], cursor
+
+
+def _normalize_latex_expression(expression: str) -> str:
+    output: list[str] = []
+    cursor = 0
+    while cursor < len(expression):
+        if expression.startswith((r"\,", r"\;", r"\quad", r"\qquad"), cursor):
+            command = next(
+                command for command in (r"\qquad", r"\quad", r"\,", r"\;")
+                if expression.startswith(command, cursor)
+            )
+            output.append(" ")
+            cursor += len(command)
+            continue
+        if expression[cursor] != "\\":
+            output.append(expression[cursor])
+            cursor += 1
+            continue
+        command_match = re.match(r"\\([a-z]+)", expression[cursor:])
+        if not command_match:
+            output.append(expression[cursor])
+            cursor += 1
+            continue
+        command = command_match.group(1)
+        command_end = cursor + len(command_match.group(0))
+        if command in {"sqrt", "mathrm", "text"}:
+            argument = _latex_group(expression, command_end)
+            if argument is not None:
+                content, cursor = argument
+                normalized = _normalize_latex_expression(content)
+                output.append(f"sqrt({normalized})" if command == "sqrt" else normalized)
+                continue
+        elif command == "frac":
+            numerator = _latex_group(expression, command_end)
+            denominator = (
+                _latex_group(expression, numerator[1])
+                if numerator is not None else None
+            )
+            if numerator is not None and denominator is not None:
+                output.append(
+                    f"{_normalize_latex_expression(numerator[0])} / "
+                    f"{_normalize_latex_expression(denominator[0])}"
+                )
+                cursor = denominator[1]
+                continue
+        replacements = {
+            "delta": "delta ",
+            "rho": "rho",
+            "left": "",
+            "right": "",
+            "cdot": "*",
+            "propto": "∝",
+        }
+        if command in replacements:
+            output.append(replacements[command])
+            cursor = command_end
+        else:
+            output.append(expression[cursor:command_end])
+            cursor = command_end
+    return "".join(output)
+
+
 def _symbolic_flow_relation_claims(
     sentence: str,
     *,
@@ -67,14 +145,7 @@ def _symbolic_flow_relation_claims(
     )):
         return None
 
-    expression = _normalized(sentence)
-    expression = re.sub(r"\\(?:left|right)\b", "", expression)
-    expression = re.sub(r"\\(?:,|;|quad|qquad)", " ", expression)
-    expression = re.sub(r"\\cdot\b", "*", expression)
-    expression = re.sub(r"\\(?:mathrm|text)\s*\{([^{}]*)\}", r"\1", expression)
-    expression = re.sub(r"\\delta\b", "delta ", expression)
-    expression = re.sub(r"\\rho\b", "rho", expression)
-    expression = re.sub(r"\\sqrt\b", "sqrt", expression)
+    expression = _normalize_latex_expression(_normalized(sentence))
     expression = expression.replace("ρ", "rho")
     expression = expression.replace("∆", "delta ").replace("Δ", "delta ").replace("δ", "delta ").replace("√", "sqrt")
     expression = re.sub(r"sqrt(?=delta\s*p)", "sqrt ", expression)
@@ -92,6 +163,9 @@ def _symbolic_flow_relation_claims(
     if not equation:
         return None
     rhs = equation.group("rhs").strip()
+    following_assignment = re.search(r"(?<![<>=])=(?![=<>])", rhs)
+    if following_assignment:
+        rhs = rhs[:following_assignment.start()].rstrip(" ,;:")
     square_root_pressure = re.search(
         r"sqrt\s*\(\s*(?:delta\s*)?p(?:ressure\s*difference)?"
         r"(?:\s*/\s*(?:rho|density))?\s*\)",

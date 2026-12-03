@@ -33,6 +33,46 @@ def evaluate(answer: str, *, complete: bool = True):
 
 class CanonicalClaimExtractorTests(unittest.TestCase):
 
+    def test_nested_latex_dp_formula_is_separated_from_pressure_definition(self):
+        question = "차압식 유량계의 원리와 유량 환산 시 적용조건을 설명하시오."
+        answers = (
+            r"Q = k\sqrt{\frac{\Delta P}{\rho}}, where \Delta P = P_1 - P_2",
+            r"Q = K \sqrt{\frac{\Delta P}{\rho}} \quad \Delta P = P_1 - P_2",
+        )
+        for answer in answers:
+            with self.subTest(answer=answer):
+                extraction = extract_canonical_claim_evidence(
+                    answer, question_text=question,
+                    topic_ids=["flow_measurement_meter_principles_velocity_selection"],
+                )
+                candidate = extraction["symbolic_formula_candidates"][0]
+                self.assertEqual(
+                    candidate["relation_family"],
+                    "square_root_pressure_difference",
+                )
+                self.assertEqual(candidate["candidate_status"], "PARTIAL")
+                self.assertFalse(candidate["unstated_conditions_inferred"])
+
+    def test_pressure_definition_alone_is_not_a_flow_relation(self):
+        extraction = extract_canonical_claim_evidence(
+            r"\Delta P = P_1 - P_2",
+            question_text="차압식 유량계의 원리와 유량 환산 시 적용조건을 설명하시오.",
+            topic_ids=["flow_measurement_meter_principles_velocity_selection"],
+        )
+        self.assertEqual(extraction["symbolic_formula_candidates"], [])
+
+    def test_explicit_linear_flow_relation_is_wrong(self):
+        for answer in ("Q ∝ ΔP", r"Q \propto \Delta P"):
+            with self.subTest(answer=answer):
+                extraction = extract_canonical_claim_evidence(
+                    answer,
+                    question_text="차압식 유량계의 원리와 유량 환산 시 적용조건을 설명하시오.",
+                    topic_ids=["flow_measurement_meter_principles_velocity_selection"],
+                )
+                candidate = extraction["symbolic_formula_candidates"][0]
+                self.assertEqual(candidate["relation_family"], "linear_pressure_difference")
+                self.assertEqual(candidate["candidate_status"], "WRONG")
+
     def test_short_ascii_alias_boundaries(self):
         from grading.evidence.canonical_claim_extractor import (
             _find_alias,
