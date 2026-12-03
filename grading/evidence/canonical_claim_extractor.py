@@ -437,6 +437,51 @@ def _find_ratio_object_span(
     return None
 
 
+def _target_probability_product_claim(
+    sentence: str,
+    *,
+    start: int,
+    aliases: dict[str, list[str]],
+    ratio_facts: set[tuple[str, str]],
+) -> dict[str, Any] | None:
+    """Ground an explicit product of an approved target-ratio operand pair."""
+    if not ratio_facts:
+        return None
+    assignment = re.search(
+        r"(?<![\w])(?:pfd_?avg[_ ]target|(?:target[_ ]|목표\s*)pfd_?avg)\s*=\s*"
+        r"([a-z][a-z0-9_]*)\s*(?:[*×·])\s*([a-z][a-z0-9_]*)"
+        r'(?=\s*(?:$|[.!?。;“”"’」』]|(?:으?로)\s*계산(?:한다|합니다|하였다)))',
+        sentence,
+        re.IGNORECASE,
+    )
+    if not assignment:
+        return None
+    operands = sorted(value.casefold() for value in assignment.groups())
+    owners = {
+        (owner, object_id)
+        for owner, object_id in ratio_facts
+        for alias in aliases.get(object_id, [])
+        if (ratio := re.fullmatch(r"([a-z][a-z0-9_]*)\s*/\s*([a-z][a-z0-9_]*)", alias))
+        and sorted(ratio.groups()) == operands
+    }
+    if len(owners) != 1:
+        return None
+    owner, object_id = next(iter(owners))
+    return {
+        "subject": "target_probability",
+        "predicate": "derived_by_ratio",
+        "object": object_id,
+        "polarity": "negative",
+        "conditions": [],
+        "assertion_context": _assertion_context(sentence, assignment.end()),
+        "source_text": sentence,
+        "source_span": {"start": start, "end": start + len(sentence)},
+        "requirement_refs": [],
+        "qualifiers": {"owner_topic_id": owner, "context_inferred_subject": False},
+        "extraction_confidence": 1.0,
+    }
+
+
 def extract_canonical_claim_evidence(
     answer_text: str,
     *,
@@ -458,6 +503,12 @@ def extract_canonical_claim_evidence(
         for contract in contracts
         for fact in contract["facts"]
     ]
+    target_ratio_facts = {
+        (owner, fact["object"])
+        for owner, fact in facts
+        if (fact["subject"], fact["predicate"], fact["polarity"])
+        == ("target_probability", "derived_by_ratio", "positive")
+    }
     relation_subjects = sorted({
         (owner_topic_id, fact["subject"], fact["predicate"])
         for owner_topic_id, fact in facts
@@ -484,6 +535,13 @@ def extract_canonical_claim_evidence(
         if symbolic_candidate:
             symbolic_formula_candidates.append(symbolic_candidate)
         sentence_claim_count = int(symbolic_candidate is not None)
+        product_claim = _target_probability_product_claim(
+            sentence, start=sentence_match.start(), aliases=aliases,
+            ratio_facts=target_ratio_facts,
+        )
+        if product_claim is not None:
+            claims.append(product_claim)
+            sentence_claim_count += 1
         explicit_subject_ids = {
             subject_id for _, subject_id, _ in relation_subjects
             if _find_alias(sentence, aliases.get(subject_id, [])) is not None
@@ -545,7 +603,10 @@ def extract_canonical_claim_evidence(
                 continue
             object_matches = []
             for object_id in sorted(predicate_objects.get(predicate_id, set())):
-                object_span = _find_alias(sentence, aliases.get(object_id, []))
+                object_span = _find_alias(
+                    sentence, aliases.get(object_id, []),
+                    start_at=subject_span[1] if predicate_id == "proportional_to" else 0,
+                )
                 if not object_span and predicate_id == "derived_by_ratio":
                     object_span = _find_ratio_object_span(
                         sentence, aliases.get(object_id, []),
