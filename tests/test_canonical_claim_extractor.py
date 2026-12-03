@@ -253,5 +253,64 @@ class CanonicalClaimExtractorTests(unittest.TestCase):
             ))
 
 
+    def test_quality100_t04_v09_keeps_linear_dp_and_laminar_spans_separate(self):
+        topic = "flow_measurement_meter_principles_velocity_selection"
+        answer = (
+            '층류식 유량계는 충분히 발달한 정상 층류와 뉴턴 유체 조건에서 Hagen-Poiseuille 관계로 유량이 차압에 선형 비례하며 '
+            '점도와 관 길이 및 반지름의 영향을 받는다. 조임부 유량 환산 시 방출계수, 베타비, 밀도, 레이놀즈 수 및 기체 팽창 보정을 '
+            '검토한다.\n'
+            '차압식 오리피스는 베르누이 관계로 유동 수축과 속도 증가에 따른 차압을 이용한다. 비압축성 정상 유동에서 유량이 차압의 제곱근에 '
+            '비례한다.\n'
+            '추가 설명: 차압식 오리피스 유량계는 유량이 차압에 선형 비례한다.'
+        )
+        claims = extract_canonical_claim_evidence(answer, topic_ids=[topic])["canonical_evidence"]["claims"]
+        linear = [row for row in claims if row["predicate"] == "proportional_to"
+                  and row["object"] == "pressure_difference_flow_basis"]
+        dp = next(row for row in linear if row["subject"] == "differential_pressure_flow_meter")
+        laminar = next(row for row in linear if row["subject"] == "laminar_flow_meter")
+        self.assertEqual(dp["assertion_context"], "asserted")
+        self.assertTrue(dp["source_text"].startswith("추가 설명:"))
+        self.assertLessEqual(laminar["source_span"]["end"], dp["source_span"]["start"])
+        self.assertEqual(answer[dp["source_span"]["start"]:dp["source_span"]["end"]], dp["source_text"])
+
+    def test_quality100_t09_v09_keeps_ratio_and_product_spans_separate(self):
+        answer = (
+            '안전기능의 요구빈도와 연속 작동 여부에 따라 저요구에는 PFDavg, 고요구와 연속 모드에는 PFH를 적용한다. 요구 위험감소율을'
+            ' 해당 표준 SIL band에 매핑하고 목표와 달성 SIL을 구분한다. 센서·로직·최종요소의 위험고장률, 구조, 진단, '
+            'proof-test 및 공통원인 등을 고려해 전체 SIF의 달성 지표를 계산한다.\n'
+            '저요구 모드에서 동일 시나리오의 SIF 적용 전 잔여빈도 F_residual과 허용빈도 F_tolerable를 비교하여 '
+            'RRF_required=F_residual/F_tolerable이면 목표 '
+            'PFDavg≤1/RRF_required=F_tolerable/F_residual이다. 이 값은 무차원이다.\n'
+            '추가 설명: 저요구 모드에서 PFDavg_target=F_tolerable×F_residual로 계산한다.'
+        )
+        claims = extract_canonical_claim_evidence(answer, topic_ids=["sil_target_determination_risk_reduction_and_lifecycle"])["canonical_evidence"]["claims"]
+        rows = [row for row in claims if (row["subject"], row["predicate"], row["object"])
+                == ("target_probability", "derived_by_ratio", "event_frequencies")]
+        positive = next(row for row in rows if row["polarity"] == "positive")
+        negative = next(row for row in rows if row["polarity"] == "negative")
+        self.assertEqual(negative["assertion_context"], "asserted")
+        self.assertLessEqual(positive["source_span"]["end"], negative["source_span"]["start"])
+        self.assertEqual(answer[negative["source_span"]["start"]:negative["source_span"]["end"]], negative["source_text"])
+
+    def test_target_product_requires_unambiguous_operands_and_assertion(self):
+        for answer, expected in (
+            ("목표 PFDavg = F_residual * F_tolerable.", ["asserted"]),
+            ('누군가는 "PFDavg_target=F_tolerable×F_residual"라고 주장한다.', ["quoted"]),
+            ('"PFDavg_target=F_tolerable×F_residual"라는 주장은 잘못이다.', ["rejected"]),
+            ("F_tolerable × F_residual.", []),
+            ("PFDavg_target=F_tolerable*F_residual/F_test.", []),
+            ("PFDavg_target=F_tolerable*F_test.", []),
+            ("PFDavg_target=F_tolerable/F_residual.", []),
+        ):
+            with self.subTest(answer=answer):
+                claims = extract_canonical_claim_evidence(answer, topic_ids=["sil_target_determination_risk_reduction_and_lifecycle"])["canonical_evidence"]["claims"]
+                observed = [row["assertion_context"] for row in claims
+                            if row["subject"] == "target_probability"
+                            and row["predicate"] == "derived_by_ratio"
+                            and row["object"] == "event_frequencies"
+                            and row["polarity"] == "negative"]
+                self.assertEqual(observed, expected)
+
+
 if __name__ == "__main__":
     unittest.main()
