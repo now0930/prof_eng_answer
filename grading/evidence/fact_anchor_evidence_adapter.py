@@ -167,7 +167,7 @@ def _requests_impulse_blockage_diagnosis(question_text: str) -> bool:
         r"(?:도압관|도파관|impulse[\s_-]*(?:line|piping))",
         normalized,
     )
-    blockage = re.search(r"(?:막힘|blockage|clog|plug)", normalized)
+    blockage = re.search(r"(?:막힘|폐색|blockage|clog|plug)", normalized)
     return bool(impulse_line and blockage and _requests_diagnostic_scope(normalized))
 
 
@@ -226,12 +226,18 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
         if not isinstance(row, dict) or not row.get("required_anchor_ids"):
             continue
         pattern = str(row.get("pattern") or row.get("question") or "")
+        # A superficially similar general flow question is not evidence that
+        # a blockage-diagnosis contract exists.
+        if _requests_impulse_blockage_diagnosis(question_text) and not (
+            _requests_impulse_blockage_diagnosis(pattern)
+        ):
+            continue
         candidates.append((_question_similarity(question_text, pattern), -index, row))
     if not candidates:
         if _requests_impulse_blockage_diagnosis(question_text):
             return set(), {
                 "mode": "scope_unresolved",
-                "reason": "diagnostic_question_contract_unavailable",
+                "reason": "diagnostic_question_contract_unmatched",
             }
         return _derived_anchor_scope(topic_path, question_text)
     similarity, _, selected = max(candidates, key=lambda row: (row[0], row[1]))

@@ -162,3 +162,65 @@ def test_blockage_and_freezing_anchors_remain_excluded_from_scoring():
         "dp_level_impulse_line_freezing_and_heat_tracing",
     ):
         assert excluded_from_scoring(topic_id=LEVEL_TOPIC, anchor_id=anchor_id)
+
+
+def test_diagnostic_question_never_selects_only_a_similar_general_contract(tmp_path):
+    import json
+    from grading.evidence.fact_anchor_evidence_adapter import _required_anchor_ids
+
+    model = tmp_path / "model_answer.json"
+    model.write_text(json.dumps({"expected_question_patterns": [{
+        "pattern": "차압식 유량계의 원리와 측정 이상에 대해 설명하시오.",
+        "required_anchor_ids": ["flow_dp_primary_element_conditions"],
+    }]}, ensure_ascii=False), encoding="utf-8")
+    ids, selection = _required_anchor_ids(
+        tmp_path, "차압식 유량계 도압관 폐색에 따른 측정 이상과 진단 방법을 설명하시오."
+    )
+    assert ids == set()
+    assert selection["mode"] == "scope_unresolved"
+    assert selection["reason"] == "diagnostic_question_contract_unmatched"
+
+
+def test_nested_latex_in_korean_prose_is_not_linear():
+    from grading.evidence.canonical_claim_extractor import extract_canonical_claim_evidence
+
+    samples = (
+        r"① 기본식은 $Q = K\sqrt{\frac{\Delta P}{\rho}}$ 이다.",
+        r"② $Q=K\sqrt{\frac{\Delta P}{\rho}}$이며 \Delta P=P_H-P_L로 정의한다.",
+    )
+    for sample in samples:
+        result = extract_canonical_claim_evidence(
+            sample,
+            question_text="차압식 유량계의 원리를 설명하시오.",
+            topic_ids=[FLOW_TOPIC],
+        )
+        candidates = result["symbolic_formula_candidates"]
+        assert candidates
+        assert all(row["relation_family"] == "square_root_pressure_difference" for row in candidates)
+        assert all(row["candidate_status"] == "PARTIAL" for row in candidates)
+
+
+def test_qualitative_recalculation_cannot_mark_unmapped_scope_complete(monkeypatch):
+    from grading.qualitative import de_shadow
+
+    monkeypatch.setattr(de_shadow, "evaluate_qualitative_de", lambda *a, **kw: {
+        "status": "SHADOW_VALIDATED",
+        "provider_calls": 0,
+        "input_hash": "synthetic",
+        "semantic_truth_verified": False,
+        "proposed_d": 0.0,
+        "proposed_e": 0.0,
+        "criteria": [],
+        "interview_questions": [],
+    })
+    grade = grade_deterministically(
+        question_text=DIAGNOSTIC_QUESTIONS[0],
+        answer_text="한쪽 압력 전달이 제한되어 지시가 지연된다.",
+        qualitative_de_mode="argon",
+        qualitative_de_llm_fn=lambda prompt: "{}",
+    )
+    assert grade["qualitative_de_evaluation"]["status"] == "APPLIED"
+    assert grade["deterministic_score"]["coverage_complete"] is False
+    assert grade["deterministic_score"]["coverage_incomplete_reason"] == "question_scope_incomplete"
+    assert grade["resolution_review"]["score_status"] == "provisional"
+    assert grade["verdict"] == "REVIEW_REQUIRED"

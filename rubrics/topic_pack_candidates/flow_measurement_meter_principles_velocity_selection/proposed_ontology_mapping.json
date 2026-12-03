@@ -1,0 +1,102 @@
+{
+  "topic_id": "flow_measurement_meter_principles_velocity_selection",
+  "review_status": "candidate",
+  "score_effect": "none",
+  "existing_predicates": [
+    "qualified_by",
+    "analyzes",
+    "diagnoses",
+    "equivalent_to",
+    "does_not_guarantee"
+  ],
+  "proposed_relations": [
+    {
+      "anchor_id": "flow_dp_impulse_line_blockage_response",
+      "subject": "dp_impulse_line_blockage",
+      "meaning": "pressure response can be attenuated, delayed or isolated; partial versus complete",
+      "positive_examples": [
+        "부분적으로 막히면 압력 변화가 늦게 전달된다.",
+        "완전 폐색 시 공정 압력 변화를 추종하지 못할 수 있다."
+      ],
+      "wrong_examples": [
+        "막힌 관은 항상 정상과 동일하게 압력을 전달한다."
+      ]
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_blockage_single_side_error",
+      "subject": "dp_impulse_line_single_side_blockage",
+      "meaning": "signed indication error depends on actual versus trapped side pressure",
+      "positive_examples": [
+        "편측 막힘에서 갇힌 압력과 열린 쪽의 압력 차로 지시하므로 과대와 과소가 모두 가능하다."
+      ],
+      "partial_examples": [
+        "유량이 낮게 지시될 수 있다."
+      ],
+      "wrong_examples": [
+        "한쪽 도압관이 막히면 공정 조건과 무관하게 반드시 유량이 과소 표시된다."
+      ]
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_blockage_both_side_error",
+      "subject": "dp_impulse_line_both_side_blockage",
+      "meaning": "indication may be held at pre-blockage difference when trapped pressures and head constant",
+      "positive_examples": [
+        "양쪽이 완전히 막혀 압력이 갇히면 지시 차압이 공정 변화에 반응하지 않을 수 있다."
+      ]
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_diagnostic_pressure_variation",
+      "subject": "dp_impulse_line_diagnostic",
+      "meaning": "compare available pressure response or variation against normal operating baseline",
+      "positive_examples": [
+        "유사 운전 조건의 차압 변동을 정상 데이터와 비교한다.",
+        "고압측과 저압측 정압을 별도로 취득할 수 있으면 압력 응답을 비교한다."
+      ],
+      "partial_examples": [
+        "압력이 변하는지 확인한다."
+      ],
+      "wrong_examples": [
+        "통신이 가능하면 반드시 막힘을 자동 확정할 수 있다."
+      ]
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_blockage_common_mode",
+      "subject": "dp_pressure_common_mode",
+      "meaning": "identical components cancel in signed difference; asymmetric transfer changes residual",
+      "positive_examples": [
+        "양측 공통 압력 변동은 차압에서 상쇄된다."
+      ]
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_diagnostic_cv",
+      "subject": "dp_pressure_coefficient_of_variation",
+      "meaning": "standard deviation divided by sufficiently nonzero positive mean",
+      "positive_examples": [
+        "CV는 표준편차를 평균으로 나눈 값이며 평균이 0 부근이면 사용이 어렵다."
+      ],
+      "wrong_examples": [
+        "CV는 평균을 표준편차로 나눈 값이다."
+      ]
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_diagnostic_limits",
+      "subject": "dp_impulse_line_diagnostic",
+      "meaning": "a change in variability alone cannot uniquely determine blockage/location",
+      "positive_examples": [
+        "운전점 변화도 통계량을 바꾸므로 다른 압력 신호로 교차 확인한다."
+      ],
+      "wrong_examples": [
+        "차압 변동이 증가하면 언제나 고압측 막힘이다."
+      ]
+    },
+    {
+      "anchor_id": "flow_dp_impulse_line_diagnostic_baseline",
+      "subject": "dp_impulse_line_diagnostic",
+      "meaning": "valid normal baseline and comparable operating data support statistical monitoring",
+      "positive_examples": [
+        "정상 운전에서 기준을 구하고 변동이 충분한 상태에서 기준 대비 산포를 확인한다."
+      ]
+    }
+  ],
+  "integration": "Proposed semantic relations and synthetic acceptance cases, not an executable machine contract. Existing canonical concept/predicate vocabulary must be reviewed and reused where possible before any admission. No authority to infer correctness from matching keywords."
+}

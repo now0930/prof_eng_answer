@@ -307,14 +307,6 @@ def grade_deterministically(
     score = calculate_deterministic_score(requirements, answer_text=answer_text)
     if score["decision"] != "SCORED":
         raise DeterministicPrimaryError("deterministic score engine abstained")
-    if incomplete_composite_scope:
-        # Keep the score for supported selected requirements provisional;
-        # some requested facets are not represented in the selected scope.
-        score = {
-            **score,
-            "coverage_complete": False,
-            "coverage_incomplete_reason": "question_scope_incomplete",
-        }
     de_evaluation: dict[str, Any] = {
         "mode": de_mode, "status": "OFF" if de_mode == "off" else "FALLBACK",
         "score_effect": "none",
@@ -401,6 +393,14 @@ def grade_deterministically(
                 })
         else:
             de_evaluation["status"] = "FALLBACK"
+    if incomplete_composite_scope:
+        # Keep the score for supported selected requirements provisional;
+        # some requested facets are not represented in the selected scope.
+        score = {
+            **score,
+            "coverage_complete": False,
+            "coverage_incomplete_reason": "question_scope_incomplete",
+        }
     # EMC-specific non-increase invariant: an independently detected wrong
     # statement must never increase the deterministic score of the same answer.
     # Compare against a clean counterfactual; do not assign an arbitrary
