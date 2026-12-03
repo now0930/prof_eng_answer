@@ -252,6 +252,7 @@ def grade_deterministically(
         question_text=question_text,
         answer_text=answer_text,
         topic_ids=route["topic_ids"],
+        claims=extraction["canonical_evidence"]["claims"],
     )
     requirements = evaluate_deterministic_requirements(
         claims=extraction["canonical_evidence"]["claims"],
@@ -573,6 +574,19 @@ def grade_deterministically(
         "requirements": reported_requirements,
         "requirement_summary": reported_requirement_summary,
         "canonical_promotion": requirements.get("canonical_promotion", {}),
+        "keyword_explanation_evaluation": requirements.get(
+            "keyword_explanation_evaluation",
+            {
+                "score_effect": "none",
+                "authority": "diagnostic_only",
+                "items": [],
+                "summary": {
+                    "total_anchors": 0,
+                    "mention_counts": {"MENTIONED": 0, "IMPLICIT_CONCEPT": 0, "NOT_MENTIONED": 0},
+                    "explanation_counts": {"PRINCIPLE": 0, "DEFINITION": 0, "MENTION_ONLY": 0, "REJECTED": 0, "NONE": 0},
+                },
+            },
+        ),
         "evidence_recall_diagnostic": {
             "code": "LOW_EVIDENCE_RECALL" if low_evidence_recall else "OK",
             "warning": low_evidence_recall,

@@ -350,7 +350,19 @@
   "keyword_policy": {
     "role": "supporting_evidence_only",
     "description": "키워드는 주제 관련성, fact anchor 충족 여부, 누락 개념 확인에만 사용한다. 키워드만으로 높은 점수를 주지 않는다.",
-    "keyword_only_cap_ratio": 0.5
+    "keyword_only_cap_ratio": 0.5,
+    "evaluation_axes": {
+      "mention": "요구 키워드·핵심 용어(동의어·대체 표현 포함)의 제시 및 누락 확인",
+      "explanation": "accepted_explanations 기반 정의·원리 설명 수준 및 rejected_explanations 오개념 분리 판정"
+    },
+    "layer_ownership_mapping": {
+      "A": "키워드의 구조적 배치와 전개",
+      "B": "요구 키워드·핵심 개념의 제시 및 누락 (제시 시 응답 시도 인정)",
+      "C": "키워드의 정의·원리 설명 정확성 및 오개념 여부 (단순 나열 고득점 제한)",
+      "D": "키워드 개념의 현장 적용 및 설계 판단 연결",
+      "E": "키워드 간 인과·대응·논리 연결성"
+    },
+    "duplicate_penalty_prohibited": true
   },
   "interview_followup_policy": {
     "enabled": true,

@@ -509,3 +509,11 @@ Container smoke는 LLM integration, container-only dependency, hostname, mount, 
 | `verdict_consistency.py` | Fatal·Major·Minor 최종 판정 일관성과 숫자 점수 보존 |
 | `grade_output_summarizer.py` | Telegram 요약, pass·strong 표시 동기화와 deterministic fallback |
 | `rubric_bank_paths.py` | legacy/generated runtime bank 선택 |
+
+## 16. 키워드 제시·설명 분리 근거 계층 (Diagnostic & Supporting Evidence)
+
+기존 A3/B6/C8/D6/E2(25점) 점수 체계와 `deterministic_score_engine.py`의 점수 소유권을 유지한 채, Topic Pack `fact_anchor.json`의 기존 필드(`core_terms`, `keywords`, `statement`, `accepted_explanations`, `rejected_explanations`)를 재활용해 키워드 **제시(Mention)**와 **설명(Explanation)**을 분리 평가한다.
+
+- **평가 모듈:** `grading/evidence/keyword_explanation_evaluator.py` (`score_effect: "none"`, `authority: "diagnostic_only"`)
+- **근거 연결:** `fact_anchor_evidence_adapter.py` → `deterministic_primary_grader.py` → `evaluation_ledger.py` (`keyword_explanation_diagnostic`) → `deterministic_score_evidence.py` (`keyword_supporting_evidence`) → `grade_output_summarizer.py` (`[키워드 제시·설명 진단]`)
+- **소유권 및 중복 감점 방지:** `layer_evidence_guard.py`의 `one_issue_one_owner` 원칙에 따라 키워드 제시·누락은 B, 정의·원리 정확성 및 오개념은 C, 구조 배치는 A, 현장 판단은 D, 개념 간 연결은 E가 각자 고유 책임만 참조한다.

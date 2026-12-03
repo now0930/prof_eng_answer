@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .fact_anchor_scoring_exclusions import excluded_from_scoring
+from .keyword_explanation_evaluator import evaluate_anchor_keyword_explanation
 from .priority_anchor_relations import relation_evidence
 
 
@@ -533,9 +534,11 @@ def evaluate_fact_anchor_requirements(
     answer_text: str,
     topic_ids: Iterable[str],
     question_text: str = "",
+    claims: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     normalized_answer = _normalize(answer_text)
     requirements: list[dict[str, Any]] = []
+    keyword_explanations: list[dict[str, Any]] = []
     selections: list[dict[str, Any]] = []
     scope_diagnostics: list[dict[str, Any]] = []
     for topic_id in sorted({str(row).strip() for row in topic_ids if str(row).strip()}):
@@ -638,6 +641,13 @@ def evaluate_fact_anchor_requirements(
             if bounded_relation is not None:
                 status, spans = bounded_relation
             span = spans[0] if spans else None
+            kw_eval = evaluate_anchor_keyword_explanation(
+                topic_id=topic_id,
+                anchor=anchor,
+                answer_text=answer_text,
+                linked_claims=claims,
+            )
+            keyword_explanations.append(kw_eval)
             requirements.append({
                 "owner_topic_id": topic_id,
                 "requirement_id": anchor_id,
@@ -664,6 +674,7 @@ def evaluate_fact_anchor_requirements(
                 "evidence_text": (
                     answer_text[span["start"]:span["end"]] if span is not None else ""
                 ),
+                "keyword_explanation": kw_eval,
             })
     return {
         "version": VERSION,
@@ -674,6 +685,22 @@ def evaluate_fact_anchor_requirements(
         "requirements": requirements,
         "question_contract_selections": selections,
         "question_scope_diagnostics": scope_diagnostics,
+        "keyword_explanation_evaluation": {
+            "score_effect": "none",
+            "authority": "diagnostic_only",
+            "items": keyword_explanations,
+            "summary": {
+                "total_anchors": len(keyword_explanations),
+                "mention_counts": {
+                    st: sum(row["mention_status"] == st for row in keyword_explanations)
+                    for st in ("MENTIONED", "IMPLICIT_CONCEPT", "NOT_MENTIONED")
+                },
+                "explanation_counts": {
+                    st: sum(row["explanation_status"] == st for row in keyword_explanations)
+                    for st in ("PRINCIPLE", "DEFINITION", "MENTION_ONLY", "REJECTED", "NONE")
+                },
+            },
+        },
         "summary": {
             status: sum(row["status"] == status for row in requirements)
             for status in ("SATISFIED", "PARTIAL", "WRONG", "MISSING")
@@ -761,6 +788,7 @@ def augment_requirement_evaluation(
                 if recall_floor_applied else row.get("evidence_mode")
             ),
             "lexical_recall_floor_applied": recall_floor_applied,
+            "keyword_explanation": lexical.get("keyword_explanation"),
         })
     output["requirements"] = enriched_base + [
         row for row in fact_anchor_evaluation.get("requirements", [])
@@ -784,6 +812,10 @@ def augment_requirement_evaluation(
         ),
         "comparisons": comparisons,
     }
+    if fact_anchor_evaluation.get("keyword_explanation_evaluation") is not None:
+        output["keyword_explanation_evaluation"] = fact_anchor_evaluation[
+            "keyword_explanation_evaluation"
+        ]
     return output
 
 
