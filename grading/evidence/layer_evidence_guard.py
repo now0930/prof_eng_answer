@@ -445,6 +445,15 @@ def build_layer_evidence_policy(
         "missing_count": missing_count,
         "core_incorrect": core_incorrect,
         "core_missing": core_missing,
+        "keyword_ownership_policy": {
+            "score_effect": "none",
+            "duplicate_penalty_prohibited": True,
+            "mention_owner": "B",
+            "explanation_accuracy_owner": "C",
+            "structure_owner": "A",
+            "field_judgment_owner": "D",
+            "linkage_owner": "E",
+        },
     }
 
 

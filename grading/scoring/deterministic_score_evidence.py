@@ -33,7 +33,10 @@ _HIGH_SCORE_INELIGIBLE_CEILING = 18.5
 
 
 def evaluate_score_evidence(
-    answer_text: str, *, technical_evidence_texts: list[str] | None = None
+    answer_text: str,
+    *,
+    technical_evidence_texts: list[str] | None = None,
+    keyword_explanation_evaluation: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Measure visible structure, engineering judgment and logical linkage."""
     text = str(answer_text or "")
@@ -86,6 +89,30 @@ def evaluate_score_evidence(
         and any(token in clause for pair in _LEGACY_JUDGMENT_RELATIONS for side in pair for token in side)
     ]
     linkage_score = min(2.0, 1.0 * len(linkage_matches))
+    kw_items = (
+        list(keyword_explanation_evaluation.get('items') or [])
+        if isinstance(keyword_explanation_evaluation, dict) else []
+    )
+    judgment_flat = [c for g in judgment_groups for c in g]
+    explained = [r for r in kw_items if r.get('explanation_status') in {'PRINCIPLE', 'DEFINITION'}]
+    def _in_clauses(item, target):
+        terms = [str(x).casefold() for x in (*(item.get('matched_core_terms') or []), *(item.get('matched_keywords') or [])) if str(x).strip()]
+        return bool(terms) and any(any(tm in cl for tm in terms) for cl in target)
+    keyword_supporting_evidence = {
+        'score_effect': 'none',
+        'authority': 'supporting_evidence_only',
+        'A_structure': {
+            'mentioned_anchor_count': sum(r.get('mention_status') == 'MENTIONED' for r in kw_items),
+            'implicit_concept_count': sum(r.get('mention_status') == 'IMPLICIT_CONCEPT' for r in kw_items),
+        },
+        'D_engineering_judgment': {'explained_anchor_in_judgment_count': sum(_in_clauses(r, judgment_flat) for r in explained)},
+        'E_linkage': {'explained_anchor_in_linkage_count': sum(_in_clauses(r, linkage_matches) for r in explained)},
+        'duplicate_penalty_guard': {
+            'mention_only_anchor_ids': [str(r.get('requirement_id') or '') for r in kw_items if r.get('explanation_status') == 'MENTION_ONLY'],
+            'rejected_explanation_anchor_ids': [str(r.get('requirement_id') or '') for r in kw_items if r.get('explanation_status') == 'REJECTED'],
+            'ownership_rule': 'B_owns_mention_completeness_C_owns_explanation_accuracy',
+        },
+    }
     volume = estimate_ascii_answer_volume(text)
     return {
         "version": VERSION,
@@ -110,6 +137,7 @@ def evaluate_score_evidence(
             "technical_evidence_span_count": len(bound_evidence),
         },
         "volume": volume,
+        "keyword_supporting_evidence": keyword_supporting_evidence,
         "high_score_eligibility": {
             "eligible": volume["ascii_equivalent_count"] >= _FULL_DEPTH_ASCII_UNITS,
             "minimum_ascii_equivalent_count": _FULL_DEPTH_ASCII_UNITS,

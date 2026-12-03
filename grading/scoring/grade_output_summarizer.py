@@ -1315,6 +1315,36 @@ def _find_verified_defect_reconciliation(
     )
 
 
+def _extract_keyword_explanation_diagnostic(grade: dict[str, Any]) -> dict[str, Any] | None:
+    if not isinstance(grade, dict):
+        return None
+    direct = grade.get("keyword_explanation_evaluation")
+    if isinstance(direct, dict) and direct.get("items"):
+        return deepcopy(direct)
+    ledger = grade.get("canonical_evaluation_ledger")
+    if isinstance(ledger, dict):
+        diag = ledger.get("keyword_explanation_diagnostic")
+        if isinstance(diag, dict) and diag.get("items"):
+            return deepcopy(diag)
+    return None
+
+
+def _render_keyword_explanation_block(payload: dict[str, Any]) -> str:
+    diag = payload.get("keyword_explanation_evaluation")
+    items = diag.get("items") if isinstance(diag, dict) else None
+    if not items:
+        return ""
+    m_map = {"MENTIONED": "제시됨", "IMPLICIT_CONCEPT": "대체표현(개념충족)", "NOT_MENTIONED": "미제시"}
+    e_map = {"PRINCIPLE": "원리 설명", "DEFINITION": "기본 정의", "MENTION_ONLY": "단순 언급(설명 부족)", "REJECTED": "오개념/불인정 설명", "NONE": "설명 없음"}
+    lines = ["[키워드 제시·설명 진단]"]
+    for row in items[:6]:
+        req_id = str(row.get("requirement_id") or "")
+        matched = ", ".join(row.get("matched_core_terms") or row.get("matched_keywords") or [])
+        note = f" ({matched})" if matched else ""
+        lines.append(f"- {req_id}{note}: 제시={m_map.get(str(row.get('mention_status') or ''), '확인불가')} / 설명={e_map.get(str(row.get('explanation_status') or ''), '확인불가')}")
+    return "\n".join(lines)
+
+
 def _build_payload(
     grade: dict[str, Any],
 ) -> dict[str, Any]:
@@ -1343,10 +1373,17 @@ def _build_payload(
         )
     )
 
+    kw_diag = _extract_keyword_explanation_diagnostic(grade)
     if not reconciliation:
+        if kw_diag:
+            out_kw = dict(payload)
+            out_kw["keyword_explanation_evaluation"] = kw_diag
+            return out_kw
         return payload
 
     out = dict(payload)
+    if kw_diag:
+        out["keyword_explanation_evaluation"] = kw_diag
     out[
         "verified_defect_reconciliation"
     ] = deepcopy(
@@ -1384,7 +1421,9 @@ def _render(
         summary,
         payload,
     )
-    return _render_base(
+    rendered = _render_base(
         prioritized,
         payload,
     )
+    kw_block = _render_keyword_explanation_block(payload)
+    return f"{rendered}\n\n{kw_block}" if kw_block else rendered

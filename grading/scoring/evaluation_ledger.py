@@ -730,6 +730,10 @@ def build_canonical_evaluation_ledger(grade: Any) -> dict[str, Any]:
         },
         "unresolved_verified_defects": unresolved_defects,
         "state_reconciliation": state_reconciliation,
+        "keyword_explanation_diagnostic": copy.deepcopy(
+            _nested(grade, "keyword_explanation_evaluation")
+            or {"score_effect": "none", "authority": "diagnostic_only", "items": [], "summary": {}}
+        ),
         "ownership_policy": {
             "question_demands": "question_demand_contract",
             "demand_status": "canonical_evaluation_ledger",
