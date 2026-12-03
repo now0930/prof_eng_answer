@@ -2201,15 +2201,41 @@ def _phase2_apply_caps(
 
     if c and d and e:
         c_score = float(c.get("score", 0))
-
-        if c_score < 3.0:
-            d_cap, e_cap = 2.0, 0.5
-        elif c_score < 5.0:
-            d_cap, e_cap = 3.0, 1.0
-        elif c_score < 6.5:
-            d_cap, e_cap = 4.5, 1.5
+        d_cap, e_cap = None, None
+        cap_rules = rubric.get("cap_rules") if isinstance(rubric, dict) else None
+        fact_rule = (
+            next(
+                (
+                    r for r in cap_rules
+                    if isinstance(r, dict)
+                    and r.get("id") == "fact_error_limits_solution_and_opinion"
+                    and r.get("if_layer") == "C"
+                ),
+                None,
+            )
+            if isinstance(cap_rules, list)
+            else None
+        )
+        ranges = fact_rule.get("ranges") if isinstance(fact_rule, dict) else None
+        if isinstance(ranges, list) and ranges:
+            for band in ranges:
+                if not isinstance(band, dict):
+                    continue
+                lt_val = band.get("lt")
+                if isinstance(lt_val, (int, float)) and not isinstance(lt_val, bool) and c_score < float(lt_val):
+                    caps_cfg = band.get("caps") if isinstance(band.get("caps"), dict) else {}
+                    d_val = caps_cfg.get("D")
+                    e_val = caps_cfg.get("E")
+                    d_cap = float(d_val) if isinstance(d_val, (int, float)) and not isinstance(d_val, bool) else None
+                    e_cap = float(e_val) if isinstance(e_val, (int, float)) and not isinstance(e_val, bool) else None
+                    break
         else:
-            d_cap, e_cap = None, None
+            if c_score < 3.0:
+                d_cap, e_cap = 2.0, 0.5
+            elif c_score < 5.0:
+                d_cap, e_cap = 3.0, 1.0
+            elif c_score < 6.5:
+                d_cap, e_cap = 4.5, 1.5
 
         if d_cap is not None:
             if float(d.get("score", 0)) > d_cap:
