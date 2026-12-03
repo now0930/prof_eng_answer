@@ -1265,6 +1265,26 @@ def _applied_upper_cap(parsed: JsonDict) -> float | None:
         if cap is not None:
             caps.append(cap)
 
+    verified = parsed.get("verified_correctness_score_cap")
+    if isinstance(verified, dict) and verified.get("score_effect") == "hard_cap":
+        cap = _to_float(verified.get("cap"), None)
+        if cap is not None:
+            caps.append(cap)
+
+    high_elig = parsed.get("high_score_eligibility")
+    if isinstance(high_elig, dict) and (
+        high_elig.get("cap_applied") is True
+        or high_elig.get("score_effect") == "hard_cap"
+    ):
+        cap = _to_float(high_elig.get("cap"), None)
+        if cap is not None:
+            caps.append(cap)
+
+    max_score = _to_float(parsed.get("max_score"), 25.0) or 25.0
+    applied_ceiling = _to_float(parsed.get("applied_ceiling"), None)
+    if applied_ceiling is not None and applied_ceiling < max_score:
+        caps.append(applied_ceiling)
+
     return min(caps) if caps else None
 
 
@@ -1279,11 +1299,24 @@ def _apply_numeric_flags(parsed: JsonDict) -> JsonDict:
     from grading.scoring.explicit_requirement_cap import (
         enforce_existing_explicit_requirement_cap,
     )
+    from grading.scoring.high_score_eligibility import (
+        apply_high_score_eligibility_cap,
+    )
+    from grading.scoring.verified_correctness_score_cap import (
+        apply_verified_correctness_score_cap,
+    )
 
     parsed = enforce_existing_explicit_requirement_cap(parsed)
+    if isinstance(parsed.get("verified_correctness_score_cap"), dict):
+        parsed = apply_verified_correctness_score_cap(parsed)
+    if isinstance(parsed.get("high_score_eligibility"), dict):
+        parsed = apply_high_score_eligibility_cap(parsed)
 
     total = _to_float(parsed.get("total_score"), 0.0) or 0.0
     max_score = _to_float(parsed.get("max_score"), 25.0) or 25.0
+    applied_ceiling = _to_float(parsed.get("applied_ceiling"), None)
+    if applied_ceiling is not None and applied_ceiling < total:
+        total = applied_ceiling
 
     total = round(max(0.0, min(total, max_score)), 2)
     parsed["total_score"] = total

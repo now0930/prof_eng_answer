@@ -198,17 +198,17 @@ def apply_verified_correctness_score_cap(payload: Any) -> Any:
     output = copy.deepcopy(payload)
     decision = evaluate_verified_correctness_score_cap(output)
     previous = _mapping(output.get("verified_correctness_score_cap"))
-    if (
-        previous.get("version") == decision["version"]
-        and previous.get("cap") == decision["cap"]
-        and previous.get("source_ids") == decision["source_ids"]
-    ):
-        return output
-
     current = _number(
         output.get("total_score", output.get("final_total_score"))
     )
     cap = decision["cap"]
+    if (
+        previous.get("version") == decision["version"]
+        and previous.get("cap") == decision["cap"]
+        and previous.get("source_ids") == decision["source_ids"]
+        and not (current is not None and cap is not None and current > cap)
+    ):
+        return output
     previous_cap = _number(previous.get("cap"))
     previously_applied = bool(
         cap is not None
@@ -223,6 +223,20 @@ def apply_verified_correctness_score_cap(payload: Any) -> Any:
             if numeric is not None and numeric > cap:
                 output[field] = cap
                 changed_fields.append(field)
+        if changed_fields:
+            output["total_score"] = cap
+            output["final_total_score"] = cap
+            max_score = _number(output.get("max_score")) or 25.0
+            official = _number(output.get("official_pass_score"))
+            official = round(max_score * 0.60, 2) if official is None else official
+            practical = _number(output.get("practical_target_score"))
+            practical = round(max_score * 0.70, 2) if practical is None else practical
+            high = _number(output.get("high_score_target"))
+            high = round(max_score * 0.80, 2) if high is None else high
+            output["official_pass_met"] = cap >= official
+            output["practical_target_met"] = cap >= practical
+            output["average_target_met"] = cap >= practical
+            output["high_score_met"] = cap >= high
 
     applied_caps = output.get("applied_caps")
     caps = [

@@ -69,6 +69,7 @@ def cap_score_to_counterfactual(
         return dict(score), False
     result = dict(score)
     result["total_score"] = round(clean_score_total, 2)
+    result["final_total_score"] = result["total_score"]
     current_ceiling = result.get("applied_ceiling")
     result["applied_ceiling"] = min(
         float(current_ceiling) if current_ceiling is not None else float(result["max_score"]),
@@ -79,9 +80,26 @@ def cap_score_to_counterfactual(
     result["official_pass_met"] = bool(
         result.get("official_pass_met") and total >= maximum * 0.6
     )
+    practical_met = total >= maximum * 0.7
+    if "practical_target_met" in result:
+        result["practical_target_met"] = bool(
+            result.get("practical_target_met") and practical_met
+        )
+    else:
+        result["practical_target_met"] = practical_met
+    result["average_target_met"] = result["practical_target_met"]
     result["high_score_met"] = bool(
         result.get("high_score_met") and total >= maximum * 0.8
     )
+    caps = list(result.get("applied_caps")) if isinstance(result.get("applied_caps"), list) else []
+    cap_record = {
+        "type": "emc_no_gain_guard",
+        "cap": total,
+        "score_effect": "hard_cap",
+    }
+    if cap_record not in caps:
+        caps.append(cap_record)
+    result["applied_caps"] = caps
     if fatal_or_core_error:
         result["verdict"] = "NEEDS_CORRECTION"
     elif total >= maximum * 0.8:
