@@ -121,6 +121,7 @@ def _pack_candidates(question_text: str) -> list[dict[str, Any]]:
     for path in sorted((ROOT / "rubrics/topic_packs").glob("*/model_answer.json")):
         payload = json.loads(path.read_text(encoding="utf-8"))
         patterns = []
+        authored_patterns: list[str] = []
         pattern_rows: list[dict[str, Any]] = []
         for value in payload.get("expected_question_patterns", []):
             pattern = str(
@@ -128,6 +129,7 @@ def _pack_candidates(question_text: str) -> list[dict[str, Any]]:
                 if isinstance(value, dict) else value
             )
             patterns.append(pattern)
+            authored_patterns.append(pattern)
             if isinstance(value, dict):
                 pattern_rows.append({
                     "pattern": pattern,
@@ -181,6 +183,11 @@ def _pack_candidates(question_text: str) -> list[dict[str, Any]]:
                 *(["ontology_alias_owned_by_topic_anchor"] if ontology_hits.get(path.parent.name) else []),
                 *(["subject_pattern_similarity"] if pattern_score else []),
             ],
+            "exact_authored_pattern": any(
+                normalize_text(pattern) == normalized_question
+                for pattern in authored_patterns
+                if normalize_text(pattern)
+            ),
             "exclusive_pattern_score": round(max(
                 [
                     _subject_similarity(question_text, row["pattern"])
@@ -246,6 +253,55 @@ def route_question_topics(question_text: str) -> dict[str, Any]:
             "source": "exclusive_question_contract",
             "primary_topic_id": selected["topic_id"],
             "topic_ids": [selected["topic_id"]],
+            "candidates": candidates[:3],
+            "candidate_diagnostics": _candidate_diagnostics(candidates, selected["topic_id"]),
+        }
+    exact_pattern_candidates = [
+        row for row in candidates if row["exact_authored_pattern"]
+    ]
+    # A shared exact contract is not evidence for choosing one owner.
+    # Keep the existing composite and ambiguity handling for such questions.
+    selected = exact_pattern_candidates[0] if len(exact_pattern_candidates) == 1 else None
+    match_source = "exact_authored_question_pattern"
+    if not exact_pattern_candidates and ontology_only_topics:
+        ranked = sorted(candidates, key=lambda row: -row["pattern_score"])
+        best, second = ranked[:2] if len(ranked) > 1 else (ranked[0], None)
+        legacy_owner = (legacy.get("primary_reference") or {}).get("topic_id")
+        specific_alias = any(
+            len(normalize_text(alias)) >= 4 for alias in best["alias_hits"]
+        )
+        if (
+            (best["topic_id"] == legacy_owner or specific_alias)
+            and best["topic_id"] not in ontology_only_topics
+            and best["pattern_score"] >= 0.18
+            and (second is None or best["pattern_score"] - second["pattern_score"] >= 0.04)
+            and all(
+                not row["alias_hits"] and row["pattern_score"] < 0.18
+                for row in candidates if row["topic_id"] in ontology_only_topics
+            )
+        ):
+            selected = best
+            match_source = "authored_subject_pattern_over_weak_ontology"
+
+    if selected is not None:
+        topic_ids = [selected["topic_id"]]
+        for row in candidates:
+            if (
+                row["topic_id"] != selected["topic_id"]
+                and row["alias_hits"]
+                and (row["acronym_alias_hits"] or row["pattern_score"] >= 0.1)
+            ):
+                topic_ids.append(row["topic_id"])
+        return {
+            "version": VERSION,
+            "marker": MARKER,
+            "engine": "deterministic",
+            "provider_calls": 0,
+            "answer_text_used": False,
+            "status": "ROUTED",
+            "source": match_source,
+            "primary_topic_id": selected["topic_id"],
+            "topic_ids": topic_ids,
             "candidates": candidates[:3],
             "candidate_diagnostics": _candidate_diagnostics(candidates, selected["topic_id"]),
         }

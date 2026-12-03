@@ -70,6 +70,20 @@ def _required_conditions(row: Mapping[str, Any]) -> set[str]:
     return {str(item).strip().casefold() for item in value if str(item).strip()}
 
 
+def _independent_claim_spans(left: Mapping[str, Any], right: Mapping[str, Any]) -> bool:
+    spans = (left.get("source_span"), right.get("source_span"))
+    if any(not isinstance(span, Mapping) for span in spans):
+        return False
+    bounds = [(span.get("start"), span.get("end")) for span in spans]
+    if any(
+        type(start) is not int or type(end) is not int or not 0 <= start < end
+        for start, end in bounds
+    ):
+        return False
+    (left_start, left_end), (right_start, right_end) = bounds
+    return left_end <= right_start or right_end <= left_start
+
+
 def _owned_by_topic(row: Mapping[str, Any], topic_id: str) -> bool:
     """Reject an explicitly foreign claim owner for a topic-owned contract.
 
@@ -216,6 +230,14 @@ def evaluate_deterministic_requirements(
                     )
                     else []
                 )
+                if exact:
+                    # One clause may yield both a specific object and its
+                    # broader lexical alias. Only separately grounded claims
+                    # can overturn an exact, compatible positive claim.
+                    relation_conflict = [
+                        (index, claim) for index, claim in relation_conflict
+                        if all(_independent_claim_spans(claim, positive) for _, positive in exact)
+                    ]
                 partial = [
                     (index, claim) for index, claim in candidates
                     if _key(claim)[0] == fact_key[0]
@@ -231,13 +253,11 @@ def evaluate_deterministic_requirements(
                         ) >= 2
                     )
                 ]
-                selected = opposite[:1] or exact[:1] or relation_conflict[:1] or partial[:1]
-                if opposite:
+                selected = opposite[:1] or relation_conflict[:1] or exact[:1] or partial[:1]
+                if opposite or relation_conflict:
                     contradicted.append(fact_id)
                 elif exact:
                     matched.append(fact_id)
-                elif relation_conflict:
-                    contradicted.append(fact_id)
                 elif partial:
                     related.append(fact_id)
                 if selected:
