@@ -486,29 +486,57 @@ def apply_difficulty_score_ceiling(
 
         grade["pre_ceiling_total_score"] = round(float(score), 2)
 
-        _set_score(grade, decision["capped_score"])
-
-        capped_score = round(float(decision["capped_score"]), 2)
-        capped_int = int(capped_score)
-        grade["score_range"] = f"{capped_int}~{capped_int}"
-
-        # If the grade object has committee summary fields based on the
-        # pre-ceiling score, keep the raw values but expose explicit labels.
-        grade["final_total_score"] = capped_score
-
-        capped_int = int(float(decision["capped_score"]))
-        grade["score_range"] = f"{capped_int}~{capped_int}"
-        decision["cap_applied"] = True
-
-        summary = str(grade.get("summary") or "").strip()
-        cap_text = (
-            f" 난이도 ceiling 정책에 따라 최종 점수를 "
-            f"{decision['original_score']}/25에서 {decision['capped_score']}/25로 제한했습니다. "
-            f"사유: {decision['reason']}"
+        effective_capped = round(
+            min(float(score), float(decision["capped_score"])),
+            2,
         )
+        decision["capped_score"] = effective_capped
 
-        if cap_text.strip() not in summary:
-            grade["summary"] = summary + cap_text if summary else cap_text.strip()
+        if effective_capped < score:
+            _set_score(grade, effective_capped)
+            grade["final_total_score"] = effective_capped
+            grade["score_range"] = f"{effective_capped:g}~{effective_capped:g}"
+            decision["cap_applied"] = True
+
+            applied_caps = grade.get("applied_caps")
+            if not isinstance(applied_caps, list):
+                applied_caps = []
+                grade["applied_caps"] = applied_caps
+            cap_record = {
+                "type": "difficulty_score_ceiling",
+                "cap": effective_capped,
+                "difficulty": decision.get("difficulty"),
+                "reason": decision.get("reason"),
+                "score_effect": "hard_cap",
+            }
+            if cap_record not in applied_caps:
+                applied_caps.append(cap_record)
+
+            summary = str(grade.get("summary") or "").strip()
+            cap_text = (
+                f" 난이도 ceiling 정책에 따라 최종 점수를 "
+                f"{decision['original_score']}/25에서 {effective_capped}/25로 제한했습니다. "
+                f"사유: {decision['reason']}"
+            )
+            if cap_text.strip() not in summary:
+                grade["summary"] = summary + cap_text if summary else cap_text.strip()
+        else:
+            _set_score(grade, score)
+            grade["final_total_score"] = round(float(score), 2)
+            decision["cap_applied"] = False
+
+        final_total = _to_float(grade.get("final_total_score"), effective_capped) or 0.0
+        max_score = _to_float(grade.get("max_score"), 25.0) or 25.0
+        official = _to_float(grade.get("official_pass_score"), round(max_score * 0.60, 2))
+        practical = _to_float(grade.get("practical_target_score"), round(max_score * 0.70, 2))
+        high = _to_float(grade.get("high_score_target"), round(max_score * 0.80, 2))
+        if official is not None:
+            grade["official_pass_met"] = final_total >= official
+        if practical is not None:
+            grade["practical_target_met"] = final_total >= practical
+            grade["average_target_met"] = final_total >= practical
+        if high is not None:
+            grade["high_score_met"] = final_total >= high
 
     warnings = _get_list(grade, "strategy_warnings")
 

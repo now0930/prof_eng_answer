@@ -174,6 +174,17 @@ def apply_high_score_eligibility_cap(payload: Any) -> Any:
         for key in ("total_score", "final_total_score", "final_score", "score", "total"):
             if key in output or key in {"total_score", "final_total_score"}:
                 output[key] = cap
+        max_score = _number(output.get("max_score")) or 25.0
+        official = _number(output.get("official_pass_score"))
+        official = round(max_score * 0.60, 2) if official is None else official
+        practical = _number(output.get("practical_target_score"))
+        practical = round(max_score * 0.70, 2) if practical is None else practical
+        high = _number(output.get("high_score_target"))
+        high = round(max_score * 0.80, 2) if high is None else high
+        output["official_pass_met"] = cap >= official
+        output["practical_target_met"] = cap >= practical
+        output["average_target_met"] = cap >= practical
+        output["high_score_met"] = cap >= high
         caps = output.get("applied_caps")
         caps = list(caps) if isinstance(caps, list) else []
         cap_record = {
