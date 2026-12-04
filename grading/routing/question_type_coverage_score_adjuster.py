@@ -369,6 +369,8 @@ def apply_question_type_coverage_score_adjustment(
         f"{min(max_score, new_score + 0.5):.1f}"
     )
 
+    passing_disallowed = grade.get("passing_score_allowed") is False
+
     for score_key, met_key in (
         (
             "official_pass_score",
@@ -390,7 +392,21 @@ def apply_question_type_coverage_score_adjustment(
 
         if target is not None:
             grade[met_key] = (
-                new_score >= target
+                False
+                if passing_disallowed
+                else (new_score >= target)
             )
+            if met_key == "practical_target_met":
+                grade["average_target_met"] = grade[met_key]
+
+    if passing_disallowed:
+        for flag_key in (
+            "official_pass_met",
+            "practical_target_met",
+            "average_target_met",
+            "high_score_met",
+        ):
+            if flag_key in grade:
+                grade[flag_key] = False
 
     return grade

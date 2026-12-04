@@ -38,7 +38,7 @@ def _logic_check_corrective_points(grade, limit=3):
         for finding in findings:
             if not isinstance(finding, dict):
                 continue
-            if finding.get("severity") != "fatal":
+            if str(finding.get("severity") or "").casefold() not in {"fatal", "core_error"}:
                 continue
 
             correct_rule = str(finding.get("correct_rule") or "").strip()
@@ -135,7 +135,7 @@ def _extract_logic(grade: dict[str, Any]) -> dict[str, Any]:
         })
 
     fatal = bool(logic.get("fatal_error_detected"))
-    fatal = fatal or any(x.get("severity") == "fatal" for x in findings)
+    fatal = fatal or any(str(x.get("severity") or "").casefold() in {"fatal", "core_error"} for x in findings)
 
     return {
         "fatal": fatal,
@@ -294,7 +294,7 @@ def _fatal_messages(payload: dict[str, Any]) -> list[str]:
     for item in findings:
         if not isinstance(item, dict):
             continue
-        if item.get("severity") != "fatal":
+        if str(item.get("severity") or "").casefold() not in {"fatal", "core_error"}:
             continue
         message = _txt(item.get("message") or item.get("evidence") or "", 280)
         if message:
@@ -343,7 +343,7 @@ def _plan_c_has_major_or_fatal_correctness_error(
 
         if (
             issue_type == "correctness_error"
-            and severity in {"major", "fatal"}
+            and severity in {"major", "fatal", "core_error"}
         ):
             return True
 
@@ -625,7 +625,7 @@ def _render_base(summary: dict[str, Any], payload: dict[str, Any]) -> str:
             if not isinstance(finding, dict):
                 continue
 
-            if finding.get("severity") != "fatal":
+            if str(finding.get("severity") or "").casefold() not in {"fatal", "core_error"}:
                 continue
 
             correction = str(
@@ -1224,6 +1224,28 @@ def _actual_numeric_cap(grade):
             "high_score_evidence_eligibility",
             high_score.get("cap"),
             "고득점 evidence 적격성 미충족에 따른 상한",
+        ))
+
+    det_score = _grade_contract(
+        grade, "deterministic_score"
+    )
+    det_ceiling = det_score.get("applied_ceiling")
+    det_raw = det_score.get("raw_score")
+    det_total = det_score.get("total_score")
+    if (
+        isinstance(det_ceiling, (int, float))
+        and not isinstance(det_ceiling, bool)
+        and isinstance(det_raw, (int, float))
+        and not isinstance(det_raw, bool)
+        and isinstance(det_total, (int, float))
+        and not isinstance(det_total, bool)
+        and float(det_raw) > float(det_total)
+        and float(det_ceiling) <= float(det_raw)
+    ):
+        reasons.append(add(
+            "deterministic_score_ceiling",
+            det_ceiling,
+            "결정론적 채점 상한(ceiling) 적용",
         ))
 
     applied_caps = grade.get("applied_caps") if isinstance(grade, dict) else []
