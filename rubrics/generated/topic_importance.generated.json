@@ -1,5 +1,5 @@
 {
-  "version": "sha256-3108382c1b97350e95f47b1e79bddca16fc93b264b08101694b1650189de5d38-generated-topic-pack-importance",
+  "version": "sha256-a436f8f509bcce9eda18bdfd7ae22b92f74a3a5b01e463a0add0a23190977acd-generated-topic-pack-importance",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.topic_importance.v1",
   "source": "rubrics/topic_packs/*/topic_importance.json",
@@ -999,6 +999,25 @@
     },
     {
       "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "industrial_ethernet_opcua_interoperability",
+      "difficulty": "FIELD_APPLICATION",
+      "selection_importance": "HIGH",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "high_band_unlock_conditions": [
+        "PROFINET(RT/IRT), EtherNet/IP(CIP), EtherCAT의 실시간 처리 메커니즘과 적용 영역을 정확히 구분한다.",
+        "OPC UA의 정보 모델·보안 강점과 결정적 필드 I/O 제어와의 역할 경계를 명확히 설명한다.",
+        "Device Profile·GSDML/EDS/DD/FDI와 Conformance vs Interoperability 차이를 현장 통합 관점으로 연결한다.",
+        "fatal logic error가 없다."
+      ],
+      "note": "SW-07에서 분리된 산업용 이더넷·OPC UA·상호운용성 전담 팩(분할 2호).",
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_for_sw07_split_phase2_industrial_ethernet_opcua"
+      ],
+      "topic_label": "산업용 이더넷·OPC UA 및 상호운용성"
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
       "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",
       "difficulty": "DESIGN_EVALUATION",
       "selection_importance": "NORMAL",
@@ -1082,6 +1101,25 @@
         "high_band_requires_explicit_SW_08_and_SW_09_boundaries"
       ],
       "topic_label": "계측제어 유·무선 통신, Fieldbus, Industrial Ethernet 및 상호운용성"
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "industrial_wireless_hart_isa100",
+      "difficulty": "FIELD_APPLICATION",
+      "selection_importance": "HIGH",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "high_band_unlock_conditions": [
+        "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬(Mesh)가 산업용 무선 신뢰성을 확보하는 원리를 설명한다.",
+        "WirelessHART와 ISA100.11a의 구조 차이와 RF 사이트 서베이·배터리 수명주기 설계 요소를 구체화한다.",
+        "안전계장(SIS/ESD) 및 고속 폐루프 제어 적용 한계를 명확히 구분한다.",
+        "fatal logic error가 없다."
+      ],
+      "note": "SW-07에서 분리된 산업용 무선 통신(WirelessHART·ISA100.11a) 전담 팩(분할 3호).",
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_for_sw07_split_phase3"
+      ],
+      "topic_label": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리"
     },
     {
       "schema_version": "topic_pack.topic_importance.v1",

@@ -1,0 +1,110 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "industrial_ethernet_opcua_interoperability",
+  "title_ko": "산업용 이더넷·OPC UA 및 상호운용성",
+  "question_type": "PRINCIPLE_INTERPRETATION",
+  "expected_question_patterns": [
+    {
+      "id": "ieo_qp_industrial_ethernet_protocols",
+      "pattern": "산업용 이더넷(PROFINET, EtherNet/IP, EtherCAT)의 실시간 통신 원리와 특징을 비교 설명하시오.",
+      "required_anchor_ids": [
+        "ieo_industrial_vs_office_ethernet",
+        "ieo_profinet_rt_irt",
+        "ieo_ethernetip_cip",
+        "ieo_ethercat_on_the_fly",
+        "ieo_interoperability_levels"
+      ]
+    },
+    {
+      "id": "ieo_qp_opcua_architecture_boundary",
+      "pattern": "OPC UA의 정보 모델, 보안 구조 및 스마트팩토리 OT/IT 통합에서의 역할 경계를 설명하시오.",
+      "required_anchor_ids": [
+        "ieo_opcua_info_model_security",
+        "ieo_opcua_role_boundary",
+        "ieo_gateway_protocol_conversion",
+        "ieo_interoperability_levels"
+      ]
+    },
+    {
+      "id": "ieo_qp_interoperability_conformance",
+      "pattern": "산업용 통신에서 Device Profile과 장치 기술 파일(GSDML, EDS, DD, FDI)의 역할 및 적합성(Conformance)과 상호운용성(Interoperability)의 차이를 설명하시오.",
+      "required_anchor_ids": [
+        "ieo_device_profile_description_files",
+        "ieo_interoperability_levels",
+        "ieo_conformance_vs_interoperability",
+        "ieo_gateway_protocol_conversion"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 개요 및 산업용 이더넷 요구사항",
+      "intent": "사무용 이더넷 대비 산업용 이더넷의 결정성·지터·환경 내성 요구를 제시한다.",
+      "anchor_refs": [
+        "ieo_industrial_vs_office_ethernet"
+      ]
+    },
+    {
+      "section": "2. 주요 산업용 이더넷 프로토콜 원리 비교",
+      "intent": "PROFINET(RT/IRT), EtherNet/IP(CIP), EtherCAT(On-the-fly/DC)의 실시간 처리 구조를 비교한다.",
+      "anchor_refs": [
+        "ieo_profinet_rt_irt",
+        "ieo_ethernetip_cip",
+        "ieo_ethercat_on_the_fly"
+      ]
+    },
+    {
+      "section": "3. OPC UA 아키텍처와 역할 경계",
+      "intent": "OPC UA의 정보 모델·내장 보안·Client-Server/PubSub 구조와 필드 I/O 제어망과의 경계 및 게이트웨이 고려사항을 설명한다.",
+      "anchor_refs": [
+        "ieo_opcua_info_model_security",
+        "ieo_opcua_role_boundary",
+        "ieo_gateway_protocol_conversion"
+      ]
+    },
+    {
+      "section": "4. 상호운용성 계층 및 적합성 검증",
+      "intent": "Device Profile, GSDML/EDS/DD/FDI의 역할과 Conformance vs Interoperability 차이를 정리한다.",
+      "anchor_refs": [
+        "ieo_device_profile_description_files",
+        "ieo_interoperability_levels",
+        "ieo_conformance_vs_interoperability"
+      ]
+    },
+    {
+      "section": "5. 결론",
+      "intent": "현장 통합 시험(FAT)과 장기 유지보수성 확보 방향을 기술사 관점에서 정리한다.",
+      "anchor_refs": []
+    }
+  ],
+  "high_score_points": [
+    "PROFINET(RT/IRT), EtherNet/IP(CIP), EtherCAT(On-the-fly)의 실시간 처리 메커니즘을 구조적으로 비교한다.",
+    "OPC UA의 정보 모델·내장 보안과 결정적 필드 I/O 제어망의 역할 경계를 명확히 구분한다.",
+    "Device Profile·GSDML/EDS/DD/FDI 및 Conformance vs Interoperability 차이를 현장 FAT 통합 검증과 연결한다."
+  ],
+  "common_missing_points": [
+    "프로토콜 이름만 나열하고 실시간 처리 메커니즘 차이를 설명하지 않음.",
+    "OPC UA를 만능 필드버스 대체재로 과장함.",
+    "Conformance 인증과 현장 Interoperability 시험의 차이를 구분하지 않음."
+  ],
+  "routing_aliases": [
+    "산업용 이더넷·OPC UA 및 상호운용성",
+    "산업용 이더넷 프로토콜 상호운용성",
+    "OPC UA 정보모델 상호운용성",
+    "PROFINET EtherCAT EtherNet/IP 비교",
+    "industrial_ethernet_opcua_interoperability",
+    "industrial ethernet opcua interoperability"
+  ],
+  "routing_field_points": [
+    "산업용 이더넷 결정성 지터 실시간 통신",
+    "PROFINET RT IRT EtherNet/IP CIP EtherCAT On-the-fly",
+    "OPC UA 정보 모델 주소 공간 내장 보안 Client-Server PubSub",
+    "OPC UA OT IT 통합 역할 경계 게이트웨이 프로토콜 변환",
+    "Device Profile GSDML EDS DD FDI 장치 기술 파일",
+    "상호운용성 계층 적합성 Conformance 인증 Interoperability 시험"
+  ],
+  "revision_notes": [
+    "created_by=scripts/create_topic_pack.py",
+    "authored_model_answer_for_industrial_ethernet_opcua"
+  ]
+}
