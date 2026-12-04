@@ -30,7 +30,9 @@
     "protocol firmware host compatibility matrix",
     "industrial communication topology termination grounding",
     "multi vendor device interoperability certification",
-    "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection"
+    "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection",
+    "필드버스",
+    "산업용 필드버스"
   ],
   "routing_aliases": [
     "계측제어 유무선 통신 Fieldbus Industrial Ethernet",
@@ -57,7 +59,9 @@
     "protocol firmware host compatibility matrix",
     "industrial communication topology termination grounding",
     "multi vendor device interoperability certification",
-    "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection"
+    "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection",
+    "필드버스",
+    "산업용 필드버스"
   ],
   "expected_structure": [
     "1. 요구사항과 선정 원칙",
@@ -291,6 +295,18 @@
         "sw07_gateway_role",
         "sw07_sw08_boundary",
         "sw07_sw09_boundary"
+      ]
+    },
+    {
+      "id": "sw07_qp_fieldbus_reliability_diagnostics",
+      "pattern": "산업용 필드버스 통신 원리, 통신 신뢰성에 영향을 미치는 요인, 장애 진단 방법을 설명하시오.",
+      "required_anchor_ids": [
+        "sw07_fieldbus_concept",
+        "sw07_serial_communication",
+        "sw07_rs485_multidrop",
+        "sw07_topology_selection",
+        "sw07_termination_grounding",
+        "sw07_diagnostics_maintenance"
       ]
     }
   ],
