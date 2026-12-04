@@ -70,7 +70,7 @@ def _hard_defect_present(grade: dict[str, Any]) -> bool:
         rows = rows if isinstance(rows, list) else []
         if any(
             isinstance(row, dict)
-            and str(row.get("severity") or "").casefold() in {"major", "fatal"}
+            and str(row.get("severity") or "").casefold() in {"major", "fatal", "core_error"}
             and (
                 container_key == "logic_check_evaluation"
                 or str(row.get("defect_type") or "").casefold() == "correctness_error"
@@ -181,10 +181,11 @@ def apply_high_score_eligibility_cap(payload: Any) -> Any:
         practical = round(max_score * 0.70, 2) if practical is None else practical
         high = _number(output.get("high_score_target"))
         high = round(max_score * 0.80, 2) if high is None else high
-        output["official_pass_met"] = cap >= official
-        output["practical_target_met"] = cap >= practical
-        output["average_target_met"] = cap >= practical
-        output["high_score_met"] = cap >= high
+        passing_disallowed = output.get("passing_score_allowed") is False
+        output["official_pass_met"] = False if passing_disallowed else (cap >= official)
+        output["practical_target_met"] = False if passing_disallowed else (cap >= practical)
+        output["average_target_met"] = False if passing_disallowed else (cap >= practical)
+        output["high_score_met"] = False if passing_disallowed else (cap >= high)
         caps = output.get("applied_caps")
         caps = list(caps) if isinstance(caps, list) else []
         cap_record = {
