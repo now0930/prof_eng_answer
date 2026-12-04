@@ -697,8 +697,12 @@ def test_anchor_audit_inventory_partitions_all_current_anchors_without_overlap()
         ("process_control_loop_architecture_cascade_ratio_feedforward_override_split_range", "limit_control_bound_signal"),
     }
     latest_pending -= promoted_from_latest
+    fieldbus_inventory = json.loads((ROOT / "reports/anchor_inventory_20261205_addendum.json").read_text())
+    assert fieldbus_inventory["review_status"] == "topic_pack_approved_fact_registry_pending"
+    fieldbus_pending = {(row["topic_id"], row["anchor_id"]) for row in fieldbus_inventory["anchors"]}
+    assert len(fieldbus_pending) == len(fieldbus_inventory["anchors"]) == 10
     assert len(anchors) == len(fact_pairs | boundaries | scope | unresolved_scope |
-                               detailed_unresolved | pending_registry | latest_pending)
-    assert unresolved_technical == detailed_unresolved | pending_registry | latest_pending
-    groups = [fact_pairs, boundaries, scope, unresolved_scope, detailed_unresolved, pending_registry, latest_pending]
+                               detailed_unresolved | pending_registry | latest_pending | fieldbus_pending)
+    assert unresolved_technical == detailed_unresolved | pending_registry | latest_pending | fieldbus_pending
+    groups = [fact_pairs, boundaries, scope, unresolved_scope, detailed_unresolved, pending_registry, latest_pending, fieldbus_pending]
     assert all(left.isdisjoint(right) for i, left in enumerate(groups) for right in groups[i + 1 :])
