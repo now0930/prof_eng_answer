@@ -77,10 +77,19 @@ def cap_score_to_counterfactual(
     )
     total = result["total_score"]
     maximum = float(result["max_score"])
-    result["official_pass_met"] = bool(
-        result.get("official_pass_met") and total >= maximum * 0.6
+    passing_disallowed = bool(
+        fatal_or_core_error or result.get("passing_score_allowed") is False
     )
-    practical_met = total >= maximum * 0.7
+    result["official_pass_met"] = bool(
+        not passing_disallowed
+        and result.get("official_pass_met")
+        and total >= maximum * 0.6
+    )
+    practical_met = bool(
+        not passing_disallowed
+        and result["official_pass_met"]
+        and total >= maximum * 0.7
+    )
     if "practical_target_met" in result:
         result["practical_target_met"] = bool(
             result.get("practical_target_met") and practical_met
@@ -89,7 +98,9 @@ def cap_score_to_counterfactual(
         result["practical_target_met"] = practical_met
     result["average_target_met"] = result["practical_target_met"]
     result["high_score_met"] = bool(
-        result.get("high_score_met") and total >= maximum * 0.8
+        not passing_disallowed
+        and result.get("high_score_met")
+        and total >= maximum * 0.8
     )
     caps = list(result.get("applied_caps")) if isinstance(result.get("applied_caps"), list) else []
     cap_record = {

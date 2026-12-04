@@ -70,7 +70,7 @@ def _hard_defect_present(value: dict[str, Any]) -> bool:
     return any(
         isinstance(row, dict)
         and str(row.get("defect_type") or "").casefold() == "correctness_error"
-        and str(row.get("severity") or "").casefold() in {"major", "fatal"}
+        and str(row.get("severity") or "").casefold() in {"major", "fatal", "core_error"}
         for row in defects
     )
 
@@ -86,7 +86,7 @@ def _fatal_present(value: dict[str, Any]) -> bool:
     findings = logic.get("findings")
     if isinstance(findings, list) and any(
         isinstance(row, dict)
-        and str(row.get("severity") or "").casefold() == "fatal"
+        and str(row.get("severity") or "").casefold() in {"fatal", "core_error"}
         for row in findings
     ):
         return True
@@ -95,7 +95,7 @@ def _fatal_present(value: dict[str, Any]) -> bool:
     return isinstance(defects, list) and any(
         isinstance(row, dict)
         and str(row.get("defect_type") or "").casefold() == "correctness_error"
-        and str(row.get("severity") or "").casefold() == "fatal"
+        and str(row.get("severity") or "").casefold() in {"fatal", "core_error"}
         for row in defects
     )
 
@@ -258,6 +258,7 @@ def apply_evidence_based_calibration(payload: Any) -> Any:
         and not signals["unresolved_defects"]
         and not hard_defect
         and projection_valid
+        and output.get("passing_score_allowed") is not False
     )
     verdict_fields: list[str] = []
     output["strong_verdict_allowed"] = strong_allowed
