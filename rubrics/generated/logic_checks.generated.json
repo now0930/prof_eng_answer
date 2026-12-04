@@ -1,5 +1,5 @@
 {
-  "version": "sha256-19225e3f6fcd28e78081b2fddf5f61f52acc1115a098588e0aa9958968407da9-generated-topic-pack-logic-checks",
+  "version": "sha256-3108382c1b97350e95f47b1e79bddca16fc93b264b08101694b1650189de5d38-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -1256,6 +1256,69 @@
         "모드와 분산 구분",
         "loss와 event 위치 구분",
         "OTDR 한계"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "fieldbus_serial_reliability_diagnostics",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단",
+      "topic_aliases": [
+        "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단",
+        "필드버스",
+        "산업용 필드버스",
+        "fieldbus_serial_reliability_diagnostics",
+        "fieldbus serial reliability diagnostics"
+      ],
+      "question_type": "DIAGNOSIS_ACTION",
+      "fatal_checks": [
+        {
+          "id": "fb_fatal_can_rs485_conflation",
+          "description": "CAN 통신이 RS-485 물리계층에 기반한다거나 RS-485가 CAN 기반이라고 혼동하는 물리계층 오류.",
+          "patterns": [
+            "CAN\\s*통신에\\s*기반한\\s*RS-?485",
+            "RS-?485\\s*(?:에\\s*)?기반한\\s*CAN",
+            "CAN(?:은|이)\\s*RS-?485\\s*기반"
+          ],
+          "message": "RS-485(TIA/EIA-485)와 CAN(ISO 11898)은 서로 다른 물리계층·트랜시버 규격이며 포함 관계가 아닙니다."
+        },
+        {
+          "id": "fb_fatal_shield_both_ends_always",
+          "description": "접지 루프 고려 없이 실드는 항상 양단 직접 접지해야 한다고 단정하는 오류.",
+          "patterns": [
+            "실드(?:는|를)\\s*항상\\s*양쪽(?:에|으로)?\\s*(?:직접\\s*)?접지",
+            "실드(?:는|를)\\s*반드시\\s*양단\\s*접지"
+          ],
+          "message": "필드버스 실드는 저주파 접지 루프 방지를 위해 원칙적으로 단일점(한쪽) 접지를 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "fb_major_missing_reliability_factors",
+          "description": "통신 신뢰성 요인(트렁크 길이, 종단저항, 실드/접지, 전원선 이격) 누락 여부.",
+          "patterns": [],
+          "message": "트렁크 길이, 종단저항, 실드 접지, 전원선 이격 등 물리계층 신뢰성 요인을 구체적으로 연결해야 합니다."
+        },
+        {
+          "id": "fb_major_missing_diagnostics_procedure",
+          "description": "현장 장애 진단 절차(자가진단·에러율·종단전압·실드전류·구간분리) 누락 여부.",
+          "patterns": [],
+          "message": "자가진단, 에러율 분석, 전기적 측정(종단전압·실드전류), 구간 분리 절차를 제시해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "fb_qtype_diagnosis_action_structure",
+          "description": "원리-신뢰성 요인-현장 진단 및 조치 순서로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "원리, 신뢰성 저하 요인, 현장 장애 진단 및 조치 절차를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "RS-485·CAN·MBP 물리계층과 Master-Slave·Token-Passing·CAN 비트 중재(MAC) 정확히 구분",
+        "트렁크/스퍼 길이, 종단저항 임피던스 정합, 실드 단일점 접지, 고부하 시 결함 발현 메커니즘 정리",
+        "자가진단→부하/속도별 에러율→최원단 종단전압·실드전류 측정→구간 분리 진단 절차 정리"
       ],
       "de_claim_trust": {}
     },

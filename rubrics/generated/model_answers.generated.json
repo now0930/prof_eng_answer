@@ -1,5 +1,5 @@
 {
-  "version": "sha256-19225e3f6fcd28e78081b2fddf5f61f52acc1115a098588e0aa9958968407da9-generated-topic-pack-model-answers",
+  "version": "sha256-3108382c1b97350e95f47b1e79bddca16fc93b264b08101694b1650189de5d38-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -10144,6 +10144,167 @@
         "single mode multimode",
         "insertion loss",
         "OTDR dead zone backscatter"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "fieldbus_serial_reliability_diagnostics",
+      "title_ko": "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단",
+      "question_type": "DIAGNOSIS_ACTION",
+      "expected_question_patterns": [
+        {
+          "id": "fb_qp_principle_reliability_diagnostics",
+          "pattern": "산업용 필드버스 통신 원리, 통신 신뢰성에 영향을 미치는 요인, 장애 진단 방법을 설명하시오.",
+          "required_anchor_ids": [
+            "fb_digital_transition_background",
+            "fb_physical_layer_differential",
+            "fb_mac_arbitration_methods",
+            "fb_trunk_spur_speed_tradeoff",
+            "fb_termination_impedance_reflection",
+            "fb_shield_grounding_power_separation",
+            "fb_self_diagnostics_and_load_test",
+            "fb_electrical_measurement_segmentation"
+          ]
+        },
+        {
+          "id": "fb_qp_rs485_can_wiring_termination",
+          "pattern": "산업용 직렬 필드버스(RS-485, CAN 등)의 물리계층 원리와 종단저항·실드 접지·시공 신뢰성 대책을 설명하시오.",
+          "required_anchor_ids": [
+            "fb_physical_layer_differential",
+            "fb_trunk_spur_speed_tradeoff",
+            "fb_termination_impedance_reflection",
+            "fb_shield_grounding_power_separation",
+            "fb_high_load_latent_defect"
+          ]
+        },
+        {
+          "id": "fb_qp_fieldbus_fault_diagnosis",
+          "pattern": "필드버스 통신에서 노드 탈락과 에러율 증가 발생 시 원인 분석 및 현장 장애 진단 절차를 설명하시오.",
+          "required_anchor_ids": [
+            "fb_trunk_spur_speed_tradeoff",
+            "fb_termination_impedance_reflection",
+            "fb_high_load_latent_defect",
+            "fb_self_diagnostics_and_load_test",
+            "fb_electrical_measurement_segmentation"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 개요 및 도입 배경",
+          "intent": "4-20 mA 아날로그 대비 디지털 필드버스 전환 배경과 계층 구분을 제시한다.",
+          "anchor_refs": [
+            "fb_digital_transition_background"
+          ]
+        },
+        {
+          "section": "2. 산업용 필드버스 통신 원리",
+          "intent": "차동 신호 물리계층, 산업용 주기 송수신 특성, 프로토콜별 MAC(중재/폴링/토큰)을 구분한다.",
+          "anchor_refs": [
+            "fb_physical_layer_differential",
+            "fb_industrial_comm_timing",
+            "fb_mac_arbitration_methods"
+          ]
+        },
+        {
+          "section": "3. 통신 신뢰성에 영향을 미치는 요인",
+          "intent": "트렁크/스퍼 길이·속도, 종단저항, 실드 단일점 접지, 전원선 이격, 고부하 시 결함 발현을 설명한다.",
+          "anchor_refs": [
+            "fb_trunk_spur_speed_tradeoff",
+            "fb_termination_impedance_reflection",
+            "fb_shield_grounding_power_separation",
+            "fb_high_load_latent_defect"
+          ]
+        },
+        {
+          "section": "4. 현장 장애 진단 및 조치 방법",
+          "intent": "자가진단·LED·최대 부하/속도별 에러율 분석과 종단전압·실드전류 측정·구간 분리를 제시한다.",
+          "anchor_refs": [
+            "fb_self_diagnostics_and_load_test",
+            "fb_electrical_measurement_segmentation"
+          ]
+        },
+        {
+          "section": "5. 결론",
+          "intent": "시공 단계 품질 확보와 향후 확장성을 기술사 관점에서 정리한다.",
+          "anchor_refs": []
+        }
+      ],
+      "high_score_points": [
+        "RS-485, CAN, MBP 물리계층과 Master-Slave·Token-Passing·CAN 비트 중재(MAC)를 혼동 없이 구분한다.",
+        "트렁크/스퍼 길이 상한, 종단저항 임피던스 정합, 실드 단일점 접지, 전원선 이격을 물리적 원리와 연결한다.",
+        "자가진단·에러율 통계·최원단 종단전압·실드전류 측정·구간 분리까지 현장 진단 순서를 체계화한다."
+      ],
+      "common_missing_points": [
+        "RS-485와 CAN을 같은 물리계층 또는 기반 관계로 혼동함.",
+        "모든 필드버스가 CAN 방식(Dominant/Recessive)으로만 동작한다고 일반화함.",
+        "종단전압·종단저항·실드전류 등 정량적 현장 계측 항목이 누락됨."
+      ],
+      "routing_aliases": [
+        "필드버스",
+        "산업용 필드버스",
+        "산업용 필드버스 통신 원리",
+        "필드버스 통신 신뢰성 장애 진단",
+        "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단",
+        "fieldbus_serial_reliability_diagnostics",
+        "fieldbus serial reliability diagnostics"
+      ],
+      "routing_field_points": [
+        "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단",
+        "필드버스 RS-485 CAN 차동 신호 물리계층",
+        "Dominant Recessive 비트 중재 Master-Slave Token-Passing MAC",
+        "트렁크 스퍼 누적 길이 종단저항 임피던스 정합 신호 반사",
+        "필드버스 실드 단일점 접지 전원선 이격 대역폭 부하 노드 탈락",
+        "필드버스 자가진단 에러율 최원단 종단전압 실드 전류 측정 구간 분리"
+      ],
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_model_answer_for_fieldbus_serial_diagnostics"
+      ],
+      "id": "fieldbus_serial_reliability_diagnostics_COMPARE_v1",
+      "title": "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단",
+      "question_examples": [],
+      "topic_aliases": [
+        "필드버스",
+        "산업용 필드버스",
+        "산업용 필드버스 통신 원리",
+        "필드버스 통신 신뢰성 장애 진단",
+        "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단",
+        "fieldbus_serial_reliability_diagnostics",
+        "fieldbus serial reliability diagnostics"
+      ],
+      "expected_structure": [
+        "1. 개요 및 도입 배경",
+        "2. 산업용 필드버스 통신 원리",
+        "3. 통신 신뢰성에 영향을 미치는 요인",
+        "4. 현장 장애 진단 및 조치 방법",
+        "5. 결론"
+      ],
+      "model_answer_outline": [
+        "4-20 mA 아날로그 대비 디지털 필드버스 전환 배경과 계층 구분을 제시한다.",
+        "차동 신호 물리계층, 산업용 주기 송수신 특성, 프로토콜별 MAC(중재/폴링/토큰)을 구분한다.",
+        "트렁크/스퍼 길이·속도, 종단저항, 실드 단일점 접지, 전원선 이격, 고부하 시 결함 발현을 설명한다.",
+        "자가진단·LED·최대 부하/속도별 에러율 분석과 종단전압·실드전류 측정·구간 분리를 제시한다.",
+        "시공 단계 품질 확보와 향후 확장성을 기술사 관점에서 정리한다."
+      ],
+      "high_score_features": [
+        "RS-485, CAN, MBP 물리계층과 Master-Slave·Token-Passing·CAN 비트 중재(MAC)를 혼동 없이 구분한다.",
+        "트렁크/스퍼 길이 상한, 종단저항 임피던스 정합, 실드 단일점 접지, 전원선 이격을 물리적 원리와 연결한다.",
+        "자가진단·에러율 통계·최원단 종단전압·실드전류 측정·구간 분리까지 현장 진단 순서를 체계화한다."
+      ],
+      "low_score_patterns": [
+        "RS-485와 CAN을 같은 물리계층 또는 기반 관계로 혼동함.",
+        "모든 필드버스가 CAN 방식(Dominant/Recessive)으로만 동작한다고 일반화함.",
+        "종단전압·종단저항·실드전류 등 정량적 현장 계측 항목이 누락됨."
+      ],
+      "field_connection_points": [
+        "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단",
+        "필드버스 RS-485 CAN 차동 신호 물리계층",
+        "Dominant Recessive 비트 중재 Master-Slave Token-Passing MAC",
+        "트렁크 스퍼 누적 길이 종단저항 임피던스 정합 신호 반사",
+        "필드버스 실드 단일점 접지 전원선 이격 대역폭 부하 노드 탈락",
+        "필드버스 자가진단 에러율 최원단 종단전압 실드 전류 측정 구간 분리"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },

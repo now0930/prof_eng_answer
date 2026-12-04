@@ -1,8 +1,6 @@
 from grading.routing.deterministic_topic_router import route_question_topics
 
-TARGET_TOPIC = (
-    "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection"
-)
+TARGET_TOPIC = "fieldbus_serial_reliability_diagnostics"
 
 
 def test_korean_fieldbus_question_routes_deterministically():

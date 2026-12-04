@@ -1,0 +1,19 @@
+{
+  "schema_version": "topic_pack.topic_importance.v1",
+  "topic_id": "fieldbus_serial_reliability_diagnostics",
+  "difficulty": "FIELD_APPLICATION",
+  "selection_importance": "HIGH",
+  "question_type": "DIAGNOSIS_ACTION",
+  "high_band_unlock_conditions": [
+    "물리계층(RS-485, CAN, MBP)과 매체접근제어(Master-Slave, Token-Passing, CAN 비트 중재)를 혼동 없이 구분한다.",
+    "트렁크·스퍼 길이, 전송속도, 종단저항 임피던스 정합, 실드 단일점 접지, 전원선 이격이 통신 신뢰성에 미치는 메커니즘을 연결한다.",
+    "자가진단·에러율 분석·최원단 종단전압·실드 전류 측정·구간 분리 등 현장 장애 진단 절차를 체계적으로 제시한다.",
+    "fatal logic error가 없다."
+  ],
+  "note": "SW-07(비교·선정·이더넷·무선·상호운용성)에서 분리된 직렬·필드버스 통신 원리, 신뢰성 요인, 장애 진단 전담 팩.",
+  "revision_notes": [
+    "created_by=scripts/create_topic_pack.py",
+    "authored_for_sw07_split_phase1_fieldbus_serial_diagnostics"
+  ],
+  "topic_label": "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단"
+}

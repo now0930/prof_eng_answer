@@ -114,12 +114,7 @@ def _ontology_subject_hits(question_text: str) -> dict[str, list[dict[str, str]]
     return hits
 
 
-_SUPPLEMENTARY_ROUTING_ALIASES: dict[str, tuple[str, ...]] = {
-    "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection": (
-        "필드버스",
-        "산업용 필드버스",
-    ),
-}
+_SUPPLEMENTARY_ROUTING_ALIASES: dict[str, tuple[str, ...]] = {}
 
 
 def _pack_candidates(question_text: str) -> list[dict[str, Any]]:

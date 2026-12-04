@@ -1,0 +1,164 @@
+{
+  "topic_id": "fieldbus_serial_reliability_diagnostics",
+  "title": "산업용 필드버스·직렬통신 원리, 신뢰성 요인 및 장애 진단",
+  "anchors": [
+    {
+      "anchor_id": "fb_digital_transition_background",
+      "statement": "아날로그 4-20 mA 대비 디지털 필드버스는 차동 신호 기반 노이즈 내성, 다중 노드 멀티드롭 배선 절감, 양방향 상태·자가진단 정보 전송을 제공한다.",
+      "expected": "아날로그 통신의 노이즈 취약성·배선 증가·단방향 한계를 짚고, 디지털 필드버스의 다중 기기 연결, 배선 절감, 자가진단 이점을 설명한다.",
+      "keywords": [
+        "아날로그",
+        "디지털",
+        "필드버스",
+        "노이즈",
+        "멀티드롭",
+        "자가진단"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "fb_physical_layer_differential",
+      "statement": "RS-485(TIA/EIA-485), CAN(ISO 11898), IEC 61158-2 MBP는 모두 차동 신호 기반 산업용 물리계층이지만 서로 독립된 규격이며, CAN은 RS-485 기반이 아니다.",
+      "expected": "차동 신호의 공통모드 노이즈 억제 원리를 설명하고, RS-485와 CAN 및 MBP 물리계층을 구분한다.",
+      "keywords": [
+        "RS-485",
+        "CAN",
+        "차동 신호",
+        "물리계층",
+        "멀티드롭",
+        "PROFIBUS",
+        "DeviceNet"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "fb_industrial_comm_timing",
+      "statement": "산업용 필드버스는 대용량 전송보다 짧은 프레임의 결정적 주기 송수신, 빠른 응답성, 낮은 지터가 핵심이며 동기/비동기 전송 특성을 구분한다.",
+      "expected": "일반 사무용 PC 통신과 달리 산업용 통신은 소용량·고속 반응·일정 주기 송수신(결정성)이 중요함을 설명한다.",
+      "keywords": [
+        "동기",
+        "비동기",
+        "주기",
+        "응답 속도",
+        "결정적",
+        "지터"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "fb_mac_arbitration_methods",
+      "statement": "버스 접근 제어(MAC)는 프로토콜마다 다르며, CAN/DeviceNet은 Dominant/Recessive 비파괴 비트 중재, Modbus RTU는 Master-Slave 폴링, PROFIBUS-DP는 Master-Slave와 Token-Passing을 사용한다.",
+      "expected": "다중 노드 충돌 방지 방식(Dominant/Recessive 중재, Master-Slave 폴링, Token-Passing)을 프로토콜 특성에 맞게 구분한다.",
+      "keywords": [
+        "Dominant",
+        "Recessive",
+        "중재",
+        "Master-Slave",
+        "Token",
+        "폴링",
+        "충돌"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "fb_trunk_spur_speed_tradeoff",
+      "statement": "트렁크 누적 길이와 스퍼(분기) 길이는 전송속도와 반비례하는 규격 상한이 있으며, 상한 초과 시 신호 감쇠·왜곡으로 통신 속도 저하와 노드 탈락이 발생한다.",
+      "expected": "트렁크/스퍼 길이 상한과 전송속도 간 트레이드오프, 규격 초과 시 노드 탈락·재접속 현상을 설명한다.",
+      "keywords": [
+        "trunk",
+        "트렁크",
+        "스퍼",
+        "누적 길이",
+        "전송속도",
+        "노드 탈락"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "fb_termination_impedance_reflection",
+      "statement": "버스 양단에 특성 임피던스에 맞는 종단저항을 설치하지 않거나 중복 설치하면 임피던스 부정합으로 신호 반사가 발생해 비트 오류가 급증한다.",
+      "expected": "종단저항 미설치·오설치에 따른 신호 반사와 데이지체인 토폴로지 준수 필요성을 설명한다.",
+      "keywords": [
+        "종단저항",
+        "종단 저항",
+        "임피던스",
+        "반사",
+        "토폴로지",
+        "데이지체인"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "fb_shield_grounding_power_separation",
+      "statement": "필드버스 실드는 저주파 접지 루프 전류 유입을 막기 위해 원칙적으로 단일점(한쪽) 접지를 적용하며, 전원 케이블과 이격 포설하고 버스 전원 전압 강하를 관리한다.",
+      "expected": "실드 단일점 접지(접지 루프 방지), 전원선 이격 포설, 케이블 결선 품질 및 전원 상태 관리를 설명한다.",
+      "keywords": [
+        "실드",
+        "접지",
+        "한쪽",
+        "단일점",
+        "접지 루프",
+        "전원 케이블",
+        "이격"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "fb_high_load_latent_defect",
+      "statement": "시공 불량은 저부하 초기에는 숨어 있다가 대역폭·트래픽이 증가하거나 고속 통신 시 CRC 에러·재전송·노드 탈락으로 발현된다.",
+      "expected": "설치 초기 저부하에서 미발현되던 시공 결함이 대역폭 증가 시 급격히 드러나는 특성과 초기 시공 품질 관리의 중요성을 설명한다.",
+      "keywords": [
+        "대역폭",
+        "부하",
+        "시공 불량",
+        "에러율",
+        "CRC",
+        "재전송"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "fb_self_diagnostics_and_load_test",
+      "statement": "현장 장애 진단은 기기 자가진단(에러율·진단 카운터)과 상태 LED로 이상 노드를 1차 식별하고, 최대 대역폭·속도별 에러율 통계 분석으로 한계 구간을 확인한다.",
+      "expected": "자가진단 기능, 에러율 확인, 상태 램프(LED) 점검, 최대 대역폭/속도 변경 시험을 통한 통계적 진단 절차를 제시한다.",
+      "keywords": [
+        "자가진단",
+        "self 진단",
+        "에러율",
+        "error rate",
+        "램프",
+        "LED",
+        "대역폭"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "fb_electrical_measurement_segmentation",
+      "statement": "전기적 계측으로 버스 전원, 최원단 종단 전압, 종단저항 값, 실드 전류 유무를 확인하고, 구간 분리 또는 가설 기반 부품 교체로 물리계층과 기기 고장을 분리한다.",
+      "expected": "최원단 종단 전압, 전원 상태, 실드 전류 측정 및 구간 분리·가설 검증 기반 조치 절차를 설명한다.",
+      "keywords": [
+        "종단 전압",
+        "전원 상태",
+        "실드 전류",
+        "구간 분리",
+        "오실로스코프",
+        "부품 교체"
+      ],
+      "required": true,
+      "weight": 1.0
+    }
+  ],
+  "revision_notes": [
+    "created_by=scripts/create_topic_pack.py",
+    "authored_10_focused_anchors_for_fieldbus_serial_diagnostics"
+  ]
+}
