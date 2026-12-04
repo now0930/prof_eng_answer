@@ -1,5 +1,5 @@
 {
-  "version": "sha256-425bf22d3e80b04113a2603f1fd31402e6e1fa4f90c9d953380e82b72108c06b-generated-topic-pack-logic-check-profiles",
+  "version": "sha256-85204736075697b2495982371e0c5ea58c82b712a2b093f702e06b0d70b95009-generated-topic-pack-logic-check-profiles",
   "description": "Generated LLM logic verifier profile bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_check_profiles.v1",
   "subject": "industrial_instrumentation_control",
@@ -19716,6 +19716,20 @@
         "상호운용성과 유지보수성 평가는 vendor engineering tool, driver·library, license, source configuration export, diagnostic access와 지원종료 시 대체경로까지 포함해야 한다.",
         "SW-07은 통신방식의 구조·기능·상호운용성과 선정기준을 담당하고, latency, jitter, cycle time, determinism, 시간동기, network load와 정량적 장애복구 성능은 SW-08이 담당한다.",
         "SW-07은 통신기능과 상호운용성을 담당하고, 인증, 암호화, 접근통제, 방화벽, secure remote access, 보안감시와 침해대응은 SW-09가 담당한다."
+      ]
+    },
+    {
+      "topic_id": "industrial_wireless_hart_isa100",
+      "enabled": true,
+      "focus": [
+        "TDMA·채널 호핑·자가 치유 메쉬 원리 정확성",
+        "WirelessHART와 ISA100.11a 비교 및 RF 사이트 서베이·배터리 수명주기 설계",
+        "SIS/고속 폐루프 제어 적용 한계와 게이트웨이 이중화·보안"
+      ],
+      "fatal_conditions": [
+        "산업용 무선을 SIS/ESD 또는 밀리초급 고속 폐루프 제어의 기본 수단으로 단정",
+        "배터리 수명이 갱신 주기나 라우팅 부하와 무관하다고 단정",
+        "사이트 서베이 없이 카탈로그 전송 거리만으로 현장 설치가 보장된다고 단정"
       ]
     },
     {
