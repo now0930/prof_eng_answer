@@ -1,5 +1,5 @@
 {
-  "version": "sha256-19225e3f6fcd28e78081b2fddf5f61f52acc1115a098588e0aa9958968407da9-generated-topic-pack-logic-check-profiles",
+  "version": "sha256-3108382c1b97350e95f47b1e79bddca16fc93b264b08101694b1650189de5d38-generated-topic-pack-logic-check-profiles",
   "description": "Generated LLM logic verifier profile bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_check_profiles.v1",
   "subject": "industrial_instrumentation_control",
@@ -13312,6 +13312,20 @@
           "severity": "fatal",
           "recommended_ceiling": 13.0
         }
+      ]
+    },
+    {
+      "topic_id": "fieldbus_serial_reliability_diagnostics",
+      "enabled": true,
+      "focus": [
+        "RS-485와 CAN 등 물리계층·MAC 방식 구분의 정확성",
+        "트렁크 길이·종단저항·실드 접지·전원 이격 등 시공 신뢰성 인자의 물리적 근거",
+        "현장 장애 진단(자가진단·부하시험·전기적 계측·구간분리)의 실무 적용성"
+      ],
+      "fatal_conditions": [
+        "CAN과 RS-485를 동일 규격 또는 상하위 기반 관계로 혼동",
+        "모든 필드버스가 중앙 조율 없이 Dominant/Recessive 중재만으로 동작한다고 일반화",
+        "실드는 항상 양단 직접 접지해야 한다고 단정"
       ]
     },
     {
