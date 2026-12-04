@@ -9,7 +9,7 @@ from typing import Any
 VERDICT_CONSISTENCY_SCHEMA_VERSION = "1.0"
 VERDICT_CONSISTENCY_MARKER = "STRUCTURED_VERDICT_CONSISTENCY_V1"
 
-_HARD_SEVERITIES = {"major", "fatal"}
+_HARD_SEVERITIES = {"major", "fatal", "core_error"}
 _UNRESOLVED_REQUIREMENT_STATUSES = {
     "missing",
     "partial",
@@ -119,7 +119,7 @@ def _logic_fatal(payload: Any) -> bool:
             and _text(
                 finding.get("severity")
             ).lower()
-            == "fatal"
+            in {"fatal", "core_error"}
         ):
             return True
 
@@ -764,7 +764,7 @@ def _verified_error_levels(
         "hard_correctness"
     ]
     fatal_correctness = any(
-        _severity(row) == "fatal"
+        _severity(row) in {"fatal", "core_error"}
         or row.get(
             "invalidates_core_conclusion"
         )
@@ -1470,7 +1470,7 @@ def _collect_accuracy_conflicts(value):
 
                 if key_lower == "severity":
                     severity = str(child or "").strip().lower()
-                    if severity in {"major", "fatal"}:
+                    if severity in {"major", "fatal", "core_error"}:
                         add(child_path)
 
                 walk(child, child_path)
@@ -1766,6 +1766,9 @@ def _should_apply_score_consistency(value):
         and final_total is not None
         and abs(total - final_total) > 0.001
     ):
+        return True
+
+    if value.get("passing_score_allowed") is False:
         return True
 
     if _collect_accuracy_conflicts(value):

@@ -197,3 +197,69 @@ def test_lock_core_error_and_deterministic_ceiling_end_to_end():
     assert "핵심 물리 법칙의 방향" in rendered
     assert "추가적인 수치 cap은 적용되지 않았습니다" not in rendered
     assert "(달성)" not in rendered
+
+
+def test_lock_round2_modules_consistency_chain():
+    """Lock emc_no_gain_guard, verdict_consistency, and evidence_calibration invariants."""
+    import grading.scoring.emc_no_gain_guard as emc_guard
+    import grading.scoring.evidence_calibration as ec
+    import grading.scoring.verdict_consistency as vc
+
+    capped, applied = emc_guard.cap_score_to_counterfactual(
+        {
+            "total_score": 20.0,
+            "max_score": 25.0,
+            "official_pass_met": False,
+            "high_score_met": False,
+            "passing_score_allowed": False,
+        },
+        clean_score_total=18.5,
+        fatal_or_core_error=True,
+    )
+    assert applied is True
+    for key in FLAG_KEYS:
+        assert capped[key] is False
+
+    grade = {
+        **capped,
+        "verdict": "strong",
+        "confidence": "high",
+        "explicit_requirement_projection_validation": {"valid": True},
+        "canonical_evaluation_ledger": {
+            "marker": "CANONICAL_EVALUATION_LEDGER_V1",
+            "status": "ok",
+            "summary": {
+                "complete_assessment": True,
+                "total": 1,
+                "status_counts": {
+                    "correct": 1,
+                    "partial": 0,
+                    "incorrect": 0,
+                    "missing": 0,
+                    "unknown": 0,
+                },
+                "conflict_count": 0,
+                "unmatched_coverage_count": 0,
+                "unresolved_verified_defect_count": 0,
+            },
+            "rows": [],
+        },
+        "logic_check_evaluation": {
+            "findings": [
+                {
+                    "classification": "core_error",
+                    "severity": "core_error",
+                    "message": "핵심 오류",
+                }
+            ]
+        },
+    }
+    grade = vc.enforce_final_decision_consistency(grade)
+    grade = ec.apply_evidence_based_calibration(grade)
+
+    assert grade["passing_score_allowed"] is False
+    assert grade["strong_verdict_allowed"] is False
+    assert grade["confidence"] == "medium"
+    assert grade["final_score_status"] == "BELOW_PASS"
+    for key in FLAG_KEYS:
+        assert grade[key] is False
