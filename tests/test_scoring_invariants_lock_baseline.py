@@ -263,3 +263,74 @@ def test_lock_round2_modules_consistency_chain():
     assert grade["final_score_status"] == "BELOW_PASS"
     for key in FLAG_KEYS:
         assert grade[key] is False
+
+
+def test_lock_evaluation_ledger_core_error_chain():
+    """Lock core_error propagation from evaluation_ledger through calibration and consistency."""
+    import grading.scoring.evaluation_ledger as el
+    import grading.scoring.evidence_calibration as ec
+    import grading.scoring.verdict_consistency as vc
+
+    grade = {
+        "total_score": 20.5,
+        "final_total_score": 20.5,
+        "max_score": 25.0,
+        "confidence": "high",
+        "verdict": "strong",
+        "official_pass_met": True,
+        "practical_target_met": True,
+        "average_target_met": True,
+        "high_score_met": True,
+        "explicit_requirement_projection_validation": {"valid": True},
+        "question_demand_contract": {
+            "question_hash": "hash_lock_core",
+            "contract_marker": "QUESTION_DEMAND_CONTRACT_V1",
+            "requirements": [
+                {
+                    "requirement_id": "req_core",
+                    "requirement_text": "핵심 원리 설명",
+                    "object_text": "핵심 원리",
+                    "demand_kind": "explain",
+                    "is_core": True,
+                }
+            ],
+        },
+        "question_type_coverage": {
+            "explicit_requirement_coverage": {
+                "requirements": [
+                    {
+                        "requirement_id": "req_core",
+                        "requirement_text": "핵심 원리 설명",
+                        "status": "correct",
+                        "evidence": "핵심 원리 서술",
+                    }
+                ]
+            }
+        },
+        "logic_check_evaluation": {
+            "fatal_error_detected": True,
+            "mode": "fatal",
+            "findings": [
+                {
+                    "finding_id": "INV_CORE_LOCK_LEDGER",
+                    "classification": "core_error",
+                    "severity": "core_error",
+                    "demand_refs": ["req_core"],
+                    "message": "핵심 원리 오류",
+                }
+            ],
+        },
+    }
+
+    grade = el.attach_canonical_evaluation_ledger(grade)
+    assert grade["canonical_evaluation_ledger"]["summary"]["status_counts"]["incorrect"] == 1
+
+    grade = vc.enforce_final_decision_consistency(grade)
+    grade = ec.apply_evidence_based_calibration(grade)
+
+    assert grade["passing_score_allowed"] is False
+    assert grade["strong_verdict_allowed"] is False
+    assert grade["confidence"] == "medium"
+    assert grade["final_score_status"] == "BELOW_PASS"
+    for key in FLAG_KEYS:
+        assert grade[key] is False
