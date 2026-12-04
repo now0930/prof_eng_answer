@@ -1,0 +1,199 @@
+"""End-to-end invariant lock for scoring config wiring, flag consistency,
+core_error handling, and deterministic ceiling reporting (PR #67, #68 baseline).
+"""
+
+import copy
+
+import grading_agents
+import grading.routing.question_type_coverage_score_adjuster as qtcsa
+import grading.scoring.difficulty_score_ceiling as dsc
+import grading.scoring.explicit_requirement_cap as erc
+import grading.scoring.grade_output_summarizer as gos
+import grading.scoring.grade_score_reconciler as gsr
+import grading.scoring.grading_config as gc
+import grading.scoring.high_score_eligibility as hse
+import grading.scoring.verified_correctness_score_cap as vcsc
+
+FLAG_KEYS = (
+    "official_pass_met",
+    "practical_target_met",
+    "average_target_met",
+    "high_score_met",
+)
+
+
+def _make_layers(c_score: float):
+    return [
+        {"layer_id": "A", "score": 2.8},
+        {"layer_id": "B", "score": 5.5},
+        {"layer_id": "C", "score": c_score},
+        {"layer_id": "D", "score": 5.8},
+        {"layer_id": "E", "score": 1.9},
+    ]
+
+
+def test_lock_active_default_json_cap_rules_wiring():
+    """Lock actual rubrics/scoring_model/default.json cap_rules execution."""
+    active = gc.load_active_config()
+    scoring_model = active["scoring_model"]
+
+    expected_bands = [
+        (2.5, 2.0, 0.5),
+        (4.5, 3.0, 1.0),
+        (6.0, 4.5, 1.5),
+    ]
+    for c_score, exp_d, exp_e in expected_bands:
+        layers = _make_layers(c_score)
+        grading_agents._phase2_apply_caps(
+            layers,
+            {"cap": None, "level": "three_page", "reason": ""},
+            topic_cap_context=None,
+            scoring_model=scoring_model,
+        )
+        by_id = {row["layer_id"]: row["score"] for row in layers}
+        assert by_id["D"] == exp_d
+        assert by_id["E"] == exp_e
+
+
+def test_lock_sequential_pipeline_monotonic_and_passing_disallowed(monkeypatch):
+    """Lock cross-module chain: score never increases and pass flags never revive."""
+    monkeypatch.setenv("QUESTION_TYPE_COVERAGE_SCORE_MODE", "strict")
+    monkeypatch.setenv("DIFFICULTY_CEILING_MODE", "strict")
+    monkeypatch.setattr(
+        vcsc,
+        "evaluate_verified_correctness_score_cap",
+        lambda _payload: {
+            "version": "lock_v1",
+            "applicable": True,
+            "cap": 16.0,
+            "reason_codes": ["verified_major_defect"],
+            "source_ids": ["baseline_lock"],
+            "score_effect": "hard_cap",
+        },
+    )
+
+    grade = {
+        "total_score": 22.0,
+        "final_total_score": 22.0,
+        "max_score": 25.0,
+        "official_pass_score": 15.0,
+        "practical_target_score": 17.5,
+        "high_score_target": 20.0,
+        "passing_score_allowed": False,
+        "breakdown": [
+            {"layer_id": "A", "score": 2.8, "max": 3.0},
+            {"layer_id": "B", "score": 5.5, "max": 6.0},
+            {"layer_id": "C", "score": 7.0, "max": 8.0},
+            {"layer_id": "D", "score": 4.9, "max": 6.0},
+            {"layer_id": "E", "score": 1.8, "max": 2.0},
+        ],
+        "question_type_coverage": {
+            "question_type": "compare_selection",
+            "name_ko": "비교·선정형",
+            "overall_coverage": "weak",
+            "coverage_source": "semantic",
+            "sub_criteria_coverage": [{"status": "missing"}, {"status": "missing"}],
+        },
+        "difficulty_strategy": {
+            "difficulty": "THEORY_CORE",
+            "score_ceiling": 18.0,
+        },
+    }
+
+    prev_score = grade["total_score"]
+
+    def _assert_stage_invariants(current_grade: dict, prev: float) -> float:
+        curr = float(current_grade["total_score"])
+        assert curr <= prev
+        for key in FLAG_KEYS:
+            assert current_grade.get(key) is False
+        return curr
+
+    # 1) High-score eligibility cap (22.0 -> 19.99)
+    grade = hse.apply_high_score_eligibility_cap(grade)
+    prev_score = _assert_stage_invariants(grade, prev_score)
+
+    # 2) Question-type coverage strict adjustment
+    grade = qtcsa.apply_question_type_coverage_score_adjustment(grade)
+    prev_score = _assert_stage_invariants(grade, prev_score)
+
+    # 3) Difficulty score ceiling (strict)
+    grade = dsc.apply_difficulty_score_ceiling(grade)
+    prev_score = _assert_stage_invariants(grade, prev_score)
+
+    # 4) Verified correctness score cap (-> 16.0, still above 15.0 pass line)
+    grade = vcsc.apply_verified_correctness_score_cap(grade)
+    prev_score = _assert_stage_invariants(grade, prev_score)
+    assert prev_score == 16.0
+
+    # 5) Explicit requirement cap flag sync
+    erc._update_score_flags(grade)
+    prev_score = _assert_stage_invariants(grade, prev_score)
+
+    # 6) Reconciler numeric flag sync
+    grade = gsr._apply_numeric_flags(grade)
+    prev_score = _assert_stage_invariants(grade, prev_score)
+
+    # 7) Output summarizer final rendering boundary
+    payload = gos._build_payload(grade)
+    assert payload["score"]["official_pass_met"] is False
+    assert payload["score"]["practical_target_met"] is False
+    assert payload["score"]["high_score_met"] is False
+
+    rendered = gos._render(gos._normalise_summary(None, payload), payload)
+    assert "(미달)" in rendered
+    assert "(달성)" not in rendered
+
+
+def test_lock_core_error_and_deterministic_ceiling_end_to_end():
+    """Lock core_error severity & deterministic ceiling propagation across modules."""
+    grade = {
+        "total_score": 10.0,
+        "final_total_score": 10.0,
+        "max_score": 25.0,
+        "passing_score_allowed": False,
+        "deterministic_score": {
+            "raw_score": 18.5,
+            "total_score": 10.0,
+            "applied_ceiling": 10.0,
+        },
+        "logic_check_evaluation": {
+            "fatal_error_detected": True,
+            "mode": "fatal",
+            "findings": [
+                {
+                    "classification": "core_error",
+                    "severity": "core_error",
+                    "message": "INV_CORE_LOCK_01 결정론 규칙이 검출되었습니다.",
+                    "correct_rule": "핵심 물리 법칙의 방향을 반대로 기술할 수 없다.",
+                }
+            ],
+        },
+        "breakdown": [
+            {"layer_id": "A", "score": 3.0, "max": 3.0},
+            {"layer_id": "B", "score": 6.0, "max": 6.0},
+            {"layer_id": "C", "score": 7.0, "max": 8.0},
+            {"layer_id": "D", "score": 5.0, "max": 6.0},
+            {"layer_id": "E", "score": 2.0, "max": 2.0},
+        ],
+    }
+
+    eligibility = hse.evaluate_high_score_eligibility(copy.deepcopy(grade))
+    assert eligibility["eligible"] is False
+    assert "major_or_fatal_correctness_defect" in eligibility["reasons"]
+
+    reconciled = gsr._apply_numeric_flags(copy.deepcopy(grade))
+    for key in FLAG_KEYS:
+        assert reconciled[key] is False
+
+    payload = gos._build_payload(reconciled)
+    assert payload["logic_check"]["fatal"] is True
+    assert payload["ceiling"]["cap_applied"] is True
+    assert payload["score"]["score_range"] == "10.0점 cap 적용"
+
+    rendered = gos._render(gos._normalise_summary(None, payload), payload)
+    assert "점수 상한 적용" in rendered
+    assert "INV_CORE_LOCK_01" in rendered
+    assert "핵심 물리 법칙의 방향" in rendered
+    assert "추가적인 수치 cap은 적용되지 않았습니다" not in rendered
+    assert "(달성)" not in rendered
