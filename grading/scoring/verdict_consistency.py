@@ -938,6 +938,7 @@ def _enforce_base_final_decision(
         for key in (
             "official_pass_met",
             "practical_target_met",
+            "average_target_met",
             "high_score_met",
             "passing",
             "passed",
@@ -1504,6 +1505,23 @@ def _collect_accuracy_conflicts(value):
         ):
             add("canonical_evaluation_ledger.summary.status_counts")
 
+    for kw_path, kw_node in (
+        ("keyword_explanation_evaluation", value.get("keyword_explanation_evaluation")),
+        (
+            "canonical_evaluation_ledger.keyword_explanation_diagnostic",
+            ledger.get("keyword_explanation_diagnostic") if isinstance(ledger, dict) else None,
+        ),
+    ):
+        if not isinstance(kw_node, dict):
+            continue
+        kw_items = kw_node.get("items")
+        if isinstance(kw_items, list) and any(
+            isinstance(item, dict)
+            and str(item.get("explanation_status") or "").strip().upper() == "REJECTED"
+            for item in kw_items
+        ):
+            add(f"{kw_path}.items")
+
     return sources
 
 
@@ -1635,23 +1653,34 @@ def enforce_final_score_status_narrative_consistency(
         output["practical_target_score"] = practical
         output["high_score_target"] = high
 
-        expected_flags = {
-            "official_pass_met": canonical_total >= official,
-            "practical_target_met": (
-                canonical_total >= practical
-            ),
-            "average_target_met": (
-                canonical_total >= practical
-            ),
-            "high_score_met": canonical_total >= high,
-        }
+        passing_disallowed = output.get("passing_score_allowed") is False
+        if passing_disallowed:
+            expected_flags = {
+                "official_pass_met": False,
+                "practical_target_met": False,
+                "average_target_met": False,
+                "high_score_met": False,
+            }
+        else:
+            expected_flags = {
+                "official_pass_met": canonical_total >= official,
+                "practical_target_met": (
+                    canonical_total >= practical
+                ),
+                "average_target_met": (
+                    canonical_total >= practical
+                ),
+                "high_score_met": canonical_total >= high,
+            }
         for key, expected in expected_flags.items():
             if output.get(key) is not expected:
                 threshold_flags_synchronized.append(key)
             output[key] = expected
 
         canonical_status = (
-            _status_from_score(
+            "BELOW_PASS"
+            if passing_disallowed
+            else _status_from_score(
                 canonical_total,
                 official,
                 practical,
