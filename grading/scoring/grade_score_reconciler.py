@@ -1353,10 +1353,11 @@ def _apply_numeric_flags(parsed: JsonDict) -> JsonDict:
     parsed["practical_target_score"] = practical
     parsed["high_score_target"] = high
 
-    parsed["official_pass_met"] = total >= official
-    parsed["practical_target_met"] = total >= practical
-    parsed["average_target_met"] = total >= practical
-    parsed["high_score_met"] = total >= high
+    passing_disallowed = parsed.get("passing_score_allowed") is False
+    parsed["official_pass_met"] = False if passing_disallowed else (total >= official)
+    parsed["practical_target_met"] = False if passing_disallowed else (total >= practical)
+    parsed["average_target_met"] = False if passing_disallowed else (total >= practical)
+    parsed["high_score_met"] = False if passing_disallowed else (total >= high)
 
     return parsed
 

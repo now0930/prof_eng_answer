@@ -233,10 +233,11 @@ def apply_verified_correctness_score_cap(payload: Any) -> Any:
             practical = round(max_score * 0.70, 2) if practical is None else practical
             high = _number(output.get("high_score_target"))
             high = round(max_score * 0.80, 2) if high is None else high
-            output["official_pass_met"] = cap >= official
-            output["practical_target_met"] = cap >= practical
-            output["average_target_met"] = cap >= practical
-            output["high_score_met"] = cap >= high
+            passing_disallowed = output.get("passing_score_allowed") is False
+            output["official_pass_met"] = False if passing_disallowed else (cap >= official)
+            output["practical_target_met"] = False if passing_disallowed else (cap >= practical)
+            output["average_target_met"] = False if passing_disallowed else (cap >= practical)
+            output["high_score_met"] = False if passing_disallowed else (cap >= high)
 
     applied_caps = output.get("applied_caps")
     caps = [

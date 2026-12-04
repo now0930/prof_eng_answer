@@ -368,6 +368,8 @@ def _update_score_flags(grade: dict[str, Any]) -> None:
         ("high_score_target", "high_score_met", 0.80),
     )
 
+    passing_disallowed = grade.get("passing_score_allowed") is False
+
     for score_key, met_key, ratio in targets:
         target = _to_float(
             grade.get(score_key),
@@ -377,11 +379,12 @@ def _update_score_flags(grade: dict[str, Any]) -> None:
             continue
 
         grade[score_key] = target
-        grade[met_key] = total >= target
+        grade[met_key] = False if passing_disallowed else (total >= target)
 
-    grade["average_target_met"] = grade.get(
-        "practical_target_met",
-        False,
+    grade["average_target_met"] = (
+        False
+        if passing_disallowed
+        else grade.get("practical_target_met", False)
     )
 
 
