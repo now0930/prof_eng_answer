@@ -1,5 +1,5 @@
 {
-  "version": "sha256-3108382c1b97350e95f47b1e79bddca16fc93b264b08101694b1650189de5d38-generated-topic-pack-importance",
+  "version": "sha256-425bf22d3e80b04113a2603f1fd31402e6e1fa4f90c9d953380e82b72108c06b-generated-topic-pack-importance",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.topic_importance.v1",
   "source": "rubrics/topic_packs/*/topic_importance.json",
@@ -996,6 +996,25 @@
         "SW-11·SW-12·SW-13의 Ownership 경계를 명확히 한다."
       ],
       "note": "Model Metric은 현장 안전성·정비효과를 자동 보장하지 않는다. 정량 Threshold, Drift 기준, RUL 신뢰구간과 적용 표준은 verify-first 한다."
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "industrial_ethernet_opcua_interoperability",
+      "difficulty": "FIELD_APPLICATION",
+      "selection_importance": "HIGH",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "high_band_unlock_conditions": [
+        "PROFINET(RT/IRT), EtherNet/IP(CIP), EtherCAT의 실시간 처리 메커니즘과 적용 영역을 정확히 구분한다.",
+        "OPC UA의 정보 모델·보안 강점과 결정적 필드 I/O 제어와의 역할 경계를 명확히 설명한다.",
+        "Device Profile·GSDML/EDS/DD/FDI와 Conformance vs Interoperability 차이를 현장 통합 관점으로 연결한다.",
+        "fatal logic error가 없다."
+      ],
+      "note": "SW-07에서 분리된 산업용 이더넷·OPC UA·상호운용성 전담 팩(분할 2호).",
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_for_sw07_split_phase2_industrial_ethernet_opcua"
+      ],
+      "topic_label": "산업용 이더넷·OPC UA 및 상호운용성"
     },
     {
       "schema_version": "topic_pack.topic_importance.v1",

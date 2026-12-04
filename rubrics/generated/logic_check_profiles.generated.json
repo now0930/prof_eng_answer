@@ -1,5 +1,5 @@
 {
-  "version": "sha256-3108382c1b97350e95f47b1e79bddca16fc93b264b08101694b1650189de5d38-generated-topic-pack-logic-check-profiles",
+  "version": "sha256-425bf22d3e80b04113a2603f1fd31402e6e1fa4f90c9d953380e82b72108c06b-generated-topic-pack-logic-check-profiles",
   "description": "Generated LLM logic verifier profile bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_check_profiles.v1",
   "subject": "industrial_instrumentation_control",
@@ -18262,6 +18262,20 @@
         "must_preserve_false_positive_cautions": true,
         "must_distinguish_sw11_sw12_sw13": true
       }
+    },
+    {
+      "topic_id": "industrial_ethernet_opcua_interoperability",
+      "enabled": true,
+      "focus": [
+        "PROFINET·EtherNet/IP·EtherCAT 실시간 메커니즘 구분의 정확성",
+        "OPC UA 정보 모델·보안·역할 경계 이해도",
+        "Device Profile·장치 기술 파일 및 Conformance vs Interoperability 현장 통합 관점"
+      ],
+      "fatal_conditions": [
+        "표준 사무용 TCP/IP만으로 별도 메커니즘 없이 마이크로초급 결정성이 보장된다고 단정",
+        "OPC UA가 모든 결정적 필드 I/O 버스를 즉시 완전히 대체한다고 단정",
+        "Conformance 인증만으로 현장 Interoperability 시험이 불필요하다고 단정"
+      ]
     },
     {
       "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",

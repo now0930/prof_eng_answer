@@ -1,5 +1,5 @@
 {
-  "version": "sha256-3108382c1b97350e95f47b1e79bddca16fc93b264b08101694b1650189de5d38-generated-topic-pack-logic-checks",
+  "version": "sha256-425bf22d3e80b04113a2603f1fd31402e6e1fa4f90c9d953380e82b72108c06b-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -1913,6 +1913,69 @@
       "major_checks": [],
       "question_type_checks": [],
       "reason": "Industrial AI claims require context-aware review of data split, cost, drift, deployment and field risk."
+    },
+    {
+      "topic_id": "industrial_ethernet_opcua_interoperability",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 이더넷·OPC UA 및 상호운용성",
+      "topic_aliases": [
+        "산업용 이더넷·OPC UA 및 상호운용성",
+        "산업용 이더넷",
+        "OPC UA",
+        "PROFINET",
+        "EtherCAT",
+        "EtherNet/IP",
+        "industrial_ethernet_opcua_interoperability",
+        "industrial ethernet opcua interoperability"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "ieo_fatal_opcua_replaces_all_fieldbus",
+          "description": "OPC UA가 모든 실시간 필드 I/O와 필드버스를 조건 없이 즉시 완전히 대체한다고 단정하는 오류.",
+          "patterns": [
+            "OPC\\s*UA(?:가|는)\\s*모든\\s*(?:실시간\\s*)?필드버스(?:를|와).*완전히\\s*대체"
+          ],
+          "message": "OPC UA는 상위 OT/IT 정보 통합 표준이며, 단독으로 모든 초고속 결정적 필드 I/O 버스를 즉시 대체하지 않습니다."
+        },
+        {
+          "id": "ieo_fatal_conformance_guarantees_interop",
+          "description": "적합성(Conformance) 인증만으로 현장 상호운용성 시험이 불필요하다고 단정하는 오류.",
+          "patterns": [
+            "(?:적합성|Conformance)\\s*인증만\\s*(?:받으면|있으면).*상호운용성\\s*시험(?:은|이)\\s*불필요"
+          ],
+          "message": "Conformance 인증은 개별 기기 규격 준수 확인이며, 이기종 조합의 현장 Interoperability 통합 시험을 대체하지 않습니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "ieo_major_missing_protocol_mechanism",
+          "description": "PROFINET, EtherNet/IP, EtherCAT 등 산업용 이더넷 실시간 처리 원리 비교 누락.",
+          "patterns": [],
+          "message": "산업용 이더넷 프로토콜별 실시간 처리 방식(RT/IRT, CIP, On-the-fly)을 구분해 설명해야 합니다."
+        },
+        {
+          "id": "ieo_major_missing_interoperability_layer",
+          "description": "Device Profile/장치 기술 파일 및 Conformance vs Interoperability 구분 누락.",
+          "patterns": [],
+          "message": "GSDML/EDS/DD/FDI 등 장치 기술 파일과 적합성·상호운용성 차이를 연결해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "ieo_qtype_principle_structure",
+          "description": "프로토콜 원리-OPC UA 역할 경계-상호운용성 검증 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "산업용 이더넷 원리, OPC UA 구조 및 경계, 상호운용성 검증을 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "PROFINET(RT/IRT), EtherNet/IP(CIP), EtherCAT(On-the-fly/DC) 실시간 메커니즘 비교표 정리",
+        "OPC UA 정보 모델·내장 보안·Client-Server/PubSub과 필드 I/O 제어망 역할 경계 정리",
+        "Device Profile·GSDML/EDS/DD/FDI와 Conformance vs Interoperability 차이 정리"
+      ],
+      "de_claim_trust": {}
     },
     {
       "topic_id": "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread",

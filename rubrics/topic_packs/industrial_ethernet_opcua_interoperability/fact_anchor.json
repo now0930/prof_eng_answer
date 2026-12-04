@@ -1,0 +1,160 @@
+{
+  "topic_id": "industrial_ethernet_opcua_interoperability",
+  "title": "산업용 이더넷·OPC UA 및 상호운용성",
+  "anchors": [
+    {
+      "anchor_id": "ieo_industrial_vs_office_ethernet",
+      "statement": "산업용 이더넷은 일반 사무용 이더넷과 달리 결정적 응답 시간, 낮은 지터, 산업 환경 내성, 링·라인 등 현장 토폴로지와 진단 기능을 요구한다.",
+      "expected": "사무용 이더넷의 최선형(Best-effort) 전송 한계와 산업용 이더넷의 결정성·지터·환경 내성 요구를 구분해 설명한다.",
+      "keywords": [
+        "산업용 이더넷",
+        "결정성",
+        "지터",
+        "실시간",
+        "사무용 이더넷",
+        "토폴로지"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "ieo_profinet_rt_irt",
+      "statement": "PROFINET은 표준 TCP/IP 비실시간 채널과 함께 TCP/IP 스택을 우회하는 RT(Real-Time) 및 하드웨어 시간 슬롯 기반 IRT(Isochronous Real-Time)로 실시간성을 확보한다.",
+      "expected": "PROFINET의 RT와 IRT 구분, TCP/IP 우회 및 모션 제어용 등시성(IRT) 특징을 설명한다.",
+      "keywords": [
+        "PROFINET",
+        "RT",
+        "IRT",
+        "등시성",
+        "실시간",
+        "GSDML"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "ieo_ethernetip_cip",
+      "statement": "EtherNet/IP는 표준 이더넷·TCP/UDP 위에 CIP(Common Industrial Protocol) 객체 모델을 적용하여 명시적(Explicit) 메시징과 암시적(Implicit) I/O 통신을 구분한다.",
+      "expected": "EtherNet/IP의 CIP 객체 모델, TCP 기반 Explicit 메시지와 UDP 기반 Implicit 실시간 I/O 통신의 차이를 설명한다.",
+      "keywords": [
+        "EtherNet/IP",
+        "CIP",
+        "객체 모델",
+        "Explicit",
+        "Implicit",
+        "EDS"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "ieo_ethercat_on_the_fly",
+      "statement": "EtherCAT은 단일 이더넷 프레임이 슬레이브 노드를 통과하는 동안 하드웨어가 실시간으로 데이터를 읽고 쓰는 On-the-fly 처리와 분산 클록(Distributed Clock)으로 초고속 동기 제어를 구현한다.",
+      "expected": "EtherCAT의 On-the-fly 프레임 처리 원리, 높은 대역폭 효율, 분산 클록 기반 모션 동기화 특성을 설명한다.",
+      "keywords": [
+        "EtherCAT",
+        "On-the-fly",
+        "분산 클록",
+        "Distributed Clock",
+        "슬레이브",
+        "동기"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "ieo_opcua_info_model_security",
+      "statement": "OPC UA(IEC 62541)는 플랫폼 독립적인 객체 지향 정보 모델과 주소 공간을 제공하며, X.509 인증·암호화·서명 등 보안 기능을 프로토콜 계층에 내장하고 Client-Server와 PubSub 모델을 지원한다.",
+      "expected": "OPC UA의 정보 모델, 플랫폼 독립성, 내장 보안(인증·암호화·서명), Client-Server/PubSub 구조를 설명한다.",
+      "keywords": [
+        "OPC UA",
+        "정보 모델",
+        "주소 공간",
+        "보안",
+        "Client-Server",
+        "PubSub",
+        "IEC 62541"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "ieo_opcua_role_boundary",
+      "statement": "OPC UA는 PLC·SCADA·MES·클라우드 간 수직·수평 정보 통합에 강점이 있으나, 단독으로 모든 초고속 결정적 필드 I/O 버스를 즉시 대체하지 않으며 현장 제어망과 역할을 분담한다.",
+      "expected": "OPC UA의 상위 OT/IT 통합 역할과 초고속 결정적 필드 I/O 제어망 간의 역할 경계를 구분한다.",
+      "keywords": [
+        "OPC UA",
+        "역할 경계",
+        "OT/IT",
+        "MES",
+        "SCADA",
+        "필드 I/O"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "ieo_gateway_protocol_conversion",
+      "statement": "이기종 프로토콜 간 게이트웨이 변환 시 데이터 타입·주소 매핑뿐만 아니라 변환 지연(Latency), 진단·알람 정보 손실, 단일 장애점(SPOF) 및 유지보수 복잡도를 관리해야 한다.",
+      "expected": "프로토콜 게이트웨이 적용 시 매핑 오류, 지연 증가, 진단 정보 누락, SPOF 리스크를 설명한다.",
+      "keywords": [
+        "게이트웨이",
+        "프로토콜 변환",
+        "매핑",
+        "지연",
+        "진단 손실",
+        "SPOF"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "ieo_device_profile_description_files",
+      "statement": "Device Profile과 장치 기술 파일(GSDML, EDS, DD/EDDL, FDT/DTM, FDI)은 이기종 벤더 장치의 파라미터, 공정 변수, 진단 데이터를 엔지니어링 툴이 표준 방식으로 해석하게 한다.",
+      "expected": "Device Profile과 GSDML/EDS/DD/FDI 등 장치 기술 파일의 역할과 엔지니어링 통합 효과를 설명한다.",
+      "keywords": [
+        "Device Profile",
+        "GSDML",
+        "EDS",
+        "DD",
+        "FDI",
+        "장치 기술"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "ieo_interoperability_levels",
+      "statement": "상호운용성은 물리·통신 연결(Connectivity), 프로토콜 호환, 기능적 상호운용성, 의미적(Semantic) 상호운용성 및 교체 가능성(Interchangeability)으로 계층화해 평가한다.",
+      "expected": "단순 물리 연결과 의미적 상호운용성·교체 가능성의 차이를 계층적으로 구분한다.",
+      "keywords": [
+        "상호운용성",
+        "호환성",
+        "교체 가능성",
+        "Interchangeability",
+        "의미적"
+      ],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "anchor_id": "ieo_conformance_vs_interoperability",
+      "statement": "적합성(Conformance) 인증은 개별 기기가 표준 규격을 준수함을 검증하는 절차이며, 이기종 기기 조합의 펌웨어·옵션·프로파일 차이를 검증하는 현장 상호운용성(Interoperability) 시험을 대체하지 않는다.",
+      "expected": "Conformance 인증과 Interoperability 시험의 차이를 구분하고, FAT/통합 시험 필요성을 설명한다.",
+      "keywords": [
+        "적합성",
+        "Conformance",
+        "상호운용성",
+        "Interoperability",
+        "통합 시험",
+        "FAT"
+      ],
+      "required": true,
+      "weight": 1.0
+    }
+  ],
+  "revision_notes": [
+    "created_by=scripts/create_topic_pack.py",
+    "authored_10_focused_anchors_for_industrial_ethernet_opcua"
+  ]
+}
