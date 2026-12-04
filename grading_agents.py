@@ -2202,7 +2202,8 @@ def _phase2_apply_caps(
     if c and d and e:
         c_score = float(c.get("score", 0))
         d_cap, e_cap = None, None
-        cap_rules = rubric.get("cap_rules") if isinstance(rubric, dict) else None
+        _cfg = locals().get("scoring_model") or locals().get("rubric")
+        cap_rules = _cfg.get("cap_rules") if isinstance(_cfg, dict) else None
         fact_rule = (
             next(
                 (
