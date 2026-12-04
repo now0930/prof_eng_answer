@@ -530,13 +530,14 @@ def apply_difficulty_score_ceiling(
         official = _to_float(grade.get("official_pass_score"), round(max_score * 0.60, 2))
         practical = _to_float(grade.get("practical_target_score"), round(max_score * 0.70, 2))
         high = _to_float(grade.get("high_score_target"), round(max_score * 0.80, 2))
+        passing_disallowed = grade.get("passing_score_allowed") is False
         if official is not None:
-            grade["official_pass_met"] = final_total >= official
+            grade["official_pass_met"] = False if passing_disallowed else (final_total >= official)
         if practical is not None:
-            grade["practical_target_met"] = final_total >= practical
-            grade["average_target_met"] = final_total >= practical
+            grade["practical_target_met"] = False if passing_disallowed else (final_total >= practical)
+            grade["average_target_met"] = False if passing_disallowed else (final_total >= practical)
         if high is not None:
-            grade["high_score_met"] = final_total >= high
+            grade["high_score_met"] = False if passing_disallowed else (final_total >= high)
 
     warnings = _get_list(grade, "strategy_warnings")
 
