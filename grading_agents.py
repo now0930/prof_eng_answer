@@ -828,9 +828,15 @@ def build_breakdown(rater_analysis, rubric):
     items = rubric_items(rubric)
     max_total = rubric_total_points(rubric)
     score_map = score_map_from_rows(rater_analysis.get("scores", []))
+    raw_fallback = rubric.get("fallback_score_ratio", 0.52) if isinstance(rubric, dict) else 0.52
+    fallback_ratio = (
+        max(0.0, min(1.0, float(raw_fallback)))
+        if isinstance(raw_fallback, (int, float)) and not isinstance(raw_fallback, bool)
+        else 0.52
+    )
 
     if not items:
-        score = round(max_total * 0.52, 2)
+        score = round(max_total * fallback_ratio, 2)
         return score, [
             {
                 "item": "종합 평가",
@@ -851,7 +857,7 @@ def build_breakdown(rater_analysis, rubric):
             score = max(0.0, min(float(matched["score"]), max_item))
             reason = matched["reason"] or "항목 기준에 따라 부분 점수 부여."
         else:
-            score = round(max_item * 0.52, 2)
+            score = round(max_item * fallback_ratio, 2)
             reason = "모델이 해당 항목 점수를 누락하여 보수적 기본 점수를 적용함."
 
         breakdown.append({
@@ -2149,6 +2155,7 @@ def _phase2_apply_caps(
     layer_scores,
     volume,
     topic_cap_context=None,
+    scoring_model=None,
 ):
     total_before = round(
         sum(
@@ -2202,8 +2209,7 @@ def _phase2_apply_caps(
     if c and d and e:
         c_score = float(c.get("score", 0))
         d_cap, e_cap = None, None
-        _cfg = locals().get("scoring_model") or locals().get("rubric")
-        cap_rules = _cfg.get("cap_rules") if isinstance(_cfg, dict) else None
+        cap_rules = scoring_model.get("cap_rules") if isinstance(scoring_model, dict) else None
         fact_rule = (
             next(
                 (
@@ -2219,11 +2225,16 @@ def _phase2_apply_caps(
         )
         ranges = fact_rule.get("ranges") if isinstance(fact_rule, dict) else None
         if isinstance(ranges, list) and ranges:
-            for band in ranges:
-                if not isinstance(band, dict):
-                    continue
+            sortable_bands = [
+                band for band in ranges
+                if isinstance(band, dict)
+                and isinstance(band.get("lt"), (int, float))
+                and not isinstance(band.get("lt"), bool)
+            ]
+            sortable_bands.sort(key=lambda b: float(b["lt"]))
+            for band in sortable_bands:
                 lt_val = band.get("lt")
-                if isinstance(lt_val, (int, float)) and not isinstance(lt_val, bool) and c_score < float(lt_val):
+                if c_score < float(lt_val):
                     caps_cfg = band.get("caps") if isinstance(band.get("caps"), dict) else {}
                     d_val = caps_cfg.get("D")
                     e_val = caps_cfg.get("E")
@@ -5942,6 +5953,7 @@ def _phase2_postprocess_grade(legacy_result):
         layer_scores,
         volume,
         topic_cap_context,
+        scoring_model=scoring_model,
     )
 
     max_score = float(scoring_model.get("total_points", 25))
