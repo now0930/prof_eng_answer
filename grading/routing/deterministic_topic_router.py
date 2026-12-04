@@ -114,6 +114,14 @@ def _ontology_subject_hits(question_text: str) -> dict[str, list[dict[str, str]]
     return hits
 
 
+_SUPPLEMENTARY_ROUTING_ALIASES: dict[str, tuple[str, ...]] = {
+    "industrial_wired_wireless_communication_fieldbus_ethernet_interoperability_selection": (
+        "필드버스",
+        "산업용 필드버스",
+    ),
+}
+
+
 def _pack_candidates(question_text: str) -> list[dict[str, Any]]:
     normalized_question = normalize_text(question_text)
     ontology_hits = _ontology_subject_hits(question_text)
@@ -151,6 +159,7 @@ def _pack_candidates(question_text: str) -> list[dict[str, Any]]:
         title_score = 2.0 * _subject_similarity(question_text, title)
         aliases = list(payload.get("routing_aliases") or payload.get("topic_aliases") or [])
         aliases.extend(payload.get("deterministic_routing_aliases") or [])
+        aliases.extend(_SUPPLEMENTARY_ROUTING_ALIASES.get(path.parent.name, ()))
         alias_hits = sorted({
             str(value) for value in aliases
             if normalize_text(str(value))
