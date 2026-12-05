@@ -1,0 +1,38 @@
+{
+  "schema_version": "topic_pack.anchor_inventory_addendum.v1",
+  "generated_date": "2026-12-05",
+  "topic_id": "magnetostrictive_level_transmitter_principle_ullage",
+  "review_status": "topic_pack_approved_fact_registry_pending",
+  "anchors": [
+    {
+      "topic_id": "magnetostrictive_level_transmitter_principle_ullage",
+      "anchor_id": "ms_principle_torsional_wave_tof",
+      "classification": "fact_registry_review_pending",
+      "statement": "자기변형식 레벨계는 Sensing Head, Waveguide, Magnetic Float, 하부 Dampener로 구성되며, Waveguide 전류 펄스(Interrogation Pulse) 자기장과 Float 영구자석 자기장의 비접촉 상호작용으로 Float 위치에서 Torsional Stress Pulse가 발생해 양방향으로 전파되고, 하부는 Dampener가 흡수하며 상부 Sensing Head가 검출한 Time of Flight(Δt)로 위치를 산출한다."
+    },
+    {
+      "topic_id": "magnetostrictive_level_transmitter_principle_ullage",
+      "anchor_id": "ms_ullage_level_conversion",
+      "classification": "fact_registry_review_pending",
+      "statement": "상부 Sensing Head에서 Float까지의 직접 계측 거리는 Ullage(d = v × Δt)이며, 탱크 기준 높이 H 및 설치 영점·프로브 기준 길이·비측정 구간·제조사 보정값과 조합해 액위(L = H − d)로 환산한다."
+    },
+    {
+      "topic_id": "magnetostrictive_level_transmitter_principle_ullage",
+      "anchor_id": "ms_wave_velocity_and_medium_stability",
+      "classification": "fact_registry_review_pending",
+      "statement": "금속 Waveguide 내 비틀림파 전파 속도(참고치 약 2,850 m/s)는 전자파보다 크게 느려 동일 시간 오차 Δt에서 거리 환산 오차(Δd = v × Δt)가 작고 시간 간격 계측 및 실효 공간 분해능에 유리하며, 동일 금속 매질을 전파하므로 공정 유체 조성 변화 영향이 작고 교정 안정성이 높다."
+    },
+    {
+      "topic_id": "magnetostrictive_level_transmitter_principle_ullage",
+      "anchor_id": "ms_dual_float_interface_and_gwr_comparison",
+      "classification": "fact_registry_review_pending",
+      "statement": "Float 밀도를 액체 밀도 사이에 맞추거나 Light Float(Total Level)와 Heavy Float(Interface Level)를 함께 쓰면 액-액 계면과 총 액위를 동시에 측정할 수 있으며, 전자기파 반사 및 유전율(εr)·반사·층 조건에 의존하는 GWR이나 음속이 매질 조건에 좌우되는 초음파식과 구별된다."
+    },
+    {
+      "topic_id": "magnetostrictive_level_transmitter_principle_ullage",
+      "anchor_id": "ms_mechanical_interference_binding_limit",
+      "classification": "fact_registry_review_pending",
+      "statement": "작은 Float–Waveguide 간극에서 Suspended Solids, Sludge, Fouling이 축적되면 Float Binding 또는 Sticking이 발생해 액위 추종 불량과 측정 오차를 유발할 수 있으므로, 공정 유체 적합성과 Float 자유 이동·오염 점검 계획을 반영해야 한다."
+    }
+  ]
+}
