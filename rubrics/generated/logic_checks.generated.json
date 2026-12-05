@@ -1,5 +1,5 @@
 {
-  "version": "sha256-076d6d767c78524bee87eca523afd4e7378d47340faff3dc353c7cdfeb917627-generated-topic-pack-logic-checks",
+  "version": "sha256-336ee21c6f3aa483a56821d5a891f6b39c20dee9fff0523f117f9359c2d5e421-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -2942,6 +2942,30 @@
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "magnetostrictive_level_transmitter_principle_ullage",
+      "enabled": false,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "자기변형식 레벨계(Magnetostrictive Level Measurement) 측정 원리·Ullage·GWR 비교",
+      "topic_aliases": [
+        "자기변형식 레벨계",
+        "자기변형 레벨 측정기",
+        "Magnetostrictive Level Transmitter",
+        "Magnetostrictive Level Measurement",
+        "Magnetostrictive 레벨 측정기",
+        "Magneto Strictive 레벨 측정기"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "Interrogation Pulse → 자기장 상호작용 → Torsional Stress Pulse → Dampener 흡수/상부 검출 및 Time of Flight",
+        "Ullage(d = v × Δt) 및 기준 높이 기반 Level 환산(L = H − d)과 참고 속도(~2,850 m/s)의 거리 오차 감소·교정 안정성",
+        "Dual Float(Light/Heavy) Interface 측정, GWR·초음파 비교, Mechanical Interference(Fouling/Sludge → Float Binding/Sticking)"
+      ],
       "de_claim_trust": {}
     },
     {
