@@ -736,6 +736,15 @@ def build_canonical_evaluation_ledger(grade: Any) -> dict[str, Any]:
             _nested(grade, "keyword_explanation_evaluation")
             or {"score_effect": "none", "authority": "diagnostic_only", "items": [], "summary": {}}
         ),
+        "qualitative_d_intent_evaluation": copy.deepcopy(
+            _nested(grade, "qualitative_d_intent_evaluation")
+            or {
+                "version": "qualitative_d_intent_v1",
+                "status": "OFF",
+                "score_effect": "none",
+                "delta": 0.0,
+            }
+        ),
         "ownership_policy": {
             "question_demands": "question_demand_contract",
             "demand_status": "canonical_evaluation_ledger",

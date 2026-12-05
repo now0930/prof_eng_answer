@@ -56,6 +56,48 @@
         "message": "원리, 신뢰성 저하 요인, 현장 장애 진단 및 조치 절차를 구조화해 전개해야 합니다."
       }
     ],
+    "answer_flow": {
+      "schema_version": "answer_flow.v1",
+      "question_type": "DIAGNOSIS_ACTION",
+      "description": "산업용 필드버스 원리에서 신뢰성 원인 분석을 거쳐 현장 검증·진단으로 이어지는 답안의 핵심 요구 단계",
+      "score_effect": "pass_gate",
+      "stages": [
+        {
+          "id": "principle",
+          "intent": "차동 물리계층 및 프로토콜별 접근 제어 원리를 설명한다.",
+          "anchor_refs": ["fb_physical_layer_differential", "fb_mac_arbitration_methods"],
+          "required": true,
+          "evidence_groups": [
+            ["차동", "differential"],
+            ["RS\\s*-?485", "CAN|DeviceNet|PROFIBUS|MBP"],
+            ["중재|폴링|토큰|token|master\\s*-?slave"]
+          ]
+        },
+        {
+          "id": "reliability_causes",
+          "intent": "배선·종단·접지·속도/거리 요인과 통신 오류의 원인 관계를 설명한다.",
+          "anchor_refs": ["fb_trunk_spur_speed_tradeoff", "fb_termination_impedance_reflection", "fb_shield_grounding_power_separation"],
+          "required": true,
+          "evidence_groups": [
+            ["종단\\s*저항|termination", "반사|임피던스|저항값"],
+            ["실드|차폐|shield", "접지|ground"],
+            ["트렁크|스퍼|케이블|배선|전원선", "길이|속도|이격|노이즈|감쇠|왜곡"]
+          ]
+        },
+        {
+          "id": "field_diagnosis",
+          "intent": "자가진단·부하/속도별 오류 확인 후 계측 및 구간 분리로 원인을 검증한다.",
+          "anchor_refs": ["fb_self_diagnostics_and_load_test", "fb_electrical_measurement_segmentation"],
+          "required": true,
+          "evidence_groups": [
+            ["에러율|오류율|CRC|카운터|LED|자가진단|종단\\s*전압|실드\\s*전류|구간\\s*분리|최원단"]
+          ]
+        }
+      ],
+      "order_policy": "diagnostic_only",
+      "heading_names_are_evidence": false,
+      "revision_notes": ["Headings and numbering are ignored; stage evidence requires technical terms from each configured evidence group."]
+    },
     "next_practice_points": [
       "RS-485·CAN·MBP 물리계층과 Master-Slave·Token-Passing·CAN 비트 중재(MAC) 정확히 구분",
       "트렁크/스퍼 길이, 종단저항 임피던스 정합, 실드 단일점 접지, 고부하 시 결함 발현 메커니즘 정리",

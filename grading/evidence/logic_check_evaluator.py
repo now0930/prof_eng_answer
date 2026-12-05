@@ -204,6 +204,64 @@ def _count_required_patterns(text: str, patterns: list[str]) -> tuple[int, list[
     return len(hits), hits
 
 
+def _evaluate_answer_flow(answer: str, flow: Any) -> dict[str, Any] | None:
+    """Check semantic stage evidence; headings and numbering are never evidence."""
+    if not isinstance(flow, dict) or not isinstance(flow.get("stages"), list):
+        return None
+    stages = []
+    required_missing = []
+    positions = []
+    for stage in flow["stages"]:
+        if not isinstance(stage, dict):
+            continue
+        groups = stage.get("evidence_groups", [])
+        hits = []
+        offsets = []
+        for group in groups if isinstance(groups, list) else []:
+            if not isinstance(group, list):
+                continue
+            group_hits = []
+            for pattern in group:
+                try:
+                    match = re.search(str(pattern), answer, flags=re.IGNORECASE)
+                except re.error:
+                    match = None
+                if match:
+                    group_hits.append(str(pattern))
+                    offsets.append(match.start())
+            if group_hits:
+                hits.extend(group_hits)
+        present = bool(hits)
+        required = bool(stage.get("required", True))
+        if required and not present:
+            required_missing.append(str(stage.get("id") or ""))
+        if present:
+            positions.append((str(stage.get("id") or ""), min(offsets)))
+        stages.append({
+            "id": stage.get("id"), "intent": stage.get("intent"),
+            "present": present, "required": required,
+            "matched_evidence": hits,
+        })
+    sequence = [str(stage.get("id") or "") for stage in flow["stages"] if isinstance(stage, dict)]
+    present_positions = [stage_id for stage_id, _ in sorted(positions, key=lambda row: row[1])]
+    expected_positions = [stage_id for stage_id in sequence if stage_id in present_positions]
+    reversed_pairs = []
+    for idx, stage_id in enumerate(present_positions):
+        if stage_id in expected_positions and expected_positions.index(stage_id) > idx:
+            reversed_pairs.append(stage_id)
+    return {
+        "version": "answer_flow_evaluation_v1",
+        "status": "incomplete" if required_missing else "complete",
+        "missing_required_stages": required_missing,
+        "stages": stages,
+        "observed_stage_order": present_positions,
+        "order_reversal_detected": bool(reversed_pairs),
+        "order_reversal_stage_ids": reversed_pairs,
+        "order_effect": "diagnostic_only",
+        "score_effect": flow.get("score_effect", "diagnostic_only"),
+    }
+
+
 def _topic_applies(text: str, grade: dict[str, Any], topic_check: dict[str, Any]) -> bool:
     # STAGE22E20I_ROUTER_OWNED_LOGIC_TOPIC_APPLICABILITY_V1
     # Explicit router selection is authoritative. Text aliases
@@ -2321,6 +2379,7 @@ def evaluate_logic_checks(
     findings: list[dict[str, Any]] = []
     deduction_elements: list[str] = []
     next_practice_points: list[str] = []
+    answer_flow_evaluation: dict[str, Any] | None = None
     topic_id = None
     topic_name = None
     recommended_ceiling: float | None = None
@@ -2448,6 +2507,33 @@ def evaluate_logic_checks(
 
         topic_id = topic_check.get("topic_id")
         topic_name = topic_check.get("topic_name")
+        answer_flow_evaluation = _evaluate_answer_flow(
+            text,
+            topic_check.get("answer_flow"),
+        )
+        if answer_flow_evaluation is not None:
+            flow_missing = answer_flow_evaluation.get("missing_required_stages", [])
+            if flow_missing:
+                findings.append({
+                    "id": "answer_flow_required_stage_missing",
+                    "severity": "major",
+                    "message": "문제의 핵심 전개 단계 중 실질 근거가 확인되지 않는 단계가 있습니다.",
+                    "affected_layers": ["C"],
+                    "missing_stage_ids": flow_missing,
+                    "score_effect": answer_flow_evaluation.get("score_effect"),
+                    "engine": "answer_flow_evaluator_v1",
+                })
+                _append_unique(deduction_elements, "문제 요구 단계의 실질 설명 누락")
+            if answer_flow_evaluation.get("order_reversal_detected"):
+                findings.append({
+                    "id": "answer_flow_order_reversal_diagnostic",
+                    "severity": "minor",
+                    "message": "핵심 단계가 권장 순서와 다르게 나타납니다. 논리 연결을 검토하세요.",
+                    "affected_layers": ["C"],
+                    "stage_ids": answer_flow_evaluation.get("order_reversal_stage_ids", []),
+                    "score_effect": "diagnostic_only",
+                    "engine": "answer_flow_evaluator_v1",
+                })
 
         # A generated Topic Pack may intentionally disable deterministic
         # checks while keeping an active JSON-profile LLM verifier.
@@ -2853,7 +2939,7 @@ def evaluate_logic_checks(
             break
 
         for check in topic_check.get("fatal_checks", []):
-            for pattern in check.get("wrong_patterns", []):
+            for pattern in (check.get("wrong_patterns") or check.get("patterns") or []):
                 # Multiline/table rules depend on row boundaries.  Try the
                 # immutable answer first; use normalized text only as a
                 # compatibility fallback for symbol normalization.
@@ -3150,6 +3236,7 @@ def evaluate_logic_checks(
         "mode": mode,
         "fatal_error_detected": fatal_error_detected,
         "findings": findings,
+        "answer_flow_evaluation": answer_flow_evaluation,
         "sil_relation_integrity_evaluation": (
             sil_relation_integrity_evaluation
         ),
@@ -3191,6 +3278,7 @@ def evaluate_logic_checks(
                 )
             )
             and score_effect == "B_C_only",
+            "diagnostic_only": diagnostic_only_policy,
             "layer_caps": (
                 configured_caps
                 if score_effect == "B_C_only"
@@ -5700,5 +5788,27 @@ def attach_logic_check_to_grade(
             logic_eval,
         )
     )
+
+    flow_eval = logic_eval.get("answer_flow_evaluation")
+    score_policy = logic_eval.get("score_policy")
+    profile_policy = logic_eval.get("score_policy")
+    if (
+        isinstance(flow_eval, dict)
+        and flow_eval.get("status") == "incomplete"
+        and flow_eval.get("score_effect") == "pass_gate"
+        and not (
+            isinstance(score_policy, dict)
+            and (
+                (isinstance(profile_policy, dict) and profile_policy.get("diagnostic_only") is True)
+                or score_policy.get("diagnostic_only") is True
+            )
+        )
+    ):
+        grade["question_flow_blocked"] = True
+        grade["question_flow_block_reason"] = "필수 답안 전개 단계의 실질 설명 누락"
+        grade["passing_score_allowed"] = False
+        grade["official_pass_met"] = False
+        grade["practical_target_met"] = False
+        grade["high_score_met"] = False
 
     return grade
