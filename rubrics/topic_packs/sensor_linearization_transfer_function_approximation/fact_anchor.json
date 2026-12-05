@@ -1,0 +1,181 @@
+{
+  "topic_id": "sensor_linearization_transfer_function_approximation",
+  "title": "센서 선형화와 전달함수 근사",
+  "anchors": [
+    {
+      "id": "sensor_linearization_transfer_function_approximation_a01",
+      "name": "센서 전달함수의 의미",
+      "expected": "센서 전달함수는 물리량 입력과 전기신호 출력 사이의 관계를 나타내며 static과 dynamic 특성으로 구분할 수 있음을 설명해야 한다.",
+      "core_terms": [
+        "센서",
+        "전달함수",
+        "물리량",
+        "전기신호",
+        "사이",
+        "관계",
+        "나타내며",
+        "static"
+      ],
+      "support_terms": [
+        "static transfer function",
+        "polynomial fitting",
+        "dynamic transfer function",
+        "piecewise linear approximation",
+        "lookup table",
+        "spline approximation",
+        "calibration data",
+        "외삽 오차",
+        "과적합",
+        "보정 데이터 품질",
+        "transfer",
+        "function",
+        "dynamic"
+      ],
+      "anchor_id": "sensor_linearization_transfer_function_approximation_a01",
+      "statement": "비선형 센서 입출력 특성을 기준 동작점 주변에서 근사해 신호 처리와 제어를 단순화한다.",
+      "title": "센서 선형화와 전달함수 근사 앵커 1"
+    },
+    {
+      "id": "sensor_linearization_transfer_function_approximation_a02",
+      "name": "선형근사",
+      "expected": "E = As + B 같은 1차식으로 입력-출력 관계를 근사하고 least square로 계수를 구할 수 있음을 설명해야 한다.",
+      "core_terms": [
+        "선형근사",
+        "As",
+        "같은",
+        "1차식으로",
+        "입력-출력",
+        "B",
+        "차식",
+        "관계",
+        "근사",
+        "least"
+      ],
+      "support_terms": [
+        "square로",
+        "dynamic transfer function",
+        "spline approximation",
+        "static transfer function",
+        "piecewise linear approximation",
+        "lookup table",
+        "calibration data",
+        "polynomial fitting",
+        "외삽 오차",
+        "과적합",
+        "보정 데이터 품질",
+        "선형",
+        "transfer"
+      ],
+      "anchor_id": "sensor_linearization_transfer_function_approximation_a02",
+      "statement": "다항식 보간, 조각별 선형화 및 룩업 테이블 방식은 연산량과 메모리 정확도 간 트레이드오프를 가진다.",
+      "title": "센서 선형화와 전달함수 근사 앵커 2"
+    },
+    {
+      "id": "sensor_linearization_transfer_function_approximation_a03",
+      "name": "구간별 선형근사와 lookup table",
+      "expected": "입력 범위를 여러 구간으로 나누어 각 구간마다 다른 선형식을 적용하거나 lookup table로 보정값을 저장할 수 있음을 설명해야 한다.",
+      "core_terms": [
+        "구간별",
+        "선형근사",
+        "lookup",
+        "table",
+        "범위",
+        "여러",
+        "구간",
+        "나누어"
+      ],
+      "support_terms": [
+        "구간마다",
+        "다른",
+        "선형식",
+        "calibration data",
+        "외삽 오차",
+        "static transfer function",
+        "dynamic transfer function",
+        "piecewise linear approximation",
+        "lookup table",
+        "spline approximation",
+        "polynomial fitting",
+        "과적합",
+        "보정 데이터 품질",
+        "선형",
+        "보정",
+        "근사"
+      ],
+      "anchor_id": "sensor_linearization_transfer_function_approximation_a03",
+      "statement": "테일러 급수 전개 및 소신호 전달함수 근사는 국소 동작 영역에서의 이득과 동적 특성을 나타낸다.",
+      "title": "센서 선형화와 전달함수 근사 앵커 3"
+    },
+    {
+      "id": "sensor_linearization_transfer_function_approximation_a04",
+      "name": "비선형 근사",
+      "expected": "지수형, 로그형, 다항식, spline 근사 등을 사용하여 비선형 센서 특성을 모델링할 수 있음을 설명해야 한다.",
+      "core_terms": [
+        "비선형",
+        "근사",
+        "지수형",
+        "로그형",
+        "다항식",
+        "spline",
+        "등을",
+        "사용하여",
+        "센서",
+        "모델링할"
+      ],
+      "support_terms": [
+        "piecewise linear approximation",
+        "과적합",
+        "static transfer function",
+        "dynamic transfer function",
+        "lookup table",
+        "spline approximation",
+        "calibration data",
+        "polynomial fitting",
+        "외삽 오차",
+        "보정 데이터 품질",
+        "선형"
+      ],
+      "anchor_id": "sensor_linearization_transfer_function_approximation_a04",
+      "statement": "온도·편향 등 외란 드리프트가 존재하는 경우 보정 계수와 근사 오차 한계를 함께 관리해야 한다.",
+      "title": "센서 선형화와 전달함수 근사 앵커 4"
+    },
+    {
+      "id": "sensor_linearization_transfer_function_approximation_a05",
+      "name": "선정 기준과 오차",
+      "expected": "정확도, 보정 비용, 계산량, 메모리, 실시간성, 과적합, 외삽 오차를 고려하여 근사 방법을 선택해야 함을 설명해야 한다.",
+      "core_terms": [
+        "선정",
+        "오차",
+        "정확도",
+        "보정",
+        "비용",
+        "계산량",
+        "메모리",
+        "실시간성"
+      ],
+      "support_terms": [
+        "과적합",
+        "외삽",
+        "lookup table",
+        "보정 데이터 품질",
+        "static transfer function",
+        "dynamic transfer function",
+        "piecewise linear approximation",
+        "spline approximation",
+        "calibration data",
+        "polynomial fitting",
+        "외삽 오차",
+        "근사",
+        "transfer",
+        "function"
+      ],
+      "anchor_id": "sensor_linearization_transfer_function_approximation_a05",
+      "statement": "계측 채널 교정 범위와 샘플링 주기에 맞춰 선형화 모델 차수와 보간 구간을 선정한다.",
+      "title": "센서 선형화와 전달함수 근사 앵커 5"
+    }
+  ],
+  "revision_notes": [
+    "created_by=scripts/create_topic_pack.py",
+    "authored_10_anchors_sw07_split_phase3"
+  ]
+}

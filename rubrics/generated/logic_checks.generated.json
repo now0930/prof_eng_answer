@@ -1,5 +1,5 @@
 {
-  "version": "sha256-67ff196122fb5fe56ca7d17f4a416bf3c9e3baa2aa4f4f4c8823e6d96527d5b7-generated-topic-pack-logic-checks",
+  "version": "sha256-71c3b8b40065c9b6426080bd664797a8deb82c760321c87d9187d583baaa5751-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -72,6 +72,52 @@
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "camera_lidar_radar_perception_sensor_fusion_autonomous",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "카메라 라이다 레이다 인지 센서 퓨전",
+        "라이다 레이다 카메라 센서 융합 한계 비교",
+        "자율주행 인지 센서 퓨전 시공간 정합",
+        "camera_lidar_radar_perception_sensor_fusion_autonomous",
+        "camera lidar radar perception sensor fusion autonomous"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
       "de_claim_trust": {}
     },
     {
@@ -1188,6 +1234,52 @@
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "energy_harvesting_transduction_methods_power_management",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "에너지 하베스팅 변환 방식과 전력 관리",
+        "압전 열전 태양광 RF 에너지 하베스팅 비교",
+        "에너지 하베스팅 MPPT 커패시터 전력 관리 회로",
+        "energy_harvesting_transduction_methods_power_management",
+        "energy harvesting transduction methods power management"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
       "de_claim_trust": {}
     },
     {
@@ -2780,6 +2872,98 @@
       "de_claim_trust": {}
     },
     {
+      "topic_id": "measurement_repeatability_reproducibility",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "계측 반복성과 재현성",
+        "반복성 재현성 GRR 측정 시스템 변동",
+        "동일 조건 반복성 상이 조건 재현성 비교",
+        "measurement_repeatability_reproducibility",
+        "measurement repeatability reproducibility"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "mems_comb_drive_electrostatic_actuator",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "MEMS 빗살 구동 정전 구동기",
+        "빗살 구동 콤 드라이브 정전기력 변위",
+        "MEMS 정전 구동기 풀인 전압 빗살 전극",
+        "mems_comb_drive_electrostatic_actuator",
+        "mems comb drive electrostatic actuator"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
       "topic_id": "nyquist_stability_criterion_gain_phase_margin",
       "enabled": false,
       "topic_name": "Nyquist 안정도 판별과 이득·위상여유",
@@ -3430,6 +3614,52 @@
       }
     },
     {
+      "topic_id": "psd_position_sensitive_detector_principle_applications",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "PSD 위치감응검출기 원리와 응용",
+        "위치감응검출기 lateral effect 광전류 위치 연산",
+        "position sensitive detector 광점 위치 측정",
+        "psd_position_sensitive_detector_principle_applications",
+        "position sensitive detector principle applications"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
       "topic_id": "radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error",
       "enabled": false,
       "topic_name": "레이더식 레벨계의 FMCW·펄스 방식, 거리·레벨 측정원리, 유전율 영향 및 허위에코·설치오차",
@@ -3443,6 +3673,52 @@
       "de_claim_trust": {}
     },
     {
+      "topic_id": "ram_memory_architecture_timing_reliability_design",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "RAM 메모리 구조 타이밍과 신뢰성 설계",
+        "SRAM DRAM 메모리 타이밍 리프레시 ECC 설계",
+        "반도체 메모리 구조 접근시간 신뢰성 설계",
+        "ram_memory_architecture_timing_reliability_design",
+        "ram memory architecture timing reliability design"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
       "topic_id": "rectifier_source_inductance_commutation_overlap",
       "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
@@ -3453,6 +3729,52 @@
         "전원 인덕턴스 정류기 전류 중첩 현상",
         "rectifier_source_inductance_commutation_overlap",
         "rectifier source inductance commutation overlap"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "로봇 매니퓰레이터 자유도와 기구학 작업공간",
+        "로봇 자유도 전기구학 역기구학 자코비안",
+        "매니퓰레이터 작업공간 특이점 기구학 해석",
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace",
+        "robot manipulator degrees of freedom kinematics workspace"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
       "fatal_checks": [
@@ -4213,6 +4535,98 @@
       }
     },
     {
+      "topic_id": "sensor_linearization_transfer_function_approximation",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "센서 선형화와 전달함수 근사",
+        "비선형 센서 선형화 다항식 룩업 테이블 근사",
+        "센서 전달함수 근사 소신호 선형화",
+        "sensor_linearization_transfer_function_approximation",
+        "sensor linearization transfer function approximation"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "sensor_static_dynamic_performance_characteristics",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "센서 정적 및 동적 성능 특성",
+        "센서 감도 분해능 히스테리시스 선형성 오차",
+        "센서 시정수 상승시간 주파수 응답 동적 특성",
+        "sensor_static_dynamic_performance_characteristics",
+        "sensor static dynamic performance characteristics"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
       "topic_id": "sil_target_determination_risk_reduction_and_lifecycle",
       "enabled": false,
       "topic_name": "목표 SIL 결정·요구 위험감소·플랜트 안전수명주기",
@@ -4325,6 +4739,52 @@
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "smart_mcc_intelligent_motor_control_center_diagnostics",
+      "enabled": true,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_aliases": [
+        "스마트 MCC 지능형 전동기 제어반 진단",
+        "지능형 모터 컨트롤 센터 예지 진단 통신",
+        "스마트 MCC 전류 열화 절연 상태 감시",
+        "smart_mcc_intelligent_motor_control_center_diagnostics",
+        "smart mcc intelligent motor control center diagnostics"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [
+        {
+          "id": "iw_fatal_wireless_for_sis_esd",
+          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+          "patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+          ],
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+        }
+      ],
+      "major_checks": [
+        {
+          "id": "iw_major_missing_site_survey_and_battery",
+          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+          "patterns": [],
+          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+        }
+      ],
+      "question_type_checks": [
+        {
+          "id": "iw_qtype_design_selection_structure",
+          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+          "patterns": [],
+          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+        }
+      ],
+      "next_practice_points": [
+        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
       "de_claim_trust": {}
     },
     {
