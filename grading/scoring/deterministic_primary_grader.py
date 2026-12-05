@@ -461,22 +461,15 @@ def grade_deterministically(
         for row in requirements.get("findings", [])
     ]
     total = score["total_score"]
-    applied_ceiling = score.get("applied_ceiling")
-    raw_score = score.get("raw_score")
-    ceiling_bound = (
-        float(applied_ceiling)
-        if isinstance(applied_ceiling, (int, float))
-        and not isinstance(applied_ceiling, bool)
-        and isinstance(raw_score, (int, float))
-        and not isinstance(raw_score, bool)
-        and float(raw_score) > float(total)
-        else None
-    )
-    upper_range = min(25.0, total + 0.5)
-    if ceiling_bound is not None:
-        upper_range = min(upper_range, ceiling_bound)
+    upper_bound = 25.0
+    raw_ceiling = score.get("applied_ceiling")
+    if raw_ceiling is not None:
+        try:
+            upper_bound = min(upper_bound, float(raw_ceiling))
+        except (TypeError, ValueError, OverflowError):
+            pass
     score_range = (
-        f"{max(0.0, total - 0.5):.1f}~{upper_range:.1f}"
+        f"{max(0.0, total - 0.5):.1f}~{min(upper_bound, total + 0.5):.1f}"
     )
     if requirements["fatal_or_core_error"]:
         summary = (

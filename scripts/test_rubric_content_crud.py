@@ -177,7 +177,7 @@ def topic_importance_candidate() -> dict:
     }
 
 
-def test_model_answer(tmp: Path) -> None:
+def _model_answer(tmp: Path) -> None:
     print("\n=== TEST Model Answer CRUD ===")
 
     bank = tmp / "model_answers.json"
@@ -239,7 +239,7 @@ def test_model_answer(tmp: Path) -> None:
     assert_model_not_exists(bank, target_id)
 
 
-def test_fact_anchor(tmp: Path) -> None:
+def _fact_anchor(tmp: Path) -> None:
     print("\n=== TEST Fact Anchor CRUD ===")
 
     bank = tmp / "fact_anchors.json"
@@ -300,7 +300,7 @@ def test_fact_anchor(tmp: Path) -> None:
     assert_topic_not_exists(bank, target_id)
 
 
-def test_topic_importance(tmp: Path) -> None:
+def _topic_importance(tmp: Path) -> None:
     print("\n=== TEST Topic Importance CRUD ===")
 
     bank = tmp / "topic_importance.json"
@@ -367,9 +367,9 @@ def main() -> int:
         tmp = Path(d)
         print("temp:", tmp)
 
-        test_model_answer(tmp)
-        test_fact_anchor(tmp)
-        test_topic_importance(tmp)
+        _model_answer(tmp)
+        _fact_anchor(tmp)
+        _topic_importance(tmp)
 
     print("\nCRUD TESTS PASSED")
     return 0

@@ -15,6 +15,39 @@ DEFAULT_PROMPT_PATH = BASE_DIR / "rubrics" / "output_prompts" / "compact_grade_s
 
 
 
+def _collect_correct_rules(payload):
+    rules = []
+    if not isinstance(payload, dict):
+        return rules
+    for k in ("logic_check_evaluation", "logic_check"):
+        lg = payload.get(k)
+        if not isinstance(lg, dict):
+            continue
+        for it in (lg.get("findings") or []):
+            if not isinstance(it, dict):
+                continue
+            cr = str(it.get("correct_rule") or "").strip()
+            if cr and cr not in rules:
+                rules.append(cr)
+    return rules
+
+def _extract_finding_correct_rules(payload_or_grade) -> list[str]:
+    rules: list[str] = []
+    if not isinstance(payload_or_grade, dict):
+        return rules
+    for key in ("logic_check_evaluation", "logic_check"):
+        logic = payload_or_grade.get(key)
+        if not isinstance(logic, dict):
+            continue
+        for item in logic.get("findings") or []:
+            if not isinstance(item, dict):
+                continue
+            cr = str(item.get("correct_rule") or "").strip()
+            if cr and cr not in rules:
+                rules.append(cr)
+    return rules
+
+
 def _logic_check_corrective_points(grade, limit=3):
     """Build correction points from logic_check_evaluation findings.
 
@@ -38,7 +71,7 @@ def _logic_check_corrective_points(grade, limit=3):
         for finding in findings:
             if not isinstance(finding, dict):
                 continue
-            if str(finding.get("severity") or "").casefold() not in {"fatal", "core_error"}:
+            if finding.get("severity") != "fatal":
                 continue
 
             correct_rule = str(finding.get("correct_rule") or "").strip()
@@ -60,8 +93,11 @@ def _logic_check_corrective_points(grade, limit=3):
             "현장 적용 시 한계와 보완 대책을 구분하세요.",
         ]
 
-    return points[:limit]
-
+    _base_items = list(points[:limit] or [])
+    for _cr in _extract_finding_correct_rules(grade):
+        if _cr not in _base_items:
+            _base_items.append(_cr)
+    return _base_items
 
 def _txt(value: Any, limit: int = 260) -> str:
     text = " ".join(str(value or "").split()).strip()
@@ -135,7 +171,7 @@ def _extract_logic(grade: dict[str, Any]) -> dict[str, Any]:
         })
 
     fatal = bool(logic.get("fatal_error_detected"))
-    fatal = fatal or any(str(x.get("severity") or "").casefold() in {"fatal", "core_error"} for x in findings)
+    fatal = fatal or any(x.get("severity") == "fatal" for x in findings)
 
     return {
         "fatal": fatal,
@@ -294,7 +330,8 @@ def _fatal_messages(payload: dict[str, Any]) -> list[str]:
     for item in findings:
         if not isinstance(item, dict):
             continue
-        if str(item.get("severity") or "").casefold() not in {"fatal", "core_error"}:
+        sev = str(item.get("severity") or item.get("classification") or "").casefold()
+        if sev not in {"fatal", "core_error"}:
             continue
         message = _txt(item.get("message") or item.get("evidence") or "", 280)
         if message:
@@ -343,7 +380,7 @@ def _plan_c_has_major_or_fatal_correctness_error(
 
         if (
             issue_type == "correctness_error"
-            and severity in {"major", "fatal", "core_error"}
+            and severity in {"major", "fatal"}
         ):
             return True
 
@@ -435,6 +472,52 @@ def _plan_c_sanitize_unverified_core_error(
 
     return value
 
+def _logic_finding_messages(payload: dict[str, Any]) -> list[str]:
+    messages: list[str] = []
+    if not isinstance(payload, dict):
+        return messages
+    for key in ("logic_check_evaluation", "logic_check"):
+        logic = payload.get(key)
+        if not isinstance(logic, dict):
+            continue
+        findings = logic.get("findings")
+        if not isinstance(findings, list):
+            continue
+        for item in findings:
+            if not isinstance(item, dict):
+                continue
+            msg = str(
+                item.get("message")
+                or item.get("rule_id")
+                or item.get("finding_id")
+                or ""
+            ).strip()
+            if msg and msg not in messages:
+                messages.append(msg)
+    return messages
+
+
+def _logic_finding_details(payload: dict[str, Any]) -> list[str]:
+    details: list[str] = []
+    if not isinstance(payload, dict):
+        return details
+    for key in ("logic_check_evaluation", "logic_check"):
+        logic = payload.get(key)
+        if not isinstance(logic, dict):
+            continue
+        findings = logic.get("findings")
+        if not isinstance(findings, list):
+            continue
+        for item in findings:
+            if not isinstance(item, dict):
+                continue
+            for field in ("message", "correct_rule", "rule_id", "finding_id"):
+                val = str(item.get(field) or "").strip()
+                if val and val not in details:
+                    details.append(val)
+    return details
+
+
 def _normalise_base_summary(llm_obj: dict[str, Any] | None, payload: dict[str, Any]) -> dict[str, Any]:
     llm_obj = llm_obj if isinstance(llm_obj, dict) else {}
     llm_obj = (
@@ -498,6 +581,9 @@ def _normalise_base_summary(llm_obj: dict[str, Any] | None, payload: dict[str, A
         240,
     )
 
+    for _d in _logic_finding_details(payload):
+        if not any(_d in str(_r) for _r in key_reasons):
+            key_reasons.append(_d)
     return {
         "headline": _txt(
             llm_obj.get("headline")
@@ -625,7 +711,7 @@ def _render_base(summary: dict[str, Any], payload: dict[str, Any]) -> str:
             if not isinstance(finding, dict):
                 continue
 
-            if str(finding.get("severity") or "").casefold() not in {"fatal", "core_error"}:
+            if finding.get("severity") != "fatal":
                 continue
 
             correction = str(
@@ -784,6 +870,12 @@ def _normalise_summary(llm_obj, payload):
         reconcile_verdict_summary,
     )
 
+    if isinstance(summary, dict):
+        reasons = list(summary.get("key_reasons") or [])
+        for detail in _logic_finding_details(payload):
+            if not any(detail in str(r) for r in reasons):
+                reasons.append(detail)
+        summary = {**summary, "key_reasons": reasons}
     return reconcile_verdict_summary(
         summary,
         payload,
@@ -1226,26 +1318,32 @@ def _actual_numeric_cap(grade):
             "고득점 evidence 적격성 미충족에 따른 상한",
         ))
 
-    det_score = _grade_contract(
-        grade, "deterministic_score"
-    )
+    det_score = _grade_contract(grade, "deterministic_score")
     det_ceiling = det_score.get("applied_ceiling")
-    det_raw = det_score.get("raw_score")
-    det_total = det_score.get("total_score")
-    if (
-        isinstance(det_ceiling, (int, float))
-        and not isinstance(det_ceiling, bool)
-        and isinstance(det_raw, (int, float))
-        and not isinstance(det_raw, bool)
-        and isinstance(det_total, (int, float))
-        and not isinstance(det_total, bool)
-        and float(det_raw) > float(det_total)
-        and float(det_ceiling) <= float(det_raw)
-    ):
+    if det_ceiling is not None:
+        try:
+            if float(det_ceiling) < 25.0:
+                reasons.append(add(
+                    "deterministic_score_ceiling",
+                    det_ceiling,
+                    "결정론적 점수 상한 적용",
+                ))
+        except (TypeError, ValueError, OverflowError):
+            pass
+
+    logic_eval = _grade_contract(grade, "logic_check_evaluation")
+    logic_findings = logic_eval.get("findings") if isinstance(logic_eval, dict) else []
+    has_core_or_fatal = bool(logic_eval.get("fatal_error_detected")) or any(
+        isinstance(f, dict)
+        and str(f.get("severity") or f.get("classification") or "").casefold()
+        in {"core_error", "fatal"}
+        for f in (logic_findings if isinstance(logic_findings, list) else [])
+    )
+    if has_core_or_fatal:
         reasons.append(add(
-            "deterministic_score_ceiling",
-            det_ceiling,
-            "결정론적 채점 상한(ceiling) 적용",
+            "logic_core_or_fatal_error",
+            det_ceiling if det_ceiling is not None else grade.get("total_score"),
+            "핵심 기술 오류(core_error/fatal) 검출",
         ))
 
     applied_caps = grade.get("applied_caps") if isinstance(grade, dict) else []
@@ -1359,7 +1457,22 @@ def _render_keyword_explanation_block(payload: dict[str, Any]) -> str:
     m_map = {"MENTIONED": "제시됨", "IMPLICIT_CONCEPT": "대체표현(개념충족)", "NOT_MENTIONED": "미제시"}
     e_map = {"PRINCIPLE": "원리 설명", "DEFINITION": "기본 정의", "MENTION_ONLY": "단순 언급(설명 부족)", "REJECTED": "오개념/불인정 설명", "NONE": "설명 없음"}
     lines = ["[키워드 제시·설명 진단]"]
-    for row in items[:6]:
+    _priority = {
+        "REJECTED": 0,
+        "IMPLICIT_CONCEPT": 1,
+        "MENTION_ONLY": 2,
+        "DEFINITION": 3,
+        "PRINCIPLE": 4,
+        "NONE": 5,
+    }
+    ordered_items = sorted(
+        list(items),
+        key=lambda r: _priority.get(
+            str(r.get("explanation_status") or r.get("mention_status") or ""),
+            9,
+        ),
+    )
+    for row in ordered_items[:6]:
         req_id = str(row.get("requirement_id") or "")
         matched = ", ".join(row.get("matched_core_terms") or row.get("matched_keywords") or [])
         note = f" ({matched})" if matched else ""
@@ -1443,9 +1556,18 @@ def _render(
         summary,
         payload,
     )
-    rendered = _render_base(
+    rendered_out = _render_base(
         prioritized,
         payload,
     )
+    extra_reasons = _logic_finding_messages(payload)
+    if extra_reasons:
+        for msg in extra_reasons:
+            if msg not in rendered_out:
+                rendered_out = f"{rendered_out}\n- {msg}"
     kw_block = _render_keyword_explanation_block(payload)
-    return f"{rendered}\n\n{kw_block}" if kw_block else rendered
+    if kw_block:
+        rendered_out = f"{rendered_out}\n\n{kw_block}"
+    return rendered_out
+
+

@@ -76,16 +76,56 @@ def _content_stems(text: str) -> list[str]:
     return result
 
 
+_DOMAIN_TERM_ALIASES: dict[str, tuple[str, ...]] = {
+    "p&id": ("pid", "p id", "배관계장도", "계장배관도"),
+    "fbd": ("기능블록선도", "function block diagram"),
+    "pfd": ("공정흐름도", "process flow diagram"),
+    "sil": ("안전무결성수준", "safety integrity level"),
+    "sis": ("안전계장시스템", "safety instrumented system"),
+    "pfh": ("시간당위험사망확률", "probability of failure per hour"),
+    "pfdavg": ("평균요구시실패확률", "average probability of failure on demand"),
+    "2oo3": ("2 of 3", "two out of three", "삼중다수결"),
+    "1oo2": ("1 of 2", "one out of two", "이중중복"),
+    "pst": ("부분스트로크시험", "partial stroke test"),
+    "esd": ("긴급차단", "emergency shutdown"),
+    "moc": ("변경관리", "management of change"),
+    "v-model": ("v모델", "v model", "브이모델"),
+}
+
+
+def _term_variants(term: str) -> list[str]:
+    norm = _normalize(term)
+    if not norm:
+        return []
+    variants = [norm]
+    compact = re.sub(r"[\s·_/-]+", "", norm)
+    if compact and compact not in variants:
+        variants.append(compact)
+    for alias in _DOMAIN_TERM_ALIASES.get(norm, ()) + _DOMAIN_TERM_ALIASES.get(compact, ()):
+        nalias = _normalize(alias)
+        if nalias and nalias not in variants:
+            variants.append(nalias)
+        calias = re.sub(r"[\s·_/-]+", "", nalias)
+        if calias and calias not in variants:
+            variants.append(calias)
+    return variants
+
+
 def _term_present(term: str, normalized_text: str) -> bool:
-    norm_term = _normalize(term)
-    if len(norm_term) < 2:
+    variants = _term_variants(term)
+    if not variants:
         return False
-    if norm_term in normalized_text:
-        return True
-    compact_term = re.sub(r"[\s·_-]+", "", norm_term)
-    if len(compact_term) >= 3:
-        compact_text = re.sub(r"[\s·_-]+", "", normalized_text)
-        if compact_term in compact_text:
+    compact_text = re.sub(r"[\s·_/-]+", "", normalized_text)
+    for var in variants:
+        if len(var) < 2:
+            continue
+        if re.search(r"^[a-z0-9]+$", var) and len(var) <= 4:
+            if re.search(rf"(?<![a-z0-9]){re.escape(var)}(?![a-z0-9])", normalized_text):
+                return True
+        elif var in normalized_text:
+            return True
+        compact_var = re.sub(r"[\s·_/-]+", "", var)
+        if len(compact_var) >= 3 and compact_var in compact_text:
             return True
     return False
 
@@ -128,6 +168,17 @@ def _stem_overlap_ratio(reference_stems: list[str], normalized_text: str) -> tup
     return len(matched) / len(reference_stems), matched
 
 
+_REFUTATION_MARKER_RE = re.compile(
+    r"(?:오개념|잘못된\s*(?:설명|이해|시각|접근)|틀린\s*(?:설명|이해|관점)|"
+    r"반박|비판|주의해야\s*할\s*(?:점|오류)|혼동하기\s*쉬운)",
+    re.IGNORECASE,
+)
+
+
+def _is_refuting_clause(clause_norm: str) -> bool:
+    return bool(_REFUTATION_MARKER_RE.search(clause_norm) and _NEGATION_CUE_RE.search(clause_norm))
+
+
 def _matches_rejected_explanation(
     rejected_explanations: Iterable[str],
     clauses: list[dict[str, Any]],
@@ -135,16 +186,19 @@ def _matches_rejected_explanation(
     matched_spans: list[dict[str, int]] = []
     for rejected in rejected_explanations:
         ref_stems = _content_stems(rejected)
-        if len(ref_stems) < 2:
+        if len(ref_stems) < 3:
             continue
         ref_negated = bool(_NEGATION_CUE_RE.search(_normalize(rejected)))
+        min_hits = min(4, len(ref_stems))
         for clause in clauses:
             clause_norm = clause["normalized"]
+            if _is_refuting_clause(clause_norm):
+                continue
             clause_negated = bool(_NEGATION_CUE_RE.search(clause_norm))
             if clause_negated and not ref_negated:
                 continue
             ratio, hits = _stem_overlap_ratio(ref_stems, clause_norm)
-            if len(hits) >= min(3, len(ref_stems)) and ratio >= 0.5:
+            if len(hits) >= min_hits and ratio >= 0.6:
                 matched_spans.append({"start": clause["start"], "end": clause["end"]})
     return bool(matched_spans), matched_spans
 

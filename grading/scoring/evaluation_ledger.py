@@ -232,7 +232,7 @@ def _verified_defects(grade: dict[str, Any]) -> list[dict[str, Any]]:
         for row in (rows if isinstance(rows, list) else [])
         if isinstance(row, dict)
         and str(row.get("defect_type") or "").casefold() == "correctness_error"
-        and str(row.get("severity") or "").casefold() in {"major", "fatal", "core_error"}
+        and str(row.get("severity") or "").casefold() in {"core_error", "major", "fatal"}
         and str(row.get("owner_layer") or "C").upper() == "C"
     ]
     logic = _nested(grade, "logic_check_evaluation")
@@ -246,7 +246,7 @@ def _verified_defects(grade: dict[str, Any]) -> list[dict[str, Any]]:
         if not isinstance(finding, dict):
             continue
         severity = str(finding.get("severity") or "").casefold()
-        if severity not in {"major", "fatal", "core_error"}:
+        if severity not in {"core_error", "major", "fatal"}:
             continue
         finding_id = str(
             finding.get("rule_id")

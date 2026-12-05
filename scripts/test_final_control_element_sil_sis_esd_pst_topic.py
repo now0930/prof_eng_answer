@@ -313,7 +313,7 @@ def response_margin(allowed: float, measured: float) -> float:
     return (allowed - measured) / allowed
 
 
-def test_interval_margin(required: float, actual: float) -> float:
+def _interval_margin(required: float, actual: float) -> float:
     if required <= 0.0:
         raise ValueError
     return (required - actual) / required
@@ -1108,19 +1108,19 @@ def _formula_response_margin(
         response_margin(0.0, 1.0)
 
 
-def _formula_test_interval_margin(
+def _formula_interval_margin(
     testcase: unittest.TestCase,
 ) -> None:
     testcase.assertTrue(
         math.isclose(
-            test_interval_margin(10.0, 8.0),
+            _interval_margin(10.0, 8.0),
             0.2,
             rel_tol=0.0,
             abs_tol=1e-12,
         )
     )
     with testcase.assertRaises(ValueError):
-        test_interval_margin(0.0, 1.0)
+        _interval_margin(0.0, 1.0)
 
 
 def _formula_sff(
@@ -1152,7 +1152,7 @@ FORMULA_CASES: dict[
     "common_cause": _formula_common_cause,
     "response_time": _formula_response_time,
     "response_margin": _formula_response_margin,
-    "test_interval_margin": _formula_test_interval_margin,
+    "interval_margin": _formula_interval_margin,
     "safe_failure_fraction": _formula_sff,
 }
 
