@@ -548,6 +548,28 @@ def qualify(args: argparse.Namespace) -> Path:
         raise
 
 
+
+def _resolve_pytest_args(workers: int | None = None, single_core: bool = False) -> list[str]:
+    is_remote = bool(
+        os.environ.get("SSH_CONNECTION")
+        or os.environ.get("SSH_TTY")
+        or os.environ.get("CI")
+    )
+    if single_core or workers == 1 or (workers is None and is_remote):
+        return ["-n", "0"] if _has_xdist() else []
+    if workers is not None and workers > 1:
+        return ["-n", str(workers)] if _has_xdist() else []
+    return ["-n", "auto"] if _has_xdist() else []
+
+
+def _has_xdist() -> bool:
+    try:
+        import importlib.util
+        return importlib.util.find_spec("xdist") is not None
+    except Exception:
+        return False
+
+
 def _pytest_quarantine_nodes() -> list[str]:
     """Explicit user-approved legacy failures only; no wildcard suppression."""
     path = ROOT / "calibration" / "pytest_quarantine.json"
@@ -733,6 +755,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     validate_parser = sub.add_parser("validate", help="offline pytest-only validation for deployment")
+    validate_parser.add_argument("--workers", type=int, default=None, help="pytest worker count (default: multi-core locally, 1 on remote)")
+    validate_parser.add_argument("--single-core", action="store_true", help="force single-core execution")
     validate_parser.add_argument("--artifact-dir", type=Path)
 
     qualify_parser = sub.add_parser("qualify", help="optional provider accuracy/stability audit (not a deployment gate)")
