@@ -8,11 +8,14 @@ may use a validated proposal to replace D/E in the final 25-point grade.
 
 `grading.qualitative.de_shadow.evaluate_qualitative_de(question, answer,
 abc_result, topic_context, llm_call=None, model_metadata=None)` accepts an
-already completed deterministic A/B/C breakdown, requirement rows with literal
-answer spans, routed Topic IDs and optional verified Fact excerpts. The LLM
-receives these as context; answer text is untrusted data. The LLM response is a
-proposal, never an authority over A/B/C, `WRONG` or fatal findings. Only
-validated D/E proposals can change the deterministically recomputed total.
+completed deterministic A/B/C breakdown, requirement rows, routed Topic IDs,
+and a `verified_facts` list whose entries must be explicitly verified. The
+current deterministic grader passes an empty `verified_facts` list; supported
+requirement evidence and answer spans define the technical evidence boundary.
+Answer text is untrusted data. The LLM response is a proposal, never an
+authority over A/B/C, requirement states, `WRONG` or fatal findings. The
+separate opt-in adapter may apply validated D/E proposals and recompute the
+total.
 
 ## Output
 
@@ -25,12 +28,15 @@ carry a program-generated stable ID, quoted answer span, Topic ID, question,
 reason and expected explanation elements. They remain review candidates, not
 Master facts.
 
-The evaluator returns either `SHADOW_VALIDATED` (structurally validated but
-`semantic_truth_verified=false`) or `UNEVALUATED` with a reason code.
-`score_effect=none` in both cases. No `total_score` is emitted. If unavailable
-or invalid, D/E is **not** 0; it is unassessed. `model_metadata`, `input_hash`,
-`request_hash`, and provider-call count support repeated evaluation audits
-without publishing answer text.
+The evaluator returns `SHADOW_VALIDATED` when its structural and literal-span
+checks pass. This still means `semantic_truth_verified=false`; the checks do
+not establish that the reasoning is technically correct. Provider absence or
+invalid input/response returns the base `UNEVALUATED` status with a safe reason
+code. In either result the shadow evaluator itself has `score_effect=none` and
+emits no total. The scoring adapter records an unusable proposal as
+`qualitative_de_evaluation.status=FALLBACK` and uses the deterministic D/E
+scores; it does not replace them with zero. `model_metadata`, input/request
+hashes, and provider-call count support audits without publishing answer text.
 
 When `QUALITATIVE_DE_MODE=argon` enables the bounded production adapter, the
 Telegram `/provider` choice is also passed to this D/E call: `/provider clova`
@@ -51,8 +57,9 @@ A/B/C, and a fully supported choice with distinct grounds. The illustrative
 0–2/0–1 scores calibrate the scale; they are not model
 answers, live Topic facts, or expert labels. Current-question A/B/C and literal
 answer evidence take precedence. The example version is included in the hashed
-request, so later policy changes remain auditable. No example can authorize an
-LLM to change the deterministic result or the final score.
+request, so later policy changes remain auditable. The examples are calibration
+context only; score changes require a separate proposal to pass the program's
+validation and the opt-in adapter's application rules.
 
 `project_deterministic_shadow_input` forms the shadow scope from the owner
 Topic IDs of already established requirement rows. It does **not** pass all

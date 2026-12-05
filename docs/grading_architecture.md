@@ -41,28 +41,18 @@ Source of truth는 `rubrics/scoring_model/default.json`이다.
 
 ```text
 Telegram /grade
-  → bot.py 원문 보존과 grade_submission_normalizer.py
-  → grading_identity.py
-  → question-only deterministic Question Type lens
-  → grading_agents.py 공통 정규화 경계
-  → LLM provider routing
-  → semantic grading과 3인 rater 합성
-  → Fact Anchor / Model Answer evidence
-  → explicit requirement coverage
-  → Logic Check / deterministic checker
-  → verified defect reconciliation
-  → canonical evaluation ledger
-  → single-owner layer evidence guard
-  → Difficulty Strategy / recommended ceiling
-  → final score reconciliation
-  → final coverage persistence
-  → verdict_consistency.py
-  → evidence-based confidence / strong calibration
-  → grade.json 저장
-  → 동일 객체를 Telegram formatter에 전달
+  → 원문 보존·제출 정규화·문제문 기반 Topic routing
+  → canonical claim 및 질문 요구 evidence 추출
+  → deterministic requirement evaluation (SATISFIED/PARTIAL/WRONG/MISSING)
+  → deterministic score evidence: A/B/C/D/E
+  → 기존 limit·fatal·ceiling·pass 정책
+  → 선택적 QUALITATIVE_DE_MODE=argon D/E 제안 검증 및 D/E 교체
+  → final grading decision / consistency 검증
+  → canonical evaluation ledger (점수 변경 없는 projection)
+  → grade.json 저장·Telegram formatter
 ```
 
-`grading_agents.py`가 최초 최종화한 뒤 `bot.py`에서도 final persistence guard를 수행한다. score-bearing field는 저장 직전에 다시 일관성을 확인한다.
+결정론적 primary grader가 요구 상태와 A/B/C/D/E 점수를 계산한다. 기본 정성 D/E 모드는 꺼져 있으며, `argon`은 명시적으로 선택할 때만 실행된다. 이 선택 경로는 검증된 제안의 D/E를 함께 대체하며 문제 의도 기반 D-only 보정은 현재 별도 구현되어 있지 않다. LLM은 A/B/C, 요구 상태, fatal, 최종 판정을 소유하지 않는다. `bot.py`는 확정 grade 저장 전 persistence/consistency guard를 수행하며 Telegram에는 최종 grade 객체를 전달한다.
 
 
 ### 3.1 제출문 정규화 계약
@@ -91,15 +81,17 @@ submission_normalization.json
 
 공통 `grading_agents.py` 경계도 동일 normalizer를 적용한다. 정규화 결과는 idempotent해야 하며 같은 입력을 반복 정규화해도 결과가 변하지 않아야 한다.
 
-## 4. 3인 layer 평가
+## 4. Layer 점수 근거
 
-| 채점자 | 중점 |
+| Layer | 현재 점수 근거 |
 |---|---|
-| 교수 채점자 | 원리, 개념 정확성, 체계성 |
-| 기술사 채점자 | 현장 절차, 적용 조건, 리스크, 검증 |
-| 기업 임원 채점자 | 비용, 유지보수성, 기존 설비 영향, 실현 가능성 |
+| A | 답안의 구조·목차·전개 cue |
+| B | 결정론적으로 평가한 요구사항 coverage |
+| C | 요구사항의 정확성 상태와 중요도 |
+| D | 답안의 판단 관계 evidence cue; 선택적 정성 경로에서는 D1/D2/D3 제안 |
+| E | 답안의 연결 cue; 선택적 정성 경로에서는 E1/E2 제안 |
 
-Layer별 가중치는 `rubrics/scoring_model/default.json`이 기준이다. 단순 평균, layer 가중 점수와 실제 적용된 cap 이후 최종 점수는 구분한다.
+배점과 layer limit은 `rubrics/scoring_model/default.json` 및 `deterministic_score_engine.py`가 기준이다. 결정론 D 점수는 [`deterministic_score_evidence.py`](../grading/scoring/deterministic_score_evidence.py), 선택적 D/E 제안은 [`de_shadow.py`](../grading/qualitative/de_shadow.py)에서 계산·검증한다. 정성 제안은 의미적 진실을 자동 증명하지 않으며, program-owned cap/fatal/pass 규칙이 우선한다.
 
 ## 5. Question Type
 

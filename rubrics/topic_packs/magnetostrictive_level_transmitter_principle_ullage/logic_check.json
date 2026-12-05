@@ -1,0 +1,60 @@
+{
+  "topic_id": "magnetostrictive_level_transmitter_principle_ullage",
+  "title": "자기변형식 레벨계(Magnetostrictive Level Measurement) 측정 원리·Ullage·GWR 비교",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "FIELD_APPLICATION",
+    "topic_name": "자기변형식 레벨계(Magnetostrictive Level Measurement) 측정 원리·Ullage·GWR 비교",
+    "topic_aliases": [
+      "자기변형식 레벨계",
+      "자기변형 레벨 측정기",
+      "Magnetostrictive Level Transmitter",
+      "Magnetostrictive Level Measurement",
+      "Magnetostrictive 레벨 측정기",
+      "Magneto Strictive 레벨 측정기"
+    ],
+    "question_type": "PRINCIPLE_INTERPRETATION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "Interrogation Pulse → 자기장 상호작용 → Torsional Stress Pulse → Dampener 흡수/상부 검출 및 Time of Flight",
+      "Ullage(d = v × Δt) 및 기준 높이 기반 Level 환산(L = H − d)과 참고 속도(~2,850 m/s)의 거리 오차 감소·교정 안정성",
+      "Dual Float(Light/Heavy) Interface 측정, GWR·초음파 비교, Mechanical Interference(Fouling/Sludge → Float Binding/Sticking)"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "Sensing Head, Waveguide, Magnetic Float, Dampener 구성과 Interrogation Pulse + 자계 상호작용에 의한 Torsional Stress Pulse 및 Time of Flight",
+      "Ullage(d = v × Δt)와 Level(L = H − d) 환산, 느린 파동 속도의 거리 환산 오차 감소와 동일 금속 Waveguide 전파의 교정 안정성",
+      "Dual Float Interface 측정, GWR/초음파 비교, Suspended Solids/Sludge/Fouling에 의한 Float Binding/Sticking 한계"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "ms_mechanical_torque_tube_confusion",
+        "description": "명시적 오답 주장: Float가 Waveguide에 기계적으로 연결되어 토크를 전달해야 비틀림파가 발생한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "ms_timer_resolution_misconception",
+        "description": "명시적 오답 주장: 탄성파 속도가 느리기 때문에 타이머 자체의 시간 분해능이 향상된다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      }
+    ],
+    "safe_conditions": [
+      "비접촉 자기 결합과 Torsional Stress Pulse 도달 시간 계측을 구분하고 Dampener·Ullage·Dual Float·Binding 인과를 정확히 연결한다.",
+      "오개념을 인용해 교정하는 서술이나 원서에 명시되지 않은 과도한 단정을 피한 서술을 안전하게 취급한다."
+    ],
+    "false_positive_cautions": [
+      "오개념을 인용한 뒤 교정·부정하는 표현은 오류 주장으로 보지 않는다.",
+      "문항에서 요구하지 않은 세부 항목 누락을 fatal로 처리하지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "원서 20.5.4 기반 구성·Dual Float·GWR 비교·Mechanical Interference 기준 반영"
+  ]
+}

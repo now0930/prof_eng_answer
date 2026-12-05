@@ -1,5 +1,5 @@
 {
-  "version": "sha256-076d6d767c78524bee87eca523afd4e7378d47340faff3dc353c7cdfeb917627-generated-topic-pack-model-answers",
+  "version": "sha256-336ee21c6f3aa483a56821d5a891f6b39c20dee9fff0523f117f9359c2d5e421-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -20748,6 +20748,133 @@
         "기계계와 신호조절기 필터 대역폭의 응답·리플 절충을 설명한다.",
         "RVDT의 측정량과 제조사별 선형각 범위 조건을 LVDT와 구분한다.",
         "질문에 해당하는 경우 변환원리 비교와 측정사슬 교정·추적성을 연결한다."
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "magnetostrictive_level_transmitter_principle_ullage",
+      "title_ko": "자기변형식 레벨계(Magnetostrictive Level Measurement) 측정 원리·Ullage·GWR 비교",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "expected_question_patterns": [
+        {
+          "pattern": "자기변형식 레벨계의 측정 원리, 특징 및 GWR 방식과 비교한 장점과 한계점을 설명하시오.",
+          "required_anchor_ids": [
+            "ms_principle_torsional_wave_tof",
+            "ms_wave_velocity_and_medium_stability",
+            "ms_dual_float_interface_and_gwr_comparison",
+            "ms_mechanical_interference_binding_limit"
+          ]
+        },
+        {
+          "pattern": "자기변형식 레벨계의 비틀림 응력 펄스 원리와 Ullage–Level 환산, Interface 측정 및 한계를 설명하시오.",
+          "required_anchor_ids": [
+            "ms_principle_torsional_wave_tof",
+            "ms_ullage_level_conversion",
+            "ms_dual_float_interface_and_gwr_comparison",
+            "ms_mechanical_interference_binding_limit"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "개요 및 구성",
+          "intent": "자기변형식 Float형 Time-of-Flight 원리와 Sensing Head, Waveguide, Magnetic Float, Dampener 구성을 제시한다.",
+          "anchor_refs": [
+            "ms_principle_torsional_wave_tof"
+          ]
+        },
+        {
+          "section": "측정 원리 및 Ullage–Level 환산",
+          "intent": "Interrogation Pulse와 Float 자계 상호작용으로 발생한 Torsional Stress Pulse의 양방향 전파·Dampener 흡수·상부 검출 및 d = v × Δt, L = H − d 환산을 설명한다.",
+          "anchor_refs": [
+            "ms_principle_torsional_wave_tof",
+            "ms_ullage_level_conversion"
+          ]
+        },
+        {
+          "section": "특징·안정성·Dual Float Interface 및 GWR 비교",
+          "intent": "느린 전파 속도(~2,850 m/s 참고)의 거리 오차 감소와 동일 금속 Waveguide 교정 안정성, Light/Heavy Float Interface 측정 및 GWR·초음파 비교를 정리한다.",
+          "anchor_refs": [
+            "ms_wave_velocity_and_medium_stability",
+            "ms_dual_float_interface_and_gwr_comparison"
+          ]
+        },
+        {
+          "section": "한계 및 유지관리",
+          "intent": "Mechanical Interference와 Suspended Solids/Sludge/Fouling으로 인한 Float Binding/Sticking 및 추종 불량·점검 계획을 설명한다.",
+          "anchor_refs": [
+            "ms_mechanical_interference_binding_limit"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "Interrogation Pulse → 자계 상호작용 → Torsional Stress Pulse → 하부 Dampener/상부 Sensing Head Time of Flight → Ullage/Level 인과를 명확히 서술한다.",
+        "느린 파동 속도의 거리 환산 오차 감소와 동일 금속 Waveguide 전파에 따른 교정 안정성을 연결한다.",
+        "Light/Heavy Dual Float를 통한 Total/Interface Level 측정, GWR 비교, Fouling/Sludge에 따른 Float Binding/Sticking 한계를 구체적으로 제시한다."
+      ],
+      "common_missing_points": [
+        "하부 Dampener 흡수 및 상부 Sensing Head 검출·Ullage(d = v × Δt) → Level(L = H − d) 환산 과정을 누락한다.",
+        "Light Float / Heavy Float를 통한 Total Level 및 Interface Level 동시 측정 원리를 생략한다.",
+        "Mechanical Interference(작은 간극, Suspended Solids/Sludge/Fouling → Float Binding/Sticking)를 추종 불량·유지관리와 연결하지 않는다."
+      ],
+      "routing_aliases": [
+        "자기변형식 레벨계",
+        "자기변형 레벨 측정기",
+        "Magnetostrictive Level Transmitter",
+        "Magnetostrictive Level Measurement",
+        "Magnetostrictive 레벨 측정기",
+        "Magneto Strictive 레벨 측정기"
+      ],
+      "routing_field_points": [
+        "자기변형식 레벨계 interrogation pulse waveguide torsional stress pulse time of flight",
+        "ullage d = v * delta_t 및 탱크 기준 높이 기반 level L = H - d 환산",
+        "느린 탄성파 전파 속도(~2,850 m/s)에 따른 거리 오차 감소와 동일 금속 waveguide 교정 안정성",
+        "light float heavy float 이중 float를 통한 total level 및 액액 interface level 동시 측정",
+        "gwr 및 초음파식 비교와 fouling sludge suspended solids로 인한 float binding sticking 한계"
+      ],
+      "revision_notes": [
+        "원서 20.5.4 기반 권장 목차 및 고득점/누락 포인트 반영"
+      ],
+      "id": "magnetostrictive_level_transmitter_principle_ullage_COMPARE_v1",
+      "title": "자기변형식 레벨계(Magnetostrictive Level Measurement) 측정 원리·Ullage·GWR 비교",
+      "question_examples": [],
+      "topic_aliases": [
+        "자기변형식 레벨계",
+        "자기변형 레벨 측정기",
+        "Magnetostrictive Level Transmitter",
+        "Magnetostrictive Level Measurement",
+        "Magnetostrictive 레벨 측정기",
+        "Magneto Strictive 레벨 측정기"
+      ],
+      "expected_structure": [
+        "개요 및 구성",
+        "측정 원리 및 Ullage–Level 환산",
+        "특징·안정성·Dual Float Interface 및 GWR 비교",
+        "한계 및 유지관리"
+      ],
+      "model_answer_outline": [
+        "자기변형식 Float형 Time-of-Flight 원리와 Sensing Head, Waveguide, Magnetic Float, Dampener 구성을 제시한다.",
+        "Interrogation Pulse와 Float 자계 상호작용으로 발생한 Torsional Stress Pulse의 양방향 전파·Dampener 흡수·상부 검출 및 d = v × Δt, L = H − d 환산을 설명한다.",
+        "느린 전파 속도(~2,850 m/s 참고)의 거리 오차 감소와 동일 금속 Waveguide 교정 안정성, Light/Heavy Float Interface 측정 및 GWR·초음파 비교를 정리한다.",
+        "Mechanical Interference와 Suspended Solids/Sludge/Fouling으로 인한 Float Binding/Sticking 및 추종 불량·점검 계획을 설명한다."
+      ],
+      "high_score_features": [
+        "Interrogation Pulse → 자계 상호작용 → Torsional Stress Pulse → 하부 Dampener/상부 Sensing Head Time of Flight → Ullage/Level 인과를 명확히 서술한다.",
+        "느린 파동 속도의 거리 환산 오차 감소와 동일 금속 Waveguide 전파에 따른 교정 안정성을 연결한다.",
+        "Light/Heavy Dual Float를 통한 Total/Interface Level 측정, GWR 비교, Fouling/Sludge에 따른 Float Binding/Sticking 한계를 구체적으로 제시한다."
+      ],
+      "low_score_patterns": [
+        "하부 Dampener 흡수 및 상부 Sensing Head 검출·Ullage(d = v × Δt) → Level(L = H − d) 환산 과정을 누락한다.",
+        "Light Float / Heavy Float를 통한 Total Level 및 Interface Level 동시 측정 원리를 생략한다.",
+        "Mechanical Interference(작은 간극, Suspended Solids/Sludge/Fouling → Float Binding/Sticking)를 추종 불량·유지관리와 연결하지 않는다."
+      ],
+      "field_connection_points": [
+        "자기변형식 레벨계 interrogation pulse waveguide torsional stress pulse time of flight",
+        "ullage d = v * delta_t 및 탱크 기준 높이 기반 level L = H - d 환산",
+        "느린 탄성파 전파 속도(~2,850 m/s)에 따른 거리 오차 감소와 동일 금속 waveguide 교정 안정성",
+        "light float heavy float 이중 float를 통한 total level 및 액액 interface level 동시 측정",
+        "gwr 및 초음파식 비교와 fouling sludge suspended solids로 인한 float binding sticking 한계"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },
