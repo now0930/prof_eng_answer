@@ -1,0 +1,182 @@
+{
+  "topic_id": "gpib_scpi_instrumentation_communication",
+  "title": "GPIB와 SCPI 계측 장비 통신",
+  "anchors": [
+    {
+      "id": "gpib_scpi_instrumentation_communication_a01",
+      "name": "GPIB의 정의",
+      "expected": "GPIB는 IEEE 488 기반의 계측 장비용 디지털 병렬 통신 인터페이스임을 설명해야 한다.",
+      "core_terms": [
+        "GPIB",
+        "IEEE",
+        "488",
+        "기반",
+        "계측",
+        "장비용",
+        "디지털",
+        "병렬"
+      ],
+      "support_terms": [
+        "GPIB는",
+        "IEEE 488",
+        "장비별 명령 호환성",
+        "SCPI",
+        "SCPI command",
+        "Talker, Listener, Controller",
+        "계측 장비 자동화",
+        "test sequence",
+        "timeout과 응답 지연",
+        "remote calibration",
+        "legacy 장비 연계",
+        "장비"
+      ],
+      "anchor_id": "gpib_scpi_instrumentation_communication_a01",
+      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
+      "keywords": [],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "id": "gpib_scpi_instrumentation_communication_a02",
+      "name": "GPIB 구성과 488 기반의 계측 장비용 디지털 병렬 통신 인터페이스임을 설명해야 한다.",
+      "expected": "GPIB 구성과 488 기반의 계측 장비용 디지털 병렬 통신 인터페이스임을 설명해야 한다.을 설명해야 한다.",
+      "core_terms": [
+        "GPIB",
+        "488",
+        "기반",
+        "계측",
+        "장비용",
+        "디지털",
+        "병렬",
+        "통신"
+      ],
+      "support_terms": [
+        "SCPI command",
+        "timeout과 응답 지연",
+        "SCPI",
+        "IEEE 488",
+        "Talker, Listener, Controller",
+        "계측 장비 자동화",
+        "test sequence",
+        "장비별 명령 호환성",
+        "remote calibration",
+        "legacy 장비 연계",
+        "장비",
+        "인터페이스"
+      ],
+      "anchor_id": "gpib_scpi_instrumentation_communication_a02",
+      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
+      "keywords": [],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "id": "gpib_scpi_instrumentation_communication_a03",
+      "name": "GPIB 구성과 역할",
+      "expected": "Controller, Talker, Listener, Device의 역할과 버스 구조 연결을 설명해야 한다.",
+      "core_terms": [
+        "GPIB",
+        "Controller",
+        "Talker",
+        "Listener",
+        "Device",
+        "버스",
+        "구조",
+        "연결"
+      ],
+      "support_terms": [
+        "Device의",
+        "Talker, Listener, Controller",
+        "remote calibration",
+        "SCPI",
+        "IEEE 488",
+        "SCPI command",
+        "계측 장비 자동화",
+        "test sequence",
+        "장비별 명령 호환성",
+        "timeout과 응답 지연",
+        "legacy 장비 연계",
+        "계측 장비 통신",
+        "instrumentation communication"
+      ],
+      "anchor_id": "gpib_scpi_instrumentation_communication_a03",
+      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
+      "keywords": [],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "id": "gpib_scpi_instrumentation_communication_a04",
+      "name": "SCPI의 정의",
+      "expected": "SCPI는 프로그래밍 가능한 계측 장비를 제어하기 위한 표준 문자 기반 명령어 체계임을 설명해야 한다.",
+      "core_terms": [
+        "SCPI",
+        "프로그래밍",
+        "가능한",
+        "계측",
+        "장비",
+        "제어하기",
+        "표준",
+        "문자"
+      ],
+      "support_terms": [
+        "SCPI는",
+        "계측 장비 자동화",
+        "legacy 장비 연계",
+        "GPIB",
+        "IEEE 488",
+        "SCPI command",
+        "Talker, Listener, Controller",
+        "test sequence",
+        "장비별 명령 호환성",
+        "timeout과 응답 지연",
+        "remote calibration",
+        "제어",
+        "명령"
+      ],
+      "anchor_id": "gpib_scpi_instrumentation_communication_a04",
+      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
+      "keywords": [],
+      "required": true,
+      "weight": 1.0
+    },
+    {
+      "id": "gpib_scpi_instrumentation_communication_a05",
+      "name": "인터페이스와 명령어의 구분",
+      "expected": "GPIB는 통신 인터페이스이고 SCPI는 장비 제어 명령어 체계이며, SCPI는 GPIB 외에도 RS-232, USB, LAN에서 사용할 수 있음을 설명해야 한다.",
+      "core_terms": [
+        "인터페이스",
+        "명령어",
+        "GPIB",
+        "통신",
+        "SCPI",
+        "장비",
+        "제어",
+        "체계"
+      ],
+      "support_terms": [
+        "GPIB는",
+        "SCPI는",
+        "test sequence",
+        "IEEE 488",
+        "SCPI command",
+        "Talker, Listener, Controller",
+        "계측 장비 자동화",
+        "장비별 명령 호환성",
+        "timeout과 응답 지연",
+        "remote calibration",
+        "legacy 장비 연계",
+        "사용"
+      ],
+      "anchor_id": "gpib_scpi_instrumentation_communication_a05",
+      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
+      "keywords": [],
+      "required": true,
+      "weight": 1.0
+    }
+  ],
+  "revision_notes": [
+    "created_by=scripts/create_topic_pack.py",
+    "authored_10_anchors_sw07_split_phase3"
+  ]
+}

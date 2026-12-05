@@ -1,5 +1,5 @@
 {
-  "version": "sha256-a436f8f509bcce9eda18bdfd7ae22b92f74a3a5b01e463a0add0a23190977acd-generated-topic-pack-model-answers",
+  "version": "sha256-67ff196122fb5fe56ca7d17f4a416bf3c9e3baa2aa4f4f4c8823e6d96527d5b7-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -11659,6 +11659,142 @@
     },
     {
       "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "gpib_scpi_instrumentation_communication",
+      "title_ko": "GPIB와 SCPI 계측 장비 통신",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "expected_question_patterns": [
+        {
+          "id": "gpib_scpi_instrumentation_communication_a01",
+          "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+          "required_anchor_ids": [
+            "gpib_scpi_instrumentation_communication_a01",
+            "gpib_scpi_instrumentation_communication_a02",
+            "gpib_scpi_instrumentation_communication_a03",
+            "gpib_scpi_instrumentation_communication_a04",
+            "gpib_scpi_instrumentation_communication_a05"
+          ]
+        },
+        {
+          "id": "gpib_scpi_instrumentation_communication_a02",
+          "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+          "required_anchor_ids": [
+            "gpib_scpi_instrumentation_communication_a02",
+            "gpib_scpi_instrumentation_communication_a03",
+            "gpib_scpi_instrumentation_communication_a04",
+            "gpib_scpi_instrumentation_communication_a05",
+            "gpib_scpi_instrumentation_communication_a01"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 개요 및 도입 배경",
+          "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+          "anchor_refs": [
+            "gpib_scpi_instrumentation_communication_a03"
+          ]
+        },
+        {
+          "section": "2. 신뢰성 확보 원리 및 표준 비교",
+          "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+          "anchor_refs": [
+            "gpib_scpi_instrumentation_communication_a04",
+            "gpib_scpi_instrumentation_communication_a05",
+            "gpib_scpi_instrumentation_communication_a01",
+            "gpib_scpi_instrumentation_communication_a02"
+          ]
+        },
+        {
+          "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+          "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+          "anchor_refs": [
+            "gpib_scpi_instrumentation_communication_a05",
+            "gpib_scpi_instrumentation_communication_a01",
+            "gpib_scpi_instrumentation_communication_a02",
+            "gpib_scpi_instrumentation_communication_a03"
+          ]
+        },
+        {
+          "section": "4. 적용 한계 및 결론",
+          "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+          "anchor_refs": [
+            "gpib_scpi_instrumentation_communication_a01"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "common_missing_points": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "routing_aliases": [
+        "GPIB와 SCPI 계측 장비 통신",
+        "IEEE-488 GPIB 버스 핸드셰이크 계측 통신",
+        "SCPI 계측기 제어 명령어 트리 구조",
+        "gpib_scpi_instrumentation_communication",
+        "gpib scpi instrumentation communication"
+      ],
+      "routing_field_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_model_answer_sw07_split_phase3"
+      ],
+      "id": "gpib_scpi_instrumentation_communication_COMPARE_v1",
+      "title": "GPIB와 SCPI 계측 장비 통신",
+      "question_examples": [],
+      "topic_aliases": [
+        "GPIB와 SCPI 계측 장비 통신",
+        "IEEE-488 GPIB 버스 핸드셰이크 계측 통신",
+        "SCPI 계측기 제어 명령어 트리 구조",
+        "gpib_scpi_instrumentation_communication",
+        "gpib scpi instrumentation communication"
+      ],
+      "expected_structure": [
+        "1. 개요 및 도입 배경",
+        "2. 신뢰성 확보 원리 및 표준 비교",
+        "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+        "4. 적용 한계 및 결론"
+      ],
+      "model_answer_outline": [
+        "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+        "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+        "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+        "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다."
+      ],
+      "high_score_features": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "low_score_patterns": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "field_connection_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
       "topic_id": "hazardous_area_explosion_protection_intrinsic_safety_equipment_selection",
       "title_ko": "위험장소 방폭 방식, 본질안전 회로 및 계측기기 선정",
       "question_type": "COMPARE_SELECTION",
@@ -14335,6 +14471,142 @@
     },
     {
       "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "induction_motor_dq_reference_frame_equivalent_circuit",
+      "title_ko": "유도전동기의 d-q 좌표변환과 회전좌표계 등가회로",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "expected_question_patterns": [
+        {
+          "id": "induction_motor_dq_reference_frame_equivalent_circuit_a01",
+          "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+          "required_anchor_ids": [
+            "induction_motor_dq_reference_frame_equivalent_circuit_a01",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a02",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a03",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a04",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a05"
+          ]
+        },
+        {
+          "id": "induction_motor_dq_reference_frame_equivalent_circuit_a02",
+          "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+          "required_anchor_ids": [
+            "induction_motor_dq_reference_frame_equivalent_circuit_a02",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a03",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a04",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a05",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a01"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 개요 및 도입 배경",
+          "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+          "anchor_refs": [
+            "induction_motor_dq_reference_frame_equivalent_circuit_a03"
+          ]
+        },
+        {
+          "section": "2. 신뢰성 확보 원리 및 표준 비교",
+          "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+          "anchor_refs": [
+            "induction_motor_dq_reference_frame_equivalent_circuit_a04",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a05",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a01",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a02"
+          ]
+        },
+        {
+          "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+          "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+          "anchor_refs": [
+            "induction_motor_dq_reference_frame_equivalent_circuit_a05",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a01",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a02",
+            "induction_motor_dq_reference_frame_equivalent_circuit_a03"
+          ]
+        },
+        {
+          "section": "4. 적용 한계 및 결론",
+          "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+          "anchor_refs": [
+            "induction_motor_dq_reference_frame_equivalent_circuit_a01"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "common_missing_points": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "routing_aliases": [
+        "유도전동기의 d-q 좌표변환과 회전좌표계 등가회로",
+        "유도전동기 d-q 좌표변환 동기회전좌표계",
+        "유도전동기 Clarke Park 변환 벡터제어 등가회로",
+        "induction_motor_dq_reference_frame_equivalent_circuit",
+        "induction motor dq reference frame equivalent circuit"
+      ],
+      "routing_field_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_model_answer_sw07_split_phase3"
+      ],
+      "id": "induction_motor_dq_reference_frame_equivalent_circuit_COMPARE_v1",
+      "title": "유도전동기의 d-q 좌표변환과 회전좌표계 등가회로",
+      "question_examples": [],
+      "topic_aliases": [
+        "유도전동기의 d-q 좌표변환과 회전좌표계 등가회로",
+        "유도전동기 d-q 좌표변환 동기회전좌표계",
+        "유도전동기 Clarke Park 변환 벡터제어 등가회로",
+        "induction_motor_dq_reference_frame_equivalent_circuit",
+        "induction motor dq reference frame equivalent circuit"
+      ],
+      "expected_structure": [
+        "1. 개요 및 도입 배경",
+        "2. 신뢰성 확보 원리 및 표준 비교",
+        "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+        "4. 적용 한계 및 결론"
+      ],
+      "model_answer_outline": [
+        "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+        "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+        "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+        "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다."
+      ],
+      "high_score_features": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "low_score_patterns": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "field_connection_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
       "topic_id": "industrial_ai_machine_learning_anomaly_predictive_maintenance_model_lifecycle",
       "title_ko": "산업 AI·Machine Learning, 이상탐지, 예지보전 및 모델 수명주기",
       "question_type": "PRINCIPLE_INTERPRETATION",
@@ -16317,7 +16589,9 @@
         "산업용 무선 통신 신뢰성 확보 원리",
         "산업용 무선 계측망 사이트 서베이 배터리 수명주기",
         "industrial_wireless_hart_isa100",
-        "industrial wireless hart isa100"
+        "industrial wireless hart isa100",
+        "WirelessHART, ISA100.11a",
+        "산업용 무선 계측망"
       ],
       "routing_field_points": [
         "산업용 무선 통신 WirelessHART ISA100.11a",
@@ -16340,7 +16614,9 @@
         "산업용 무선 통신 신뢰성 확보 원리",
         "산업용 무선 계측망 사이트 서베이 배터리 수명주기",
         "industrial_wireless_hart_isa100",
-        "industrial wireless hart isa100"
+        "industrial wireless hart isa100",
+        "WirelessHART, ISA100.11a",
+        "산업용 무선 계측망"
       ],
       "expected_structure": [
         "1. 개요 및 도입 배경",
@@ -22020,6 +22296,142 @@
     },
     {
       "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "photodiode_light_sensor_operation_modes",
+      "title_ko": "포토다이오드 광센서 동작 모드",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "expected_question_patterns": [
+        {
+          "id": "photodiode_light_sensor_operation_modes_a01",
+          "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+          "required_anchor_ids": [
+            "photodiode_light_sensor_operation_modes_a01",
+            "photodiode_light_sensor_operation_modes_a02",
+            "photodiode_light_sensor_operation_modes_a03",
+            "photodiode_light_sensor_operation_modes_a04",
+            "photodiode_light_sensor_operation_modes_a05"
+          ]
+        },
+        {
+          "id": "photodiode_light_sensor_operation_modes_a02",
+          "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+          "required_anchor_ids": [
+            "photodiode_light_sensor_operation_modes_a02",
+            "photodiode_light_sensor_operation_modes_a03",
+            "photodiode_light_sensor_operation_modes_a04",
+            "photodiode_light_sensor_operation_modes_a05",
+            "photodiode_light_sensor_operation_modes_a01"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 개요 및 도입 배경",
+          "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+          "anchor_refs": [
+            "photodiode_light_sensor_operation_modes_a03"
+          ]
+        },
+        {
+          "section": "2. 신뢰성 확보 원리 및 표준 비교",
+          "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+          "anchor_refs": [
+            "photodiode_light_sensor_operation_modes_a04",
+            "photodiode_light_sensor_operation_modes_a05",
+            "photodiode_light_sensor_operation_modes_a01",
+            "photodiode_light_sensor_operation_modes_a02"
+          ]
+        },
+        {
+          "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+          "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+          "anchor_refs": [
+            "photodiode_light_sensor_operation_modes_a05",
+            "photodiode_light_sensor_operation_modes_a01",
+            "photodiode_light_sensor_operation_modes_a02",
+            "photodiode_light_sensor_operation_modes_a03"
+          ]
+        },
+        {
+          "section": "4. 적용 한계 및 결론",
+          "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+          "anchor_refs": [
+            "photodiode_light_sensor_operation_modes_a01"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "common_missing_points": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "routing_aliases": [
+        "포토다이오드 광센서 동작 모드",
+        "포토다이오드 광기전력 모드 광전도 모드 비교",
+        "포토다이오드 역바이어스 암전류 응답속도",
+        "photodiode_light_sensor_operation_modes",
+        "photodiode light sensor operation modes"
+      ],
+      "routing_field_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_model_answer_sw07_split_phase3"
+      ],
+      "id": "photodiode_light_sensor_operation_modes_COMPARE_v1",
+      "title": "포토다이오드 광센서 동작 모드",
+      "question_examples": [],
+      "topic_aliases": [
+        "포토다이오드 광센서 동작 모드",
+        "포토다이오드 광기전력 모드 광전도 모드 비교",
+        "포토다이오드 역바이어스 암전류 응답속도",
+        "photodiode_light_sensor_operation_modes",
+        "photodiode light sensor operation modes"
+      ],
+      "expected_structure": [
+        "1. 개요 및 도입 배경",
+        "2. 신뢰성 확보 원리 및 표준 비교",
+        "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+        "4. 적용 한계 및 결론"
+      ],
+      "model_answer_outline": [
+        "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+        "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+        "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+        "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다."
+      ],
+      "high_score_features": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "low_score_patterns": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "field_connection_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
       "topic_id": "physical_ai_robot_sensor_fusion_digital_twin_autonomous_manufacturing_safety_control",
       "title_ko": "Physical AI, 로봇, 센서융합, Digital Twin, 자율제조 및 안전제어",
       "question_type": "PRINCIPLE_INTERPRETATION",
@@ -24018,6 +24430,142 @@
     },
     {
       "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "power_semiconductor_switching_device_characteristics",
+      "title_ko": "전력반도체 스위칭 소자의 특성과 선정 기준",
+      "question_type": "COMPARE_SELECTION",
+      "expected_question_patterns": [
+        {
+          "id": "power_semiconductor_switching_device_characteristics_a01",
+          "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+          "required_anchor_ids": [
+            "power_semiconductor_switching_device_characteristics_a01",
+            "power_semiconductor_switching_device_characteristics_a02",
+            "power_semiconductor_switching_device_characteristics_a03",
+            "power_semiconductor_switching_device_characteristics_a04",
+            "power_semiconductor_switching_device_characteristics_a05"
+          ]
+        },
+        {
+          "id": "power_semiconductor_switching_device_characteristics_a02",
+          "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+          "required_anchor_ids": [
+            "power_semiconductor_switching_device_characteristics_a02",
+            "power_semiconductor_switching_device_characteristics_a03",
+            "power_semiconductor_switching_device_characteristics_a04",
+            "power_semiconductor_switching_device_characteristics_a05",
+            "power_semiconductor_switching_device_characteristics_a01"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 개요 및 도입 배경",
+          "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+          "anchor_refs": [
+            "power_semiconductor_switching_device_characteristics_a03"
+          ]
+        },
+        {
+          "section": "2. 신뢰성 확보 원리 및 표준 비교",
+          "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+          "anchor_refs": [
+            "power_semiconductor_switching_device_characteristics_a04",
+            "power_semiconductor_switching_device_characteristics_a05",
+            "power_semiconductor_switching_device_characteristics_a01",
+            "power_semiconductor_switching_device_characteristics_a02"
+          ]
+        },
+        {
+          "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+          "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+          "anchor_refs": [
+            "power_semiconductor_switching_device_characteristics_a05",
+            "power_semiconductor_switching_device_characteristics_a01",
+            "power_semiconductor_switching_device_characteristics_a02",
+            "power_semiconductor_switching_device_characteristics_a03"
+          ]
+        },
+        {
+          "section": "4. 적용 한계 및 결론",
+          "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+          "anchor_refs": [
+            "power_semiconductor_switching_device_characteristics_a01"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "common_missing_points": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "routing_aliases": [
+        "전력반도체 스위칭 소자의 특성과 선정 기준",
+        "IGBT MOSFET SiC GaN 전력반도체 비교 선정",
+        "전력반도체 스위칭 손실 도통 손실 선정 기준",
+        "power_semiconductor_switching_device_characteristics",
+        "power semiconductor switching device characteristics"
+      ],
+      "routing_field_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_model_answer_sw07_split_phase3"
+      ],
+      "id": "power_semiconductor_switching_device_characteristics_COMPARE_v1",
+      "title": "전력반도체 스위칭 소자의 특성과 선정 기준",
+      "question_examples": [],
+      "topic_aliases": [
+        "전력반도체 스위칭 소자의 특성과 선정 기준",
+        "IGBT MOSFET SiC GaN 전력반도체 비교 선정",
+        "전력반도체 스위칭 손실 도통 손실 선정 기준",
+        "power_semiconductor_switching_device_characteristics",
+        "power semiconductor switching device characteristics"
+      ],
+      "expected_structure": [
+        "1. 개요 및 도입 배경",
+        "2. 신뢰성 확보 원리 및 표준 비교",
+        "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+        "4. 적용 한계 및 결론"
+      ],
+      "model_answer_outline": [
+        "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+        "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+        "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+        "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다."
+      ],
+      "high_score_features": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "low_score_patterns": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "field_connection_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
       "topic_id": "pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error",
       "title_ko": "압력계측 센서의 원리, 선정 및 오차 — Bourdon·Diaphragm·Piezoresistive·DP",
       "question_type": "PRINCIPLE_INTERPRETATION",
@@ -25183,6 +25731,142 @@
         "유전율·에코마진·빔각과 적용성",
         "허위에코·다중반사·공정 및 설치오차",
         "교정·에코맵·진단과 방식선정"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "rectifier_source_inductance_commutation_overlap",
+      "title_ko": "정류기 전원 인덕턴스와 커뮤테이션 중첩",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "expected_question_patterns": [
+        {
+          "id": "rectifier_source_inductance_commutation_overlap_a01",
+          "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+          "required_anchor_ids": [
+            "rectifier_source_inductance_commutation_overlap_a01",
+            "rectifier_source_inductance_commutation_overlap_a02",
+            "rectifier_source_inductance_commutation_overlap_a03",
+            "rectifier_source_inductance_commutation_overlap_a04",
+            "rectifier_source_inductance_commutation_overlap_a05"
+          ]
+        },
+        {
+          "id": "rectifier_source_inductance_commutation_overlap_a02",
+          "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+          "required_anchor_ids": [
+            "rectifier_source_inductance_commutation_overlap_a02",
+            "rectifier_source_inductance_commutation_overlap_a03",
+            "rectifier_source_inductance_commutation_overlap_a04",
+            "rectifier_source_inductance_commutation_overlap_a05",
+            "rectifier_source_inductance_commutation_overlap_a01"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 개요 및 도입 배경",
+          "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+          "anchor_refs": [
+            "rectifier_source_inductance_commutation_overlap_a03"
+          ]
+        },
+        {
+          "section": "2. 신뢰성 확보 원리 및 표준 비교",
+          "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+          "anchor_refs": [
+            "rectifier_source_inductance_commutation_overlap_a04",
+            "rectifier_source_inductance_commutation_overlap_a05",
+            "rectifier_source_inductance_commutation_overlap_a01",
+            "rectifier_source_inductance_commutation_overlap_a02"
+          ]
+        },
+        {
+          "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+          "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+          "anchor_refs": [
+            "rectifier_source_inductance_commutation_overlap_a05",
+            "rectifier_source_inductance_commutation_overlap_a01",
+            "rectifier_source_inductance_commutation_overlap_a02",
+            "rectifier_source_inductance_commutation_overlap_a03"
+          ]
+        },
+        {
+          "section": "4. 적용 한계 및 결론",
+          "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+          "anchor_refs": [
+            "rectifier_source_inductance_commutation_overlap_a01"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "common_missing_points": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "routing_aliases": [
+        "정류기 전원 인덕턴스와 커뮤테이션 중첩",
+        "정류기 커뮤테이션 중첩각 전압강하",
+        "전원 인덕턴스 정류기 전류 중첩 현상",
+        "rectifier_source_inductance_commutation_overlap",
+        "rectifier source inductance commutation overlap"
+      ],
+      "routing_field_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_model_answer_sw07_split_phase3"
+      ],
+      "id": "rectifier_source_inductance_commutation_overlap_COMPARE_v1",
+      "title": "정류기 전원 인덕턴스와 커뮤테이션 중첩",
+      "question_examples": [],
+      "topic_aliases": [
+        "정류기 전원 인덕턴스와 커뮤테이션 중첩",
+        "정류기 커뮤테이션 중첩각 전압강하",
+        "전원 인덕턴스 정류기 전류 중첩 현상",
+        "rectifier_source_inductance_commutation_overlap",
+        "rectifier source inductance commutation overlap"
+      ],
+      "expected_structure": [
+        "1. 개요 및 도입 배경",
+        "2. 신뢰성 확보 원리 및 표준 비교",
+        "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+        "4. 적용 한계 및 결론"
+      ],
+      "model_answer_outline": [
+        "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+        "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+        "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+        "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다."
+      ],
+      "high_score_features": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "low_score_patterns": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "field_connection_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },
@@ -30451,6 +31135,142 @@
         "연장도선·보상도선·극성",
         "비선형 선형화와 signal conditioning",
         "설치·교정·오차·진단 및 결론"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "thermopile_noncontact_ir_temperature_sensor",
+      "title_ko": "써모파일 비접촉 적외선 온도센서",
+      "question_type": "COMPARE_SELECTION",
+      "expected_question_patterns": [
+        {
+          "id": "thermopile_noncontact_ir_temperature_sensor_a01",
+          "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+          "required_anchor_ids": [
+            "thermopile_noncontact_ir_temperature_sensor_a01",
+            "thermopile_noncontact_ir_temperature_sensor_a02",
+            "thermopile_noncontact_ir_temperature_sensor_a03",
+            "thermopile_noncontact_ir_temperature_sensor_a04",
+            "thermopile_noncontact_ir_temperature_sensor_a05"
+          ]
+        },
+        {
+          "id": "thermopile_noncontact_ir_temperature_sensor_a02",
+          "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+          "required_anchor_ids": [
+            "thermopile_noncontact_ir_temperature_sensor_a02",
+            "thermopile_noncontact_ir_temperature_sensor_a03",
+            "thermopile_noncontact_ir_temperature_sensor_a04",
+            "thermopile_noncontact_ir_temperature_sensor_a05",
+            "thermopile_noncontact_ir_temperature_sensor_a01"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 개요 및 도입 배경",
+          "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+          "anchor_refs": [
+            "thermopile_noncontact_ir_temperature_sensor_a03"
+          ]
+        },
+        {
+          "section": "2. 신뢰성 확보 원리 및 표준 비교",
+          "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+          "anchor_refs": [
+            "thermopile_noncontact_ir_temperature_sensor_a04",
+            "thermopile_noncontact_ir_temperature_sensor_a05",
+            "thermopile_noncontact_ir_temperature_sensor_a01",
+            "thermopile_noncontact_ir_temperature_sensor_a02"
+          ]
+        },
+        {
+          "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+          "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+          "anchor_refs": [
+            "thermopile_noncontact_ir_temperature_sensor_a05",
+            "thermopile_noncontact_ir_temperature_sensor_a01",
+            "thermopile_noncontact_ir_temperature_sensor_a02",
+            "thermopile_noncontact_ir_temperature_sensor_a03"
+          ]
+        },
+        {
+          "section": "4. 적용 한계 및 결론",
+          "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+          "anchor_refs": [
+            "thermopile_noncontact_ir_temperature_sensor_a01"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "common_missing_points": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "routing_aliases": [
+        "써모파일 비접촉 적외선 온도센서",
+        "써모파일 적외선 온도센서 방사율 보정",
+        "비접촉 적외선 온도계 써모파일 동작 원리",
+        "thermopile_noncontact_ir_temperature_sensor",
+        "thermopile noncontact ir temperature sensor"
+      ],
+      "routing_field_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "revision_notes": [
+        "created_by=scripts/create_topic_pack.py",
+        "authored_model_answer_sw07_split_phase3"
+      ],
+      "id": "thermopile_noncontact_ir_temperature_sensor_COMPARE_v1",
+      "title": "써모파일 비접촉 적외선 온도센서",
+      "question_examples": [],
+      "topic_aliases": [
+        "써모파일 비접촉 적외선 온도센서",
+        "써모파일 적외선 온도센서 방사율 보정",
+        "비접촉 적외선 온도계 써모파일 동작 원리",
+        "thermopile_noncontact_ir_temperature_sensor",
+        "thermopile noncontact ir temperature sensor"
+      ],
+      "expected_structure": [
+        "1. 개요 및 도입 배경",
+        "2. 신뢰성 확보 원리 및 표준 비교",
+        "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+        "4. 적용 한계 및 결론"
+      ],
+      "model_answer_outline": [
+        "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+        "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+        "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+        "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다."
+      ],
+      "high_score_features": [
+        "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+        "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+        "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+      ],
+      "low_score_patterns": [
+        "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+        "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+        "안전계장(SIS) 적용 한계를 구분하지 않음."
+      ],
+      "field_connection_points": [
+        "산업용 무선 통신 WirelessHART ISA100.11a",
+        "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+        "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+        "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+        "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+        "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },
