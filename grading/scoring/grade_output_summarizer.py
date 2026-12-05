@@ -1337,7 +1337,22 @@ def _render_keyword_explanation_block(payload: dict[str, Any]) -> str:
     m_map = {"MENTIONED": "제시됨", "IMPLICIT_CONCEPT": "대체표현(개념충족)", "NOT_MENTIONED": "미제시"}
     e_map = {"PRINCIPLE": "원리 설명", "DEFINITION": "기본 정의", "MENTION_ONLY": "단순 언급(설명 부족)", "REJECTED": "오개념/불인정 설명", "NONE": "설명 없음"}
     lines = ["[키워드 제시·설명 진단]"]
-    for row in items[:6]:
+    _priority = {
+        "REJECTED": 0,
+        "IMPLICIT_CONCEPT": 1,
+        "MENTION_ONLY": 2,
+        "DEFINITION": 3,
+        "PRINCIPLE": 4,
+        "NONE": 5,
+    }
+    ordered_items = sorted(
+        list(items),
+        key=lambda r: _priority.get(
+            str(r.get("explanation_status") or r.get("mention_status") or ""),
+            9,
+        ),
+    )
+    for row in ordered_items[:6]:
         req_id = str(row.get("requirement_id") or "")
         matched = ", ".join(row.get("matched_core_terms") or row.get("matched_keywords") or [])
         note = f" ({matched})" if matched else ""

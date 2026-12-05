@@ -48,6 +48,13 @@ def _write_session(
     return session, coverage
 
 
+def _subprocess_env() -> dict[str, str]:
+    env = os.environ.copy()
+    repo_root = str(Path(__file__).resolve().parents[1])
+    prev = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = f"{repo_root}:{prev}" if prev else repo_root
+    return env
+
 class CoverageFeedbackRetentionTest(unittest.TestCase):
     def test_plan_selects_only_old_coverage_files(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -182,6 +189,7 @@ class CoverageFeedbackRetentionTest(unittest.TestCase):
                     "1",
                 ],
                 text=True,
+                env=_subprocess_env(),
             )
 
             self.assertTrue(old.is_file())

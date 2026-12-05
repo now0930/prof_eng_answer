@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import os
 import sys
 import tempfile
 import unittest
@@ -49,6 +50,13 @@ def aggregate() -> dict:
         ],
     }
 
+
+def _subprocess_env() -> dict[str, str]:
+    env = os.environ.copy()
+    repo_root = str(Path(__file__).resolve().parents[1])
+    prev = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = f"{repo_root}:{prev}" if prev else repo_root
+    return env
 
 class CoverageFeedbackReportTest(unittest.TestCase):
     def test_review_candidate_is_first(self):
@@ -135,6 +143,7 @@ class CoverageFeedbackReportTest(unittest.TestCase):
                     "json",
                 ],
                 text=True,
+                env=_subprocess_env(),
             )
             payload = json.loads(out)
             self.assertEqual(
