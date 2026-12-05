@@ -133,7 +133,7 @@ def test_compact_telegram_overrides_llm_strong_claims() -> None:
 
     assert text is not None
     assert "신뢰도: medium" in text
-    assert "판정: 검증된 핵심 기술 오류 — 점수 상한 적용" in text
+    assert "판정: 검증된 핵심 기술 오류 보완 필요" in text
     assert "High/low demand" in text
     assert "전체 판정 strong" not in text
     assert "100% 충족" not in text
