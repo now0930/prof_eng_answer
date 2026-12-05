@@ -1,0 +1,66 @@
+{
+  "topic_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace",
+  "title": "로봇 매니퓰레이터 자유도와 기구학 작업공간",
+  "deterministic_checks": {
+    "enabled": true,
+    "difficulty_profile": "FIELD_APPLICATION",
+    "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+    "topic_aliases": [
+      "로봇 매니퓰레이터 자유도와 기구학 작업공간",
+      "로봇 자유도 전기구학 역기구학 자코비안",
+      "매니퓰레이터 작업공간 특이점 기구학 해석",
+      "robot_manipulator_degrees_of_freedom_kinematics_workspace",
+      "robot manipulator degrees of freedom kinematics workspace"
+    ],
+    "question_type": "PRINCIPLE_INTERPRETATION",
+    "fatal_checks": [
+      {
+        "id": "iw_fatal_wireless_for_sis_esd",
+        "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
+        "patterns": [
+          "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
+        ],
+        "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+      }
+    ],
+    "major_checks": [
+      {
+        "id": "iw_major_missing_site_survey_and_battery",
+        "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
+        "patterns": [],
+        "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
+      }
+    ],
+    "question_type_checks": [
+      {
+        "id": "iw_qtype_design_selection_structure",
+        "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
+        "patterns": [],
+        "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
+      }
+    ],
+    "next_practice_points": [
+      "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
+      "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
+      "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "TDMA·채널 호핑·자가 치유 메쉬 원리 정확성",
+      "WirelessHART와 ISA100.11a 비교 및 RF 사이트 서베이·배터리 수명주기 설계",
+      "SIS/고속 폐루프 제어 적용 한계와 게이트웨이 이중화·보안"
+    ],
+    "fatal_conditions": [
+      "산업용 무선을 SIS/ESD 또는 밀리초급 고속 폐루프 제어의 기본 수단으로 단정",
+      "배터리 수명이 갱신 주기나 라우팅 부하와 무관하다고 단정",
+      "사이트 서베이 없이 카탈로그 전송 거리만으로 현장 설치가 보장된다고 단정"
+    ]
+  },
+  "revision_notes": [
+    "created_by=scripts/create_topic_pack.py",
+    "authored_logic_check_sw07_split_phase3"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "psd_position_sensitive_detector_principle_applications",
+  "title_ko": "PSD 위치감응검출기 원리와 응용",
+  "question_type": "PRINCIPLE_INTERPRETATION",
+  "expected_question_patterns": [
+    {
+      "id": "psd_position_sensitive_detector_principle_applications_a01",
+      "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+      "required_anchor_ids": [
+        "psd_position_sensitive_detector_principle_applications_a02",
+        "psd_position_sensitive_detector_principle_applications_a03",
+        "psd_position_sensitive_detector_principle_applications_a04",
+        "psd_position_sensitive_detector_principle_applications_a05",
+        "psd_position_sensitive_detector_principle_applications_a06"
+      ]
+    },
+    {
+      "id": "psd_position_sensitive_detector_principle_applications_a03",
+      "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+      "required_anchor_ids": [
+        "psd_position_sensitive_detector_principle_applications_a04",
+        "psd_position_sensitive_detector_principle_applications_a05",
+        "psd_position_sensitive_detector_principle_applications_a06",
+        "psd_position_sensitive_detector_principle_applications_a07",
+        "psd_position_sensitive_detector_principle_applications_a08"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 개요 및 도입 배경",
+      "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+      "anchor_refs": [
+        "psd_position_sensitive_detector_principle_applications_a05"
+      ]
+    },
+    {
+      "section": "2. 신뢰성 확보 원리 및 표준 비교",
+      "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+      "anchor_refs": [
+        "psd_position_sensitive_detector_principle_applications_a06",
+        "psd_position_sensitive_detector_principle_applications_a07",
+        "psd_position_sensitive_detector_principle_applications_a08",
+        "psd_position_sensitive_detector_principle_applications_a09"
+      ]
+    },
+    {
+      "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
+      "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+      "anchor_refs": [
+        "psd_position_sensitive_detector_principle_applications_a07",
+        "psd_position_sensitive_detector_principle_applications_a08",
+        "psd_position_sensitive_detector_principle_applications_a09",
+        "psd_position_sensitive_detector_principle_applications_a10"
+      ]
+    },
+    {
+      "section": "4. 적용 한계 및 결론",
+      "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+      "anchor_refs": [
+        "psd_position_sensitive_detector_principle_applications_a08"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
+    "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
+    "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+  ],
+  "common_missing_points": [
+    "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
+    "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
+    "안전계장(SIS) 적용 한계를 구분하지 않음."
+  ],
+  "routing_aliases": [
+    "PSD 위치감응검출기 원리와 응용",
+    "위치감응검출기 lateral effect 광전류 위치 연산",
+    "position sensitive detector 광점 위치 측정",
+    "psd_position_sensitive_detector_principle_applications",
+    "position sensitive detector principle applications"
+  ],
+  "routing_field_points": [
+    "산업용 무선 통신 WirelessHART ISA100.11a",
+    "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
+    "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
+    "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
+    "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
+    "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+  ],
+  "revision_notes": [
+    "created_by=scripts/create_topic_pack.py",
+    "authored_model_answer_sw07_split_phase3"
+  ]
+}
