@@ -192,12 +192,67 @@ def _apply_symbolic_formula_candidates(
     return output
 
 
+def _resolve_d_intent_llm_fn(
+    d_intent_llm_fn: "Callable[[str], str] | None",
+    *,
+    de_mode: str | None = None,
+    selected_de_provider: str | None = None,
+) -> tuple["Callable[[str], str] | None", str | None, str | None, bool]:
+    mode_raw = (os.getenv("QUALITATIVE_D_INTENT_MODE") or "").strip().lower()
+    auto_raw = (os.getenv("QUALITATIVE_D_INTENT_AUTO") or "").strip().lower()
+    off_tokens = {"0", "false", "no", "off", "disabled"}
+    on_tokens = {"1", "true", "yes", "on"}
+
+    if mode_raw in off_tokens or auto_raw in off_tokens:
+        return None, None, None, False
+
+    if callable(d_intent_llm_fn):
+        provider = (os.getenv("QUALITATIVE_D_INTENT_PROVIDER") or selected_de_provider or "").strip() or None
+        return d_intent_llm_fn, provider, None, True
+
+    if auto_raw not in on_tokens:
+        return None, None, None, False
+
+    explicit_provider = (os.getenv("QUALITATIVE_D_INTENT_PROVIDER") or "").strip().lower()
+    provider = explicit_provider or ""
+    if not provider:
+        if os.getenv("GEMINI_API_KEY", "").strip():
+            provider = "argon"
+        elif os.getenv("CLOVA_API_KEY", "").strip():
+            provider = "clova"
+
+    if not provider:
+        return None, None, None, False
+
+    try:
+        from grading.qualitative.provider_transport import argon_call, clova_call
+
+        if provider == "clova":
+            api_key = os.getenv("CLOVA_API_KEY", "").strip()
+            if not api_key:
+                return None, "clova", None, False
+            model_id = (os.getenv("CLOVA_MODEL", "HCX-003").strip() or "HCX-003")
+            return clova_call(api_key), "clova", model_id, True
+
+        api_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            return None, "argon", None, False
+        model_id = (
+            os.getenv("GEMINI_D_INTENT_MODEL")
+            or os.getenv("GEMINI_MODEL")
+            or "gemini-4-argon"
+        ).strip()
+        return argon_call(api_key), "argon", model_id, True
+    except Exception:
+        return None, provider or None, None, False
+
 def grade_deterministically(
     *, question_text: str, answer_text: str,
     llm_evidence_fn: Callable[[str], str] | None = None,
     qualitative_de_mode: str | None = None,
     qualitative_de_llm_fn: Callable[[str], str] | None = None,
     qualitative_de_provider: str | None = None,
+    d_intent_llm_fn: 'Callable[[str], str] | None' = None,
     _emc_counterfactual_probe: bool = False,
 ) -> dict[str, Any]:
     de_mode = (qualitative_de_mode if qualitative_de_mode is not None
@@ -535,7 +590,7 @@ def grade_deterministically(
         status: sum(row.get("status") == status for row in reported_requirements)
         for status in ("SATISFIED", "PARTIAL", "WRONG", "MISSING", "UNRESOLVED")
     }
-    return {
+    result = {
         "version": VERSION,
         "marker": MARKER,
         "grading_engine": (
@@ -651,6 +706,34 @@ def grade_deterministically(
         "summary": summary,
         "overall_comment": summary,
     }
+    try:
+        from grading.qualitative.d_intent_evaluator import apply_d_intent_to_grade
+
+        _resolved_d_fn, _resolved_d_provider, _resolved_d_model, _d_switch_active = _resolve_d_intent_llm_fn(
+            d_intent_llm_fn,
+            de_mode=de_mode if "de_mode" in locals() else None,
+            selected_de_provider=(
+                selected_de_provider if "selected_de_provider" in locals() else None
+            ),
+        )
+        result = apply_d_intent_to_grade(
+            result,
+            question_text=question_text,
+            answer_text=answer_text,
+            llm_call=_resolved_d_fn if _d_switch_active else None,
+            provider=(
+                _resolved_d_provider
+                or (de_evaluation.get("provider") if isinstance(de_evaluation, dict) else None)
+            ),
+            model_id=(
+                _resolved_d_model
+                or (de_evaluation.get("model_id") if isinstance(de_evaluation, dict) else None)
+            ),
+            use_auto_switch=_d_switch_active,
+        )
+    except Exception:
+        pass
+    return result
 
 
 def persist_deterministic_grade(session_dir: str | Path, grade: dict[str, Any]) -> str:

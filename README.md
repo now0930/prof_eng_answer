@@ -108,3 +108,10 @@ CI는 코드·Topic Pack 변경과 `main` push에서 release 회귀와 generated
 | 가동 후 오류 기록·Topic별 수정 | [운영 품질 체크시트](docs/operational_quality_checksheet.md) |
 | Fact Anchor 채점 적격성·최신 보류 상태 | [적격성 정책](docs/fact_anchor_eligibility_policy.md), [1,656건 재검토·운영 기록](reports/fact_anchor_1656_operational_deployment_20261104.md) |
 | 작성·승인·운영 | [Topic Pack 절차](docs/topic_pack_workflow.md), [운영 runbook](docs/operation_runbook.md) |
+
+## D 의도 기반 공학 판단 보정 (Qualitative D Intent Evaluation)
+
+- **B(`B_requirement_completeness`)와 D 의도 보정의 차이**:
+  - **B(요구 완결성)**: 문항 요구 항목·동사를 빠짐없이 다뤘는지(누락·상한 제어 중심) 봅니다.
+  - **D 의도 보정(`qualitative_d_intent_evaluation`)**: 사전 고정된 의도 계약과 `15.0/25.0` 합격선 맥락에서 현장 판단·대책이 의도에 맞는지 평가하며, 원문 인용(`quote`)·범위·델타·`WRONG` 구간 검증을 통과한 경우에만 `D_engineering_judgment`(`0.0~6.0`, `0.5` 단위)과 총점에 반영합니다.
+- **안전 장치**: 검증 실패나 근거 부재 시 `FALLBACK`(`delta = 0.0`), 스위치/호출기 미사용 시 `SKIPPED`로 동작하며 기존 A/B/C/E 점수, `cap`·`fatal`·합격 게이트, 원장 스냅샷은 유지합니다.

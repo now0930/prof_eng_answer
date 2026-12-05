@@ -175,7 +175,12 @@ def build_final_grading_decision(grade: dict[str, Any]) -> FinalGradingDecision:
     high = _to_float(grade.get("high_score_target"), round(max_score * 0.80, 2)) or 20.0
 
     fatal = logic_check_has_fatal_or_core_error(grade)
-    passing_allowed = (grade.get("passing_score_allowed") is not False) and not fatal
+    flow_blocked = grade.get("question_flow_blocked") is True
+    passing_allowed = (
+        (grade.get("passing_score_allowed") is not False)
+        and not fatal
+        and not flow_blocked
+    )
 
     return FinalGradingDecision(
         total_score=total,
