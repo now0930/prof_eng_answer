@@ -9,6 +9,12 @@ import unicodedata
 from pathlib import Path
 from typing import Any, Iterable
 
+from .fact_anchor_domain_policies import (
+    EMC_CANONICAL_ONLY_REQUIREMENTS,
+    EMC_CANONICAL_ONLY_TOPIC,
+    apply_anchor_domain_policy,
+    is_canonical_only_requirement,
+)
 from .fact_anchor_scoring_exclusions import excluded_from_scoring
 from .keyword_explanation_evaluator import evaluate_anchor_keyword_explanation
 from .priority_anchor_relations import relation_evidence
@@ -37,30 +43,6 @@ _DIRECTIONAL_TERM_VARIANTS = {
 _DIAGNOSTIC_QUESTION_CUES = ("진단", "diagnos", "troubleshoot")
 
 
-# Four EMC requirements have explicit canonical fact relations. Their old
-# broad lexical keywords (e.g. "ground loop", "UPS", "EMC") are not evidence
-# for source-path-victim or power-quality claims. Positive credit for these
-# requirements must come from the canonical relation evaluator only.
-# This is independent of their separate production scoring HOLD status.
-EMC_CANONICAL_ONLY_TOPIC = (
-    "instrumentation_power_grounding_shielding_ups_ground_loop_emc"
-)
-EMC_CANONICAL_ONLY_REQUIREMENTS = frozenset({
-    "ipgse_scope_chain",
-    "ipgse_emi_coupling_paths",
-    "ipgse_power_quality_scope",
-    "ipgse_final_verification",
-})
-
-_MOC_IMPACT_ANCHOR = (
-    "configuration_change_release_backup_rollback_migration_obsolescence_management",
-    "sw06_impact_analysis_multidisciplinary",
-)
-_MOC_UNIVERSAL_CHECKLIST = re.compile(
-    r"(?:영향\s*분석\s*:\s*)?모든\s*변경(?:마다|에(?:는)?)\s*"
-    r"(?:(?:동일한|같은)\s*)?고정\s*체크\s*리스트(?:를|을)\s*"
-    r"(?:강제한다|적용해야\s*한다)"
-)
 
 
 def _normalize(value: str) -> str:
@@ -438,97 +420,6 @@ def _composite_question_scope_diagnostic(
     return diagnostic
 
 
-# Bounded evidence gate for the source-owned encoder frequency-selection Anchor.
-# This does not create a machine fact, change WRONG/Fatal policy, or expand
-# keyword-only matching to other requirements.
-_ENCODER_FREQUENCY_TOPIC = (
-    "speed_rotation_measurement_encoder_proximity_tachometer_selection_error"
-)
-_ENCODER_FREQUENCY_ANCHOR = "encoder_frequency_limit_selection"
-
-
-def _encoder_frequency_relation_status(answer_text: str) -> str:
-    """Require asserted frequency-limit and resolution/rate relations, not nouns.
-
-    One verified Anchor only. A contradiction or quoted/hypothetical claim
-    never earns full credit. Uncertain explanations remain partial/missing
-    rather than manufacturing a deterministic WRONG or technical approval.
-    """
-    frequency_limit = False
-    resolution_rate = False
-    contradiction = False
-    resolution = (
-        r"해상도|분해능|ppr|n_eff|cpr|resolution|"
-        r"(?:한\s*바퀴|회전당).{0,8}(?:펄스\s*수|채널\s*주기수)"
-    )
-    output_rate = r"pulse|펄스|frequency|주파수|계수율|헤르츠|\bhz\b"
-    channel_rate = r"(?:a\s*상|채널|전기적).{0,10}(?:주파수|주기|헤르츠|\bhz\b)"
-    increase = r"높이|높을수록|증가|상승|높아|늘어|커지|두\s*배|higher|increase"
-    decrease = r"낮추|낮을수록|감소|하락|낮아|줄|작아|lower|decrease"
-    for fragment in re.split(r"[\n.!?。;]+", answer_text):
-        clause = _normalize(fragment)
-        if not clause:
-            continue
-        # Quoted assertions and hypothetical examples are not endorsed facts.
-        if re.search(
-            r'["“”「」『』]|(?:라고|라는)\s*(?:주장|가정|인용)|일부는|누군가는|'
-            r"틀린\s*(?:주장|예)|잘못된\s*(?:주장|예)",
-            fragment,
-        ):
-            continue
-        # Detect explicit denial before evaluating lexical positive cues.
-        if re.search(
-            r"(?:제한|한계|상한)(?:이|가|은|는)?\s*없|"
-            r"(?:넘어|초과)(?:도|서도|해도)\s*상관\s*없|"
-            r"(?:증가|상승|높아지|늘어나)(?:하|되)?지\s*않|"
-            r"(?:고려|확인|점검)(?:할)?\s*필요(?:가)?\s*없|"
-            r"무관|상관\s*없|no\s+(?:input\s+|output\s+)?frequency\s+limit|"
-            r"(?:ppr|해상도).{0,25}(?:무조건|항상)\s*(?:좋|유리)",
-            clause,
-        ) or re.search(
-            rf"(?:x4|4\s*체배).{{0,28}}(?:설정|전환|바꾸|쓰면).{{0,22}}{channel_rate}"
-            r".{0,14}(?:네\s*배|4\s*배|4분의\s*1)", clause,
-        ):
-            contradiction = True
-            continue
-        # Keep the direction of each quantity separate. The rate's
-        # "increase" cannot also count as an increase in resolution.
-        if re.search(
-            rf"(?:{resolution}).{{0,24}}?(?:{decrease}).{{0,36}}?"
-            rf"(?:{output_rate}).{{0,32}}?(?:{increase})|"
-            rf"(?:{resolution}).{{0,24}}?(?:{increase}).{{0,36}}?"
-            rf"(?:{output_rate}).{{0,32}}?(?:{decrease})",
-            clause,
-        ):
-            contradiction = True
-            continue
-        subject = bool(re.search(r"encoder|엔코더|인코더|plc|counter|카운터", clause))
-        frequency = bool(re.search(r"frequency|주파수|pulse|펄스|계수율|대역|헤르츠|\bhz\b", clause))
-        limitation = bool(re.search(r"최대|maximum|max|허용|제한|한계|limit", clause))
-        selection = bool(re.search(
-            r"넘지|초과하지|이내|확인|점검|검토|선정|준수|"
-            r"not\s+exceed|within|check|verify|select", clause,
-        ))
-        if subject and frequency and limitation and selection:
-            frequency_limit = True
-        # The source Anchor also requires an explicitly asserted
-        # resolution-up -> output-rate-up relationship. Listing PPR alone
-        # is not enough; a mere 'depends on' is partial evidence at most.
-        if re.search(
-            rf"(?:{resolution}).{{0,24}}?(?:{increase}).{{0,36}}?"
-            rf"(?:{output_rate}).{{0,32}}?(?:{increase})",
-            clause,
-        ):
-            resolution_rate = True
-    if contradiction:
-        return "PARTIAL" if frequency_limit or resolution_rate else "MISSING"
-    if frequency_limit and resolution_rate:
-        return "SATISFIED"
-    if frequency_limit or resolution_rate:
-        return "PARTIAL"
-    return "MISSING"
-
-
 def evaluate_fact_anchor_requirements(
     *,
     answer_text: str,
@@ -614,28 +505,25 @@ def evaluate_fact_anchor_requirements(
                 status = "PARTIAL"
             else:
                 status = "MISSING"
-            relation_guarded = (
-                topic_id == _ENCODER_FREQUENCY_TOPIC
-                and anchor_id == _ENCODER_FREQUENCY_ANCHOR
+            domain_policy = apply_anchor_domain_policy(
+                topic_id, anchor_id, answer_text, status,
             )
-            if relation_guarded:
-                status = _encoder_frequency_relation_status(answer_text)
-            # The source Anchor explicitly rejects a universal checklist.
-            # Match only a direct assertion, not a quote or a denial.
-            rejected_checklist = (topic_id, anchor_id) == _MOC_IMPACT_ANCHOR and any(
-                _MOC_UNIVERSAL_CHECKLIST.fullmatch(_normalize(clause))
-                for clause in re.split(r"[.!?。\n]+", answer_text)
-            )
-            if rejected_checklist:
-                status = "MISSING"
+            if domain_policy is not None:
+                status = domain_policy.status
             evidence_terms = list(dict.fromkeys([*matched, *matched_tokens]))
-            spans = [] if rejected_checklist else _source_spans(
-                answer_text, evidence_terms,
-                reference_text=str(anchor.get("statement") or anchor.get("claim") or ""),
+            spans = (
+                []
+                if (domain_policy is not None and domain_policy.clear_spans)
+                else _source_spans(
+                    answer_text, evidence_terms,
+                    reference_text=str(anchor.get("statement") or anchor.get("claim") or ""),
+                )
             )
-            # A mention-only or contradicted encoder explanation must not
-            # receive even partial B-coverage via a grounded MISSING span.
-            if relation_guarded and status == "MISSING":
+            if (
+                domain_policy is not None
+                and domain_policy.clear_spans_on_missing
+                and status == "MISSING"
+            ):
                 spans = []
             bounded_relation = relation_evidence(topic_id, anchor_id, answer_text)
             if bounded_relation is not None:
@@ -656,8 +544,9 @@ def evaluate_fact_anchor_requirements(
                 "requirement_text": str(anchor.get("statement") or anchor.get("claim") or ""),
                 "status": status,
                 "evidence_mode": (
-                    "bounded_encoder_frequency_relation"
-                    if relation_guarded else "bounded_priority_anchor_relation"
+                    domain_policy.evidence_mode
+                    if (domain_policy is not None and domain_policy.evidence_mode)
+                    else "bounded_priority_anchor_relation"
                     if bounded_relation is not None else "lexical_fact_anchor"
                 ),
                 "importance": str(anchor.get("importance") or "normal"),
@@ -709,13 +598,11 @@ def evaluate_fact_anchor_requirements(
 
 
 def _lexical_recall_supported(canonical: dict[str, Any], lexical: dict[str, Any]) -> bool:
-    """Keep lexical recovery outside EMC's canonical-only Fact requirements."""
-    if (
-        canonical.get("owner_topic_id") == EMC_CANONICAL_ONLY_TOPIC
-        and canonical.get("requirement_id") in EMC_CANONICAL_ONLY_REQUIREMENTS
+    """Keep lexical recovery outside registered canonical-only Fact requirements."""
+    if is_canonical_only_requirement(
+        canonical.get("owner_topic_id"),
+        canonical.get("requirement_id"),
     ):
-        # A wrong/noisy sentence can satisfy three generic EMC keywords while
-        # providing no source-owned positive canonical relation. Fail closed.
         return False
     return bool(
         canonical.get("status") == "MISSING"
