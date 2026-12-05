@@ -572,36 +572,10 @@ def best_uncapped_numeric_score(parsed: JsonDict) -> float | None:
 
 
 def _logic_check_has_fatal(parsed: JsonDict) -> bool:
-    """Check explicit fatal markers already produced by the logic-check layer."""
-    logic_eval = (
-        parsed.get("logic_check_evaluation")
-        or parsed.get("logic_check_result")
-        or parsed.get("logic_check")
-        or {}
-    )
+    """Delegate fatal/core_error detection to the final grading decision SSOT."""
+    from grading.scoring.final_grading_decision import logic_check_has_fatal_or_core_error
 
-    if not isinstance(logic_eval, dict):
-        return False
-
-    if logic_eval.get("fatal_error_detected"):
-        return True
-
-    verdict = str(logic_eval.get("verdict") or "").strip().lower()
-    if verdict == "fatal":
-        return True
-
-    findings = logic_eval.get("findings") or []
-    if not isinstance(findings, list):
-        return False
-
-    for item in findings:
-        if not isinstance(item, dict):
-            continue
-        severity = str(item.get("severity") or item.get("verdict") or "").strip().lower()
-        if severity == "fatal":
-            return True
-
-    return False
+    return logic_check_has_fatal_or_core_error(parsed)
 
 
 def _compact_grade_payload_for_llm(parsed: JsonDict) -> JsonDict:
@@ -1247,45 +1221,9 @@ def _final_binding_cap(
 
 
 def _applied_upper_cap(parsed: JsonDict) -> float | None:
-    caps = []
+    from grading.scoring.final_grading_decision import applied_upper_cap
 
-    explicit = parsed.get("explicit_requirement_cap_evaluation")
-    if isinstance(explicit, dict) and explicit.get("applied") is True:
-        cap = _to_float(explicit.get("total_cap"), None)
-        if cap is not None:
-            caps.append(cap)
-
-    difficulty = parsed.get("difficulty_ceiling_evaluation")
-    if isinstance(difficulty, dict) and difficulty.get("cap_applied") is True:
-        cap = _to_float(
-            difficulty.get("capped_score")
-            or difficulty.get("recommended_cap"),
-            None,
-        )
-        if cap is not None:
-            caps.append(cap)
-
-    verified = parsed.get("verified_correctness_score_cap")
-    if isinstance(verified, dict) and verified.get("score_effect") == "hard_cap":
-        cap = _to_float(verified.get("cap"), None)
-        if cap is not None:
-            caps.append(cap)
-
-    high_elig = parsed.get("high_score_eligibility")
-    if isinstance(high_elig, dict) and (
-        high_elig.get("cap_applied") is True
-        or high_elig.get("score_effect") == "hard_cap"
-    ):
-        cap = _to_float(high_elig.get("cap"), None)
-        if cap is not None:
-            caps.append(cap)
-
-    max_score = _to_float(parsed.get("max_score"), 25.0) or 25.0
-    applied_ceiling = _to_float(parsed.get("applied_ceiling"), None)
-    if applied_ceiling is not None and applied_ceiling < max_score:
-        caps.append(applied_ceiling)
-
-    return min(caps) if caps else None
+    return applied_upper_cap(parsed)
 
 
 def _apply_numeric_flags(parsed: JsonDict) -> JsonDict:

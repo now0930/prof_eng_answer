@@ -100,30 +100,9 @@ def has_structured_grading_contract(
 
 
 def _logic_fatal(payload: Any) -> bool:
-    root = _dict(payload)
-    logic = _dict(
-        root.get("logic_check_evaluation")
-        or root.get("logic_check_result")
-        or root.get("logic_check")
-    )
+    from grading.scoring.final_grading_decision import logic_check_has_fatal_or_core_error
 
-    if logic.get("fatal") is True:
-        return True
-
-    if logic.get("fatal_error_detected") is True:
-        return True
-
-    for finding in _list(logic.get("findings")):
-        if (
-            isinstance(finding, dict)
-            and _text(
-                finding.get("severity")
-            ).lower()
-            in {"fatal", "core_error"}
-        ):
-            return True
-
-    return False
+    return logic_check_has_fatal_or_core_error(payload)
 
 
 def _logic_findings(payload: Any) -> list[dict[str, Any]]:

@@ -170,8 +170,9 @@ def _extract_logic(grade: dict[str, Any]) -> dict[str, Any]:
             "correct_rule": _txt(item.get("correct_rule") or "", 420),
         })
 
-    fatal = bool(logic.get("fatal_error_detected"))
-    fatal = fatal or any(x.get("severity") == "fatal" for x in findings)
+    from grading.scoring.final_grading_decision import logic_check_has_fatal_or_core_error
+
+    fatal = logic_check_has_fatal_or_core_error(grade)
 
     return {
         "fatal": fatal,
@@ -822,15 +823,8 @@ def summarize_grade_for_telegram(
         payload,
     )
 
-def _build_structured_payload(grade):
-    payload = _build_base_payload(
-        grade
-    )
-
-    if not isinstance(payload, dict):
-        return payload
-
-    if not isinstance(grade, dict):
+def _attach_structured_contracts(payload, grade):
+    if not isinstance(payload, dict) or not isinstance(grade, dict):
         return payload
 
     parsed = grade.get("parsed")
@@ -1136,8 +1130,7 @@ def _derive_question_demand_projection(value):
     }
 
 
-def _build_native_payload(grade):
-    payload = _build_structured_payload(grade)
+def _attach_native_projection(payload, grade):
     if not isinstance(payload, dict):
         return payload
 
@@ -1194,11 +1187,7 @@ def _build_native_payload(grade):
 
     return out
 
-def _build_decision_payload(grade: dict[str, Any]) -> dict[str, Any]:
-    payload = _build_native_payload(
-        grade
-    )
-
+def _attach_decision_flags(payload: dict[str, Any], grade: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         return payload
 
@@ -1250,15 +1239,9 @@ def _build_decision_payload(grade: dict[str, Any]) -> dict[str, Any]:
 
 
 def _grade_contract(grade, key):
-    if not isinstance(grade, dict):
-        return {}
-    direct = grade.get(key)
-    if isinstance(direct, dict):
-        return direct
-    parsed = grade.get("parsed")
-    if isinstance(parsed, dict) and isinstance(parsed.get(key), dict):
-        return parsed[key]
-    return {}
+    from grading.scoring.final_grading_decision import extract_grade_contract
+
+    return extract_grade_contract(grade, key)
 
 
 def _actual_numeric_cap(grade):
@@ -1331,20 +1314,6 @@ def _actual_numeric_cap(grade):
         except (TypeError, ValueError, OverflowError):
             pass
 
-    logic_eval = _grade_contract(grade, "logic_check_evaluation")
-    logic_findings = logic_eval.get("findings") if isinstance(logic_eval, dict) else []
-    has_core_or_fatal = bool(logic_eval.get("fatal_error_detected")) or any(
-        isinstance(f, dict)
-        and str(f.get("severity") or f.get("classification") or "").casefold()
-        in {"core_error", "fatal"}
-        for f in (logic_findings if isinstance(logic_findings, list) else [])
-    )
-    if has_core_or_fatal:
-        reasons.append(add(
-            "logic_core_or_fatal_error",
-            det_ceiling if det_ceiling is not None else grade.get("total_score"),
-            "핵심 기술 오류(core_error/fatal) 검출",
-        ))
 
     applied_caps = grade.get("applied_caps") if isinstance(grade, dict) else []
     for row in applied_caps if isinstance(applied_caps, list) else []:
@@ -1480,6 +1449,32 @@ def _render_keyword_explanation_block(payload: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _attach_reconciliation_and_keywords(
+    payload: dict[str, Any],
+    grade: dict[str, Any],
+) -> dict[str, Any]:
+    reconciliation = _find_verified_defect_reconciliation(grade)
+    kw_diag = _extract_keyword_explanation_diagnostic(grade)
+    if not reconciliation and not kw_diag:
+        return payload
+
+    out = dict(payload)
+    if kw_diag:
+        out["keyword_explanation_evaluation"] = kw_diag
+    if reconciliation:
+        out["verified_defect_reconciliation"] = deepcopy(reconciliation)
+        out["structured_defect_output_priority"] = {
+            "marker": "STAGE18B3_STRUCTURED_DEFECT_OUTPUT_PRIORITY_V1",
+            "source": "existing_verified_defect_reconciliation",
+            "output_priority": "verified_defect_before_generic_feedback",
+            "generic_feedback_can_override": False,
+            "new_defect_owner_created": False,
+            "score_effect": "none",
+            "numeric_score_changed": False,
+        }
+    return out
+
+
 def _build_payload(
     grade: dict[str, Any],
 ) -> dict[str, Any]:
@@ -1487,61 +1482,16 @@ def _build_payload(
         enforce_final_decision_consistency,
     )
 
-    grade = enforce_final_decision_consistency(
-        grade
-    )
-    payload = _build_decision_payload(
-        grade
-    )
-
+    grade = enforce_final_decision_consistency(grade)
+    payload = _build_base_payload(grade)
     if not isinstance(payload, dict):
         return payload
 
-    payload = _attach_actual_numeric_cap(
-        payload,
-        grade,
-    )
-
-    reconciliation = (
-        _find_verified_defect_reconciliation(
-            grade
-        )
-    )
-
-    kw_diag = _extract_keyword_explanation_diagnostic(grade)
-    if not reconciliation:
-        if kw_diag:
-            out_kw = dict(payload)
-            out_kw["keyword_explanation_evaluation"] = kw_diag
-            return out_kw
-        return payload
-
-    out = dict(payload)
-    if kw_diag:
-        out["keyword_explanation_evaluation"] = kw_diag
-    out[
-        "verified_defect_reconciliation"
-    ] = deepcopy(
-        reconciliation
-    )
-    out[
-        "structured_defect_output_priority"
-    ] = {
-        "marker": (
-            "STAGE18B3_STRUCTURED_DEFECT_OUTPUT_PRIORITY_V1"
-        ),
-        "source": (
-            "existing_verified_defect_reconciliation"
-        ),
-        "output_priority": (
-            "verified_defect_before_generic_feedback"
-        ),
-        "generic_feedback_can_override": False,
-        "new_defect_owner_created": False,
-        "score_effect": "none",
-        "numeric_score_changed": False,
-    }
-    return out
+    payload = _attach_structured_contracts(payload, grade)
+    payload = _attach_native_projection(payload, grade)
+    payload = _attach_decision_flags(payload, grade)
+    payload = _attach_actual_numeric_cap(payload, grade)
+    return _attach_reconciliation_and_keywords(payload, grade)
 
 
 def _render(

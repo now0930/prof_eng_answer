@@ -1,0 +1,189 @@
+"""Declarative domain-specific anchor policies decoupled from the generic adapter.
+
+Centralizes canonical-only recall restrictions, rejected-clause guards, and
+bounded relation evaluators so fact_anchor_evidence_adapter.py stays topic-agnostic.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass
+from typing import Callable
+
+
+def _normalize(value: str) -> str:
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", value).casefold()).strip()
+
+
+# ---------------------------------------------------------------------------
+# 1. Canonical-only lexical recall exclusions
+# ---------------------------------------------------------------------------
+EMC_CANONICAL_ONLY_TOPIC = (
+    "instrumentation_power_grounding_shielding_ups_ground_loop_emc"
+)
+EMC_CANONICAL_ONLY_REQUIREMENTS: frozenset[str] = frozenset({
+    "ipgse_scope_chain",
+    "ipgse_emi_coupling_paths",
+    "ipgse_power_quality_scope",
+    "ipgse_final_verification",
+})
+
+CANONICAL_ONLY_REQUIREMENTS: dict[str, frozenset[str]] = {
+    EMC_CANONICAL_ONLY_TOPIC: EMC_CANONICAL_ONLY_REQUIREMENTS,
+}
+
+
+def is_canonical_only_requirement(
+    topic_id: str | None,
+    requirement_id: str | None,
+) -> bool:
+    if not topic_id or not requirement_id:
+        return False
+    return str(requirement_id) in CANONICAL_ONLY_REQUIREMENTS.get(str(topic_id), frozenset())
+
+
+# ---------------------------------------------------------------------------
+# 2. Rejected direct-assertion clause policies
+# ---------------------------------------------------------------------------
+REJECTED_CLAUSE_POLICIES: dict[tuple[str, str], re.Pattern[str]] = {
+    (
+        "configuration_change_release_backup_rollback_migration_obsolescence_management",
+        "sw06_impact_analysis_multidisciplinary",
+    ): re.compile(
+        r"(?:영향\s*분석\s*:\s*)?모든\s*변경(?:마다|에(?:는)?)\s*"
+        r"(?:(?:동일한|같은)\s*)?고정\s*체크\s*리스트(?:를|을)\s*"
+        r"(?:강제한다|적용해야\s*한다)"
+    ),
+}
+
+
+# ---------------------------------------------------------------------------
+# 3. Bounded relation evaluators
+# ---------------------------------------------------------------------------
+def _encoder_frequency_relation_status(answer_text: str) -> str:
+    """Require asserted frequency-limit and resolution/rate relations, not nouns."""
+    frequency_limit = False
+    resolution_rate = False
+    contradiction = False
+    resolution = (
+        r"해상도|분해능|ppr|n_eff|cpr|resolution|"
+        r"(?:한\s*바퀴|회전당).{0,8}(?:펄스\s*수|채널\s*주기수)"
+    )
+    output_rate = r"pulse|펄스|frequency|주파수|계수율|헤르츠|\bhz\b"
+    channel_rate = r"(?:a\s*상|채널|전기적).{0,10}(?:주파수|주기|헤르츠|\bhz\b)"
+    increase = r"높이|높을수록|증가|상승|높아|늘어|커지|두\s*배|higher|increase"
+    decrease = r"낮추|낮을수록|감소|하락|낮아|줄|작아|lower|decrease"
+    for fragment in re.split(r"[\n.!?。;]+", answer_text):
+        clause = _normalize(fragment)
+        if not clause:
+            continue
+        if re.search(
+            r'["“”「」『』]|(?:라고|라는)\s*(?:주장|가정|인용)|일부는|누군가는|'
+            r"틀린\s*(?:주장|예)|잘못된\s*(?:주장|예)",
+            fragment,
+        ):
+            continue
+        if re.search(
+            r"(?:제한|한계|상한)(?:이|가|은|는)?\s*없|"
+            r"(?:넘어|초과)(?:도|서도|해도)\s*상관\s*없|"
+            r"(?:증가|상승|높아지|늘어나)(?:하|되)?지\s*않|"
+            r"(?:고려|확인|점검)(?:할)?\s*필요(?:가)?\s*없|"
+            r"무관|상관\s*없|no\s+(?:input\s+|output\s+)?frequency\s+limit|"
+            r"(?:ppr|해상도).{0,25}(?:무조건|항상)\s*(?:좋|유리)",
+            clause,
+        ) or re.search(
+            rf"(?:x4|4\s*체배).{{0,28}}(?:설정|전환|바꾸|쓰면).{{0,22}}{channel_rate}"
+            r".{0,14}(?:네\s*배|4\s*배|4분의\s*1)",
+            clause,
+        ):
+            contradiction = True
+            continue
+        if re.search(
+            rf"(?:{resolution}).{{0,24}}?(?:{decrease}).{{0,36}}?"
+            rf"(?:{output_rate}).{{0,32}}?(?:{increase})|"
+            rf"(?:{resolution}).{{0,24}}?(?:{increase}).{{0,36}}?"
+            rf"(?:{output_rate}).{{0,32}}?(?:{decrease})",
+            clause,
+        ):
+            contradiction = True
+            continue
+        subject = bool(re.search(r"encoder|엔코더|인코더|plc|counter|카운터", clause))
+        frequency = bool(re.search(r"frequency|주파수|pulse|펄스|계수율|대역|헤르츠|\bhz\b", clause))
+        limitation = bool(re.search(r"최대|maximum|max|허용|제한|한계|limit", clause))
+        selection = bool(re.search(
+            r"넘지|초과하지|이내|확인|점검|검토|선정|준수|"
+            r"not\s+exceed|within|check|verify|select",
+            clause,
+        ))
+        if subject and frequency and limitation and selection:
+            frequency_limit = True
+        if re.search(
+            rf"(?:{resolution}).{{0,24}}?(?:{increase}).{{0,36}}?"
+            rf"(?:{output_rate}).{{0,32}}?(?:{increase})",
+            clause,
+        ):
+            resolution_rate = True
+    if contradiction:
+        return "PARTIAL" if frequency_limit or resolution_rate else "MISSING"
+    if frequency_limit and resolution_rate:
+        return "SATISFIED"
+    if frequency_limit or resolution_rate:
+        return "PARTIAL"
+    return "MISSING"
+
+
+BOUNDED_RELATION_POLICIES: dict[tuple[str, str], tuple[str, Callable[[str], str]]] = {
+    (
+        "speed_rotation_measurement_encoder_proximity_tachometer_selection_error",
+        "encoder_frequency_limit_selection",
+    ): ("bounded_encoder_frequency_relation", _encoder_frequency_relation_status),
+}
+
+
+@dataclass(frozen=True)
+class AnchorDomainPolicyResult:
+    status: str
+    evidence_mode: str | None = None
+    clear_spans: bool = False
+    clear_spans_on_missing: bool = False
+
+
+def apply_anchor_domain_policy(
+    topic_id: str,
+    anchor_id: str,
+    answer_text: str,
+    base_status: str,
+) -> AnchorDomainPolicyResult | None:
+    """Apply registered domain policy for (topic_id, anchor_id), if any."""
+    key = (topic_id, anchor_id)
+    status = base_status
+    evidence_mode: str | None = None
+    clear_spans = False
+    clear_spans_on_missing = False
+    matched_any = False
+
+    bounded = BOUNDED_RELATION_POLICIES.get(key)
+    if bounded is not None:
+        evidence_mode, evaluator = bounded
+        status = evaluator(answer_text)
+        clear_spans_on_missing = True
+        matched_any = True
+
+    rejected_pattern = REJECTED_CLAUSE_POLICIES.get(key)
+    if rejected_pattern is not None and any(
+        rejected_pattern.fullmatch(_normalize(clause))
+        for clause in re.split(r"[.!?。\n]+", answer_text)
+    ):
+        status = "MISSING"
+        clear_spans = True
+        matched_any = True
+
+    if not matched_any:
+        return None
+    return AnchorDomainPolicyResult(
+        status=status,
+        evidence_mode=evidence_mode,
+        clear_spans=clear_spans,
+        clear_spans_on_missing=clear_spans_on_missing,
+    )
