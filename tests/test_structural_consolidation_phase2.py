@@ -19,14 +19,21 @@ from grading.evidence import general_evidence_contract
 from grading.evidence import layer_evidence_guard
 from grading.evidence import logic_check_canonical_axis
 from grading.evidence import logic_check_evaluator
+from grading.evidence import logic_check_llm_semantic
 from grading.evidence import logic_check_secondary_profiles
 from grading.providers import json_extraction
 from grading.routing import model_answer_pipeline
+from grading.routing import question_type_coverage_adapter
+from grading.routing import question_type_coverage_lookup
+from grading.routing import question_type_coverage_score_adjuster
 from grading.routing import question_type_router
 from grading.routing import semantic_question_type_prompt
 from grading.routing import semantic_router_shadow
+from grading.scoring import explicit_requirement_cap
 from grading.scoring import originality_grader
 from grading.scoring import originality_pipeline
+from grading.scoring import pipeline_io
+from grading.scoring import telegram_formatter
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -97,7 +104,7 @@ EXTRACTION_CONTRACTS: tuple[ExtractionContract, ...] = (
         parent_rel_path="grading/evidence/logic_check_evaluator.py",
         parent_import_name="grading.evidence.logic_check_evaluator",
         parent_module=logic_check_evaluator,
-        max_parent_lines=4000,
+        max_parent_lines=1700,
         slices=(
             SubmoduleSlice(
                 rel_path="grading/evidence/logic_check_canonical_axis.py",
@@ -137,6 +144,55 @@ EXTRACTION_CONTRACTS: tuple[ExtractionContract, ...] = (
                     "_stage25g3e_multi_topic_batch_ids",
                     "_stage25g3e_pass_profile_evaluation",
                     "_stage25g3f_merge_secondary_fatal_ceiling",
+                ),
+            ),
+            SubmoduleSlice(
+                rel_path="grading/evidence/logic_check_llm_semantic.py",
+                module=logic_check_llm_semantic,
+                symbols=(
+                    "_semantic_evidence_is_corrective_context",
+                    "_normalize_topic_fatal_semantic_response",
+                    "_topic_fatal_semantic_json_schema",
+                    "_repair_topic_fatal_semantic_schema_once",
+                    "_single_topic_fatal_finding_schema",
+                    "_single_topic_fatal_prompt",
+                    "_evaluate_topic_fatal_checks_with_llm_legacy_contract",
+                    "_topic_fatal_batch_finding_schema",
+                    "_topic_fatal_batch_prompt",
+                    "_stage25g3c_compact_batch_config",
+                    "_stage25g3c_extract_compact_evidence",
+                    "_stage25g3c_compact_rule_record",
+                    "_stage25g3c_compact_diagnostic",
+                    "_stage25g3d_extract_structured_relation",
+                    "_stage25g3c_compact_batch_secondary_once",
+                    "_evaluate_topic_fatal_checks_with_llm_stage19_contract",
+                    "_evaluate_topic_fatal_checks_with_llm",
+                ),
+            ),
+        ),
+    ),
+    ExtractionContract(
+        id="bot",
+        parent_rel_path="bot.py",
+        parent_import_name="bot",
+        parent_module=bot,
+        max_parent_lines=1600,
+        slices=(
+            SubmoduleSlice(
+                rel_path="grading/scoring/telegram_formatter.py",
+                module=telegram_formatter,
+                symbols=(
+                    "_logic_check_display_items",
+                    "_filter_weaknesses_for_logic_check",
+                    "_filter_advice_for_logic_check",
+                    "_logic_check_has_fatal",
+                    "_filter_strengths_for_logic_check",
+                    "normalize_grade_for_display",
+                    "_display_score",
+                    "_format_result_core",
+                    "_qtype_find_grade_for_display",
+                    "_qtype_short_join",
+                    "_format_question_type_coverage_display",
                 ),
             ),
         ),
@@ -335,3 +391,47 @@ def test_extracted_pipeline_helpers_behavior() -> None:
         {"reference_found": False},
     )
     assert isinstance(merged, dict)
+
+
+def test_shared_lookup_and_pipeline_io_utilities_are_deduplicated() -> None:
+    coverage_consumers = (
+        ("grading/routing/question_type_coverage_adapter.py", question_type_coverage_adapter),
+        (
+            "grading/routing/question_type_coverage_score_adjuster.py",
+            question_type_coverage_score_adjuster,
+        ),
+        ("grading/scoring/explicit_requirement_cap.py", explicit_requirement_cap),
+    )
+    for rel_path, mod in coverage_consumers:
+        assert "_walk_find_question_type_coverage" not in _top_level_def_lines(rel_path)
+        assert mod._walk_find_question_type_coverage is question_type_coverage_lookup.find_question_type_coverage
+
+    for rel_path, mod in (
+        ("grading/scoring/originality_pipeline.py", originality_pipeline),
+        ("grading/routing/model_answer_pipeline.py", model_answer_pipeline),
+    ):
+        defs = _top_level_def_lines(rel_path)
+        assert "_phase2_json_write" not in defs
+        assert "_phase3_extract_question_text" not in defs
+        assert mod._phase2_json_write is pipeline_io.write_json_file
+        assert mod._phase3_extract_question_text is pipeline_io.extract_question_text
+
+    for rel_path in (
+        "grading/evidence/control_valve_correctness_bridge.py",
+        "grading/evidence/control_valve_formula_checker.py",
+        "grading/evidence/verified_defect_reconciliation.py",
+        "grading/scoring/evaluation_ledger.py",
+        "grading/scoring/evidence_calibration.py",
+    ):
+        assert "grading.scoring.pipeline_io" in _imported_modules(rel_path)
+
+    payload = {
+        "model_answer_reference": {"question_type_coverage": {"question_type": "WRONG"}},
+        "nested": {"question_type_coverage": {"question_type": "ACTIVE"}},
+    }
+    assert question_type_coverage_lookup.find_question_type_coverage(payload) == {
+        "question_type": "ACTIVE"
+    }
+    assert pipeline_io.extract_question_text("문제: PID 설명\n답안: 비례항") == "PID 설명"
+    snap = pipeline_io.score_snapshot({"score": [1, 2], "other": 3}, ("score",))
+    assert snap == {"score": [1, 2]}
