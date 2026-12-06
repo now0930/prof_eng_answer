@@ -39,3 +39,29 @@ def is_unsupported_sil_self_diagnosis_claim(text: str) -> bool:
     if _INDEPENDENT_SIL_BASIS_PAT.search(norm):
         return False
     return True
+
+
+_BARE_NEED_ONLY_PAT = re.compile(
+    r"^(?:[-*•]\s*)?(?:[a-z0-9가-힣/()·+\s]{1,28})\s*(?:기법|방식|방법|기술|적용|도입)?\s*(?:필요|사용|적용|고려|중요|있음|등)\s*\.?$"
+)
+_ENGINEERING_ACTION_PAT = re.compile(
+    r"선정|결정|비교|절충|검증|교정|점검|관리|계산|환산|보상|측정|설치|유지|최소화|확보|방지|저감|진단|분리|확인|적용하|고려하|수립|평가"
+)
+_ENUMERATION_DELIM_PAT = re.compile(r"[,/·]")
+
+
+def is_bare_term_enumeration_clause(text: str) -> bool:
+    """Return True when a clause merely lists technical terms without engineering rationale."""
+    norm = re.sub(
+        r"\s+",
+        " ",
+        unicodedata.normalize("NFKC", str(text or "")).casefold(),
+    ).strip()
+    if not norm:
+        return True
+    if _BARE_NEED_ONLY_PAT.match(norm) and not _ENGINEERING_ACTION_PAT.search(norm):
+        return True
+    # Comma/slash-separated term list with no engineering action/condition verb
+    if len(_ENUMERATION_DELIM_PAT.findall(norm)) >= 2 and not _ENGINEERING_ACTION_PAT.search(norm):
+        return True
+    return False

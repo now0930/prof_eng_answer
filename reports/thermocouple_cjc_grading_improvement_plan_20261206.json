@@ -1,0 +1,121 @@
+{
+  "schema_version": "inkling_plan_v6",
+  "objective": "Improve Thermocouple Cold Junction Compensation (CJC) deterministic grading accuracy, evidence grounding, OCR uncertainty handling, D/E guardrails, and structured 5-section reporting without breaking existing Topic Pack or calibration contracts.",
+  "analysis": {
+    "root_cause": "1) English+Korean Thermocouple CJC questions fell back to single-anchor lexical projection (only thermocouple_reference_junction_compensation), causing coarse B/C scoring and missing granular requirement attribution. 2) Monolithic lexical matching failed to distinguish technical errors (Seebeck generating current vs EMF/voltage) from incomplete explanations (PARTIAL) and genuine omissions (MISSING). 3) OCR-unreadable formulas/clauses had no dedicated UNRESOLVED path, risking false WRONG/MISSING penalties. 4) D/E evaluators lacked bare-term-enumeration guardrails and explicit zero-score/partial-linkage rationales. 5) Default output lacked the 5-section learner-facing report linking answer spans to deductions and remediation.",
+    "inspected_files": [
+      "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/fact_anchor.json",
+      "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/model_answer.json",
+      "rubrics/topic_packs/thermocouple_temperature_sensor_seebeck_reference_junction_compensation/logic_check.json",
+      "grading/evidence/fact_anchor_domain_policies.py",
+      "grading/evidence/fact_anchor_evidence_adapter.py",
+      "grading/evidence/magnetostrictive_anchor_policy.py",
+      "grading/scoring/deterministic_primary_grader.py",
+      "grading/scoring/deterministic_score_engine.py",
+      "grading/scoring/deterministic_score_evidence.py",
+      "grading/scoring/judgment_guardrails.py",
+      "grading/scoring/telegram_formatter.py"
+    ]
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "files": [
+        "grading/evidence/thermocouple_cjc_anchor_policy.py",
+        "grading/evidence/fact_anchor_evidence_adapter.py"
+      ],
+      "target_symbols": [
+        "select_thermocouple_cjc_scope",
+        "evaluate_thermocouple_cjc_subrequirements"
+      ],
+      "instruction": "Preserve byte-identical audited rubrics/topic_packs and rubrics/generated hashes while projecting granular TC-01..TC-09 CJC requirements from approved Thermocouple anchors when CJC scope is active.",
+      "edits": [
+        {
+          "search": "single-anchor fallback for Thermocouple CJC questions",
+          "replace": "granular TC-01..TC-09 scope selection and sub-requirement projection without altering audited anchor hashes"
+        }
+      ],
+      "acceptance": [
+        "tests/test_ontology_refinement_preview.py passes",
+        "tests/test_source_revalidation_reconciliation.py passes",
+        "tests/test_structural_boundary_anchor_review.py passes",
+        "scripts/test_thermocouple_source_semantic_integrity.py passes",
+        "scripts/check_generated_rubrics_freshness.py passes"
+      ],
+      "test_files": [
+        "tests/test_ontology_refinement_preview.py",
+        "tests/test_source_revalidation_reconciliation.py",
+        "tests/test_structural_boundary_anchor_review.py",
+        "scripts/test_thermocouple_source_semantic_integrity.py"
+      ]
+    },
+    {
+      "id": 2,
+      "files": [
+        "grading/evidence/thermocouple_cjc_anchor_policy.py",
+        "grading/evidence/fact_anchor_domain_policies.py",
+        "grading/evidence/fact_anchor_evidence_adapter.py",
+        "grading/scoring/deterministic_primary_grader.py"
+      ],
+      "target_symbols": [
+        "THERMOCOUPLE_CJC_TOPIC_ID",
+        "select_thermocouple_cjc_scope",
+        "evaluate_tc_01_seebeck_effect",
+        "evaluate_tc_02_hot_cold_junction",
+        "evaluate_tc_03_temperature_difference",
+        "evaluate_tc_04_cjc_necessity",
+        "evaluate_tc_05_ice_point",
+        "evaluate_tc_06_electronic_cjc",
+        "evaluate_tc_07_compensation_emf",
+        "evaluate_tc_08_field_application",
+        "evaluate_tc_09_installation_notes",
+        "detect_ocr_unresolved_requirements",
+        "apply_anchor_domain_policy"
+      ],
+      "instruction": "Implement bounded deterministic relation evaluators for TC-01..TC-09 separating technical errors (WRONG, e.g. Seebeck generating current), incomplete explanations (PARTIAL), full satisfaction (SATISFIED), omissions (MISSING), and OCR-unreadable formulas/text (UNRESOLVED).",
+      "edits": [
+        {
+          "search": "BOUNDED_SPAN_RELATION_POLICIES in fact_anchor_domain_policies.py",
+          "replace": "Register TC-01..TC-09 bounded span relation policies and CJC question scope selector"
+        }
+      ],
+      "acceptance": [
+        "Case 1 flags Seebeck current confusion as WRONG and credits Ice Point & Thermistor CJC (not MISSING)",
+        "Case 2 marks core principles SATISFIED, compensation formula gap PARTIAL, and field/installation omissions MISSING",
+        "OCR unreadable formula input produces UNRESOLVED with resolution_review.required=True"
+      ],
+      "test_files": [
+        "tests/test_thermocouple_cjc_grading_precision.py"
+      ]
+    },
+    {
+      "id": 3,
+      "files": [
+        "grading/scoring/judgment_guardrails.py",
+        "grading/scoring/deterministic_score_evidence.py",
+        "grading/scoring/structured_grade_report.py"
+      ],
+      "target_symbols": [
+        "is_bare_term_enumeration_clause",
+        "evaluate_score_evidence",
+        "format_structured_grade_report"
+      ],
+      "instruction": "Add bare-term-enumeration guardrail for D engineering judgment, conclusion-to-body CJC necessity linkage support and zero-score rationales for E linkage, and a 5-section structured grade report formatter.",
+      "edits": [
+        {
+          "search": "evaluate_score_evidence in deterministic_score_evidence.py",
+          "replace": "Apply bare-term-enumeration guardrail, CJC necessity linkage recognition, and explicit D/E rationales"
+        }
+      ],
+      "acceptance": [
+        "Term-only listing (TC-TEST-10) does not earn high D score",
+        "Conclusion linking CJC necessity to body principle (TC-TEST-09) receives bounded partial E credit",
+        "Structured 5-section report outputs original text, per-requirement verdicts, deductions, remediation, and final score"
+      ],
+      "test_files": [
+        "tests/test_thermocouple_cjc_grading_precision.py",
+        "tests/test_deterministic_score_engine.py"
+      ]
+    }
+  ]
+}

@@ -18,6 +18,18 @@ from grading.evidence.magnetostrictive_anchor_policy import (
     evaluate_ms_principle_torsional_wave_tof,
     evaluate_ms_wave_velocity_and_medium_stability,
 )
+from grading.evidence.thermocouple_cjc_anchor_policy import (
+    THERMOCOUPLE_CJC_TOPIC_ID,
+    evaluate_tc_01_seebeck_effect,
+    evaluate_tc_02_hot_cold_junction,
+    evaluate_tc_03_temperature_difference,
+    evaluate_tc_04_cjc_necessity,
+    evaluate_tc_05_ice_point,
+    evaluate_tc_06_electronic_cjc,
+    evaluate_tc_07_compensation_emf,
+    evaluate_tc_08_field_application,
+    evaluate_tc_09_installation_notes,
+)
 
 
 def _normalize(value: str) -> str:
@@ -168,6 +180,42 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         MAGNETOSTRICTIVE_TOPIC_ID,
         "ms_dual_float_interface_and_gwr_comparison",
     ): ("bounded_magnetostrictive_relation", evaluate_ms_dual_float_interface_and_gwr_comparison),
+    (
+        THERMOCOUPLE_CJC_TOPIC_ID,
+        "thermocouple_seebeck_effect_dissimilar_conductors",
+    ): ("bounded_thermocouple_cjc_relation", evaluate_tc_01_seebeck_effect),
+    (
+        THERMOCOUPLE_CJC_TOPIC_ID,
+        "thermocouple_hot_cold_junction_roles",
+    ): ("bounded_thermocouple_cjc_relation", evaluate_tc_02_hot_cold_junction),
+    (
+        THERMOCOUPLE_CJC_TOPIC_ID,
+        "thermocouple_measures_temperature_difference",
+    ): ("bounded_thermocouple_cjc_relation", evaluate_tc_03_temperature_difference),
+    (
+        THERMOCOUPLE_CJC_TOPIC_ID,
+        "thermocouple_cjc_necessity",
+    ): ("bounded_thermocouple_cjc_relation", evaluate_tc_04_cjc_necessity),
+    (
+        THERMOCOUPLE_CJC_TOPIC_ID,
+        "thermocouple_ice_point_compensation",
+    ): ("bounded_thermocouple_cjc_relation", evaluate_tc_05_ice_point),
+    (
+        THERMOCOUPLE_CJC_TOPIC_ID,
+        "thermocouple_electronic_cjc_method",
+    ): ("bounded_thermocouple_cjc_relation", evaluate_tc_06_electronic_cjc),
+    (
+        THERMOCOUPLE_CJC_TOPIC_ID,
+        "thermocouple_reference_junction_compensation",
+    ): ("bounded_thermocouple_cjc_relation", evaluate_tc_07_compensation_emf),
+    (
+        THERMOCOUPLE_CJC_TOPIC_ID,
+        "thermocouple_temperature_measurement_chain",
+    ): ("bounded_thermocouple_cjc_relation", evaluate_tc_08_field_application),
+    (
+        THERMOCOUPLE_CJC_TOPIC_ID,
+        "thermocouple_extension_compensating_wire_polarity",
+    ): ("bounded_thermocouple_cjc_relation", evaluate_tc_09_installation_notes),
 }
 
 
