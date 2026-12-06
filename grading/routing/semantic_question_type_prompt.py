@@ -17,7 +17,7 @@ from grading.routing.question_type_taxonomy import (
 )
 
 
-def build_question_type_semantic_guidance(
+def _build_question_type_semantic_guidance_base(
     question_text: str | None,
     existing_question_type: str | None = None,
 ) -> str:
@@ -90,7 +90,7 @@ semantic evaluation JSON에는 다음 필드를 반드시 포함한다.
 """.strip()
 
 
-def empty_question_type_coverage(
+def _empty_question_type_coverage_base(
     question_text: str | None,
     existing_question_type: str | None = None,
 ) -> dict[str, Any]:
@@ -127,7 +127,7 @@ def empty_question_type_coverage(
     }
 
 
-def build_question_type_json_contract(
+def _build_question_type_json_contract_base(
     question_text: str | None,
     existing_question_type: str | None = None,
 ) -> str:
@@ -249,56 +249,11 @@ question_type_coverage 내부에 반드시 다음 객체를 포함하라.
 """.strip()
 
 
-_ORIGINAL_BUILD_QTYPE_GUIDANCE_EXPLICIT_REQ_V1 = (
-    build_question_type_semantic_guidance
-)
-
-
-def build_question_type_semantic_guidance(
-    question_text: str | None,
-    existing_question_type: str | None = None,
-) -> str:
-    base = _ORIGINAL_BUILD_QTYPE_GUIDANCE_EXPLICIT_REQ_V1(
-        question_text,
-        existing_question_type=existing_question_type,
-    )
-    return (
-        base
-        + "\n\n"
-        + _explicit_requirement_contract_v1(question_text)
-    )
-
-
-_ORIGINAL_BUILD_QTYPE_JSON_CONTRACT_EXPLICIT_REQ_V1 = (
-    build_question_type_json_contract
-)
-
-
-def build_question_type_json_contract(
-    question_text: str | None,
-    existing_question_type: str | None = None,
-) -> str:
-    base = _ORIGINAL_BUILD_QTYPE_JSON_CONTRACT_EXPLICIT_REQ_V1(
-        question_text,
-        existing_question_type=existing_question_type,
-    )
-    return (
-        base
-        + "\n\n"
-        + _explicit_requirement_contract_v1(question_text)
-    )
-
-
-_ORIGINAL_EMPTY_QTYPE_COVERAGE_EXPLICIT_REQ_V1 = (
-    empty_question_type_coverage
-)
-
-
 def empty_question_type_coverage(
     question_text: str | None,
     existing_question_type: str | None = None,
 ) -> dict[str, Any]:
-    coverage = _ORIGINAL_EMPTY_QTYPE_COVERAGE_EXPLICIT_REQ_V1(
+    coverage = _empty_question_type_coverage_base(
         question_text,
         existing_question_type=existing_question_type,
     )
@@ -313,6 +268,7 @@ def empty_question_type_coverage(
     )
 
     return coverage
+
 
 # PLAN_A_GENERIC_DEMAND_AND_LAYER_CONTRACT_V1
 #
@@ -351,51 +307,35 @@ def _plan_a_generic_demand_and_layer_contract_v1(
     )
 
 
-_ORIGINAL_BUILD_QTYPE_SEMANTIC_GUIDANCE_PLAN_A_V1 = (
-    build_question_type_semantic_guidance
-)
-
-
 def build_question_type_semantic_guidance(
     question_text: str | None,
     existing_question_type: str | None = None,
 ) -> str:
-    base = (
-        _ORIGINAL_BUILD_QTYPE_SEMANTIC_GUIDANCE_PLAN_A_V1(
-            question_text,
-            existing_question_type,
-        )
+    base = _build_question_type_semantic_guidance_base(
+        question_text,
+        existing_question_type=existing_question_type,
     )
-
     return (
         base
         + "\n\n"
-        + _plan_a_generic_demand_and_layer_contract_v1(
-            question_text
-        )
+        + _explicit_requirement_contract_v1(question_text)
+        + "\n\n"
+        + _plan_a_generic_demand_and_layer_contract_v1(question_text)
     )
-
-
-_ORIGINAL_BUILD_QTYPE_JSON_CONTRACT_PLAN_A_V1 = (
-    build_question_type_json_contract
-)
 
 
 def build_question_type_json_contract(
     question_text: str | None,
     existing_question_type: str | None = None,
 ) -> str:
-    base = (
-        _ORIGINAL_BUILD_QTYPE_JSON_CONTRACT_PLAN_A_V1(
-            question_text,
-            existing_question_type,
-        )
+    base = _build_question_type_json_contract_base(
+        question_text,
+        existing_question_type=existing_question_type,
     )
-
     return (
         base
         + "\n\n"
-        + _plan_a_generic_demand_and_layer_contract_v1(
-            question_text
-        )
+        + _explicit_requirement_contract_v1(question_text)
+        + "\n\n"
+        + _plan_a_generic_demand_and_layer_contract_v1(question_text)
     )

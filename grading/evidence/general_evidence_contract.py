@@ -516,7 +516,7 @@ def normalize_general_evidence_contract(
     return normalized
 
 
-def attach_general_evidence_contract(
+def _attach_general_evidence_contract_base(
     result: Any,
 ) -> Any:
     if not isinstance(result, dict):
@@ -537,18 +537,9 @@ def attach_general_evidence_contract(
 
     return updated
 
-# GENERIC_FORMULA_INTEGRITY_INTEGRATION_V1
-_formula_integrity_previous_attach_general_evidence_contract = (
-    attach_general_evidence_contract
-)
-
 
 def attach_general_evidence_contract(result: Any) -> Any:
-    normalized = (
-        _formula_integrity_previous_attach_general_evidence_contract(
-            result
-        )
-    )
+    normalized = _attach_general_evidence_contract_base(result)
 
     from grading.evidence.generic_formula_integrity import (
         apply_formula_integrity_to_result,

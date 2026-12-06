@@ -1810,7 +1810,7 @@ def _call_semantic_router_gemini_json(prompt):
     return _extract_semantic_router_json_object(raw_text)
 
 
-def _append_semantic_router_hard_contract(
+def _append_semantic_router_hard_contract_base(
     prompt,
     question_text,
     question_demand_result,
@@ -2121,18 +2121,13 @@ def semantic_route_shadow(
     )
 
 # SEMANTIC_ROUTER_GENERAL_MODE_HARD_CONTRACT_V1
-_semantic_router_previous_append_hard_contract = (
-    _append_semantic_router_hard_contract
-)
-
-
 def _append_semantic_router_hard_contract(
     prompt,
     question_text,
     question_demand_result,
     candidate_catalog,
 ):
-    base_prompt = _semantic_router_previous_append_hard_contract(
+    base_prompt = _append_semantic_router_hard_contract_base(
         prompt,
         question_text,
         question_demand_result,

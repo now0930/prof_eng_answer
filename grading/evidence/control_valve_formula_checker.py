@@ -878,7 +878,7 @@ def _friction_findings(
     return []
 
 
-def evaluate_control_valve_formula_check(
+def _evaluate_control_valve_formula_check_v1(
     *,
     answer_text: str,
     topic_id: str | None,
@@ -1030,9 +1030,6 @@ def attach_control_valve_formula_check(
 
 
 # === CONTROL_VALVE_DETERMINISTIC_CORRECTNESS_V2 ===
-_CONTROL_VALVE_CORRECTNESS_PREVIOUS_EVALUATE_V2 = (
-    evaluate_control_valve_formula_check
-)
 
 
 def _first_matching_line(
@@ -1303,16 +1300,14 @@ def _additional_control_valve_correctness_findings_v2(
     return findings
 
 
-def evaluate_control_valve_formula_check(
+def _evaluate_control_valve_formula_check_v2(
     *,
     answer_text: str,
     topic_id: str,
 ) -> dict[str, Any]:
-    result = (
-        _CONTROL_VALVE_CORRECTNESS_PREVIOUS_EVALUATE_V2(
-            answer_text=answer_text,
-            topic_id=topic_id,
-        )
+    result = _evaluate_control_valve_formula_check_v1(
+        answer_text=answer_text,
+        topic_id=topic_id,
     )
 
     if not isinstance(result, dict):
@@ -1387,11 +1382,6 @@ def evaluate_control_valve_formula_check(
 # === CONTROL_VALVE_NEGATION_FILTER_V3 ===
 import copy as _cv_negation_copy_v3
 import re as _cv_negation_re_v3
-
-
-_CONTROL_VALVE_PREVIOUS_EVALUATE_NEGATION_V3 = (
-    evaluate_control_valve_formula_check
-)
 
 
 def _cv_compact_text_v3(value: Any) -> str:
@@ -1511,7 +1501,7 @@ def evaluate_control_valve_formula_check(
     topic_id: str,
 ) -> dict[str, Any]:
     result = _cv_negation_copy_v3.deepcopy(
-        _CONTROL_VALVE_PREVIOUS_EVALUATE_NEGATION_V3(
+        _evaluate_control_valve_formula_check_v2(
             answer_text=answer_text,
             topic_id=topic_id,
         )

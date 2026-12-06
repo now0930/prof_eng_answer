@@ -1036,7 +1036,7 @@ def _display_score(value):
     return f"{number:.2f}".rstrip("0").rstrip(".")
 
 
-def format_result(parsed, sid=None):
+def _format_result_core(parsed, sid=None):
     """
     Telegram 표시용 채점 결과 포맷터.
     legacy grade와 phase2_layered_scoring_v1 grade를 모두 처리한다.
@@ -1669,9 +1669,7 @@ def format_result(parsed, sid=None):
     return "\n".join(lines).strip()
 
 
-# === qtype coverage display wrapper v2 ===
-_ORIGINAL_FORMAT_RESULT_QTYPE_COVERAGE_V2 = format_result
-
+# === qtype coverage display helper ===
 def _qtype_find_grade_for_display(args, kwargs):
     candidates = []
 
@@ -1981,7 +1979,7 @@ def _format_question_type_coverage_display(grade):
     return "\n\n[요구사항 충족도]\n" + "\n".join(f"- {line}" for line in lines)
 
 def format_result(*args, **kwargs):
-    text = _ORIGINAL_FORMAT_RESULT_QTYPE_COVERAGE_V2(*args, **kwargs)
+    text = _format_result_core(*args, **kwargs)
 
     grade = _qtype_find_grade_for_display(args, kwargs)
     extra = _format_question_type_coverage_display(grade)
