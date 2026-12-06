@@ -10,6 +10,7 @@ import pytest
 
 from grading.scoring.deterministic_primary_grader import grade_deterministically
 from grading.scoring.deterministic_score_evidence import evaluate_score_evidence
+from grading.scoring.grade_submission_normalizer import normalize_grade_submission
 from grading.scoring.judgment_guardrails import is_bare_term_enumeration_clause
 from grading.scoring.structured_grade_report import format_structured_grade_report
 
@@ -279,3 +280,69 @@ def test_structured_five_section_grade_report_contains_all_sections() -> None:
     assert "WRONG" in report
     assert "E(Th,0) = E(Th,Tc) + E(Tc,0)" in report
     assert "변경 전후 총점" in report
+
+
+SESSION_20261206_055352_RAW = """산업현장 냉접점 보상 원리. 적용
+문제: Thermo couple 되는 보상 방법
+1. 배경
+ * 온도 측정.
+ * ① 온도는 용기, 대상의 에너지를 측정하는 쉬운 방법
+ * ② thormo couple - Geebuck 현상, RTD, 서미스터
+ * ③ Thermo Couple은 온도 차이를 전류로 변환
+본론: 측정 원리,
+2
+ * Thermocouple 보상 방법/원리
+ * Tas cold Junction
+ * Ti : hot junction
+ * ② Ti에 금속 접속 (이기종), 에서 Voltage 발생
+ * ③ Voltage T_{1}-T_{2}n\\vert{} 비례하여 1 발생
+ * Differential Sensor.
+[2쪽]
+ * 냉 접점 보상 원리
+ * ① T₁= 축정부, T₂: Gold Junction 부
+ * ② 알고싶은 온도는 녀 온도
+ * V Seeback = α な)로 가 함에 포함
+ * ④ 를 보정 냉점점 보상
+ * 산업계 사용 방법
+ * ① 과거 ice'를 직접 사용하여 °C로 설정
+ * ② 물은 에너지가 주입되어도(외부영향), 잠열로 온도 변화가 적음
+ * ③ 크기, 유지 관리 문제로 반포체로 변경 현재는 thermistor 적용하여 보정
+ * Vo: O°C 전압, Vold: Cold 접점 온도의 전압 보정
+ * V Seeback = ( ) + =
+ * thermistor는 좁은 범위 선형성이 매우
+3. 결론
+ * () thormo Couple 고온 측정에 적합한 온도 측점계
+ *    * 절대 온도 가 아닌 성온도 차이를 전압으로 변환
+ *    * 냉 접점이 상온에 맞는 전압이 인가되는지 확인.
+끝."""
+
+
+def test_session_20261206_055352_wrapped_question_and_ocr_cjc_evidence_not_false_missing() -> None:
+    """Session 20261206_055352: wrapped OCR question, Cold Junction/Ice/Thermistor, and broken OCR equations."""
+    norm = normalize_grade_submission(SESSION_20261206_055352_RAW)
+    assert "냉접점 보상 원리" in norm["question_text"]
+    assert "Thermo couple" in norm["question_text"]
+
+    grade = grade_deterministically(
+        question_text=norm["question_text"],
+        answer_text=norm["answer_text"],
+    )
+    assert grade["topic_id"] == TOPIC_ID
+    statuses = _status_map(grade)
+    # Must not collapse into single MISSING=1 with 4.5 attempt floor
+    assert len(statuses) == 9
+    assert statuses["thermocouple_seebeck_effect_dissimilar_conductors"] == "WRONG"
+    assert statuses["thermocouple_hot_cold_junction_roles"] == "SATISFIED"
+    assert statuses["thermocouple_measures_temperature_difference"] == "SATISFIED"
+    assert statuses["thermocouple_cjc_necessity"] == "PARTIAL"
+    assert statuses["thermocouple_ice_point_compensation"] == "SATISFIED"
+    assert statuses["thermocouple_electronic_cjc_method"] == "PARTIAL"
+    assert statuses["thermocouple_reference_junction_compensation"] == "UNRESOLVED"
+    assert statuses["thermocouple_temperature_measurement_chain"] == "MISSING"
+    assert statuses["thermocouple_extension_compensating_wire_polarity"] == "MISSING"
+    assert grade["resolution_review"]["required"] is True
+    assert grade["resolution_review"]["reason"] == "ocr_unreadable_span"
+    assert grade["deterministic_score"]["attempt_floor_applied"] is False
+    assert grade["deterministic_score"]["score_breakdown"]["B_requirement_completeness"] > 0.0
+    assert grade["deterministic_score"]["score_breakdown"]["C_fact_correctness"] > 0.0
+
