@@ -51,7 +51,7 @@ def _extract_json(text: str) -> dict:
     )
 
 
-def build_originality_prompt(question_text, answer_text, layer_scores=None, volume=None, fact_eval=None, connection_eval=None, question_scope_contract=None):
+def _build_originality_prompt_base(question_text, answer_text, layer_scores=None, volume=None, fact_eval=None, connection_eval=None, question_scope_contract=None):
     layer_scores = layer_scores or []
     volume = volume or {}
     fact_eval = fact_eval or {}
@@ -355,7 +355,7 @@ def gemini_originality_evaluate(question_text, answer_text, layer_scores=None, v
             "llm_request": sampling_contract,
         }
 # === PLAN_B_ORIGINALITY_OWNERSHIP_PROMPT_V1 ===
-_PLAN_B_ORIGINAL_BUILD_ORIGINALITY_PROMPT_V1 = build_originality_prompt
+_PLAN_B_ORIGINAL_BUILD_ORIGINALITY_PROMPT_V1 = _build_originality_prompt_base
 
 
 def _plan_b_originality_ownership_prompt_v1():

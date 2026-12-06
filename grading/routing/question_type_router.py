@@ -62,7 +62,7 @@ def _has_non_define_strong_question_signal(question_text: str) -> bool:
     return False
 
 
-def detect_question_type(
+def _detect_question_type_base(
     question_text: str,
     answer_text: str = "",
     profile: Dict[str, Any] | None = None,
@@ -553,15 +553,12 @@ def detect_question_type(
         ),
     }
 
-# STAGE35E2_TOPIC_PACK_CANONICAL_QUESTION_TYPE_V1
 from copy import deepcopy as _stage35e2_deepcopy
 from functools import wraps as _stage35e2_wraps
 import inspect as _stage35e2_inspect
 
-_stage35e2_previous_detect_question_type = detect_question_type
 
-
-@_stage35e2_wraps(_stage35e2_previous_detect_question_type)
+@_stage35e2_wraps(_detect_question_type_base)
 def detect_question_type(*args, **kwargs):
     from grading.routing.question_demand_contract import (
         build_question_demand_contract,
@@ -572,9 +569,7 @@ def detect_question_type(*args, **kwargs):
     call_kwargs = dict(kwargs)
     scoped_question = ""
     try:
-        signature = _stage35e2_inspect.signature(
-            _stage35e2_previous_detect_question_type
-        )
+        signature = _stage35e2_inspect.signature(_detect_question_type_base)
         bound = signature.bind_partial(*args, **kwargs)
         question_key = next(
             (
@@ -596,7 +591,7 @@ def detect_question_type(*args, **kwargs):
             scoped_question = extract_explicit_question_scope(args[0])
             call_args = (scoped_question, *args[1:])
 
-    result = _stage35e2_previous_detect_question_type(
+    result = _detect_question_type_base(
         *call_args,
         **call_kwargs,
     )

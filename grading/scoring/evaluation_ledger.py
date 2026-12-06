@@ -51,12 +51,11 @@ _DEMAND_ACTION_SUFFIXES = (
 )
 
 
+from grading.scoring.pipeline_io import score_snapshot as _shared_score_snapshot
+
+
 def _score_snapshot(value: dict[str, Any]) -> dict[str, Any]:
-    return {
-        key: copy.deepcopy(value.get(key))
-        for key in _SCORE_FIELDS
-        if key in value
-    }
+    return _shared_score_snapshot(value, _SCORE_FIELDS)
 
 
 def _nested(value: dict[str, Any], key: str) -> dict[str, Any]:
