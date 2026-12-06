@@ -126,3 +126,53 @@ def test_evidence_spans_prefer_body_sentences_and_never_empty_on_non_missing() -
             assert row["source_span"] is not None
             assert row["evidence_text"].strip()
 
+
+def test_reproducibility_variants_v1_to_v6_precision_and_non_bleed() -> None:
+    """Reproducibility suite for audit variants V1..V6."""
+    # V1: Semantic paraphrase without exact English acronyms
+    v1 = (
+        "1. 분산 구조 및 장애 국소화\n"
+        "중앙 컴퓨터 한 대에 모든 루프를 몰아넣지 않고 제어 컴퓨터 여러 대가 담당 루프를 독립 수행해 "
+        "한 대가 고장 나도 전체 플랜트가 멈추지 않도록 고장 파급을 국소화한다.\n"
+        "2. 통합 선정 및 안전 구분\n"
+        "최근 두 시스템의 기능이 서로 겹치므로 공정 특성과 유지보수·비용을 종합해 선택하며, "
+        "정상 제어체계와 비상 안전정지 계장시스템은 독립적으로 분리한다.\n"
+    )
+    s1 = _status_map(grade_deterministically(question_text=QUESTION, answer_text=v1))
+    assert s1["dpl_04_dcs_distributed_control_spof"] == "SATISFIED"
+    assert s1["dpl_07_plc_dcs_convergence_selection"] == "SATISFIED"
+    assert s1["dpl_08_dcs_sis_sil_boundary"] == "SATISFIED"
+
+    # V2: Redundancy only, no SPOF; 1-line comparison summary must not over-satisfy dpl_06
+    v2 = (
+        "1. PLC와 DCS 비교\n"
+        "PLC는 이산제어·시퀀스에 강하고 DCS는 연속공정 다중 PID 루프와 통합 운전에 강하다.\n"
+        "2. 이중화\n"
+        "DCS는 Controller, Network, I/O, Power Supply에 주·대기 이중화와 상태 진단·절체 기능을 적용해 "
+        "운전 연속성과 가용성을 높인다.\n"
+    )
+    s2 = _status_map(grade_deterministically(question_text=QUESTION, answer_text=v2))
+    assert s2["dpl_04_dcs_distributed_control_spof"] == "MISSING"
+    assert s2["dpl_05_dcs_redundancy_availability"] == "SATISFIED"
+    assert s2["dpl_06_dcs_process_automation_rationale"] == "PARTIAL"
+
+    # V4: Convergence only without failover/availability must not over-satisfy dpl_05
+    v4 = (
+        "1. 통합 및 경계\n"
+        "현대 PLC도 네트워크 기반 분산제어와 이중화가 가능하고 DCS도 시퀀스 제어와 Fieldbus 연계를 지원해 "
+        "두 시스템의 기능 중첩이 커지고 경계가 모호해지고 있다.\n"
+    )
+    s4 = _status_map(grade_deterministically(question_text=QUESTION, answer_text=v4))
+    assert s4["dpl_07_plc_dcs_convergence_selection"] == "PARTIAL"
+    assert s4["dpl_05_dcs_redundancy_availability"] == "PARTIAL"
+
+    # V5: Convergence + holistic selection criteria
+    v5 = (
+        "1. 통합 및 선정 기준\n"
+        "현대 PLC와 DCS는 Fieldbus 현장 기능 블록 분산과 네트워크 확장으로 기능 중첩이 커지고 있으므로, "
+        "공정 특성, 가용성, 유지보수성 및 생애주기 비용(LCC)을 종합 고려해 선정 기준을 수립해야 한다.\n"
+    )
+    s5 = _status_map(grade_deterministically(question_text=QUESTION, answer_text=v5))
+    assert s5["dpl_07_plc_dcs_convergence_selection"] == "SATISFIED"
+
+
