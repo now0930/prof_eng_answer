@@ -38,19 +38,29 @@ def _iter_line_spans(answer_text: str) -> list[tuple[int, int, str, str]]:
     return rows
 
 
+_SHORT_HEADING_PAT = re.compile(
+    r"^\s*(?:#{1,4}\s*|\d+[.)]\s*|[ⅠⅡⅢⅣⅤⅥ]+[.)]?\s*)[^.!?。]{1,35}$"
+)
+
+
 def _collect_spans(
     lines: list[tuple[int, int, str, str]],
     pattern: re.Pattern[str],
     *,
     limit: int = 5,
 ) -> list[dict[str, int]]:
-    spans: list[dict[str, int]] = []
-    for start, end, _, norm in lines:
-        if pattern.search(norm):
-            spans.append({"start": start, "end": end})
-            if len(spans) >= limit:
-                break
-    return spans
+    body_spans: list[dict[str, int]] = []
+    heading_spans: list[dict[str, int]] = []
+    for start, end, raw, norm in lines:
+        if not pattern.search(norm):
+            continue
+        span = {"start": start, "end": end}
+        if _SHORT_HEADING_PAT.match(raw):
+            heading_spans.append(span)
+        else:
+            body_spans.append(span)
+    selected = body_spans if body_spans else heading_spans
+    return selected[:limit]
 
 
 def _find_wrong_spans(
@@ -172,19 +182,28 @@ def evaluate_dpl_04_dcs_distributed_control_spof(
         return "WRONG", wrong_spans
 
     has_distributed = bool(
-        re.search(r"분산\s*제어|제어\s*(?:기능|루프).{0,15}분산|여러\s*제어\s*(?:노드|컴퓨터|제어기)", full)
+        re.search(
+            r"분산\s*제어|제어\s*(?:기능|루프).{0,15}분산|"
+            r"여러\s*제어\s*(?:노드|컴퓨터|제어기)|"
+            r"다중\s*제어\s*컴퓨터|제어\s*컴퓨터\s*여러\s*대",
+            full,
+        )
     )
     has_spof_or_isolation = bool(
         re.search(
             r"단일\s*고장점|single\s*point\s*of\s*failure|\bspof\b|"
-            r"장애\s*(?:영향\s*(?:국소화|범위\s*(?:제한|축소))|격리|확산\s*(?:방지|제한))|"
-            r"일부\s*(?:노드|제어기)\s*장애.{0,20}전체\s*공정",
+            r"(?:장애|고장)\s*(?:영향|파급).{0,10}(?:국소화|범위\s*(?:제한|축소)|격리|확산\s*(?:방지|제한))|"
+            r"장애\s*격리|"
+            r"(?:일부\s*(?:노드|제어기)|한\s*대가)\s*(?:장애|고장).{0,24}전체\s*(?:공정|플랜트)",
             full,
         )
     )
     spans = _collect_spans(
         lines,
-        re.compile(r"단일\s*고장점|\bspof\b|장애\s*(?:영향|격리|국소화)|분산\s*제어|배선\s*거리"),
+        re.compile(
+            r"단일\s*고장점|\bspof\b|(?:장애|고장)\s*(?:영향|파급|격리|국소화)|"
+            r"분산\s*제어|제어\s*컴퓨터\s*여러\s*대|배선\s*거리"
+        ),
     )
 
     if has_distributed and has_spof_or_isolation:
@@ -213,13 +232,13 @@ def evaluate_dpl_05_dcs_redundancy_availability(
     if wrong_spans:
         return "WRONG", wrong_spans
 
-    has_redundancy = bool(re.search(r"이중화|redundancy|주[·ㆍ/\s]*대기|예비\s*(?:하드웨어|장치|구성품)", full))
-    has_targets_or_failover = bool(
-        re.search(r"절체|failover|가용성|운전\s*연속성|상태\s*진단|power\s*supply|전원.{0,12}이중화|네트워크.{0,12}이중화", full)
+    has_redundancy = bool(re.search(r"이중화|redundancy|주[·ㆍ/\s]*대기|예비\s*(?:하드웨어|장치|구성품|제어기)", full))
+    has_failover_or_availability = bool(
+        re.search(r"절체|failover|가용성|운전\s*연속성|연속\s*운전|상태\s*진단|고장\s*시\s*예비", full)
     )
-    spans = _collect_spans(lines, re.compile(r"이중화|redundancy|절체|가용성|운전\s*연속성"))
+    spans = _collect_spans(lines, re.compile(r"이중화|redundancy|절체|가용성|운전\s*연속성|예비\s*(?:제어기|장치)"))
 
-    if has_redundancy and has_targets_or_failover:
+    if has_redundancy and has_failover_or_availability:
         return "SATISFIED", spans
     if has_redundancy:
         return "PARTIAL", spans
@@ -233,18 +252,22 @@ def evaluate_dpl_06_dcs_process_automation_rationale(
     lines = _iter_line_spans(answer_text)
     full = _norm(answer_text)
 
+    has_alarm_history = bool(re.search(r"알람|alarm|이력\s*(?:분석|관리)|시간\s*기록|historian", full))
+    has_industry_or_rationale = bool(
+        re.search(r"정유|석유화학|화학\s*플랜트|발전|제철|제지|공정\s*자동화|적용\s*(?:이유|배경)|널리\s*사용", full)
+    )
     cues = [
         bool(re.search(r"연속\s*공정|정유|석유화학|화학\s*플랜트|발전|제철|제지", full)),
         bool(re.search(r"다중\s*(?:pid\s*)?루프|다수의\s*(?:pid|제어\s*루프|공정\s*변수)", full)),
         bool(re.search(r"통합\s*(?:감시|운전)|중앙\s*운전실", full)),
-        bool(re.search(r"알람|alarm|이력\s*(?:분석|관리)|시간\s*기록|historian", full)),
+        has_alarm_history,
     ]
     spans = _collect_spans(
         lines,
         re.compile(r"연속\s*공정|다중\s*(?:pid\s*)?루프|중앙\s*운전실|통합\s*(?:감시|운전)|알람|이력\s*(?:분석|관리)"),
     )
 
-    if sum(cues) >= 3:
+    if sum(cues) >= 3 and (has_alarm_history or has_industry_or_rationale):
         return "SATISFIED", spans
     if sum(cues) >= 1:
         return "PARTIAL", spans
@@ -259,14 +282,20 @@ def evaluate_dpl_07_plc_dcs_convergence_selection(
     full = _norm(answer_text)
 
     has_convergence = bool(
-        re.search(r"기능\s*중첩|경계.{0,12}(?:모호|중첩|융합)|연계.{0,10}통합|fieldbus|필드버스", full)
+        re.search(
+            r"기능\s*중첩|기능이?\s*(?:서로\s*)?겹치|경계.{0,12}(?:모호|중첩|융합)|연계.{0,10}통합|fieldbus|필드버스",
+            full,
+        )
     )
     has_selection = bool(
-        re.search(r"선정\s*기준|공정\s*특성|생애주기\s*비용|\blcc\b|유지보수성|종합\s*고려", full)
+        re.search(r"선정\s*기준|공정\s*특성|생애주기\s*비용|\blcc\b|유지보수성|종합\s*고려|종합해\s*선택", full)
     )
     spans = _collect_spans(
         lines,
-        re.compile(r"기능\s*중첩|경계|fieldbus|필드버스|선정\s*기준|생애주기|연계"),
+        re.compile(
+            r"기능\s*중첩|기능이?\s*(?:서로\s*)?겹치|경계|fieldbus|필드버스|"
+            r"선정\s*기준|공정\s*특성|생애주기|\blcc\b|유지보수|종합\s*고려|종합해\s*선택|연계"
+        ),
     )
 
     if has_convergence and has_selection:
@@ -292,15 +321,22 @@ def evaluate_dpl_08_dcs_sis_sil_boundary(
     if wrong_spans:
         return "WRONG", wrong_spans
 
-    has_bpcs_sis = bool(re.search(r"(?<![a-z])sis(?![a-z])|safety\s*instrumented", full))
+    has_bpcs_sis = bool(
+        re.search(r"(?<![a-z])sis(?![a-z])|safety\s*instrumented|(?:비상\s*)?안전\s*(?:정지\s*)?계장\s*시스템", full)
+    )
     has_distinction = bool(
         re.search(
-            r"(?<![a-z])bpcs(?![a-z])|독립성|독립\s*(?:설계|된)|안전\s*상태|역할\s*구분|"
+            r"(?<![a-z])bpcs(?![a-z])|독립성|독립\s*(?:설계|된|적으로\s*분리)|안전\s*상태|역할\s*구분|"
             r"(?<![a-z])sil(?![a-z]).{0,18}(?:구분|별개|인증|위험\s*분석|설계)",
             full,
         )
     )
-    spans = _collect_spans(lines, re.compile(r"(?<![a-z])(?:bpcs|sis|sil)(?![a-z])|독립성|안전\s*상태"))
+    spans = _collect_spans(
+        lines,
+        re.compile(
+            r"(?<![a-z])(?:bpcs|sis|sil)(?![a-z])|(?:비상\s*)?안전\s*(?:정지\s*)?계장\s*시스템|독립성|독립적으로\s*분리|안전\s*상태"
+        ),
+    )
 
     if has_bpcs_sis and has_distinction:
         return "SATISFIED", spans

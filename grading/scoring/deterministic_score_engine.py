@@ -13,7 +13,13 @@ from grading.scoring.deterministic_score_evidence import evaluate_score_evidence
 VERSION = "deterministic_score_engine_v1"
 MARKER = "DETERMINISTIC_SCORE_ENGINE_V1"
 _CREDIT = {"SATISFIED": 1.0, "PARTIAL": 0.5, "WRONG": 0.0, "MISSING": 0.0}
-_IMPORTANCE_WEIGHT = {"core": 2.0, "important": 1.5, "normal": 1.0, "supporting": 0.75}
+_IMPORTANCE_WEIGHT = {
+    "core": 2.0,
+    "must": 2.0,
+    "important": 1.5,
+    "normal": 1.0,
+    "supporting": 0.75,
+}
 MINIMUM_SATISFIED_RATIO_FOR_PASS = 0.25
 PASS_EVIDENCE_CEILING_RATIO = 0.58
 NO_SATISFIED_NONFATAL_CEILING_RATIO = 0.44
