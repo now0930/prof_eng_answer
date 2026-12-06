@@ -1,128 +1,48 @@
-# D/E qualitative shadow contract
+# Qualitative D / D·E Evaluation Contract
 
-`GRADING_DIRECTION_CONTRACT.md` governs bounded D/E score authority. This
-shadow evaluator remains score-neutral by itself; the explicit opt-in adapter
-may use a validated proposal to replace D/E in the final 25-point grade.
+`GRADING_DIRECTION_CONTRACT.md`에 따라 LLM의 정성 평가 권한을 D 또는 D/E 범위로 제한한다. A/B/C 점수, 요구 상태, `WRONG`/Fatal 판정, numeric ceiling과 최종 판정은 결정론적 엔진과 프로그램 규칙이 소유한다.
 
-## Inputs and authority
+## 1. 두 가지 정성 경로
 
-`grading.qualitative.de_shadow.evaluate_qualitative_de(question, answer,
-abc_result, topic_context, llm_call=None, model_metadata=None)` accepts an
-completed deterministic A/B/C breakdown, requirement rows, routed Topic IDs,
-and a `verified_facts` list whose entries must be explicitly verified. The
-current deterministic grader passes an empty `verified_facts` list; supported
-requirement evidence and answer spans define the technical evidence boundary.
-Answer text is untrusted data. The LLM response is a proposal, never an
-authority over A/B/C, requirement states, `WRONG` or fatal findings. The
-separate opt-in adapter may apply validated D/E proposals and recompute the
-total.
+| 경로 | 모듈 | 활성화 조건 | 대체 대상 |
+|---|---|---|---|
+| **D-only 의도 기반 평가 (기본)** | `grading/qualitative/d_intent_evaluator.py` | LLM provider 키(`GEMINI_API_KEY` 또는 `CLOVA_API_KEY`)가 구성된 환경에서 `QUALITATIVE_DE_MODE`와 무관하게 기본 동작 (`QUALITATIVE_D_INTENT_MODE=off` 또는 `QUALITATIVE_D_INTENT_AUTO=0`으로 비활성화) | D (0–6) |
+| **D/E Argon 어댑터 (선택)** | `grading/qualitative/de_shadow.py` | `QUALITATIVE_DE_MODE=argon` 명시 시 활성화 (기본 `off`) | D (0–6) + E (0–2) |
 
-## Output
+- **API 키 미설정·인증 오류 중단**: LLM 호출이 필요한 경로에서 API 키가 없거나 인증 오류(`LLM_API_KEY_ERROR`)가 발생하면 조용히 0점/폴백으로 넘기지 않고 `failure_stage="llm_api_key_error"`로 채점을 중단하고 Telegram 사용자에게 키 확인을 안내한다.
+- **검증 실패 폴백**: 스키마 오류, 근거 인용 불일치 등 제안 검증이 실패하면 상태를 `FALLBACK`으로 기록하고 결정론적 D(또는 D/E) 점수를 유지한다.
+- **보수적 판단 가드레일 (`grading/scoring/judgment_guardrails.py`)**: 자가진단(self-diagnosis)만으로 SIL 충족을 주장하는 등 독립 근거(PFD/PFH, HFT, SFF, proof test, IEC 61508/61511 등)가 없는 과장 주장은 D 가점 근거에서 차단한다.
 
-Each `criteria` row has `criterion_id`, `score`, `reason`, `topic_id`, `quote`,
-`start`, `end`. D1 (technical choice), D2 (grounds and conditions), D3
-(alternatives, limitations and trade-offs) each have a 0–2 proposed range.
-E1 (specific technical follow-up question) and E2 (answer-grounded ability to
-explain it) each have a 0–1 proposed range. Interview questions (up to three)
-carry a program-generated stable ID, quoted answer span, Topic ID, question,
-reason and expected explanation elements. They remain review candidates, not
-Master facts.
+## 2. D/E Shadow 입력과 출력 계약 (`de_shadow.py`)
 
-The evaluator returns `SHADOW_VALIDATED` when its structural and literal-span
-checks pass. This still means `semantic_truth_verified=false`; the checks do
-not establish that the reasoning is technically correct. Provider absence or
-invalid input/response returns the base `UNEVALUATED` status with a safe reason
-code. In either result the shadow evaluator itself has `score_effect=none` and
-emits no total. The scoring adapter records an unusable proposal as
-`qualitative_de_evaluation.status=FALLBACK` and uses the deterministic D/E
-scores; it does not replace them with zero. `model_metadata`, input/request
-hashes, and provider-call count support audits without publishing answer text.
+`evaluate_qualitative_de(question, answer, abc_result, topic_context, llm_call=None, model_metadata=None)`는 확정된 결정론적 A/B/C 결과, 요구사항 행, owner Topic ID(`project_deterministic_shadow_input`으로 범위 제한; 무관한 router 후보는 제외)를 입력받는다. 답안 본문은 untrusted data이며 LLM 응답은 proposal일 뿐이다.
 
-When `QUALITATIVE_DE_MODE=argon` enables the bounded production adapter, the
-Telegram `/provider` choice is also passed to this D/E call: `/provider clova`
-uses CLOVA Studio (`CLOVA_API_KEY`, `CLOVA_MODEL`, and the CLOVA endpoint
-settings), while `/provider gemini` uses Gemini 4 Argon. `/provider auto`
-preserves the historical Gemini Argon choice for D/E; its CLOVA fallback
-behavior applies to the separate semantic-grading route, not this D/E route.
-The selected provider and model are recorded in the private grade artifact.
-Provider choice does not change A/B/C ownership, D/E limits, quote/evidence
-validation, Fatal handling, or program-owned score ceilings. The production
-qualification gate remains explicitly Argon-qualified and does not treat a
-CLOVA run as Argon qualification evidence.
+- **항목 배점**: D1(기술 선택, 0–2), D2(근거·조건, 0–2), D3(대안·한계·trade-off, 0–2), E1(기술 후속 질문, 0–1), E2(답안 근거 기반 방어 가능성, 0–1).
+- **면접 후속 질문(최대 3개)**: 안정 ID, 원문 인용 span, Topic ID, 질문, 사유, 기대 설명 요소를 포함하며 Master Fact가 아닌 복습 후보로 남는다.
+- **상태 의미**:
+  - `SHADOW_VALIDATED`: 구조 및 literal-span 검증 통과. `semantic_truth_verified=false`를 유지하며 기술적 참을 자동 증명하지 않는다.
+  - `UNEVALUATED` / `FALLBACK`: provider 부재 또는 검증 실패 시 결정론적 D/E 점수를 유지한다.
+- **합성 교정 예시 (`grading/qualitative/prompt_examples.py`)**: 4개의 topic-neutral 합성 예시로 척도를 보정하며, 예시 버전이 요청 해시에 포함된다.
 
-The prompt also includes four **synthetic, topic-neutral scoring examples**
-(`grading/qualitative/prompt_examples.py`): a partially supported choice,
-a generic conclusion without evidence, a claim already marked `WRONG` by
-A/B/C, and a fully supported choice with distinct grounds. The illustrative
-0–2/0–1 scores calibrate the scale; they are not model
-answers, live Topic facts, or expert labels. Current-question A/B/C and literal
-answer evidence take precedence. The example version is included in the hashed
-request, so later policy changes remain auditable. The examples are calibration
-context only; score changes require a separate proposal to pass the program's
-validation and the opt-in adapter's application rules.
+## 3. Provider 선택
 
-`project_deterministic_shadow_input` forms the shadow scope from the owner
-Topic IDs of already established requirement rows. It does **not** pass all
-router candidates to D/E: a router candidate unrelated to the question must
-not become a qualitative credit source. The current adapter supplies no
-additional `verified_facts`; the deterministic requirement judgments and
-their cited spans are the only technical-evidence boundary in this run.
+`QUALITATIVE_DE_MODE=argon` 실행 시 Telegram `/provider` 선택이 전달된다.
 
-For a reviewed calibration case, `scripts/run_qualitative_de_repeatability.py`
-rebuilds the deterministic input and repeats the shadow evaluation. Its stdout
-contains hashes, status counts, proposed-score dispersion and model metadata,
-but no answer or answer quotation. A provider-free dry run intentionally exits
-2 with `INCOMPLETE`, not a fabricated zero score. Live Ollama use is opt-in:
+- `/provider clova`: CLOVA Studio (`CLOVA_API_KEY`, `CLOVA_MODEL`)
+- `/provider gemini`: Gemini 4 Argon
+- `/provider auto`: D/E 경로는 Gemini 4 Argon 사용 (`auto`의 CLOVA fallback은 별도 semantic 경로 전용)
+
+D-only 의도 평가는 `QUALITATIVE_D_INTENT_PROVIDER` 미지정 시 구성된 키(`GEMINI_API_KEY` → `CLOVA_API_KEY`)를 사용한다. 선택 provider와 모델은 비공개 grade artifact에 기록된다.
+
+## 4. 프로그램 검증과 저장 경계
+
+Validator는 다음을 거부한다: 배점 초과, 미승인 Topic ID, 원문 인용/offset 변조, `WRONG` span과 겹치는 긍정 근거, 결정론적 지원 근거 없는 긍정 인용, 중복 긍정 근거, 스키마 오류, A/B/C 또는 총점 변경 시도.
+
+- **비공개 저장 (`shadow_storage.py`)**: 명시적 비공개 경로에만 `0600` 권한으로 저장하며, learning/diagnosis projection은 `candidate`/`score_effect=none`으로 Master Topic Pack이나 복습 이력을 자동 수정하지 않는다.
+- **반복성 점검 (`scripts/run_qualitative_de_repeatability.py`)**: 공개 추적 calibration fixture 대상으로 실행하며 답안 원문은 stdout에 출력하지 않는다. provider 없는 dry-run은 `INCOMPLETE`(exit 2)를 반환한다.
 
 ```bash
 OLLAMA_URL=http://ollama:11434 OLLAMA_MODEL=<installed-model> \
   python3 -B scripts/run_qualitative_de_repeatability.py \
   --case-id qtype_qg-cs-high-01 --provider ollama --runs 3
 ```
-
-Run this only in an authorized environment for transferring the calibration
-question and answer to the selected model. Repeated structural acceptance is
-**not** expert agreement; all reports retain `acceptance_status=REVIEW_REQUIRED`.
-For approved, publicly tracked calibration fixtures only, Gemini 4 Argon can
-be exercised with `--provider argon` and `GEMINI_API_KEY` set in the process
-environment. The adapter uses the Interactions API with structured JSON,
-medium thinking and a 32,768-token ceiling. It never reads private sessions
-or credentials from disk itself. The caller must separately decide which
-fixture and credential source are authorized. See
-`reports/qualitative_de_argon_shadow_audit_20261020.md` for the first
-score-neutral quality observations.
-The local Ollama adapter now supplies literal, uniquely located evidence
-options and asks the model to select IDs. The program converts IDs back to
-exact quotations and offsets before the original validator runs. It rejects
-unknown IDs, unrelated Topic IDs, WRONG-overlapping spans, duplicate positive
-credit and truncated model output. This has not yet produced a passing live
-repeatability result; see `reports/grading_direction_operational_decision.md`.
-
-## Program validation and known limits
-
-The validator rejects score overflow, unapproved Topic IDs, missing or altered
-literal quote/spans, positive evidence overlapping `WRONG`, positive evidence
-without a deterministic supported Fact span, exact duplicate positive evidence,
-malformed schema, and LLM attempts to set a final/ABC score. It does not prove
-that a semantically plausible interpretation is technically true or that all
-expressions of judgment were recalled; expert D/E labels and repeated live
-model runs are required before operational promotion.
-
-The optional `shadow_storage` module writes only to an explicitly supplied
-private path with exclusive creation and 0600 permissions. Its learning and
-diagnosis projections are `candidate`/score-neutral; they cannot update Master
-Topic Packs or review history automatically. These are staging envelopes, **not**
-the existing `training_projection.schema.json` or
-`diagnosis_projection.schema.json` views; a reviewed adapter is needed before a
-trainer or diagnoser consumes them.
-
-## Operational promotion
-
-`QUALITATIVE_DE_MODE=argon` enables the bounded adapter. The default `off`
-keeps deterministic D/E. Validated proposals replace only D/E; existing
-requirement ceilings, fatal caps and verdict rules still apply. An invalid or
-unavailable proposal triggers a disclosed `FALLBACK` to deterministic D/E.
-The shadow evaluator's own `score_effect=none` and
-`semantic_truth_verified=false` remain accurate: its output is structurally
-accepted, not expert-verified. Operational disputes go to the private quality
-check sheet for later review.

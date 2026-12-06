@@ -44,7 +44,7 @@ python3 -B scripts/check_generated_rubrics_freshness.py
 | 경로 | 역할 |
 |---|---|
 | `bot.py`, `grading_agents.py`, `grading/` | Telegram 연동, 결정론적 A/B/C 및 정성 D/E 채점 엔진 |
-| `rubrics/topic_packs/` | 승인·검증 대상인 canonical 채점용 Topic Pack 원본 |
+| `rubrics/topic_packs/` | 승인·검증 대상인 canonical 채점용 Topic Pack 원본 (`add-topic` · `approve-topic`) |
 | `rubrics/generated/` | 공식 builder(`scripts/rubric_manager.py`)가 생성한 운영 bank (직접 수정 금지) |
 | `master_topic_packs/`, `study/` | Master Topic Pack 계약 및 학습·복습(`/review`) 계층 |
 | `docs/` | 채점 아키텍처, Topic Pack 절차, 운영 매뉴얼 |
