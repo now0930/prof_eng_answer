@@ -457,7 +457,7 @@ def build_layer_evidence_policy(
     }
 
 
-def apply_layer_specific_evidence_guard(
+def _apply_layer_specific_evidence_guard_base(
     layer_scores: Any,
     baseline_scores: Any,
     gemini_eval: Any,
@@ -611,11 +611,6 @@ def apply_layer_specific_evidence_guard(
 
 # === VERIFIED_DEFECT_SINGLE_OWNER_GUARD_V1 ===
 import copy as _verified_owner_copy_module_v1
-
-
-_LAYER_EVIDENCE_PREVIOUS_APPLY_VERIFIED_OWNER_V1 = (
-    apply_layer_specific_evidence_guard
-)
 
 
 def _verified_owner_general_contract_v1(
@@ -889,7 +884,7 @@ def apply_layer_specific_evidence_guard(
         )
     )
     guarded_layers, diagnostic = (
-        _LAYER_EVIDENCE_PREVIOUS_APPLY_VERIFIED_OWNER_V1(
+        _apply_layer_specific_evidence_guard_base(
             layer_scores,
             baseline_scores,
             guard_input,
