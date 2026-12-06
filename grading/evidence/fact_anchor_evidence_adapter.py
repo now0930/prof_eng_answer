@@ -514,6 +514,8 @@ def evaluate_fact_anchor_requirements(
             spans = (
                 []
                 if (domain_policy is not None and domain_policy.clear_spans)
+                else list(domain_policy.spans)
+                if (domain_policy is not None and domain_policy.spans is not None)
                 else _source_spans(
                     answer_text, evidence_terms,
                     reference_text=str(anchor.get("statement") or anchor.get("claim") or ""),

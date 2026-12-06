@@ -7,6 +7,7 @@ import re
 from typing import Any
 
 from grading.scoring.answer_volume import estimate_ascii_answer_volume
+from grading.scoring.judgment_guardrails import is_unsupported_sil_self_diagnosis_claim
 
 
 VERSION = "deterministic_score_evidence_v1"
@@ -80,6 +81,7 @@ def evaluate_score_evidence(
             clause for clause in candidate_clauses
             if any(cue.casefold() in clause for cue in context_cues)
             and any(cue.casefold() in clause for cue in decision_cues)
+            and not is_unsupported_sil_self_diagnosis_claim(clause)
         ]
         judgment_groups.append(matched)
     judgment_score = min(6.0, 1.25 * sum(bool(row) for row in judgment_groups))

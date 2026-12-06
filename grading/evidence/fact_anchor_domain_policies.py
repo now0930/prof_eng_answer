@@ -11,6 +11,14 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Callable
 
+from grading.evidence.magnetostrictive_anchor_policy import (
+    MAGNETOSTRICTIVE_TOPIC_ID,
+    evaluate_ms_dual_float_interface_and_gwr_comparison,
+    evaluate_ms_mechanical_interference_binding_limit,
+    evaluate_ms_principle_torsional_wave_tof,
+    evaluate_ms_wave_velocity_and_medium_stability,
+)
+
 
 def _normalize(value: str) -> str:
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", value).casefold()).strip()
@@ -140,6 +148,28 @@ BOUNDED_RELATION_POLICIES: dict[tuple[str, str], tuple[str, Callable[[str], str]
     ): ("bounded_encoder_frequency_relation", _encoder_frequency_relation_status),
 }
 
+BOUNDED_SPAN_RELATION_POLICIES: dict[
+    tuple[str, str],
+    tuple[str, Callable[[str], tuple[str, list[dict[str, int]]]]],
+] = {
+    (
+        MAGNETOSTRICTIVE_TOPIC_ID,
+        "ms_principle_torsional_wave_tof",
+    ): ("bounded_magnetostrictive_relation", evaluate_ms_principle_torsional_wave_tof),
+    (
+        MAGNETOSTRICTIVE_TOPIC_ID,
+        "ms_wave_velocity_and_medium_stability",
+    ): ("bounded_magnetostrictive_relation", evaluate_ms_wave_velocity_and_medium_stability),
+    (
+        MAGNETOSTRICTIVE_TOPIC_ID,
+        "ms_mechanical_interference_binding_limit",
+    ): ("bounded_magnetostrictive_relation", evaluate_ms_mechanical_interference_binding_limit),
+    (
+        MAGNETOSTRICTIVE_TOPIC_ID,
+        "ms_dual_float_interface_and_gwr_comparison",
+    ): ("bounded_magnetostrictive_relation", evaluate_ms_dual_float_interface_and_gwr_comparison),
+}
+
 
 @dataclass(frozen=True)
 class AnchorDomainPolicyResult:
@@ -147,6 +177,7 @@ class AnchorDomainPolicyResult:
     evidence_mode: str | None = None
     clear_spans: bool = False
     clear_spans_on_missing: bool = False
+    spans: list[dict[str, int]] | None = None
 
 
 def apply_anchor_domain_policy(
@@ -161,12 +192,20 @@ def apply_anchor_domain_policy(
     evidence_mode: str | None = None
     clear_spans = False
     clear_spans_on_missing = False
+    spans: list[dict[str, int]] | None = None
     matched_any = False
 
     bounded = BOUNDED_RELATION_POLICIES.get(key)
     if bounded is not None:
         evidence_mode, evaluator = bounded
         status = evaluator(answer_text)
+        clear_spans_on_missing = True
+        matched_any = True
+
+    bounded_span = BOUNDED_SPAN_RELATION_POLICIES.get(key)
+    if bounded_span is not None:
+        evidence_mode, span_evaluator = bounded_span
+        status, spans = span_evaluator(answer_text)
         clear_spans_on_missing = True
         matched_any = True
 
@@ -186,4 +225,5 @@ def apply_anchor_domain_policy(
         evidence_mode=evidence_mode,
         clear_spans=clear_spans,
         clear_spans_on_missing=clear_spans_on_missing,
+        spans=spans,
     )

@@ -6,6 +6,8 @@ import os
 import re
 from typing import Any, Callable
 
+from grading.scoring.judgment_guardrails import is_unsupported_sil_self_diagnosis_claim
+
 D_MIN_SCORE = 0.0
 D_MAX_SCORE = 6.0
 D_SCORE_STEP = 0.5
@@ -21,6 +23,30 @@ def _round_to_step(value: float, step: float = D_SCORE_STEP) -> float:
 
 def _normalize_text(value: str) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def is_llm_api_key_error(exc: Exception) -> bool:
+    """Return True if an LLM transport exception indicates an API key/auth failure."""
+    code = getattr(exc, "code", None)
+    if code in {401, 403}:
+        return True
+    detail = str(exc).casefold()
+    return any(
+        token in detail
+        for token in (
+            "api_key_invalid",
+            "api key not valid",
+            "invalid api key",
+            "invalid_api_key",
+            "missing_api_key",
+            "unauthorized",
+            "unauthenticated",
+            "permission_denied",
+            "authentication",
+            "http error 401",
+            "http error 403",
+        )
+    )
 
 
 def build_question_intent_contract(
@@ -116,6 +142,7 @@ def _default_d_prompt(
                 "Do not propose changes to A, B, C, E, total_score, or pass/fail.",
                 "Every evidence quote must appear verbatim inside answer_text and must not come from WRONG spans.",
                 "Use 15.0/25.0 as the passing reference line and reward only facts/judgments aligned with the question intent and answer claim (ignore off-intent items).",
+                "Evaluate D conservatively: reward concrete application conditions, operational countermeasures, and justified maintenance rationale; never award credit for claiming SIL compliance from self-diagnosis alone.",
             ],
             "intent_contract": intent_contract,
             "d_baseline": d_baseline,
@@ -265,6 +292,10 @@ def evaluate_d_intent_adjustment(
         raw_response = llm_call(prompt)
         parsed = _extract_json_object(raw_response)
     except Exception as exc:
+        if is_llm_api_key_error(exc):
+            base_meta["reason_code"] = "LLM_API_KEY_ERROR"
+            base_meta["reason"] = "LLM API 키 인증 오류로 의도 기반 평가를 실행하지 못했습니다."
+            return base_meta
         base_meta["reason_code"] = f"LLM_ERROR:{type(exc).__name__}"
         base_meta["reason"] = "LLM 호출 또는 JSON 파싱 실패로 기존 D 점수를 유지합니다."
         return base_meta
@@ -336,6 +367,10 @@ def evaluate_d_intent_adjustment(
         if any(w and (w in norm_q or norm_q in w) for w in disallowed_wrong):
             base_meta["reason_code"] = "WRONG_SPAN_DISALLOWED"
             base_meta["reason"] = "WRONG 판정 근거 구간이 포함되어 폴백합니다."
+            return base_meta
+        if actual_delta > 0 and is_unsupported_sil_self_diagnosis_claim(quote):
+            base_meta["reason_code"] = "UNSUPPORTED_SIL_SELF_DIAGNOSIS_CLAIM"
+            base_meta["reason"] = "자가진단만으로 SIL 충족을 주장하는 근거는 D 가점에 사용할 수 없어 폴백합니다."
             return base_meta
         start = answer_text.find(quote)
         verified_quotes.append({
