@@ -38,19 +38,29 @@ def _iter_line_spans(answer_text: str) -> list[tuple[int, int, str, str]]:
     return rows
 
 
+_SHORT_HEADING_PAT = re.compile(
+    r"^\s*(?:#{1,4}\s*|\d+[.)]\s*|[ⅠⅡⅢⅣⅤⅥ]+[.)]?\s*)[^.!?。]{1,35}$"
+)
+
+
 def _collect_spans(
     lines: list[tuple[int, int, str, str]],
     pattern: re.Pattern[str],
     *,
     limit: int = 5,
 ) -> list[dict[str, int]]:
-    spans: list[dict[str, int]] = []
-    for start, end, _, norm in lines:
-        if pattern.search(norm):
-            spans.append({"start": start, "end": end})
-            if len(spans) >= limit:
-                break
-    return spans
+    body_spans: list[dict[str, int]] = []
+    heading_spans: list[dict[str, int]] = []
+    for start, end, raw, norm in lines:
+        if not pattern.search(norm):
+            continue
+        span = {"start": start, "end": end}
+        if _SHORT_HEADING_PAT.match(raw):
+            heading_spans.append(span)
+        else:
+            body_spans.append(span)
+    selected = body_spans if body_spans else heading_spans
+    return selected[:limit]
 
 
 def _find_wrong_spans(
@@ -266,7 +276,9 @@ def evaluate_dpl_07_plc_dcs_convergence_selection(
     )
     spans = _collect_spans(
         lines,
-        re.compile(r"기능\s*중첩|경계|fieldbus|필드버스|선정\s*기준|생애주기|연계"),
+        re.compile(
+            r"기능\s*중첩|경계|fieldbus|필드버스|선정\s*기준|공정\s*특성|생애주기|\blcc\b|유지보수|종합\s*고려|연계"
+        ),
     )
 
     if has_convergence and has_selection:

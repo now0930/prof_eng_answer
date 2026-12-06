@@ -105,3 +105,24 @@ def test_quoted_or_negated_dcs_misconceptions_are_not_marked_wrong() -> None:
     )
     grade = grade_deterministically(question_text=QUESTION, answer_text=answer)
     assert _status_map(grade)["dpl_08_dcs_sis_sil_boundary"] == "SATISFIED"
+
+
+def test_evidence_spans_prefer_body_sentences_and_never_empty_on_non_missing() -> None:
+    answer = (
+        "1. 분산제어 구조\n"
+        "DCS는 여러 제어 노드에 제어 루프를 분산 실행하고 단일 고장점(SPOF) 영향을 완화한다.\n"
+        "2. 통합 및 선정 기준\n"
+        "공정 특성과 유지보수성을 종합 고려해 적합한 시스템을 선택한다.\n"
+    )
+    grade = grade_deterministically(question_text=QUESTION, answer_text=answer)
+    by_id = {row["requirement_id"]: row for row in grade["requirements"]}
+    assert by_id["dpl_04_dcs_distributed_control_spof"]["status"] == "SATISFIED"
+    assert not by_id["dpl_04_dcs_distributed_control_spof"]["evidence_text"].startswith("1. ")
+    assert by_id["dpl_07_plc_dcs_convergence_selection"]["status"] == "PARTIAL"
+    assert by_id["dpl_07_plc_dcs_convergence_selection"]["source_span"] is not None
+    assert "공정 특성" in by_id["dpl_07_plc_dcs_convergence_selection"]["evidence_text"]
+    for row in grade["requirements"]:
+        if row["status"] != "MISSING":
+            assert row["source_span"] is not None
+            assert row["evidence_text"].strip()
+
