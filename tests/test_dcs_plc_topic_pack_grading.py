@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from grading.scoring.deterministic_primary_grader import grade_deterministically
+from grading.scoring.deterministic_score_engine import calculate_deterministic_score
 
 TOPIC_ID = "dcs_plc_process_automation_distributed_control"
 LEGACY_SCADA_TOPIC_ID = "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability"
@@ -174,5 +175,24 @@ def test_reproducibility_variants_v1_to_v6_precision_and_non_bleed() -> None:
     )
     s5 = _status_map(grade_deterministically(question_text=QUESTION, answer_text=v5))
     assert s5["dpl_07_plc_dcs_convergence_selection"] == "SATISFIED"
+
+
+def test_must_importance_outweighs_important_and_normal() -> None:
+    must_sat = calculate_deterministic_score({
+        "requirements": [
+            {"status": "SATISFIED", "importance": "must"},
+            {"status": "MISSING", "importance": "important"},
+        ],
+        "findings": [], "fatal_or_core_error": False,
+    })
+    important_sat = calculate_deterministic_score({
+        "requirements": [
+            {"status": "MISSING", "importance": "must"},
+            {"status": "SATISFIED", "importance": "important"},
+        ],
+        "findings": [], "fatal_or_core_error": False,
+    })
+    assert must_sat["satisfied_requirement_ratio"] > important_sat["satisfied_requirement_ratio"]
+
 
 
