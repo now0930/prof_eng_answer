@@ -1,121 +1,57 @@
 # LLM Provider
 
-이 문서는 `prof_eng_answer`의 LLM provider 구조를 설명한다. 채점 점수 구조는 `grading_architecture.md`를 우선한다.
+`prof_eng_answer`의 LLM provider 구성, 환경변수, Telegram 명령과 오류 처리 경계를 요약한다. 점수 소유권은 [채점 아키텍처](grading_architecture.md)와 [정성 D/E 계약](qualitative_de_shadow.md)을 따른다.
 
-## 1. Provider 구성
+## 1. Provider 역할
 
 | 구성 | 역할 |
 |---|---|
-| Ollama local model | 1차 보조 분석과 legacy pipeline 입력 |
-| Gemini | primary semantic grader |
-| Naver CLOVA | fallback 또는 직접 지정 semantic grader |
-| Python rules | LLM 결과를 최종 점수와 출력으로 후처리 |
+| Python 결정론 엔진 | A/B/C 점수, 요구 상태, `WRONG`/Fatal, ceiling, 최종 판정 소유 |
+| Gemini (`GEMINI_API_KEY`) | 기본 D 의도 기반 정성 평가, 선택적 Argon D/E 평가, semantic 보조 경로의 primary |
+| Naver CLOVA (`CLOVA_API_KEY`) | D 의도 평가 / Argon D/E 선택 시 또는 semantic fallback provider |
+| Ollama (`OLLAMA_URL`) | 로컬 보조 분석 및 반복성 테스트(`--provider ollama`) |
 
-운영 기준:
-
+기본 라우팅 설정:
 ```text
 LLM_PROVIDER=auto
 LLM_PRIMARY=gemini
 LLM_FALLBACK=clova
 ```
 
-## 2. Telegram 명령
+## 2. Telegram `/provider` 명령
 
-```text
-/provider
-/provider auto
-/provider gemini
-/provider clova
-/provider reset
-```
-
-의미:
-
-| 명령 | 의미 |
+| 명령 | 동작 |
 |---|---|
 | `/provider` | 현재 chat의 provider 설정 확인 |
-| `/provider auto` | primary 우선, 실패 시 fallback |
-| `/provider gemini` | Gemini만 사용 |
-| `/provider clova` | CLOVA만 사용 |
+| `/provider auto` | semantic 경로는 primary 우선 후 fallback; Argon D/E 경로는 Gemini 4 Argon 사용 |
+| `/provider gemini` | Gemini 지정 |
+| `/provider clova` | CLOVA Studio 지정 |
 | `/provider reset` | 기본값으로 초기화 |
 
-## 3. 환경변수
+## 3. 주요 환경변수
 
-| 변수 | 의미 |
+| 변수 | 설명 |
 |---|---|
-| `OLLAMA_URL` | Ollama API URL |
-| `OLLAMA_MODEL` | 로컬 보조 모델 |
-| `GEMINI_API_KEY` | Gemini API key |
-| `GEMINI_MODEL` | Gemini 모델명 |
-| `CLOVA_API_KEY` | Naver CLOVA API key |
-| `CLOVA_MODEL` | CLOVA 모델명 |
-| `CLOVA_HOST` | CLOVA endpoint host |
-| `CLOVA_ENDPOINT` | CLOVA endpoint path |
-| `LLM_PROVIDER` | `auto`, `gemini`, `clova` |
-| `LLM_PRIMARY` | auto 모드 primary |
-| `LLM_FALLBACK` | auto 모드 fallback |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini API 키 및 모델명 |
+| `CLOVA_API_KEY`, `CLOVA_MODEL`, `CLOVA_HOST`, `CLOVA_ENDPOINT` | Naver CLOVA API 키 및 endpoint 설정 |
+| `LLM_PROVIDER`, `LLM_PRIMARY`, `LLM_FALLBACK` | provider 라우팅(`auto`/`gemini`/`clova`) |
+| `QUALITATIVE_D_INTENT_MODE`, `QUALITATIVE_D_INTENT_AUTO`, `QUALITATIVE_D_INTENT_PROVIDER` | 기본 D-only 의도 기반 LLM 평가 제어 (`off`/`0`으로 비활성화) |
+| `QUALITATIVE_DE_MODE` | `off`(기본) 또는 `argon`(D/E 함께 평가) |
+| `OLLAMA_URL`, `OLLAMA_MODEL` | 로컬 Ollama 연결 정보 |
 
-민감 정보는 `.env`에만 둔다. Git에는 commit하지 않는다.
+민감 정보는 `.env`에만 두고 Git에 커밋하지 않는다.
 
-## 4. Provider와 최종 점수의 관계
+## 4. API 키 오류 중단과 JSON 복구
 
-LLM provider는 의미 평가와 보완 문구를 제공한다. 최종 점수는 다음 후처리를 거친다.
+- **API 키 미설정·인증 오류 중단**: LLM 호출이 필요한 정성 경로에서 API 키가 없거나 인증 오류(`LLM_API_KEY_ERROR`)가 발생하면 `failure_stage="llm_api_key_error"`로 채점을 중단하고, `bot.py`가 Telegram 사용자에게 `GEMINI_API_KEY` 또는 `CLOVA_API_KEY` 확인을 안내한다.
+- **JSON 파싱 복구**: code fence, 앞뒤 설명문, 닫는 괄호 누락, LaTeX backslash 등이 섞인 응답은 파서에서 복구를 시도하며, 제안 검증 실패 시 결정론적 D(또는 D/E) 점수로 폴백한다.
 
-```text
-semantic grader result
-→ A/B/C/D/E Python scoring
-→ Fact Anchor / Model Answer Bank 보강
-→ Question Type coverage
-→ Difficulty ceiling
-→ Telegram display normalization
-```
-
-따라서 provider가 바뀌어도 Python rule이 score cap, score_range, ceiling, fallback, 출력 정합성을 보정한다.
-
-## 5. JSON parsing fallback
-
-LLM은 가끔 다음 형태의 malformed JSON을 반환할 수 있다.
-
-- code fence 포함
-- JSON object 앞뒤 설명문 포함
-- 닫는 `]` 또는 `}` 누락
-- LaTeX `\omega`, `\zeta`, `\frac` 같은 backslash 포함
-
-`grading_agents.py`의 parser는 가능한 범위에서 이를 복구한다. 그래도 실패하면 legacy 1차 분석은 fallback될 수 있으나, phase2 semantic/Python scoring이 최종 grade를 다시 구성할 수 있다.
-
-로그에서 확인할 문구:
-
-```text
-[agent] 모델 분석 JSON 파싱에 실패하여 fallback 채점을 적용합니다.
-[agent] Gemini semantic grader applied.
-[agent] phase2 layered scoring applied: ...
-```
-
-위와 같이 뒤에서 phase2가 적용되면 최종 사용자 출력은 phase2 결과를 기준으로 본다.
-
-## 6. Provider 점검
-
-Telegram:
-
-```text
-/provider
-```
-
-로그:
-
-```bash
-cd ~/hermes
-docker logs --tail=120 prof_eng_answer_bot | grep -E 'Provider|Gemini|CLOVA|semantic grader|fallback' || true
-```
-
-## 7. 관련 파일
+## 5. 관련 파일
 
 | 파일 | 역할 |
 |---|---|
-| `bot.py` | `/provider` 명령 처리, `call_ollama()`, Telegram 출력 |
-| `grading/providers/settings.py` | chat별 provider 설정 |
-| `grading/providers/router.py` | provider routing |
-| `grading/providers/sampling.py` | 요청 파라미터 및 재현성 계약 |
-| `grading/providers/gemini.py` | Gemini semantic grader |
-| `grading/providers/clova.py` | CLOVA semantic grader |
-| `grading_agents.py` | provider 결과를 phase2 pipeline에 결합 |
+| `bot.py` | `/provider` 명령, API 키 오류 안내, Telegram 출력 |
+| `grading/providers/settings.py`, `router.py`, `sampling.py` | chat별 provider 설정, 라우팅, 요청 파라미터 계약 |
+| `grading/providers/gemini.py`, `clova.py` | Gemini / CLOVA semantic 호출 |
+| `grading/qualitative/provider_transport.py`, `d_intent_evaluator.py`, `de_shadow.py` | D-only 의도 평가 및 Argon D/E provider transport·검증 |
+| `grading_agents.py` | provider 결과를 채점 파이프라인에 결합 |
