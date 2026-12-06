@@ -52,7 +52,7 @@ Telegram /grade
   → grade.json 저장·Telegram formatter
 ```
 
-결정론적 primary grader가 요구 상태와 A/B/C/D/E 점수를 계산한다. 기본 정성 D/E 모드는 꺼져 있으며, `argon`은 명시적으로 선택할 때만 실행된다. 이 선택 경로는 검증된 제안의 D/E를 함께 대체하며 문제 의도 기반 D-only 보정은 현재 별도 구현되어 있지 않다. LLM은 A/B/C, 요구 상태, fatal, 최종 판정을 소유하지 않는다. `bot.py`는 확정 grade 저장 전 persistence/consistency guard를 수행하며 Telegram에는 최종 grade 객체를 전달한다.
+결정론적 primary grader가 요구 상태와 A/B/C/D/E 점수를 계산한다. 기본 정성 D/E 모드는 꺼져 있으며, `argon`은 명시적으로 선택할 때만 D/E를 함께 대체한다. 이와 별도로 문제 의도 기반 D-only 정성 보정(`qualitative_d_intent_evaluation`, `grading/qualitative/d_intent_evaluator.py`)은 `QUALITATIVE_DE_MODE`와 무관하게 LLM provider가 구성된 환경에서 동작하며(`QUALITATIVE_D_INTENT_MODE=off` / `QUALITATIVE_D_INTENT_AUTO=0`으로 비활성화 가능), 근거 검증 실패 시 기존 결정론적 D 점수로 폴백한다. LLM은 A/B/C, 요구 상태, fatal, 최종 판정을 소유하지 않는다. `bot.py`는 확정 grade 저장 전 persistence/consistency guard를 수행하며 Telegram에는 최종 grade 객체를 전달한다.
 
 
 ### 3.1 제출문 정규화 계약
