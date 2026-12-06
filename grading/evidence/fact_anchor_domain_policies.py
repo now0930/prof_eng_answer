@@ -11,6 +11,17 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Callable
 
+from grading.evidence.dcs_plc_anchor_policy import (
+    DCS_PLC_TOPIC_ID,
+    evaluate_dpl_01_plc_dcs_definition_comparison,
+    evaluate_dpl_02_plc_system_architecture,
+    evaluate_dpl_03_dcs_system_architecture,
+    evaluate_dpl_04_dcs_distributed_control_spof,
+    evaluate_dpl_05_dcs_redundancy_availability,
+    evaluate_dpl_06_dcs_process_automation_rationale,
+    evaluate_dpl_07_plc_dcs_convergence_selection,
+    evaluate_dpl_08_dcs_sis_sil_boundary,
+)
 from grading.evidence.magnetostrictive_anchor_policy import (
     MAGNETOSTRICTIVE_TOPIC_ID,
     evaluate_ms_dual_float_interface_and_gwr_comparison,
@@ -216,6 +227,38 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         THERMOCOUPLE_CJC_TOPIC_ID,
         "thermocouple_extension_compensating_wire_polarity",
     ): ("bounded_thermocouple_cjc_relation", evaluate_tc_09_installation_notes),
+    (
+        DCS_PLC_TOPIC_ID,
+        "dpl_01_plc_dcs_definition_comparison",
+    ): ("bounded_dcs_plc_relation", evaluate_dpl_01_plc_dcs_definition_comparison),
+    (
+        DCS_PLC_TOPIC_ID,
+        "dpl_02_plc_system_architecture",
+    ): ("bounded_dcs_plc_relation", evaluate_dpl_02_plc_system_architecture),
+    (
+        DCS_PLC_TOPIC_ID,
+        "dpl_03_dcs_system_architecture",
+    ): ("bounded_dcs_plc_relation", evaluate_dpl_03_dcs_system_architecture),
+    (
+        DCS_PLC_TOPIC_ID,
+        "dpl_04_dcs_distributed_control_spof",
+    ): ("bounded_dcs_plc_relation", evaluate_dpl_04_dcs_distributed_control_spof),
+    (
+        DCS_PLC_TOPIC_ID,
+        "dpl_05_dcs_redundancy_availability",
+    ): ("bounded_dcs_plc_relation", evaluate_dpl_05_dcs_redundancy_availability),
+    (
+        DCS_PLC_TOPIC_ID,
+        "dpl_06_dcs_process_automation_rationale",
+    ): ("bounded_dcs_plc_relation", evaluate_dpl_06_dcs_process_automation_rationale),
+    (
+        DCS_PLC_TOPIC_ID,
+        "dpl_07_plc_dcs_convergence_selection",
+    ): ("bounded_dcs_plc_relation", evaluate_dpl_07_plc_dcs_convergence_selection),
+    (
+        DCS_PLC_TOPIC_ID,
+        "dpl_08_dcs_sis_sil_boundary",
+    ): ("bounded_dcs_plc_relation", evaluate_dpl_08_dcs_sis_sil_boundary),
 }
 
 

@@ -725,8 +725,12 @@ def test_anchor_audit_inventory_partitions_all_current_anchors_without_overlap()
     assert ms_inventory["review_status"] == "topic_pack_approved_fact_registry_pending"
     ms_pending = {(row["topic_id"], row["anchor_id"]) for row in ms_inventory["anchors"]}
     assert len(ms_pending) == len(ms_inventory["anchors"]) == 5
+    dpl_inventory = json.loads((ROOT / "reports/anchor_inventory_20261206_dcs_plc_addendum.json").read_text())
+    assert dpl_inventory["review_status"] == "topic_pack_approved_fact_registry_pending"
+    dpl_pending = {(row["topic_id"], row["anchor_id"]) for row in dpl_inventory["anchors"]}
+    assert len(dpl_pending) == len(dpl_inventory["anchors"]) == 8
     assert len(anchors) == len(fact_pairs | boundaries | scope | unresolved_scope |
-                               detailed_unresolved | pending_registry | latest_pending | fieldbus_pending | ieo_pending | iw_pending | batch1_pending | batch2_pending | orphan_pending | ms_pending)
-    assert unresolved_technical == detailed_unresolved | pending_registry | latest_pending | fieldbus_pending | ieo_pending | iw_pending | batch1_pending | batch2_pending | orphan_pending | ms_pending
+                               detailed_unresolved | pending_registry | latest_pending | fieldbus_pending | ieo_pending | iw_pending | batch1_pending | batch2_pending | orphan_pending | ms_pending | dpl_pending)
+    assert unresolved_technical == detailed_unresolved | pending_registry | latest_pending | fieldbus_pending | ieo_pending | iw_pending | batch1_pending | batch2_pending | orphan_pending | ms_pending | dpl_pending
     groups = [fact_pairs, boundaries, scope, unresolved_scope, detailed_unresolved, pending_registry, latest_pending, fieldbus_pending, ieo_pending, iw_pending, batch1_pending, batch2_pending, orphan_pending]
     assert all(left.isdisjoint(right) for i, left in enumerate(groups) for right in groups[i + 1 :])

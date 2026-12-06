@@ -1,0 +1,56 @@
+{
+  "schema_version": "topic_pack.anchor_inventory_addendum.v1",
+  "generated_date": "2026-12-06",
+  "topic_id": "dcs_plc_process_automation_distributed_control",
+  "review_status": "topic_pack_approved_fact_registry_pending",
+  "anchors": [
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "anchor_id": "dpl_01_plc_dcs_definition_comparison",
+      "classification": "fact_registry_review_pending",
+      "statement": "PLC는 입력 신호를 프로그램에 따라 처리해 출력 장치를 제어하는 범용 제어기이고, DCS는 여러 제어 노드에 제어 기능을 분산하고 네트워크로 연결해 공정 전체를 감시·제어하는 시스템이다. 두 시스템의 구분은 단순한 제어 속도보다 아키텍처, 제어 기능의 분산 정도, 운전·감시 통합 수준과 적용 공정 특성에 두며, PLC PID 불가 또는 DCS 시퀀스 불가로 양분하지 않는다."
+    },
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "anchor_id": "dpl_02_plc_system_architecture",
+      "classification": "fact_registry_review_pending",
+      "statement": "PLC 시스템은 Input Module, CPU, Memory, Output Module, Communication Interface 및 Programming Device로 구성되며, 릴레이 제어를 전자적으로 대체하여 하드와이어링 변경 없이 재프로그래밍으로 이산 입출력, 논리·인터록, 순차 제어, 타이머·카운터 및 모터 기동·정지 등 설비 제어를 수행한다."
+    },
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "anchor_id": "dpl_03_dcs_system_architecture",
+      "classification": "fact_registry_review_pending",
+      "statement": "DCS는 Field Instrument, I/O Module, Controller, Control Network, Operator Workstation, Engineering Workstation 및 Historian/Alarm 기능으로 구성되며, 현장 계기 신호를 I/O와 Controller로 처리하고 제어 네트워크를 통해 운전원과 엔지니어에게 통합 감시·운전·구성·이력 관리 인터페이스를 제공한다."
+    },
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "anchor_id": "dpl_04_dcs_distributed_control_spof",
+      "classification": "fact_registry_review_pending",
+      "statement": "DCS 분산제어 구조는 중앙의 단일 컴퓨터에 다수의 제어 루프를 집중시키는 방식에서 벗어나 여러 제어 노드가 각자의 제어 루프를 독립 실행하고 네트워크로 데이터를 공유함으로써 단일 고장점(Single Point of Failure)의 영향 집중을 완화하고 장애 영향 범위를 국소화하며 현장 배선 거리를 줄인다."
+    },
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "anchor_id": "dpl_05_dcs_redundancy_availability",
+      "classification": "fact_registry_review_pending",
+      "statement": "DCS 이중화(Redundancy)는 Controller/Processor, Control Network, I/O Module, Power Supply 등 주요 구성품에 예비 하드웨어와 상태 진단·절체 기능을 적용해 고장 시 제어 기능의 연속성과 가용성을 높이는 설계 방법이다. 모든 DCS가 전 구성품 이중화를 기본 제공한다고 단정하거나 이중화만으로 무정지 운전·안전 무결성(SIL)이 절대 보장된다고 주장해서는 안 된다."
+    },
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "anchor_id": "dpl_06_dcs_process_automation_rationale",
+      "classification": "fact_registry_review_pending",
+      "statement": "정유·석유화학·화학·발전·제철·제지 등 연속공정 자동화에서 DCS가 널리 사용되는 이유는 단순히 루프 수가 많아서가 아니라, 다수의 PID 제어 루프를 분산 실행하면서도 중앙 운전실의 통합 감시·운전, 알람 및 이벤트의 시간 기록과 이력 분석, 유지보수 정보 통합을 일관되게 제공하기 때문이다."
+    },
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "anchor_id": "dpl_07_plc_dcs_convergence_selection",
+      "classification": "fact_registry_review_pending",
+      "statement": "현대 PLC도 네트워크 기반 분산제어와 이중화를 구현할 수 있고 DCS도 논리·시퀀스 제어 및 Fieldbus 기반 현장 기능 블록 분산과 연계할 수 있어 두 시스템의 경계는 점차 중첩되고 있다. 따라서 적용 공정의 특성, 제어 요구사항, 가용성, 유지보수성 및 생애주기 비용을 종합 고려해 PLC, DCS 또는 연계·통합 구조를 선정해야 한다."
+    },
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "anchor_id": "dpl_08_dcs_sis_sil_boundary",
+      "classification": "fact_registry_review_pending",
+      "statement": "DCS는 정상 운전 상태에서 공정 변수를 제어하는 BPCS(Basic Process Control System)이고, SIS(Safety Instrumented System)는 위험 상황에서 공정을 안전 상태로 유도하는 독립 안전계장 시스템이다. DCS 이중화와 SIS의 안전 무결성 수준(SIL)은 별개 개념이며, 별도의 안전 인증과 설계 근거 없이 DCS 자체나 이중화만으로 SIL 또는 Fail-safe가 확보된다고 단정해서는 안 된다."
+    }
+  ]
+}
