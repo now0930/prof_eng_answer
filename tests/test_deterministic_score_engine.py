@@ -125,6 +125,26 @@ class DeterministicScoreEngineTests(unittest.TestCase):
         self.assertFalse(result["high_score_evidence_eligible"])
         self.assertEqual(result["satisfied_requirement_ratio"], 0.6)
 
+    def test_must_importance_outweighs_important_and_normal(self):
+        must_sat = calculate_deterministic_score({
+            "requirements": [
+                {"status": "SATISFIED", "importance": "must"},
+                {"status": "MISSING", "importance": "important"},
+            ],
+            "findings": [], "fatal_or_core_error": False,
+        })
+        important_sat = calculate_deterministic_score({
+            "requirements": [
+                {"status": "MISSING", "importance": "must"},
+                {"status": "SATISFIED", "importance": "important"},
+            ],
+            "findings": [], "fatal_or_core_error": False,
+        })
+        self.assertGreater(
+            must_sat["satisfied_requirement_ratio"],
+            important_sat["satisfied_requirement_ratio"],
+        )
+
     def test_nonempty_attempt_and_strong_technical_content_floors_are_explicit(self):
         attempt = calculate_deterministic_score(
             {"requirements": [{"status": "MISSING"}], "findings": [],
