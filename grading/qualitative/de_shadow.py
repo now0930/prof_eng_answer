@@ -11,6 +11,7 @@ import json
 import math
 from typing import Any, Callable, Mapping
 
+from grading.scoring.judgment_guardrails import is_unsupported_sil_self_diagnosis_claim
 from .prompt_examples import VERSION as EXAMPLE_VERSION, scoring_examples
 
 
@@ -34,6 +35,7 @@ SAFE_REASON_CODES = {
     "invalid_model_metadata",
     "unverified_topic_fact_context",
     "interview_score_question_inconsistent",
+    "unsafe_sil_self_diagnosis_claim",
 }
 
 
@@ -124,7 +126,9 @@ def _prompt(question: str, answer: str, abc_result: Mapping[str, Any], topic_con
             "scoring_examples는 점수 판단 방식의 합성 예시이지 현재 문항의 정답이나 사실 근거가 아닙니다. "
             "예시 문장·점수를 현재 답안에 복사하지 말고 현재 문항의 A/B/C 판정과 실제 답안 근거만 사용하세요. "
             "A/B/C가 WRONG 또는 MISSING으로 판정한 주장은 D/E 가점 근거가 될 수 없습니다. "
-            "SATISFIED 또는 PARTIAL 근거가 있어도 판단·근거·한계를 답안이 실제로 설명한 만큼만 평가하세요."
+            "SATISFIED 또는 PARTIAL 근거가 있어도 판단·근거·한계를 답안이 실제로 설명한 만큼만 평가하세요. "
+            "D 기술적 판단은 보수적으로 평가하며, 적용 조건과 운전 대책, 구체적 유지보수 근거가 있을 때만 점수를 부여하세요. "
+            "자가진단(self-diagnosis)만으로 SIL 등급 충족을 주장하는 문구는 가점 근거로 사용할 수 없습니다."
         ),
         "scoring_example_version": EXAMPLE_VERSION,
         "scoring_examples": scoring_examples(),
@@ -184,6 +188,8 @@ def _validate_proposal(proposal: Any, answer: str, topics: list[str],
                 raise ValueError("wrong_claim_used_for_positive_credit")
             if not any(start < support_end and support_start < end for support_start, support_end in supported):
                 raise ValueError("positive_evidence_not_bound_to_verified_fact")
+            if criterion.startswith("D") and is_unsupported_sil_self_diagnosis_claim(row["quote"]):
+                raise ValueError("unsafe_sil_self_diagnosis_claim")
             positive_spans.add((start, end))
         else:
             if any(row[key] is not None for key in ("quote", "start", "end")):

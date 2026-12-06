@@ -196,8 +196,10 @@ def _resolve_d_intent_llm_fn(
     d_intent_llm_fn: "Callable[[str], str] | None",
     *,
     de_mode: str | None = None,
+    de_status: str | None = None,
     selected_de_provider: str | None = None,
 ) -> tuple["Callable[[str], str] | None", str | None, str | None, bool]:
+    del de_mode  # D-intent LLM evaluation runs independently of QUALITATIVE_DE_MODE.
     mode_raw = (os.getenv("QUALITATIVE_D_INTENT_MODE") or "").strip().lower()
     auto_raw = (os.getenv("QUALITATIVE_D_INTENT_AUTO") or "").strip().lower()
     off_tokens = {"0", "false", "no", "off", "disabled"}
@@ -210,7 +212,12 @@ def _resolve_d_intent_llm_fn(
         provider = (os.getenv("QUALITATIVE_D_INTENT_PROVIDER") or selected_de_provider or "").strip() or None
         return d_intent_llm_fn, provider, None, True
 
-    if auto_raw not in on_tokens:
+    if (os.getenv("VALIDATION_LIVE_API") or "").strip() == "0":
+        return None, None, None, False
+
+    # When full D/E qualitative evaluation already applied, avoid a redundant
+    # second LLM call unless explicitly requested via QUALITATIVE_D_INTENT_AUTO=1.
+    if str(de_status or "").upper() == "APPLIED" and auto_raw not in on_tokens:
         return None, None, None, False
 
     explicit_provider = (os.getenv("QUALITATIVE_D_INTENT_PROVIDER") or "").strip().lower()
@@ -253,6 +260,7 @@ def grade_deterministically(
     qualitative_de_llm_fn: Callable[[str], str] | None = None,
     qualitative_de_provider: str | None = None,
     d_intent_llm_fn: 'Callable[[str], str] | None' = None,
+    require_d_intent_llm: bool = False,
     _emc_counterfactual_probe: bool = False,
 ) -> dict[str, Any]:
     de_mode = (qualitative_de_mode if qualitative_de_mode is not None
@@ -706,16 +714,38 @@ def grade_deterministically(
         "summary": summary,
         "overall_comment": summary,
     }
+    _d_intent_opt_out = (
+        (os.getenv("QUALITATIVE_D_INTENT_MODE") or "").strip().lower()
+        in {"0", "false", "no", "off", "disabled"}
+        or (os.getenv("QUALITATIVE_D_INTENT_AUTO") or "").strip().lower()
+        in {"0", "false", "no", "off", "disabled"}
+        or (os.getenv("VALIDATION_LIVE_API") or "").strip() == "0"
+    )
+    _de_already_applied = (
+        isinstance(de_evaluation, dict)
+        and str(de_evaluation.get("status") or "").upper() == "APPLIED"
+    )
+    _enforce_d_intent_key = bool(require_d_intent_llm) and not _d_intent_opt_out and not _de_already_applied
     try:
         from grading.qualitative.d_intent_evaluator import apply_d_intent_to_grade
 
         _resolved_d_fn, _resolved_d_provider, _resolved_d_model, _d_switch_active = _resolve_d_intent_llm_fn(
             d_intent_llm_fn,
             de_mode=de_mode if "de_mode" in locals() else None,
+            de_status=(de_evaluation.get("status") if isinstance(de_evaluation, dict) else None),
             selected_de_provider=(
                 selected_de_provider if "selected_de_provider" in locals() else None
             ),
         )
+        if _enforce_d_intent_key and (not _d_switch_active or not callable(_resolved_d_fn)):
+            raise DeterministicPrimaryError(
+                "LLM API 키가 설정되지 않아 의도 기반 채점을 중단했습니다.",
+                failure_stage="llm_api_key_error",
+                failure_context={
+                    "reason": "missing_api_key",
+                    "provider": _resolved_d_provider or "argon",
+                },
+            )
         result = apply_d_intent_to_grade(
             result,
             question_text=question_text,
@@ -731,6 +761,20 @@ def grade_deterministically(
             ),
             use_auto_switch=_d_switch_active,
         )
+        if _enforce_d_intent_key and (
+            (result.get("qualitative_d_intent_evaluation") or {}).get("reason_code")
+            == "LLM_API_KEY_ERROR"
+        ):
+            raise DeterministicPrimaryError(
+                "LLM API 키 인증 오류로 의도 기반 채점을 중단했습니다.",
+                failure_stage="llm_api_key_error",
+                failure_context={
+                    "reason": "llm_key_auth_failed",
+                    "provider": _resolved_d_provider or "argon",
+                },
+            )
+    except DeterministicPrimaryError:
+        raise
     except Exception:
         pass
     return result

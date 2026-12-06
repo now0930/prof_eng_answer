@@ -10971,6 +10971,9 @@ def run_agent_pipeline(*args, **kwargs):
             qualitative_de_provider=str(
                 normalized_kwargs.get("qualitative_de_provider") or "gemini"
             ),
+            require_d_intent_llm=bool(
+                normalized_kwargs.get("require_d_intent_llm", False)
+            ),
             llm_evidence_fn=(
                 normalized_kwargs.get("call_ollama_fn")
                 if callable(normalized_kwargs.get("call_ollama_fn"))

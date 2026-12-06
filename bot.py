@@ -834,9 +834,12 @@ def grade_answer(chat_id, raw_text, state):
             image_count=image_count,
             session_dir=session_dir,
             qualitative_de_provider=get_chat_provider(chat_id),
+            require_d_intent_llm=(
+                (os.getenv("VALIDATION_LIVE_API") or "").strip() != "0"
+            ),
         )
     except DeterministicPrimaryError as exc:
-        if exc.failure_stage != "deterministic_topic_routing":
+        if exc.failure_stage not in {"deterministic_topic_routing", "llm_api_key_error"}:
             raise
         occurred_at = datetime.now().isoformat(timespec="seconds")
         failure = {
@@ -859,6 +862,17 @@ def grade_answer(chat_id, raw_text, state):
             "occurred_at": occurred_at,
         }
         save_meta(sid, meta)
+        if exc.failure_stage == "llm_api_key_error":
+            err_reason = (exc.failure_context or {}).get("reason") or "llm_api_key_error"
+            log(
+                f"grading stopped session={sid} "
+                f"failure_stage={exc.failure_stage} reason={err_reason}"
+            )
+            return sid, {
+                "llm_key_error": True,
+                "failure_stage": exc.failure_stage,
+                "error_reason": err_reason,
+            }, None
         hold_reason = (exc.failure_context or {}).get("hold_reason") or str(exc)
         log(
             f"grading stopped session={sid} "
@@ -2095,6 +2109,52 @@ def _ensure_fresh_grade_session(
     return sid
 
 
+def _notify_llm_key_error(chat_id, sid, raw_result):
+    if not isinstance(raw_result, dict) or not raw_result.get("llm_key_error"):
+        return False
+
+    failure_path = SESSIONS_DIR / sid / "grading_failure.json"
+    failure = json.loads(failure_path.read_text(encoding="utf-8"))
+    reason = str(raw_result.get("error_reason") or "")
+    if reason == "missing_api_key":
+        message = (
+            "LLM API 키가 설정되지 않아 의도 기반 채점을 진행할 수 없어 채점을 중단했습니다.\n"
+            "API 키(GEMINI_API_KEY 또는 CLOVA_API_KEY) 설정을 확인한 뒤 다시 시도해 주세요."
+        )
+    else:
+        message = (
+            "LLM API 키 인증 오류로 의도 기반 채점을 진행할 수 없어 채점을 중단했습니다.\n"
+            "API 키 유효성과 권한을 확인한 뒤 다시 시도해 주세요."
+        )
+    try:
+        send_message(chat_id, message)
+    except Exception as exc:
+        failure["telegram_notification"] = {
+            "status": "failed",
+            "failure_stage": "telegram_notification",
+            "error_type": type(exc).__name__,
+        }
+        failure_path.write_text(
+            json.dumps(failure, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        log(
+            f"llm key error notice failed session={sid} "
+            f"error={type(exc).__name__}"
+        )
+        return True
+
+    failure["telegram_notification"] = {
+        "status": "sent",
+        "sent_at": datetime.now().isoformat(timespec="seconds"),
+    }
+    failure_path.write_text(
+        json.dumps(failure, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return True
+
+
 def _notify_topic_routing_abstention(chat_id, sid, raw_result):
     if not isinstance(raw_result, dict) or not raw_result.get("topic_routing_abstained"):
         return False
@@ -2160,8 +2220,9 @@ def _finalize_pending_grade(chat_id, state):
         else:
             engine_message = (
                 "채점을 시작합니다.\n"
-                "채점 엔진: Deterministic Topic Pack + Engineering Ontology\n"
-                "외부 LLM 판정권: 없음"
+                "A/B/C: Topic Pack + Engineering Ontology 결정론적 평가\n"
+                "D 의도 보정: LLM 문제 의도 기반 정성 평가(기본 활성)\n"
+                "오답 상한·최종 판정: 기존 규칙"
             )
     else:
         engine_message = (
@@ -2227,6 +2288,8 @@ def _finalize_pending_grade(chat_id, state):
             f"prepared={prepared_sid} actual={sid}"
         )
     if _notify_topic_routing_abstention(chat_id, sid, raw_result):
+        return
+    if _notify_llm_key_error(chat_id, sid, raw_result):
         return
     if isinstance(raw_result, dict) and raw_result.get(
         "input_review_required"
