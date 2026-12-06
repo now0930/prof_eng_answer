@@ -334,6 +334,19 @@ def grade_deterministically(
     unresolved_claim_requirement_ids = _unresolved_requirement_ids(
         extraction["unresolved_spans"], requirements["requirements"], route["topic_ids"],
     )
+    from grading.evidence.thermocouple_cjc_anchor_policy import (
+        detect_ocr_unresolved_requirements,
+    )
+    ocr_unresolved_map = detect_ocr_unresolved_requirements(
+        route["primary_topic_id"],
+        answer_text,
+        [str(row.get("requirement_id") or "") for row in requirements["requirements"]],
+    )
+    if ocr_unresolved_map:
+        unresolved_claim_requirement_ids = sorted({
+            *unresolved_claim_requirement_ids,
+            *ocr_unresolved_map.keys(),
+        })
     missing_count = int(requirements.get("summary", {}).get("MISSING", 0))
     recall_floor_ids = [
         str(row.get("requirement_id") or "")
@@ -574,7 +587,15 @@ def grade_deterministically(
     reported_requirements = []
     for row in requirements["requirements"]:
         requirement_id = str(row.get("requirement_id") or "")
-        if requirement_id in unresolved_claim_requirement_ids:
+        if requirement_id in ocr_unresolved_map:
+            reported_requirements.append({
+                **row,
+                "status": "UNRESOLVED",
+                "deterministic_status_before_review": row.get("status"),
+                "review_status": "pending_ocr_verification",
+                "ocr_uncertainty_spans": ocr_unresolved_map[requirement_id],
+            })
+        elif requirement_id in unresolved_claim_requirement_ids:
             reported_requirements.append({
                 **row,
                 "status": "UNRESOLVED",
@@ -670,6 +691,7 @@ def grade_deterministically(
             "requirement_ids": review_requirement_ids,
             "reason": (
                 "question_scope_incomplete" if incomplete_composite_scope
+                else "ocr_unreadable_span" if ocr_unresolved_map
                 else "evidence_recognition_unresolved" if unresolved_claim_requirement_ids
                 else None
             ),

@@ -18,6 +18,10 @@ from .fact_anchor_domain_policies import (
 from .fact_anchor_scoring_exclusions import excluded_from_scoring
 from .keyword_explanation_evaluator import evaluate_anchor_keyword_explanation
 from .priority_anchor_relations import relation_evidence
+from .thermocouple_cjc_anchor_policy import (
+    evaluate_thermocouple_cjc_subrequirements,
+    select_thermocouple_cjc_scope,
+)
 
 
 VERSION = "fact_anchor_evidence_adapter_v1"
@@ -201,6 +205,13 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
     model_answer_path = topic_path / "model_answer.json"
     if not question_text:
         return None, {"mode": "all_anchors", "reason": "question_contract_unavailable"}
+    tc_cjc_scope = select_thermocouple_cjc_scope(topic_path.name, question_text)
+    if tc_cjc_scope is not None:
+        return tc_cjc_scope, {
+            "mode": "explicit_question_contract",
+            "reason": "thermocouple_cjc_granular_scope",
+            "selected_anchor_count": len(tc_cjc_scope),
+        }
     if not model_answer_path.is_file():
         return set(), {"mode": "scope_unresolved", "reason": "question_contract_unavailable"}
     payload = json.loads(model_answer_path.read_text(encoding="utf-8"))
@@ -567,6 +578,16 @@ def evaluate_fact_anchor_requirements(
                 ),
                 "keyword_explanation": kw_eval,
             })
+        existing_ids = {
+            str(row.get("requirement_id") or "")
+            for row in requirements
+            if row.get("owner_topic_id") == topic_id
+        }
+        requirements.extend(
+            evaluate_thermocouple_cjc_subrequirements(
+                topic_id, question_text, answer_text, existing_ids,
+            )
+        )
     return {
         "version": VERSION,
         "marker": MARKER,

@@ -7,7 +7,10 @@ import re
 from typing import Any
 
 from grading.scoring.answer_volume import estimate_ascii_answer_volume
-from grading.scoring.judgment_guardrails import is_unsupported_sil_self_diagnosis_claim
+from grading.scoring.judgment_guardrails import (
+    is_bare_term_enumeration_clause,
+    is_unsupported_sil_self_diagnosis_claim,
+)
 
 
 VERSION = "deterministic_score_evidence_v1"
@@ -82,15 +85,38 @@ def evaluate_score_evidence(
             if any(cue.casefold() in clause for cue in context_cues)
             and any(cue.casefold() in clause for cue in decision_cues)
             and not is_unsupported_sil_self_diagnosis_claim(clause)
+            and not is_bare_term_enumeration_clause(clause)
         ]
         judgment_groups.append(matched)
     judgment_score = min(6.0, 1.25 * sum(bool(row) for row in judgment_groups))
+    judgment_reason = (
+        "현장 적용 방법, 적용 조건/한계, 오차 요인 또는 유지관리 판단 근거가 제시되지 않아 0점으로 평가함."
+        if judgment_score == 0.0
+        else f"기술적 판단 근거 {sum(bool(row) for row in judgment_groups)}개 영역이 확인됨."
+    )
     linkage_matches = [
         clause for clause in clauses
         if any(cue in clause for cue in _LINK_CUES)
         and any(token in clause for pair in _LEGACY_JUDGMENT_RELATIONS for side in pair for token in side)
     ]
+    # Recognize explicit conclusion-to-body principle -> compensation necessity linkage
+    # (bounded to partial 1.0 credit unless additional field/reliability linkage exists).
+    conclusion_cjc_linkage = [
+        clause for clause in clauses
+        if re.search(r"위해|므로|따라서|그러므로|때문에", clause)
+        and re.search(r"냉접점\s*보상|기준\s*접점\s*보상|\bcjc\b", clause)
+        and re.search(r"정확|측정|오차|원리|온도\s*차|필수|필요", clause)
+    ]
+    if not linkage_matches and conclusion_cjc_linkage:
+        linkage_matches = conclusion_cjc_linkage[:1]
     linkage_score = min(2.0, 1.0 * len(linkage_matches))
+    linkage_reason = (
+        "측정 원리→보상 필요성→보상 방법→현장 적용 간 인과적 논리 연계 문장이 확인되지 않아 0점으로 평가함."
+        if linkage_score == 0.0
+        else "본론의 원리·오차와 보상 필요성 또는 현장 적용 간 논리적 연계가 부분적으로 확인됨."
+        if linkage_score < 2.0
+        else "원리·보상 필요성·현장 적용 간 논리적 연계가 충분히 확인됨."
+    )
     kw_items = (
         list(keyword_explanation_evaluation.get('items') or [])
         if isinstance(keyword_explanation_evaluation, dict) else []
@@ -129,12 +155,14 @@ def evaluate_score_evidence(
         "engineering_judgment": {
             "score": judgment_score, "max_score": 6.0,
             "matched_groups": judgment_groups,
+            "reason": judgment_reason,
             "evidence_bound": evidence_binding_requested,
             "technical_evidence_span_count": len(bound_evidence),
         },
         "linkage": {
             "score": linkage_score, "max_score": 2.0,
             "matched_cues": linkage_matches,
+            "reason": linkage_reason,
             "evidence_bound": evidence_binding_requested,
             "technical_evidence_span_count": len(bound_evidence),
         },
