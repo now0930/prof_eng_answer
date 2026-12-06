@@ -1,5 +1,5 @@
 {
-  "version": "sha256-961a22d4af266eadb678e9525fdf9db2ed85299a49221eba6c3fc9245cca4164-generated-topic-pack-model-answers",
+  "version": "sha256-bbab53af4556a721df87d2d92983550ec6a98107d8df7c8821cf4cba7b88aa17-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -8620,6 +8620,168 @@
         "Electric과 manual actuator의 역할과 한계를 설명한다.",
         "Valve motion, force·torque, stroke·angle과 fail-safe를 일치시킨다.",
         "공정조건, 설치, 정비와 lifecycle을 포함한 선정 절차를 제시한다."
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "title_ko": "PLC와 DCS 비교·분산제어 구조·이중화 및 공정 자동화 적용",
+      "question_type": "COMPARE_SELECTION",
+      "expected_question_patterns": [
+        {
+          "pattern": "공정제어 시스템에서 PLC와 DCS의 차이를 설명하고, 공정 자동화에서 DCS가 널리 사용되는 이유를 설명하시오.",
+          "required_anchor_ids": [
+            "dpl_01_plc_dcs_definition_comparison",
+            "dpl_02_plc_system_architecture",
+            "dpl_03_dcs_system_architecture",
+            "dpl_04_dcs_distributed_control_spof",
+            "dpl_05_dcs_redundancy_availability",
+            "dpl_06_dcs_process_automation_rationale",
+            "dpl_07_plc_dcs_convergence_selection",
+            "dpl_08_dcs_sis_sil_boundary"
+          ]
+        },
+        {
+          "pattern": "PLC와 DCS의 시스템 구성, 분산제어 구조, 이중화 및 SIS와의 역할 구분을 비교 설명하시오.",
+          "required_anchor_ids": [
+            "dpl_01_plc_dcs_definition_comparison",
+            "dpl_02_plc_system_architecture",
+            "dpl_03_dcs_system_architecture",
+            "dpl_04_dcs_distributed_control_spof",
+            "dpl_05_dcs_redundancy_availability",
+            "dpl_08_dcs_sis_sil_boundary"
+          ]
+        },
+        {
+          "pattern": "연속공정 자동화에서 DCS가 적용되는 배경과 PLC·DCS 통합 선정 기준을 설명하시오.",
+          "required_anchor_ids": [
+            "dpl_04_dcs_distributed_control_spof",
+            "dpl_05_dcs_redundancy_availability",
+            "dpl_06_dcs_process_automation_rationale",
+            "dpl_07_plc_dcs_convergence_selection"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 개요 및 PLC·DCS 정의 비교",
+          "intent": "PLC와 DCS의 정의, 아키텍처, 제어 기능 분산 정도, 운전·감시 통합 수준과 적용 공정 특성을 비교한다.",
+          "anchor_refs": [
+            "dpl_01_plc_dcs_definition_comparison"
+          ]
+        },
+        {
+          "section": "2. PLC 및 DCS 시스템 구성",
+          "intent": "PLC(Input/CPU/Memory/Output/통신/프로그래밍, 릴레이 대체·재프로그래밍)와 DCS(현장계기·I/O·Controller·Control Network·Operator/Engineering Workstation·Historian/Alarm) 구성을 정리한다.",
+          "anchor_refs": [
+            "dpl_02_plc_system_architecture",
+            "dpl_03_dcs_system_architecture"
+          ]
+        },
+        {
+          "section": "3. DCS 분산제어 구조와 이중화·가용성",
+          "intent": "제어 노드 분산에 따른 단일 고장점(SPOF) 완화·장애 국소화·배선 감소와 Controller/Network/I/O/Power 이중화 및 절체·한계를 설명한다.",
+          "anchor_refs": [
+            "dpl_04_dcs_distributed_control_spof",
+            "dpl_05_dcs_redundancy_availability"
+          ]
+        },
+        {
+          "section": "4. 공정 자동화에서 DCS 적용 이유",
+          "intent": "정유·석유화학·발전 등 연속공정에서 다중 PID 루프 분산 실행과 중앙 통합 감시·알람 시간 기록·이력 분석·유지보수 정보 통합의 필요성을 연결한다.",
+          "anchor_refs": [
+            "dpl_06_dcs_process_automation_rationale"
+          ]
+        },
+        {
+          "section": "5. PLC·DCS 기능 중첩, 선정 기준 및 SIS 구분",
+          "intent": "현대 PLC/DCS 기능 중첩과 Fieldbus 현장 분산, 종합 선정 기준 및 BPCS(DCS)와 SIS/SIL의 독립성·역할 구분을 제시한다.",
+          "anchor_refs": [
+            "dpl_07_plc_dcs_convergence_selection",
+            "dpl_08_dcs_sis_sil_boundary"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "PLC와 DCS를 속도나 FA/PA 양분으로 단정하지 않고 아키텍처, 제어 분산, 운전·감시 통합 수준과 공정 특성으로 비교한다.",
+        "DCS 분산제어의 본질(단일 고장점 SPOF 완화, 장애 영향 국소화)과 이중화의 한계(무정지 절대 보장 및 기본 전구성품 이중화 단정 금지)를 명확히 서술한다.",
+        "연속공정에서 다중 PID 루프 분산 실행과 중앙 통합 감시·알람 이력 관리·유지보수 정보 통합을 DCS 적용 이유로 연결한다.",
+        "PLC/DCS 기능 중첩과 종합 선정 기준(가용성·유지보수·생애주기 비용) 및 BPCS(DCS)와 SIS/SIL의 역할·독립성 구분을 제시한다."
+      ],
+      "common_missing_points": [
+        "PLC는 PID 불가, DCS는 시퀀스 불가 또는 FA/PA 절대 양분으로 잘못 단정한다.",
+        "분산제어를 단순히 제어기를 여러 대 설치하는 것으로만 설명하고 SPOF 완화·장애 국소화를 누락한다.",
+        "이중화와 안전 무결성(SIL)·Fail-safe를 혼동하거나 모든 DCS의 기본 이중화·무정지 운전을 과장한다.",
+        "DCS 적용 이유를 루프 개수만으로 단순화하고 통합 운전·감시·알람 이력 관리와의 연계를 누락한다."
+      ],
+      "routing_aliases": [
+        "PLC와 DCS의 차이",
+        "PLC와 DCS 비교",
+        "PLC DCS 차이",
+        "PLC DCS 비교",
+        "공정 자동화에서 DCS",
+        "DCS 분산제어 구조",
+        "DCS 이중화와 가용성",
+        "BPCS와 SIS",
+        "dcs_plc"
+      ],
+      "routing_field_points": [
+        "공정제어 시스템에서 PLC와 DCS의 차이 비교 및 공정 자동화에서 DCS가 널리 사용되는 이유",
+        "DCS 분산제어 구조 단일 고장점 SPOF 완화 장애 영향 국소화 및 다중 PID 루프 통합 운전 감시 알람 이력",
+        "DCS 이중화 Controller Network I/O Power Supply 가용성 절체 한계와 BPCS SIS SIL 구분",
+        "PLC 릴레이 대체 재프로그래밍 이산 시퀀스 제어 및 PLC DCS 기능 중첩 Fieldbus 연계 선정 기준",
+        "정유 석유화학 발전 제철 제지 등 연속공정에서 다중 PID 루프와 알람 시간 기록 이력 분석 통합 운전"
+      ],
+      "revision_notes": [
+        "DCS·PLC 통합 Topic Pack 초안 v0.1 기반 권장 목차, 출제 패턴 및 라우팅 alias 작성"
+      ],
+      "id": "dcs_plc_process_automation_distributed_control_COMPARE_v1",
+      "title": "PLC와 DCS 비교·분산제어 구조·이중화 및 공정 자동화 적용",
+      "question_examples": [],
+      "topic_aliases": [
+        "PLC와 DCS의 차이",
+        "PLC와 DCS 비교",
+        "PLC DCS 차이",
+        "PLC DCS 비교",
+        "공정 자동화에서 DCS",
+        "DCS 분산제어 구조",
+        "DCS 이중화와 가용성",
+        "BPCS와 SIS",
+        "dcs_plc"
+      ],
+      "expected_structure": [
+        "1. 개요 및 PLC·DCS 정의 비교",
+        "2. PLC 및 DCS 시스템 구성",
+        "3. DCS 분산제어 구조와 이중화·가용성",
+        "4. 공정 자동화에서 DCS 적용 이유",
+        "5. PLC·DCS 기능 중첩, 선정 기준 및 SIS 구분"
+      ],
+      "model_answer_outline": [
+        "PLC와 DCS의 정의, 아키텍처, 제어 기능 분산 정도, 운전·감시 통합 수준과 적용 공정 특성을 비교한다.",
+        "PLC(Input/CPU/Memory/Output/통신/프로그래밍, 릴레이 대체·재프로그래밍)와 DCS(현장계기·I/O·Controller·Control Network·Operator/Engineering Workstation·Historian/Alarm) 구성을 정리한다.",
+        "제어 노드 분산에 따른 단일 고장점(SPOF) 완화·장애 국소화·배선 감소와 Controller/Network/I/O/Power 이중화 및 절체·한계를 설명한다.",
+        "정유·석유화학·발전 등 연속공정에서 다중 PID 루프 분산 실행과 중앙 통합 감시·알람 시간 기록·이력 분석·유지보수 정보 통합의 필요성을 연결한다.",
+        "현대 PLC/DCS 기능 중첩과 Fieldbus 현장 분산, 종합 선정 기준 및 BPCS(DCS)와 SIS/SIL의 독립성·역할 구분을 제시한다."
+      ],
+      "high_score_features": [
+        "PLC와 DCS를 속도나 FA/PA 양분으로 단정하지 않고 아키텍처, 제어 분산, 운전·감시 통합 수준과 공정 특성으로 비교한다.",
+        "DCS 분산제어의 본질(단일 고장점 SPOF 완화, 장애 영향 국소화)과 이중화의 한계(무정지 절대 보장 및 기본 전구성품 이중화 단정 금지)를 명확히 서술한다.",
+        "연속공정에서 다중 PID 루프 분산 실행과 중앙 통합 감시·알람 이력 관리·유지보수 정보 통합을 DCS 적용 이유로 연결한다.",
+        "PLC/DCS 기능 중첩과 종합 선정 기준(가용성·유지보수·생애주기 비용) 및 BPCS(DCS)와 SIS/SIL의 역할·독립성 구분을 제시한다."
+      ],
+      "low_score_patterns": [
+        "PLC는 PID 불가, DCS는 시퀀스 불가 또는 FA/PA 절대 양분으로 잘못 단정한다.",
+        "분산제어를 단순히 제어기를 여러 대 설치하는 것으로만 설명하고 SPOF 완화·장애 국소화를 누락한다.",
+        "이중화와 안전 무결성(SIL)·Fail-safe를 혼동하거나 모든 DCS의 기본 이중화·무정지 운전을 과장한다.",
+        "DCS 적용 이유를 루프 개수만으로 단순화하고 통합 운전·감시·알람 이력 관리와의 연계를 누락한다."
+      ],
+      "field_connection_points": [
+        "공정제어 시스템에서 PLC와 DCS의 차이 비교 및 공정 자동화에서 DCS가 널리 사용되는 이유",
+        "DCS 분산제어 구조 단일 고장점 SPOF 완화 장애 영향 국소화 및 다중 PID 루프 통합 운전 감시 알람 이력",
+        "DCS 이중화 Controller Network I/O Power Supply 가용성 절체 한계와 BPCS SIS SIL 구분",
+        "PLC 릴레이 대체 재프로그래밍 이산 시퀀스 제어 및 PLC DCS 기능 중첩 Fieldbus 연계 선정 기준",
+        "정유 석유화학 발전 제철 제지 등 연속공정에서 다중 PID 루프와 알람 시간 기록 이력 분석 통합 운전"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },

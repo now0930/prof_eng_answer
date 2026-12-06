@@ -1,5 +1,5 @@
 {
-  "version": "sha256-961a22d4af266eadb678e9525fdf9db2ed85299a49221eba6c3fc9245cca4164-generated-topic-pack-logic-check-profiles",
+  "version": "sha256-bbab53af4556a721df87d2d92983550ec6a98107d8df7c8821cf4cba7b88aa17-generated-topic-pack-logic-check-profiles",
   "description": "Generated LLM logic verifier profile bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_check_profiles.v1",
   "subject": "industrial_instrumentation_control",
@@ -12455,6 +12455,74 @@
         "direct_d_e_effect": "none",
         "reason": "Logic Check는 C-layer correctness evidence만 제공하며 D/E 직접효과와 숫자 ceiling을 적용하지 않는다."
       }
+    },
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "enabled": true,
+      "focus": [
+        "PLC와 DCS의 아키텍처·분산 정도·운전 감시 통합 수준 비교 및 기능 중첩 인식",
+        "DCS 분산제어(단일 고장점 완화·장애 국소화)와 이중화(Controller/Network/I/O/Power, 절체·가용성) 및 과장 방지",
+        "연속공정 자동화 적용 이유(다중 PID 루프, 중앙 감시, 알람 시간 기록·이력 분석)와 BPCS(DCS)-SIS/SIL 경계"
+      ],
+      "fatal_conditions": [
+        {
+          "id": "dpl_e001_plc_cannot_do_pid",
+          "description": "명시적 오답 주장(DPL-E001): PLC는 PID 제어가 불가능하다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "dpl_e002_dcs_cannot_do_sequence",
+          "description": "명시적 오답 주장(DPL-E002): DCS는 시퀀스 제어가 불가능하다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "dpl_e003_all_dcs_default_redundant",
+          "description": "과도한 일반화(DPL-E003): 모든 DCS는 CPU·통신·I/O가 기본 이중화되어 있다.",
+          "severity": "major",
+          "recommended_ceiling": 15
+        },
+        {
+          "id": "dpl_e004_dcs_redundancy_guarantees_failsafe",
+          "description": "개념 혼동(DPL-E004): DCS 이중화만으로 Fail-safe가 보장된다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "dpl_e005_dcs_guarantees_sil",
+          "description": "안전계장 개념 오류(DPL-E005): 별도 안전 인증·설계 근거 없이 DCS 자체가 SIL을 보장하거나 기본 지원한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "dpl_e006_strict_fa_pa_dichotomy",
+          "description": "적용 영역 절대 구분(DPL-E006): PLC는 FA에만, DCS는 PA에만 사용된다.",
+          "severity": "major",
+          "recommended_ceiling": 15
+        },
+        {
+          "id": "dpl_e007_distributed_only_multiple_controllers",
+          "description": "핵심 개념 불충분(DPL-E007): 분산제어는 제어기를 여러 대 설치하는 것만을 의미한다.",
+          "severity": "major",
+          "recommended_ceiling": 15
+        },
+        {
+          "id": "dpl_e008_dcs_zero_downtime_guarantee",
+          "description": "과장 및 잘못된 인과관계(DPL-E008): DCS를 사용하면 공정 중단이 절대 발생하지 않는다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "PLC/DCS 기능 중첩을 인정하면서도 아키텍처·분산 정도·운전 통합 관점으로 합리적 선정 기준을 제시한다.",
+        "DCS 이중화의 가용성 향상 효과와 SIS/SIL 기반 안전 기능의 독립성을 명확히 구분한다.",
+        "오개념을 인용한 뒤 교정·부정하는 표현은 오류 주장으로 처리하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "오개념을 인용해 부정·교정하는 문장은 오답으로 판정하지 않는다.",
+        "제조사별 세부 명칭 차이나 원서에 없는 세부 통신 규격 생략을 감점 근거로 삼지 않는다."
+      ]
     },
     {
       "topic_id": "differential_pressure_level_measurement_density_compensation_wet_leg_dry_leg_remote_seal_error",

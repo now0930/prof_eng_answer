@@ -1,5 +1,5 @@
 {
-  "version": "sha256-961a22d4af266eadb678e9525fdf9db2ed85299a49221eba6c3fc9245cca4164-generated-topic-pack-logic-checks",
+  "version": "sha256-bbab53af4556a721df87d2d92983550ec6a98107d8df7c8821cf4cba7b88aa17-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -1128,6 +1128,30 @@
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "dcs_plc_process_automation_distributed_control",
+      "enabled": false,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "PLC와 DCS 비교·분산제어 구조·이중화 및 공정 자동화 적용",
+      "topic_aliases": [
+        "PLC와 DCS의 차이",
+        "PLC와 DCS 비교",
+        "PLC DCS 차이",
+        "공정 자동화에서 DCS",
+        "DCS 분산제어 구조",
+        "dcs_plc"
+      ],
+      "question_type": "COMPARE_SELECTION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "PLC와 DCS를 속도·FA/PA 양분이 아닌 아키텍처·분산제어·통합 운전 관점으로 비교",
+        "DCS 분산제어의 본질(단일 고장점 SPOF 완화, 장애 국소화)과 이중화 대상·절체 한계 구분",
+        "연속공정에서 다중 PID 루프 + 통합 감시·알람 이력 관리 및 BPCS(DCS)와 SIS/SIL 독립성 구분"
+      ],
       "de_claim_trust": {}
     },
     {
