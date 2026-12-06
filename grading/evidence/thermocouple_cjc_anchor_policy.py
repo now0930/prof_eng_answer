@@ -114,11 +114,13 @@ _QUOTED_MISCONCEPTION = re.compile(
 _OCR_UNREADABLE_PAT = re.compile(
     r"(?:수식|식|문장|내용|항목|부분)?\s*(?:판독\s*불가|인식\s*불가|식별\s*불가|해독\s*불가)|"
     r"\[?\s*ocr\s*(?:오류|불확실|훼손|누락|판독\s*불가|인식\s*불가)\s*\]?|"
-    r"\uFFFD{2,}|\?{3,}|□{2,}|■{2,}"
+    r"\uFFFD{2,}|\?{3,}|□{2,}|■{2,}|"
+    r"=\s*[^\n]{0,20}[\u3040-\u30ff]|"
+    r"=\s*\(\s*\)\s*(?:\+\s*=|$)"
 )
 
 _OCR_FORMULA_CONTEXT_PAT = re.compile(
-    r"수식|관계식|공식|보상\s*(?:전압|식|열기전력)|emf|e\s*\(|열기전력|계산|합산|합성"
+    r"수식|관계식|공식|보상\s*(?:전압|식|열기전력)|emf|e\s*\(|v\s*seebe?a?ck|열기전력|계산|합산|합성"
 )
 
 
@@ -164,17 +166,21 @@ def select_thermocouple_cjc_scope(
     norm = _norm(question_text)
     if not norm:
         return None
-    has_tc = bool(re.search(r"thermocouple|열전대|\btc\b", norm))
+    has_tc = bool(re.search(r"thermo\s*couple|thormo\s*couple|열전대|\btc\b", norm))
     has_cjc = bool(
-        re.search(r"냉접점|기준접점|cold\s*junction|reference\s*junction|\bcjc\b", norm)
+        re.search(r"냉\s*접점|기준\s*접점|cold\s*junction|reference\s*junction|\bcjc\b", norm)
     )
     has_comp = bool(re.search(r"보상|compensation|cjc", norm))
+    has_comp_method = bool(re.search(r"보상\s*(?:방법|원리)|되는\s*보상", norm))
     # Do not hijack RTD-vs-TC comparison or pure wire/intermediate-law questions.
     is_comparison = bool(re.search(r"\brtd\b|비교", norm))
     is_law_only = bool(re.search(r"중간금속|중간온도", norm)) and not has_cjc
-    if (has_tc and has_cjc and has_comp and not is_comparison and not is_law_only) or (
-        has_cjc and has_comp and re.search(r"필요성|구현|방법|원리", norm) and not is_comparison
-    ):
+    is_wire_only = bool(re.search(r"연장\s*도선|보상\s*도선", norm)) and not has_cjc
+    if (
+        (has_tc and has_cjc and has_comp)
+        or (has_tc and has_comp_method)
+        or (has_cjc and has_comp and re.search(r"필요성|구현|방법|원리", norm))
+    ) and not is_comparison and not is_law_only and not is_wire_only:
         return set(TC_CJC_REQUIREMENT_IDS)
     return None
 
@@ -224,37 +230,37 @@ def evaluate_tc_01_seebeck_effect(
     lines = _iter_line_spans(answer_text)
     full = _norm(answer_text)
 
-    # Technical error: claiming Seebeck / temperature difference generates current (전류)
+    # Technical error: claiming Seebeck / temperature difference generates/converts to current (전류)
     # without clarifying EMF/voltage.
     wrong_pat = re.compile(
-        r"(?:seebeck|제벡).{0,35}전류.{0,12}(?:발생|생성|유도|흐른)|"
-        r"온도\s*차(?:이)?(?:를|에\s*따라|로|에\s*의해).{0,20}전류(?:를|로|가)?\s*(?:발생|생성|유도)"
+        r"(?:seebeck|seeback|제벡).{0,35}전류.{0,12}(?:발생|생성|유도|변환|흐른)|"
+        r"온도\s*차(?:이)?(?:를|에\s*따라|로|에\s*의해).{0,20}전류(?:를|로|가)?\s*(?:발생|생성|유도|변환)"
     )
     wrong_spans = [
         {"start": s, "end": e}
         for s, e, raw, norm in lines
         if wrong_pat.search(norm)
-        and not re.search(r"열기전력|기전력|\bemf\b|전압", norm)
+        and not re.search(r"열기전력|기전력|\bemf\b|전압|voltage", norm)
         and not _QUOTED_MISCONCEPTION.search(raw)
     ]
     if wrong_spans:
         return "WRONG", wrong_spans
 
-    has_seebeck = bool(re.search(r"seebeck|제벡|지벡", full))
+    has_seebeck = bool(re.search(r"seebeck|seeback|제벡|지벡", full))
     has_emf = bool(re.search(r"열기전력|기전력|\bemf\b|전압|voltage|전위차", full))
     has_dissimilar_or_tdiff = bool(
-        re.search(r"이종\s*(?:금속|도체)|서로\s*다른\s*(?:두\s*)?(?:금속|도체)|접점|junction", full)
+        re.search(r"이종\s*(?:금속|도체)|이기종|서로\s*다른\s*(?:두\s*)?(?:금속|도체)|접점|junction", full)
         or re.search(r"온도\s*차|temperature\s*diff|Δt|δt", full)
     )
 
     evidence_pat = re.compile(
-        r"seebeck|제벡|열기전력|\bemf\b|이종\s*(?:금속|도체)|서로\s*다른.{0,8}(?:금속|도체)"
+        r"seebeck|seeback|제벡|열기전력|\bemf\b|voltage|이종\s*(?:금속|도체)|이기종|서로\s*다른.{0,8}(?:금속|도체)"
     )
     spans = _collect_spans(lines, evidence_pat)
 
     if has_seebeck and has_emf:
         return "SATISFIED", spans
-    if has_emf and has_dissimilar_or_tdiff and re.search(r"이종\s*(?:금속|도체)|서로\s*다른.{0,8}(?:금속|도체)", full):
+    if has_emf and has_dissimilar_or_tdiff and re.search(r"이종\s*(?:금속|도체)|이기종|서로\s*다른.{0,8}(?:금속|도체)", full):
         return "SATISFIED", spans
     if has_seebeck or (has_emf and re.search(r"온도\s*차|접점|junction", full)):
         return "PARTIAL", spans
@@ -269,11 +275,11 @@ def evaluate_tc_02_hot_cold_junction(
     full = _norm(answer_text)
 
     has_hot = bool(re.search(r"hot\s*junction|측정\s*접점|온접점|감온\s*접점", full))
-    has_cold = bool(re.search(r"cold\s*junction|reference\s*junction|기준\s*접점|냉접점", full))
+    has_cold = bool(re.search(r"cold\s*junction|reference\s*junction|기준\s*접점|냉\s*접점|cold\s*접점", full))
     has_generic_junction = bool(re.search(r"접점|junction|측정\s*지점", full))
 
     primary_pat = re.compile(
-        r"hot\s*junction|cold\s*junction|reference\s*junction|측정\s*접점|기준\s*접점|냉접점"
+        r"hot\s*junction|cold\s*junction|reference\s*junction|측정\s*접점|기준\s*접점|냉\s*접점|cold\s*접점"
     )
     fallback_pat = re.compile(r"접점|junction|측정\s*지점")
     spans = _collect_spans(lines, primary_pat) or _collect_spans(lines, fallback_pat)
@@ -346,7 +352,7 @@ def evaluate_tc_04_cjc_necessity(
 
     has_cj_variation = bool(
         re.search(
-            r"(?:기준\s*접점|냉접점|cold\s*junction|reference\s*junction).{0,35}(?:온도.{0,15}(?:변하|변동|변화|달라)|변하|변동)",
+            r"(?:기준\s*접점|냉\s*접점|cold\s*junction|reference\s*junction).{0,35}(?:온도.{0,15}(?:변하|변동|변화|달라)|변하|변동)",
             full,
         )
     )
@@ -354,15 +360,21 @@ def evaluate_tc_04_cjc_necessity(
         re.search(r"출력\s*전압.{0,12}변|열기전력.{0,12}변|측정\s*오차|오차\s*발생|오차가\s*생|오차", full)
     )
     has_cjc_need = bool(
-        re.search(r"(?:냉접점\s*보상|기준\s*접점\s*보상|cold\s*junction\s*compensation|\bcjc\b).{0,20}(?:필요|필수)", full)
+        re.search(
+            r"(?:냉\s*접점\s*보상|냉점점\s*보상|기준\s*접점\s*보상|cold\s*junction\s*compensation|\bcjc\b).{0,20}(?:필요|필수|원리)|"
+            r"냉\s*접점.{0,20}(?:상온|전압).{0,15}(?:인가|확인|보정|보상)|"
+            r"보정\s*냉\s*[접점]{2}\s*보상",
+            full,
+        )
     )
 
     primary_pat = re.compile(
-        r"(?:기준\s*접점|냉접점|cold\s*junction|reference\s*junction).{0,35}(?:변하|변동|변화)|"
+        r"(?:기준\s*접점|냉\s*접점|cold\s*junction|reference\s*junction).{0,35}(?:변하|변동|변화)|"
         r"측정\s*오차|오차\s*발생|"
-        r"(?:냉접점\s*보상|기준\s*접점\s*보상|cold\s*junction\s*compensation|\bcjc\b).{0,20}(?:필요|필수)"
+        r"(?:냉\s*접점\s*보상|냉점점\s*보상|기준\s*접점\s*보상|cold\s*junction\s*compensation|\bcjc\b).{0,20}(?:필요|필수|원리)|"
+        r"냉\s*접점.{0,20}(?:상온|전압).{0,15}(?:인가|확인|보정|보상)"
     )
-    fallback_pat = re.compile(r"냉접점\s*보상|기준\s*접점\s*보상|cold\s*junction\s*compensation|\bcjc\b")
+    fallback_pat = re.compile(r"냉\s*접점\s*보상|냉점점\s*보상|기준\s*접점\s*보상|cold\s*junction\s*compensation|\bcjc\b")
     spans = _collect_spans(lines, primary_pat) or _collect_spans(lines, fallback_pat)
 
     if has_cj_variation and has_output_or_error:
@@ -379,16 +391,17 @@ def evaluate_tc_05_ice_point(
     lines = _iter_line_spans(answer_text)
     full = _norm(answer_text)
 
-    has_ice = bool(re.search(r"ice\s*point|ice\s*bath|얼음조|빙점|얼음", full))
-    has_zero_c = bool(re.search(r"0\s*°?\s*c|0\s*℃|0도|영도", full))
-    has_maintain = bool(re.search(r"유지|고정|일정|기준\s*접점|보상", full))
+    has_ice = bool(re.search(r"ice\s*point|ice\s*bath|\bice\b|얼음조|빙점|얼음", full))
+    has_zero_c = bool(re.search(r"0\s*°?\s*c|0\s*℃|0도|영도|\bo\s*°\s*c", full))
+    has_maintain = bool(re.search(r"유지|고정|일정|설정|잠열|기준\s*접점|보상", full))
+    has_latent_stability = bool(re.search(r"잠열.{0,20}온도\s*변화.{0,10}적", full))
 
-    evidence_pat = re.compile(r"ice\s*point|ice\s*bath|얼음조|빙점|얼음|0\s*°?\s*c|0\s*℃|0도")
+    evidence_pat = re.compile(r"ice\s*point|ice\s*bath|\bice\b|얼음조|빙점|얼음|잠열")
     spans = _collect_spans(lines, evidence_pat)
 
-    if has_ice and has_zero_c and has_maintain:
+    if has_ice and ((has_zero_c and has_maintain) or has_latent_stability):
         return "SATISFIED", spans
-    if has_ice or (has_zero_c and re.search(r"기준\s*접점|냉접점|보상", full)):
+    if has_ice or (has_zero_c and re.search(r"기준\s*접점|냉\s*접점|보상", full)):
         return "PARTIAL", spans
     return "MISSING", []
 
@@ -400,26 +413,26 @@ def evaluate_tc_06_electronic_cjc(
     lines = _iter_line_spans(answer_text)
     full = _norm(answer_text)
 
-    has_electronic = bool(re.search(r"electronic\s*cjc|전자적\s*(?:냉접점\s*)?보상|자동\s*보상|하드웨어\s*보상|소프트웨어\s*보상", full))
+    has_electronic = bool(re.search(r"electronic\s*cjc|전자적\s*(?:냉\s*접점\s*)?보상|자동\s*보상|하드웨어\s*보상|소프트웨어\s*보상", full))
     has_sensor = bool(
         re.search(
-            r"thermistor|서미스터|\brtd\b|측온\s*저항체|semiconductor|반도체\s*(?:온도\s*)?센서|별도\s*(?:온도\s*)?센서|cjc\s*센서",
+            r"thermistor|서미스터|\brtd\b|측온\s*저항체|semiconductor|반도체\s*(?:온도\s*)?센서|반포체|별도\s*(?:온도\s*)?센서|cjc\s*센서",
             full,
         )
     )
     has_cj_temp_measure = bool(
         re.search(
-            r"(?:기준\s*접점|냉접점|단자대|cold\s*junction|reference\s*junction).{0,25}온도.{0,12}측정|"
+            r"(?:기준\s*접점|냉\s*접점|단자대|cold\s*junction|cold\s*접점|reference\s*junction).{0,25}온도.{0,12}측정|"
             r"온도를\s*(?:별도\s*)?센서로\s*측정",
             full,
         )
     )
-    has_cjc_context = bool(re.search(r"냉접점\s*보상|기준\s*접점\s*보상|\bcjc\b|보상", full))
+    has_cjc_context = bool(re.search(r"냉\s*접점\s*보상|냉점점\s*보상|기준\s*접점\s*보상|\bcjc\b|보상|보정", full))
 
     primary_pat = re.compile(
         r"electronic\s*cjc|전자적.{0,10}보상|"
-        r"(?:thermistor|서미스터|\brtd\b|반도체).{0,35}(?:냉접점|기준\s*접점|보상|\bcjc\b)|"
-        r"(?:기준\s*접점|냉접점|단자대).{0,20}온도.{0,10}측정|자동\s*보상"
+        r"(?:thermistor|서미스터|\brtd\b|반도체|반포체).{0,35}(?:냉\s*접점|기준\s*접점|보상|보정|\bcjc\b)|"
+        r"(?:기준\s*접점|냉\s*접점|단자대).{0,20}온도.{0,10}측정|자동\s*보상"
     )
     fallback_pat = re.compile(r"thermistor|서미스터|semiconductor|반도체.{0,8}센서")
     spans = _collect_spans(lines, primary_pat) or _collect_spans(lines, fallback_pat)
@@ -461,10 +474,10 @@ def evaluate_tc_07_compensation_emf(
     )
     has_comp_emf_calc = bool(
         re.search(
-            r"(?:기준\s*접점|냉접점|tc).{0,25}(?:열기전력|보상\s*전압|보상\s*열기전력|전압|\bemf\b).{0,18}(?:계산|산출|환산|구하)",
+            r"(?:기준\s*접점|냉\s*접점|cold\s*접점|cold\s*junction|tc).{0,25}(?:열기전력|보상\s*전압|보상\s*열기전력|전압|\bemf\b).{0,18}(?:계산|산출|환산|구하|보정|보상|인가)",
             full,
         )
-        or re.search(r"보상\s*(?:전압|열기전력).{0,18}(?:계산|산출|환산|더하|합산|합성|결합)", full)
+        or re.search(r"보상\s*(?:전압|열기전력).{0,18}(?:계산|산출|환산|더하|합산|합성|결합|보정)", full)
     )
     has_combine_or_convert = bool(
         re.search(
@@ -474,18 +487,18 @@ def evaluate_tc_07_compensation_emf(
         )
     )
     has_cj_temp_and_comp_voltage = bool(
-        re.search(r"(?:기준\s*접점|냉접점).{0,15}온도.{0,12}측정", full)
+        re.search(r"(?:기준\s*접점|냉\s*접점).{0,15}온도.{0,12}측정", full)
         and re.search(r"보상\s*(?:전압|열기전력).{0,15}(?:계산|산출)", full)
     )
 
     evidence_pat = re.compile(
-        r"e\s*\(\s*t_?h|보상\s*(?:전압|열기전력)|기준\s*접점\s*전압|열기전력을\s*계산|합성|합산|결합"
+        r"e\s*\(\s*t_?h|보상\s*(?:전압|열기전력)|기준\s*접점\s*전압|cold\s*접점\s*온도의\s*전압|열기전력을\s*계산|합성|합산|결합"
     )
     spans = _collect_spans(lines, evidence_pat)
 
     if has_equation or (has_comp_emf_calc and has_combine_or_convert) or has_cj_temp_and_comp_voltage:
         return "SATISFIED", spans
-    if has_comp_emf_calc or re.search(r"보상\s*(?:전압|열기전력)|기준\s*접점\s*전압", full):
+    if has_comp_emf_calc or re.search(r"보상\s*(?:전압|열기전력)|기준\s*접점\s*전압|cold\s*접점.{0,15}전압", full):
         return "PARTIAL", spans
     return "MISSING", []
 
