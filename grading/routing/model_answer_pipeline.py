@@ -1,29 +1,9 @@
 from __future__ import annotations
 
-import json
-import re
-from pathlib import Path
-
-
-def _phase2_json_write(path, data):
-    Path(path).write_text(
-        json.dumps(data, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-
-
-def _phase3_extract_question_text(raw_text):
-    text = raw_text or ""
-    if "답안:" in text:
-        before = text.split("답안:", 1)[0]
-    else:
-        before = text
-    if "문제:" in before:
-        return before.split("문제:", 1)[1].strip()
-    heading = re.search(r"(?m)^##\s+", before)
-    if heading and heading.start() > 0:
-        return before[: heading.start()].strip()
-    return before.strip()
+from grading.scoring.pipeline_io import (
+    extract_question_text as _phase3_extract_question_text,
+    write_json_file as _phase2_json_write,
+)
 
 
 

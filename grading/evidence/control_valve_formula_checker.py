@@ -978,16 +978,13 @@ def _evaluate_control_valve_formula_check_v1(
     return result
 
 
+from grading.scoring.pipeline_io import score_snapshot as _shared_score_snapshot
+
+
 def _score_snapshot(
     grade: dict[str, Any],
 ) -> dict[str, Any]:
-    return {
-        key: copy.deepcopy(
-            grade.get(key)
-        )
-        for key in _SCORE_FIELDS
-        if key in grade
-    }
+    return _shared_score_snapshot(grade, _SCORE_FIELDS)
 
 
 def attach_control_valve_formula_check(
