@@ -7,7 +7,7 @@
 3. Separate code modification from quality validation.
 4. Preserve each stage's inputs, outputs, and execution records locally. Keep private answers, credentials, and detailed logs out of GitHub and external model inputs.
 
-The V6 workflow validates the plan, compiles exact edits, runs Aider with local Inkling for each ordered task, and checks its output against the approved edits. Verification includes change-scope checks, deterministic regrading before and after edits, optional scope diagnostics, and a final six-worker regression run. The grading and validation paths are preserved in RC1.
+The V6 workflow validates the plan, compiles exact edits, runs Aider with local Qwen4 for each ordered task, and checks its output against the approved edits. Verification includes change-scope checks, deterministic regrading before and after edits, optional scope diagnostics, and a final six-worker regression run. The grading and validation paths are preserved in RC1.
 
 ## Module boundaries
 
@@ -17,6 +17,6 @@ The V6 workflow validates the plan, compiles exact edits, runs Aider with local 
 logging. The compiler uses the same exact-edit contract in `edit_contract.py`.
 The validator owns repository scope, exact-output, scoring and regression checks.
 
-The supported workflow uses an external planner and local Inkling editing.
+The supported workflow uses an external planner and local Qwen4 editing.
 The earlier local-model comparison code remains available as separate tooling.
 Copilot and saved plans work through the existing contracts. Gemini uses a dedicated planner adapter. The compiler, executor, and validator are shared. OpenAI is deferred.

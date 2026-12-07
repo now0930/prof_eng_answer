@@ -87,6 +87,28 @@ class BackendTests(unittest.TestCase):
             self.assertEqual(json.loads(stdout.getvalue()), {"tasks": []})
             self.assertIn('"grading/example.py": "def score(): pass"', generate.call_args.args[1])
 
+    def test_default_local_editor_uses_qwen4_openai_endpoint(self):
+        backend = ai_backends.EditBackend(None)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            repo = root / "repo"
+            task_file = root / "task_1.md"
+            with patch.object(ai_backends.subprocess, "check_output", return_value=b""):
+                cmd, cwd = backend.command(task_file, ["grading/sample.py"], root, repo)
+        self.assertEqual(cwd, root)
+        self.assertIn("OPENAI_API_BASE=http://127.0.0.1:8081/v1", cmd)
+        self.assertIn("OPENAI_API_KEY=sk-no-key", cmd)
+        self.assertIn("openai/qwen4-35b-a3b-compact", cmd)
+        self.assertIn("--no-show-model-warnings", cmd)
+        self.assertNotIn("ollama_chat/inkling-2-mini-aider", cmd)
+
+    def test_default_local_editor_preflight_checks_qwen4_port(self):
+        backend = ai_backends.EditBackend(None)
+        with patch.object(ai_backends.socket, "create_connection", side_effect=OSError("refused")) as conn:
+            with self.assertRaisesRegex(ValueError, r"Qwen4.*127\.0\.0\.1:8081"):
+                backend.preflight()
+            conn.assert_called_once_with(("127.0.0.1", 8081), timeout=3)
+
 
 if __name__ == "__main__":
     unittest.main()
