@@ -1,0 +1,84 @@
+{
+  "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+  "title": "오리피스 차압식 유량계의 기본원리·계측시스템 구성·측정 정확도 영향요인 및 현장 적용",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "FIELD_APPLICATION",
+    "topic_name": "오리피스 차압식 유량계의 기본원리·계측시스템 구성·측정 정확도 영향요인 및 현장 적용",
+    "topic_aliases": [
+      "오리피스 차압 유량계",
+      "오리피스 차압식 유량계",
+      "오리피스 유량계 기본원리",
+      "오리피스 유량계 계측시스템",
+      "orifice_dp_flowmeter"
+    ],
+    "question_type": "PRINCIPLE_INTERPRETATION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "베르누이·연속방정식(ΔP ∝ Q²)과 압력 탭·도압관·차압전송기·단일 제곱근 연산 구성 연결",
+      "밀도·점도 온도/압력 보정, 표준 기반 직관부 길이 및 오리피스 방향·동심도·모서리·탭 확인",
+      "저유량 차압 1/4 특성(turndown·SNR·영점 오차), 도압관 점검 및 무작위/계통 오차·SIF proof-test 경계 정리"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "오리피스 차압 유량계의 연속방정식·베르누이·vena contracta·ΔP ∝ Q² 제곱근 연산 및 계측시스템 구성",
+      "유체 물성(밀도·점도·온도/압력 보정), 상류 교란과 표준 기반 직관 길이, 오리피스 기하·설치 점검",
+      "저유량 차압 1/4 특성·turndown·도압관(impulse line) 이상 점검, 무작위/계통 오차 및 SIF/SIL 검증 경계"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "odp_e001_linear_dp_no_sqrt",
+        "description": "원리 오류(ODP-E001): 오리피스 차압 유량계에서 유량이 차압에 선형 비례(Q ∝ ΔP)하거나 제곱근 연산이 불필요하다고 주장한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "odp_e002_fixed_short_straight_run_3_5d",
+        "description": "설치기준 오류(ODP-E002): 상류 곡선부·엘보 이후 직관부가 배관 조건이나 β비와 무관하게 3~5D면 충분하다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "odp_e003_half_flow_half_dp_or_unlimited_turndown",
+        "description": "운전범위 오류(ODP-E003): 유량이 절반이 되어도 차압이 절반만 줄어든다거나 저유량 오차·turndown 제약이 없다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "odp_e004_repeat_measurement_removes_systematic_error",
+        "description": "오차개념 오류(ODP-E004): 반복 측정만으로 계통 오차(편향·영점 이동)를 제거할 수 있다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 15
+      },
+      {
+        "id": "odp_e005_short_calibration_interval_guarantees_sil",
+        "description": "안전계장 오류(ODP-E005): 교정 또는 점검 주기를 단축하기만 하면 SIL 등급이 자동 만족·입증된다고 단정한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "odp_e006_density_pt_change_no_effect",
+        "description": "물성보정 오류(ODP-E006): 유체 밀도·점도·온도·압력이 변해도 차압 유량 측정 정확도에 영향이 없거나 보정이 불필요하다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      }
+    ],
+    "safe_conditions": [
+      "ΔP ∝ Q² 제곱근 관계와 저유량 차압 급감(유량 1/2 → 차압 1/4) 및 turndown 제약을 정확히 서술한다.",
+      "상류 직관부 길이는 상류 배관 형상·β비·계기 표준(ISO 5167 등)에 따르며, 반복 측정 한계와 SIF/proof-test 검증 경계를 구분한다.",
+      "오개념을 인용한 뒤 교정·부정하는 문장은 오류 주장으로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "오개념을 인용해 부정·교정하는 표현(예: '3~5D만으로 충분하지 않다', '교정 주기만으로 SIL을 결정하지 않는다')은 오답으로 판정하지 않는다.",
+      "특정 표준 규격 번호나 수식 표기 형식(LaTeX vs 일반 텍스트) 차이를 감점 근거로 삼지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "오리피스 차압 유량계 Topic Pack의 ODP-E001~ODP-E006 오답·과장 판정 규칙 반영"
+  ]
+}

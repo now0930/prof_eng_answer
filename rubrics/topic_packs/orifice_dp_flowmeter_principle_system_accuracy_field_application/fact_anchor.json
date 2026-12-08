@@ -1,0 +1,214 @@
+{
+  "schema_version": "topic_pack.fact_anchor.v1",
+  "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+  "title_ko": "오리피스 차압식 유량계의 기본원리·계측시스템 구성·측정 정확도 영향요인 및 현장 적용",
+  "anchors": [
+    {
+      "anchor_id": "odp_01_bernoulli_continuity_square_root_principle",
+      "statement": "오리피스 차압식 유량계는 배관 내 오리피스판으로 유로를 축소해 vena contracta 부근에서 유속이 증가하고 정압이 감소하는 연속방정식(Q=Av)과 베르누이 원리를 이용해 상·하류 차압(ΔP)으로 유량을 간접 측정한다. 유량과 차압은 대략 ΔP ∝ Q² (Q ∝ √(ΔP/ρ)) 관계이므로 유량을 지시하려면 차압 신호에 제곱근 연산이 필요하다.",
+      "keywords": [
+        "오리피스판",
+        "vena contracta",
+        "연속방정식",
+        "Q=Av",
+        "베르누이",
+        "ΔP ∝ Q²",
+        "제곱근 연산",
+        "간접 측정"
+      ],
+      "core_terms": [
+        "유로 축소와 정압 감소",
+        "연속방정식과 베르누이 원리",
+        "차압과 유량 제곱 비례",
+        "제곱근 처리 필요성"
+      ],
+      "accepted_explanations": [
+        "Q=Av 연속방정식과 베르누이 에너지 보존에 따라 오리피스 축소부 통과 시 유속 증가로 정압이 낮아져 상·하류 차압이 형성된다.",
+        "유량은 차압의 제곱근에 비례(ΔP ∝ Q²)하므로 선형 유량 지시를 위해 제곱근 추출 연산이 필요하다."
+      ],
+      "rejected_explanations": [
+        "유량은 차압에 단순 선형 비례(Q ∝ ΔP)하므로 제곱근 연산이 불필요하다.",
+        "오리피스 통과 시 유속이 감소하고 정압이 증가한다."
+      ],
+      "importance": "must",
+      "source_basis": "ISO 5167-1/2; Tony R. Kuphaldt, Lessons in Industrial Instrumentation (DP Flow)"
+    },
+    {
+      "anchor_id": "odp_02_measurement_system_architecture_signal_chain",
+      "statement": "오리피스 차압 유량 계측시스템은 1차 요소(오리피스판·상/하류 압력 탭), 도압관(impulse line)·매니폴드 밸브, 차압전송기(다이어프램 변위·정전용량·압저항 등으로 차압을 4–20 mA 등 전기신호로 변환), 신호처리기 및 DCS로 구성된다. 제곱근(Square Root) 연산은 차압전송기 또는 DCS 중 한 곳에서만 적용해야 하며 중복 적용하지 않는다.",
+      "keywords": [
+        "계측시스템 구성",
+        "압력 탭",
+        "impulse line",
+        "도압관",
+        "매니폴드",
+        "차압전송기",
+        "신호처리기",
+        "DCS"
+      ],
+      "core_terms": [
+        "1차 요소와 압력 탭",
+        "도압관과 차압전송기",
+        "전기신호 변환과 DCS",
+        "단일 개소 제곱근 연산"
+      ],
+      "accepted_explanations": [
+        "오리피스판, 상·하류 압력 탭, impulse line, 차압전송기, 신호처리기 및 DCS로 이어지는 신호 전달 구성을 설명한다.",
+        "차압전송기에서 전기신호로 변환하고 전송기 또는 DCS 한쪽에서 제곱근 연산을 적용함을 명시한다."
+      ],
+      "rejected_explanations": [
+        "차압전송기와 DCS 양쪽 모두에서 제곱근 연산을 이중으로 적용한다.",
+        "오리피스판이 유량을 직접 전기신호로 변환해 도압관과 전송기가 불필요하다."
+      ],
+      "importance": "must",
+      "source_basis": "Kuphaldt DP Flow Measurement; ISO 5167-2 pressure tapping & secondary instrumentation"
+    },
+    {
+      "anchor_id": "odp_03_fluid_properties_density_viscosity_compensation",
+      "statement": "유체 밀도(ρ)·점도(μ)·압축성 변화는 Reynolds수, 방출계수(Cd), 기체 팽창계수 및 차압-유량 환산에 직접 영향을 주므로 온도·압력 변화에 따라 밀도가 변하는 공정에서는 온도·압력 보정 또는 밀도 보상이 필요하다.",
+      "keywords": [
+        "밀도",
+        "점도",
+        "온도 보정",
+        "압력 보정",
+        "유량계수",
+        "방출계수",
+        "Reynolds수",
+        "밀도 보상"
+      ],
+      "core_terms": [
+        "밀도와 점도의 영향",
+        "Reynolds수와 유량계수",
+        "온도·압력 밀도 보정"
+      ],
+      "accepted_explanations": [
+        "유체의 밀도와 점도 변화가 유량계수(Cd)와 차압-유량 환산 정확도에 영향을 미친다.",
+        "공정 온도·압력 변동으로 밀도가 변할 때 온도·압력 보정(밀도 보상)이 필요할 수 있음을 설명한다."
+      ],
+      "rejected_explanations": [
+        "유체 밀도나 온도·압력이 변해도 차압 유량계의 유량 지시에는 영향이 없어 보정이 불필요하다."
+      ],
+      "importance": "must",
+      "source_basis": "ISO 5167-1/2 (Cd, Re, density and expansion factor); ASME MFC-3M"
+    },
+    {
+      "anchor_id": "odp_04_installation_straight_run_geometry_orientation",
+      "statement": "상류 엘보·밸브·티 등은 유속 분포 왜곡과 선회를 유발하므로 β비와 상류 배관 형상 및 계기 표준(ISO 5167 등)에 따라 충분한 상·하류 직관부 길이를 확보해야 하며, 배관 조건과 무관하게 3~5D로 단정해서는 안 된다. 현장에서는 오리피스판의 설치 방향·동심도·상류 모서리 마모 상태와 압력 탭 위치도 확인한다.",
+      "keywords": [
+        "상류 엘보",
+        "유속 분포 교란",
+        "직관부",
+        "직관 길이",
+        "동심도",
+        "오리피스판 방향",
+        "모서리 마모",
+        "압력 탭 위치"
+      ],
+      "core_terms": [
+        "상류 배관 유속 교란",
+        "기준·β비 기반 직관 길이",
+        "고정 3~5D 단정 불가",
+        "방향·동심도·모서리·탭 확인"
+      ],
+      "accepted_explanations": [
+        "상류 엘보·밸브에 의한 유속 분포 교란을 완화하기 위해 직관 길이는 설치 조건(상류 장애물·β비)과 ISO 5167 등 계기 기준에 따라 선정한다.",
+        "현장 설치 시 오리피스판의 유동 방향(베벨), 동심도, 상류 직각 모서리 손상 및 압력 탭 위치를 점검한다."
+      ],
+      "rejected_explanations": [
+        "상류 곡선부·엘보 이후 직관부는 β비나 배관 조건과 상관없이 항상 3~5D면 충분하다.",
+        "오리피스판 설치 방향이 바뀌어도 측정 정확도에 영향이 없다."
+      ],
+      "importance": "must",
+      "source_basis": "ISO 5167-2 Section 5-6 (straight lengths, concentricity, edge sharpness, tapping)"
+    },
+    {
+      "anchor_id": "odp_05_operating_range_turndown_low_flow_error",
+      "statement": "차압은 유량의 제곱에 비례하므로 유량이 절반으로 감소하면 차압은 약 1/4이 되어 저유량 구간에서 신호 대 잡음비(SNR)가 급락하고 영점 오차가 크게 증폭된다. 따라서 최소·최대 운전유량에 맞춰 차압전송기 측정 범위(span)를 선정하고 제한적인 turndown(rangeability)을 검토해야 한다.",
+      "keywords": [
+        "운전범위",
+        "turndown",
+        "저유량",
+        "1/4",
+        "신호 대 잡음비",
+        "SNR",
+        "영점 오차",
+        "전송기 범위"
+      ],
+      "core_terms": [
+        "유량 1/2 시 차압 1/4",
+        "저유량 SNR 저하·영점 오차",
+        "최소·최대 유량 기반 범위 선정",
+        "turndown 제약 검토"
+      ],
+      "accepted_explanations": [
+        "유량이 1/2로 줄면 차압이 약 1/4로 감소하므로 저유량 영역에서 신호 대 잡음비와 영점 오차 영향이 커진다.",
+        "최소·최대 유량 조건에 맞게 차압전송기 span을 선정하고 오리피스 유량계의 제한된 turndown을 검토한다."
+      ],
+      "rejected_explanations": [
+        "유량이 절반이 되면 차압도 절반으로만 감소하므로 저유량 영역에서도 정밀도 저하가 없다.",
+        "오리피스 차압 유량계는 단일 전송기로 넓은 turndown 전 구간을 고정밀 측정한다."
+      ],
+      "importance": "must",
+      "source_basis": "Kuphaldt DP Flow Measurement (turndown & square-root error sensitivity); ISO 5167"
+    },
+    {
+      "anchor_id": "odp_06_field_impulse_line_diagnostics_zero_check",
+      "statement": "현장 운전에서는 도압관(impulse line) 막힘, 누설, 액체 배관 내 기포 포집, 기체·증기 배관 내 응축액 축적 및 동결이 측정 편향이나 응답 지연을 유발하므로 유체 상에 맞는 도압관 배치와 함께 정기적인 영점(zero) 확인, 누설·막힘 점검이 필요하다.",
+      "keywords": [
+        "impulse line",
+        "도압관 막힘",
+        "누설",
+        "기포",
+        "응축액",
+        "측정 편향",
+        "응답 지연",
+        "영점 확인"
+      ],
+      "core_terms": [
+        "도압관 막힘·누설",
+        "기포·응축액·동결 영향",
+        "편향 및 응답 지연",
+        "현장 점검 및 영점 확인"
+      ],
+      "accepted_explanations": [
+        "impulse line 막힘, 누설, 기포, 응축액 등이 발생하면 차압 지시 편향이나 응답 지연이 생기므로 현장 점검과 영점 확인이 필요하다.",
+        "배관 유체 상에 맞춰 벤트/드레인 및 도압관 경사를 관리한다."
+      ],
+      "rejected_explanations": [
+        "도압관이 일부 막히거나 기포·응축액이 차도 정압 평형 때문에 차압 지시에는 영향이 없다."
+      ],
+      "importance": "important",
+      "source_basis": "Kuphaldt DP Flow Measurement; ISA/industrial impulse line practice"
+    },
+    {
+      "anchor_id": "odp_07_error_classification_and_sis_sil_boundary",
+      "statement": "반복 측정은 우연(무작위) 오차의 분산 평가에 유효하지만 편향·영점 이동 등 계통 오차를 제거하지 못하므로 주기적 교정과 현장 점검이 필요하다. 또한 계측기가 안전계장기능(SIF)에 포함될 때 SIL 적용·만족 여부는 교정·점검 주기 단축만으로 결정·입증되지 않으며 전체 SIF 요구사항과 proof-test 기준에 따라 검증해야 한다.",
+      "keywords": [
+        "무작위 오차",
+        "반복 측정",
+        "계통 오차",
+        "영점 이동",
+        "SIL",
+        "SIF",
+        "안전계장기능",
+        "proof-test"
+      ],
+      "core_terms": [
+        "반복 측정의 계통 오차 한계",
+        "무작위 vs 계통 오차 구분",
+        "교정 주기 단축 단독 SIL 불가",
+        "전체 SIF·proof-test 검증"
+      ],
+      "accepted_explanations": [
+        "반복 측정은 무작위 오차 평가에는 유효하나 계통 오차를 제거하지 못하므로 교정과 점검이 필요하다.",
+        "SIL 만족 여부는 교정·점검 주기 단축만으로 결정되지 않으며 안전계장기능(SIF) 전체 요구사항과 proof-test 기준으로 검증한다."
+      ],
+      "rejected_explanations": [
+        "반복 측정을 여러 번 수행하면 계통 오차를 제거할 수 있다.",
+        "점검 또는 교정 주기를 단축하기만 하면 SIL 등급을 자동으로 만족한다."
+      ],
+      "importance": "important",
+      "source_basis": "IEC 61511-1 (SIF verification & proof testing); JCGM 100 / instrumentation error theory"
+    }
+  ]
+}

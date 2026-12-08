@@ -29,6 +29,16 @@ from grading.evidence.magnetostrictive_anchor_policy import (
     evaluate_ms_principle_torsional_wave_tof,
     evaluate_ms_wave_velocity_and_medium_stability,
 )
+from grading.evidence.orifice_dp_flowmeter_anchor_policy import (
+    ORIFICE_DP_FLOWMETER_TOPIC_ID,
+    evaluate_odp_01_bernoulli_continuity_square_root_principle,
+    evaluate_odp_02_measurement_system_architecture_signal_chain,
+    evaluate_odp_03_fluid_properties_density_viscosity_compensation,
+    evaluate_odp_04_installation_straight_run_geometry_orientation,
+    evaluate_odp_05_operating_range_turndown_low_flow_error,
+    evaluate_odp_06_field_impulse_line_diagnostics_zero_check,
+    evaluate_odp_07_error_classification_and_sis_sil_boundary,
+)
 from grading.evidence.pneumatic_signal_actuator_anchor_policy import (
     PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
     evaluate_psa_01_signal_vs_actuation_energy_separation,
@@ -302,6 +312,34 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
         "psa_08_sis_esd_sil_verification_boundary",
     ): ("bounded_pneumatic_signal_actuator_relation", evaluate_psa_08_sis_esd_sil_verification_boundary),
+    (
+        ORIFICE_DP_FLOWMETER_TOPIC_ID,
+        "odp_01_bernoulli_continuity_square_root_principle",
+    ): ("bounded_orifice_dp_flowmeter_relation", evaluate_odp_01_bernoulli_continuity_square_root_principle),
+    (
+        ORIFICE_DP_FLOWMETER_TOPIC_ID,
+        "odp_02_measurement_system_architecture_signal_chain",
+    ): ("bounded_orifice_dp_flowmeter_relation", evaluate_odp_02_measurement_system_architecture_signal_chain),
+    (
+        ORIFICE_DP_FLOWMETER_TOPIC_ID,
+        "odp_03_fluid_properties_density_viscosity_compensation",
+    ): ("bounded_orifice_dp_flowmeter_relation", evaluate_odp_03_fluid_properties_density_viscosity_compensation),
+    (
+        ORIFICE_DP_FLOWMETER_TOPIC_ID,
+        "odp_04_installation_straight_run_geometry_orientation",
+    ): ("bounded_orifice_dp_flowmeter_relation", evaluate_odp_04_installation_straight_run_geometry_orientation),
+    (
+        ORIFICE_DP_FLOWMETER_TOPIC_ID,
+        "odp_05_operating_range_turndown_low_flow_error",
+    ): ("bounded_orifice_dp_flowmeter_relation", evaluate_odp_05_operating_range_turndown_low_flow_error),
+    (
+        ORIFICE_DP_FLOWMETER_TOPIC_ID,
+        "odp_06_field_impulse_line_diagnostics_zero_check",
+    ): ("bounded_orifice_dp_flowmeter_relation", evaluate_odp_06_field_impulse_line_diagnostics_zero_check),
+    (
+        ORIFICE_DP_FLOWMETER_TOPIC_ID,
+        "odp_07_error_classification_and_sis_sil_boundary",
+    ): ("bounded_orifice_dp_flowmeter_relation", evaluate_odp_07_error_classification_and_sis_sil_boundary),
 }
 
 

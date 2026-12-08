@@ -1,0 +1,50 @@
+{
+  "schema_version": "topic_pack.anchor_inventory_addendum.v1",
+  "generated_date": "2026-12-08",
+  "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+  "review_status": "topic_pack_approved_fact_registry_pending",
+  "anchors": [
+    {
+      "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+      "anchor_id": "odp_01_bernoulli_continuity_square_root_principle",
+      "classification": "fact_registry_review_pending",
+      "statement": "오리피스 차압식 유량계는 배관 내 오리피스판으로 유로를 축소해 vena contracta 부근에서 유속이 증가하고 정압이 감소하는 연속방정식(Q=Av)과 베르누이 원리를 이용해 상·하류 차압(ΔP)으로 유량을 간접 측정한다. 유량과 차압은 대략 ΔP ∝ Q² (Q ∝ √(ΔP/ρ)) 관계이므로 유량을 지시하려면 차압 신호에 제곱근 연산이 필요하다."
+    },
+    {
+      "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+      "anchor_id": "odp_02_measurement_system_architecture_signal_chain",
+      "classification": "fact_registry_review_pending",
+      "statement": "오리피스 차압 유량 계측시스템은 1차 요소(오리피스판·상/하류 압력 탭), 도압관(impulse line)·매니폴드 밸브, 차압전송기(다이어프램 변위·정전용량·압저항 등으로 차압을 4–20 mA 등 전기신호로 변환), 신호처리기 및 DCS로 구성된다. 제곱근(Square Root) 연산은 차압전송기 또는 DCS 중 한 곳에서만 적용해야 하며 중복 적용하지 않는다."
+    },
+    {
+      "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+      "anchor_id": "odp_03_fluid_properties_density_viscosity_compensation",
+      "classification": "fact_registry_review_pending",
+      "statement": "유체 밀도(ρ)·점도(μ)·압축성 변화는 Reynolds수, 방출계수(Cd), 기체 팽창계수 및 차압-유량 환산에 직접 영향을 주므로 온도·압력 변화에 따라 밀도가 변하는 공정에서는 온도·압력 보정 또는 밀도 보상이 필요하다."
+    },
+    {
+      "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+      "anchor_id": "odp_04_installation_straight_run_geometry_orientation",
+      "classification": "fact_registry_review_pending",
+      "statement": "상류 엘보·밸브·티 등은 유속 분포 왜곡과 선회를 유발하므로 β비와 상류 배관 형상 및 계기 표준(ISO 5167 등)에 따라 충분한 상·하류 직관부 길이를 확보해야 하며, 배관 조건과 무관하게 3~5D로 단정해서는 안 된다. 현장에서는 오리피스판의 설치 방향·동심도·상류 모서리 마모 상태와 압력 탭 위치도 확인한다."
+    },
+    {
+      "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+      "anchor_id": "odp_05_operating_range_turndown_low_flow_error",
+      "classification": "fact_registry_review_pending",
+      "statement": "차압은 유량의 제곱에 비례하므로 유량이 절반으로 감소하면 차압은 약 1/4이 되어 저유량 구간에서 신호 대 잡음비(SNR)가 급락하고 영점 오차가 크게 증폭된다. 따라서 최소·최대 운전유량에 맞춰 차압전송기 측정 범위(span)를 선정하고 제한적인 turndown(rangeability)을 검토해야 한다."
+    },
+    {
+      "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+      "anchor_id": "odp_06_field_impulse_line_diagnostics_zero_check",
+      "classification": "fact_registry_review_pending",
+      "statement": "현장 운전에서는 도압관(impulse line) 막힘, 누설, 액체 배관 내 기포 포집, 기체·증기 배관 내 응축액 축적 및 동결이 측정 편향이나 응답 지연을 유발하므로 유체 상에 맞는 도압관 배치와 함께 정기적인 영점(zero) 확인, 누설·막힘 점검이 필요하다."
+    },
+    {
+      "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+      "anchor_id": "odp_07_error_classification_and_sis_sil_boundary",
+      "classification": "fact_registry_review_pending",
+      "statement": "반복 측정은 우연(무작위) 오차의 분산 평가에 유효하지만 편향·영점 이동 등 계통 오차를 제거하지 못하므로 주기적 교정과 현장 점검이 필요하다. 또한 계측기가 안전계장기능(SIF)에 포함될 때 SIL 적용·만족 여부는 교정·점검 주기 단축만으로 결정·입증되지 않으며 전체 SIF 요구사항과 proof-test 기준에 따라 검증해야 한다."
+    }
+  ]
+}
