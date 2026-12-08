@@ -180,8 +180,9 @@ def _strip_question_echo_headings(answer_text: str, question_text: str) -> str:
         stripped = line.strip()
         if stripped and len(stripped) <= 120 and not _EXPLANATORY_SENTENCE_RE.search(stripped):
             line_tokens = _tokens(stripped) - STOP_TOKENS
-            if len(line_tokens) >= 3:
-                overlap = len(line_tokens & question_tokens) / len(line_tokens)
+            matched_question_tokens = line_tokens & question_tokens
+            if len(line_tokens) >= 5 and len(matched_question_tokens) >= 4:
+                overlap = len(matched_question_tokens) / len(line_tokens)
                 if overlap >= 0.6:
                     continue
         kept_lines.append(line)
@@ -437,7 +438,7 @@ _QUESTION_REQUEST_FACETS = {
     "principle": ("발생 원리", "작동 원리", "측정 원리", "측정원리", "발생원리", "원리", "principle"),
     "comparison": ("차이", "비교", "compare", "difference"),
     "impact": ("에 미치는 영향", "영향 및", "영향을 설명", "손상", "damage", "impact", "effect on"),
-    "accuracy_factors": ("정확도 영향", "정확도에 영향을", "정확도 요인", "오차 요인", "accuracy factor", "accuracy-affecting"),
+    "accuracy_factors": ("정확도 영향", "정확도에 영향을", "정확도에 미치는 영향", "정확도 요인", "오차 요인", "accuracy factor", "accuracy-affecting"),
     "improvement_methods": ("개선 대책", "개선방안", "개선 방안", "개선 방법", "저감", "방지", "대책", "예방", "mitigation", "prevention"),
     "field_application": ("현장 적용", "현장 운전", "현장 고려", "적용 시 고려", "운영 고려", "field application", "field condition"),
     "calculation": ("계산", "산정", "수식", "관계식", "calculation", "equation"),
@@ -472,9 +473,15 @@ def _composite_question_scope_diagnostic(
     held Fact or award evidence credit.
     """
     normalized = _normalize(question_text)
+    normalized_for_impact = re.sub(
+        r"(?:측정\s*)?정확도에\s*미치는\s*영향", " ", normalized,
+    )
     requested = [
         facet for facet, cues in _QUESTION_REQUEST_FACETS.items()
-        if any(cue in normalized for cue in cues)
+        if any(
+            cue in (normalized_for_impact if facet == "impact" else normalized)
+            for cue in cues
+        )
     ]
     if _requests_impulse_blockage_diagnosis(question_text):
         requested.extend(("symptoms", "diagnostic_methods"))

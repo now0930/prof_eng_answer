@@ -7,6 +7,7 @@ from pathlib import Path
 from grading.evidence.fact_anchor_evidence_adapter import (
     ROOT,
     _derived_anchor_scope,
+    _strip_question_echo_headings,
     evaluate_fact_anchor_requirements,
 )
 
@@ -79,3 +80,19 @@ def test_impulse_blockage_diagnosis_stays_unresolved_and_held() -> None:
     )
     assert res["question_contract_selections"][0]["mode"] == "scope_unresolved"
     assert res["question_scope_diagnostics"][0]["evidence_status"] == "HOLD"
+
+
+def test_short_section_headings_preserved_while_long_prompt_echo_stripped() -> None:
+    question = (
+        "운영 중인 제어시스템에 변경을 적용할 때 Release·Backup·Rollback·Regression "
+        "검증 방법과 적용 후 운영·유지관리 기준을 설명하시오."
+    )
+    answer = (
+        "3. Release·Backup·Restore\n"
+        "본론: Release Backup Rollback Regression 검증 방법과 적용 후 운영 유지관리 기준\n"
+        "변경 전 백업을 확보한다."
+    )
+    filtered = _strip_question_echo_headings(answer, question)
+    assert "3. Release·Backup·Restore" in filtered
+    assert "본론: Release Backup Rollback Regression" not in filtered
+    assert "변경 전 백업을 확보한다." in filtered
