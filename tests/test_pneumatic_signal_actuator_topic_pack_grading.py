@@ -44,10 +44,40 @@ def test_question_routes_to_pneumatic_signal_actuator_and_preserves_nearby_owner
 
 
 @pytest.mark.parametrize(
+    "non_spoiler_question",
+    [
+        "공압식 전송신호가 대부분 4~20mA 전자식으로 대체되었음에도 현재까지 공압 기술이 완전히 사라지지 않는 이유를 설명하시오.",
+        "공압식 전송신호가 대부분 4~20mA 전자식으로 대체, 현재까지 공압 기술이 완전히 사라지지 않는 이유",
+    ],
+)
+def test_non_spoiler_exam_question_routes_with_seven_anchor_contract(
+    non_spoiler_question: str,
+) -> None:
+    grade = grade_deterministically(
+        question_text=non_spoiler_question,
+        answer_text="제어 신호와 구동 에너지를 분리하면 공압 구동이 유지된다.",
+    )
+    assert grade["topic_id"] == TOPIC_ID
+    assert set(_status_map(grade)) == {
+        "psa_01_signal_vs_actuation_energy_separation",
+        "psa_02_dcs_hart_positioner_hybrid_loop",
+        "psa_03_spring_return_stored_energy_failsafe",
+        "psa_04_pneumatic_thrust_force_balance_limits",
+        "psa_05_hazardous_area_protection_non_exclusivity",
+        "psa_06_brownfield_modernization_and_utility_tradeoffs",
+        "psa_07_electric_fail_to_position_and_holistic_selection",
+    }
+
+
+@pytest.mark.parametrize(
     "nearby_question,expected_topic_id",
     [
         (
             "4–20 mA command부터 I/P, positioner, actuator와 travel feedback까지 signal chain을 설명하시오.",
+            "control_valve_positioner_ip_converter_booster_accessories_calibration",
+        ),
+        (
+            "공압식 전송신호 3~15 psi의 I/P 변환기 교정 방법을 설명하시오.",
             "control_valve_positioner_ip_converter_booster_accessories_calibration",
         ),
         (

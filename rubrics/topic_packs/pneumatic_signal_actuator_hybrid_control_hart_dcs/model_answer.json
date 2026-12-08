@@ -37,6 +37,18 @@
         "psa_07_electric_fail_to_position_and_holistic_selection",
         "psa_08_sis_esd_sil_verification_boundary"
       ]
+    },
+    {
+      "pattern": "공압식 전송신호가 대부분 4–20 mA 전자식으로 대체되었음에도 현재까지 공압 기술이 완전히 사라지지 않는 이유를 설명하시오.",
+      "required_anchor_ids": [
+        "psa_01_signal_vs_actuation_energy_separation",
+        "psa_02_dcs_hart_positioner_hybrid_loop",
+        "psa_03_spring_return_stored_energy_failsafe",
+        "psa_04_pneumatic_thrust_force_balance_limits",
+        "psa_05_hazardous_area_protection_non_exclusivity",
+        "psa_06_brownfield_modernization_and_utility_tradeoffs",
+        "psa_07_electric_fail_to_position_and_holistic_selection"
+      ]
     }
   ],
   "recommended_outline": [
@@ -100,7 +112,10 @@
     "디지털 포지셔너 공압 액추에이터 하이브리드 루프",
     "공압 액추에이터가 살아남은 이유",
     "공압 액추에이터 스프링 리턴 전동식 fail-to-position 비교",
-    "pneumatic_signal_actuator"
+    "pneumatic_signal_actuator",
+    "공압 기술이 사라지지 않는 이유",
+    "공압 기술이 완전히 사라지지 않는 이유",
+    "공압식 전송신호 전자식 대체"
   ],
   "routing_field_points": [
     "3-15 psig 공압 신호와 공압 액추에이터 구동 에너지 분리 및 4-20 mA HART DCS 이동",
@@ -110,6 +125,7 @@
     "전동 액추에이터 배터리 커패시터 전기유압 fail-to-position 대안 종합 선정과 SIS SIL 별도 검증"
   ],
   "revision_notes": [
-    "공압 신호와 공압 액추에이터 구분 Topic Pack 초안 기반 권장 목차, 출제 패턴 및 라우팅 alias 작성"
+    "공압 신호와 공압 액추에이터 구분 Topic Pack 초안 기반 권장 목차, 출제 패턴 및 라우팅 alias 작성",
+    "4–20 mA 전자식 대체에도 공압 기술이 사라지지 않는 이유를 묻는 비스포일러 기출형 질문 계약(psa_01~psa_07) 및 경계 한정 라우팅 alias 보강"
   ]
 }
