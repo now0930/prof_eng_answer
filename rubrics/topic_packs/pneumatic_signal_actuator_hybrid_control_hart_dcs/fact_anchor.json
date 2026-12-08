@@ -1,0 +1,251 @@
+{
+  "schema_version": "topic_pack.fact_anchor.v1",
+  "topic_id": "pneumatic_signal_actuator_hybrid_control_hart_dcs",
+  "title_ko": "공압 신호와 공압 액추에이터 구분·4–20 mA·HART·DCS 하이브리드 제어 및 구동 선정",
+  "anchors": [
+    {
+      "anchor_id": "psa_01_signal_vs_actuation_energy_separation",
+      "statement": "계장 제어 루프에서는 정보·명령 신호(공압 3–15 psig, 전류 4–20 mA, HART·Fieldbus 등)와 최종제어요소의 구동 에너지(계기용 공기, 전동기 전원, 유압 등)를 분리해 이해해야 한다. 전자식 계장과 DCS 보급으로 제어 신호의 주류는 3–15 psig에서 4–20 mA와 디지털 통신으로 이동했으나, 이는 공압 액추에이터의 소멸을 의미하지 않으며 기존 설비와 일부 직접 공압 구성에는 3–15 psig 신호도 여전히 남아 있으므로 모든 공압 신호가 완전히 사라졌다고 단정해서는 안 된다.",
+      "keywords": [
+        "3–15 psig",
+        "3-15 psig",
+        "4–20 mA",
+        "HART",
+        "정보 신호",
+        "명령 신호",
+        "구동 에너지",
+        "계기용 공기",
+        "공압 신호",
+        "공압 액추에이터"
+      ],
+      "core_terms": [
+        "신호와 구동 에너지 분리",
+        "3–15 psig에서 4–20 mA·디지털 이동",
+        "공압 액추에이터 존속",
+        "완전 소멸 단정 금지"
+      ],
+      "accepted_explanations": [
+        "신호는 전기·디지털(4–20 mA, HART)이더라도 액추에이터의 구동 에너지는 계기용 공기를 사용하는 공압식일 수 있으므로 정보·명령 전달 경로와 힘·토크 생성 경로를 구분한다.",
+        "제어 신호의 중심이 3–15 psig에서 4–20 mA 및 디지털 통신으로 대체·이동했으나 기존 플랜트나 직접 공압식 구성에는 공압 신호가 일부 남아 있으며 최종제어요소 구동에는 공압 액추에이터가 널리 유지된다."
+      ],
+      "rejected_explanations": [
+        "3–15 psig 공압 신호와 공압 제어는 모든 현장에서 완전히 사라졌다.",
+        "4–20 mA와 DCS가 보급되면서 공압 액추에이터도 전동식으로 전면 대체되었다."
+      ],
+      "importance": "must",
+      "source_basis": "Emerson Control Valve Handbook 6th ed. (2023) & ISA/industrial instrumentation signal-actuation separation"
+    },
+    {
+      "anchor_id": "psa_02_dcs_hart_positioner_hybrid_loop",
+      "statement": "현대 플랜트의 하이브리드 제어 루프에서는 DCS 아날로그 출력(4–20 mA, 구성에 따라 HART 디지털 통신 중첩)이 디지털 밸브 포지셔너로 전달되고(포지셔너가 I/P 변환 기능을 내장할 수 있어 별도 외장 I/P 변환기가 항상 필수인 것은 아님), 계기용 공기가 포지셔너·공압 릴레이를 거쳐 액추에이터 챔버를 구동해 밸브 스템이나 축을 움직인다. 또한 HART 현장기기가 상태·설정·진단 정보를 제공하더라도 현장기기·DCS 입력 모듈·통신 경로·호스트 또는 Asset Management System(AMS)이 모두 해당 통신을 지원하고 설정되어 있어야 진단을 활용할 수 있다.",
+      "keywords": [
+        "하이브리드 루프",
+        "DCS 아날로그 출력",
+        "4–20 mA",
+        "HART",
+        "디지털 포지셔너",
+        "I/P 변환",
+        "공압 릴레이",
+        "Asset Management System",
+        "진단 정보"
+      ],
+      "core_terms": [
+        "명령 경로 vs 구동 에너지 경로",
+        "디지털 포지셔너 내장 I/P",
+        "HART 중첩 통신",
+        "DCS·모듈·AMS 지원 조건"
+      ],
+      "accepted_explanations": [
+        "DCS의 4–20 mA·HART 출력이 I/P 기능을 내장할 수 있는 디지털 포지셔너로 들어가고, 별도 공급되는 계기용 공기가 포지셔너와 액추에이터 챔버를 통해 밸브를 구동하는 하이브리드 구조를 설명한다.",
+        "HART 기기를 설치하는 것만으로 모든 진단이 자동 표시되는 것은 아니며 현장기기, DCS I/O 모듈, 통신 경로 및 호스트/AMS의 지원과 설정이 함께 갖추어져야 한다."
+      ],
+      "rejected_explanations": [
+        "HART 기기를 달기만 하면 모듈이나 AMS 설정 없이 모든 진단이 자동으로 DCS에 표시된다.",
+        "디지털 밸브 포지셔너를 사용하더라도 별도의 외장 I/P 변환기가 항상 필요하다."
+      ],
+      "importance": "must",
+      "source_basis": "Emerson Fisher DVC6000 HW2 Instruction Manual, Appendix A 'HART Communication'; Emerson Control Valve Handbook 6th ed. (2023)"
+    },
+    {
+      "anchor_id": "psa_03_spring_return_stored_energy_failsafe",
+      "statement": "스프링 리턴 공압 액추에이터에서는 정상 운전 중 공기압이 스프링 반력과 밸브 부하를 이기며 요구 개도를 제어하고, 지정된 공기 상실 조건에서 챔버 압력이 떨어지면 공기압이 아닌 스프링에 저장된 기계에너지가 밸브를 설계된 Fail Position(Fail-Open/Fail-Close)으로 이동시킨다. 다만 신호 단절, 전원 상실, 계기용 공기 상실, 액추에이터 챔버 누설, 솔레노이드 탈전은 서로 다른 고장 사건이므로 모든 사건에서 동일한 Fail Position으로 동작한다고 단정할 수 없으며, 복동형(double-acting) 액추에이터는 스프링·리시버·축압기·lock-up 회로 등 실제 패키지 구성에 따라 고장 동작이 달라진다.",
+      "keywords": [
+        "스프링 리턴",
+        "Spring return",
+        "Fail-safe",
+        "저장 에너지",
+        "기계에너지",
+        "Fail-Open",
+        "Fail-Close",
+        "공기 상실",
+        "복동형",
+        "lock-up 회로"
+      ],
+      "core_terms": [
+        "스프링 저장 기계에너지",
+        "정상 운전 힘 평형",
+        "고장 사건별 구분",
+        "복동형 패키지 의존성"
+      ],
+      "accepted_explanations": [
+        "공기 상실 시 Fail-safe 동작을 만드는 에너지는 공기압이 아니라 정상 운전 중 압축되어 저장된 스프링의 기계에너지이다.",
+        "신호 단절, 전원 상실, 공기 상실, 챔버 누설, 솔레노이드 탈전을 구분해 Fail Position을 확인해야 하며 복동형은 리시버·축압기·lock-up 회로 구성에 따라 동작이 달라진다."
+      ],
+      "rejected_explanations": [
+        "공기 상실 시에도 공기압으로 Fail-safe 밸브가 이동한다.",
+        "스프링 리턴 공압 액추에이터면 신호·전원·공기·누설 등 어떤 고장이 나도 항상 같은 Fail Position으로 간다."
+      ],
+      "importance": "must",
+      "source_basis": "Emerson Fisher Baumann Pneumatic Actuators Instruction Manual, Section 1; Emerson Control Valve Handbook 6th ed. (2023)"
+    },
+    {
+      "anchor_id": "psa_04_pneumatic_thrust_force_balance_limits",
+      "statement": "공압 액추에이터의 기본 공압력 관계는 Fair ≈ Pgauge × Aeffective로 표현되어 다이어프램이나 피스톤 유효면적에 공기압을 작용시켜 큰 선형 추력을 낼 수 있다. 그러나 이는 원리를 설명하는 식일 뿐이며 실제 순 가용 추력과 응답 확인에는 스프링 반력, 패킹·기계 마찰, 공급압력 저하, 유효면적 변화, 유체력 및 시트 하중을 함께 반영해 제조사의 전 스트로크 힘-스트로크 자료와 비교해야 한다.",
+      "keywords": [
+        "추력",
+        "Fair",
+        "Pgauge",
+        "Aeffective",
+        "유효면적",
+        "스프링 반력",
+        "패킹 마찰",
+        "시트 하중",
+        "힘-스트로크 곡선"
+      ],
+      "core_terms": [
+        "Fair ≈ Pgauge × Aeffective",
+        "순 가용 추력 요소",
+        "스프링 반력·마찰·유체력",
+        "전 스트로크 힘 곡선 비교"
+      ],
+      "accepted_explanations": [
+        "기본 공압력 Fair ≈ Pgauge × Aeffective에 더해 스프링 반력, 패킹·기계 마찰, 공급압력 변동, 유효면적 변화, 유체력·시트 하중을 차감·검토하고 제조사 힘-스트로크 곡선으로 요구 추력 충족을 검증한다."
+      ],
+      "rejected_explanations": [
+        "공압 액추에이터는 항상 전동식보다 힘이 세며 P × A 계산만으로 마찰이나 스프링 반력 없이 순 추력이 결정된다."
+      ],
+      "importance": "important",
+      "source_basis": "Emerson Control Valve Handbook 6th ed. (2023), actuator sizing & thrust relations"
+    },
+    {
+      "anchor_id": "psa_05_hazardous_area_protection_non_exclusivity",
+      "statement": "공압 액추에이터 본체가 전기 스파크를 직접 발생시키는 구동원이 아니라는 점은 장점이 될 수 있으나, 방폭이 공압만의 독점적 장점은 아니다. 위험지역 전기기기 역시 구역(Zone), 가스그룹, 온도등급에 적합한 인증 보호방식을 적용해 사용할 수 있고(본질안전 Intrinsic Safety는 저전력 회로의 점화 에너지를 제한하는 보호방식 중 하나일 뿐 모든 전동 액추에이터의 단일 해법이 아님), 반대로 공압 액추에이터를 채택하더라도 포지셔너·솔레노이드 밸브·리미트 스위치 등 전기 부속품의 위험지역 방폭 적합성은 별도로 검증해야 한다.",
+      "keywords": [
+        "방폭",
+        "위험지역",
+        "본질안전",
+        "Intrinsic Safety",
+        "가스그룹",
+        "온도등급",
+        "포지셔너",
+        "솔레노이드",
+        "리미트 스위치"
+      ],
+      "core_terms": [
+        "방폭 비독점성",
+        "전기기기 방폭 인증 적용 가능",
+        "본질안전 한계(저전력 보호방식 중 하나)",
+        "공압 조립체 전기 부속품 방폭 검토"
+      ],
+      "accepted_explanations": [
+        "공압 액추에이터 자체의 비스파크 특성은 장점이나, 전동식도 구역·가스그룹·온도등급에 맞는 방폭 보호방식 인증으로 적용 가능하며 공압 계통 역시 포지셔너·솔레노이드·리미트 스위치의 방폭 적합성을 확인해야 한다."
+      ],
+      "rejected_explanations": [
+        "방폭 구역에서는 공압 액추에이터만 사용할 수 있고 전동 액추에이터는 사용할 수 없다.",
+        "공압 액추에이터를 쓰면 포지셔너나 솔레노이드, 리미트 스위치의 위험지역 방폭 인증을 따로 확인할 필요가 없다."
+      ],
+      "importance": "must",
+      "source_basis": "ISA, 'Methods of Protection in Hazardous Locations'"
+    },
+    {
+      "anchor_id": "psa_06_brownfield_modernization_and_utility_tradeoffs",
+      "statement": "기존 공압 배관과 밸브 인프라가 구축된 Brownfield 플랜트에서는 기존 밸브와 공압 액추에이터·배관을 유지한 채 DCS 출력, 디지털 포지셔너 및 진단 기능만 단계적으로 개조할 수 있으며 설비 인터페이스, 정비 역량, 부품 지원 및 생애주기 비용을 함께 검토해야 한다. 동시에 계기용 공기는 무한하거나 무고장인 유틸리티가 아니므로 공기 공급 용량·품질·신뢰도, 누설, 동결·부식, 소음, 에너지 비용을 함께 평가해야 하며 설비 수명이나 경제성을 고정 수치로 단정하지 않는다.",
+      "keywords": [
+        "Brownfield",
+        "단계적 개조",
+        "공압 인프라",
+        "계기용 공기",
+        "공기 품질",
+        "누설",
+        "동결",
+        "부식",
+        "생애주기 비용"
+      ],
+      "core_terms": [
+        "Brownfield 단계적 개조",
+        "밸브·공압 배관 유지",
+        "계기용 공기 유틸리티 한계",
+        "고정 수명·경제성 단정 금지"
+      ],
+      "accepted_explanations": [
+        "기존 공압 밸브·배관을 유지하고 DCS 출력과 디지털 포지셔너·진단을 단계적으로 교체하는 Brownfield 장점이 있으나, 계기용 공기의 공급 신뢰도·품질·누설·동결·부식·소음·에너지 비용을 함께 검증한다."
+      ],
+      "rejected_explanations": [
+        "계기용 공기는 무고장·무비용 유틸리티이므로 공기 공급 품질이나 누설·에너지 비용을 검토할 필요가 없다."
+      ],
+      "importance": "important",
+      "source_basis": "General process instrumentation engineering synthesis; Emerson Control Valve Handbook 6th ed. (2023)"
+    },
+    {
+      "anchor_id": "psa_07_electric_fail_to_position_and_holistic_selection",
+      "statement": "일반 전동 액추에이터는 전원 상실 시 현 위치에 정지하거나 상태를 유지하는 경우가 많지만, 배터리·커패시터·스프링 또는 전기유압식 저장 에너지를 활용해 전원 상실 후에도 fail-to-position을 구현하는 제품이 존재하므로 전동식은 Fail-safe가 불가능하고 공압만 가능하다고 양분해서는 안 된다. 최종 구동 방식 선정은 요구 추력·토크, 스트로크 시간, 동작 빈도, fail 위치, 전원·공기 유틸리티, 주변 환경, 위험지역 인증, 유지보수와 생애주기 비용을 기준으로 수행한다.",
+      "keywords": [
+        "전동 액추에이터",
+        "fail-to-position",
+        "배터리",
+        "커패시터",
+        "전기유압식",
+        "스트로크 시간",
+        "동작 빈도",
+        "유틸리티",
+        "선정 기준"
+      ],
+      "core_terms": [
+        "전동식 fail-to-position 구현 가능",
+        "이분법 오류 배제",
+        "추력·응답·빈도·유틸리티 비교",
+        "생애주기 비용 종합 선정"
+      ],
+      "accepted_explanations": [
+        "전동식도 배터리·커패시터·스프링·전기유압식 저장 에너지와 적절한 방폭 보호를 통해 fail-to-position을 구현할 수 있으므로 추력·토크, 스트로크 시간, 동작 빈도, 유틸리티, 환경, 인증 및 생애주기 비용을 종합해 공압식과 전동식을 비교 선정한다."
+      ],
+      "rejected_explanations": [
+        "전동 액추에이터는 전원 상실 시 fail-to-position을 구현할 수 없으며 공압식만 Fail-safe가 가능하다."
+      ],
+      "importance": "must",
+      "source_basis": "Rotork Skilmatic SI4 & Shutdown Battery technical documentation; Emerson Control Valve Handbook 6th ed. (2023)"
+    },
+    {
+      "anchor_id": "psa_08_sis_esd_sil_verification_boundary",
+      "statement": "스프링 리턴 공압 액추에이터 구조를 채택했다는 이유만으로 SIS/ESD 안전기능 이행이나 안전 무결성 수준(SIL) 달성이 입증되는 것은 아니다. 안전계장 기능에서의 Fail Position과 신뢰도는 공정 위험 분석 및 별도의 안전 설계·검증 기준에 따라 신호·전원·공기 상실 등 고장 모드와 액추에이터·솔레노이드·공압 회로 전체 구성을 기준으로 검증해야 한다.",
+      "keywords": [
+        "SIS",
+        "ESD",
+        "SIL",
+        "안전기능",
+        "솔레노이드",
+        "공압 회로",
+        "고장 모드",
+        "위험 분석",
+        "검증"
+      ],
+      "core_terms": [
+        "스프링 리턴만으로 SIL 입증 불가",
+        "SIS/ESD 별도 설계·검증",
+        "고장 종류·회로 전체 검증",
+        "공정 위험 분석 기반"
+      ],
+      "accepted_explanations": [
+        "스프링 리턴 구조 자체가 SIS/ESD 요구사항이나 SIL을 자동 보장하지 않으며, 안전 기능은 별도 안전 설계 기준과 고장 모드·솔레노이드·공압 회로 검증으로 입증해야 한다."
+      ],
+      "rejected_explanations": [
+        "스프링 리턴 공압 액추에이터를 사용하면 별도 안전 검증 없이 SIS/ESD와 SIL이 자동으로 확보된다."
+      ],
+      "importance": "important",
+      "source_basis": "General process safety engineering boundary (detailed SIF PFDavg/PST rules owned by final_control_element_sil_sis_esd_valve_partial_stroke_test)"
+    }
+  ],
+  "revision_notes": [
+    "공압 신호와 공압 액추에이터 구분(4–20 mA·HART·DCS 하이브리드 루프, 스프링 리턴, 방폭·추력·Brownfield·전동식 대안·SIS 경계) Topic Pack 초안을 fact_anchor.v1 스키마로 작성함."
+  ]
+}

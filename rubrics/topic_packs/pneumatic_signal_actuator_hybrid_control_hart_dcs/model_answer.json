@@ -1,0 +1,115 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "pneumatic_signal_actuator_hybrid_control_hart_dcs",
+  "title_ko": "공압 신호와 공압 액추에이터 구분·4–20 mA·HART·DCS 하이브리드 제어 및 구동 선정",
+  "question_type": "COMPARE_SELECTION",
+  "expected_question_patterns": [
+    {
+      "pattern": "4–20 mA·HART·DCS 시대에 공압 신호와 공압 액추에이터를 구분하고, 공압 액추에이터가 계속 사용되는 이유와 전동식 대안 및 선정 기준을 설명하시오.",
+      "required_anchor_ids": [
+        "psa_01_signal_vs_actuation_energy_separation",
+        "psa_02_dcs_hart_positioner_hybrid_loop",
+        "psa_03_spring_return_stored_energy_failsafe",
+        "psa_04_pneumatic_thrust_force_balance_limits",
+        "psa_05_hazardous_area_protection_non_exclusivity",
+        "psa_06_brownfield_modernization_and_utility_tradeoffs",
+        "psa_07_electric_fail_to_position_and_holistic_selection",
+        "psa_08_sis_esd_sil_verification_boundary"
+      ]
+    },
+    {
+      "pattern": "3–15 psig 공압 신호의 변화와 DCS 4–20 mA·HART–디지털 포지셔너–공압 액추에이터 하이브리드 루프 구조, 스프링 리턴 Fail-safe 원리 및 고장 모드 검증 사항을 설명하시오.",
+      "required_anchor_ids": [
+        "psa_01_signal_vs_actuation_energy_separation",
+        "psa_02_dcs_hart_positioner_hybrid_loop",
+        "psa_03_spring_return_stored_energy_failsafe",
+        "psa_04_pneumatic_thrust_force_balance_limits",
+        "psa_08_sis_esd_sil_verification_boundary"
+      ]
+    },
+    {
+      "pattern": "공압 액추에이터의 방폭, 추력, Brownfield 개조 관점과 전동 액추에이터의 fail-to-position 대안을 비교하고 최종제어요소 구동 방식 선정 기준을 설명하시오.",
+      "required_anchor_ids": [
+        "psa_01_signal_vs_actuation_energy_separation",
+        "psa_04_pneumatic_thrust_force_balance_limits",
+        "psa_05_hazardous_area_protection_non_exclusivity",
+        "psa_06_brownfield_modernization_and_utility_tradeoffs",
+        "psa_07_electric_fail_to_position_and_holistic_selection",
+        "psa_08_sis_esd_sil_verification_boundary"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 정보·명령 신호와 구동 에너지의 분리",
+      "intent": "3–15 psig 공압 신호의 주류 이탈과 잔존 현실, 4–20 mA·HART·DCS로의 신호 이동 및 공압 액추에이터 구동 에너지 유지를 구분한다.",
+      "anchor_refs": [
+        "psa_01_signal_vs_actuation_energy_separation"
+      ]
+    },
+    {
+      "section": "2. 4–20 mA·HART·DCS 하이브리드 루프 구조",
+      "intent": "DCS 4–20 mA/HART 출력 → 디지털 포지셔너(내장 I/P 가능) → 공압 출력 경로와 계기용 공기 구동 경로, HART 진단 활용 조건을 정리한다.",
+      "anchor_refs": [
+        "psa_02_dcs_hart_positioner_hybrid_loop"
+      ]
+    },
+    {
+      "section": "3. 스프링 리턴 Fail-safe 저장 에너지 및 공압 추력 검토",
+      "intent": "공기 상실 시 스프링 기계에너지 작동, 고장 사건 구분·복동형 패키지 차이 및 Fair ≈ Pgauge × Aeffective와 순 가용 추력 검증 요소를 설명한다.",
+      "anchor_refs": [
+        "psa_03_spring_return_stored_energy_failsafe",
+        "psa_04_pneumatic_thrust_force_balance_limits"
+      ]
+    },
+    {
+      "section": "4. 방폭·Brownfield 개조 및 공기 유틸리티 한계",
+      "intent": "방폭의 비독점성과 전기 부속품 방폭 검증, Brownfield 단계적 개조 장점 및 계기용 공기 용량·품질·누설·동결·에너지 비용을 다룬다.",
+      "anchor_refs": [
+        "psa_05_hazardous_area_protection_non_exclusivity",
+        "psa_06_brownfield_modernization_and_utility_tradeoffs"
+      ]
+    },
+    {
+      "section": "5. 전동식 fail-to-position 대안, 종합 선정 및 SIS/SIL 경계",
+      "intent": "전동/전기유압식 fail-to-position 대안과 다차원 선정 기준, 스프링 리턴 단독으로 SIS/SIL 입증 불가 원칙을 제시한다.",
+      "anchor_refs": [
+        "psa_07_electric_fail_to_position_and_holistic_selection",
+        "psa_08_sis_esd_sil_verification_boundary"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "제어 신호(3–15 psig, 4–20 mA, HART)와 구동 에너지(계기용 공기, 전원, 유압)를 명확히 분리하고 3–15 psig의 완전 소멸 단정을 피한다.",
+    "DCS 4–20 mA/HART → 디지털 포지셔너(I/P 내장 가능) → 공압 액추에이터 하이브리드 루프와 HART 진단의 시스템 지원 전제를 정확히 설명한다.",
+    "스프링 리턴 Fail-safe가 스프링의 기계에너지에 기반함을 명시하고 신호·전원·공기 상실·누설·솔레노이드 탈전 등 고장 사건 구분 및 순 가용 추력(반력·마찰·유체력) 검증을 연결한다.",
+    "방폭은 공압만의 독점이 아님(전기기기 인증 및 공압 조립체 부속품 방폭 확인), Brownfield 개조와 공기 유틸리티 한계, 전동식 fail-to-position 대안 및 SIS/SIL 별도 검증을 균형 있게 정리한다."
+  ],
+  "common_missing_points": [
+    "공압 신호와 공압 액추에이터를 구분하지 못하거나 모든 공압 신호가 완전히 없어졌다고 단정한다.",
+    "HART 기기를 연결하면 DCS에 모든 진단이 자동 표시된다고 가정하거나 외장 I/P 변환기를 무조건 필수라고 서술한다.",
+    "스프링 리턴의 저장 에너지가 스프링 기계에너지임을 놓치거나 모든 고장 조건에서 동일 Fail Position이 보장된다고 단순화한다.",
+    "방폭 때문에 공압만 쓴다거나 전동 액추에이터는 Fail-safe가 불가능하다고 이분법적으로 단정하며, 스프링 리턴만으로 SIL 달성이 입증된다고 오해한다."
+  ],
+  "routing_aliases": [
+    "공압 신호와 공압 액추에이터",
+    "공압 신호 공압 액추에이터 구분",
+    "4-20 mA HART DCS 시대의 공압 제어",
+    "4–20 mA·HART·DCS 공압 액추에이터",
+    "3-15 psig 공압 신호와 공압 액추에이터",
+    "디지털 포지셔너 공압 액추에이터 하이브리드 루프",
+    "공압 액추에이터가 살아남은 이유",
+    "공압 액추에이터 스프링 리턴 전동식 fail-to-position 비교",
+    "pneumatic_signal_actuator"
+  ],
+  "routing_field_points": [
+    "3-15 psig 공압 신호와 공압 액추에이터 구동 에너지 분리 및 4-20 mA HART DCS 이동",
+    "DCS 4-20 mA HART 디지털 포지셔너 I/P 내장 공압 액추에이터 하이브리드 루프와 AMS 진단 조건",
+    "스프링 리턴 Fail-safe 기계에너지 고장 사건 구분 및 Fair Pgauge Aeffective 순 가용 추력",
+    "위험지역 방폭 비독점성 전기 부속품 방폭 Brownfield 단계적 개조 계기용 공기 유틸리티 한계",
+    "전동 액추에이터 배터리 커패시터 전기유압 fail-to-position 대안 종합 선정과 SIS SIL 별도 검증"
+  ],
+  "revision_notes": [
+    "공압 신호와 공압 액추에이터 구분 Topic Pack 초안 기반 권장 목차, 출제 패턴 및 라우팅 alias 작성"
+  ]
+}
