@@ -26,3 +26,7 @@
 
 ## Decision
 - **APPROVED** for Topic Pack source registration and generated rubric bank promotion (`fact_registry` 승격은 별도 1차 출처 정밀 대조 후 진행).
+
+## Revision (2026-12-08)
+- `model_answer.json`에 비스포일러 기출형 `expected_question_patterns` 계약(`psa_01`–`psa_07`, SIS/SIL 직접 요구 없는 문항 경계상 `psa_08` 제외)과 경계 한정 `routing_aliases` 3건(`공압 기술이 사라지지 않는 이유`, `공압 기술이 완전히 사라지지 않는 이유`, `공압식 전송신호 전자식 대체`)을 보강했다.
+- 기존 전체 Topic Pack 대상 alias 충돌 0건을 확인했고, 인접 Topic(`control_valve_positioner_ip_converter_booster_accessories_calibration`, `analog_current_loop_4_20ma_two_wire_active_passive_troubleshooting`, `fluid_power_hydraulic_pneumatic_systems_circuit_principles_selection`) 소유권 격리가 유지됨을 확인했다.
