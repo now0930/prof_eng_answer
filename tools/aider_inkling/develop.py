@@ -71,7 +71,7 @@ def develop(args, ctx):
     print(json.dumps(plan, ensure_ascii=False, indent=2))
     if any(len(task["files"]) > 1 for task in tasks):
         print("\n주의: 여러 파일을 수정하는 작업이 포함되어 있습니다.")
-    if input("\nAider + Inkling 코드 수정을 시작할까요? [y/N]: ").strip().lower() != "y":
+    if input("\nAider + Qwen4 코드 수정을 시작할까요? [y/N]: ").strip().lower() != "y":
         ctx.stop("사용자가 실행을 취소했습니다.")
 
     validation = Validation(ctx, plan)
