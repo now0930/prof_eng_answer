@@ -29,6 +29,17 @@ from grading.evidence.magnetostrictive_anchor_policy import (
     evaluate_ms_principle_torsional_wave_tof,
     evaluate_ms_wave_velocity_and_medium_stability,
 )
+from grading.evidence.pneumatic_signal_actuator_anchor_policy import (
+    PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
+    evaluate_psa_01_signal_vs_actuation_energy_separation,
+    evaluate_psa_02_dcs_hart_positioner_hybrid_loop,
+    evaluate_psa_03_spring_return_stored_energy_failsafe,
+    evaluate_psa_04_pneumatic_thrust_force_balance_limits,
+    evaluate_psa_05_hazardous_area_protection_non_exclusivity,
+    evaluate_psa_06_brownfield_modernization_and_utility_tradeoffs,
+    evaluate_psa_07_electric_fail_to_position_and_holistic_selection,
+    evaluate_psa_08_sis_esd_sil_verification_boundary,
+)
 from grading.evidence.thermocouple_cjc_anchor_policy import (
     THERMOCOUPLE_CJC_TOPIC_ID,
     evaluate_tc_01_seebeck_effect,
@@ -259,6 +270,38 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         DCS_PLC_TOPIC_ID,
         "dpl_08_dcs_sis_sil_boundary",
     ): ("bounded_dcs_plc_relation", evaluate_dpl_08_dcs_sis_sil_boundary),
+    (
+        PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
+        "psa_01_signal_vs_actuation_energy_separation",
+    ): ("bounded_pneumatic_signal_actuator_relation", evaluate_psa_01_signal_vs_actuation_energy_separation),
+    (
+        PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
+        "psa_02_dcs_hart_positioner_hybrid_loop",
+    ): ("bounded_pneumatic_signal_actuator_relation", evaluate_psa_02_dcs_hart_positioner_hybrid_loop),
+    (
+        PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
+        "psa_03_spring_return_stored_energy_failsafe",
+    ): ("bounded_pneumatic_signal_actuator_relation", evaluate_psa_03_spring_return_stored_energy_failsafe),
+    (
+        PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
+        "psa_04_pneumatic_thrust_force_balance_limits",
+    ): ("bounded_pneumatic_signal_actuator_relation", evaluate_psa_04_pneumatic_thrust_force_balance_limits),
+    (
+        PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
+        "psa_05_hazardous_area_protection_non_exclusivity",
+    ): ("bounded_pneumatic_signal_actuator_relation", evaluate_psa_05_hazardous_area_protection_non_exclusivity),
+    (
+        PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
+        "psa_06_brownfield_modernization_and_utility_tradeoffs",
+    ): ("bounded_pneumatic_signal_actuator_relation", evaluate_psa_06_brownfield_modernization_and_utility_tradeoffs),
+    (
+        PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
+        "psa_07_electric_fail_to_position_and_holistic_selection",
+    ): ("bounded_pneumatic_signal_actuator_relation", evaluate_psa_07_electric_fail_to_position_and_holistic_selection),
+    (
+        PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
+        "psa_08_sis_esd_sil_verification_boundary",
+    ): ("bounded_pneumatic_signal_actuator_relation", evaluate_psa_08_sis_esd_sil_verification_boundary),
 }
 
 

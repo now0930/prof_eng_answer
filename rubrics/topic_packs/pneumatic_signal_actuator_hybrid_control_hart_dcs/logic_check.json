@@ -1,0 +1,97 @@
+{
+  "topic_id": "pneumatic_signal_actuator_hybrid_control_hart_dcs",
+  "title": "공압 신호와 공압 액추에이터 구분·4–20 mA·HART·DCS 하이브리드 제어 및 구동 선정",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "FIELD_APPLICATION",
+    "topic_name": "공압 신호와 공압 액추에이터 구분·4–20 mA·HART·DCS 하이브리드 제어 및 구동 선정",
+    "topic_aliases": [
+      "공압 신호와 공압 액추에이터",
+      "3-15 psig 공압 신호와 공압 액추에이터",
+      "4-20 mA HART DCS 공압 액추에이터",
+      "디지털 포지셔너 공압 액추에이터 하이브리드 루프",
+      "공압 액추에이터 스프링 리턴 전동식 비교",
+      "pneumatic_signal_actuator"
+    ],
+    "question_type": "COMPARE_SELECTION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "정보·명령 신호(3–15 psig, 4–20 mA, HART)와 구동 에너지(계기용 공기, 전원, 유압)를 명확히 분리해 설명",
+      "스프링 리턴 Fail-safe의 저장 에너지(스프링 기계에너지), 고장 사건 구분 및 순 가용 추력 검증 요소 정리",
+      "방폭 비독점성(전기 부속품 방폭 포함), Brownfield·공기 유틸리티 한계, 전동식 fail-to-position 및 SIS/SIL 별도 검증 구분"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "공압 제어 신호(3–15 psig)의 비중 감소와 4–20 mA·HART·DCS 하이브리드 루프 구조 및 HART 진단 지원 조건",
+      "스프링 리턴 공압 액추에이터의 저장 에너지(스프링)와 고장 유형별 동작, 추력(Fair ≈ Pgauge × Aeffective) 및 순 가용 추력 검증",
+      "방폭의 비독점성 및 부속품 방폭, Brownfield 단계적 개조와 계기용 공기 유틸리티 한계, 전동식 fail-to-position 대안 및 SIS/SIL 경계"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "psa_e001_pneumatic_completely_obsolete",
+        "description": "과도한 단정(PSA-E001): 3–15 psig 공압 신호나 공압 제어·액추에이터가 모든 현장에서 완전히 사라졌다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "psa_e002_hart_diagnostics_auto_in_dcs",
+        "description": "통신·진단 오개념(PSA-E002): HART 기기를 설치하기만 하면 모듈·통신 경로·호스트/AMS 지원과 설정 없이 모든 진단이 자동으로 DCS에 표시된다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 15
+      },
+      {
+        "id": "psa_e003_external_ip_always_required",
+        "description": "구조 오해(PSA-E003): 디지털 밸브 포지셔너를 사용해도 별도 외장 I/P 변환기가 항상 필수라고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 15
+      },
+      {
+        "id": "psa_e004_failsafe_all_faults_same_or_air_driven",
+        "description": "물리·고장 개념 오류(PSA-E004): 공기 상실 시 스프링이 아닌 공기압으로 Fail-safe가 작동한다거나, 스프링 리턴이면 신호·전원·공기·누설 등 모든 고장에서 항상 동일 Fail Position으로 간다고 단정한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "psa_e005_pneumatic_always_stronger_f_pa_only",
+        "description": "추력 산정 오류(PSA-E005): 공압은 항상 추력이 더 크며 Fair = P × A만으로 스프링 반력·패킹 마찰·공급압 저하·유체력 없이 순 가용 추력이 결정된다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 15
+      },
+      {
+        "id": "psa_e006_explosion_proof_pneumatic_only_no_ex_check",
+        "description": "방폭 개념 오류(PSA-E006): 위험지역에서는 공압만 쓸 수 있고 전동식은 불가하다거나, 공압 액추에이터를 쓰면 포지셔너·솔레노이드·리미트 스위치의 방폭 검토가 필요 없다고 단정한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "psa_e007_electric_cannot_fail_to_position",
+        "description": "이분법 오류(PSA-E007): 전동 액추에이터는 Fail-safe(fail-to-position) 구현이 불가능하고 공압만 가능하다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "psa_e008_spring_return_guarantees_sis_sil",
+        "description": "안전계장 개념 오류(PSA-E008): 스프링 리턴 공압 구조만으로 SIS/ESD 안전기능 이행이나 SIL 달성이 자동 보장·입증된다고 주장한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      }
+    ],
+    "safe_conditions": [
+      "신호(3–15 psig, 4–20 mA, HART)와 구동 에너지(계기용 공기, 전원, 유압)를 구분하고 일반적 추이와 잔존 설비를 균형 있게 서술한다.",
+      "공압과 전동식의 장단점을 추력·토크, 응답속도, fail-to-position 방식, 방폭 인증, 유틸리티, 생애주기 비용 기준으로 비교한다.",
+      "오개념을 인용한 뒤 교정·부정하는 표현은 오류 주장으로 처리하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "오개념을 인용해 부정·교정하는 문장은 오답으로 판정하지 않는다.",
+      "특정 제조사 제품명(예: Fisher DVC6000, Baumann, Rotork Skilmatic) 언급 여부를 감점 근거로 삼지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "공압 신호와 공압 액추에이터 구분 Topic Pack의 PSA-E001~PSA-E008 오답·과장 판정 규칙 반영"
+  ]
+}
