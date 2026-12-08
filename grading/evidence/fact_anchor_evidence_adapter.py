@@ -6,8 +6,11 @@ import json
 import math
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
+
+from grading.rubrics.rubric_registry import normalize_text
 
 from .fact_anchor_domain_policies import (
     EMC_CANONICAL_ONLY_REQUIREMENTS,
@@ -45,6 +48,13 @@ _DIRECTIONAL_TERM_VARIANTS = {
     "증가": ("높이", "올리", "상승", "increase", "raise", "higher"),
 }
 _DIAGNOSTIC_QUESTION_CUES = ("진단", "diagnos", "troubleshoot")
+_EXPLANATORY_SENTENCE_RE = re.compile(
+    r"(?:다\b|한다|된다|이다|있다|없다|준다|않는다|않고|않으며|필요하|발생하|변하|"
+    r"정하|확인하|적용하|검증하|선정하|검토하|결정하|제거하|유발하|증가하|감소하|"
+    r"비례하|반비례하|유지하|변환하|"
+    r"\b(?:is|are|was|were|causes?|increases?|decreases?|requires?|depends?|means?)\b)",
+    re.IGNORECASE,
+)
 
 
 
@@ -158,6 +168,74 @@ def _requests_impulse_blockage_diagnosis(question_text: str) -> bool:
     return bool(impulse_line and blockage and _requests_diagnostic_scope(normalized))
 
 
+def _strip_question_echo_headings(answer_text: str, question_text: str) -> str:
+    """Drop short non-explanatory lines that merely echo the question prompt."""
+    if not question_text or not question_text.strip():
+        return answer_text
+    question_tokens = _tokens(question_text) - STOP_TOKENS
+    if not question_tokens:
+        return answer_text
+    kept_lines: list[str] = []
+    for line in answer_text.splitlines():
+        stripped = line.strip()
+        if stripped and len(stripped) <= 120 and not _EXPLANATORY_SENTENCE_RE.search(stripped):
+            line_tokens = _tokens(stripped) - STOP_TOKENS
+            matched_question_tokens = line_tokens & question_tokens
+            if len(line_tokens) >= 5 and len(matched_question_tokens) >= 4:
+                overlap = len(matched_question_tokens) / len(line_tokens)
+                if overlap >= 0.6:
+                    continue
+        kept_lines.append(line)
+    return "\n".join(kept_lines)
+
+
+@lru_cache(maxsize=1)
+def _ontology_concept_alias_keys() -> frozenset[str]:
+    concepts_path = ROOT / "grading_ontology/engineering_concepts.json"
+    if not concepts_path.is_file():
+        return frozenset()
+    payload = json.loads(concepts_path.read_text(encoding="utf-8"))
+    keys: set[str] = set()
+    for row in payload.get("concepts", []):
+        for alias in row.get("aliases", []):
+            alias_key = normalize_text(str(alias))
+            if len(alias_key) >= 4:
+                keys.add(alias_key)
+    return frozenset(keys)
+
+
+@lru_cache(maxsize=256)
+def _topic_ontology_anchor_aliases(topic_id: str) -> tuple[tuple[str, str], ...]:
+    anchor_path = ROOT / "rubrics/topic_packs" / topic_id / "fact_anchor.json"
+    if not anchor_path.is_file():
+        return ()
+    alias_keys = _ontology_concept_alias_keys()
+    if not alias_keys:
+        return ()
+    anchors = json.loads(anchor_path.read_text(encoding="utf-8")).get("anchors", [])
+    pairs: list[tuple[str, str]] = []
+    for anchor in anchors:
+        anchor_id = str(anchor.get("anchor_id") or anchor.get("id") or "").strip()
+        if not anchor_id or excluded_from_scoring(topic_id=topic_id, anchor_id=anchor_id):
+            continue
+        terms = anchor.get("core_terms") or anchor.get("keywords") or []
+        term_keys = {normalize_text(str(term)) for term in terms if str(term).strip()}
+        for alias_key in sorted(alias_keys & term_keys):
+            pairs.append((alias_key, anchor_id))
+    return tuple(pairs)
+
+
+def _ontology_owned_anchor_ids(topic_id: str, question_text: str) -> set[str]:
+    normalized_question = normalize_text(question_text)
+    if not normalized_question:
+        return set()
+    return {
+        anchor_id
+        for alias_key, anchor_id in _topic_ontology_anchor_aliases(topic_id)
+        if alias_key in normalized_question
+    }
+
+
 def _derived_anchor_scope(topic_path: Path, question_text: str) -> tuple[set[str], dict[str, Any]]:
     """Derive a bounded anchor set from question-owned concept terms."""
     anchor_path = topic_path / "fact_anchor.json"
@@ -166,6 +244,7 @@ def _derived_anchor_scope(topic_path: Path, question_text: str) -> tuple[set[str
     payload = json.loads(anchor_path.read_text(encoding="utf-8"))
     normalized_question = _normalize(question_text)
     question_tokens = _tokens(normalized_question) - STOP_TOKENS
+    ontology_anchor_ids = _ontology_owned_anchor_ids(topic_path.name, question_text)
     ranked = []
     for index, anchor in enumerate(payload.get("anchors", [])):
         anchor_id = str(anchor.get("anchor_id") or anchor.get("id") or "").strip()
@@ -180,23 +259,33 @@ def _derived_anchor_scope(topic_path: Path, question_text: str) -> tuple[set[str
         if strength == 0 and similarity < 0.12:
             continue
         ranked.append((strength, similarity, -index, anchor_id))
-    if not ranked:
+    if not ranked and not ontology_anchor_ids:
         return set(), {
             "mode": "scope_unresolved",
             "reason": "no_question_owned_anchor_evidence",
         }
     ranked.sort(reverse=True)
-    best_strength, best_similarity, _, _ = ranked[0]
+    best_strength, best_similarity, _, _ = ranked[0] if ranked else (0, 0.0, 0, "")
     selected = [
         row for row in ranked
         if row[0] >= max(1, best_strength - 1)
         or row[1] >= max(0.12, best_similarity * 0.65)
     ][:12]
-    return {row[3] for row in selected}, {
+    selected_ids = {row[3] for row in selected}
+    for anchor_id in sorted(ontology_anchor_ids):
+        if anchor_id not in selected_ids:
+            if len(selected_ids) >= 12:
+                for row in reversed(selected):
+                    if row[3] not in ontology_anchor_ids:
+                        selected_ids.remove(row[3])
+                        break
+            if len(selected_ids) < 12:
+                selected_ids.add(anchor_id)
+    return selected_ids, {
         "mode": "derived_question_contract",
         "reason": "bounded_anchor_term_projection",
         "best_similarity": round(best_similarity, 6),
-        "selected_anchor_count": len(selected),
+        "selected_anchor_count": len(selected_ids),
     }
 
 
@@ -349,7 +438,7 @@ _QUESTION_REQUEST_FACETS = {
     "principle": ("발생 원리", "작동 원리", "측정 원리", "측정원리", "발생원리", "원리", "principle"),
     "comparison": ("차이", "비교", "compare", "difference"),
     "impact": ("에 미치는 영향", "영향 및", "영향을 설명", "손상", "damage", "impact", "effect on"),
-    "accuracy_factors": ("정확도 영향", "정확도에 영향을", "정확도 요인", "오차 요인", "accuracy factor", "accuracy-affecting"),
+    "accuracy_factors": ("정확도 영향", "정확도에 영향을", "정확도에 미치는 영향", "정확도 요인", "오차 요인", "accuracy factor", "accuracy-affecting"),
     "improvement_methods": ("개선 대책", "개선방안", "개선 방안", "개선 방법", "저감", "방지", "대책", "예방", "mitigation", "prevention"),
     "field_application": ("현장 적용", "현장 운전", "현장 고려", "적용 시 고려", "운영 고려", "field application", "field condition"),
     "calculation": ("계산", "산정", "수식", "관계식", "calculation", "equation"),
@@ -384,9 +473,15 @@ def _composite_question_scope_diagnostic(
     held Fact or award evidence credit.
     """
     normalized = _normalize(question_text)
+    normalized_for_impact = re.sub(
+        r"(?:측정\s*)?정확도에\s*미치는\s*영향", " ", normalized,
+    )
     requested = [
         facet for facet, cues in _QUESTION_REQUEST_FACETS.items()
-        if any(cue in normalized for cue in cues)
+        if any(
+            cue in (normalized_for_impact if facet == "impact" else normalized)
+            for cue in cues
+        )
     ]
     if _requests_impulse_blockage_diagnosis(question_text):
         requested.extend(("symptoms", "diagnostic_methods"))
@@ -438,7 +533,9 @@ def evaluate_fact_anchor_requirements(
     question_text: str = "",
     claims: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    normalized_answer = _normalize(answer_text)
+    lexical_answer = _strip_question_echo_headings(answer_text, question_text)
+    normalized_answer = _normalize(lexical_answer)
+    compact_answer = re.sub(r"[\s·_-]+", "", normalized_answer)
     requirements: list[dict[str, Any]] = []
     keyword_explanations: list[dict[str, Any]] = []
     selections: list[dict[str, Any]] = []
@@ -492,7 +589,10 @@ def evaluate_fact_anchor_requirements(
             threshold = max(2, math.ceil(len(terms) * 0.6)) if terms else 1
             anchor_tokens = _anchor_tokens(anchor)
             matched_tokens = [
-                token for token in anchor_tokens if token in normalized_answer
+                token
+                for token in anchor_tokens
+                if token in normalized_answer
+                or (len(token) >= 4 and token in compact_answer)
             ]
             matched_identity_tokens = [
                 token for token in _anchor_identity_tokens(anchor)

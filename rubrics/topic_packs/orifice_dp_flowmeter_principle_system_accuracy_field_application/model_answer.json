@@ -1,0 +1,101 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "orifice_dp_flowmeter_principle_system_accuracy_field_application",
+  "title_ko": "오리피스 차압식 유량계의 기본원리·계측시스템 구성·측정 정확도 영향요인 및 현장 적용",
+  "question_type": "PRINCIPLE_INTERPRETATION",
+  "expected_question_patterns": [
+    {
+      "pattern": "오리피스 차압 유량계의 기본원리와 계측시스템 구성, 물성·설치조건·운전범위가 측정 정확도에 미치는 영향 및 현장 적용 시 확인 사항을 설명하시오.",
+      "required_anchor_ids": [
+        "odp_01_bernoulli_continuity_square_root_principle",
+        "odp_02_measurement_system_architecture_signal_chain",
+        "odp_03_fluid_properties_density_viscosity_compensation",
+        "odp_04_installation_straight_run_geometry_orientation",
+        "odp_05_operating_range_turndown_low_flow_error",
+        "odp_06_field_impulse_line_diagnostics_zero_check",
+        "odp_07_error_classification_and_sis_sil_boundary"
+      ]
+    },
+    {
+      "pattern": "오리피스 차압식 유량계의 베르누이 측정원리, 계측시스템 구성(압력 탭·도압관·차압전송기·제곱근 연산) 및 물성·직관부 설치조건의 영향을 설명하시오.",
+      "required_anchor_ids": [
+        "odp_01_bernoulli_continuity_square_root_principle",
+        "odp_02_measurement_system_architecture_signal_chain",
+        "odp_03_fluid_properties_density_viscosity_compensation",
+        "odp_04_installation_straight_run_geometry_orientation"
+      ]
+    },
+    {
+      "pattern": "오리피스 차압 유량계의 운전범위(turndown)와 저유량 오차, 도압관 현장 점검 및 무작위·계통 오차와 SIL/SIF 검증 경계를 설명하시오.",
+      "required_anchor_ids": [
+        "odp_05_operating_range_turndown_low_flow_error",
+        "odp_06_field_impulse_line_diagnostics_zero_check",
+        "odp_07_error_classification_and_sis_sil_boundary"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 오리피스 차압 유량계 기본원리 및 계측시스템 구성",
+      "intent": "연속방정식(Q=Av)·베르누이 원리·vena contracta·ΔP∝Q² 제곱근 관계와 오리피스판·압력 탭·impulse line·차압전송기·신호처리기/DCS 구성을 설명한다.",
+      "anchor_refs": [
+        "odp_01_bernoulli_continuity_square_root_principle",
+        "odp_02_measurement_system_architecture_signal_chain"
+      ]
+    },
+    {
+      "section": "2. 유체 물성 및 설치조건이 측정 정확도에 미치는 영향",
+      "intent": "밀도·점도 변화 및 온도·압력 보정과 상류 엘보·밸브 교란, 표준(ISO 5167 등) 기반 직관부, 오리피스판 방향·동심도·모서리·탭 위치 확인을 다룬다.",
+      "anchor_refs": [
+        "odp_03_fluid_properties_density_viscosity_compensation",
+        "odp_04_installation_straight_run_geometry_orientation"
+      ]
+    },
+    {
+      "section": "3. 운전범위(Turndown) 영향 및 현장 적용 확인 사항",
+      "intent": "유량 1/2 시 차압 1/4 특성에 따른 저유량 SNR 저하·영점 오차·span 선정, impulse line 막힘/누설/기포/응축액 점검 및 영점 확인을 정리한다.",
+      "anchor_refs": [
+        "odp_05_operating_range_turndown_low_flow_error",
+        "odp_06_field_impulse_line_diagnostics_zero_check"
+      ]
+    },
+    {
+      "section": "4. 측정 오차 구분 및 안전계장(SIL/SIF) 검증 경계",
+      "intent": "반복 측정의 계통 오차 제거 불가 한계와 교정 주기 단축만으로 SIL 만족 불가·전체 SIF 및 proof-test 검증 원칙을 제시한다.",
+      "anchor_refs": [
+        "odp_07_error_classification_and_sis_sil_boundary"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "Q=Av·베르누이·vena contracta와 ΔP ∝ Q² 제곱근 연산(전송기 또는 DCS 단일 개소 적용)을 정확히 연결한다.",
+    "밀도·점도 변화와 온도·압력 보정, 상류 배관 교란 완화용 직관 길이의 표준·β비 의존성(3~5D 고정 단정 회피), 오리피스 방향·동심도·모서리·압력 탭 확인을 구체화한다.",
+    "유량 1/2 → 차압 1/4에 따른 저유량 SNR 저하·영점 오차·turndown 한계 및 impulse line 막힘·누설·기포·응축액·영점 점검을 제시한다.",
+    "무작위 오차 vs 계통 오차의 구분과 교정 주기 단축만으로 SIL 달성 입증 불가(SIF·proof-test 기준 검증)를 명확히 서술한다."
+  ],
+  "common_missing_points": [
+    "ΔP ∝ Q² 비선형 관계와 제곱근 연산 적용 위치(전송기 또는 DCS 단일 개소)를 누락하거나 선형 비례로 서술한다.",
+    "유량이 절반일 때 차압이 1/4로 줄어 저유량 SNR·영점 오차가 급증하는 turndown 한계를 빠뜨린다.",
+    "상류 직관부 길이를 배관 조건·β비와 무관하게 3~5D 등 고정 수치로 단정하거나, 오리피스판 방향·동심도·모서리·압력 탭 점검을 누락한다.",
+    "반복 측정으로 계통 오차까지 해결된다고 보거나 점검·교정 주기 단축만으로 SIL 등급 만족이 입증된다고 오해한다."
+  ],
+  "routing_aliases": [
+    "오리피스 차압 유량계",
+    "오리피스 차압식 유량계",
+    "오리피스 유량계 기본원리",
+    "오리피스 유량계 계측시스템",
+    "오리피스 유량계 운전범위",
+    "오리피스 유량계 현장 적용",
+    "orifice_dp_flowmeter"
+  ],
+  "routing_field_points": [
+    "오리피스판 상하류 압력 탭 impulse line 차압전송기 DCS 제곱근 연산",
+    "밀도 점도 온도 압력 보정 상류 직관부 동심도 모서리 압력 탭 위치",
+    "저유량 차압 1/4 SNR 영점 오차 turndown impulse line 막힘 누설 기포 응축액",
+    "무작위 오차 계통 오차 반복 측정 한계 SIF proof-test SIL 검증",
+    "오리피스 베르누이 원리 vena contracta 유량 범위 선정 및 현장 교정 점검"
+  ],
+  "revision_notes": [
+    "오리피스 차압 유량계 25점 종합 문항군(원리·계측시스템·물성/설치/운전범위·현장적용·오차/SIL 경계) 신규 Topic Pack 작성"
+  ]
+}
