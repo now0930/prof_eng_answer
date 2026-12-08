@@ -1,5 +1,5 @@
 {
-  "version": "sha256-bbab53af4556a721df87d2d92983550ec6a98107d8df7c8821cf4cba7b88aa17-generated-topic-pack-logic-checks",
+  "version": "sha256-c6068b24460cb75b79238cbc0b1314afb4f3286742077ab93fa286fcd2c0fe4f-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -3549,6 +3549,30 @@
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "pneumatic_signal_actuator_hybrid_control_hart_dcs",
+      "enabled": false,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "공압 신호와 공압 액추에이터 구분·4–20 mA·HART·DCS 하이브리드 제어 및 구동 선정",
+      "topic_aliases": [
+        "공압 신호와 공압 액추에이터",
+        "3-15 psig 공압 신호와 공압 액추에이터",
+        "4-20 mA HART DCS 공압 액추에이터",
+        "디지털 포지셔너 공압 액추에이터 하이브리드 루프",
+        "공압 액추에이터 스프링 리턴 전동식 비교",
+        "pneumatic_signal_actuator"
+      ],
+      "question_type": "COMPARE_SELECTION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "정보·명령 신호(3–15 psig, 4–20 mA, HART)와 구동 에너지(계기용 공기, 전원, 유압)를 명확히 분리해 설명",
+        "스프링 리턴 Fail-safe의 저장 에너지(스프링 기계에너지), 고장 사건 구분 및 순 가용 추력 검증 요소 정리",
+        "방폭 비독점성(전기 부속품 방폭 포함), Brownfield·공기 유틸리티 한계, 전동식 fail-to-position 및 SIS/SIL 별도 검증 구분"
+      ],
       "de_claim_trust": {}
     },
     {

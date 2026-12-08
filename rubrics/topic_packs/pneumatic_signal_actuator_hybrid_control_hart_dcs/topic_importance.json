@@ -1,0 +1,17 @@
+{
+  "schema_version": "topic_pack.topic_importance.v1",
+  "topic_id": "pneumatic_signal_actuator_hybrid_control_hart_dcs",
+  "difficulty": "FIELD_APPLICATION",
+  "selection_importance": "HIGH",
+  "question_type": "COMPARE_SELECTION",
+  "high_band_unlock_conditions": [
+    "정보·명령 신호(3–15 psig, 4–20 mA, HART)와 구동 에너지(계기용 공기, 전원, 유압)를 분리하고, 신호의 전자화·디지털화와 공압 액추에이터 존속 이유를 논리적으로 설명한다.",
+    "DCS 4–20 mA·HART → 디지털 포지셔너(I/P 내장 가능) → 공압 액추에이터 하이브리드 루프 구조와 HART 진단의 호스트/모듈/AMS 지원 전제를 명시한다.",
+    "스프링 리턴 Fail-safe의 저장 에너지(스프링 기계에너지), 고장 유형(신호/전원/공기/누설/솔레노이드) 구분 및 Fair ≈ Pgauge × Aeffective에 기반한 순 가용 추력 검증 요소를 제시한다.",
+    "방폭의 비독점성과 전기 부속품 방폭 확인, Brownfield 단계적 개조와 공기 유틸리티 한계, 전동식 fail-to-position 대안 및 스프링 리턴 단독 SIS/SIL 입증 불가 경계를 종합해 선정 기준을 제시한다."
+  ],
+  "note": "A/B/C는 공압 신호·액추에이터 분리 원리, 하이브리드 루프, 스프링 리턴 저장 에너지, 추력·방폭·Brownfield·전동식 대안·SIS 경계 사실과 PSA-E001~E008 오답·과장 규칙으로 결정론적 평가하고, D/E는 공정·유틸리티·고장모드·생애주기 관점의 종합 선정 판단을 정성 평가한다.",
+  "revision_notes": [
+    "공압 신호와 공압 액추에이터 구분 Topic Pack v1의 고득점 해금 조건 및 평가 기준 반영"
+  ]
+}
