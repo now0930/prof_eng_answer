@@ -40,7 +40,11 @@ cat > "$base/bin/docker" <<'SH'
 set -euo pipefail
 if test "$1" = ps; then exit 0; fi
 test "$1 $2" = "compose run"
-[[ " $* " == *" --model ollama_chat/inkling-2-mini-aider "* ]]
+[[ " $* " == *" -e OPENAI_API_BASE=http://127.0.0.1:8081/v1 "* ]]
+[[ " $* " == *" -e OPENAI_API_KEY=sk-no-key "* ]]
+[[ " $* " == *" --model openai/qwen4-35b-a3b-compact "* ]]
+[[ " $* " == *" --weak-model openai/qwen4-35b-a3b-compact "* ]]
+[[ " $* " == *" --no-show-model-warnings "* ]]
 [[ " $* " == *" --file grading/sample.py "* ]]
 [[ " $* " == *" --chat-history-file /app/aider_home/.aider.chat.history.md "* ]]
 [[ " $* " == *" --input-history-file /app/aider_home/.aider.input.history "* ]]
@@ -101,7 +105,7 @@ grep -q 'V6 exact-edit preflight PASS' gemini.log
 python3 develop.py --plan --compile-only > replay.log
 grep -q 'V6 exact-edit preflight PASS' replay.log
 V6_OLLAMA_EDIT_MODEL=check python3 develop.py --plan plan.json > alternate.log 2>&1 && exit 1
-grep -q 'uses Aider + Inkling' alternate.log
+grep -q 'uses Aider + Qwen4' alternate.log
 cat > "$base/execute.py" <<'PY'
 import sys
 from unittest.mock import patch

@@ -1,4 +1,4 @@
-"""Run approved V6 edits through Aider and local Inkling."""
+"""Run approved V6 edits through Aider and local Qwen4."""
 
 import subprocess
 
@@ -8,7 +8,7 @@ from validator import validate_edit
 
 def prepare_executor(env):
     if any(name in env for name in ("V6_EDITOR_COMMAND", "V6_OLLAMA_EDIT_MODEL")):
-        raise ValueError("V6 editing uses Aider + Inkling; unset alternate editor settings")
+        raise ValueError("V6 editing uses Aider + Qwen4; unset alternate editor settings")
     backend = EditBackend(None)
     backend.preflight()
     return backend
