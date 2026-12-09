@@ -22,6 +22,16 @@ from grading.evidence.dcs_plc_anchor_policy import (
     evaluate_dpl_07_plc_dcs_convergence_selection,
     evaluate_dpl_08_dcs_sis_sil_boundary,
 )
+from grading.evidence.fmea_fta_failure_analysis_anchor_policy import (
+    FMEA_FTA_TOPIC_ID,
+    evaluate_ff_01_fmea_definition_inductive_bottom_up,
+    evaluate_ff_02_fmea_procedure_boundary_mode_effect_action,
+    evaluate_ff_03_function_signal_mode_cause_boundary,
+    evaluate_ff_04_fta_definition_deductive_top_down_gates,
+    evaluate_ff_05_fta_procedure_top_event_tree_evaluation,
+    evaluate_ff_06_fmea_fta_application_differences,
+    evaluate_ff_07_complementary_use_and_lifecycle_reliability_boundary,
+)
 from grading.evidence.magnetostrictive_anchor_policy import (
     MAGNETOSTRICTIVE_TOPIC_ID,
     evaluate_ms_dual_float_interface_and_gwr_comparison,
@@ -340,6 +350,34 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         ORIFICE_DP_FLOWMETER_TOPIC_ID,
         "odp_07_error_classification_and_sis_sil_boundary",
     ): ("bounded_orifice_dp_flowmeter_relation", evaluate_odp_07_error_classification_and_sis_sil_boundary),
+    (
+        FMEA_FTA_TOPIC_ID,
+        "ff_01_fmea_definition_inductive_bottom_up",
+    ): ("bounded_fmea_fta_relation", evaluate_ff_01_fmea_definition_inductive_bottom_up),
+    (
+        FMEA_FTA_TOPIC_ID,
+        "ff_02_fmea_procedure_boundary_mode_effect_action",
+    ): ("bounded_fmea_fta_relation", evaluate_ff_02_fmea_procedure_boundary_mode_effect_action),
+    (
+        FMEA_FTA_TOPIC_ID,
+        "ff_03_function_signal_mode_cause_boundary",
+    ): ("bounded_fmea_fta_relation", evaluate_ff_03_function_signal_mode_cause_boundary),
+    (
+        FMEA_FTA_TOPIC_ID,
+        "ff_04_fta_definition_deductive_top_down_gates",
+    ): ("bounded_fmea_fta_relation", evaluate_ff_04_fta_definition_deductive_top_down_gates),
+    (
+        FMEA_FTA_TOPIC_ID,
+        "ff_05_fta_procedure_top_event_tree_evaluation",
+    ): ("bounded_fmea_fta_relation", evaluate_ff_05_fta_procedure_top_event_tree_evaluation),
+    (
+        FMEA_FTA_TOPIC_ID,
+        "ff_06_fmea_fta_application_differences",
+    ): ("bounded_fmea_fta_relation", evaluate_ff_06_fmea_fta_application_differences),
+    (
+        FMEA_FTA_TOPIC_ID,
+        "ff_07_complementary_use_and_lifecycle_reliability_boundary",
+    ): ("bounded_fmea_fta_relation", evaluate_ff_07_complementary_use_and_lifecycle_reliability_boundary),
 }
 
 

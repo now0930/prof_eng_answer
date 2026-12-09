@@ -1,0 +1,125 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "instrumentation_fmea_fta_failure_analysis_procedure_application_differences",
+  "title_ko": "FMEA(고장모드 영향분석)와 FTA(결함수 분석)의 수행절차 및 활용상 차이점",
+  "question_type": "COMPARE_SELECTION",
+  "expected_question_patterns": [
+    {
+      "pattern": "계장 시스템 고장 원인 분석을 위한 FMEA와 FTA의 적용 절차 및 활용상 차이점을 설명하시오.",
+      "required_anchor_ids": [
+        "ff_01_fmea_definition_inductive_bottom_up",
+        "ff_02_fmea_procedure_boundary_mode_effect_action",
+        "ff_03_function_signal_mode_cause_boundary",
+        "ff_04_fta_definition_deductive_top_down_gates",
+        "ff_05_fta_procedure_top_event_tree_evaluation",
+        "ff_06_fmea_fta_application_differences",
+        "ff_07_complementary_use_and_lifecycle_reliability_boundary"
+      ]
+    },
+    {
+      "pattern": "계장 시스템 고장 원인 분석을 위한 FMEA, FTA 적중 절차, 활용상 차이점",
+      "required_anchor_ids": [
+        "ff_01_fmea_definition_inductive_bottom_up",
+        "ff_02_fmea_procedure_boundary_mode_effect_action",
+        "ff_03_function_signal_mode_cause_boundary",
+        "ff_04_fta_definition_deductive_top_down_gates",
+        "ff_05_fta_procedure_top_event_tree_evaluation",
+        "ff_06_fmea_fta_application_differences",
+        "ff_07_complementary_use_and_lifecycle_reliability_boundary"
+      ]
+    },
+    {
+      "pattern": "계장 시스템에서 FMEA(고장모드 영향분석)와 FTA(결함수 분석)의 개념, 분석 방향, 활용상 차이점 및 상호 보완 적용 방안을 비교 설명하시오.",
+      "required_anchor_ids": [
+        "ff_01_fmea_definition_inductive_bottom_up",
+        "ff_03_function_signal_mode_cause_boundary",
+        "ff_04_fta_definition_deductive_top_down_gates",
+        "ff_06_fmea_fta_application_differences",
+        "ff_07_complementary_use_and_lifecycle_reliability_boundary"
+      ]
+    },
+    {
+      "pattern": "계장 시스템 고장 분석을 위한 FMEA와 FTA의 수행 절차와 기능·고장모드·원인·Top Event 정의 기준을 설명하시오.",
+      "required_anchor_ids": [
+        "ff_01_fmea_definition_inductive_bottom_up",
+        "ff_02_fmea_procedure_boundary_mode_effect_action",
+        "ff_03_function_signal_mode_cause_boundary",
+        "ff_04_fta_definition_deductive_top_down_gates",
+        "ff_05_fta_procedure_top_event_tree_evaluation"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 계장 시스템 고장 분석 개요 및 수명주기 관점",
+      "intent": "설계 단계의 고장모드·원인 예측과 운전·회수 단계 피드백이 시스템 신뢰성에 미치는 역할을 제시한다.",
+      "anchor_refs": [
+        "ff_01_fmea_definition_inductive_bottom_up",
+        "ff_07_complementary_use_and_lifecycle_reliability_boundary"
+      ]
+    },
+    {
+      "section": "2. FMEA 정의, 적용 절차 및 계장 루프 구분 기준",
+      "intent": "귀납적(Bottom-Up) FMEA 절차(경계·기능/항목·고장모드·영향/원인·검출·위험평가·개선조치)와 기능·신호범위(4–20 mA)·고장모드·원인 구분을 설명한다.",
+      "anchor_refs": [
+        "ff_01_fmea_definition_inductive_bottom_up",
+        "ff_02_fmea_procedure_boundary_mode_effect_action",
+        "ff_03_function_signal_mode_cause_boundary"
+      ]
+    },
+    {
+      "section": "3. FTA 정의, 적용 절차 및 논리 게이트 전개",
+      "intent": "연역적(Top-Down) FTA 절차(명확한 Top Event 정의, 중간/기본사건 및 AND/OR 게이트 전개, 정성·정량 평가, 개선대책 검증)를 설명한다.",
+      "anchor_refs": [
+        "ff_04_fta_definition_deductive_top_down_gates",
+        "ff_05_fta_procedure_top_event_tree_evaluation"
+      ]
+    },
+    {
+      "section": "4. FMEA와 FTA의 활용상 차이점 및 상호 보완 적용",
+      "intent": "방향·출발 질문·조합고장 표현·강점과 한계를 비교하고, 수명주기 내 상호 보완 활용 및 CCF·시험·V&V 종합 검증 경계를 제시한다.",
+      "anchor_refs": [
+        "ff_06_fmea_fta_application_differences",
+        "ff_07_complementary_use_and_lifecycle_reliability_boundary"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "FMEA(귀납적 Bottom-Up: 기능/부품 → 고장모드 → 국부/상위/최종 영향·원인·조치)와 FTA(연역적 Top-Down: 명확한 Top Event → AND/OR 논리 게이트 → 중간/기본사건)의 방향과 출발 질문을 명확히 대비한다.",
+    "계장 루프 사례에서 기능, 4–20 mA 신호 범위, 고장모드(출력 고정·편향·드리프트·단절 등), 원인(도압관 막힘 등 분석 수준별 경계)과 Top Event 구분(정상 정지 vs 오동작 정지 vs 정지 실패)을 구체화한다.",
+    "FMEA·FTA 각각의 강점과 한계(다중 사건 조합 논리 vs Top Event 누락 위험) 및 상호 보완 적용 절차를 제시한다.",
+    "수명주기 피드백과 함께 FMEA/FTA 또는 단순 Voting/이중화만으로 신뢰도·SIL이 자동 보장되지 않으며 CCF·진단·시험·V&V로 종합 검증해야 함을 명시한다."
+  ],
+  "common_missing_points": [
+    "FMEA를 단순 원인 나열이나 고장/영향을 표기하지 않는 절차로 축소해 고장모드·국부/상위 영향·예방/검출 수단을 누락한다.",
+    "기능(Function), 4–20 mA 신호 범위, 고장모드(Failure Mode), 원인(Cause)의 분석 수준별 경계를 구분하지 않는다.",
+    "FTA의 Top Event 정의를 모호하게 두거나(예: 단순 Trip), 단일 Top Event 아래 복수·복합 원인 경로를 AND/OR 게이트로 전개하는 절차를 구체화하지 않는다.",
+    "FMEA와 FTA의 활용상 차이점만 열거하고 수명주기 내 상호 보완 방법과 중복·투표 구성의 한계(CCF·V&V 검증 경계)를 빠뜨린다."
+  ],
+  "routing_aliases": [
+    "FMEA",
+    "FMEA, FTA",
+    "FMEA FTA",
+    "FMEA와 FTA",
+    "FMEA·FTA",
+    "FMEA/FTA",
+    "FMEA 및 FTA",
+    "Failure Mode and Effects Analysis",
+    "Failure Modes and Effects Analysis",
+    "고장모드 영향분석",
+    "고장모드 및 영향분석",
+    "고장모드 영향 분석",
+    "instrumentation_fmea_fta"
+  ],
+  "routing_field_points": [
+    "FMEA 귀납적 Bottom-Up 고장모드 영향 원인 검출 위험도 평가 개선조치",
+    "계장 루프 기능 4-20mA 신호 범위 고장모드 출력 고정 편향 드리프트 도압관 막힘 경계",
+    "FTA 연역적 Top-Down 명확한 Top Event AND OR 게이트 Minimal Cut Set 정성 정량 평가",
+    "FMEA FTA 출발 질문 방향 조합논리 강점 한계 활용상 차이점",
+    "계장 시스템 수명주기 피드백 FMEA FTA 상호 보완 CCF Voting V&V 종합 검증"
+  ],
+  "revision_notes": [
+    "계장 시스템 고장 원인 분석을 위한 FMEA·FTA 적용 절차 및 활용상 차이점 신규 Topic Pack 작성",
+    "기존 functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh 소유권(RBD/FTA/Markov/PFDavg/PFH)을 침범하지 않도록 단독 FTA alias 배제"
+  ]
+}
