@@ -1,5 +1,5 @@
 {
-  "version": "sha256-1d804188ab838be8d08d6205994fed2c7197c68e6808864a4ecd30f63ffc447e-generated-topic-pack-logic-check-profiles",
+  "version": "sha256-1747e94d9e492d52fdf26099622a513fe5b15abb5566f800cb20e2cacb17db99-generated-topic-pack-logic-check-profiles",
   "description": "Generated LLM logic verifier profile bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_check_profiles.v1",
   "subject": "industrial_instrumentation_control",
@@ -20817,6 +20817,62 @@
         "require_context_confirmation": true,
         "notes": "Deterministic direct penalty는 비활성화한다. LLM은 시험 요구, DUT 상태, acceptance criteria와 실제 응시자 문맥을 확인한다."
       }
+    },
+    {
+      "topic_id": "instrumentation_fmea_fta_failure_analysis_procedure_application_differences",
+      "enabled": true,
+      "focus": [
+        "FMEA의 귀납적(Bottom-Up) 적용 절차와 기능·신호·고장모드·원인·영향 경계 구분",
+        "FTA의 연역적(Top-Down) 적용 절차, 명확한 Top Event 정의 및 AND/OR 논리 게이트 의미",
+        "FMEA와 FTA의 활용상 차이점, 수명주기 상호 보완 및 CCF·시험·V&V 종합 검증 경계"
+      ],
+      "fatal_conditions": [
+        {
+          "id": "ff_e001_fmea_fta_direction_inverted",
+          "description": "방향 오류(FF-E001): FMEA를 연역적(Top-Down) 분석으로, 또는 FTA를 귀납적(Bottom-Up) 분석으로 분석 방향을 반대로 설명한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "ff_e002_fmea_no_effect_or_cause_only",
+          "description": "기법 본질 오류(FF-E002): FMEA는 고장이나 영향을 표기·평가하지 않거나 단순 원인만 나열하는 절차라고 주장한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "ff_e003_and_or_gate_semantics_inverted",
+          "description": "논리 게이트 오류(FF-E003): FTA의 AND 게이트를 하나만 발생해도 성립하는 조건으로, 또는 OR 게이트를 모든 입력이 동시에 발생해야 성립하는 조건으로 반대로 설명한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "ff_e004_fta_single_cause_only",
+          "description": "원인 표현 오류(FF-E004): FTA는 하나의 원인만 표현할 수 있으며 복수·복합 원인 조합을 표현할 수 없다고 주장한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "ff_e005_signal_value_or_blockage_unconditional_mode",
+          "description": "계장 경계 오류(FF-E005): 4–20 mA 신호 범위 자체를 계측 기능으로 동일시하거나, 도압관 막힘 시 조건·위치와 무관하게 무조건 특정 한 방향(예: Output High)으로만 고장난다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "ff_e006_fmea_fta_identical_or_redundancy_guarantees_reliability",
+          "description": "신뢰성 경계 오류(FF-E006): FMEA와 FTA가 완전히 동일한 기법이라거나, FMEA/FTA 수행 또는 중복·Voting 구성만으로 시스템 신뢰도나 SIL이 자동 보장된다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "FMEA를 귀납적(Bottom-Up), FTA를 연역적(Top-Down)으로 정확히 구분하고 각 절차와 산출물을 설명한다.",
+        "기능, 4–20 mA 신호 범위, 고장모드, 원인 및 Top Event 경계를 분석 수준과 운전조건에 맞게 구분한다.",
+        "하나의 FTA 트리가 단일 Top Event를 기준으로 전개된다는 설명이나 오개념을 인용해 부정·교정하는 문장은 오류 주장으로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "하나의 FTA 트리가 단일 Top Event(root)를 대상으로 하므로 서로 다른 여러 상위 사건을 한 트리에 담기 어렵다는 취지의 서술을 '원인 하나만 표현' 오류로 오판하지 않는다.",
+        "오개념을 인용한 뒤 교정·부정하는 표현(예: 'FMEA는 단순 원인 찾기 기법이 아니다', '막힘이면 무조건 Output High라고 단정할 수 없다')은 오답으로 판정하지 않는다."
+      ]
     },
     {
       "topic_id": "instrumentation_installation_wiring_impulse_tubing_inspection_codes",
