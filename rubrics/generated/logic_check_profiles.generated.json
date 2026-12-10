@@ -1,5 +1,5 @@
 {
-  "version": "sha256-1747e94d9e492d52fdf26099622a513fe5b15abb5566f800cb20e2cacb17db99-generated-topic-pack-logic-check-profiles",
+  "version": "sha256-d5a031128b2aa86cf8ca8fccac5f529b16caaf73c90133ff3188ccef36c4aba7-generated-topic-pack-logic-check-profiles",
   "description": "Generated LLM logic verifier profile bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_check_profiles.v1",
   "subject": "industrial_instrumentation_control",
@@ -26844,6 +26844,63 @@
         "산업용 무선을 SIS/ESD 또는 밀리초급 고속 폐루프 제어의 기본 수단으로 단정",
         "배터리 수명이 갱신 주기나 라우팅 부하와 무관하다고 단정",
         "사이트 서베이 없이 카탈로그 전송 거리만으로 현장 설치가 보장된다고 단정"
+      ]
+    },
+    {
+      "topic_id": "reliability_block_diagram_importance_analysis_redundancy_design",
+      "enabled": true,
+      "focus": [
+        "RBD 성공 논리 작성절차 및 FMEA·FTA·중요도 분석과의 역할·방향 구분",
+        "기능·신호 형식·고장 형태·원인·국부/시스템 영향 분리 및 부품 중요도 지표(Birnbaum·Criticality·FV) 기반 종합 우선순위 판단",
+        "근거 우선(왜→무엇을→어떻게) 중복설계·Voting 상충관계 및 CCF·SPOF·검증 한계"
+      ],
+      "fatal_conditions": [
+        {
+          "id": "rir_e001_rbd_fta_logic_conflated_or_inverted",
+          "description": "논리 관점 오류(RIR-E001): RBD를 실패 경로 전개 모델(FTA와 완전히 동일한 그림)로 취급하거나 단순 물리 배선도·계통도로 설명한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "rir_e002_fmea_fta_role_or_direction_inverted",
+          "description": "기법 방향 오류(RIR-E002): FMEA를 연역적(Top-Down) 또는 원인 나열 전용 기법으로, 혹은 FTA를 귀납적(Bottom-Up) 또는 단일 원인만 표현하는 기법으로 반대로 설명한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "rir_e003_signal_format_or_effect_cause_conflated",
+          "description": "계장 계층 오류(RIR-E003): 4–20 mA 신호 형식 자체를 계측 기능으로 동일시하거나, 도압관 막힘 시 위치·공정조건과 무관하게 무조건 특정 한 방향(예: Output High)으로만 고장난다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "rir_e004_lowest_reliability_only_determines_priority",
+          "description": "우선순위 오류(RIR-E004): 시스템 RBD 구조·고장 영향·CCF·비용을 배제한 채 단일 부품의 최저 신뢰도 수치만으로 개선 우선순위가 무조건 결정된다고 주장한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "rir_e005_single_voting_always_optimal",
+          "description": "중복 구조 오류(RIR-E005): 1oo2 등 특정 Voting 구조가 조건과 무관하게 항상 최선이라거나, 1oo2와 2oo2의 안전성/오동작 트립 특성을 반대로 설명한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "rir_e006_redundancy_ignores_ccf_or_guarantees_reliability",
+          "description": "중복 한계 오류(RIR-E006): CCF·절체 스위치 SPOF·진단/시험을 무시하고 중복설계나 Voting 적용만으로 시스템 신뢰도·가용도 또는 SIL이 자동 보장된다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "RBD를 성공 논리(Success Path) 모델로, FTA를 실패 논리(Top Event) 모델로 구분하며 정적 이진 가정에서의 논리적 쌍대 변환 가능성을 설명한다.",
+        "단순 직렬계 가정 예시에서 신뢰도가 가장 낮은 부품(예: PLC 0.60)이 우선 검토 대상이라는 설명과 함께 실제 우선순위는 RBD 구조·고장 영향·CCF·비용을 고려해야 함을 병기한다.",
+        "오개념을 인용한 뒤 교정·부정하는 문장은 오류 주장으로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "정적 이진 시스템에서 RBD와 FTA를 서로 논리적 쌍대 모델로 변환할 수 있다는 서술을 'RBD와 FTA 동일시' 오류로 오판하지 않는다.",
+        "순수 직렬계 예시에서 신뢰도가 가장 낮은 PLC를 우선 검토 대상으로 삼는 서술을 '무조건 단일 수치 결정' 오류로 오판하지 않는다.",
+        "오개념을 인용한 뒤 부정·교정하는 표현(예: '1oo2가 항상 최선은 아니다', 'RBD와 FTA를 같은 그림으로 취급하지 않는다')은 오답으로 판정하지 않는다."
       ]
     },
     {

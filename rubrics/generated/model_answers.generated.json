@@ -1,5 +1,5 @@
 {
-  "version": "sha256-1747e94d9e492d52fdf26099622a513fe5b15abb5566f800cb20e2cacb17db99-generated-topic-pack-model-answers",
+  "version": "sha256-d5a031128b2aa86cf8ca8fccac5f529b16caaf73c90133ff3188ccef36c4aba7-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -27474,6 +27474,183 @@
         "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
         "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
         "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "reliability_block_diagram_importance_analysis_redundancy_design",
+      "title_ko": "신뢰성 블록도(RBD) 작성절차, 부품 중요도 분석 및 중복설계 적용방안",
+      "question_type": "IMPLEMENTATION_EVALUATION",
+      "expected_question_patterns": [
+        {
+          "pattern": "계장·제어시스템의 신뢰도 향상을 위한 RBD(신뢰성 블록도) 작성절차, 부품 중요도 분석 및 중복설계 적용방안을 설명하시오.",
+          "required_anchor_ids": [
+            "rir_01_rbd_success_logic_and_construction_procedure",
+            "rir_02_rbd_vs_fta_fmea_role_and_direction",
+            "rir_03_function_mode_cause_effect_separation",
+            "rir_04_component_importance_measures_and_metrics",
+            "rir_05_improvement_priority_holistic_criteria",
+            "rir_06_evidence_based_redundancy_and_voting_selection",
+            "rir_07_redundancy_limits_ccf_and_verification_boundary"
+          ]
+        },
+        {
+          "pattern": "RBD 작성절차, 부품 중요도 분석, 중복설계 적용방안을 설명하시오.",
+          "required_anchor_ids": [
+            "rir_01_rbd_success_logic_and_construction_procedure",
+            "rir_04_component_importance_measures_and_metrics",
+            "rir_05_improvement_priority_holistic_criteria",
+            "rir_06_evidence_based_redundancy_and_voting_selection",
+            "rir_07_redundancy_limits_ccf_and_verification_boundary"
+          ]
+        },
+        {
+          "pattern": "신뢰성공학에서 FMEA·FTA·RBD·부품 중요도 분석의 역할과 차이점을 구분하고, RBD 기반 중요도 분석과 중복설계 적용방안을 설명하시오.",
+          "required_anchor_ids": [
+            "rir_01_rbd_success_logic_and_construction_procedure",
+            "rir_02_rbd_vs_fta_fmea_role_and_direction",
+            "rir_03_function_mode_cause_effect_separation",
+            "rir_04_component_importance_measures_and_metrics",
+            "rir_05_improvement_priority_holistic_criteria",
+            "rir_06_evidence_based_redundancy_and_voting_selection",
+            "rir_07_redundancy_limits_ccf_and_verification_boundary"
+          ]
+        },
+        {
+          "pattern": "RBD(신뢰성 블록도)와 부품 중요도 분석(Birnbaum·Criticality·Fussell-Vesely)을 활용한 취약 구성품 도출 및 Voting 중복설계 선정 시 고려사항을 설명하시오.",
+          "required_anchor_ids": [
+            "rir_01_rbd_success_logic_and_construction_procedure",
+            "rir_04_component_importance_measures_and_metrics",
+            "rir_05_improvement_priority_holistic_criteria",
+            "rir_06_evidence_based_redundancy_and_voting_selection",
+            "rir_07_redundancy_limits_ccf_and_verification_boundary"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. RBD 작성절차 및 신뢰성 기법 역할 구분",
+          "intent": "RBD의 성공 논리 본질과 작성 절차(경계·블록 분할·성공 경로 연결·신뢰도 산정/검증)를 제시하고 FMEA·FTA·중요도 분석과의 출발 질문·방향 차이를 구분한다.",
+          "anchor_refs": [
+            "rir_01_rbd_success_logic_and_construction_procedure",
+            "rir_02_rbd_vs_fta_fmea_role_and_direction"
+          ]
+        },
+        {
+          "section": "2. 계장 고장 계층 구분과 부품 중요도 분석",
+          "intent": "기능·신호 형식·고장 형태·원인·국부/시스템 영향의 분석 계층을 분리하고, Birnbaum·Criticality·Fussell-Vesely·RAW/RRW 지표와 직렬/복합 RBD에서의 중요도 해석을 설명한다.",
+          "anchor_refs": [
+            "rir_03_function_mode_cause_effect_separation",
+            "rir_04_component_importance_measures_and_metrics"
+          ]
+        },
+        {
+          "section": "3. 개선 우선순위 결정 및 근거 기반 중복설계·Voting 선정",
+          "intent": "RBD 구조·고장 영향·중요도 지표·CCF·비용을 종합해 우선순위를 확정하고, 왜(취약점)→무엇을(대상)→어떻게(능동/대기/Voting 상충관계) 순으로 중복설계를 적용한다.",
+          "anchor_refs": [
+            "rir_05_improvement_priority_holistic_criteria",
+            "rir_06_evidence_based_redundancy_and_voting_selection"
+          ]
+        },
+        {
+          "section": "4. 중복설계 한계(CCF·SPOF)와 종합 검증 경계",
+          "intent": "채널 독립성 가정의 한계(CCF·절체 스위치 SPOF)를 명시하고 분리·다양성·독립 정비·진단·Proof Test 및 운영 피드백으로 종합 검증함을 제시한다.",
+          "anchor_refs": [
+            "rir_07_redundancy_limits_ccf_and_verification_boundary"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "문제에서 요구한 핵심 명사(RBD 작성절차, 부품 중요도 분석, 중복설계 적용방안)를 답안 제목과 전개 순서에 직접 반영하고, 주변 용어(MDT·FTA·CCF 등)는 요구 항목의 근거로만 배치한다.",
+        "RBD(성공 경로), FTA(Top Event 실패 경로), FMEA(기능·고장형태·영향·원인), 중요도 분석(개선 우선순위)의 출발 질문과 방향을 혼동 없이 구분한다.",
+        "Birnbaum·Criticality·Fussell-Vesely·RAW/RRW 지표와 직렬계 vs 병렬·복합계에서의 중요도 해석 차이를 제시하고, 단일 수치 외에 RBD 구조·고장 영향·CCF·비용을 함께 반영해 우선순위를 정한다.",
+        "중복설계를 왜(중요도·SPOF 근거) → 무엇을(대상 선정) → 어떻게(능동/대기/1oo2·2oo2·2oo3 Voting 상충 및 CCF·SPOF 저감·검증) 순서로 논리 전개한다."
+      ],
+      "common_missing_points": [
+        "문제 요구사항(RBD 작성절차, 중요도 분석, 중복설계)에 직접 답하지 않고 일반 신뢰도 용어나 주변 기법을 먼저 나열해 핵심 요구를 축소한다.",
+        "RBD를 FTA와 동일한 실패 그림으로 취급하거나 기능(압력 측정·전송), 4–20 mA 신호 형식, 고장 형태, 원인, 국부/시스템 영향을 혼용한다.",
+        "중요도 지표(Birnbaum·Criticality·FV 등)와 RBD 구조·고장 영향·CCF·비용 고려 없이 단순 최소 신뢰도 수치만으로 개선 대상을 단정한다.",
+        "근거 없이 특정 Voting 구조(예: 1oo2)를 무조건 적용하거나, CCF·절체 스위치 SPOF·진단 및 기능시험 검증 한계를 누락한다."
+      ],
+      "routing_aliases": [
+        "RBD 작성절차",
+        "RBD 작성 절차",
+        "신뢰성 블록도 작성절차",
+        "신뢰성 블록도 작성 절차",
+        "부품 중요도 분석",
+        "구성품 중요도 분석",
+        "중요도 분석 중복설계",
+        "RBD 부품 중요도 분석",
+        "RBD 중요도 분석 중복설계",
+        "RBD 작성절차 부품 중요도 분석 중복설계",
+        "신뢰성 블록도 중요도 분석 중복설계",
+        "Component Importance Analysis",
+        "Birnbaum importance RBD",
+        "RBD FMEA FTA 중요도 분석",
+        "reliability_block_diagram_importance_redundancy"
+      ],
+      "routing_field_points": [
+        "RBD 성공 논리 작성절차 경계 블록분할 직병렬 k-out-of-n 성공경로",
+        "FMEA FTA RBD 중요도 분석 출발 질문과 방향 구분",
+        "기능 신호형식 4-20mA 고장형태 원인 국부영향 시스템영향 분리",
+        "Birnbaum Criticality Fussell-Vesely RAW RRW 부품 중요도 및 종합 우선순위",
+        "근거 우선 중복설계 능동 대기 Voting 상충 CCF SPOF 종합 검증"
+      ],
+      "revision_notes": [
+        "신뢰성 블록도(RBD) 작성절차, 부품 중요도 분석 및 중복설계 적용방안 신규 Topic Pack 작성",
+        "기존 functional_safety_reliability_modeling_fta_markov_rbd_ccf_pfd_pfh 및 instrumentation_fmea_fta_failure_analysis_procedure_application_differences 소유권을 침범하지 않도록 단독 RBD/FTA/FMEA/Voting alias 배제"
+      ],
+      "id": "reliability_block_diagram_importance_analysis_redundancy_design_COMPARE_v1",
+      "title": "신뢰성 블록도(RBD) 작성절차, 부품 중요도 분석 및 중복설계 적용방안",
+      "question_examples": [],
+      "topic_aliases": [
+        "RBD 작성절차",
+        "RBD 작성 절차",
+        "신뢰성 블록도 작성절차",
+        "신뢰성 블록도 작성 절차",
+        "부품 중요도 분석",
+        "구성품 중요도 분석",
+        "중요도 분석 중복설계",
+        "RBD 부품 중요도 분석",
+        "RBD 중요도 분석 중복설계",
+        "RBD 작성절차 부품 중요도 분석 중복설계",
+        "신뢰성 블록도 중요도 분석 중복설계",
+        "Component Importance Analysis",
+        "Birnbaum importance RBD",
+        "RBD FMEA FTA 중요도 분석",
+        "reliability_block_diagram_importance_redundancy"
+      ],
+      "expected_structure": [
+        "1. RBD 작성절차 및 신뢰성 기법 역할 구분",
+        "2. 계장 고장 계층 구분과 부품 중요도 분석",
+        "3. 개선 우선순위 결정 및 근거 기반 중복설계·Voting 선정",
+        "4. 중복설계 한계(CCF·SPOF)와 종합 검증 경계"
+      ],
+      "model_answer_outline": [
+        "RBD의 성공 논리 본질과 작성 절차(경계·블록 분할·성공 경로 연결·신뢰도 산정/검증)를 제시하고 FMEA·FTA·중요도 분석과의 출발 질문·방향 차이를 구분한다.",
+        "기능·신호 형식·고장 형태·원인·국부/시스템 영향의 분석 계층을 분리하고, Birnbaum·Criticality·Fussell-Vesely·RAW/RRW 지표와 직렬/복합 RBD에서의 중요도 해석을 설명한다.",
+        "RBD 구조·고장 영향·중요도 지표·CCF·비용을 종합해 우선순위를 확정하고, 왜(취약점)→무엇을(대상)→어떻게(능동/대기/Voting 상충관계) 순으로 중복설계를 적용한다.",
+        "채널 독립성 가정의 한계(CCF·절체 스위치 SPOF)를 명시하고 분리·다양성·독립 정비·진단·Proof Test 및 운영 피드백으로 종합 검증함을 제시한다."
+      ],
+      "high_score_features": [
+        "문제에서 요구한 핵심 명사(RBD 작성절차, 부품 중요도 분석, 중복설계 적용방안)를 답안 제목과 전개 순서에 직접 반영하고, 주변 용어(MDT·FTA·CCF 등)는 요구 항목의 근거로만 배치한다.",
+        "RBD(성공 경로), FTA(Top Event 실패 경로), FMEA(기능·고장형태·영향·원인), 중요도 분석(개선 우선순위)의 출발 질문과 방향을 혼동 없이 구분한다.",
+        "Birnbaum·Criticality·Fussell-Vesely·RAW/RRW 지표와 직렬계 vs 병렬·복합계에서의 중요도 해석 차이를 제시하고, 단일 수치 외에 RBD 구조·고장 영향·CCF·비용을 함께 반영해 우선순위를 정한다.",
+        "중복설계를 왜(중요도·SPOF 근거) → 무엇을(대상 선정) → 어떻게(능동/대기/1oo2·2oo2·2oo3 Voting 상충 및 CCF·SPOF 저감·검증) 순서로 논리 전개한다."
+      ],
+      "low_score_patterns": [
+        "문제 요구사항(RBD 작성절차, 중요도 분석, 중복설계)에 직접 답하지 않고 일반 신뢰도 용어나 주변 기법을 먼저 나열해 핵심 요구를 축소한다.",
+        "RBD를 FTA와 동일한 실패 그림으로 취급하거나 기능(압력 측정·전송), 4–20 mA 신호 형식, 고장 형태, 원인, 국부/시스템 영향을 혼용한다.",
+        "중요도 지표(Birnbaum·Criticality·FV 등)와 RBD 구조·고장 영향·CCF·비용 고려 없이 단순 최소 신뢰도 수치만으로 개선 대상을 단정한다.",
+        "근거 없이 특정 Voting 구조(예: 1oo2)를 무조건 적용하거나, CCF·절체 스위치 SPOF·진단 및 기능시험 검증 한계를 누락한다."
+      ],
+      "field_connection_points": [
+        "RBD 성공 논리 작성절차 경계 블록분할 직병렬 k-out-of-n 성공경로",
+        "FMEA FTA RBD 중요도 분석 출발 질문과 방향 구분",
+        "기능 신호형식 4-20mA 고장형태 원인 국부영향 시스템영향 분리",
+        "Birnbaum Criticality Fussell-Vesely RAW RRW 부품 중요도 및 종합 우선순위",
+        "근거 우선 중복설계 능동 대기 Voting 상충 CCF SPOF 종합 검증"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },

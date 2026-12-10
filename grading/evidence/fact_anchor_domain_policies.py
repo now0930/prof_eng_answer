@@ -60,6 +60,16 @@ from grading.evidence.pneumatic_signal_actuator_anchor_policy import (
     evaluate_psa_07_electric_fail_to_position_and_holistic_selection,
     evaluate_psa_08_sis_esd_sil_verification_boundary,
 )
+from grading.evidence.rbd_importance_redundancy_anchor_policy import (
+    RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
+    evaluate_rir_01_rbd_success_logic_and_construction_procedure,
+    evaluate_rir_02_rbd_vs_fta_fmea_role_and_direction,
+    evaluate_rir_03_function_mode_cause_effect_separation,
+    evaluate_rir_04_component_importance_measures_and_metrics,
+    evaluate_rir_05_improvement_priority_holistic_criteria,
+    evaluate_rir_06_evidence_based_redundancy_and_voting_selection,
+    evaluate_rir_07_redundancy_limits_ccf_and_verification_boundary,
+)
 from grading.evidence.thermocouple_cjc_anchor_policy import (
     THERMOCOUPLE_CJC_TOPIC_ID,
     evaluate_tc_01_seebeck_effect,
@@ -378,6 +388,34 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         FMEA_FTA_TOPIC_ID,
         "ff_07_complementary_use_and_lifecycle_reliability_boundary",
     ): ("bounded_fmea_fta_relation", evaluate_ff_07_complementary_use_and_lifecycle_reliability_boundary),
+    (
+        RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
+        "rir_01_rbd_success_logic_and_construction_procedure",
+    ): ("bounded_rbd_importance_redundancy_relation", evaluate_rir_01_rbd_success_logic_and_construction_procedure),
+    (
+        RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
+        "rir_02_rbd_vs_fta_fmea_role_and_direction",
+    ): ("bounded_rbd_importance_redundancy_relation", evaluate_rir_02_rbd_vs_fta_fmea_role_and_direction),
+    (
+        RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
+        "rir_03_function_mode_cause_effect_separation",
+    ): ("bounded_rbd_importance_redundancy_relation", evaluate_rir_03_function_mode_cause_effect_separation),
+    (
+        RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
+        "rir_04_component_importance_measures_and_metrics",
+    ): ("bounded_rbd_importance_redundancy_relation", evaluate_rir_04_component_importance_measures_and_metrics),
+    (
+        RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
+        "rir_05_improvement_priority_holistic_criteria",
+    ): ("bounded_rbd_importance_redundancy_relation", evaluate_rir_05_improvement_priority_holistic_criteria),
+    (
+        RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
+        "rir_06_evidence_based_redundancy_and_voting_selection",
+    ): ("bounded_rbd_importance_redundancy_relation", evaluate_rir_06_evidence_based_redundancy_and_voting_selection),
+    (
+        RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
+        "rir_07_redundancy_limits_ccf_and_verification_boundary",
+    ): ("bounded_rbd_importance_redundancy_relation", evaluate_rir_07_redundancy_limits_ccf_and_verification_boundary),
 }
 
 

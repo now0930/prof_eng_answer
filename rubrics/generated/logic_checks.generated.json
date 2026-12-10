@@ -1,5 +1,5 @@
 {
-  "version": "sha256-1747e94d9e492d52fdf26099622a513fe5b15abb5566f800cb20e2cacb17db99-generated-topic-pack-logic-checks",
+  "version": "sha256-d5a031128b2aa86cf8ca8fccac5f529b16caaf73c90133ff3188ccef36c4aba7-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -3956,6 +3956,31 @@
         "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
         "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
         "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "reliability_block_diagram_importance_analysis_redundancy_design",
+      "enabled": false,
+      "difficulty_profile": "DESIGN_EVALUATION",
+      "topic_name": "신뢰성 블록도(RBD) 작성절차, 부품 중요도 분석 및 중복설계 적용방안",
+      "topic_aliases": [
+        "RBD 작성절차",
+        "신뢰성 블록도 작성절차",
+        "부품 중요도 분석",
+        "RBD 부품 중요도 분석",
+        "RBD 작성절차 부품 중요도 분석 중복설계",
+        "Component Importance Analysis",
+        "reliability_block_diagram_importance_redundancy"
+      ],
+      "question_type": "IMPLEMENTATION_EVALUATION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "RBD(성공 논리) 작성절차와 FMEA(귀납·고장형태/영향)·FTA(연역·Top Event 실패조합)·중요도 분석(우선순위)의 질문 및 방향 대비",
+        "Birnbaum·Criticality·Fussell-Vesely·RAW/RRW 지표와 RBD 구조·고장 영향·CCF·비용을 결합한 개선 우선순위 결정",
+        "왜(중요도·SPOF) → 무엇을(대상) → 어떻게(능동/대기/Voting 상충 및 CCF·진단·Proof Test 검증) 순서의 근거 기반 중복설계"
       ],
       "de_claim_trust": {}
     },
