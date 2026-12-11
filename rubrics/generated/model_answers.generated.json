@@ -1,5 +1,5 @@
 {
-  "version": "sha256-d5a031128b2aa86cf8ca8fccac5f529b16caaf73c90133ff3188ccef36c4aba7-generated-topic-pack-model-answers",
+  "version": "sha256-391d82e5e884e40b487c60685e5e62d5d4daf81f9f6cc9ec479adfd12a427b56-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -26374,6 +26374,180 @@
         "pneumatic force balance",
         "electronic force coil",
         "vibration power tradeoff"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "preventive_tbm_condition_based_cbm_maintenance_priority_selection",
+      "title_ko": "예방보전(TBM)과 상태기반보전(CBM)의 차이점 및 적용 우선순위 선정방안",
+      "question_type": "IMPLEMENTATION_EVALUATION",
+      "expected_question_patterns": [
+        {
+          "pattern": "예방보전(TBM)과 상태기반보전(CBM)의 차이점을 설명하고 적용 우선순위 선정방안을 논하시오.",
+          "required_anchor_ids": [
+            "tbm_cbm_01_tbm_cbm_definition_and_trigger_basis",
+            "tbm_cbm_02_failure_pattern_pf_interval_and_applicability",
+            "tbm_cbm_03_cost_structure_tradeoff_and_risk_comparison",
+            "tbm_cbm_04_asset_criticality_and_consequence_first_screening",
+            "tbm_cbm_05_measurability_degradation_predictability_decision_logic",
+            "tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix",
+            "tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition"
+          ]
+        },
+        {
+          "pattern": "예방 보전과 상태 기반 보전 차이점, 적용 우선 순위 선정 방안",
+          "required_anchor_ids": [
+            "tbm_cbm_01_tbm_cbm_definition_and_trigger_basis",
+            "tbm_cbm_02_failure_pattern_pf_interval_and_applicability",
+            "tbm_cbm_03_cost_structure_tradeoff_and_risk_comparison",
+            "tbm_cbm_04_asset_criticality_and_consequence_first_screening",
+            "tbm_cbm_05_measurability_degradation_predictability_decision_logic",
+            "tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix",
+            "tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition"
+          ]
+        },
+        {
+          "pattern": "시간기반보전(TBM)과 상태기반보전(CBM)의 고장 패턴(P-F 구간)·비용 구조 차이와 설비 중요도 기반 적용 우선순위 결정 절차를 설명하시오.",
+          "required_anchor_ids": [
+            "tbm_cbm_01_tbm_cbm_definition_and_trigger_basis",
+            "tbm_cbm_02_failure_pattern_pf_interval_and_applicability",
+            "tbm_cbm_03_cost_structure_tradeoff_and_risk_comparison",
+            "tbm_cbm_04_asset_criticality_and_consequence_first_screening",
+            "tbm_cbm_05_measurability_degradation_predictability_decision_logic",
+            "tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix"
+          ]
+        },
+        {
+          "pattern": "중요 설비의 상태 측정·열화 추적 가능성에 따른 CBM과 TBM 선정 기준 및 적용 후 모니터링·피드백 방안을 설명하시오.",
+          "required_anchor_ids": [
+            "tbm_cbm_01_tbm_cbm_definition_and_trigger_basis",
+            "tbm_cbm_04_asset_criticality_and_consequence_first_screening",
+            "tbm_cbm_05_measurability_degradation_predictability_decision_logic",
+            "tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix",
+            "tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 예방보전(TBM)과 상태기반보전(CBM)의 개념 및 차이점",
+          "intent": "ISO 14224 기준 트리거 축(시간/주기 vs 물리적 상태 감시), 고장 패턴(마모형 vs 무작위) 및 P-F 구간 조건, 비용 구조(과잉보전 vs 초기투자) 트레이드오프를 비교한다.",
+          "anchor_refs": [
+            "tbm_cbm_01_tbm_cbm_definition_and_trigger_basis",
+            "tbm_cbm_02_failure_pattern_pf_interval_and_applicability",
+            "tbm_cbm_03_cost_structure_tradeoff_and_risk_comparison"
+          ]
+        },
+        {
+          "section": "2. 설비 중요도 평가 및 열화 추적 가능성 기반 전략 분기 기준",
+          "intent": "설비 중요도·고장 결과(Plant Shutdown·안전·다운타임) 선행 스크리닝으로 비중요 설비를 CM으로 분리하고, 중요 설비 내 상태 측정·열화 추적 가능성과 수명 모델(R(t)) 유무에 따라 CBM·TBM·재설계/이중화를 분기한다.",
+          "anchor_refs": [
+            "tbm_cbm_04_asset_criticality_and_consequence_first_screening",
+            "tbm_cbm_05_measurability_degradation_predictability_decision_logic"
+          ]
+        },
+        {
+          "section": "3. 적용 우선순위 선정 절차 및 평가 매트릭스",
+          "intent": "분석→판단→전략배정 절차에 따라 중요도, 고장 패턴·P-F 구간, 예비품·교체시간·정비창, 생애주기비용(LCC)을 종합해 우선순위를 확정한다.",
+          "anchor_refs": [
+            "tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix"
+          ]
+        },
+        {
+          "section": "4. 적용 후 모니터링, 피드백 및 보전 전략 동적 전환",
+          "intent": "고장 이력·알람 정확도·수급/가격·수명모델(R(t))·가동률 실적 피드백을 통해 TBM/CBM/CM 전략을 지속적으로 수정·고도화함을 제시한다.",
+          "anchor_refs": [
+            "tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "TBM(시간·사용량 주기, 마모형 수명 분포 필요)과 CBM(물리적 상태 감시, 충분한 P-F 구간과 < P-F/2 감시 주기 필요)의 트리거 기준축, 기술 성립 조건, 비용 구조 상충을 명확히 대비한다.",
+        "적용 우선순위 선정에서 설비 단가나 센서 수가 아닌 '설비 중요도·고장 결과(Plant Shutdown·안전·다운타임)'를 먼저 평가해 비중요 설비는 CM(Run-to-Failure)으로 걸러낸다.",
+        "중요 설비 내부에서 '상태 측정·열화 추세(P-F) 추적 가능 → CBM 우선', '열화 추적 곤란하나 마모형 수명 모델(R(t)·MTBF) 확보 → 선제적 TBM', '급작 파단·무작위/숨은고장 → 이중화·재설계·Proof Test'로 정확히 분기한다.",
+        "초기 결정된 전략을 고정하지 않고 고장 이력·R(t) 정확도·예비품·비용 및 설비 가동률 실적 피드백을 통해 TBM/CBM/CM을 동적으로 전환하는 PDCA 체계를 제시한다."
+      ],
+      "common_missing_points": [
+        "TBM과 CBM을 단순히 '구식 vs 최신' 또는 '비쌈 vs 쌈'으로만 비교하고 마모형 고장 패턴, P-F 구간, 초기 센서·진단 CAPEX 등 성립 조건과 비용 트레이드오프를 누락한다.",
+        "설비 중요도·고장 결과를 먼저 평가하지 않고 설비 가격이나 센서 개수만으로 우선순위를 정하거나, 비중요 설비의 CM(Run-to-Failure) 배제를 놓친다.",
+        "수명·신뢰도 모델 R(t)을 모를 때 TBM으로 전환한다고 논리를 반대로 서술하거나, 열화 징후가 없는 급작 파단에 CBM이 효과적이라고 주장한다.",
+        "우선순위 선정 후 현장 실적·비용·모델 정확도 피드백에 따른 보전 기법 변경 가능성을 생략한다."
+      ],
+      "routing_aliases": [
+        "예방보전과 상태기반보전",
+        "예방보전 상태기반보전",
+        "시간기반보전 상태기반보전",
+        "예방보전(TBM)과 상태기반보전(CBM)",
+        "TBM과 CBM",
+        "TBM CBM 차이점",
+        "TBM CBM 비교",
+        "상태기반보전 적용 우선순위",
+        "CBM 적용 우선순위",
+        "예방보전 상태기반보전 우선순위",
+        "Time-Based Maintenance Condition-Based Maintenance",
+        "preventive_tbm_condition_based_cbm_maintenance_priority_selection"
+      ],
+      "routing_field_points": [
+        "예방보전 TBM 상태기반보전 CBM 트리거 기준축 차이점",
+        "마모형 고장패턴 무작위 고장 P-F 구간 감시주기 과잉정비",
+        "비용구조 과잉교체 초기투자비 생애주기비용 LCC 트레이드오프",
+        "설비 중요도 고장영향 Plant Shutdown 선행평가 비중요 사후보전",
+        "상태측정 열화추적 CBM vs 수명모델 R(t) TBM vs 급작파단 이중화",
+        "우선순위 선정절차 적용후 모니터링 피드백 보전기법 전환 가동률"
+      ],
+      "revision_notes": [
+        "예방보전(TBM)과 상태기반보전(CBM) 차이점 및 적용 우선순위 선정방안 신규 Topic Pack 작성",
+        "기존 control_system_operations_maintenance_calibration_inspection_spares_kpi 및 smart_positioner_diagnostics_valve_signature_predictive_maintenance 소유권을 침범하지 않도록 단독 예방정비·유지보수·스마트 포지셔너·영문 Time/Condition/Predictive alias 배제"
+      ],
+      "id": "preventive_tbm_condition_based_cbm_maintenance_priority_selection_COMPARE_v1",
+      "title": "예방보전(TBM)과 상태기반보전(CBM)의 차이점 및 적용 우선순위 선정방안",
+      "question_examples": [],
+      "topic_aliases": [
+        "예방보전과 상태기반보전",
+        "예방보전 상태기반보전",
+        "시간기반보전 상태기반보전",
+        "예방보전(TBM)과 상태기반보전(CBM)",
+        "TBM과 CBM",
+        "TBM CBM 차이점",
+        "TBM CBM 비교",
+        "상태기반보전 적용 우선순위",
+        "CBM 적용 우선순위",
+        "예방보전 상태기반보전 우선순위",
+        "Time-Based Maintenance Condition-Based Maintenance",
+        "preventive_tbm_condition_based_cbm_maintenance_priority_selection"
+      ],
+      "expected_structure": [
+        "1. 예방보전(TBM)과 상태기반보전(CBM)의 개념 및 차이점",
+        "2. 설비 중요도 평가 및 열화 추적 가능성 기반 전략 분기 기준",
+        "3. 적용 우선순위 선정 절차 및 평가 매트릭스",
+        "4. 적용 후 모니터링, 피드백 및 보전 전략 동적 전환"
+      ],
+      "model_answer_outline": [
+        "ISO 14224 기준 트리거 축(시간/주기 vs 물리적 상태 감시), 고장 패턴(마모형 vs 무작위) 및 P-F 구간 조건, 비용 구조(과잉보전 vs 초기투자) 트레이드오프를 비교한다.",
+        "설비 중요도·고장 결과(Plant Shutdown·안전·다운타임) 선행 스크리닝으로 비중요 설비를 CM으로 분리하고, 중요 설비 내 상태 측정·열화 추적 가능성과 수명 모델(R(t)) 유무에 따라 CBM·TBM·재설계/이중화를 분기한다.",
+        "분석→판단→전략배정 절차에 따라 중요도, 고장 패턴·P-F 구간, 예비품·교체시간·정비창, 생애주기비용(LCC)을 종합해 우선순위를 확정한다.",
+        "고장 이력·알람 정확도·수급/가격·수명모델(R(t))·가동률 실적 피드백을 통해 TBM/CBM/CM 전략을 지속적으로 수정·고도화함을 제시한다."
+      ],
+      "high_score_features": [
+        "TBM(시간·사용량 주기, 마모형 수명 분포 필요)과 CBM(물리적 상태 감시, 충분한 P-F 구간과 < P-F/2 감시 주기 필요)의 트리거 기준축, 기술 성립 조건, 비용 구조 상충을 명확히 대비한다.",
+        "적용 우선순위 선정에서 설비 단가나 센서 수가 아닌 '설비 중요도·고장 결과(Plant Shutdown·안전·다운타임)'를 먼저 평가해 비중요 설비는 CM(Run-to-Failure)으로 걸러낸다.",
+        "중요 설비 내부에서 '상태 측정·열화 추세(P-F) 추적 가능 → CBM 우선', '열화 추적 곤란하나 마모형 수명 모델(R(t)·MTBF) 확보 → 선제적 TBM', '급작 파단·무작위/숨은고장 → 이중화·재설계·Proof Test'로 정확히 분기한다.",
+        "초기 결정된 전략을 고정하지 않고 고장 이력·R(t) 정확도·예비품·비용 및 설비 가동률 실적 피드백을 통해 TBM/CBM/CM을 동적으로 전환하는 PDCA 체계를 제시한다."
+      ],
+      "low_score_patterns": [
+        "TBM과 CBM을 단순히 '구식 vs 최신' 또는 '비쌈 vs 쌈'으로만 비교하고 마모형 고장 패턴, P-F 구간, 초기 센서·진단 CAPEX 등 성립 조건과 비용 트레이드오프를 누락한다.",
+        "설비 중요도·고장 결과를 먼저 평가하지 않고 설비 가격이나 센서 개수만으로 우선순위를 정하거나, 비중요 설비의 CM(Run-to-Failure) 배제를 놓친다.",
+        "수명·신뢰도 모델 R(t)을 모를 때 TBM으로 전환한다고 논리를 반대로 서술하거나, 열화 징후가 없는 급작 파단에 CBM이 효과적이라고 주장한다.",
+        "우선순위 선정 후 현장 실적·비용·모델 정확도 피드백에 따른 보전 기법 변경 가능성을 생략한다."
+      ],
+      "field_connection_points": [
+        "예방보전 TBM 상태기반보전 CBM 트리거 기준축 차이점",
+        "마모형 고장패턴 무작위 고장 P-F 구간 감시주기 과잉정비",
+        "비용구조 과잉교체 초기투자비 생애주기비용 LCC 트레이드오프",
+        "설비 중요도 고장영향 Plant Shutdown 선행평가 비중요 사후보전",
+        "상태측정 열화추적 CBM vs 수명모델 R(t) TBM vs 급작파단 이중화",
+        "우선순위 선정절차 적용후 모니터링 피드백 보전기법 전환 가동률"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },

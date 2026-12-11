@@ -1,0 +1,17 @@
+{
+  "schema_version": "topic_pack.topic_importance.v1",
+  "topic_id": "preventive_tbm_condition_based_cbm_maintenance_priority_selection",
+  "difficulty": "DESIGN_EVALUATION",
+  "selection_importance": "HIGH",
+  "question_type": "IMPLEMENTATION_EVALUATION",
+  "high_band_unlock_conditions": [
+    "TBM(시간·주기 기준, 마모형 수명 분포 기반)과 CBM(물리적 상태 감시 기준, P-F 구간·열화 추적 기반)의 정의, 기술적 성립 조건 및 비용 구조(과잉보전 vs 초기 투자비) 상충관계를 정확히 대비한다.",
+    "설비 단가나 센서 수보다 '설비 중요도·고장 결과(Plant Shutdown·안전·다운타임)'를 선행 평가해 비중요 설비를 사후보전(CM)으로 걸러낸 뒤 핵심 설비 내 전략을 분기한다.",
+    "중요 설비 중 '열화 측정·추적 가능 → CBM', '열화 추적 불가하나 마모형 수명 모델(R(t)·MTBF) 확보 → TBM', '급작 파단·무작위 고장 → 이중화·재설계·Proof Test'로 논리 모순 없이 선정 근거를 제시한다.",
+    "단계적 우선순위 선정 절차(분석→판단→배정)와 적용 후 모니터링·피드백 기반 전략 전환(PDCA 및 설비 가동률 관점)까지 완결한다."
+  ],
+  "note": "A/B/C는 TBM/CBM 트리거 기준축, 고장 패턴 및 P-F 구간, 비용 구조 상충, 중요도 선행 스크리닝, 열화 추적 가능성·R(t) 기반 전략 분기, 단계적 절차, 피드백 전환 Fact와 TCBM-E001~E006 오답 규칙으로 결정론적 평가하고, D/E는 우선순위 의사결정 논리(분석→판단→행동)와 현장 제약 연계성을 정성 평가한다.",
+  "revision_notes": [
+    "예방보전(TBM)과 상태기반보전(CBM) 차이점 및 적용 우선순위 선정방안 Topic Pack v1의 고득점 해금 조건 및 평가 기준 반영"
+  ]
+}

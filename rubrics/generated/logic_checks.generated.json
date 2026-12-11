@@ -1,5 +1,5 @@
 {
-  "version": "sha256-d5a031128b2aa86cf8ca8fccac5f529b16caaf73c90133ff3188ccef36c4aba7-generated-topic-pack-logic-checks",
+  "version": "sha256-391d82e5e884e40b487c60685e5e62d5d4daf81f9f6cc9ec479adfd12a427b56-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -3747,6 +3747,34 @@
         "force equilibrium",
         "position error null",
         "pneumatic/electronic feedback"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "preventive_tbm_condition_based_cbm_maintenance_priority_selection",
+      "enabled": false,
+      "difficulty_profile": "DESIGN_EVALUATION",
+      "topic_name": "예방보전(TBM)과 상태기반보전(CBM)의 차이점 및 적용 우선순위 선정방안",
+      "topic_aliases": [
+        "예방보전과 상태기반보전",
+        "예방보전 상태기반보전",
+        "시간기반보전 상태기반보전",
+        "TBM과 CBM",
+        "TBM CBM 차이점",
+        "TBM CBM 비교",
+        "상태기반보전 적용 우선순위",
+        "CBM 적용 우선순위",
+        "예방보전 상태기반보전 우선순위",
+        "preventive_tbm_condition_based_cbm_maintenance_priority_selection"
+      ],
+      "question_type": "IMPLEMENTATION_EVALUATION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "TBM(시간·주기 트리거, 마모형 수명 분포 기반)과 CBM(물리적 상태 감시 트리거, P-F 구간·열화 추적 기반)의 성립 조건 및 비용 구조(과잉보전 vs 초기 센서·진단 투자) 대비",
+        "설비 중요도·고장 결과(Plant Shutdown·안전·다운타임) 선행 평가 → 비중요 설비 CM 분리 → 중요 설비 내 열화 추적 가능성(CBM) vs 마모 수명 모델 R(t) 기반 TBM vs 급작 파단 재설계/이중화 분기 논리",
+        "예비품·교체시간·LCC를 반영한 단계적 선정 절차와 적용 후 실적 모니터링·피드백 기반 보전 기법 동적 전환(PDCA)"
       ],
       "de_claim_trust": {}
     },

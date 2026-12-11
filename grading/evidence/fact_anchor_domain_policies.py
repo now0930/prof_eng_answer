@@ -71,6 +71,16 @@ from grading.evidence.rbd_importance_redundancy_anchor_policy import (
     evaluate_rir_07_redundancy_limits_ccf_and_verification_boundary,
     evaluate_rir_anchor_detailed,
 )
+from grading.evidence.tbm_cbm_maintenance_priority_anchor_policy import (
+    TBM_CBM_PRIORITY_TOPIC_ID,
+    evaluate_tbm_cbm_01_tbm_cbm_definition_and_trigger_basis,
+    evaluate_tbm_cbm_02_failure_pattern_pf_interval_and_applicability,
+    evaluate_tbm_cbm_03_cost_structure_tradeoff_and_risk_comparison,
+    evaluate_tbm_cbm_04_asset_criticality_and_consequence_first_screening,
+    evaluate_tbm_cbm_05_measurability_degradation_predictability_decision_logic,
+    evaluate_tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix,
+    evaluate_tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition,
+)
 from grading.evidence.thermocouple_cjc_anchor_policy import (
     THERMOCOUPLE_CJC_TOPIC_ID,
     evaluate_tc_01_seebeck_effect,
@@ -417,6 +427,34 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
         "rir_07_redundancy_limits_ccf_and_verification_boundary",
     ): ("bounded_rbd_importance_redundancy_relation", evaluate_rir_07_redundancy_limits_ccf_and_verification_boundary),
+    (
+        TBM_CBM_PRIORITY_TOPIC_ID,
+        "tbm_cbm_01_tbm_cbm_definition_and_trigger_basis",
+    ): ("tbm_cbm_bounded_relation_policy", evaluate_tbm_cbm_01_tbm_cbm_definition_and_trigger_basis),
+    (
+        TBM_CBM_PRIORITY_TOPIC_ID,
+        "tbm_cbm_02_failure_pattern_pf_interval_and_applicability",
+    ): ("tbm_cbm_bounded_relation_policy", evaluate_tbm_cbm_02_failure_pattern_pf_interval_and_applicability),
+    (
+        TBM_CBM_PRIORITY_TOPIC_ID,
+        "tbm_cbm_03_cost_structure_tradeoff_and_risk_comparison",
+    ): ("tbm_cbm_bounded_relation_policy", evaluate_tbm_cbm_03_cost_structure_tradeoff_and_risk_comparison),
+    (
+        TBM_CBM_PRIORITY_TOPIC_ID,
+        "tbm_cbm_04_asset_criticality_and_consequence_first_screening",
+    ): ("tbm_cbm_bounded_relation_policy", evaluate_tbm_cbm_04_asset_criticality_and_consequence_first_screening),
+    (
+        TBM_CBM_PRIORITY_TOPIC_ID,
+        "tbm_cbm_05_measurability_degradation_predictability_decision_logic",
+    ): ("tbm_cbm_bounded_relation_policy", evaluate_tbm_cbm_05_measurability_degradation_predictability_decision_logic),
+    (
+        TBM_CBM_PRIORITY_TOPIC_ID,
+        "tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix",
+    ): ("tbm_cbm_bounded_relation_policy", evaluate_tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix),
+    (
+        TBM_CBM_PRIORITY_TOPIC_ID,
+        "tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition",
+    ): ("tbm_cbm_bounded_relation_policy", evaluate_tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition),
 }
 
 
