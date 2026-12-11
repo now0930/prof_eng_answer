@@ -5,6 +5,10 @@ from __future__ import annotations
 import math
 
 from grading.scoring.grade_output_summarizer import summarize_grade_for_telegram
+from grading.scoring.structured_grade_report import (
+    _DEMAND_LABELS,
+    summarize_four_category_deductions,
+)
 
 
 def _logic_check_display_items(parsed):
@@ -754,6 +758,77 @@ def _format_result_core(parsed, sid=None, *, call_ollama_fn=None, summarize_fn=N
                 "- [점검 필요] LOW_EVIDENCE_RECALL: 표현 해석 미해결과 "
                 "다수 누락이 동시에 검출되어 evidence recall 점검이 필요합니다."
             )
+        has_rbd_diagnostics = any(
+            bool(parsed.get(key))
+            for key in (
+                "excluded_unrequested_anchors",
+                "question_alignment_evaluation",
+                "analysis_to_action_linkage_evaluation",
+                "technical_precision_findings",
+            )
+        )
+        if has_rbd_diagnostics:
+            excluded_anchors = [
+                str(a).strip() for a in (parsed.get("excluded_unrequested_anchors") or []) if str(a).strip()
+            ]
+            if excluded_anchors:
+                lines.append("- 문항 비관련 제외(감점 제외): " + ", ".join(excluded_anchors))
+            qa_eval = parsed.get("question_alignment_evaluation") or {}
+            qa_metrics = qa_eval.get("alignment_metrics") or {}
+            if qa_metrics:
+                covered = [
+                    _DEMAND_LABELS.get(str(d), str(d))
+                    for d in (qa_metrics.get("covered_demands") or [])
+                    if str(d).strip()
+                ]
+                missing = [
+                    _DEMAND_LABELS.get(str(d), str(d))
+                    for d in (qa_metrics.get("missing_demands") or [])
+                    if str(d).strip()
+                ]
+                covered_text = ", ".join(covered) if covered else "없음"
+                missing_text = ", ".join(missing) if missing else "없음"
+                core_ratio = float(qa_metrics.get("core_volume_ratio") or 0.0)
+                periph_ratio = float(qa_metrics.get("peripheral_volume_ratio") or 0.0)
+                lines.append(
+                    f"- [문제 vs 답안 키워드 대응] 반영: {covered_text} / 누락: {missing_text} "
+                    f"(핵심 {core_ratio:.0%} · 주변지식 {periph_ratio:.0%})"
+                )
+            lnk_eval = parsed.get("analysis_to_action_linkage_evaluation") or {}
+            lnk_stages = lnk_eval.get("linkage_stages") or {}
+            if lnk_stages:
+                mark = lambda v: "O" if v else "X"
+                lines.append(
+                    f"- [분석→판단→행동 구조] {lnk_eval.get('status')}({lnk_eval.get('evidence_level')}) — "
+                    f"분석:{mark(lnk_stages.get('analysis_stage'))} · "
+                    f"판단:{mark(lnk_stages.get('decision_stage'))} · "
+                    f"행동:{mark(lnk_stages.get('action_stage'))} · "
+                    f"연결:{mark(lnk_stages.get('explicit_chain_link'))}"
+                )
+            for finding in parsed.get("technical_precision_findings") or []:
+                if isinstance(finding, dict):
+                    lbl = str(finding.get("label") or finding.get("code") or "기술 정확성").strip()
+                    msg = str(finding.get("message") or "").strip()
+                    if msg:
+                        lines.append(f"- [기술 정확성 점검] {lbl}: {msg}")
+            four_cat = summarize_four_category_deductions(parsed)
+            four_cat_entries = [
+                (idx, title, four_cat.get(key) or [])
+                for idx, (key, title) in enumerate(
+                    (
+                        ("factual_errors", "사실관계 오류"),
+                        ("missing_requirements", "문제 요구사항 누락"),
+                        ("logic_flow_gaps", "논리 전개 부족"),
+                        ("pe_perspective_gaps", "기술사 관점·문제 중심성 부족"),
+                    ),
+                    start=1,
+                )
+                if four_cat.get(key)
+            ]
+            if four_cat_entries:
+                lines.append("- [감점 사유 4분류]")
+                for idx, title, items in four_cat_entries:
+                    lines.append(f"  ({idx}) {title}: " + " / ".join(items))
         lines.append("")
 
     rater_results = parsed.get("rater_results") or parsed.get("raters") or []

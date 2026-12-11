@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
-from typing import Callable
+from typing import Any, Callable
 
 from grading.evidence.dcs_plc_anchor_policy import (
     DCS_PLC_TOPIC_ID,
@@ -69,6 +69,7 @@ from grading.evidence.rbd_importance_redundancy_anchor_policy import (
     evaluate_rir_05_improvement_priority_holistic_criteria,
     evaluate_rir_06_evidence_based_redundancy_and_voting_selection,
     evaluate_rir_07_redundancy_limits_ccf_and_verification_boundary,
+    evaluate_rir_anchor_detailed,
 )
 from grading.evidence.thermocouple_cjc_anchor_policy import (
     THERMOCOUPLE_CJC_TOPIC_ID,
@@ -426,6 +427,7 @@ class AnchorDomainPolicyResult:
     clear_spans: bool = False
     clear_spans_on_missing: bool = False
     spans: list[dict[str, int]] | None = None
+    metadata: dict[str, Any] | None = None
 
 
 def apply_anchor_domain_policy(
@@ -441,6 +443,7 @@ def apply_anchor_domain_policy(
     clear_spans = False
     clear_spans_on_missing = False
     spans: list[dict[str, int]] | None = None
+    metadata: dict[str, Any] | None = None
     matched_any = False
 
     bounded = BOUNDED_RELATION_POLICIES.get(key)
@@ -453,7 +456,24 @@ def apply_anchor_domain_policy(
     bounded_span = BOUNDED_SPAN_RELATION_POLICIES.get(key)
     if bounded_span is not None:
         evidence_mode, span_evaluator = bounded_span
-        status, spans = span_evaluator(answer_text)
+        if topic_id == RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID:
+            detail = evaluate_rir_anchor_detailed(anchor_id, answer_text)
+            status = detail["status"]
+            spans = detail["spans"]
+            metadata = {
+                key_name: detail[key_name]
+                for key_name in (
+                    "evidence_level",
+                    "concept_detected",
+                    "technical_correctness",
+                    "detected_terms",
+                    "sub_evidence",
+                    "asr_candidates_used",
+                    "evidence_recall_notes",
+                )
+            }
+        else:
+            status, spans = span_evaluator(answer_text)
         clear_spans_on_missing = True
         matched_any = True
 
@@ -474,4 +494,5 @@ def apply_anchor_domain_policy(
         clear_spans=clear_spans,
         clear_spans_on_missing=clear_spans_on_missing,
         spans=spans,
+        metadata=metadata,
     )
