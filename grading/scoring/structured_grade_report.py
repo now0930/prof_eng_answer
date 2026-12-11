@@ -12,7 +12,113 @@ from __future__ import annotations
 
 from typing import Any, Mapping
 
+from grading.evidence.rbd_importance_redundancy_anchor_policy import RIR_REQUIREMENT_META
 from grading.evidence.thermocouple_cjc_anchor_policy import TC_CJC_REQUIREMENT_META
+
+_REQUIREMENT_META: dict[str, dict[str, str]] = {
+    **TC_CJC_REQUIREMENT_META,
+    **RIR_REQUIREMENT_META,
+}
+
+_DEMAND_LABELS: dict[str, str] = {
+    "importance_analysis": "부품 중요도 분석",
+    "necessity_purpose": "중요도 분석 필요성·목적",
+    "result_utilization_priority": "분석 결과 활용·우선순위",
+    "improvement_redundancy": "신뢰도 개선·중복설계",
+    "rbd_procedure": "RBD 작성 절차",
+}
+
+
+def summarize_four_category_deductions(grade: Mapping[str, Any]) -> dict[str, list[str]]:
+    """Group diagnostic deduction reasons into 4 non-scoring learner feedback categories."""
+    factual_errors: list[str] = []
+    missing_requirements: list[str] = []
+    logic_flow_gaps: list[str] = []
+    pe_perspective_gaps: list[str] = []
+
+    requirements = list(grade.get("requirements") or [])
+    mention_only_codes: list[str] = []
+
+    for row in requirements:
+        if not isinstance(row, Mapping):
+            continue
+        req_id = str(row.get("requirement_id") or "").strip()
+        status = str(row.get("status") or "").strip()
+        meta = _REQUIREMENT_META.get(req_id, {})
+        code = meta.get("code") or req_id
+        label = meta.get("label") or req_id
+
+        if status == "WRONG":
+            factual_errors.append(f"[{code}] {label}")
+        elif status == "MISSING" and req_id not in {
+            "rir_08_question_alignment",
+            "rir_09_analysis_to_action_linkage",
+        }:
+            missing_requirements.append(f"[{code}] {label}")
+        elif (
+            status == "PARTIAL"
+            and str(row.get("evidence_level") or "") == "MENTION"
+            and req_id not in {"rir_08_question_alignment", "rir_09_analysis_to_action_linkage"}
+        ):
+            mention_only_codes.append(f"[{code}] {label}")
+
+    for finding in grade.get("technical_precision_findings") or []:
+        if not isinstance(finding, Mapping):
+            continue
+        lbl = str(finding.get("label") or finding.get("code") or "기술 정확성 오류").strip()
+        msg = str(finding.get("message") or "").strip()
+        factual_errors.append(f"{lbl}: {msg}" if msg else lbl)
+
+    qa_eval = grade.get("question_alignment_evaluation") or {}
+    qa_metrics = qa_eval.get("alignment_metrics") or {}
+    missing_demands = [
+        _DEMAND_LABELS.get(str(d), str(d))
+        for d in (qa_metrics.get("missing_demands") or [])
+        if str(d).strip()
+    ]
+    if missing_demands:
+        missing_requirements.append("미충족 문항 요구 축: " + ", ".join(missing_demands))
+
+    lnk_eval = grade.get("analysis_to_action_linkage_evaluation") or {}
+    lnk_status = str(lnk_eval.get("status") or "").strip()
+    if lnk_eval and lnk_status != "SATISFIED":
+        stages = lnk_eval.get("linkage_stages") or {}
+        missing_stages = [
+            name
+            for flag_key, name in (
+                ("analysis_stage", "정량·구조 중요도 분석"),
+                ("decision_stage", "의사결정·우선순위 근거"),
+                ("action_stage", "개선·중복 수단"),
+                ("explicit_chain_link", "분석→판단→행동 인과 연결"),
+            )
+            if not stages.get(flag_key)
+        ]
+        if missing_stages:
+            logic_flow_gaps.append(
+                f"분석→판단→행동 연결 미흡 ({', '.join(missing_stages)} 보완 필요)"
+            )
+    if mention_only_codes:
+        logic_flow_gaps.append("단순 언급(MENTION) 수준 항목: " + ", ".join(mention_only_codes))
+
+    if qa_metrics.get("knowledge_centric_drift"):
+        core_ratio = float(qa_metrics.get("core_volume_ratio") or 0.0)
+        periph_ratio = float(qa_metrics.get("peripheral_volume_ratio") or 0.0)
+        pe_perspective_gaps.append(
+            f"개념 부족보다 문제 중심 사고 부족 (핵심 비중 {core_ratio:.0%} · 주변 지식 비중 {periph_ratio:.0%}; '이 내용이 문제 풀이에 직접 필요한가?' 점검 필요)"
+        )
+
+    bd = _breakdown_map(grade)
+    if "D_engineering_judgment" in bd and bd["D_engineering_judgment"][0] < 1.5:
+        pe_perspective_gaps.append(
+            "공학적 판단 근거(D) 부족 (선정 기준·운전 조건·트레이드오프 보완 필요)"
+        )
+
+    return {
+        "factual_errors": factual_errors,
+        "missing_requirements": missing_requirements,
+        "logic_flow_gaps": logic_flow_gaps,
+        "pe_perspective_gaps": pe_perspective_gaps,
+    }
 
 
 def _breakdown_map(grade: Mapping[str, Any]) -> dict[str, tuple[float, float]]:
@@ -101,12 +207,38 @@ def format_structured_grade_report(
     requirements = list(grade.get("requirements") or [])
     for row in requirements:
         req_id = str(row.get("requirement_id") or "")
-        meta = TC_CJC_REQUIREMENT_META.get(req_id, {})
+        meta = _REQUIREMENT_META.get(req_id, {})
         code = meta.get("code") or req_id
         label = meta.get("label") or req_id
         status = str(row.get("status") or "")
+        level = str(row.get("evidence_level") or "").strip()
+        level_tag = f" (수준: {level})" if level else ""
         reason = _status_reason(row, meta)
-        lines.append(f"- [{code}] {label}: **{status}** — {reason}")
+        lines.append(f"- [{code}] {label}: **{status}**{level_tag} — {reason}")
+
+    asr_candidates = list((grade.get("asr_normalization_candidates") or {}).get("candidates") or [])
+    if asr_candidates:
+        lines.append("- 음성인식/표기 정규화 후보 기록:")
+        for cand in asr_candidates:
+            span = cand.get("source_span") or {}
+            lines.append(
+                f"  - 원문 `{cand.get('raw_text')}` [{span.get('start')}:{span.get('end')}]"
+                f" → 후보 `{cand.get('normalized_candidate')}`"
+                f" (신뢰도 {cand.get('confidence')}, 판정 {cand.get('decision')}: {cand.get('reason')})"
+            )
+
+    excluded_anchors = list(grade.get("excluded_unrequested_anchors") or [])
+    if excluded_anchors:
+        lines.append("- 문항 비관련 제외 항목(감점 제외): " + ", ".join(excluded_anchors))
+
+    qa_eval = grade.get("question_alignment_evaluation") or {}
+    qa_metrics = qa_eval.get("alignment_metrics") or {}
+    if qa_metrics:
+        lines.append(
+            f"- [문제 대응도 진단] 요구 대응률 {float(qa_metrics.get('demand_coverage_ratio') or 0.0):.0%}, "
+            f"핵심 내용 비중 {float(qa_metrics.get('core_volume_ratio') or 0.0):.0%}, "
+            f"주변 지식 비중 {float(qa_metrics.get('peripheral_volume_ratio') or 0.0):.0%}"
+        )
 
     score_evidence = (grade.get("deterministic_score") or {}).get("score_evidence") or {}
     d_reason = (score_evidence.get("engineering_judgment") or {}).get("reason")
@@ -124,12 +256,41 @@ def format_structured_grade_report(
         row for row in requirements
         if str(row.get("status") or "") in {"WRONG", "PARTIAL", "MISSING", "UNRESOLVED"}
     ]
-    if not deduction_rows:
+    precision_findings = list(grade.get("technical_precision_findings") or [])
+    has_diagnostic_context = any(
+        bool(grade.get(k))
+        for k in (
+            "question_alignment_evaluation",
+            "analysis_to_action_linkage_evaluation",
+            "technical_precision_findings",
+            "excluded_unrequested_anchors",
+        )
+    )
+    if has_diagnostic_context:
+        four_cat = summarize_four_category_deductions(grade)
+        four_cat_lines: list[str] = []
+        for idx, (key, title) in enumerate(
+            (
+                ("factual_errors", "사실관계 오류"),
+                ("missing_requirements", "문제 요구사항 누락"),
+                ("logic_flow_gaps", "논리 전개 부족"),
+                ("pe_perspective_gaps", "기술사 관점·문제 중심성 부족"),
+            ),
+            start=1,
+        ):
+            items = four_cat.get(key) or []
+            if items:
+                four_cat_lines.append(f"- ({idx}) {title}: " + " / ".join(items))
+        if four_cat_lines:
+            lines.append("### 감점 사유 4분류 요약")
+            lines.extend(four_cat_lines)
+            lines.append("")
+    if not deduction_rows and not precision_findings:
         lines.append("- 확인된 요구사항 감점 항목 없음.")
     else:
         for row in deduction_rows:
             req_id = str(row.get("requirement_id") or "")
-            meta = TC_CJC_REQUIREMENT_META.get(req_id, {})
+            meta = _REQUIREMENT_META.get(req_id, {})
             code = meta.get("code") or req_id
             label = meta.get("label") or req_id
             status = str(row.get("status") or "")
@@ -157,6 +318,12 @@ def format_structured_grade_report(
                 axis = "B 요구사항 충족도 감점 (내용 누락)"
                 detail = meta.get("missing_concept") or f"{label} 내용 누락"
             lines.append(f"- [{code}] {label} ({status} / {axis}): {detail}")
+        for finding in precision_findings:
+            ev = str(finding.get("evidence_text") or "").strip()
+            quote_part = f"작성 문장: \"{ev}\" → " if ev else ""
+            lines.append(
+                f"- [기술 정확성 점검: {finding.get('label')}] {quote_part}{finding.get('message')}"
+            )
     lines.append("")
 
     # ④ 보완 부분
@@ -171,7 +338,7 @@ def format_structured_grade_report(
     else:
         for row in remediation_rows:
             req_id = str(row.get("requirement_id") or "")
-            meta = TC_CJC_REQUIREMENT_META.get(req_id, {})
+            meta = _REQUIREMENT_META.get(req_id, {})
             code = meta.get("code") or req_id
             label = meta.get("label") or req_id
             lines.append(f"### [{code}] {label}")

@@ -21,6 +21,10 @@ from .fact_anchor_domain_policies import (
 from .fact_anchor_scoring_exclusions import excluded_from_scoring
 from .keyword_explanation_evaluator import evaluate_anchor_keyword_explanation
 from .priority_anchor_relations import relation_evidence
+from .rbd_importance_redundancy_anchor_policy import (
+    evaluate_rbd_importance_subrequirements,
+    select_rbd_importance_redundancy_scope,
+)
 from .thermocouple_cjc_anchor_policy import (
     evaluate_thermocouple_cjc_subrequirements,
     select_thermocouple_cjc_scope,
@@ -301,6 +305,9 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
             "reason": "thermocouple_cjc_granular_scope",
             "selected_anchor_count": len(tc_cjc_scope),
         }
+    rbd_scope = select_rbd_importance_redundancy_scope(topic_path.name, question_text)
+    if rbd_scope is not None:
+        return rbd_scope
     if not model_answer_path.is_file():
         return set(), {"mode": "scope_unresolved", "reason": "question_contract_unavailable"}
     payload = json.loads(model_answer_path.read_text(encoding="utf-8"))
@@ -649,7 +656,7 @@ def evaluate_fact_anchor_requirements(
                 linked_claims=claims,
             )
             keyword_explanations.append(kw_eval)
-            requirements.append({
+            req_row: dict[str, Any] = {
                 "owner_topic_id": topic_id,
                 "requirement_id": anchor_id,
                 # This is the approved source-owned requirement description,
@@ -677,7 +684,10 @@ def evaluate_fact_anchor_requirements(
                     answer_text[span["start"]:span["end"]] if span is not None else ""
                 ),
                 "keyword_explanation": kw_eval,
-            })
+            }
+            if domain_policy is not None and domain_policy.metadata:
+                req_row.update(domain_policy.metadata)
+            requirements.append(req_row)
         existing_ids = {
             str(row.get("requirement_id") or "")
             for row in requirements
@@ -685,6 +695,11 @@ def evaluate_fact_anchor_requirements(
         }
         requirements.extend(
             evaluate_thermocouple_cjc_subrequirements(
+                topic_id, question_text, answer_text, existing_ids,
+            )
+        )
+        requirements.extend(
+            evaluate_rbd_importance_subrequirements(
                 topic_id, question_text, answer_text, existing_ids,
             )
         )
@@ -780,7 +795,7 @@ def augment_requirement_evaluation(
             enriched_base.append(row)
             continue
         recall_floor_applied = _lexical_recall_supported(row, lexical)
-        enriched_base.append({
+        enriched_row = {
             **row,
             # A strong source-owned lexical match proves that the requirement
             # was addressed, but not that every canonical relation is correct.
@@ -799,7 +814,21 @@ def augment_requirement_evaluation(
             ),
             "lexical_recall_floor_applied": recall_floor_applied,
             "keyword_explanation": lexical.get("keyword_explanation"),
-        })
+        }
+        for meta_key in (
+            "evidence_level",
+            "concept_detected",
+            "technical_correctness",
+            "detected_terms",
+            "sub_evidence",
+            "asr_candidates_used",
+            "evidence_recall_notes",
+            "alignment_metrics",
+            "linkage_stages",
+        ):
+            if meta_key in lexical:
+                enriched_row[meta_key] = lexical[meta_key]
+        enriched_base.append(enriched_row)
     output["requirements"] = enriched_base + [
         row for row in fact_anchor_evaluation.get("requirements", [])
         if (row.get("owner_topic_id"), row.get("requirement_id")) not in existing

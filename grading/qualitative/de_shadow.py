@@ -128,7 +128,9 @@ def _prompt(question: str, answer: str, abc_result: Mapping[str, Any], topic_con
             "A/B/C가 WRONG 또는 MISSING으로 판정한 주장은 D/E 가점 근거가 될 수 없습니다. "
             "SATISFIED 또는 PARTIAL 근거가 있어도 판단·근거·한계를 답안이 실제로 설명한 만큼만 평가하세요. "
             "D 기술적 판단은 보수적으로 평가하며, 적용 조건과 운전 대책, 구체적 유지보수 근거가 있을 때만 점수를 부여하세요. "
-            "자가진단(self-diagnosis)만으로 SIL 등급 충족을 주장하는 문구는 가점 근거로 사용할 수 없습니다."
+            "자가진단(self-diagnosis)만으로 SIL 등급 충족을 주장하는 문구는 가점 근거로 사용할 수 없습니다. "
+            "D1~D3 평가 시에는 답안에 '분석 → 판단 → 행동' 연결 논리와 공학적 선택 근거가 있는지를 우선 확인하고, "
+            "문제에서 요구하지 않은 특정 설비 예시(예: 특정 기기명·임의 수치)를 가정하지 않았다는 이유만으로 감점하지 마세요."
         ),
         "scoring_example_version": EXAMPLE_VERSION,
         "scoring_examples": scoring_examples(),

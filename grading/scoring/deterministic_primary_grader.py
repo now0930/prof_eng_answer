@@ -18,6 +18,13 @@ from grading.scoring.emc_no_gain_guard import (
     cap_score_to_counterfactual, strip_detected_emc_error_units,
 )
 from grading.routing.deterministic_topic_router import route_question_topics
+from grading.evidence.asr_term_normalizer import extract_asr_normalization_candidates
+from grading.evidence.rbd_importance_redundancy_anchor_policy import (
+    RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
+    detect_rbd_technical_precision_findings,
+    evaluate_rir_08_question_alignment,
+    evaluate_rir_09_analysis_to_action_linkage,
+)
 from grading.evidence.engineering_invariant_evaluator import evaluate_engineering_invariants
 from grading.evidence.fact_anchor_evidence_adapter import (
     augment_requirement_evaluation,
@@ -584,6 +591,10 @@ def grade_deterministically(
             " 문제의 복합 요구 영역 일부를 승인된 Fact Anchor 범위에 연결하지 못했습니다."
             " 표시 점수는 잠정이며, 누락 요구로 확정하지 않고 문항 범위 검토를 보류합니다."
         )
+    asr_normalization_audit = extract_asr_normalization_candidates(
+        answer_text,
+        topic_id=route["primary_topic_id"],
+    )
     reported_requirements = []
     for row in requirements["requirements"]:
         requirement_id = str(row.get("requirement_id") or "")
@@ -619,6 +630,54 @@ def grade_deterministically(
         status: sum(row.get("status") == status for row in reported_requirements)
         for status in ("SATISFIED", "PARTIAL", "WRONG", "MISSING", "UNRESOLVED")
     }
+    level_rows = [row for row in reported_requirements if row.get("evidence_level")]
+    evidence_level_summary = (
+        {
+            "score_effect": "none",
+            "counts": {
+                level: sum(row.get("evidence_level") == level for row in level_rows)
+                for level in ("NONE", "MENTION", "EXPLAIN", "APPLY", "JUSTIFY")
+            },
+        }
+        if level_rows
+        else None
+    )
+    rbd_diagnostics: dict[str, Any] = {}
+    if route["primary_topic_id"] == RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID:
+        rir08_diag = evaluate_rir_08_question_alignment(
+            question_text,
+            answer_text,
+            asr_audit=asr_normalization_audit,
+        )
+        rir09_diag = evaluate_rir_09_analysis_to_action_linkage(
+            answer_text,
+            asr_audit=asr_normalization_audit,
+        )
+        excluded_anchors: list[str] = []
+        for sel in scope_selections:
+            for item in sel.get("excluded_unrequested_anchors") or []:
+                if str(item) not in excluded_anchors:
+                    excluded_anchors.append(str(item))
+        precision_findings = detect_rbd_technical_precision_findings(
+            answer_text,
+            asr_audit=asr_normalization_audit,
+        )
+        rbd_diagnostics = {
+            "question_alignment_evaluation": {
+                "status": rir08_diag["status"],
+                "evidence_level": rir08_diag["evidence_level"],
+                "alignment_metrics": rir08_diag["alignment_metrics"],
+                "notes": rir08_diag["evidence_recall_notes"],
+            },
+            "analysis_to_action_linkage_evaluation": {
+                "status": rir09_diag["status"],
+                "evidence_level": rir09_diag["evidence_level"],
+                "linkage_stages": rir09_diag["linkage_stages"],
+                "notes": rir09_diag["evidence_recall_notes"],
+            },
+            "technical_precision_findings": precision_findings,
+            **({"excluded_unrequested_anchors": excluded_anchors} if excluded_anchors else {}),
+        }
     result = {
         "version": VERSION,
         "marker": MARKER,
@@ -664,6 +723,9 @@ def grade_deterministically(
         "symbolic_formula_evidence": extraction.get("symbolic_formula_candidates", []),
         "requirements": reported_requirements,
         "requirement_summary": reported_requirement_summary,
+        "asr_normalization_candidates": asr_normalization_audit,
+        **({"evidence_level_summary": evidence_level_summary} if evidence_level_summary is not None else {}),
+        **rbd_diagnostics,
         "canonical_promotion": requirements.get("canonical_promotion", {}),
         "keyword_explanation_evaluation": requirements.get(
             "keyword_explanation_evaluation",
