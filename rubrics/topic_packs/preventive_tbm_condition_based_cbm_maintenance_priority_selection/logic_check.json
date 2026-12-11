@@ -1,0 +1,90 @@
+{
+  "topic_id": "preventive_tbm_condition_based_cbm_maintenance_priority_selection",
+  "title": "예방보전(TBM)과 상태기반보전(CBM)의 차이점 및 적용 우선순위 선정방안",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "DESIGN_EVALUATION",
+    "topic_name": "예방보전(TBM)과 상태기반보전(CBM)의 차이점 및 적용 우선순위 선정방안",
+    "topic_aliases": [
+      "예방보전과 상태기반보전",
+      "예방보전 상태기반보전",
+      "시간기반보전 상태기반보전",
+      "TBM과 CBM",
+      "TBM CBM 차이점",
+      "TBM CBM 비교",
+      "상태기반보전 적용 우선순위",
+      "CBM 적용 우선순위",
+      "예방보전 상태기반보전 우선순위",
+      "preventive_tbm_condition_based_cbm_maintenance_priority_selection"
+    ],
+    "question_type": "IMPLEMENTATION_EVALUATION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "TBM(시간·주기 트리거, 마모형 수명 분포 기반)과 CBM(물리적 상태 감시 트리거, P-F 구간·열화 추적 기반)의 성립 조건 및 비용 구조(과잉보전 vs 초기 센서·진단 투자) 대비",
+      "설비 중요도·고장 결과(Plant Shutdown·안전·다운타임) 선행 평가 → 비중요 설비 CM 분리 → 중요 설비 내 열화 추적 가능성(CBM) vs 마모 수명 모델 R(t) 기반 TBM vs 급작 파단 재설계/이중화 분기 논리",
+      "예비품·교체시간·LCC를 반영한 단계적 선정 절차와 적용 후 실적 모니터링·피드백 기반 보전 기법 동적 전환(PDCA)"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "ISO 14224·IEC 60300-3-11 기준 TBM/CBM 트리거 기준축, 마모형 vs 무작위 고장 패턴, P-F 구간 및 LCC 비용 구조 상충관계",
+      "설비 중요도·고장 영향 선행 스크리닝과 중요 설비 내 상태 측정·열화 추적 가능성 및 수명 모델(R(t)) 유무에 따른 CBM/TBM/재설계 분기 논리",
+      "분석→판단→전략배정의 단계적 우선순위 선정 절차 및 적용 후 모니터링·피드백 기반 전략 전환"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "tcbm_e001_tbm_cbm_trigger_basis_inverted_or_conflated",
+        "description": "기준축 오류(TCBM-E001): TBM(시간·주기 기준)과 CBM(물리적 상태 감시 기준)의 트리거 기준축을 반대로 설명하거나, CBM을 고장 발생 후 복구하는 사후보전(CM)과 동일시한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "tcbm_e002_cbm_unconditionally_superior_or_cheaper",
+        "description": "비용·우월성 과장 오류(TCBM-E002): 설비 중요도·초기 센서/진단 투자비·열화 측정 가능성과 무관하게 CBM이 모든 설비에서 무조건 가장 저렴하거나 항상 우월하다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "tcbm_e003_cbm_applied_without_detectable_degradation_or_pf",
+        "description": "성립조건 오류(TCBM-E003): 측정 가능한 상태 변화나 열화 징후(P-F 구간)가 전혀 없는 갑작스러운 파단·순수 무작위 고장도 CBM만으로 사전 포착·예방할 수 있다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "tcbm_e004_tbm_without_life_model_or_inverted_rt_logic",
+        "description": "수명모델 논리 오류(TCBM-E004): 신뢰도·수명 모델(R(t)·MTBF)을 알 수 없거나 적용이 어려울수록 TBM이 적합하다고 논리를 역전하거나, 마모 경향 없는 무작위 고장에 주기 교체가 최선이라고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "tcbm_e005_priority_by_price_or_sensor_count_only",
+        "description": "우선순위 기준 오류(TCBM-E005): 설비 중요도·고장 결과나 열화 추적 가능성을 배제한 채 설비 구매 단가나 설치된 센서 수 하나만으로 적용 우선순위가 결정된다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "tcbm_e006_fixed_strategy_or_all_rtf_ignore_feedback",
+        "description": "운영·피드백 오류(TCBM-E006): 한 번 정한 TBM/CBM 전략은 운전 조건·데이터가 변해도 변경할 수 없다고 보거나, 모든 설비는 고장 후 수리(CM/Run-to-Failure)만 수행하면 된다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      }
+    ],
+    "safe_conditions": [
+      "CBM이 불필요한 부품 교체와 비계획 다운타임을 줄여 유지보수 수행비용을 낮출 수 있음을 설명하면서, 초기 센서·진단 투자비와 적용 대상 선별(LCC)이 필요함을 병기한다.",
+      "중요 설비 중 진동·온도·전류 등 상태 측정과 열화 추적이 불가능하지만 신뢰할 수 있는 마모형 수명 모델(R(t)·MTBF)이 존재할 때 선제적 주기교체(TBM)를 선정한다.",
+      "오개념을 인용한 뒤 교정·부정하는 문장은 오류 주장으로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "CBM이 불필요한 교체를 줄여 수행 비용이 낮아질 수 있다는 일반 비교 서술을 '조건 무관 무조건 저렴' 오류로 오판하지 않는다.",
+      "고장 영향이 작거나 열화 예측이 불가능하고 마모 수명 모델이 있는 설비에 TBM이나 CM을 선택하는 서술을 오답으로 판정하지 않는다.",
+      "오개념을 인용한 뒤 부정·교정하는 표현(예: '수명 모델 R(t)을 모를 때 TBM이 최선인 것은 아니다', '센서 수만으로 우선순위를 정할 수 없다')은 오답으로 판정하지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "예방보전(TBM)과 상태기반보전(CBM) 차이점 및 적용 우선순위 선정방안 Topic Pack의 TCBM-E001~TCBM-E006 오답·과장 판정 규칙 반영"
+  ]
+}
