@@ -81,6 +81,10 @@ from grading.evidence.tbm_cbm_maintenance_priority_anchor_policy import (
     evaluate_tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix,
     evaluate_tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition,
 )
+from grading.evidence.temperature_measurement_error_anchor_policy import (
+    TEMPERATURE_ERROR_TOPIC_ID,
+    evaluate_temperature_error_misconception,
+)
 from grading.evidence.thermocouple_cjc_anchor_policy import (
     THERMOCOUPLE_CJC_TOPIC_ID,
     evaluate_tc_01_seebeck_effect,
@@ -514,6 +518,14 @@ def apply_anchor_domain_policy(
             status, spans = span_evaluator(answer_text)
         clear_spans_on_missing = True
         matched_any = True
+
+    if topic_id == TEMPERATURE_ERROR_TOPIC_ID:
+        misconception = evaluate_temperature_error_misconception(anchor_id, answer_text)
+        if misconception is not None:
+            status, spans = misconception
+            evidence_mode = "bounded_temperature_error_misconception_guard"
+            clear_spans_on_missing = True
+            matched_any = True
 
     rejected_pattern = REJECTED_CLAUSE_POLICIES.get(key)
     if rejected_pattern is not None and any(

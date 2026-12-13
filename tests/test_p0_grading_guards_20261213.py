@@ -59,3 +59,43 @@ def test_normal_declarative_answer_remains_separated_and_gradable() -> None:
     boundary = normalized["question_answer_boundary"]
     assert boundary["question_answer_separated"] is True
     assert boundary["manual_review_required"] is False
+
+
+def test_temperature_error_misconception_marked_wrong_and_fails() -> None:
+    question = "온도 측정 시 열전달에 의한 측정오차의 발생 원인과 저감 대책에 대하여 설명하시오."
+    misconception_answer = (
+        "온도 측정오차는 센서 교정만 정확히 하면 대부분 해결된다.\n"
+        "보호관을 설치하면 센서가 보호되므로 항상 측정 정확도가 향상된다.\n"
+        "전도, 대류, 복사는 온도센서 오차와 큰 관계가 없고,\n"
+        "담금 깊이는 대략 80mm 정도만 확보하면 모든 현장에서 충분하다.\n"
+        "대책은 센서를 좋은 제품으로 교체하고 정기 교정을 하면 된다."
+    )
+    grade = grade_deterministically(
+        question_text=question,
+        answer_text=misconception_answer,
+    )
+    by_id = {row["requirement_id"]: row["status"] for row in grade["requirements"]}
+    assert by_id["temperature_heat_transfer_error_paths"] == "WRONG"
+    assert by_id["temperature_error_reduction_measures"] == "WRONG"
+    assert grade["official_pass_met"] is False
+    assert grade["verdict"] == "FAIL"
+    assert grade["total_score"] < 10.0
+
+
+def test_temperature_error_valid_answer_with_rebuttal_not_marked_wrong() -> None:
+    question = "온도 측정 시 열전달에 의한 측정오차의 발생 원인과 저감 대책에 대하여 설명하시오."
+    valid_answer = (
+        "1. 전도·대류·복사 열교환\n"
+        "온도센서는 대상 유체와의 대류, 보호관 및 줄기 전도, 주변 벽면과의 복사 열교환 결과로 측정온도가 결정된다.\n"
+        "따라서 센서 교정만 하면 해결된다는 주장은 잘못이다.\n"
+        "2. 저감 대책\n"
+        "담금 깊이를 충분히 확보하고 복사 차폐 및 단열, 유속 고려, 보호관 열저항 검토와 보정·교정을 병행한다."
+    )
+    grade = grade_deterministically(
+        question_text=question,
+        answer_text=valid_answer,
+    )
+    by_id = {row["requirement_id"]: row["status"] for row in grade["requirements"]}
+    assert by_id["temperature_heat_transfer_error_paths"] == "SATISFIED"
+    assert by_id["temperature_error_reduction_measures"] != "WRONG"
+
