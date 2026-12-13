@@ -114,7 +114,16 @@ def _ontology_subject_hits(question_text: str) -> dict[str, list[dict[str, str]]
     return hits
 
 
-_SUPPLEMENTARY_ROUTING_ALIASES: dict[str, tuple[str, ...]] = {}
+_SUPPLEMENTARY_ROUTING_ALIASES: dict[str, tuple[str, ...]] = {
+    "radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error": (
+        "레이더 액위계",
+        "레이더식 레벨계",
+        "레이더 레벨계",
+        "FMCW",
+        "radar level gauge",
+        "radar level",
+    ),
+}
 
 
 def _pack_candidates(question_text: str) -> list[dict[str, Any]]:

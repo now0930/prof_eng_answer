@@ -145,3 +145,19 @@ def test_sil_correct_and_rebutted_demand_frequency_claims_have_no_violation() ->
     assert evaluate_engineering_invariants(rebutted_answer, topic_ids=[topic])["violations"] == []
 
 
+def test_radar_level_gauge_fmcw_pulse_and_ocr_variant_route_to_radar_topic() -> None:
+    from grading.routing.deterministic_topic_router import route_question_topics
+
+    radar_topic = "radar_level_gauge_fmcw_pulse_distance_level_dielectric_constant_false_echo_installation_error"
+    passive_topic = "passive_sensor_resistive_capacitive_inductive_transduction"
+
+    clean_q = "레이더 액위계의 FMCW 방식과 펄스 방식 측정 원리 비교 및 저유전율 매질 신뢰성 확보방안"
+    ocr_q = "레이더 액위계의 FMCM 방식과 덜스 방식 측정 원리 비교, 유전율이 낮은 매질"
+    passive_q = "정전용량형 센서의 유전율 변화에 따른 변환 원리"
+
+    assert route_question_topics(clean_q)["primary_topic_id"] == radar_topic
+    assert route_question_topics(ocr_q)["primary_topic_id"] == radar_topic
+    assert route_question_topics(passive_q)["primary_topic_id"] == passive_topic
+
+
+
