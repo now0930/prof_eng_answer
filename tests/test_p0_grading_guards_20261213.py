@@ -99,3 +99,49 @@ def test_temperature_error_valid_answer_with_rebuttal_not_marked_wrong() -> None
     assert by_id["temperature_heat_transfer_error_paths"] == "SATISFIED"
     assert by_id["temperature_error_reduction_measures"] != "WRONG"
 
+
+def test_sil_inverted_demand_frequency_pfdavg_pfh_triggers_fatal_invariant() -> None:
+    from grading.evidence.engineering_invariant_evaluator import evaluate_engineering_invariants
+
+    question = "과압을 고려한 SIS 적용 시 SIL 결정 방법과 안전무결성 확보 대책을 설명하시오."
+    inverted_answer = (
+        "1. SIL 지표 선정\n"
+        "고장 빈도가 높은 설비는 평균 고장 확률(PFDavg), 낮은 설비는 시간당 고장 확률(PFH)로 계산한다.\n"
+        "2. 결론\n"
+        "위험 감소 요구에 맞춰 목표 SIL을 설정한다."
+    )
+    inv = evaluate_engineering_invariants(
+        inverted_answer,
+        topic_ids=["sil_target_determination_risk_reduction_and_lifecycle"],
+    )
+    assert "DEMAND_MODE_DIAGNOSTIC_ROLE_CONFUSION" in {row["code"] for row in inv["violations"]}
+
+    grade = grade_deterministically(
+        question_text=question,
+        answer_text=inverted_answer,
+    )
+    assert grade["verdict"] == "NEEDS_CORRECTION"
+    assert grade["official_pass_met"] is False
+    assert grade["total_score"] <= 13.0
+    assert any(
+        row.get("invariant_code") == "DEMAND_MODE_DIAGNOSTIC_ROLE_CONFUSION"
+        and row.get("severity") == "fatal"
+        for row in grade["logic_check_evaluation"]["findings"]
+    )
+
+
+def test_sil_correct_and_rebutted_demand_frequency_claims_have_no_violation() -> None:
+    from grading.evidence.engineering_invariant_evaluator import evaluate_engineering_invariants
+
+    topic = "sil_target_determination_risk_reduction_and_lifecycle"
+    correct_answer = (
+        "저요구 모드(요구 빈도가 낮은 설비)는 평균 고장 확률(PFDavg), "
+        "고요구·연속 모드(빈도가 높은 설비)는 시간당 고장 확률(PFH)을 적용한다."
+    )
+    rebutted_answer = (
+        "고장 빈도가 높은 설비는 평균 고장 확률, 낮은 설비는 시간당 고장 확률로 계산한다는 주장은 틀리다."
+    )
+    assert evaluate_engineering_invariants(correct_answer, topic_ids=[topic])["violations"] == []
+    assert evaluate_engineering_invariants(rebutted_answer, topic_ids=[topic])["violations"] == []
+
+
