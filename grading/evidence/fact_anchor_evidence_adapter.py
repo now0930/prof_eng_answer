@@ -193,6 +193,35 @@ def _strip_question_echo_headings(answer_text: str, question_text: str) -> str:
     return "\n".join(kept_lines)
 
 
+_PROMPT_CONDITION_HEADER_RE = re.compile(
+    r"^\s*(?:답안\s*작성\s*조건|작성\s*조건|답안\s*조건|평가\s*조건|유의\s*사항)\s*[:：]?\s*$"
+)
+_IMPERATIVE_EXAM_DIRECTIVE_RE = re.compile(
+    r"(?:설명|제시|기술|논|포함|비교|서술|작성|구분|검토|평가|도출|산정|정리)"
+    r"(?:하여\s*(?:설명|제시|기술|서술|논|비교))?"
+    r"(?:하시오|하십시오|하라)\s*[.!?]?\s*$"
+)
+
+
+def _is_exam_directive_line(line: str) -> bool:
+    stripped = line.strip()
+    return bool(
+        stripped
+        and (
+            _PROMPT_CONDITION_HEADER_RE.match(stripped)
+            or _IMPERATIVE_EXAM_DIRECTIVE_RE.search(stripped)
+        )
+    )
+
+
+def _strip_exam_directives(answer_text: str) -> str:
+    """Drop prompt condition headers and imperative exam-directive lines."""
+    return "\n".join(
+        line for line in answer_text.splitlines()
+        if not _is_exam_directive_line(line)
+    )
+
+
 @lru_cache(maxsize=1)
 def _ontology_concept_alias_keys() -> frozenset[str]:
     concepts_path = ROOT / "grading_ontology/engineering_concepts.json"
@@ -399,6 +428,7 @@ def _source_spans(
     *,
     limit: int = 5,
     reference_text: str = "",
+    skip_exam_directives: bool = True,
 ) -> list[dict[str, int]]:
     """Locate relevant original lines; do not confuse a topic mention with a proof.
 
@@ -413,6 +443,9 @@ def _source_spans(
     for line in answer_text.splitlines(keepends=True):
         end = start + len(line.rstrip("\r\n"))
         content = answer_text[start:end]
+        if skip_exam_directives and _is_exam_directive_line(content):
+            start += len(line)
+            continue
         hits = [term for term in matched_terms if _term_present(term, _normalize(content))]
         if hits:
             # A heading can establish a subject, but a substantive sentence
@@ -540,7 +573,9 @@ def evaluate_fact_anchor_requirements(
     question_text: str = "",
     claims: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    lexical_answer = _strip_question_echo_headings(answer_text, question_text)
+    lexical_answer = _strip_exam_directives(
+        _strip_question_echo_headings(answer_text, question_text)
+    )
     normalized_answer = _normalize(lexical_answer)
     compact_answer = re.sub(r"[\s·_-]+", "", normalized_answer)
     requirements: list[dict[str, Any]] = []

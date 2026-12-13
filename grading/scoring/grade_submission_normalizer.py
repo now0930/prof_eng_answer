@@ -168,6 +168,34 @@ QUESTION_ANSWER_BOUNDARY_VERSION = (
     "question_answer_boundary_v1"
 )
 
+_PROMPT_CONDITION_HEADER_RE = re.compile(
+    r"^\s*(?:답안\s*작성\s*조건|작성\s*조건|답안\s*조건|평가\s*조건|유의\s*사항)\s*[:：]?\s*$"
+)
+_IMPERATIVE_EXAM_DIRECTIVE_RE = re.compile(
+    r"(?:설명|제시|기술|논|포함|비교|서술|작성|구분|검토|평가|도출|산정|정리)"
+    r"(?:하여\s*(?:설명|제시|기술|서술|논|비교))?"
+    r"(?:하시오|하십시오|하라|할\s*것)\s*[.!?]?\s*$"
+)
+
+
+def _is_instruction_only_answer_body(answer_text: str) -> bool:
+    """Return True when an extracted answer contains only prompt directives."""
+    non_empty = [line.strip() for line in answer_text.splitlines() if line.strip()]
+    if not non_empty:
+        return False
+    saw_condition_header = False
+    remaining: list[str] = []
+    for line in non_empty:
+        if _PROMPT_CONDITION_HEADER_RE.match(line):
+            saw_condition_header = True
+            continue
+        remaining.append(line)
+    if saw_condition_header and not remaining:
+        return True
+    return bool(remaining) and all(
+        _IMPERATIVE_EXAM_DIRECTIVE_RE.search(line) for line in remaining
+    )
+
 
 def _boundary_result(
     *,
@@ -185,6 +213,10 @@ def _boundary_result(
         and answer
         and question != answer
     )
+    if separated and _is_instruction_only_answer_body(answer):
+        separated = False
+        status = "instruction_only_answer_body"
+        confidence = "low"
     manual_review_required = not separated
 
     return {
