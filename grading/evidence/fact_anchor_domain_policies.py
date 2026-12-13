@@ -85,6 +85,10 @@ from grading.evidence.control_dynamics_misconception_policy import (
     CONTROL_DYNAMICS_MISCONCEPTION_TOPICS,
     evaluate_control_dynamics_misconception,
 )
+from grading.evidence.fieldbus_misconception_policy import (
+    FIELDBUS_TOPIC_ID,
+    evaluate_fieldbus_misconception,
+)
 from grading.evidence.temperature_measurement_error_anchor_policy import (
     TEMPERATURE_ERROR_TOPIC_ID,
     evaluate_temperature_error_misconception,
@@ -536,6 +540,14 @@ def apply_anchor_domain_policy(
         if misconception is not None:
             status, spans = misconception
             evidence_mode = "bounded_control_dynamics_misconception_guard"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == FIELDBUS_TOPIC_ID:
+        misconception = evaluate_fieldbus_misconception(anchor_id, answer_text)
+        if misconception is not None:
+            status, spans = misconception
+            evidence_mode = "bounded_fieldbus_misconception_guard"
             clear_spans_on_missing = True
             matched_any = True
 

@@ -324,6 +324,15 @@ def evaluate_dpl_08_dcs_sis_sil_boundary(
     has_bpcs_sis = bool(
         re.search(r"(?<![a-z])sis(?![a-z])|safety\s*instrumented|(?:비상\s*)?안전\s*(?:정지\s*)?계장\s*시스템", full)
     )
+    if not has_bpcs_sis:
+        unqualified_sil_claim = _find_wrong_spans(
+            lines,
+            re.compile(
+                r"(?<![a-z])dcs(?![a-z]).{0,40}(?<![a-z])sil(?![a-z])\s*(?:대응|확보|인증)\s*(?:장점|강점|유리)"
+            ),
+        )
+        if unqualified_sil_claim:
+            return "WRONG", unqualified_sil_claim
     has_distinction = bool(
         re.search(
             r"(?<![a-z])bpcs(?![a-z])|독립성|독립\s*(?:설계|된|적으로\s*분리)|안전\s*상태|역할\s*구분|"
