@@ -322,6 +322,39 @@ def _derived_anchor_scope(topic_path: Path, question_text: str) -> tuple[set[str
     }
 
 
+_CV_DEFINITION_TOPIC_ID = "control_valve_sizing_cv_kv_reynolds_liquid_selection"
+_CV_DEFINITION_ANCHORS = frozenset({
+    "cv_flow_capacity_physical_meaning",
+    "cv_reference_definition_us_units",
+    "basic_nonchoked_liquid_flow_relation",
+    "required_vs_rated_coefficient",
+})
+_CV_SPECIALIZED_EN_CUE_RE = re.compile(
+    r"(?<![a-z])(?:kv|fp|fr|reynolds|small[\s-]*flow|reducer|expander|"
+    r"cavitation|flashing|choked|oversized|undersized|minimum|normal|maximum)(?![a-z])"
+)
+_CV_SPECIALIZED_KO_TERMS = (
+    "점도", "극저유량", "캐비테이션", "플래싱", "초크", "과대", "과소",
+)
+
+
+def _select_cv_definition_scope(topic_id: str, question_text: str) -> set[str] | None:
+    if topic_id != _CV_DEFINITION_TOPIC_ID:
+        return None
+    normalized = _normalize(question_text)
+    mentions_cv = bool(
+        re.search(r"(?<![a-z])cv(?![a-z])", normalized)
+        or any(term in normalized for term in ("valve flow coefficient", "밸브 유량계수", "밸브 계수"))
+    )
+    if not mentions_cv:
+        return None
+    if _CV_SPECIALIZED_EN_CUE_RE.search(normalized) or any(
+        term in normalized for term in _CV_SPECIALIZED_KO_TERMS
+    ):
+        return None
+    return set(_CV_DEFINITION_ANCHORS)
+
+
 def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str] | None, dict[str, Any]]:
     """Select the closest explicit question contract, if the Topic Pack owns one."""
     model_answer_path = topic_path / "model_answer.json"
@@ -337,6 +370,14 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
     rbd_scope = select_rbd_importance_redundancy_scope(topic_path.name, question_text)
     if rbd_scope is not None:
         return rbd_scope
+    cv_scope = _select_cv_definition_scope(topic_path.name, question_text)
+    if cv_scope is not None:
+        return cv_scope, {
+            "mode": "explicit_question_contract",
+            "reason": "cv_definition_granular_scope",
+            "selected_anchor_count": len(cv_scope),
+            "pass_required_anchor_ids": [],
+        }
     if not model_answer_path.is_file():
         return set(), {"mode": "scope_unresolved", "reason": "question_contract_unavailable"}
     payload = json.loads(model_answer_path.read_text(encoding="utf-8"))

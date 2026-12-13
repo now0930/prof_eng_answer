@@ -123,6 +123,12 @@ _SUPPLEMENTARY_ROUTING_ALIASES: dict[str, tuple[str, ...]] = {
         "radar level gauge",
         "radar level",
     ),
+    "control_valve_sizing_cv_kv_reynolds_liquid_selection": (
+        "valve flow coefficient",
+        "밸브 유량계수",
+        "밸브 계수(cv)",
+        "밸브 계수",
+    ),
 }
 
 
@@ -216,6 +222,24 @@ def _pack_candidates(question_text: str) -> list[dict[str, Any]]:
     return sorted(rows, key=lambda row: (-row["score"], row["topic_id"]))
 
 
+def _is_independent_secondary_candidate(
+    row: dict[str, Any],
+    primary_row: dict[str, Any] | None,
+) -> bool:
+    """Keep secondary topics only when they add distinct subject evidence."""
+    if not (row["alias_hits"] and (row["acronym_alias_hits"] or row["pattern_score"] >= 0.1)):
+        return False
+    if (
+        primary_row is not None
+        and not row["acronym_alias_hits"]
+        and not row["ontology_subject_hits"]
+        and row["raw_title_score"] == 0.0
+        and set(row["alias_hits"]).issubset(set(primary_row["alias_hits"]))
+    ):
+        return False
+    return True
+
+
 def route_question_topics(question_text: str) -> dict[str, Any]:
     """Route from the immutable question only; answer text is never consulted."""
     legacy = find_model_answer_reference(
@@ -301,8 +325,7 @@ def route_question_topics(question_text: str) -> dict[str, Any]:
         for row in candidates:
             if (
                 row["topic_id"] != selected["topic_id"]
-                and row["alias_hits"]
-                and (row["acronym_alias_hits"] or row["pattern_score"] >= 0.1)
+                and _is_independent_secondary_candidate(row, selected)
             ):
                 topic_ids.append(row["topic_id"])
         return {
@@ -399,6 +422,21 @@ def route_question_topics(question_text: str) -> dict[str, Any]:
         }
     primary = str((legacy.get("primary_reference") or {}).get("topic_id") or "")
     source = "question_model_answer_router"
+    if primary and candidates:
+        primary_row = next((row for row in candidates if row["topic_id"] == primary), None)
+        best_row = candidates[0]
+        if (
+            best_row["topic_id"] != primary
+            and best_row["pattern_score"] >= 0.85
+            and best_row["alias_hits"]
+            and primary_row is not None
+            and not primary_row["alias_hits"]
+            and not primary_row["ontology_subject_hits"]
+            and not primary_row["exact_authored_pattern"]
+            and primary_row["pattern_score"] <= 0.35
+        ):
+            primary = best_row["topic_id"]
+            source = "strong_authored_pattern_over_legacy"
     fallback_primary = ""
     if not primary and candidates and candidates[0]["score"] >= 0.1:
         primary = candidates[0]["topic_id"]
@@ -454,11 +492,11 @@ def route_question_topics(question_text: str) -> dict[str, Any]:
     # unrelated topic (and a synthetic missing question-scope requirement).
     if source == "question_pack_similarity_fallback" and fallback_primary and fallback_primary not in topic_ids:
         topic_ids.append(fallback_primary)
+    selected_primary_row = next((row for row in candidates if row["topic_id"] == primary), None)
     for row in candidates:
         if (
-            row["alias_hits"]
-            and (row["acronym_alias_hits"] or row["pattern_score"] >= 0.1)
-            and row["topic_id"] not in topic_ids
+            row["topic_id"] not in topic_ids
+            and _is_independent_secondary_candidate(row, selected_primary_row)
         ):
             topic_ids.append(row["topic_id"])
     return {
