@@ -251,7 +251,7 @@ def _boundary_result(
 # Numbered question headings ("문제 1. ...") are explicit question markers,
 # distinct from numbered answer sections ("1. 개요"). Avoid numeric decimals.
 _QUESTION_LINE_MARKER = re.compile(
-    r"^\s*(?:\[문제\]|문제\s*(?::|：|\d+\s*[.):](?!\d)))\s*",
+    r"^\s*(?:#{1,6}\s*)?(?:\[문제\]|문제\s*(?::|：|\d+\s*[.):](?!\d)))\s*",
     flags=re.IGNORECASE,
 )
 _ANSWER_LINE_MARKER = re.compile(
@@ -273,10 +273,24 @@ _ANSWER_BODY_HEADING = re.compile(
     r"(?:배경|개요|서론)\b",
     flags=re.IGNORECASE,
 )
+_UNNUMBERED_ANSWER_INTRO_HEADING = re.compile(
+    r"^\s*(?:#{1,6}\s*)?(?:배경|개요|서론)\s*[:：]?\s*$",
+    flags=re.IGNORECASE,
+)
+_INLINE_QUESTION_BODY_MARKER = re.compile(
+    r"^\s*(?:#{1,6}\s*)?(?:\[문제\]|문제\s*(?:\d+\s*[.):]?(?!\d)|[:：])?)\s*"
+    r"(.+?(?:하시오|설명하라|설명하세요|제시하시오|논하시오|기술하시오|"
+    r"비교하시오|구하시오|작성하시오)[.。]?)\s+"
+    r"((?:서론|개요|배경|1\s*[.)])\s*[:：]?.+)$",
+    flags=re.IGNORECASE,
+)
+_SECTION_START_LINE_RE = re.compile(
+    r"^\s*(?:#{1,6}\s+\S|\d+\s*[.)]\s+\S|[①-⑳])"
+)
 _NUMBERED_ANSWER_HEADING = re.compile(
     r"^\s*(?:#{1,6}\s*)?(?:[-*•]\s*)?\d+\s*[.)]\s*"
     r"[^:：]{0,80}?(?:발생\s*원리|발생\s*기구|원리|영향|대책|저감|방지|개요|배경|"
-    r"서론|본론|결론|특성|비교|설계|절차|검증|운영|현장|측정\s*원리)"
+    r"서론|본론|결론|특성|비교|설계|절차|검증|운영|현장|측정\s*원리|정의)"
     r"(?=$|[\s:：(/])",
     flags=re.IGNORECASE,
 )
@@ -411,6 +425,7 @@ def _extract_submission_envelope(
                 index for index in range(standalone_marker + 1, len(lines))
                 if (
                     _ANSWER_BODY_HEADING.match(lines[index])
+                    or _UNNUMBERED_ANSWER_INTRO_HEADING.match(lines[index])
                     or _NUMBERED_ANSWER_HEADING.match(lines[index])
                 )
             ),
@@ -446,6 +461,7 @@ def _extract_submission_envelope(
             index for index in range(1, min(len(lines), 9))
             if (
                 _ANSWER_BODY_HEADING.match(lines[index])
+                or _UNNUMBERED_ANSWER_INTRO_HEADING.match(lines[index])
                 or _NUMBERED_ANSWER_HEADING.match(lines[index])
             )
         ),
@@ -487,12 +503,21 @@ def _extract_submission_envelope(
                 question_start_line=1,
                 answer_start_line=early_body_start + 1,
             )
+        short_title_before_intro = bool(
+            _ANSWER_BODY_HEADING.match(lines[early_body_start])
+            and 1 <= len(prefix_lines) <= 2
+            and all(len(ln.strip()) <= 100 for ln in prefix_lines)
+            and not _SECTION_START_LINE_RE.match(prefix_lines[0])
+            and not re.match(r"^\s*[-*•]\s*", prefix_lines[0])
+            and not _PROMPT_CONDITION_HEADER_RE.match(prefix_lines[0])
+        )
         if (
             prefix
             and "[답안]" not in prefix
             and (
                 _QUESTION_DEMAND_CUE.search(prefix)
                 or re.match(r"^\s*#{1,6}\s+\S", prefix_lines[0])
+                or short_title_before_intro
             )
         ):
             return _boundary_result(
@@ -508,6 +533,18 @@ def _extract_submission_envelope(
             )
 
 
+
+    if len(lines) == 1:
+        inline_match = _INLINE_QUESTION_BODY_MARKER.match(lines[0])
+        if inline_match:
+            return _boundary_result(
+                question_text=inline_match.group(1),
+                answer_text=inline_match.group(2),
+                status="inline_question_sentence_body_marker",
+                confidence="high",
+                question_start_line=1,
+                answer_start_line=1,
+            )
 
     question_start = None
 
@@ -561,16 +598,21 @@ def _extract_submission_envelope(
     # A numbered section heading marks the transition from a possibly
     # multi-line question to the answer body. The answer heading itself is
     # retained verbatim as part of the answer.
-    inferred_answer_start = next(
-        (
-            index for index in range(question_start + 1, len(lines))
-            if (
-                _NUMBERED_ANSWER_HEADING.match(lines[index])
-                and any(not line.strip() for line in lines[question_start + 1:index])
-            )
-        ),
-        None,
-    )
+    inferred_answer_start = None
+    for index in range(question_start + 1, len(lines)):
+        if (
+            _ANSWER_BODY_HEADING.match(lines[index])
+            or _UNNUMBERED_ANSWER_INTRO_HEADING.match(lines[index])
+        ):
+            inferred_answer_start = index
+            break
+        if _NUMBERED_ANSWER_HEADING.match(lines[index]) and (
+            (index == question_start + 1 and re.match(r"^\s*#{1,6}\s+", lines[index]))
+            or any(not ln.strip() for ln in lines[question_start + 1:index])
+        ):
+            if not any(_SECTION_START_LINE_RE.match(ln) for ln in lines[question_start + 1:index]):
+                inferred_answer_start = index
+            break
     if inferred_answer_start is not None:
         return _boundary_result(
             question_text=_strip_question_marker(
