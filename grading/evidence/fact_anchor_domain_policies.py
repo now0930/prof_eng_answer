@@ -81,6 +81,10 @@ from grading.evidence.tbm_cbm_maintenance_priority_anchor_policy import (
     evaluate_tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix,
     evaluate_tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition,
 )
+from grading.evidence.control_dynamics_misconception_policy import (
+    CONTROL_DYNAMICS_MISCONCEPTION_TOPICS,
+    evaluate_control_dynamics_misconception,
+)
 from grading.evidence.temperature_measurement_error_anchor_policy import (
     TEMPERATURE_ERROR_TOPIC_ID,
     evaluate_temperature_error_misconception,
@@ -524,6 +528,14 @@ def apply_anchor_domain_policy(
         if misconception is not None:
             status, spans = misconception
             evidence_mode = "bounded_temperature_error_misconception_guard"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id in CONTROL_DYNAMICS_MISCONCEPTION_TOPICS:
+        misconception = evaluate_control_dynamics_misconception(topic_id, anchor_id, answer_text)
+        if misconception is not None:
+            status, spans = misconception
+            evidence_mode = "bounded_control_dynamics_misconception_guard"
             clear_spans_on_missing = True
             matched_any = True
 
