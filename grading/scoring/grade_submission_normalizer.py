@@ -260,6 +260,24 @@ _ANSWER_LINE_MARKER = re.compile(
 )
 
 
+def _with_wrapped_ocr_question_header(
+    lines: list[str],
+    question_start: int,
+    question_text: str,
+) -> str:
+    """Prepend a short wrapped OCR header line right above an explicit marker."""
+    if (
+        question_start == 1
+        and lines[0].strip()
+        and len(lines[0].strip()) <= 80
+        and not _NUMBERED_ANSWER_HEADING.match(lines[0])
+        and not _ANSWER_LINE_MARKER.match(lines[0])
+        and not re.match(r"^(?:\[\d+쪽\]|배점\s*:|세션\s*:|사진|끝\.?)$", lines[0].strip())
+    ):
+        return f"{lines[0].strip()} {question_text}".strip()
+    return question_text
+
+
 def _strip_question_marker(value: str) -> str:
     return _QUESTION_LINE_MARKER.sub("", str(value or ""), count=1).strip()
 
@@ -614,10 +632,11 @@ def _extract_submission_envelope(
                 inferred_answer_start = index
             break
     if inferred_answer_start is not None:
+        raw_question = _strip_question_marker(
+            "\n".join(lines[question_start:inferred_answer_start])
+        )
         return _boundary_result(
-            question_text=_strip_question_marker(
-                "\n".join(lines[question_start:inferred_answer_start])
-            ),
+            question_text=_with_wrapped_ocr_question_header(lines, question_start, raw_question),
             answer_text="\n".join(lines[inferred_answer_start:]),
             status="explicit_question_marker_inferred_numbered_body",
             confidence="high",
@@ -625,19 +644,11 @@ def _extract_submission_envelope(
             answer_start_line=inferred_answer_start + 1,
         )
 
-    question_line = _strip_question_marker(lines[question_start])
-    # OCR on handwritten sheets occasionally scans the upper line of a wrapped
-    # question immediately above the "문제:" marker. Preserve that single header
-    # line when it is short, contiguous, and not a section/metadata label.
-    if (
-        question_start == 1
-        and lines[0].strip()
-        and len(lines[0].strip()) <= 80
-        and not _NUMBERED_ANSWER_HEADING.match(lines[0])
-        and not _ANSWER_LINE_MARKER.match(lines[0])
-        and not re.match(r"^(?:\[\d+쪽\]|배점\s*:|세션\s*:|사진|끝\.?)$", lines[0].strip())
-    ):
-        question_line = f"{lines[0].strip()} {question_line}".strip()
+    question_line = _with_wrapped_ocr_question_header(
+        lines,
+        question_start,
+        _strip_question_marker(lines[question_start]),
+    )
     answer_lines = lines[question_start + 1 :]
 
     return _boundary_result(

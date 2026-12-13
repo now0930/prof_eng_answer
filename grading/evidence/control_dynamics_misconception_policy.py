@@ -76,13 +76,13 @@ _ANCHOR_RULES: dict[tuple[str, str], tuple[re.Pattern[str], ...]] = {
         re.compile(r"(?:ζ|zeta|감쇠비)\s*=\s*(?:\\?sin\s*\^\s*\{?\s*-\s*1\s*\}?|arcsin)"),
     ),
     (DAMPING_RATIO_TOPIC_ID, "so2_pole_response_relationship"): (
-        re.compile(r"(?:ζ|zeta|감쇠비)\s*(?:가|는)?\s*(?:0\s*보다\s*작|<\s*0).{0,25}(?:안정|수렴)"),
+        re.compile(r"(?:ζ|zeta|감쇠비)\s*(?:가|는)?\s*(?:0\s*보다\s*작|<\s*0).{0,25}(?:(?<![가-힣])안정|수렴)"),
     ),
     (DAMPING_RATIO_TOPIC_ID, "so2_negative_damping_instability"): (
-        re.compile(r"(?:ζ|zeta|감쇠비)\s*(?:가|는)?\s*(?:0\s*보다\s*작|<\s*0).{0,25}(?:안정|수렴)"),
+        re.compile(r"(?:ζ|zeta|감쇠비)\s*(?:가|는)?\s*(?:0\s*보다\s*작|<\s*0).{0,25}(?:(?<![가-힣])안정|수렴)"),
     ),
     (DAMPING_RATIO_TOPIC_ID, "so2_zero_negative_damping"): (
-        re.compile(r"(?:ζ|zeta|감쇠비)\s*(?:가|는)?\s*(?:0\s*보다\s*작|<\s*0).{0,25}(?:안정|수렴)"),
+        re.compile(r"(?:ζ|zeta|감쇠비)\s*(?:가|는)?\s*(?:0\s*보다\s*작|<\s*0).{0,25}(?:(?<![가-힣])안정|수렴)"),
         re.compile(r"(?:ζ|zeta|감쇠비)\s*=\s*0.{0,20}(?:과감쇠|over\s*damp)"),
     ),
     (DAMPING_RATIO_TOPIC_ID, "so2_underdamped_response"): (
