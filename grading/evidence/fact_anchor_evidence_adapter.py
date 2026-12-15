@@ -339,6 +339,31 @@ _CV_SPECIALIZED_KO_TERMS = (
 )
 
 
+_PID_TOPIC_ID = "pid_controller_tuning_sequence_gain_effects"
+_PID_ACTION_SCOPE_ANCHORS = frozenset({
+    "pid_controller_definition",
+    "p_action_effect",
+    "i_action_effect",
+    "d_action_effect",
+    "pi_controller_common_in_process_control",
+})
+_PID_RESPONSE_CUE_RE = re.compile(r"응답|안정성|비례|적분|미분|영향|성능")
+_PID_TUNING_ORDER_RE = re.compile(r"튜닝\s*순서|tuning\s*sequence|조정\s*순서")
+
+
+def _select_pid_action_effects_scope(topic_id: str, question_text: str) -> set[str] | None:
+    if topic_id != _PID_TOPIC_ID or not question_text:
+        return None
+    normalized = _normalize(question_text)
+    if (
+        re.search(r"(?<![a-z])pid(?![a-z])", normalized)
+        and _PID_RESPONSE_CUE_RE.search(normalized)
+        and not _PID_TUNING_ORDER_RE.search(normalized)
+    ):
+        return set(_PID_ACTION_SCOPE_ANCHORS)
+    return None
+
+
 def _select_cv_definition_scope(topic_id: str, question_text: str) -> set[str] | None:
     if topic_id != _CV_DEFINITION_TOPIC_ID:
         return None
@@ -415,6 +440,15 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
                 "mode": "explicit_question_contract",
                 "reason": "process_control_loop_granular_scope",
                 "selected_anchor_count": len(pcl_scope),
+                "pass_required_anchor_ids": [],
+                "best_pattern_similarity": round(similarity, 6),
+            }
+        pid_scope = _select_pid_action_effects_scope(topic_path.name, question_text)
+        if pid_scope is not None:
+            return pid_scope, {
+                "mode": "explicit_question_contract",
+                "reason": "pid_action_effects_granular_scope",
+                "selected_anchor_count": len(pid_scope),
                 "pass_required_anchor_ids": [],
                 "best_pattern_similarity": round(similarity, 6),
             }
