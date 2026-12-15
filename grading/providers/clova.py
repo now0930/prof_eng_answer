@@ -118,7 +118,7 @@ def _build_prompt(*args, **kwargs) -> str:
         or ""
     )
     answer = (
-        _find_value(all_input, {"answer", "answer_text", "student_answer", "ocr_text", "response"})
+        _find_value(all_input, {"answer", "answer_text", "student_answer", "response"})
         or ""
     )
     rubric = (

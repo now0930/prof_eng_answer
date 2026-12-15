@@ -124,12 +124,6 @@ def _select_last_grade_segment(
     return lines[marker_indexes[-1] + 1 :]
 
 
-_OCR_ASSISTANT_PREAMBLE_RE = re.compile(
-    r"^\s*(?:업로드하신\s*)?스캔\s*문서의\s*.{0,60}"
-    r"(?:정리한\s*(?:순수\s*)?텍스트|추출한\s*텍스트)입니다[.!]?\s*$"
-)
-
-
 def _remove_commands_and_end_markers(
     lines: list[str],
     events: list[str],
@@ -150,12 +144,6 @@ def _remove_commands_and_end_markers(
 
     while result and not result[0].strip():
         result.pop(0)
-
-    while result and _OCR_ASSISTANT_PREAMBLE_RE.match(result[0]):
-        result.pop(0)
-        events.append("ocr_preamble_removed")
-        while result and not result[0].strip():
-            result.pop(0)
 
     while result and not result[-1].strip():
         result.pop()
@@ -272,12 +260,12 @@ _ANSWER_LINE_MARKER = re.compile(
 )
 
 
-def _with_wrapped_ocr_question_header(
+def _with_wrapped_question_header(
     lines: list[str],
     question_start: int,
     question_text: str,
 ) -> str:
-    """Prepend a short wrapped OCR header line right above an explicit marker."""
+    """Prepend a short wrapped question header line right above an explicit marker."""
     if (
         question_start == 1
         and lines[0].strip()
@@ -648,7 +636,7 @@ def _extract_submission_envelope(
             "\n".join(lines[question_start:inferred_answer_start])
         )
         return _boundary_result(
-            question_text=_with_wrapped_ocr_question_header(lines, question_start, raw_question),
+            question_text=_with_wrapped_question_header(lines, question_start, raw_question),
             answer_text="\n".join(lines[inferred_answer_start:]),
             status="explicit_question_marker_inferred_numbered_body",
             confidence="high",
@@ -656,7 +644,7 @@ def _extract_submission_envelope(
             answer_start_line=inferred_answer_start + 1,
         )
 
-    question_line = _with_wrapped_ocr_question_header(
+    question_line = _with_wrapped_question_header(
         lines,
         question_start,
         _strip_question_marker(lines[question_start]),

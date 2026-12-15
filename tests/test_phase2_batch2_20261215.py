@@ -13,30 +13,6 @@ from grading.evidence.hazop_lopa_sis_anchor_policy import (
     HAZOP_LOPA_TOPIC_ID,
     evaluate_hazop_lopa_sis_evidence,
 )
-from grading.routing.deterministic_topic_router import route_question_topics
-from grading.scoring.grade_submission_normalizer import normalize_grade_submission
-
-
-def test_ocr_assistant_preamble_stripped_before_boundary_and_routing() -> None:
-    raw_scan = (
-        "업로드하신 스캔 문서의 손글씨 내용을 순서와 문맥에 맞춰 정리한 텍스트입니다.\n\n"
-        "문제 액체용 제어 밸브에서 발생하는 캐비테이션과 플래싱의 발생 원리와 차이점을 설명하시오.\n"
-        "1. 서론\n"
-        "압력 강하에 의해 기포가 발생할 수 있다."
-    )
-    norm = normalize_grade_submission(raw_scan)
-    assert norm["question_answer_boundary"]["question_answer_separated"] is True
-    assert norm["question_text"].startswith("문제 액체용 제어 밸브")
-    assert "업로드하신" not in norm["normalized_text"]
-    assert "ocr_preamble_removed" in norm["events"]
-    route = route_question_topics(norm["question_text"])
-    assert route["status"] == "ROUTED"
-    assert route["topic_ids"] == [CAVITATION_FLASHING_TOPIC_ID]
-
-    ordinary = "문제: 캐비테이션 원리를 설명하시오.\n1. 서론\n스캔 점검이 아닌 공정 운전 사례다."
-    norm_ordinary = normalize_grade_submission(ordinary)
-    assert "ocr_preamble_removed" not in norm_ordinary["events"]
-    assert norm_ordinary["question_text"] == "캐비테이션 원리를 설명하시오."
 
 
 def test_cavitation_p2_gt_pv_and_p1_pv_p2_collapse_phrasing() -> None:
