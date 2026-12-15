@@ -11,6 +11,10 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any, Callable
 
+from grading.evidence.cavitation_flashing_anchor_policy import (
+    CAVITATION_FLASHING_TOPIC_ID,
+    evaluate_cavitation_flashing_evidence,
+)
 from grading.evidence.dcs_plc_anchor_policy import (
     DCS_PLC_TOPIC_ID,
     evaluate_dpl_01_plc_dcs_definition_comparison,
@@ -572,6 +576,14 @@ def apply_anchor_domain_policy(
         if upgraded is not None:
             status, spans = upgraded
             evidence_mode = "bounded_electromechanical_analogy_relation"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == CAVITATION_FLASHING_TOPIC_ID:
+        upgraded = evaluate_cavitation_flashing_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_cavitation_flashing_relation"
             clear_spans_on_missing = True
             matched_any = True
 

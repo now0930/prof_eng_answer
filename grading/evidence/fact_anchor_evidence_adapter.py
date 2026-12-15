@@ -12,6 +12,7 @@ from typing import Any, Iterable
 
 from grading.rubrics.rubric_registry import normalize_text
 
+from .cavitation_flashing_anchor_policy import select_cavitation_only_scope
 from .fact_anchor_domain_policies import (
     EMC_CANONICAL_ONLY_REQUIREMENTS,
     EMC_CANONICAL_ONLY_TOPIC,
@@ -449,6 +450,15 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
                 "mode": "explicit_question_contract",
                 "reason": "pid_action_effects_granular_scope",
                 "selected_anchor_count": len(pid_scope),
+                "pass_required_anchor_ids": [],
+                "best_pattern_similarity": round(similarity, 6),
+            }
+        cav_scope = select_cavitation_only_scope(topic_path.name, question_text)
+        if cav_scope is not None:
+            return cav_scope, {
+                "mode": "explicit_question_contract",
+                "reason": "cavitation_only_granular_scope",
+                "selected_anchor_count": len(cav_scope),
                 "pass_required_anchor_ids": [],
                 "best_pattern_similarity": round(similarity, 6),
             }
