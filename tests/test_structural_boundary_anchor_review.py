@@ -757,8 +757,12 @@ def test_anchor_audit_inventory_partitions_all_current_anchors_without_overlap()
     assert dt_inventory["review_status"] == "topic_pack_approved_fact_registry_pending"
     dt_pending = {(row["topic_id"], row["anchor_id"]) for row in dt_inventory["anchors"]}
     assert len(dt_pending) == len(dt_inventory["anchors"]) == 7
+    dpc_inventory = json.loads((ROOT / "reports/anchor_inventory_20261215_dp_transmitter_calibration_addendum.json").read_text())
+    assert dpc_inventory["review_status"] == "topic_pack_approved_fact_registry_pending"
+    dpc_pending = {(row["topic_id"], row["anchor_id"]) for row in dpc_inventory["anchors"]}
+    assert len(dpc_pending) == len(dpc_inventory["anchors"]) == 6
     assert len(anchors) == len(fact_pairs | boundaries | scope | unresolved_scope |
-                               detailed_unresolved | pending_registry | latest_pending | fieldbus_pending | ieo_pending | iw_pending | batch1_pending | batch2_pending | orphan_pending | ms_pending | dpl_pending | psa_pending | odp_pending | ff_pending | rir_pending | tcbm_pending | bt_pending | dt_pending)
-    assert unresolved_technical == detailed_unresolved | pending_registry | latest_pending | fieldbus_pending | ieo_pending | iw_pending | batch1_pending | batch2_pending | orphan_pending | ms_pending | dpl_pending | psa_pending | odp_pending | ff_pending | rir_pending | tcbm_pending | bt_pending | dt_pending
-    groups = [fact_pairs, boundaries, scope, unresolved_scope, detailed_unresolved, pending_registry, latest_pending, fieldbus_pending, ieo_pending, iw_pending, batch1_pending, batch2_pending, orphan_pending, ms_pending, dpl_pending, psa_pending, odp_pending, ff_pending, rir_pending, tcbm_pending, bt_pending, dt_pending]
+                               detailed_unresolved | pending_registry | latest_pending | fieldbus_pending | ieo_pending | iw_pending | batch1_pending | batch2_pending | orphan_pending | ms_pending | dpl_pending | psa_pending | odp_pending | ff_pending | rir_pending | tcbm_pending | bt_pending | dt_pending | dpc_pending)
+    assert unresolved_technical == detailed_unresolved | pending_registry | latest_pending | fieldbus_pending | ieo_pending | iw_pending | batch1_pending | batch2_pending | orphan_pending | ms_pending | dpl_pending | psa_pending | odp_pending | ff_pending | rir_pending | tcbm_pending | bt_pending | dt_pending | dpc_pending
+    groups = [fact_pairs, boundaries, scope, unresolved_scope, detailed_unresolved, pending_registry, latest_pending, fieldbus_pending, ieo_pending, iw_pending, batch1_pending, batch2_pending, orphan_pending, ms_pending, dpl_pending, psa_pending, odp_pending, ff_pending, rir_pending, tcbm_pending, bt_pending, dt_pending, dpc_pending]
     assert all(left.isdisjoint(right) for i, left in enumerate(groups) for right in groups[i + 1 :])

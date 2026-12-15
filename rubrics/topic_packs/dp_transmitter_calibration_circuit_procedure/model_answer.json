@@ -1,0 +1,115 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "dp_transmitter_calibration_circuit_procedure",
+  "title_ko": "차압전송기(DP Transmitter)의 교정회로와 교정절차",
+  "question_type": "IMPLEMENTATION_EVALUATION",
+  "expected_question_patterns": [
+    {
+      "pattern": "차압전송기의 교정회로와 교정절차를 설명하시오.",
+      "required_anchor_ids": [
+        "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+        "dpc_02_calibration_loop_circuit_and_reference_equipment",
+        "dpc_03_pre_calibration_isolation_manifold_and_venting",
+        "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+        "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+        "dpc_06_as_found_as_left_records_traceability_and_restoration"
+      ]
+    },
+    {
+      "pattern": "차압전송기(DP Transmitter)의 4~20mA 교정회로 구성과 5점 교정 절차 및 Zero/Span 조정 방법을 설명하시오.",
+      "required_anchor_ids": [
+        "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+        "dpc_02_calibration_loop_circuit_and_reference_equipment",
+        "dpc_03_pre_calibration_isolation_manifold_and_venting",
+        "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+        "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+        "dpc_06_as_found_as_left_records_traceability_and_restoration"
+      ]
+    },
+    {
+      "pattern": "현장 차압전송기 교정 시 매니폴드 격리·As-Found 점검·Zero/Span 및 Smart Trim 절차와 복귀 방법을 설명하시오.",
+      "required_anchor_ids": [
+        "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+        "dpc_03_pre_calibration_isolation_manifold_and_venting",
+        "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+        "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+        "dpc_06_as_found_as_left_records_traceability_and_restoration"
+      ]
+    },
+    {
+      "pattern": "DP Transmitter Calibration 회로(24VDC, 250Ω, HART)와 5-point 교정 및 성적서 기록 절차를 설명하시오.",
+      "required_anchor_ids": [
+        "dpc_02_calibration_loop_circuit_and_reference_equipment",
+        "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+        "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+        "dpc_06_as_found_as_left_records_traceability_and_restoration"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 교정 목적 및 차압전송기 교정회로 구성",
+      "intent": "기준 차압 입력과 LRV~URV / 4–20 mA 대응을 정의하고 DC 24 V·250 Ω HART 저항·전류계 직렬 결선 및 H/L 포트 기준압 인가 회로를 제시한다.",
+      "anchor_refs": [
+        "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+        "dpc_02_calibration_loop_circuit_and_reference_equipment"
+      ]
+    },
+    {
+      "section": "2. 교정 전 안전조치 및 매니폴드 격리",
+      "intent": "제어루프 인터록 바이패스, 3/5-valve 매니폴드 차단(H/L 닫고 Equalizing 개방), Vent/Drain 잔압 배출 및 도압관 점검을 설명한다.",
+      "anchor_refs": [
+        "dpc_03_pre_calibration_isolation_manifold_and_venting"
+      ]
+    },
+    {
+      "section": "3. 5점 상승·하강 시험 및 Zero/Span·Smart Trim 조정",
+      "intent": "0/25/50/75/100% 상승·하강 시험으로 직선성·히스테리시스를 확인하고, Zero(LRV)·Span(URV) 반복 조정 및 Sensor Trim·Reranging·D/A Trim을 구분한다.",
+      "anchor_refs": [
+        "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+        "dpc_05_zero_span_trim_and_smart_transmitter_distinction"
+      ]
+    },
+    {
+      "section": "4. As-Found/As-Left 기록, 소급성 및 정상 복귀",
+      "intent": "As-Found/As-Left·TUR·OOT 기록 후 매니폴드 안전 복귀 및 제어실 DCS/PLC 지시 일치 확인으로 완결한다.",
+      "anchor_refs": [
+        "dpc_06_as_found_as_left_records_traceability_and_restoration"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "DC 24V 전원·250Ω HART 부하저항·정밀 전류계의 직렬 교정회로와 H/L 포트 기준압 인가 구성을 정확히 명시한다.",
+    "교정 전 인터록 바이패스, 매니폴드 격리 순서(H/L 차단→Equalizing 개방) 및 Vent/Drain 잔압·기포 제거를 포함한다.",
+    "5점(0/25/50/75/100%) 상승·하강 시험, Zero(LRV)/Span(URV) 상호 반복 조정 및 Smart Sensor Trim/D/A Trim/Reranging 구분을 정확히 서술한다.",
+    "As-Found/As-Left 기록, 소급성(TUR) 및 OOT 평가, 매니폴드 복귀 후 제어실(DCS) 지시값 확인까지 완결한다."
+  ],
+  "common_missing_points": [
+    "기준 압력 인가와 zero/span 조정만 단문으로 적고 DC 24V·250Ω·전류계 교정회로를 누락한다.",
+    "5점 상승/하강 시험(히스테리시스·직선성 검증)과 Smart Sensor/D/A Trim 구분을 빠뜨린다.",
+    "교정 전 인터록 바이패스 및 매니폴드 격리·잔압 배출 절차를 생략한다.",
+    "As-Found/As-Left 기록과 복귀 후 제어실 지시값 일치 확인을 누락한다."
+  ],
+  "routing_aliases": [
+    "차압전송기 교정회로",
+    "차압전송기의 교정회로",
+    "차압전송기 교정절차",
+    "차압전송기 교정 회로",
+    "차압전송기 교정 절차",
+    "차압전송기 교정",
+    "DP transmitter calibration",
+    "DP 전송기 교정",
+    "dp_transmitter_calibration_circuit_procedure"
+  ],
+  "routing_field_points": [
+    "차압전송기 교정회로 DC 24V 250옴 HART 전류계 직렬",
+    "3밸브 매니폴드 격리 Equalizing Vent Drain 잔압제거",
+    "5점 상승 하강 교정 직선성 히스테리시스 영점복귀",
+    "Zero Span 조정 LRV URV Sensor Trim D/A Trim",
+    "As-Found As-Left 기록 소급성 TUR 정상복귀 제어실 확인"
+  ],
+  "revision_notes": [
+    "차압전송기(DP Transmitter)의 교정회로와 교정절차 신규 managed Topic Pack 작성",
+    "기존 dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation, pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error, control_system_operations_maintenance_calibration_inspection_spares_kpi 소유권 침범 방지를 위해 단독 차압전송기/DP transmitter/3-valve manifold/검교정 주기 alias 배제"
+  ]
+}

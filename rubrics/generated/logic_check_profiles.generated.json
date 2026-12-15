@@ -1,5 +1,5 @@
 {
-  "version": "sha256-e3d6c6e94294c9b130d942ec477869806769f1e45db40487844a673463eb37ca-generated-topic-pack-logic-check-profiles",
+  "version": "sha256-58dc6958f2070a81141d4b050d2651261227da74e4af2fa34149b32eb85fc17a-generated-topic-pack-logic-check-profiles",
   "description": "Generated LLM logic verifier profile bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_check_profiles.v1",
   "subject": "industrial_instrumentation_control",
@@ -12714,6 +12714,49 @@
         "오답 인용·부정·정정은 오류 주장으로 보지 않는다.",
         "명시적으로 요구하지 않은 계면·교정 축의 누락을 fatal로 보지 않는다.",
         "신규 결정론적 fatal 검출은 구현·검증되지 않았다."
+      ]
+    },
+    {
+      "topic_id": "dp_transmitter_calibration_circuit_procedure",
+      "enabled": true,
+      "focus": [
+        "DC 24V 전원·250Ω 부하저항·정밀 전류계 직렬 교정회로와 H/L 포트 기준압 인가 구성",
+        "인터록 바이패스·매니폴드 격리·잔압 배출→5점 상승·하강 시험→Zero/Span 및 Smart Sensor/D/A Trim 절차",
+        "As-Found/As-Left 기록, 소급성(TUR), 매니폴드 복귀 및 제어실 지시값 확인"
+      ],
+      "fatal_conditions": [
+        {
+          "id": "dpc_e001_zero_span_inverted",
+          "description": "조정축 역전 오류(DPC-E001): Zero가 URV 상한 기울기를 조정하고 Span이 LRV 하한 오프셋만 평행 이동한다고 반대로 주장한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "dpc_e002_no_250ohm_hart_or_parallel_supply",
+          "description": "결선 오류(DPC-E002): 4~20 mA 전류 측정을 위해 전류계를 전송기와 병렬 연결하거나 HART 통신에 루프 부하저항이 전혀 불필요하다고 주장한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "dpc_e003_ignore_as_found_or_upscale_only",
+          "description": "절차 생략 오류(DPC-E003): As-Found 기록 없이 바로 조정하거나 상승 시험만으로 히스테리시스까지 완전히 검증된다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "dpc_e004_unsafe_manifold_isolation",
+          "description": "안전격리 오류(DPC-E004): 공정 가동 중 인터록 바이패스나 매니폴드 격리·잔압 배출 없이 압력 포트를 임의 분리해도 안전하다고 서술한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "2선식 루프에서 전압 측정은 250Ω 정밀저항 양단(1~5 V)에서 병렬 측정하고 전류 측정은 회로에 전류계를 직렬 연결한다고 구분해 설명한다.",
+        "오개념을 인용한 뒤 교정·부정하는 문장은 오류 주장으로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "250Ω 저항 양단 전압(1~5 VDC)을 전압계로 병렬 측정하는 정상 계측 구성을 '전류계 병렬 연결' 오류로 오판하지 않는다.",
+        "오개념을 인용해 부정하는 표현(예: '전류계는 병렬로 연결하면 안 된다')은 오답으로 판정하지 않는다."
       ]
     },
     {

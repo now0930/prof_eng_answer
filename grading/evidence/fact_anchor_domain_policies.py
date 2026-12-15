@@ -36,6 +36,15 @@ from grading.evidence.dcs_plc_anchor_policy import (
     evaluate_dpl_07_plc_dcs_convergence_selection,
     evaluate_dpl_08_dcs_sis_sil_boundary,
 )
+from grading.evidence.dp_transmitter_calibration_anchor_policy import (
+    DP_CALIBRATION_TOPIC_ID,
+    evaluate_dpc_01_calibration_purpose_and_lrv_urv_output_mapping,
+    evaluate_dpc_02_calibration_loop_circuit_and_reference_equipment,
+    evaluate_dpc_03_pre_calibration_isolation_manifold_and_venting,
+    evaluate_dpc_04_five_point_upscale_downscale_linearity_hysteresis,
+    evaluate_dpc_05_zero_span_trim_and_smart_transmitter_distinction,
+    evaluate_dpc_06_as_found_as_left_records_traceability_and_restoration,
+)
 from grading.evidence.electromechanical_analogy_anchor_policy import (
     ELECTROMECHANICAL_ANALOGY_TOPIC_ID,
     evaluate_electromechanical_analogy_evidence,
@@ -563,6 +572,30 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         PROCESS_DEAD_TIME_TOPIC_ID,
         "dt_07_field_verification_and_robustness_boundaries",
     ): ("process_dead_time_bounded_relation_policy", evaluate_dt_07_field_verification_and_robustness_boundaries),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_01_calibration_purpose_and_lrv_urv_output_mapping),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_02_calibration_loop_circuit_and_reference_equipment",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_02_calibration_loop_circuit_and_reference_equipment),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_03_pre_calibration_isolation_manifold_and_venting",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_03_pre_calibration_isolation_manifold_and_venting),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_04_five_point_upscale_downscale_linearity_hysteresis),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_05_zero_span_trim_and_smart_transmitter_distinction),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_06_as_found_as_left_records_traceability_and_restoration",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_06_as_found_as_left_records_traceability_and_restoration),
 }
 
 
