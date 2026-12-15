@@ -88,6 +88,10 @@ from grading.evidence.orifice_dp_flowmeter_anchor_policy import (
     evaluate_odp_06_field_impulse_line_diagnostics_zero_check,
     evaluate_odp_07_error_classification_and_sis_sil_boundary,
 )
+from grading.evidence.pid_tuning_anchor_policy import (
+    PID_TUNING_TOPIC_ID,
+    evaluate_pid_tuning_evidence,
+)
 from grading.evidence.pneumatic_signal_actuator_anchor_policy import (
     PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
     evaluate_psa_01_signal_vs_actuation_energy_separation,
@@ -683,6 +687,14 @@ def apply_anchor_domain_policy(
                 evidence_mode = "bounded_damping_definition_precision_guard"
                 clear_spans_on_missing = True
                 matched_any = True
+
+    if topic_id == PID_TUNING_TOPIC_ID:
+        upgraded = evaluate_pid_tuning_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_pid_tuning_relation"
+            clear_spans_on_missing = True
+            matched_any = True
 
     if topic_id == FIELDBUS_TOPIC_ID:
         misconception = evaluate_fieldbus_misconception(anchor_id, answer_text)
