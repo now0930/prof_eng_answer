@@ -157,6 +157,12 @@ def test_dead_time_preserves_bode_valve_pid_loop_and_abstain_contracts() -> None
     assert route_question_topics(
         "PID 제어기에서 P, I, D 각 동작이 제어 응답에 미치는 영향과 올바른 현장 튜닝 순서를 설명하시오."
     )["primary_topic_id"] == PID_TOPIC
+    pid_action_route = route_question_topics(
+        "PID 제어기의 비례, 적분, 미분 동작이 제어기 응답특성, 안정성에 미치는 영향 및 성능 저하 원인과 개선 대책을 설명하시오."
+    )
+    assert pid_action_route["status"] == "ROUTED"
+    assert pid_action_route["primary_topic_id"] == PID_TOPIC
+    assert TOPIC_ID not in pid_action_route["topic_ids"]
     assert route_question_topics(
         "Cascade 제어, Ratio 제어, Feedforward 제어의 원리와 적용 조건을 비교 설명하시오."
     )["primary_topic_id"] == LOOP_ARCH_TOPIC

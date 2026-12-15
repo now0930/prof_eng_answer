@@ -135,6 +135,10 @@ _SUPPLEMENTARY_ROUTING_ALIASES: dict[str, tuple[str, ...]] = {
         "스마트 팩토리 개념",
         "스마트 팩토리 구성요소",
     ),
+    "pid_controller_tuning_sequence_gain_effects": (
+        "비례 적분 미분 동작",
+        "비례·적분·미분 동작",
+    ),
 }
 
 
