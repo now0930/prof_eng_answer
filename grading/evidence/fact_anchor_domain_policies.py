@@ -44,6 +44,10 @@ from grading.evidence.hazop_lopa_sis_anchor_policy import (
     HAZOP_LOPA_TOPIC_ID,
     evaluate_hazop_lopa_sis_evidence,
 )
+from grading.evidence.iiot_smart_factory_anchor_policy import (
+    IIOT_SMART_FACTORY_TOPIC_ID,
+    evaluate_iiot_smart_factory_evidence,
+)
 from grading.evidence.magnetostrictive_anchor_policy import (
     MAGNETOSTRICTIVE_TOPIC_ID,
     evaluate_ms_dual_float_interface_and_gwr_comparison,
@@ -596,6 +600,14 @@ def apply_anchor_domain_policy(
         if upgraded is not None:
             status, spans = upgraded
             evidence_mode = "bounded_hazop_lopa_sis_relation"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == IIOT_SMART_FACTORY_TOPIC_ID:
+        upgraded = evaluate_iiot_smart_factory_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_iiot_smart_factory_relation"
             clear_spans_on_missing = True
             matched_any = True
 

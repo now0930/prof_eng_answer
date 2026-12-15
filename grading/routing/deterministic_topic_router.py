@@ -129,6 +129,12 @@ _SUPPLEMENTARY_ROUTING_ALIASES: dict[str, tuple[str, ...]] = {
         "밸브 계수(cv)",
         "밸브 계수",
     ),
+    "industrial_iot_smart_factory_edge_cloud_interoperability_digital_thread": (
+        "스마트 팩토리",
+        "스마트팩토리",
+        "스마트 팩토리 개념",
+        "스마트 팩토리 구성요소",
+    ),
 }
 
 
