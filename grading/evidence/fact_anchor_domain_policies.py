@@ -11,6 +11,24 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any, Callable
 
+from grading.evidence.bathtub_curve_maintenance_anchor_policy import (
+    BATHTUB_CURVE_TOPIC_ID,
+    evaluate_bt_01_bathtub_curve_three_regions_definition,
+    evaluate_bt_02_early_failure_causes_and_burnin_commissioning,
+    evaluate_bt_03_random_failure_characteristics_and_countermeasures,
+    evaluate_bt_04_wearout_failure_tbm_cbm_and_renewal,
+    evaluate_bt_05_cbm_tbm_observability_and_life_prerequisites,
+    evaluate_bt_06_holistic_strategy_selection_and_ccf_constraints,
+    evaluate_bt_07_operational_support_spares_obsolescence_and_feedback,
+)
+from grading.evidence.cavitation_flashing_anchor_policy import (
+    CAVITATION_FLASHING_TOPIC_ID,
+    evaluate_cavitation_flashing_evidence,
+)
+from grading.evidence.cv_kv_sizing_anchor_policy import (
+    CV_KV_SIZING_TOPIC_ID,
+    evaluate_cv_kv_sizing_precision,
+)
 from grading.evidence.dcs_plc_anchor_policy import (
     DCS_PLC_TOPIC_ID,
     evaluate_dpl_01_plc_dcs_definition_comparison,
@@ -22,6 +40,19 @@ from grading.evidence.dcs_plc_anchor_policy import (
     evaluate_dpl_07_plc_dcs_convergence_selection,
     evaluate_dpl_08_dcs_sis_sil_boundary,
 )
+from grading.evidence.dp_transmitter_calibration_anchor_policy import (
+    DP_CALIBRATION_TOPIC_ID,
+    evaluate_dpc_01_calibration_purpose_and_lrv_urv_output_mapping,
+    evaluate_dpc_02_calibration_loop_circuit_and_reference_equipment,
+    evaluate_dpc_03_pre_calibration_isolation_manifold_and_venting,
+    evaluate_dpc_04_five_point_upscale_downscale_linearity_hysteresis,
+    evaluate_dpc_05_zero_span_trim_and_smart_transmitter_distinction,
+    evaluate_dpc_06_as_found_as_left_records_traceability_and_restoration,
+)
+from grading.evidence.electromechanical_analogy_anchor_policy import (
+    ELECTROMECHANICAL_ANALOGY_TOPIC_ID,
+    evaluate_electromechanical_analogy_evidence,
+)
 from grading.evidence.fmea_fta_failure_analysis_anchor_policy import (
     FMEA_FTA_TOPIC_ID,
     evaluate_ff_01_fmea_definition_inductive_bottom_up,
@@ -31,6 +62,14 @@ from grading.evidence.fmea_fta_failure_analysis_anchor_policy import (
     evaluate_ff_05_fta_procedure_top_event_tree_evaluation,
     evaluate_ff_06_fmea_fta_application_differences,
     evaluate_ff_07_complementary_use_and_lifecycle_reliability_boundary,
+)
+from grading.evidence.hazop_lopa_sis_anchor_policy import (
+    HAZOP_LOPA_TOPIC_ID,
+    evaluate_hazop_lopa_sis_evidence,
+)
+from grading.evidence.iiot_smart_factory_anchor_policy import (
+    IIOT_SMART_FACTORY_TOPIC_ID,
+    evaluate_iiot_smart_factory_evidence,
 )
 from grading.evidence.magnetostrictive_anchor_policy import (
     MAGNETOSTRICTIVE_TOPIC_ID,
@@ -49,6 +88,10 @@ from grading.evidence.orifice_dp_flowmeter_anchor_policy import (
     evaluate_odp_06_field_impulse_line_diagnostics_zero_check,
     evaluate_odp_07_error_classification_and_sis_sil_boundary,
 )
+from grading.evidence.pid_tuning_anchor_policy import (
+    PID_TUNING_TOPIC_ID,
+    evaluate_pid_tuning_evidence,
+)
 from grading.evidence.pneumatic_signal_actuator_anchor_policy import (
     PNEUMATIC_SIGNAL_ACTUATOR_TOPIC_ID,
     evaluate_psa_01_signal_vs_actuation_energy_separation,
@@ -59,6 +102,16 @@ from grading.evidence.pneumatic_signal_actuator_anchor_policy import (
     evaluate_psa_06_brownfield_modernization_and_utility_tradeoffs,
     evaluate_psa_07_electric_fail_to_position_and_holistic_selection,
     evaluate_psa_08_sis_esd_sil_verification_boundary,
+)
+from grading.evidence.process_dead_time_anchor_policy import (
+    PROCESS_DEAD_TIME_TOPIC_ID,
+    evaluate_dt_01_dead_time_definition_and_transfer_model,
+    evaluate_dt_02_dead_time_generation_sources_in_control_loop,
+    evaluate_dt_03_stability_phase_lag_and_performance_degradation,
+    evaluate_dt_04_process_and_hardware_dead_time_reduction,
+    evaluate_dt_05_smith_predictor_dead_time_compensation,
+    evaluate_dt_06_advanced_control_strategies_ff_cascade_mpc,
+    evaluate_dt_07_field_verification_and_robustness_boundaries,
 )
 from grading.evidence.rbd_importance_redundancy_anchor_policy import (
     RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
@@ -80,6 +133,23 @@ from grading.evidence.tbm_cbm_maintenance_priority_anchor_policy import (
     evaluate_tbm_cbm_05_measurability_degradation_predictability_decision_logic,
     evaluate_tbm_cbm_06_priority_selection_procedure_and_evaluation_matrix,
     evaluate_tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition,
+)
+from grading.evidence.control_dynamics_misconception_policy import (
+    CONTROL_DYNAMICS_MISCONCEPTION_TOPICS,
+    evaluate_control_dynamics_misconception,
+    evaluate_damping_definition_precision,
+)
+from grading.evidence.fieldbus_misconception_policy import (
+    FIELDBUS_TOPIC_ID,
+    evaluate_fieldbus_misconception,
+)
+from grading.evidence.process_control_loop_anchor_policy import (
+    PROCESS_CONTROL_LOOP_TOPIC_ID,
+    evaluate_process_control_loop_evidence,
+)
+from grading.evidence.temperature_measurement_error_anchor_policy import (
+    TEMPERATURE_ERROR_TOPIC_ID,
+    evaluate_temperature_error_misconception,
 )
 from grading.evidence.thermocouple_cjc_anchor_policy import (
     THERMOCOUPLE_CJC_TOPIC_ID,
@@ -455,6 +525,86 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         TBM_CBM_PRIORITY_TOPIC_ID,
         "tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition",
     ): ("tbm_cbm_bounded_relation_policy", evaluate_tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_01_bathtub_curve_three_regions_definition",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_01_bathtub_curve_three_regions_definition),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_02_early_failure_causes_and_burnin_commissioning",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_02_early_failure_causes_and_burnin_commissioning),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_03_random_failure_characteristics_and_countermeasures",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_03_random_failure_characteristics_and_countermeasures),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_04_wearout_failure_tbm_cbm_and_renewal",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_04_wearout_failure_tbm_cbm_and_renewal),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_05_cbm_tbm_observability_and_life_prerequisites",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_05_cbm_tbm_observability_and_life_prerequisites),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_06_holistic_strategy_selection_and_ccf_constraints",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_06_holistic_strategy_selection_and_ccf_constraints),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_07_operational_support_spares_obsolescence_and_feedback",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_07_operational_support_spares_obsolescence_and_feedback),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_01_dead_time_definition_and_transfer_model",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_01_dead_time_definition_and_transfer_model),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_02_dead_time_generation_sources_in_control_loop",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_02_dead_time_generation_sources_in_control_loop),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_03_stability_phase_lag_and_performance_degradation",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_03_stability_phase_lag_and_performance_degradation),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_04_process_and_hardware_dead_time_reduction",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_04_process_and_hardware_dead_time_reduction),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_05_smith_predictor_dead_time_compensation",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_05_smith_predictor_dead_time_compensation),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_06_advanced_control_strategies_ff_cascade_mpc",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_06_advanced_control_strategies_ff_cascade_mpc),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_07_field_verification_and_robustness_boundaries",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_07_field_verification_and_robustness_boundaries),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_01_calibration_purpose_and_lrv_urv_output_mapping),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_02_calibration_loop_circuit_and_reference_equipment",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_02_calibration_loop_circuit_and_reference_equipment),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_03_pre_calibration_isolation_manifold_and_venting",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_03_pre_calibration_isolation_manifold_and_venting),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_04_five_point_upscale_downscale_linearity_hysteresis),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_05_zero_span_trim_and_smart_transmitter_distinction),
+    (
+        DP_CALIBRATION_TOPIC_ID,
+        "dpc_06_as_found_as_left_records_traceability_and_restoration",
+    ): ("dp_calibration_bounded_relation_policy", evaluate_dpc_06_as_found_as_left_records_traceability_and_restoration),
 }
 
 
@@ -514,6 +664,93 @@ def apply_anchor_domain_policy(
             status, spans = span_evaluator(answer_text)
         clear_spans_on_missing = True
         matched_any = True
+
+    if topic_id == TEMPERATURE_ERROR_TOPIC_ID:
+        misconception = evaluate_temperature_error_misconception(anchor_id, answer_text)
+        if misconception is not None:
+            status, spans = misconception
+            evidence_mode = "bounded_temperature_error_misconception_guard"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id in CONTROL_DYNAMICS_MISCONCEPTION_TOPICS:
+        misconception = evaluate_control_dynamics_misconception(topic_id, anchor_id, answer_text)
+        if misconception is not None:
+            status, spans = misconception
+            evidence_mode = "bounded_control_dynamics_misconception_guard"
+            clear_spans_on_missing = True
+            matched_any = True
+        else:
+            precision = evaluate_damping_definition_precision(topic_id, anchor_id, answer_text, status)
+            if precision is not None:
+                status, spans = precision
+                evidence_mode = "bounded_damping_definition_precision_guard"
+                clear_spans_on_missing = True
+                matched_any = True
+
+    if topic_id == PID_TUNING_TOPIC_ID:
+        upgraded = evaluate_pid_tuning_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_pid_tuning_relation"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == FIELDBUS_TOPIC_ID:
+        misconception = evaluate_fieldbus_misconception(anchor_id, answer_text)
+        if misconception is not None:
+            status, spans = misconception
+            evidence_mode = "bounded_fieldbus_misconception_guard"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == PROCESS_CONTROL_LOOP_TOPIC_ID:
+        upgraded = evaluate_process_control_loop_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_process_control_loop_relation"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == ELECTROMECHANICAL_ANALOGY_TOPIC_ID:
+        upgraded = evaluate_electromechanical_analogy_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_electromechanical_analogy_relation"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == CAVITATION_FLASHING_TOPIC_ID:
+        upgraded = evaluate_cavitation_flashing_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_cavitation_flashing_relation"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == CV_KV_SIZING_TOPIC_ID:
+        precision = evaluate_cv_kv_sizing_precision(anchor_id, answer_text, status)
+        if precision is not None:
+            status, spans = precision
+            evidence_mode = "bounded_cv_kv_sizing_precision_guard"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == HAZOP_LOPA_TOPIC_ID:
+        upgraded = evaluate_hazop_lopa_sis_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_hazop_lopa_sis_relation"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == IIOT_SMART_FACTORY_TOPIC_ID:
+        upgraded = evaluate_iiot_smart_factory_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_iiot_smart_factory_relation"
+            clear_spans_on_missing = True
+            matched_any = True
 
     rejected_pattern = REJECTED_CLAUSE_POLICIES.get(key)
     if rejected_pattern is not None and any(

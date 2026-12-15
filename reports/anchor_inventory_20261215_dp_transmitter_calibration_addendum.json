@@ -1,0 +1,44 @@
+{
+  "schema_version": "topic_pack.anchor_inventory_addendum.v1",
+  "generated_date": "2026-12-15",
+  "topic_id": "dp_transmitter_calibration_circuit_procedure",
+  "review_status": "topic_pack_approved_fact_registry_pending",
+  "anchors": [
+    {
+      "topic_id": "dp_transmitter_calibration_circuit_procedure",
+      "anchor_id": "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+      "classification": "fact_registry_review_pending",
+      "statement": "차압전송기 교정은 소급성이 확보된 기준 차압 입력에 대해 설정된 측정범위(LRV~URV)와 4–20 mA DC 아날로그 출력(및 디지털 지시값)의 선형 대응 관계를 검증하고 허용오차 이내로 조정하는 작업이다."
+    },
+    {
+      "topic_id": "dp_transmitter_calibration_circuit_procedure",
+      "anchor_id": "dpc_02_calibration_loop_circuit_and_reference_equipment",
+      "classification": "fact_registry_review_pending",
+      "statement": "교정회로는 DC 24 V 루프 전원, HART 통신용 250 Ω 부하저항 및 정밀 전류계(멀티미터)를 직렬로 결선하고, 전송기 고압(H) 포트에 기준 압력 발생기(압력 교정기·핸드펌프)를 연결하며 저압(L) 포트는 대기 개방 또는 기준 압력에 연결해 구성한다."
+    },
+    {
+      "topic_id": "dp_transmitter_calibration_circuit_procedure",
+      "anchor_id": "dpc_03_pre_calibration_isolation_manifold_and_venting",
+      "classification": "fact_registry_review_pending",
+      "statement": "현장 교정 착수 전 안전·인터록 트립 방지를 위해 제어루프 바이패스 및 작업허가를 시행하고, 3-valve/5-valve 매니폴드에서 H/L Block 밸브를 잠그고 Equalizing 밸브를 개방해 영압을 확인한 뒤 Vent/Drain으로 잔압·응축수·기포 제거 및 도압관 누설·막힘을 점검한다."
+    },
+    {
+      "topic_id": "dp_transmitter_calibration_circuit_procedure",
+      "anchor_id": "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+      "classification": "fact_registry_review_pending",
+      "statement": "교정 시험은 측정범위의 0%·25%·50%·75%·100%(4·8·12·16·20 mA) 등 최소 5점 이상에서 상승(Upscale) 및 하강(Downscale) 방향 모두 기준압을 인가해 직선성(Linearity), 히스테리시스(Hysteresis), 반복성 및 영점 복귀 상태를 확인한다."
+    },
+    {
+      "topic_id": "dp_transmitter_calibration_circuit_procedure",
+      "anchor_id": "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+      "classification": "fact_registry_review_pending",
+      "statement": "하한 입력(LRV) 출력 오차는 Zero(영점) 조정으로 평행 이동하고 상한 입력(URV) 기울기 오차는 Span(스팬) 조정으로 상호 간섭을 감안해 반복 보정하며, 스마트·HART 전송기는 센서 특성 교정(Sensor Trim), 측정범위 재설정(Reranging), 아날로그 출력 교정(D/A Trim)을 구분해 수행한다."
+    },
+    {
+      "topic_id": "dp_transmitter_calibration_circuit_procedure",
+      "anchor_id": "dpc_06_as_found_as_left_records_traceability_and_restoration",
+      "classification": "fact_registry_review_pending",
+      "statement": "조정 전 As-Found 값과 조정 후 As-Left 값을 기록해 허용오차 이탈(OOT) 시 공정·품질 영향 평가를 수행하고 기준기 소급성(불확도비 TUR ≥ 4:1 권장)을 성적서에 남긴 뒤, 매니폴드를 정상 운전 상태로 순차 복귀(Equalizing 폐쇄→Block 개방)해 제어실(DCS/PLC) 지시값 일치까지 확인한다."
+    }
+  ]
+}

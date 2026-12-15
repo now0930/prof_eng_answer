@@ -12,6 +12,8 @@ from typing import Any, Iterable
 
 from grading.rubrics.rubric_registry import normalize_text
 
+from .cavitation_flashing_anchor_policy import select_cavitation_only_scope
+from .iiot_smart_factory_anchor_policy import select_smart_factory_overview_scope
 from .fact_anchor_domain_policies import (
     EMC_CANONICAL_ONLY_REQUIREMENTS,
     EMC_CANONICAL_ONLY_TOPIC,
@@ -21,6 +23,7 @@ from .fact_anchor_domain_policies import (
 from .fact_anchor_scoring_exclusions import excluded_from_scoring
 from .keyword_explanation_evaluator import evaluate_anchor_keyword_explanation
 from .priority_anchor_relations import relation_evidence
+from .process_control_loop_anchor_policy import select_process_control_loop_scope
 from .rbd_importance_redundancy_anchor_policy import (
     evaluate_rbd_importance_subrequirements,
     select_rbd_importance_redundancy_scope,
@@ -193,6 +196,35 @@ def _strip_question_echo_headings(answer_text: str, question_text: str) -> str:
     return "\n".join(kept_lines)
 
 
+_PROMPT_CONDITION_HEADER_RE = re.compile(
+    r"^\s*(?:답안\s*작성\s*조건|작성\s*조건|답안\s*조건|평가\s*조건|유의\s*사항)\s*[:：]?\s*$"
+)
+_IMPERATIVE_EXAM_DIRECTIVE_RE = re.compile(
+    r"(?:설명|제시|기술|논|포함|비교|서술|작성|구분|검토|평가|도출|산정|정리)"
+    r"(?:하여\s*(?:설명|제시|기술|서술|논|비교))?"
+    r"(?:하시오|하십시오|하라)\s*[.!?]?\s*$"
+)
+
+
+def _is_exam_directive_line(line: str) -> bool:
+    stripped = line.strip()
+    return bool(
+        stripped
+        and (
+            _PROMPT_CONDITION_HEADER_RE.match(stripped)
+            or _IMPERATIVE_EXAM_DIRECTIVE_RE.search(stripped)
+        )
+    )
+
+
+def _strip_exam_directives(answer_text: str) -> str:
+    """Drop prompt condition headers and imperative exam-directive lines."""
+    return "\n".join(
+        line for line in answer_text.splitlines()
+        if not _is_exam_directive_line(line)
+    )
+
+
 @lru_cache(maxsize=1)
 def _ontology_concept_alias_keys() -> frozenset[str]:
     concepts_path = ROOT / "grading_ontology/engineering_concepts.json"
@@ -293,6 +325,64 @@ def _derived_anchor_scope(topic_path: Path, question_text: str) -> tuple[set[str
     }
 
 
+_CV_DEFINITION_TOPIC_ID = "control_valve_sizing_cv_kv_reynolds_liquid_selection"
+_CV_DEFINITION_ANCHORS = frozenset({
+    "cv_flow_capacity_physical_meaning",
+    "cv_reference_definition_us_units",
+    "basic_nonchoked_liquid_flow_relation",
+    "required_vs_rated_coefficient",
+})
+_CV_SPECIALIZED_EN_CUE_RE = re.compile(
+    r"(?<![a-z])(?:kv|fp|fr|reynolds|small[\s-]*flow|reducer|expander|"
+    r"cavitation|flashing|choked|oversized|undersized|minimum|normal|maximum)(?![a-z])"
+)
+_CV_SPECIALIZED_KO_TERMS = (
+    "점도", "극저유량", "캐비테이션", "플래싱", "초크", "과대", "과소",
+)
+
+
+_PID_TOPIC_ID = "pid_controller_tuning_sequence_gain_effects"
+_PID_ACTION_SCOPE_ANCHORS = frozenset({
+    "pid_controller_definition",
+    "p_action_effect",
+    "i_action_effect",
+    "d_action_effect",
+    "pi_controller_common_in_process_control",
+})
+_PID_RESPONSE_CUE_RE = re.compile(r"응답|안정성|비례|적분|미분|영향|성능")
+_PID_TUNING_ORDER_RE = re.compile(r"튜닝\s*순서|tuning\s*sequence|조정\s*순서")
+
+
+def _select_pid_action_effects_scope(topic_id: str, question_text: str) -> set[str] | None:
+    if topic_id != _PID_TOPIC_ID or not question_text:
+        return None
+    normalized = _normalize(question_text)
+    if (
+        re.search(r"(?<![a-z])pid(?![a-z])", normalized)
+        and _PID_RESPONSE_CUE_RE.search(normalized)
+        and not _PID_TUNING_ORDER_RE.search(normalized)
+    ):
+        return set(_PID_ACTION_SCOPE_ANCHORS)
+    return None
+
+
+def _select_cv_definition_scope(topic_id: str, question_text: str) -> set[str] | None:
+    if topic_id != _CV_DEFINITION_TOPIC_ID:
+        return None
+    normalized = _normalize(question_text)
+    mentions_cv = bool(
+        re.search(r"(?<![a-z])cv(?![a-z])", normalized)
+        or any(term in normalized for term in ("valve flow coefficient", "밸브 유량계수", "밸브 계수"))
+    )
+    if not mentions_cv:
+        return None
+    if _CV_SPECIALIZED_EN_CUE_RE.search(normalized) or any(
+        term in normalized for term in _CV_SPECIALIZED_KO_TERMS
+    ):
+        return None
+    return set(_CV_DEFINITION_ANCHORS)
+
+
 def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str] | None, dict[str, Any]]:
     """Select the closest explicit question contract, if the Topic Pack owns one."""
     model_answer_path = topic_path / "model_answer.json"
@@ -308,6 +398,14 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
     rbd_scope = select_rbd_importance_redundancy_scope(topic_path.name, question_text)
     if rbd_scope is not None:
         return rbd_scope
+    cv_scope = _select_cv_definition_scope(topic_path.name, question_text)
+    if cv_scope is not None:
+        return cv_scope, {
+            "mode": "explicit_question_contract",
+            "reason": "cv_definition_granular_scope",
+            "selected_anchor_count": len(cv_scope),
+            "pass_required_anchor_ids": [],
+        }
     if not model_answer_path.is_file():
         return set(), {"mode": "scope_unresolved", "reason": "question_contract_unavailable"}
     payload = json.loads(model_answer_path.read_text(encoding="utf-8"))
@@ -336,6 +434,42 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
             return set(), {
                 "mode": "scope_unresolved",
                 "reason": "diagnostic_question_contract_unmatched",
+                "best_pattern_similarity": round(similarity, 6),
+            }
+        pcl_scope = select_process_control_loop_scope(topic_path.name, question_text)
+        if pcl_scope is not None:
+            return pcl_scope, {
+                "mode": "explicit_question_contract",
+                "reason": "process_control_loop_granular_scope",
+                "selected_anchor_count": len(pcl_scope),
+                "pass_required_anchor_ids": [],
+                "best_pattern_similarity": round(similarity, 6),
+            }
+        pid_scope = _select_pid_action_effects_scope(topic_path.name, question_text)
+        if pid_scope is not None:
+            return pid_scope, {
+                "mode": "explicit_question_contract",
+                "reason": "pid_action_effects_granular_scope",
+                "selected_anchor_count": len(pid_scope),
+                "pass_required_anchor_ids": [],
+                "best_pattern_similarity": round(similarity, 6),
+            }
+        cav_scope = select_cavitation_only_scope(topic_path.name, question_text)
+        if cav_scope is not None:
+            return cav_scope, {
+                "mode": "explicit_question_contract",
+                "reason": "cavitation_only_granular_scope",
+                "selected_anchor_count": len(cav_scope),
+                "pass_required_anchor_ids": [],
+                "best_pattern_similarity": round(similarity, 6),
+            }
+        sf_scope = select_smart_factory_overview_scope(topic_path.name, question_text)
+        if sf_scope is not None:
+            return sf_scope, {
+                "mode": "explicit_question_contract",
+                "reason": "smart_factory_overview_granular_scope",
+                "selected_anchor_count": len(sf_scope),
+                "pass_required_anchor_ids": [],
                 "best_pattern_similarity": round(similarity, 6),
             }
         required, derived = _derived_anchor_scope(topic_path, question_text)
@@ -399,6 +533,7 @@ def _source_spans(
     *,
     limit: int = 5,
     reference_text: str = "",
+    skip_exam_directives: bool = True,
 ) -> list[dict[str, int]]:
     """Locate relevant original lines; do not confuse a topic mention with a proof.
 
@@ -413,6 +548,9 @@ def _source_spans(
     for line in answer_text.splitlines(keepends=True):
         end = start + len(line.rstrip("\r\n"))
         content = answer_text[start:end]
+        if skip_exam_directives and _is_exam_directive_line(content):
+            start += len(line)
+            continue
         hits = [term for term in matched_terms if _term_present(term, _normalize(content))]
         if hits:
             # A heading can establish a subject, but a substantive sentence
@@ -540,7 +678,9 @@ def evaluate_fact_anchor_requirements(
     question_text: str = "",
     claims: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    lexical_answer = _strip_question_echo_headings(answer_text, question_text)
+    lexical_answer = _strip_exam_directives(
+        _strip_question_echo_headings(answer_text, question_text)
+    )
     normalized_answer = _normalize(lexical_answer)
     compact_answer = re.sub(r"[\s·_-]+", "", normalized_answer)
     requirements: list[dict[str, Any]] = []

@@ -123,8 +123,11 @@ def evaluate_engineering_invariants(
         source = match.group(0)
         normalized = _normalized(source)
         present = _present_concepts(source, ontology["concepts"])
+        unit_codes: set[str] = set()
 
         for rule in ontology["rules"]:
+            if rule["code"] in unit_codes:
+                continue
             owner = rule.get("owner_topic_id")
 
             if owner:
@@ -171,6 +174,7 @@ def evaluate_engineering_invariants(
                 ):
                     continue
 
+            unit_codes.add(rule["code"])
             violations.append({
                 "code": rule["code"],
                 "source_text": source,

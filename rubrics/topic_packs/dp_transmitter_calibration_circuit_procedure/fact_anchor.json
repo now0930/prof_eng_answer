@@ -1,0 +1,151 @@
+{
+  "schema_version": "topic_pack.fact_anchor.v1",
+  "topic_id": "dp_transmitter_calibration_circuit_procedure",
+  "title_ko": "차압전송기(DP Transmitter)의 교정회로와 교정절차",
+  "anchors": [
+    {
+      "anchor_id": "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+      "statement": "차압전송기 교정은 소급성이 확보된 기준 차압 입력에 대해 설정된 측정범위(LRV~URV)와 4–20 mA DC 아날로그 출력(및 디지털 지시값)의 선형 대응 관계를 검증하고 허용오차 이내로 조정하는 작업이다.",
+      "keywords": [
+        "기준 차압 입력 인가",
+        "하한 상한 레인지 대응",
+        "선형 아날로그 출력 검증",
+        "허용오차 이내 조정"
+      ],
+      "core_terms": [
+        "기준 차압 LRV URV",
+        "4~20 mA 선형 대응",
+        "교정 허용오차 판정",
+        "입력 출력 정합성"
+      ],
+      "accepted_explanations": [
+        "차압전송기에 기준 차압을 인가해 LRV(4 mA)~URV(20 mA) 출력 대응을 확인하고 허용오차 범위 내로 보정한다."
+      ],
+      "rejected_explanations": [
+        "차압전송기 교정은 기준 압력 인가 없이 외관 점검만으로 4~20 mA 출력 정확도를 확인할 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "ISA-51.1; IEC 61298-1 (input-output calibration relationship)"
+    },
+    {
+      "anchor_id": "dpc_02_calibration_loop_circuit_and_reference_equipment",
+      "statement": "교정회로는 DC 24 V 루프 전원, HART 통신용 250 Ω 부하저항 및 정밀 전류계(멀티미터)를 직렬로 결선하고, 전송기 고압(H) 포트에 기준 압력 발생기(압력 교정기·핸드펌프)를 연결하며 저압(L) 포트는 대기 개방 또는 기준 압력에 연결해 구성한다.",
+      "keywords": [
+        "직렬 전류 루프 결선",
+        "HART 부하저항 250옴",
+        "기준 압력 발생기 연결",
+        "고압측 저압측 포트 결선"
+      ],
+      "core_terms": [
+        "DC 24V 직렬 루프",
+        "250Ω HART 루프저항",
+        "정밀 전류계 직렬 측정",
+        "H포트 기준압 L포트 참조"
+      ],
+      "accepted_explanations": [
+        "DC 24V 전원과 250Ω 저항 및 전류계를 직렬 연결해 4~20 mA와 HART 통신을 구성하고 H측에 기준 압력을 인가한다."
+      ],
+      "rejected_explanations": [
+        "4~20 mA 출력 전류는 전류계를 전송기와 병렬로 연결해 측정하며 HART 통신 시 루프 저항은 전혀 필요 없다."
+      ],
+      "importance": "must",
+      "source_basis": "IEC 60381-1 (4–20 mA two-wire loop); HART Field Communications wiring specification"
+    },
+    {
+      "anchor_id": "dpc_03_pre_calibration_isolation_manifold_and_venting",
+      "statement": "현장 교정 착수 전 안전·인터록 트립 방지를 위해 제어루프 바이패스 및 작업허가를 시행하고, 3-valve/5-valve 매니폴드에서 H/L Block 밸브를 잠그고 Equalizing 밸브를 개방해 영압을 확인한 뒤 Vent/Drain으로 잔압·응축수·기포 제거 및 도압관 누설·막힘을 점검한다.",
+      "keywords": [
+        "제어루프 인터록 바이패스",
+        "매니폴드 공정 격리",
+        "균압 밸브 영압 확인",
+        "드레인 벤트 잔압 배출"
+      ],
+      "core_terms": [
+        "인터록 바이패스 안전조치",
+        "Block 닫고 Equalizing 열기",
+        "Vent/Drain 잔압·기포 제거",
+        "도압관 누설·막힘 점검"
+      ],
+      "accepted_explanations": [
+        "교정 전 인터록 바이패스 후 매니폴드 차단밸브를 닫고 Equalizing 밸브로 양단 압력을 균압화하며 Vent/Drain을 통해 잔압과 기포·응축수를 제거한다."
+      ],
+      "rejected_explanations": [
+        "공정 운전 중 인터록 바이패스나 매니폴드 격리·잔압 배출 없이 압력 포트를 바로 분리해 교정해도 안전하다."
+      ],
+      "importance": "must",
+      "source_basis": "ISA / plant instrumentation safe isolation and 3-valve/5-valve manifold practice"
+    },
+    {
+      "anchor_id": "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+      "statement": "교정 시험은 측정범위의 0%·25%·50%·75%·100%(4·8·12·16·20 mA) 등 최소 5점 이상에서 상승(Upscale) 및 하강(Downscale) 방향 모두 기준압을 인가해 직선성(Linearity), 히스테리시스(Hysteresis), 반복성 및 영점 복귀 상태를 확인한다.",
+      "keywords": [
+        "5점 상승 하강 시험",
+        "직선성 오차 검증",
+        "히스테리시스 반복성 확인",
+        "영점 복귀 상태 점검"
+      ],
+      "core_terms": [
+        "0/25/50/75/100% 5점 교정",
+        "상승 Upscale · 하강 Downscale",
+        "히스테리시스·직선성 검증",
+        "영점 복귀 오차 확인"
+      ],
+      "accepted_explanations": [
+        "0~100% 5개 시험점에서 상승 및 하강 방향 출력을 측정해 직선성과 히스테리시스, 영점 복귀를 검증한다."
+      ],
+      "rejected_explanations": [
+        "상승(Upscale) 방향 1회만 점검하면 하강 시험 없이도 히스테리시스 오차를 완전히 검증할 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "IEC 61298-2 (multi-point upscale and downscale hysteresis/non-linearity evaluation)"
+    },
+    {
+      "anchor_id": "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+      "statement": "하한 입력(LRV) 출력 오차는 Zero(영점) 조정으로 평행 이동하고 상한 입력(URV) 기울기 오차는 Span(스팬) 조정으로 상호 간섭을 감안해 반복 보정하며, 스마트·HART 전송기는 센서 특성 교정(Sensor Trim), 측정범위 재설정(Reranging), 아날로그 출력 교정(D/A Trim)을 구분해 수행한다.",
+      "keywords": [
+        "영점 스팬 상호 반복조정",
+        "하한 오프셋 상한 기울기",
+        "스마트 센서 트림",
+        "디지털 아날로그 출력 트림"
+      ],
+      "core_terms": [
+        "Zero(LRV) · Span(URV) 보정",
+        "상호 간섭 반복 재확인",
+        "Sensor Trim · D/A Trim 구분",
+        "Reranging 범위 변경 분리"
+      ],
+      "accepted_explanations": [
+        "Zero는 LRV 하한 오차를, Span은 URV 상한 기울기 오차를 조정해 반복 확인하며, 스마트 전송기는 Sensor Trim, Reranging, D/A Trim을 목적에 맞게 구분한다."
+      ],
+      "rejected_explanations": [
+        "Zero 조정은 상한 URV 기울기를 바꾸고 Span 조정은 하한 LRV 오프셋만 평행 이동시킨다."
+      ],
+      "importance": "must",
+      "source_basis": "ISA-51.1; SMART/HART differential pressure transmitter calibration procedures"
+    },
+    {
+      "anchor_id": "dpc_06_as_found_as_left_records_traceability_and_restoration",
+      "statement": "조정 전 As-Found 값과 조정 후 As-Left 값을 기록해 허용오차 이탈(OOT) 시 공정·품질 영향 평가를 수행하고 기준기 소급성(불확도비 TUR ≥ 4:1 권장)을 성적서에 남긴 뒤, 매니폴드를 정상 운전 상태로 순차 복귀(Equalizing 폐쇄→Block 개방)해 제어실(DCS/PLC) 지시값 일치까지 확인한다.",
+      "keywords": [
+        "조정전후 성적서 기록",
+        "기준기 불확도 소급성",
+        "허용오차 이탈 영향평가",
+        "정상 복구 제어실 확인"
+      ],
+      "core_terms": [
+        "As-Found / As-Left 문서화",
+        "기준기 소급성 TUR 확인",
+        "매니폴드 순차 복귀",
+        "제어실 DCS 지시 일치"
+      ],
+      "accepted_explanations": [
+        "조정 전 As-Found와 조정 후 As-Left 기록 및 기준기 소급성을 남기고, 매니폴드를 정상 복구(Equalizing 닫고 Block 개방)한 뒤 제어실 지시값 일치와 인터록 해제를 확인한다."
+      ],
+      "rejected_explanations": [
+        "교정 전 As-Found 값은 기록할 필요가 없으며 조정 후 수치만 남기고 제어실 지시 확인 없이 종료한다."
+      ],
+      "importance": "important",
+      "source_basis": "ISO/IEC 17025; NIST metrological traceability & plant OOT return-to-service verification"
+    }
+  ]
+}

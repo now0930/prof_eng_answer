@@ -1,0 +1,50 @@
+{
+  "schema_version": "topic_pack.anchor_inventory_addendum.v1",
+  "generated_date": "2026-12-15",
+  "topic_id": "process_control_dead_time_causes_impact_compensation",
+  "review_status": "topic_pack_approved_fact_registry_pending",
+  "anchors": [
+    {
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "anchor_id": "dt_01_dead_time_definition_and_transfer_model",
+      "classification": "fact_registry_review_pending",
+      "statement": "불감시간(Dead Time, L 또는 θ)은 계단 입력 또는 조작량 변화가 가해진 시점부터 출력(제어변수)의 최초 응답이 관측되기 전까지의 순수 시간지연으로 응답이 시작된 후의 동적 시정수(τ)와 구분되며, 라플라스 영역 전달함수 Gd(s)=e^(-Ls)는 모든 주파수에서 크기 |Gd(jω)|=1을 유지한 채 주파수에 비례하는 위상지연 -ωL(rad)을 부가한다."
+    },
+    {
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "anchor_id": "dt_02_dead_time_generation_sources_in_control_loop",
+      "classification": "fact_registry_review_pending",
+      "statement": "공정제어 루프의 불감시간은 ① 공정 수송지연(배관·이송거리 d와 유속 v에 따른 L=d/v 및 혼합·열전달 지연), ② 센서·분석기(Analyzer)의 샘플링 주기·신호처리 및 샘플 배관 이송 지연, ③ 제어기(PLC/DCS)의 스캔 타임·연산·네트워크 통신 지연, ④ 최종제어요소(FCE: 제어밸브의 정지마찰·Deadband·공압 작동 지연) 등 루프 전 구간에서 복합 발생한다."
+    },
+    {
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "anchor_id": "dt_03_stability_phase_lag_and_performance_degradation",
+      "classification": "fact_registry_review_pending",
+      "statement": "불감시간 증가는 추가 위상지연(-ωL)으로 이득교차주파수에서의 위상여유(PM)와 이득여유(GM)를 축소해 루프를 진동·불안정으로 몰아가며, 안정성(Stability), 목표치 추종(Tracking: 오버슈트·정착시간 증가), 외란 억제(Regulation: 외란 감지·수정 지연으로 최대편차 확대) 전반을 악화시킨다(지연비 L/τ가 클수록 PID 제어 난이도 급증)."
+    },
+    {
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "anchor_id": "dt_04_process_and_hardware_dead_time_reduction",
+      "classification": "fact_registry_review_pending",
+      "statement": "불감시간이 큰 공정에서는 제어 알고리즘 보상 앞서 공정·설비·하드웨어 자체의 지연시간(L)을 줄이는 개선을 우선 검토한다 — 즉 검출단(센서)을 조작점·혼합점 가까이 이설해 거리 d를 축소하고, 샘플링 라인 유속 v 증가·고속 인라인 센서 채택, 밸브 포지셔너·볼륨 부스터 설치 및 스틱션 정비, PLC 스캔·통신 주기 단축을 수행한다."
+    },
+    {
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "anchor_id": "dt_05_smith_predictor_dead_time_compensation",
+      "classification": "fact_registry_review_pending",
+      "statement": "물리적으로 없애기 어려운 불감시간 지배 공정에는 내부에 시간지연 없는 공정모델 G0(s)와 지연모델 e^(-Ls)를 함께 구성해 폐루프 특성방정식에서 지연항 e^(-Ls)을 제거하는 스미스 예측기(Smith Predictor)를 적용하여 높은 루프 이득과 빠른 추종성을 확보할 수 있으나, 실제 공정의 이득·불감시간이 변하는 모델 불일치(Model Mismatch)에 민감하므로 강인성 확보가 필요하다."
+    },
+    {
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "anchor_id": "dt_06_advanced_control_strategies_ff_cascade_mpc",
+      "classification": "fact_registry_review_pending",
+      "statement": "제어 구조 및 튜닝 측면에서는 측정 가능한 외란이 출력에 도달하기 전 선행 보상하는 피드포워드(Feedforward), 공정 지연 전단에서 빠른 부변수를 안정화하는 캐스케이드(Cascade), 다변수 제약과 미래 예측을 반영하는 모델예측제어(MPC) 및 내부모델제어(IMC)를 적용하며, 일반 PID 루프에서는 비례이득 감소(Detuning)와 미분 사용 제한 등 보수적 튜닝을 취한다."
+    },
+    {
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "anchor_id": "dt_07_field_verification_and_robustness_boundaries",
+      "classification": "fact_registry_review_pending",
+      "statement": "현장 운전 조건에서 유량·부하 변동에 따라 수송지연(L=d/v)이 시변하므로 최악 지연 조건을 기준으로 모델 불일치 허용범위·게인 스케줄링(Gain Scheduling), 구동기 포화 및 변화율 제한(Rate Limit)을 함께 검토하고, 계단·외란 인가 시험을 통해 실제 위상여유와 오버슈트·정착시간 개선 여부를 검증한다."
+    }
+  ]
+}

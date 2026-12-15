@@ -97,3 +97,15 @@ Telegram /grade (bot.py)
 | `grading/qualitative/d_intent_evaluator.py`, `de_shadow.py` | 기본 D-only 의도 기반 보정 및 선택적 Argon D/E 제안·검증 |
 | `grading/routing/deterministic_topic_router.py`, `question_type_router.py`, `question_demand_contract.py` | 문제문 기반 Topic routing, Question Type lens, 요구축 계약 |
 | `grading/rubrics/rubric_bank_paths.py` | `RUBRIC_BANK_MODE=generated` 기준 runtime bank 경로 선택 |
+
+## 12.1 최종 판정 일관성 계약
+
+- `FinalGradingDecision` 및 `verdict_consistency.py`는 A/B/C/D/E 수치 점수를 재작성하지 않으면서 최종 판정 문구와 권장 등급 정합성을 강제한다.
+
+### 공통 판정 경계와 실행 계약
+
+- 답안이 모범답안과 다른 축을 선택해도 문제 요구 축을 충족하고 검증된 근거에 기반하면 일관된 답안 축 자체를 부당 감점하지 않는다. 단, 축 일관성은 Fact 정확성이나 요구사항 100% 충족을 자동으로 의미하지 않는다.
+- Fact 증거 게이트에서 `UNSUPPORTED`: Fact 가산 금지, 자동 감점 금지 원칙을 유지하며, 미검증 기술 주장을 기술사 판단이나 현장성 점수로 우회 가산하지 않는다.
+- `strong` 판정은 핵심 요구별 검증된 Fact 충족과 논리적 축 일관성을 함께 충족할 때만 허용된다.
+- 일반화된 채점 경계와 도메인 불변식을 우선하며, 개별 답안의 모든 틀린 문장을 규칙으로 추가하지 않는다.
+- `rubrics/topic_packs/<topic_id>/`가 정본이며 generated 파일은 build 결과이며 직접 수정하지 않는다.

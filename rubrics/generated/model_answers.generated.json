@@ -1,5 +1,5 @@
 {
-  "version": "sha256-391d82e5e884e40b487c60685e5e62d5d4daf81f9f6cc9ec479adfd12a427b56-generated-topic-pack-model-answers",
+  "version": "sha256-09a7541e055613879d7ebbeb80ec4b20a9c6a4fc46cdd2fdb7c6095a4a1c71af-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -548,6 +548,172 @@
         "Clean high-ΔP, dirty·particulate와 temperature service를 비교한다.",
         "Minimum·normal·maximum 및 startup·shutdown force matrix를 설명한다.",
         "Vendor cutaway, force table, seal limit와 maintenance data로 결론을 검증한다."
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "title_ko": "욕조곡선(Bathtub Curve)과 계장시스템 유지보수 전략",
+      "question_type": "IMPLEMENTATION_EVALUATION",
+      "expected_question_patterns": [
+        {
+          "pattern": "욕조곡선을 설명하고, 계장시스템 유지보수 전략을 논하시오.",
+          "required_anchor_ids": [
+            "bt_01_bathtub_curve_three_regions_definition",
+            "bt_02_early_failure_causes_and_burnin_commissioning",
+            "bt_03_random_failure_characteristics_and_countermeasures",
+            "bt_04_wearout_failure_tbm_cbm_and_renewal",
+            "bt_05_cbm_tbm_observability_and_life_prerequisites",
+            "bt_06_holistic_strategy_selection_and_ccf_constraints",
+            "bt_07_operational_support_spares_obsolescence_and_feedback"
+          ]
+        },
+        {
+          "pattern": "욕조곡선을 설명하고, 계장시스템 유지 보수 전략을 논하시오",
+          "required_anchor_ids": [
+            "bt_01_bathtub_curve_three_regions_definition",
+            "bt_02_early_failure_causes_and_burnin_commissioning",
+            "bt_03_random_failure_characteristics_and_countermeasures",
+            "bt_04_wearout_failure_tbm_cbm_and_renewal",
+            "bt_05_cbm_tbm_observability_and_life_prerequisites",
+            "bt_06_holistic_strategy_selection_and_ccf_constraints",
+            "bt_07_operational_support_spares_obsolescence_and_feedback"
+          ]
+        },
+        {
+          "pattern": "욕조곡선(Bathtub Curve)의 초기고장기·우발고장기·마모고장기별 고장 특성과 계장시스템 유지보수 전략을 설명하시오.",
+          "required_anchor_ids": [
+            "bt_01_bathtub_curve_three_regions_definition",
+            "bt_02_early_failure_causes_and_burnin_commissioning",
+            "bt_03_random_failure_characteristics_and_countermeasures",
+            "bt_04_wearout_failure_tbm_cbm_and_renewal",
+            "bt_05_cbm_tbm_observability_and_life_prerequisites",
+            "bt_06_holistic_strategy_selection_and_ccf_constraints"
+          ]
+        },
+        {
+          "pattern": "욕조곡선 구간별 고장 특성에 따른 계장설비 TBM과 CBM 적용 조건 및 유지보수 전략 선정 고려사항을 설명하시오.",
+          "required_anchor_ids": [
+            "bt_01_bathtub_curve_three_regions_definition",
+            "bt_03_random_failure_characteristics_and_countermeasures",
+            "bt_04_wearout_failure_tbm_cbm_and_renewal",
+            "bt_05_cbm_tbm_observability_and_life_prerequisites",
+            "bt_06_holistic_strategy_selection_and_ccf_constraints"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 욕조곡선(Bathtub Curve) 개요 및 구간 구분",
+          "intent": "운전시간에 따른 고장률 변화를 초기고장기(높고 감소)·우발고장기(낮고 일정)·마모고장기(열화 누적으로 상승) 세 구간으로 정의한다.",
+          "anchor_refs": [
+            "bt_01_bathtub_curve_three_regions_definition"
+          ]
+        },
+        {
+          "section": "2. 구간별 고장 특성 및 계장시스템 유지보수 전략",
+          "intent": "초기고장기(설계~시운전 결함 제거: Screening/Burn-in/FAT·SAT/RCA/피드백), 우발고장기(무작위 고장: 기능시험·자체진단·조건부 CBM·이중화·예비품·RTF), 마모고장기(노후·열화 누적: TBM·CBM·수리/갱신·단종/예비품)를 인과적으로 연결한다.",
+          "anchor_refs": [
+            "bt_02_early_failure_causes_and_burnin_commissioning",
+            "bt_03_random_failure_characteristics_and_countermeasures",
+            "bt_04_wearout_failure_tbm_cbm_and_renewal"
+          ]
+        },
+        {
+          "section": "3. 유지보수 전략(TBM·CBM) 선정 조건 및 공학적 고려사항",
+          "intent": "CBM(상태 측정·열화 추적 가능성)과 TBM(수명-고장률 관계 확인)의 성립 조건, 설비 중요도·안전/환경/생산 영향·비용·가용도·CCF 및 부품/고장모드 단위 선정을 설명한다.",
+          "anchor_refs": [
+            "bt_05_cbm_tbm_observability_and_life_prerequisites",
+            "bt_06_holistic_strategy_selection_and_ccf_constraints"
+          ]
+        },
+        {
+          "section": "4. 현장 운영 지원전략 및 결론",
+          "intent": "제조사 협업, 대응시간 단축, 교체 우선순위, 단종·예비품 관리, Standby 운용 등 현장 운영 사항을 핵심 전략 뒤에 배치해 안전성·신뢰성·가용도 확보로 마무리한다.",
+          "anchor_refs": [
+            "bt_07_operational_support_spares_obsolescence_and_feedback"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "초기고장기를 설계 결함에만 한정하지 않고 제조·조립·설치·배선·초기설정·시운전 결함을 Screening·Burn-in·FAT/SAT·시운전 점검·RCA·제조사 피드백으로 조기 제거한다.",
+        "우발고장기의 본질인 무작위 고장(일정한 고장률·예측 난해)을 정확히 짚고, 일괄 CBM 대신 기능시험·자체진단·열화 징후가 있는 모드에 한한 CBM·이중화·예비품·Run-to-Failure를 고장 영향에 맞게 조합한다.",
+        "마모고장기를 단순 수명연장이 아니라 노후화·열화 누적에 따른 TBM(수명-고장률 관계 확인 시)·CBM(열화 추적 가능 시)·수리/설비갱신 및 실운전조건·단종 예비품 관리로 서술한다.",
+        "CBM은 설비 중요도만으로 결정하지 않고 상태 측정·열화 추적 가능성이 기술적 선결조건임을 명시하고, 설비 영향·가용도·비용·CCF 및 부품/고장모드 단위 선정과 현장 운영체계(제조사 협업·Standby 등)를 논리 순서에 맞게 정리한다."
+      ],
+      "common_missing_points": [
+        "초기고장기를 설계·가속시험에만 한정하고 설치·배선·초기설정·시운전(FAT/SAT) 결함 검출 활동을 누락한다.",
+        "우발고장기를 작업자 실수나 호환성 문제로만 설명하고 무작위 고장 특성과 기능시험·자체진단·조건부 CBM 구분을 빠뜨린다.",
+        "CBM의 기술적 선결조건(상태 측정 가능성 및 열화 추적·예측 가능성) 없이 중요 설비라면 일률적으로 CBM을 적용한다.",
+        "마모고장기에서 TBM/CBM/수리·갱신 대신 단순 수명연장 검토나 운영상 예비품·제조사 협상 위주로만 기술해 핵심 논리가 흐려진다."
+      ],
+      "routing_aliases": [
+        "욕조곡선",
+        "욕조 곡선",
+        "Bathtub Curve",
+        "욕조곡선 유지보수",
+        "욕조곡선 계장시스템",
+        "욕조곡선 고장률",
+        "초기고장기 우발고장기 마모고장기",
+        "bathtub_curve_failure_rate_instrumentation_maintenance_strategy"
+      ],
+      "routing_field_points": [
+        "욕조곡선 초기고장기 우발고장기 마모고장기 고장률 변화",
+        "초기 결함 Screening Burn-in FAT SAT 시운전 RCA 피드백",
+        "우발 무작위 고장 기능시험 자체진단 이중화 Run-to-Failure",
+        "마모 노후화 열화 누적 TBM CBM 예방교체 수리 설비갱신",
+        "CBM 상태측정 열화추적 TBM 수명 고장률 관계 조건부 적용",
+        "고장영향 가용도 공통원인고장 CCF 부품 고장모드별 우선순위"
+      ],
+      "revision_notes": [
+        "욕조곡선(Bathtub Curve)과 계장시스템 유지보수 전략 신규 managed Topic Pack 작성",
+        "기존 preventive_tbm_condition_based_cbm_maintenance_priority_selection 및 control_system_operations_maintenance_calibration_inspection_spares_kpi 소유권 침범 방지를 위해 단독 TBM/CBM·예방보전·유지보수 전략 alias 제외"
+      ],
+      "id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy_COMPARE_v1",
+      "title": "욕조곡선(Bathtub Curve)과 계장시스템 유지보수 전략",
+      "question_examples": [],
+      "topic_aliases": [
+        "욕조곡선",
+        "욕조 곡선",
+        "Bathtub Curve",
+        "욕조곡선 유지보수",
+        "욕조곡선 계장시스템",
+        "욕조곡선 고장률",
+        "초기고장기 우발고장기 마모고장기",
+        "bathtub_curve_failure_rate_instrumentation_maintenance_strategy"
+      ],
+      "expected_structure": [
+        "1. 욕조곡선(Bathtub Curve) 개요 및 구간 구분",
+        "2. 구간별 고장 특성 및 계장시스템 유지보수 전략",
+        "3. 유지보수 전략(TBM·CBM) 선정 조건 및 공학적 고려사항",
+        "4. 현장 운영 지원전략 및 결론"
+      ],
+      "model_answer_outline": [
+        "운전시간에 따른 고장률 변화를 초기고장기(높고 감소)·우발고장기(낮고 일정)·마모고장기(열화 누적으로 상승) 세 구간으로 정의한다.",
+        "초기고장기(설계~시운전 결함 제거: Screening/Burn-in/FAT·SAT/RCA/피드백), 우발고장기(무작위 고장: 기능시험·자체진단·조건부 CBM·이중화·예비품·RTF), 마모고장기(노후·열화 누적: TBM·CBM·수리/갱신·단종/예비품)를 인과적으로 연결한다.",
+        "CBM(상태 측정·열화 추적 가능성)과 TBM(수명-고장률 관계 확인)의 성립 조건, 설비 중요도·안전/환경/생산 영향·비용·가용도·CCF 및 부품/고장모드 단위 선정을 설명한다.",
+        "제조사 협업, 대응시간 단축, 교체 우선순위, 단종·예비품 관리, Standby 운용 등 현장 운영 사항을 핵심 전략 뒤에 배치해 안전성·신뢰성·가용도 확보로 마무리한다."
+      ],
+      "high_score_features": [
+        "초기고장기를 설계 결함에만 한정하지 않고 제조·조립·설치·배선·초기설정·시운전 결함을 Screening·Burn-in·FAT/SAT·시운전 점검·RCA·제조사 피드백으로 조기 제거한다.",
+        "우발고장기의 본질인 무작위 고장(일정한 고장률·예측 난해)을 정확히 짚고, 일괄 CBM 대신 기능시험·자체진단·열화 징후가 있는 모드에 한한 CBM·이중화·예비품·Run-to-Failure를 고장 영향에 맞게 조합한다.",
+        "마모고장기를 단순 수명연장이 아니라 노후화·열화 누적에 따른 TBM(수명-고장률 관계 확인 시)·CBM(열화 추적 가능 시)·수리/설비갱신 및 실운전조건·단종 예비품 관리로 서술한다.",
+        "CBM은 설비 중요도만으로 결정하지 않고 상태 측정·열화 추적 가능성이 기술적 선결조건임을 명시하고, 설비 영향·가용도·비용·CCF 및 부품/고장모드 단위 선정과 현장 운영체계(제조사 협업·Standby 등)를 논리 순서에 맞게 정리한다."
+      ],
+      "low_score_patterns": [
+        "초기고장기를 설계·가속시험에만 한정하고 설치·배선·초기설정·시운전(FAT/SAT) 결함 검출 활동을 누락한다.",
+        "우발고장기를 작업자 실수나 호환성 문제로만 설명하고 무작위 고장 특성과 기능시험·자체진단·조건부 CBM 구분을 빠뜨린다.",
+        "CBM의 기술적 선결조건(상태 측정 가능성 및 열화 추적·예측 가능성) 없이 중요 설비라면 일률적으로 CBM을 적용한다.",
+        "마모고장기에서 TBM/CBM/수리·갱신 대신 단순 수명연장 검토나 운영상 예비품·제조사 협상 위주로만 기술해 핵심 논리가 흐려진다."
+      ],
+      "field_connection_points": [
+        "욕조곡선 초기고장기 우발고장기 마모고장기 고장률 변화",
+        "초기 결함 Screening Burn-in FAT SAT 시운전 RCA 피드백",
+        "우발 무작위 고장 기능시험 자체진단 이중화 Run-to-Failure",
+        "마모 노후화 열화 누적 TBM CBM 예방교체 수리 설비갱신",
+        "CBM 상태측정 열화추적 TBM 수명 고장률 관계 조건부 적용",
+        "고장영향 가용도 공통원인고장 CCF 부품 고장모드별 우선순위"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },
@@ -9191,6 +9357,167 @@
         "displacer wet dry calibration",
         "displacer 설계 비중 지시 오차",
         "displacer caged cageless 정비"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "dp_transmitter_calibration_circuit_procedure",
+      "title_ko": "차압전송기(DP Transmitter)의 교정회로와 교정절차",
+      "question_type": "IMPLEMENTATION_EVALUATION",
+      "expected_question_patterns": [
+        {
+          "pattern": "차압전송기의 교정회로와 교정절차를 설명하시오.",
+          "required_anchor_ids": [
+            "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+            "dpc_02_calibration_loop_circuit_and_reference_equipment",
+            "dpc_03_pre_calibration_isolation_manifold_and_venting",
+            "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+            "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+            "dpc_06_as_found_as_left_records_traceability_and_restoration"
+          ]
+        },
+        {
+          "pattern": "차압전송기(DP Transmitter)의 4~20mA 교정회로 구성과 5점 교정 절차 및 Zero/Span 조정 방법을 설명하시오.",
+          "required_anchor_ids": [
+            "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+            "dpc_02_calibration_loop_circuit_and_reference_equipment",
+            "dpc_03_pre_calibration_isolation_manifold_and_venting",
+            "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+            "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+            "dpc_06_as_found_as_left_records_traceability_and_restoration"
+          ]
+        },
+        {
+          "pattern": "현장 차압전송기 교정 시 매니폴드 격리·As-Found 점검·Zero/Span 및 Smart Trim 절차와 복귀 방법을 설명하시오.",
+          "required_anchor_ids": [
+            "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+            "dpc_03_pre_calibration_isolation_manifold_and_venting",
+            "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+            "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+            "dpc_06_as_found_as_left_records_traceability_and_restoration"
+          ]
+        },
+        {
+          "pattern": "DP Transmitter Calibration 회로(24VDC, 250Ω, HART)와 5-point 교정 및 성적서 기록 절차를 설명하시오.",
+          "required_anchor_ids": [
+            "dpc_02_calibration_loop_circuit_and_reference_equipment",
+            "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+            "dpc_05_zero_span_trim_and_smart_transmitter_distinction",
+            "dpc_06_as_found_as_left_records_traceability_and_restoration"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 교정 목적 및 차압전송기 교정회로 구성",
+          "intent": "기준 차압 입력과 LRV~URV / 4–20 mA 대응을 정의하고 DC 24 V·250 Ω HART 저항·전류계 직렬 결선 및 H/L 포트 기준압 인가 회로를 제시한다.",
+          "anchor_refs": [
+            "dpc_01_calibration_purpose_and_lrv_urv_output_mapping",
+            "dpc_02_calibration_loop_circuit_and_reference_equipment"
+          ]
+        },
+        {
+          "section": "2. 교정 전 안전조치 및 매니폴드 격리",
+          "intent": "제어루프 인터록 바이패스, 3/5-valve 매니폴드 차단(H/L 닫고 Equalizing 개방), Vent/Drain 잔압 배출 및 도압관 점검을 설명한다.",
+          "anchor_refs": [
+            "dpc_03_pre_calibration_isolation_manifold_and_venting"
+          ]
+        },
+        {
+          "section": "3. 5점 상승·하강 시험 및 Zero/Span·Smart Trim 조정",
+          "intent": "0/25/50/75/100% 상승·하강 시험으로 직선성·히스테리시스를 확인하고, Zero(LRV)·Span(URV) 반복 조정 및 Sensor Trim·Reranging·D/A Trim을 구분한다.",
+          "anchor_refs": [
+            "dpc_04_five_point_upscale_downscale_linearity_hysteresis",
+            "dpc_05_zero_span_trim_and_smart_transmitter_distinction"
+          ]
+        },
+        {
+          "section": "4. As-Found/As-Left 기록, 소급성 및 정상 복귀",
+          "intent": "As-Found/As-Left·TUR·OOT 기록 후 매니폴드 안전 복귀 및 제어실 DCS/PLC 지시 일치 확인으로 완결한다.",
+          "anchor_refs": [
+            "dpc_06_as_found_as_left_records_traceability_and_restoration"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "DC 24V 전원·250Ω HART 부하저항·정밀 전류계의 직렬 교정회로와 H/L 포트 기준압 인가 구성을 정확히 명시한다.",
+        "교정 전 인터록 바이패스, 매니폴드 격리 순서(H/L 차단→Equalizing 개방) 및 Vent/Drain 잔압·기포 제거를 포함한다.",
+        "5점(0/25/50/75/100%) 상승·하강 시험, Zero(LRV)/Span(URV) 상호 반복 조정 및 Smart Sensor Trim/D/A Trim/Reranging 구분을 정확히 서술한다.",
+        "As-Found/As-Left 기록, 소급성(TUR) 및 OOT 평가, 매니폴드 복귀 후 제어실(DCS) 지시값 확인까지 완결한다."
+      ],
+      "common_missing_points": [
+        "기준 압력 인가와 zero/span 조정만 단문으로 적고 DC 24V·250Ω·전류계 교정회로를 누락한다.",
+        "5점 상승/하강 시험(히스테리시스·직선성 검증)과 Smart Sensor/D/A Trim 구분을 빠뜨린다.",
+        "교정 전 인터록 바이패스 및 매니폴드 격리·잔압 배출 절차를 생략한다.",
+        "As-Found/As-Left 기록과 복귀 후 제어실 지시값 일치 확인을 누락한다."
+      ],
+      "routing_aliases": [
+        "차압전송기 교정회로",
+        "차압전송기의 교정회로",
+        "차압전송기 교정절차",
+        "차압전송기 교정 회로",
+        "차압전송기 교정 절차",
+        "차압전송기 교정",
+        "DP transmitter calibration",
+        "DP 전송기 교정",
+        "dp_transmitter_calibration_circuit_procedure"
+      ],
+      "routing_field_points": [
+        "차압전송기 교정회로 DC 24V 250옴 HART 전류계 직렬",
+        "3밸브 매니폴드 격리 Equalizing Vent Drain 잔압제거",
+        "5점 상승 하강 교정 직선성 히스테리시스 영점복귀",
+        "Zero Span 조정 LRV URV Sensor Trim D/A Trim",
+        "As-Found As-Left 기록 소급성 TUR 정상복귀 제어실 확인"
+      ],
+      "revision_notes": [
+        "차압전송기(DP Transmitter)의 교정회로와 교정절차 신규 managed Topic Pack 작성",
+        "기존 dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation, pressure_measurement_sensor_bourdon_diaphragm_piezoresistive_dp_selection_error, control_system_operations_maintenance_calibration_inspection_spares_kpi 소유권 침범 방지를 위해 단독 차압전송기/DP transmitter/3-valve manifold/검교정 주기 alias 배제"
+      ],
+      "id": "dp_transmitter_calibration_circuit_procedure_COMPARE_v1",
+      "title": "차압전송기(DP Transmitter)의 교정회로와 교정절차",
+      "question_examples": [],
+      "topic_aliases": [
+        "차압전송기 교정회로",
+        "차압전송기의 교정회로",
+        "차압전송기 교정절차",
+        "차압전송기 교정 회로",
+        "차압전송기 교정 절차",
+        "차압전송기 교정",
+        "DP transmitter calibration",
+        "DP 전송기 교정",
+        "dp_transmitter_calibration_circuit_procedure"
+      ],
+      "expected_structure": [
+        "1. 교정 목적 및 차압전송기 교정회로 구성",
+        "2. 교정 전 안전조치 및 매니폴드 격리",
+        "3. 5점 상승·하강 시험 및 Zero/Span·Smart Trim 조정",
+        "4. As-Found/As-Left 기록, 소급성 및 정상 복귀"
+      ],
+      "model_answer_outline": [
+        "기준 차압 입력과 LRV~URV / 4–20 mA 대응을 정의하고 DC 24 V·250 Ω HART 저항·전류계 직렬 결선 및 H/L 포트 기준압 인가 회로를 제시한다.",
+        "제어루프 인터록 바이패스, 3/5-valve 매니폴드 차단(H/L 닫고 Equalizing 개방), Vent/Drain 잔압 배출 및 도압관 점검을 설명한다.",
+        "0/25/50/75/100% 상승·하강 시험으로 직선성·히스테리시스를 확인하고, Zero(LRV)·Span(URV) 반복 조정 및 Sensor Trim·Reranging·D/A Trim을 구분한다.",
+        "As-Found/As-Left·TUR·OOT 기록 후 매니폴드 안전 복귀 및 제어실 DCS/PLC 지시 일치 확인으로 완결한다."
+      ],
+      "high_score_features": [
+        "DC 24V 전원·250Ω HART 부하저항·정밀 전류계의 직렬 교정회로와 H/L 포트 기준압 인가 구성을 정확히 명시한다.",
+        "교정 전 인터록 바이패스, 매니폴드 격리 순서(H/L 차단→Equalizing 개방) 및 Vent/Drain 잔압·기포 제거를 포함한다.",
+        "5점(0/25/50/75/100%) 상승·하강 시험, Zero(LRV)/Span(URV) 상호 반복 조정 및 Smart Sensor Trim/D/A Trim/Reranging 구분을 정확히 서술한다.",
+        "As-Found/As-Left 기록, 소급성(TUR) 및 OOT 평가, 매니폴드 복귀 후 제어실(DCS) 지시값 확인까지 완결한다."
+      ],
+      "low_score_patterns": [
+        "기준 압력 인가와 zero/span 조정만 단문으로 적고 DC 24V·250Ω·전류계 교정회로를 누락한다.",
+        "5점 상승/하강 시험(히스테리시스·직선성 검증)과 Smart Sensor/D/A Trim 구분을 빠뜨린다.",
+        "교정 전 인터록 바이패스 및 매니폴드 격리·잔압 배출 절차를 생략한다.",
+        "As-Found/As-Left 기록과 복귀 후 제어실 지시값 일치 확인을 누락한다."
+      ],
+      "field_connection_points": [
+        "차압전송기 교정회로 DC 24V 250옴 HART 전류계 직렬",
+        "3밸브 매니폴드 격리 Equalizing Vent Drain 잔압제거",
+        "5점 상승 하강 교정 직선성 히스테리시스 영점복귀",
+        "Zero Span 조정 LRV URV Sensor Trim D/A Trim",
+        "As-Found As-Left 기록 소급성 TUR 정상복귀 제어실 확인"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },
@@ -26548,6 +26875,176 @@
         "설비 중요도 고장영향 Plant Shutdown 선행평가 비중요 사후보전",
         "상태측정 열화추적 CBM vs 수명모델 R(t) TBM vs 급작파단 이중화",
         "우선순위 선정절차 적용후 모니터링 피드백 보전기법 전환 가동률"
+      ],
+      "source_schema_version": "topic_pack.model_answer.v1"
+    },
+    {
+      "schema_version": "topic_pack.model_answer.v1",
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "title_ko": "공정제어시스템 불감시간(Dead Time) 발생 원인, 제어 성능 영향 및 개선 방안",
+      "question_type": "DIAGNOSIS_ACTION",
+      "expected_question_patterns": [
+        {
+          "pattern": "공정제어시스템에서 불감시간(Dead Time)이 발생하는 원인과 제어 성능 및 안정성에 미치는 영향을 설명하고, 불감시간이 큰 공정의 제어 성능 개선 방안에 대하여 설명하시오.",
+          "required_anchor_ids": [
+            "dt_01_dead_time_definition_and_transfer_model",
+            "dt_02_dead_time_generation_sources_in_control_loop",
+            "dt_03_stability_phase_lag_and_performance_degradation",
+            "dt_04_process_and_hardware_dead_time_reduction",
+            "dt_05_smith_predictor_dead_time_compensation",
+            "dt_06_advanced_control_strategies_ff_cascade_mpc",
+            "dt_07_field_verification_and_robustness_boundaries"
+          ]
+        },
+        {
+          "pattern": "공정제어시스템에서 불감시간(Dead time) 발생 원인, 제어 성능에 미치는 영향, 불감시간이 큰 경우 제어 성능 개선 방향.",
+          "required_anchor_ids": [
+            "dt_01_dead_time_definition_and_transfer_model",
+            "dt_02_dead_time_generation_sources_in_control_loop",
+            "dt_03_stability_phase_lag_and_performance_degradation",
+            "dt_04_process_and_hardware_dead_time_reduction",
+            "dt_05_smith_predictor_dead_time_compensation",
+            "dt_06_advanced_control_strategies_ff_cascade_mpc",
+            "dt_07_field_verification_and_robustness_boundaries"
+          ]
+        },
+        {
+          "pattern": "공정제어 루프 내 불감시간 발생 원인과 위상지연에 따른 성능 저하 및 Smith Predictor 등 보상 대책을 설명하시오.",
+          "required_anchor_ids": [
+            "dt_01_dead_time_definition_and_transfer_model",
+            "dt_02_dead_time_generation_sources_in_control_loop",
+            "dt_03_stability_phase_lag_and_performance_degradation",
+            "dt_04_process_and_hardware_dead_time_reduction",
+            "dt_05_smith_predictor_dead_time_compensation",
+            "dt_06_advanced_control_strategies_ff_cascade_mpc"
+          ]
+        },
+        {
+          "pattern": "시간지연 지배 공정(큰 불감시간 공정)에서 설비적 지연 저감 방안과 Feedforward·Cascade·MPC·Smith Predictor 적용 시 유의사항을 설명하시오.",
+          "required_anchor_ids": [
+            "dt_03_stability_phase_lag_and_performance_degradation",
+            "dt_04_process_and_hardware_dead_time_reduction",
+            "dt_05_smith_predictor_dead_time_compensation",
+            "dt_06_advanced_control_strategies_ff_cascade_mpc",
+            "dt_07_field_verification_and_robustness_boundaries"
+          ]
+        }
+      ],
+      "recommended_outline": [
+        {
+          "section": "1. 불감시간(Dead Time) 정의 및 전달함수 특성",
+          "intent": "입력-최초출력 지연 L과 시정수 τ를 구분하고 전달함수 e^(-Ls)의 크기 1 유지 및 위상지연 -ωL을 제시한다.",
+          "anchor_refs": [
+            "dt_01_dead_time_definition_and_transfer_model"
+          ]
+        },
+        {
+          "section": "2. 제어루프 내 불감시간 발생 원인",
+          "intent": "공정 수송(L=d/v), 센서/분석기, 제어기(PLC/DCS) 스캔·통신, 최종제어요소(FCE) 밸브 Deadband·Stiction 4개 경로를 구분한다.",
+          "anchor_refs": [
+            "dt_02_dead_time_generation_sources_in_control_loop"
+          ]
+        },
+        {
+          "section": "3. 제어 성능 및 안정성에 미치는 영향",
+          "intent": "위상여유·이득여유 감소로 인한 진동/불안정, Tracking/Regulation 지연 및 L/τ 비율에 따른 제어 난이도를 설명한다.",
+          "anchor_refs": [
+            "dt_03_stability_phase_lag_and_performance_degradation"
+          ]
+        },
+        {
+          "section": "4. 불감시간이 큰 공정의 제어 성능 개선 방안 및 검증",
+          "intent": "물리적·하드웨어 저감(센서 근접 배치·유속·포지셔너·스캔 단축) → Smith Predictor와 모델 불일치 주의 → Feedforward/Cascade/MPC 및 보수적 PID → 유량 변동 강인성 현장 검증을 체계화한다.",
+          "anchor_refs": [
+            "dt_04_process_and_hardware_dead_time_reduction",
+            "dt_05_smith_predictor_dead_time_compensation",
+            "dt_06_advanced_control_strategies_ff_cascade_mpc",
+            "dt_07_field_verification_and_robustness_boundaries"
+          ]
+        }
+      ],
+      "high_score_points": [
+        "불감시간 L과 동적 시정수 τ를 명확히 구분하고 e^(-Ls)의 -ωL 위상지연과 루프 4대 발생원인(공정 L=d/v, 센서, 제어기, FCE)을 빠짐없이 제시한다.",
+        "위상여유·이득여유 축소에 따른 안정성 저하뿐 아니라 Tracking·Regulation·L/τ 제어 난이도까지 연결한다.",
+        "소프트웨어 보상 전에 검출단 근접 배치, 유속 증가, 포지셔너·부스터, PLC 스캔 단축 등 물리적 불감시간 저감을 우선 제시한다.",
+        "Smith Predictor의 지연항 소거 원리와 모델 불일치(Model Mismatch) 민감도 한계를 함께 제시하고 Feedforward·Cascade·MPC·유량 가변 지연 검증까지 완결한다."
+      ],
+      "common_missing_points": [
+        "제어루프 발생 원인을 공정 수송지연만 적고 계측기·제어기·최종제어요소(밸브 스틱션) 지연을 누락한다.",
+        "Smith Predictor 이름만 언급하고 모델 불일치(공정 이득·불감시간 변동)에 대한 민감도를 빠뜨린다.",
+        "제어기 알고리즘 조정만 서술하고 센서 위치 이동(d 축소)·유속 증대·포지셔너 적용 등 물리적 불감시간 저감을 생략한다.",
+        "유량에 따라 L=d/v가 변할 때의 게인 스케줄링·강인성 현장 시험을 누락한다."
+      ],
+      "routing_aliases": [
+        "불감시간 발생 원인",
+        "불감시간이 발생하는 원인",
+        "불감시간(Dead time) 발생 원인",
+        "불감시간(Dead Time)이 발생하는 원인",
+        "불감시간이 큰 공정",
+        "불감시간이 큰 경우",
+        "불감시간 제어 성능 개선",
+        "dead time 발생 원인",
+        "불감시간 스미스 예측기",
+        "process_control_dead_time_causes_impact_compensation"
+      ],
+      "routing_field_points": [
+        "불감시간 정의 e^-Ls 위상지연 시정수 구분",
+        "공정 수송 L=d/v 센서 PLC 제어기 밸브 FCE 발생원인",
+        "위상여유 이득여유 안정성 추종 외란억제 L/tau 영향",
+        "센서 근접배치 유속 포지셔너 스캔단축 물리적 저감",
+        "스미스 예측기 Smith Predictor 모델 불일치 민감도",
+        "피드포워드 캐스케이드 MPC 보수적 PID 강인성 검증"
+      ],
+      "revision_notes": [
+        "공정제어시스템 불감시간 발생 원인, 제어 성능 영향 및 개선 방안 신규 managed Topic Pack 작성",
+        "기존 bode_frequency_response_stability_margin_bandwidth(공정제어계 불감시간 안정여유/대역폭 및 파라미터 식별 기권 계약) 및 control_valve_deadband_stiction_response_time_positioner_dynamic_performance(밸브 dead time vs dynamic time) 보호를 위해 단독 '불감시간', '시간지연', 'Dead Time', '공정제어계 불감시간' alias 배제"
+      ],
+      "id": "process_control_dead_time_causes_impact_compensation_COMPARE_v1",
+      "title": "공정제어시스템 불감시간(Dead Time) 발생 원인, 제어 성능 영향 및 개선 방안",
+      "question_examples": [],
+      "topic_aliases": [
+        "불감시간 발생 원인",
+        "불감시간이 발생하는 원인",
+        "불감시간(Dead time) 발생 원인",
+        "불감시간(Dead Time)이 발생하는 원인",
+        "불감시간이 큰 공정",
+        "불감시간이 큰 경우",
+        "불감시간 제어 성능 개선",
+        "dead time 발생 원인",
+        "불감시간 스미스 예측기",
+        "process_control_dead_time_causes_impact_compensation"
+      ],
+      "expected_structure": [
+        "1. 불감시간(Dead Time) 정의 및 전달함수 특성",
+        "2. 제어루프 내 불감시간 발생 원인",
+        "3. 제어 성능 및 안정성에 미치는 영향",
+        "4. 불감시간이 큰 공정의 제어 성능 개선 방안 및 검증"
+      ],
+      "model_answer_outline": [
+        "입력-최초출력 지연 L과 시정수 τ를 구분하고 전달함수 e^(-Ls)의 크기 1 유지 및 위상지연 -ωL을 제시한다.",
+        "공정 수송(L=d/v), 센서/분석기, 제어기(PLC/DCS) 스캔·통신, 최종제어요소(FCE) 밸브 Deadband·Stiction 4개 경로를 구분한다.",
+        "위상여유·이득여유 감소로 인한 진동/불안정, Tracking/Regulation 지연 및 L/τ 비율에 따른 제어 난이도를 설명한다.",
+        "물리적·하드웨어 저감(센서 근접 배치·유속·포지셔너·스캔 단축) → Smith Predictor와 모델 불일치 주의 → Feedforward/Cascade/MPC 및 보수적 PID → 유량 변동 강인성 현장 검증을 체계화한다."
+      ],
+      "high_score_features": [
+        "불감시간 L과 동적 시정수 τ를 명확히 구분하고 e^(-Ls)의 -ωL 위상지연과 루프 4대 발생원인(공정 L=d/v, 센서, 제어기, FCE)을 빠짐없이 제시한다.",
+        "위상여유·이득여유 축소에 따른 안정성 저하뿐 아니라 Tracking·Regulation·L/τ 제어 난이도까지 연결한다.",
+        "소프트웨어 보상 전에 검출단 근접 배치, 유속 증가, 포지셔너·부스터, PLC 스캔 단축 등 물리적 불감시간 저감을 우선 제시한다.",
+        "Smith Predictor의 지연항 소거 원리와 모델 불일치(Model Mismatch) 민감도 한계를 함께 제시하고 Feedforward·Cascade·MPC·유량 가변 지연 검증까지 완결한다."
+      ],
+      "low_score_patterns": [
+        "제어루프 발생 원인을 공정 수송지연만 적고 계측기·제어기·최종제어요소(밸브 스틱션) 지연을 누락한다.",
+        "Smith Predictor 이름만 언급하고 모델 불일치(공정 이득·불감시간 변동)에 대한 민감도를 빠뜨린다.",
+        "제어기 알고리즘 조정만 서술하고 센서 위치 이동(d 축소)·유속 증대·포지셔너 적용 등 물리적 불감시간 저감을 생략한다.",
+        "유량에 따라 L=d/v가 변할 때의 게인 스케줄링·강인성 현장 시험을 누락한다."
+      ],
+      "field_connection_points": [
+        "불감시간 정의 e^-Ls 위상지연 시정수 구분",
+        "공정 수송 L=d/v 센서 PLC 제어기 밸브 FCE 발생원인",
+        "위상여유 이득여유 안정성 추종 외란억제 L/tau 영향",
+        "센서 근접배치 유속 포지셔너 스캔단축 물리적 저감",
+        "스미스 예측기 Smith Predictor 모델 불일치 민감도",
+        "피드포워드 캐스케이드 MPC 보수적 PID 강인성 검증"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },

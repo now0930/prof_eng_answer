@@ -1,0 +1,84 @@
+{
+  "topic_id": "process_control_dead_time_causes_impact_compensation",
+  "title": "공정제어시스템 불감시간(Dead Time) 발생 원인, 제어 성능 영향 및 개선 방안",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "DESIGN_EVALUATION",
+    "topic_name": "공정제어시스템 불감시간(Dead Time) 발생 원인, 제어 성능 영향 및 개선 방안",
+    "topic_aliases": [
+      "불감시간 발생 원인",
+      "불감시간이 발생하는 원인",
+      "불감시간(Dead time) 발생 원인",
+      "불감시간(Dead Time)이 발생하는 원인",
+      "불감시간이 큰 공정",
+      "불감시간이 큰 경우",
+      "불감시간 제어 성능 개선",
+      "dead time 발생 원인",
+      "불감시간 스미스 예측기",
+      "process_control_dead_time_causes_impact_compensation"
+    ],
+    "question_type": "DIAGNOSIS_ACTION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "불감시간 L과 시정수 τ 구분 및 e^(-Ls)의 -ωL 위상지연, 루프 4대 발생경로(공정 수송·센서·제어기·FCE) 구조화",
+      "물리적/하드웨어 지연(센서 이설·유속·포지셔너·PLC 스캔) 우선 저감 후 Smith Predictor(모델 불일치 민감도 병기)·Feedforward·Cascade·MPC 적용",
+      "유량 변동에 따른 L=d/v 가변성, 구동기 포화·Rate Limit 및 계단/외란 현장 시험 기반 검증"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "공정 수송지연(L=d/v)·센서·제어기·FCE 밸브 4대 발생원인과 -ωL 위상지연에 의한 PM/GM·안정성/추종/외란억제 저하",
+      "하드웨어·공정적 지연 저감 우선 원칙과 Smith Predictor의 지연항 소거 및 Model Mismatch 한계",
+      "Feedforward·Cascade·MPC·보수적 PID 튜닝 및 유량 가변 지연 강인성 검증"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "dt_e001_dead_time_phase_lead_or_no_stability_effect",
+        "description": "위상/안정성 역전 오류(DT-E001): 순수 불감시간 e^(-Ls)가 위상진상(+)을 만들거나 위상여유 및 루프 안정성에 아무 영향이 없다고 주장한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "dt_e002_dead_time_conflated_with_time_constant",
+        "description": "개념 혼동 오류(DT-E002): 불감시간(L)을 1차 시정수(τ)와 완전히 동일한 요소로 혼동해 응답 시작 지연과 동적 시상수를 구분하지 못한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "dt_e003_higher_pid_gain_fixes_large_dead_time",
+        "description": "튜닝 역전 오류(DT-E003): 불감시간이 클수록 PID 비례·미분 이득을 무조건 최대로 높이면 지연 없이 항상 안정적으로 제어된다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "dt_e004_smith_predictor_immune_to_mismatch",
+        "description": "예측기 과신 오류(DT-E004): 스미스 예측기는 실제 공정의 이득이나 불감시간 L이 변하는 모델 불일치(Model Mismatch) 상황에서도 성능 저하나 불안정성이 전혀 없다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "dt_e005_dead_time_software_only_ignore_hardware",
+        "description": "물리한계 무시 오류(DT-E005): 배관·센서 위치·밸브 스틱션 개선 없이 제어기 소프트웨어 설정만으로 물리적 물질 수송지연 L=d/v 자체를 완전히 없앨 수 있다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      }
+    ],
+    "safe_conditions": [
+      "불감시간이 큰 공정에서 PID 이득을 낮추어(보수적 PI 튜닝) 안정여유를 확보한다고 설명한다.",
+      "스미스 예측기로 특성방정식에서 지연항을 제거하되 모델 불일치 민감도 확인 및 강인 튜닝이 필요함을 병기한다.",
+      "오개념을 인용한 뒤 교정·부정하는 문장은 오류 주장으로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "불감시간과 시정수를 대비하면서 둘의 차이를 설명하는 서술을 혼동 오류로 오판하지 않는다.",
+      "Smith Predictor가 모델이 정확할 때 큰 이득을 허용한다는 원리를 '모델 불일치 무관 완전 면역' 오류로 오판하지 않는다.",
+      "오개념을 인용해 부정하는 표현(예: 'PID 이득만 높여서는 불안정해진다', '모델 불일치에 민감하지 않은 것은 아니다')은 오답으로 판정하지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "공정제어시스템 불감시간 Topic Pack의 DT-E001~DT-E005 오답·과장 판정 규칙 반영"
+  ]
+}

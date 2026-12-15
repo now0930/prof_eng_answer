@@ -48,10 +48,7 @@ HELP_TEXT = """
 1) 새 세션 시작
 /new
 
-2) 답안지 사진 3장 업로드
-가능하면 사진보다 파일로 업로드하세요.
-
-3) Google OCR 텍스트 채점
+2) 텍스트 답안 채점
 /grade
 문제: ○○○에 대해 설명하시오.
 배점: 25
@@ -248,21 +245,6 @@ def get_updates(offset):
     })
 
 
-def get_file_path(file_id):
-    res = tg_api("getFile", {"file_id": file_id})
-    if not res.get("ok"):
-        raise RuntimeError(f"getFile 실패: {res}")
-    return res["result"]["file_path"]
-
-
-def download_telegram_file(file_id, dest):
-    file_path = get_file_path(file_id)
-    url = f"https://api.telegram.org/file/bot{TELEGRAM_TOKEN}/{file_path}"
-    with urllib.request.urlopen(url, timeout=120) as resp:
-        dest.write_bytes(resp.read())
-    return dest
-
-
 def chat_allowed(chat_id):
     if not AUTHORIZED_CHAT_ID:
         return True
@@ -282,7 +264,7 @@ def new_session(chat_id, state):
         )
         session_dir = SESSIONS_DIR / sid
         collision_index += 1
-    (session_dir / "images").mkdir(parents=True, exist_ok=True)
+    session_dir.mkdir(parents=True, exist_ok=True)
 
     state["chats"][str(chat_id)] = {
         "active_session": sid,
@@ -294,7 +276,6 @@ def new_session(chat_id, state):
         "session_id": sid,
         "chat_id": chat_id,
         "created_at": datetime.now().isoformat(timespec="seconds"),
-        "images": [],
         "status": "created"
     }
     (session_dir / "meta.json").write_text(
@@ -315,7 +296,7 @@ def get_active_session(chat_id, state):
 def load_meta(sid):
     path = SESSIONS_DIR / sid / "meta.json"
     if not path.exists():
-        return {"session_id": sid, "images": [], "status": "unknown"}
+        return {"session_id": sid, "status": "unknown"}
     return json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -324,49 +305,16 @@ def save_meta(sid, meta):
     path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def save_incoming_image(message, chat_id, state):
-    sid = get_active_session(chat_id, state)
-    session_dir = SESSIONS_DIR / sid
-    image_dir = session_dir / "images"
-    image_dir.mkdir(parents=True, exist_ok=True)
-
-    file_id = None
-    ext = ".jpg"
-
-    if "photo" in message:
-        photo = message["photo"][-1]
-        file_id = photo["file_id"]
-        ext = ".jpg"
-    elif "document" in message:
-        doc = message["document"]
-        file_id = doc["file_id"]
-        name = doc.get("file_name", "document")
-        ext = Path(name).suffix or ".bin"
-    else:
-        return None
-
-    idx = len(list(image_dir.glob("*"))) + 1
-    dest = image_dir / f"page_{idx:02d}{ext}"
-    download_telegram_file(file_id, dest)
-
-    meta = load_meta(sid)
-    meta.setdefault("images", []).append(str(dest))
-    meta["status"] = "images_received"
-    save_meta(sid, meta)
-
-    return sid, dest, len(meta["images"])
-
-
 def load_rubric():
     return json.loads(RUBRIC_FILE.read_text(encoding="utf-8"))
 
 
-def build_prompt(raw_text, rubric, sid, image_count):
+def build_prompt(raw_text, rubric, sid, image_count=0):
     return f"""
 너는 기술사 논술형 답안 채점자다.
 
 절대 규칙:
-- OCR 텍스트에 없는 내용을 임의로 보완하지 마라.
+- 제출 텍스트에 없는 내용을 임의로 보완하지 마라.
 - 점수는 항목별 배점 합산으로 산정하라.
 - 장점과 감점 사유를 분리하라.
 - 채점 기준이 부족하면 "임시 판단"이라고 표시하라.
@@ -375,10 +323,6 @@ def build_prompt(raw_text, rubric, sid, image_count):
 
 세션 ID:
 {sid}
-
-첨부 이미지 수:
-{image_count}
-이미지는 원본 보관용이다. 채점은 사용자가 제공한 OCR 텍스트 기준으로 한다.
 
 채점 기준:
 {json.dumps(rubric, ensure_ascii=False, indent=2)}
@@ -616,7 +560,6 @@ def grade_answer(chat_id, raw_text, state):
     session_dir.mkdir(parents=True, exist_ok=True)
 
     meta = load_meta(sid)
-    image_count = len(meta.get("images", []))
     rubric = load_rubric()
 
     raw_submission = raw_text
@@ -676,7 +619,7 @@ def grade_answer(chat_id, raw_text, state):
             raw_text=raw_text,
             rubric=rubric,
             sid=sid,
-            image_count=image_count,
+            image_count=0,
             session_dir=session_dir,
             qualitative_de_provider=get_chat_provider(chat_id),
             require_d_intent_llm=(
@@ -1325,13 +1268,13 @@ def handle_text(message, chat_id, state):
 
     if text.startswith("/new"):
         sid = new_session(chat_id, state)
-        send_message(chat_id, f"새 채점 세션을 만들었습니다.\n세션: {sid}\n\n사진 3장을 올리고, OCR 텍스트는 /grade 뒤에 붙여 보내고, 여러 메시지로 나눌 때는 마지막 줄에 '끝.'을 보내세요.")
+        send_message(chat_id, f"새 채점 세션을 만들었습니다.\n세션: {sid}\n\n답안 텍스트를 /grade 뒤에 붙여 보내고, 여러 메시지로 나눌 때는 마지막 줄에 '끝.'을 보내세요.")
         return
 
     if text.startswith("/status"):
         sid = get_active_session(chat_id, state)
         meta = load_meta(sid)
-        send_message(chat_id, f"현재 세션: {sid}\n상태: {meta.get('status')}\n이미지 수: {len(meta.get('images', []))}")
+        send_message(chat_id, f"현재 세션: {sid}\n상태: {meta.get('status')}")
         return
 
     if text.startswith("/rubric"):
@@ -1458,10 +1401,10 @@ def handle_message(message, state):
         return
 
     if "photo" in message or "document" in message:
-        saved = save_incoming_image(message, chat_id, state)
-        if saved:
-            sid, dest, count = saved
-            send_message(chat_id, f"파일 저장 완료: {dest.name}\n세션: {sid}\n현재 이미지 수: {count}")
+        send_message(
+            chat_id,
+            "사진/파일 업로드 및 OCR 처리는 지원하지 않습니다. 답안 텍스트를 /grade 뒤에 붙여 보내세요.",
+        )
         return
 
 

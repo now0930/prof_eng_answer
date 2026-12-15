@@ -1,5 +1,5 @@
 {
-  "version": "sha256-391d82e5e884e40b487c60685e5e62d5d4daf81f9f6cc9ec479adfd12a427b56-generated-topic-pack-logic-checks",
+  "version": "sha256-09a7541e055613879d7ebbeb80ec4b20a9c6a4fc46cdd2fdb7c6095a4a1c71af-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -39,6 +39,32 @@
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "enabled": false,
+      "difficulty_profile": "DESIGN_EVALUATION",
+      "topic_name": "욕조곡선(Bathtub Curve)과 계장시스템 유지보수 전략",
+      "topic_aliases": [
+        "욕조곡선",
+        "욕조 곡선",
+        "Bathtub Curve",
+        "욕조곡선 유지보수",
+        "욕조곡선 계장시스템",
+        "욕조곡선 고장률",
+        "초기고장기 우발고장기 마모고장기",
+        "bathtub_curve_failure_rate_instrumentation_maintenance_strategy"
+      ],
+      "question_type": "IMPLEMENTATION_EVALUATION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "욕조곡선 3구간(초기 감소·우발 일정·마모 증가)별 고장 원인과 대책의 인과관계 명확화(Screening/Burn-in/FAT·SAT/RCA → 기능시험/자체진단/이중화/RTF → TBM/CBM/수리·갱신)",
+        "CBM(상태 측정·열화 추적 가능성)과 TBM(수명-고장률 관계 확인)의 기술적 적용 조건 구분 및 설비 중요도 단독 CBM 결정 회피",
+        "설비 영향·비용·가용도·공통원인고장(CCF)·부품/고장모드별 선정 후 제조사 협업·단종·예비품·Standby 등 현장 운영사항을 핵심 전략 뒤에 배치"
+      ],
       "de_claim_trust": {}
     },
     {
@@ -1192,6 +1218,33 @@
         "부력과 토크튜브의 인과 사슬",
         "설계 비중과 실제 비중의 차이",
         "계면 밀도차 또는 교정 방법을 질문 범위에 맞게 전개"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "dp_transmitter_calibration_circuit_procedure",
+      "enabled": false,
+      "difficulty_profile": "DESIGN_EVALUATION",
+      "topic_name": "차압전송기(DP Transmitter)의 교정회로와 교정절차",
+      "topic_aliases": [
+        "차압전송기 교정회로",
+        "차압전송기의 교정회로",
+        "차압전송기 교정절차",
+        "차압전송기 교정 회로",
+        "차압전송기 교정 절차",
+        "차압전송기 교정",
+        "DP transmitter calibration",
+        "DP 전송기 교정",
+        "dp_transmitter_calibration_circuit_procedure"
+      ],
+      "question_type": "IMPLEMENTATION_EVALUATION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "DC 24V·250Ω HART 루프저항·전류계 직렬 교정회로 및 기준압 발생기 H/L 포트 결선 명확화",
+        "인터록 바이패스→매니폴드 격리·Vent/Drain→As-Found 5점 상승·하강→Zero/Span·Smart Trim→As-Left 및 제어실 일치 복귀 순서 구조화",
+        "Zero(LRV 오프셋)와 Span(URV 기울기) 역할 구분 및 전류계 병렬 연결/As-Found 생략 등 현장 안전·계측 오류 방지"
       ],
       "de_claim_trust": {}
     },
@@ -3775,6 +3828,34 @@
         "TBM(시간·주기 트리거, 마모형 수명 분포 기반)과 CBM(물리적 상태 감시 트리거, P-F 구간·열화 추적 기반)의 성립 조건 및 비용 구조(과잉보전 vs 초기 센서·진단 투자) 대비",
         "설비 중요도·고장 결과(Plant Shutdown·안전·다운타임) 선행 평가 → 비중요 설비 CM 분리 → 중요 설비 내 열화 추적 가능성(CBM) vs 마모 수명 모델 R(t) 기반 TBM vs 급작 파단 재설계/이중화 분기 논리",
         "예비품·교체시간·LCC를 반영한 단계적 선정 절차와 적용 후 실적 모니터링·피드백 기반 보전 기법 동적 전환(PDCA)"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "enabled": false,
+      "difficulty_profile": "DESIGN_EVALUATION",
+      "topic_name": "공정제어시스템 불감시간(Dead Time) 발생 원인, 제어 성능 영향 및 개선 방안",
+      "topic_aliases": [
+        "불감시간 발생 원인",
+        "불감시간이 발생하는 원인",
+        "불감시간(Dead time) 발생 원인",
+        "불감시간(Dead Time)이 발생하는 원인",
+        "불감시간이 큰 공정",
+        "불감시간이 큰 경우",
+        "불감시간 제어 성능 개선",
+        "dead time 발생 원인",
+        "불감시간 스미스 예측기",
+        "process_control_dead_time_causes_impact_compensation"
+      ],
+      "question_type": "DIAGNOSIS_ACTION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "불감시간 L과 시정수 τ 구분 및 e^(-Ls)의 -ωL 위상지연, 루프 4대 발생경로(공정 수송·센서·제어기·FCE) 구조화",
+        "물리적/하드웨어 지연(센서 이설·유속·포지셔너·PLC 스캔) 우선 저감 후 Smith Predictor(모델 불일치 민감도 병기)·Feedforward·Cascade·MPC 적용",
+        "유량 변동에 따른 L=d/v 가변성, 구동기 포화·Rate Limit 및 계단/외란 현장 시험 기반 검증"
       ],
       "de_claim_trust": {}
     },
