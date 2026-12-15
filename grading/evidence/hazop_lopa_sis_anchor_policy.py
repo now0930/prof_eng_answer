@@ -66,7 +66,8 @@ def _evaluate_candidate(
 
     if anchor_id == "hazop_lopa_sil_band_mapping":
         exponents = {re.sub(r"\s+", "", m.group(0)) for m in _SIL_EXP_RE.finditer(full)}
-        if _SIL_RE.search(full) and len(exponents) >= 2:
+        has_metric_label = bool(re.search(r"pfd_?avg|(?<![a-z])pfh(?![a-z])", full))
+        if _SIL_RE.search(full) and len(exponents) >= 2 and (has_metric_label or "⁻" in answer_text):
             return "SATISFIED", _ordered_spans(lines, _SIL_EXP_RE, _SIL_RE)
         return None
 
@@ -87,17 +88,14 @@ def _evaluate_candidate(
 
     if anchor_id == "hazop_lopa_srs_handoff":
         srs_pat = re.compile(r"(?<![a-z])srs(?![a-z])|안전\s*요구\s*명세")
-        lifecycle_cues = (
-            re.compile(r"proof\s*test|점검\s*주기|검사\s*주기|(?<![a-z])pst(?![a-z])"),
-            re.compile(r"bypass|바이패스"),
-            re.compile(r"safe\s*state|안전\s*상태"),
-            re.compile(r"문서화|검증|validation|(?<![a-z])fat(?![a-z])|(?<![a-z])sat(?![a-z])"),
-        )
-        matched_cues = [pat for pat in lifecycle_cues if pat.search(full)]
+        bypass_pat = re.compile(r"bypass|바이패스")
+        proof_pat = re.compile(r"proof\s*test|점검\s*주기|검사\s*주기|(?<![a-z])pst(?![a-z])")
+        state_pat = re.compile(r"safe\s*state|안전\s*상태|trip\s*setpoint|트립\s*설정")
         if (_SIS_OR_SIF_RE.search(full) or _SIL_RE.search(full)) and (
-            srs_pat.search(full) or len(matched_cues) >= 2
+            srs_pat.search(full)
+            or (bypass_pat.search(full) and (proof_pat.search(full) or state_pat.search(full)))
         ):
-            return "SATISFIED", _ordered_spans(lines, srs_pat, *matched_cues)
+            return "SATISFIED", _ordered_spans(lines, srs_pat, bypass_pat, proof_pat, state_pat)
         return None
 
     if anchor_id == "hazop_lopa_pfdavg_rrf_relation":
@@ -116,15 +114,8 @@ def _evaluate_candidate(
 
     if anchor_id == "hazop_lopa_required_rrf":
         rrf_pat = re.compile(r"rrf.{0,25}(?:잔여|허용|위험|감소)")
-        rmax_pat = re.compile(r"r_?\{?max\}?.{0,24}fr\.?\s*max")
-        alarp_pat = re.compile(r"(?<![a-z])alarp(?![a-z])")
-        risk_target_pat = re.compile(r"위험.{0,18}(?:허용|합의|감소|수준)")
-        if (
-            rrf_pat.search(full)
-            or rmax_pat.search(full)
-            or (alarp_pat.search(full) and risk_target_pat.search(full) and _SIL_RE.search(full))
-        ):
-            return "SATISFIED", _ordered_spans(lines, rrf_pat, rmax_pat, alarp_pat)
+        if rrf_pat.search(full):
+            return "SATISFIED", _ordered_spans(lines, rrf_pat)
         return None
 
     if anchor_id == "hazop_lopa_lopa_scenario_boundary":
