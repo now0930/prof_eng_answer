@@ -133,6 +133,7 @@ from grading.evidence.tbm_cbm_maintenance_priority_anchor_policy import (
 from grading.evidence.control_dynamics_misconception_policy import (
     CONTROL_DYNAMICS_MISCONCEPTION_TOPICS,
     evaluate_control_dynamics_misconception,
+    evaluate_damping_definition_precision,
 )
 from grading.evidence.fieldbus_misconception_policy import (
     FIELDBUS_TOPIC_ID,
@@ -675,6 +676,13 @@ def apply_anchor_domain_policy(
             evidence_mode = "bounded_control_dynamics_misconception_guard"
             clear_spans_on_missing = True
             matched_any = True
+        else:
+            precision = evaluate_damping_definition_precision(topic_id, anchor_id, answer_text, status)
+            if precision is not None:
+                status, spans = precision
+                evidence_mode = "bounded_damping_definition_precision_guard"
+                clear_spans_on_missing = True
+                matched_any = True
 
     if topic_id == FIELDBUS_TOPIC_ID:
         misconception = evaluate_fieldbus_misconception(anchor_id, answer_text)

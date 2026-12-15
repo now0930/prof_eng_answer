@@ -75,6 +75,7 @@ _ANCHOR_RULES: dict[tuple[str, str], tuple[re.Pattern[str], ...]] = {
         re.compile(r"감쇠비.{0,25}정상\s*상태\s*오차.{0,15}결정"),
         re.compile(r"(?:감쇠비|ζ|zeta).{0,20}(?:클수록|증가하면).{0,25}(?:진동|오버슈트).{0,15}증가"),
         re.compile(r"(?:ζ|zeta|감쇠비)\s*=\s*(?:\\?sin\s*\^\s*\{?\s*-\s*1\s*\}?|arcsin)"),
+        re.compile(r"(?:\\?zeta|ζ|zeta)\s*=\s*(?:30|45|60|90|180)\s*(?:°|\^\s*\{?\s*\\?circ\s*\}?|도)"),
     ),
     (DAMPING_RATIO_TOPIC_ID, "so2_pole_response_relationship"): (
         re.compile(r"(?:ζ|zeta|감쇠비)\s*(?:가|는)?\s*(?:0\s*보다\s*작|<\s*0).{0,25}(?:(?<![가-힣])안정|수렴)"),
@@ -91,11 +92,19 @@ _ANCHOR_RULES: dict[tuple[str, str], tuple[re.Pattern[str], ...]] = {
             r"0\s*<\s*(?:ζ|zeta)\s*<\s*1.{0,30}"
             r"(?:임계\s*감쇠|critical\s*damp|중근|오버슈트.{0,12}발생하지\s*않)"
         ),
+        re.compile(
+            r"(?:부족\s*감쇠|과소\s*감쇠|under\s*damp).{0,45}"
+            r"(?:(?:\\?omega_?d|ω_?d|wd)\s*=\s*0|(?:\\?zeta|ζ|zeta)\s*=\s*90\s*(?:°|\^\s*\{?\s*\\?circ\s*\}?|도))"
+        ),
     ),
     (DAMPING_RATIO_TOPIC_ID, "so2_critical_damping_response"): (
         re.compile(
             r"(?:ζ|zeta|감쇠비)\s*=\s*1.{0,25}"
             r"(?:부족\s*감쇠|과감쇠|under\s*damp|over\s*damp|복소\s*극점|진동)"
+        ),
+        re.compile(
+            r"(?:임계\s*감쇠|critical\s*damp).{0,45}"
+            r"(?:(?:\\?omega_?d|ω_?d|wd)\s*=\s*(?:\\?sigma|σ)|(?:\\?zeta|ζ|zeta)\s*=\s*45\s*(?:°|\^\s*\{?\s*\\?circ\s*\}?|도))"
         ),
     ),
     (DAMPING_RATIO_TOPIC_ID, "so2_overdamped_response"): (
@@ -112,20 +121,71 @@ def _find_wrong_spans(
     answer_text: str,
     patterns: tuple[re.Pattern[str], ...],
 ) -> list[dict[str, int]]:
-    spans: list[dict[str, int]] = []
+    rows: list[tuple[int, int, str, str, bool]] = []
     start = 0
     for raw_line in answer_text.splitlines(keepends=True):
         raw_content = raw_line.rstrip("\r\n")
         end = start + len(raw_content)
         norm = _norm(raw_content)
-        if (
-            norm
-            and any(pat.search(norm) for pat in patterns)
-            and not (_QUOTED_OR_NEGATED.search(raw_content) or _QUOTED_OR_NEGATED.search(norm))
-        ):
-            spans.append({"start": start, "end": end})
+        if norm:
+            negated = bool(_QUOTED_OR_NEGATED.search(raw_content) or _QUOTED_OR_NEGATED.search(norm))
+            rows.append((start, end, raw_content, norm, negated))
         start += len(raw_line)
+
+    spans: list[dict[str, int]] = []
+    seen: set[tuple[int, int]] = set()
+    for start, end, _raw, norm, negated in rows:
+        if not negated and any(pat.search(norm) for pat in patterns):
+            spans.append({"start": start, "end": end})
+            seen.add((start, end))
+
+    for i in range(len(rows) - 1):
+        s1, _e1, _r1, n1, neg1 = rows[i]
+        s2, e2, _r2, n2, neg2 = rows[i + 1]
+        if neg1 or neg2 or (s2, e2) in seen:
+            continue
+        pair_norm = f"{n1} {n2}"
+        if any(pat.search(pair_norm) for pat in patterns):
+            spans.append({"start": s2, "end": e2})
+            seen.add((s2, e2))
     return spans
+
+
+def evaluate_damping_definition_precision(
+    topic_id: str,
+    anchor_id: str,
+    answer_text: str,
+    base_status: str,
+) -> tuple[str, list[dict[str, int]]] | None:
+    """Prevent superficial 2-sentence damping answers from receiving full SATISFIED credit."""
+    if (
+        topic_id != DAMPING_RATIO_TOPIC_ID
+        or anchor_id != "so2_damping_ratio_definition"
+        or base_status != "SATISFIED"
+    ):
+        return None
+    full = _norm(answer_text)
+    has_formula = bool(
+        re.search(
+            r"2\s*(?:\\?zeta|ζ|zeta)\s*(?:\\?omega|ω|wn)|"
+            r"(?<![a-z])c\s*/\s*c_?c(?![a-z])|"
+            r"cos\s*(?:\(|θ|\\?theta)|"
+            r"(?:\\?zeta|ζ|zeta)\s*[=<>]",
+            full,
+        )
+    )
+    regimes = sum(
+        int(bool(re.search(pat, full)))
+        for pat in (
+            r"과소\s*감쇠|부족\s*감쇠|under\s*damp",
+            r"임계\s*감쇠|critical\s*damp",
+            r"과대\s*감쇠|과감쇠|over\s*damp",
+            r"무감쇠|undamp",
+        )
+    )
+    if has_formula or regimes >= 2:
+        return None
+    return "PARTIAL", []
 
 
 def evaluate_control_dynamics_misconception(
