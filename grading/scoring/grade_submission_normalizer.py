@@ -124,6 +124,12 @@ def _select_last_grade_segment(
     return lines[marker_indexes[-1] + 1 :]
 
 
+_OCR_ASSISTANT_PREAMBLE_RE = re.compile(
+    r"^\s*(?:업로드하신\s*)?스캔\s*문서의\s*.{0,60}"
+    r"(?:정리한\s*(?:순수\s*)?텍스트|추출한\s*텍스트)입니다[.!]?\s*$"
+)
+
+
 def _remove_commands_and_end_markers(
     lines: list[str],
     events: list[str],
@@ -144,6 +150,12 @@ def _remove_commands_and_end_markers(
 
     while result and not result[0].strip():
         result.pop(0)
+
+    while result and _OCR_ASSISTANT_PREAMBLE_RE.match(result[0]):
+        result.pop(0)
+        events.append("ocr_preamble_removed")
+        while result and not result[0].strip():
+            result.pop(0)
 
     while result and not result[-1].strip():
         result.pop()
