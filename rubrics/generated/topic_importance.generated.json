@@ -1,5 +1,5 @@
 {
-  "version": "sha256-acb0410e1576ad7a57a9a74cd7c4a7a9516fdf0bfb5add411c796622cac69256-generated-topic-pack-importance",
+  "version": "sha256-e3d6c6e94294c9b130d942ec477869806769f1e45db40487844a673463eb37ca-generated-topic-pack-importance",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.topic_importance.v1",
   "source": "rubrics/topic_packs/*/topic_importance.json",
@@ -1978,6 +1978,23 @@
       "note": "A/B/C는 TBM/CBM 트리거 기준축, 고장 패턴 및 P-F 구간, 비용 구조 상충, 중요도 선행 스크리닝, 열화 추적 가능성·R(t) 기반 전략 분기, 단계적 절차, 피드백 전환 Fact와 TCBM-E001~E006 오답 규칙으로 결정론적 평가하고, D/E는 우선순위 의사결정 논리(분석→판단→행동)와 현장 제약 연계성을 정성 평가한다.",
       "revision_notes": [
         "예방보전(TBM)과 상태기반보전(CBM) 차이점 및 적용 우선순위 선정방안 Topic Pack v1의 고득점 해금 조건 및 평가 기준 반영"
+      ]
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "difficulty": "DESIGN_EVALUATION",
+      "selection_importance": "HIGH",
+      "question_type": "DIAGNOSIS_ACTION",
+      "high_band_unlock_conditions": [
+        "불감시간 L과 시정수 τ를 구분하고 전달함수 e^(-Ls)의 -ωL 위상지연을 제시한다.",
+        "공정 수송(L=d/v), 센서·분석기, 제어기(PLC/DCS), 최종제어요소(FCE/밸브) 4대 발생 경로를 구체적으로 규명한다.",
+        "위상여유·이득여유 감소로 인한 불안정화 및 Tracking·Regulation·L/τ 성능 저하를 설명한다.",
+        "물리적·하드웨어 지연(센서 근접 배치·유속·포지셔너·PLC 스캔) 저감, Smith Predictor(모델 불일치 민감도 포함), Feedforward·Cascade·MPC 및 현장 검증까지 체계적으로 제시한다."
+      ],
+      "note": "A/B/C는 불감시간 정의·전달함수, 4대 발생원인, 위상지연·성능저하, 설비적 지연 저감, Smith Predictor 및 모델 불일치 한계, FF/Cascade/MPC, 가변 지연 현장 검증 Fact와 DT-E001~E005 오답 규칙으로 결정론적 평가하고, D/E는 원인-영향-개선책 간 공학 인과 논리와 현장 강인성 판단을 정성 평가한다.",
+      "revision_notes": [
+        "공정제어시스템 불감시간 Topic Pack v1 고득점 해금 조건 및 평가 기준 반영"
       ]
     },
     {

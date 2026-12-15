@@ -1,5 +1,5 @@
 {
-  "version": "sha256-acb0410e1576ad7a57a9a74cd7c4a7a9516fdf0bfb5add411c796622cac69256-generated-topic-pack-logic-checks",
+  "version": "sha256-e3d6c6e94294c9b130d942ec477869806769f1e45db40487844a673463eb37ca-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -3801,6 +3801,35 @@
         "TBM(시간·주기 트리거, 마모형 수명 분포 기반)과 CBM(물리적 상태 감시 트리거, P-F 구간·열화 추적 기반)의 성립 조건 및 비용 구조(과잉보전 vs 초기 센서·진단 투자) 대비",
         "설비 중요도·고장 결과(Plant Shutdown·안전·다운타임) 선행 평가 → 비중요 설비 CM 분리 → 중요 설비 내 열화 추적 가능성(CBM) vs 마모 수명 모델 R(t) 기반 TBM vs 급작 파단 재설계/이중화 분기 논리",
         "예비품·교체시간·LCC를 반영한 단계적 선정 절차와 적용 후 실적 모니터링·피드백 기반 보전 기법 동적 전환(PDCA)"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "process_control_dead_time_causes_impact_compensation",
+      "enabled": false,
+      "difficulty_profile": "DESIGN_EVALUATION",
+      "topic_name": "공정제어시스템 불감시간(Dead Time) 발생 원인, 제어 성능 영향 및 개선 방안",
+      "topic_aliases": [
+        "불감시간 발생 원인",
+        "불감시간이 발생하는 원인",
+        "불감시간(Dead time) 발생 원인",
+        "불감시간(Dead Time)이 발생하는 원인",
+        "불감시간이 큰 공정",
+        "불감시간이 큰 경우",
+        "불감시간 제어 성능 개선",
+        "dead time 발생 원인",
+        "Smith Predictor",
+        "스미스 예측기",
+        "process_control_dead_time_causes_impact_compensation"
+      ],
+      "question_type": "DIAGNOSIS_ACTION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "불감시간 L과 시정수 τ 구분 및 e^(-Ls)의 -ωL 위상지연, 루프 4대 발생경로(공정 수송·센서·제어기·FCE) 구조화",
+        "물리적/하드웨어 지연(센서 이설·유속·포지셔너·PLC 스캔) 우선 저감 후 Smith Predictor(모델 불일치 민감도 병기)·Feedforward·Cascade·MPC 적용",
+        "유량 변동에 따른 L=d/v 가변성, 구동기 포화·Rate Limit 및 계단/외란 현장 시험 기반 검증"
       ],
       "de_claim_trust": {}
     },

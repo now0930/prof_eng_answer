@@ -86,6 +86,16 @@ from grading.evidence.pneumatic_signal_actuator_anchor_policy import (
     evaluate_psa_07_electric_fail_to_position_and_holistic_selection,
     evaluate_psa_08_sis_esd_sil_verification_boundary,
 )
+from grading.evidence.process_dead_time_anchor_policy import (
+    PROCESS_DEAD_TIME_TOPIC_ID,
+    evaluate_dt_01_dead_time_definition_and_transfer_model,
+    evaluate_dt_02_dead_time_generation_sources_in_control_loop,
+    evaluate_dt_03_stability_phase_lag_and_performance_degradation,
+    evaluate_dt_04_process_and_hardware_dead_time_reduction,
+    evaluate_dt_05_smith_predictor_dead_time_compensation,
+    evaluate_dt_06_advanced_control_strategies_ff_cascade_mpc,
+    evaluate_dt_07_field_verification_and_robustness_boundaries,
+)
 from grading.evidence.rbd_importance_redundancy_anchor_policy import (
     RBD_IMPORTANCE_REDUNDANCY_TOPIC_ID,
     evaluate_rir_01_rbd_success_logic_and_construction_procedure,
@@ -525,6 +535,34 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         BATHTUB_CURVE_TOPIC_ID,
         "bt_07_operational_support_spares_obsolescence_and_feedback",
     ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_07_operational_support_spares_obsolescence_and_feedback),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_01_dead_time_definition_and_transfer_model",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_01_dead_time_definition_and_transfer_model),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_02_dead_time_generation_sources_in_control_loop",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_02_dead_time_generation_sources_in_control_loop),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_03_stability_phase_lag_and_performance_degradation",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_03_stability_phase_lag_and_performance_degradation),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_04_process_and_hardware_dead_time_reduction",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_04_process_and_hardware_dead_time_reduction),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_05_smith_predictor_dead_time_compensation",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_05_smith_predictor_dead_time_compensation),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_06_advanced_control_strategies_ff_cascade_mpc",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_06_advanced_control_strategies_ff_cascade_mpc),
+    (
+        PROCESS_DEAD_TIME_TOPIC_ID,
+        "dt_07_field_verification_and_robustness_boundaries",
+    ): ("process_dead_time_bounded_relation_policy", evaluate_dt_07_field_verification_and_robustness_boundaries),
 }
 
 

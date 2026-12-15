@@ -1,0 +1,123 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "process_control_dead_time_causes_impact_compensation",
+  "title_ko": "공정제어시스템 불감시간(Dead Time) 발생 원인, 제어 성능 영향 및 개선 방안",
+  "question_type": "DIAGNOSIS_ACTION",
+  "expected_question_patterns": [
+    {
+      "pattern": "공정제어시스템에서 불감시간(Dead Time)이 발생하는 원인과 제어 성능 및 안정성에 미치는 영향을 설명하고, 불감시간이 큰 공정의 제어 성능 개선 방안에 대하여 설명하시오.",
+      "required_anchor_ids": [
+        "dt_01_dead_time_definition_and_transfer_model",
+        "dt_02_dead_time_generation_sources_in_control_loop",
+        "dt_03_stability_phase_lag_and_performance_degradation",
+        "dt_04_process_and_hardware_dead_time_reduction",
+        "dt_05_smith_predictor_dead_time_compensation",
+        "dt_06_advanced_control_strategies_ff_cascade_mpc",
+        "dt_07_field_verification_and_robustness_boundaries"
+      ]
+    },
+    {
+      "pattern": "공정제어시스템에서 불감시간(Dead time) 발생 원인, 제어 성능에 미치는 영향, 불감시간이 큰 경우 제어 성능 개선 방향.",
+      "required_anchor_ids": [
+        "dt_01_dead_time_definition_and_transfer_model",
+        "dt_02_dead_time_generation_sources_in_control_loop",
+        "dt_03_stability_phase_lag_and_performance_degradation",
+        "dt_04_process_and_hardware_dead_time_reduction",
+        "dt_05_smith_predictor_dead_time_compensation",
+        "dt_06_advanced_control_strategies_ff_cascade_mpc",
+        "dt_07_field_verification_and_robustness_boundaries"
+      ]
+    },
+    {
+      "pattern": "공정제어 루프 내 불감시간 발생 원인과 위상지연에 따른 성능 저하 및 Smith Predictor 등 보상 대책을 설명하시오.",
+      "required_anchor_ids": [
+        "dt_01_dead_time_definition_and_transfer_model",
+        "dt_02_dead_time_generation_sources_in_control_loop",
+        "dt_03_stability_phase_lag_and_performance_degradation",
+        "dt_04_process_and_hardware_dead_time_reduction",
+        "dt_05_smith_predictor_dead_time_compensation",
+        "dt_06_advanced_control_strategies_ff_cascade_mpc"
+      ]
+    },
+    {
+      "pattern": "시간지연 지배 공정(큰 불감시간 공정)에서 설비적 지연 저감 방안과 Feedforward·Cascade·MPC·Smith Predictor 적용 시 유의사항을 설명하시오.",
+      "required_anchor_ids": [
+        "dt_03_stability_phase_lag_and_performance_degradation",
+        "dt_04_process_and_hardware_dead_time_reduction",
+        "dt_05_smith_predictor_dead_time_compensation",
+        "dt_06_advanced_control_strategies_ff_cascade_mpc",
+        "dt_07_field_verification_and_robustness_boundaries"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 불감시간(Dead Time) 정의 및 전달함수 특성",
+      "intent": "입력-최초출력 지연 L과 시정수 τ를 구분하고 전달함수 e^(-Ls)의 크기 1 유지 및 위상지연 -ωL을 제시한다.",
+      "anchor_refs": [
+        "dt_01_dead_time_definition_and_transfer_model"
+      ]
+    },
+    {
+      "section": "2. 제어루프 내 불감시간 발생 원인",
+      "intent": "공정 수송(L=d/v), 센서/분석기, 제어기(PLC/DCS) 스캔·통신, 최종제어요소(FCE) 밸브 Deadband·Stiction 4개 경로를 구분한다.",
+      "anchor_refs": [
+        "dt_02_dead_time_generation_sources_in_control_loop"
+      ]
+    },
+    {
+      "section": "3. 제어 성능 및 안정성에 미치는 영향",
+      "intent": "위상여유·이득여유 감소로 인한 진동/불안정, Tracking/Regulation 지연 및 L/τ 비율에 따른 제어 난이도를 설명한다.",
+      "anchor_refs": [
+        "dt_03_stability_phase_lag_and_performance_degradation"
+      ]
+    },
+    {
+      "section": "4. 불감시간이 큰 공정의 제어 성능 개선 방안 및 검증",
+      "intent": "물리적·하드웨어 저감(센서 근접 배치·유속·포지셔너·스캔 단축) → Smith Predictor와 모델 불일치 주의 → Feedforward/Cascade/MPC 및 보수적 PID → 유량 변동 강인성 현장 검증을 체계화한다.",
+      "anchor_refs": [
+        "dt_04_process_and_hardware_dead_time_reduction",
+        "dt_05_smith_predictor_dead_time_compensation",
+        "dt_06_advanced_control_strategies_ff_cascade_mpc",
+        "dt_07_field_verification_and_robustness_boundaries"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "불감시간 L과 동적 시정수 τ를 명확히 구분하고 e^(-Ls)의 -ωL 위상지연과 루프 4대 발생원인(공정 L=d/v, 센서, 제어기, FCE)을 빠짐없이 제시한다.",
+    "위상여유·이득여유 축소에 따른 안정성 저하뿐 아니라 Tracking·Regulation·L/τ 제어 난이도까지 연결한다.",
+    "소프트웨어 보상 전에 검출단 근접 배치, 유속 증가, 포지셔너·부스터, PLC 스캔 단축 등 물리적 불감시간 저감을 우선 제시한다.",
+    "Smith Predictor의 지연항 소거 원리와 모델 불일치(Model Mismatch) 민감도 한계를 함께 제시하고 Feedforward·Cascade·MPC·유량 가변 지연 검증까지 완결한다."
+  ],
+  "common_missing_points": [
+    "제어루프 발생 원인을 공정 수송지연만 적고 계측기·제어기·최종제어요소(밸브 스틱션) 지연을 누락한다.",
+    "Smith Predictor 이름만 언급하고 모델 불일치(공정 이득·불감시간 변동)에 대한 민감도를 빠뜨린다.",
+    "제어기 알고리즘 조정만 서술하고 센서 위치 이동(d 축소)·유속 증대·포지셔너 적용 등 물리적 불감시간 저감을 생략한다.",
+    "유량에 따라 L=d/v가 변할 때의 게인 스케줄링·강인성 현장 시험을 누락한다."
+  ],
+  "routing_aliases": [
+    "불감시간 발생 원인",
+    "불감시간이 발생하는 원인",
+    "불감시간(Dead time) 발생 원인",
+    "불감시간(Dead Time)이 발생하는 원인",
+    "불감시간이 큰 공정",
+    "불감시간이 큰 경우",
+    "불감시간 제어 성능 개선",
+    "dead time 발생 원인",
+    "Smith Predictor",
+    "스미스 예측기",
+    "process_control_dead_time_causes_impact_compensation"
+  ],
+  "routing_field_points": [
+    "불감시간 정의 e^-Ls 위상지연 시정수 구분",
+    "공정 수송 L=d/v 센서 PLC 제어기 밸브 FCE 발생원인",
+    "위상여유 이득여유 안정성 추종 외란억제 L/tau 영향",
+    "센서 근접배치 유속 포지셔너 스캔단축 물리적 저감",
+    "스미스 예측기 Smith Predictor 모델 불일치 민감도",
+    "피드포워드 캐스케이드 MPC 보수적 PID 강인성 검증"
+  ],
+  "revision_notes": [
+    "공정제어시스템 불감시간 발생 원인, 제어 성능 영향 및 개선 방안 신규 managed Topic Pack 작성",
+    "기존 bode_frequency_response_stability_margin_bandwidth(공정제어계 불감시간 안정여유/대역폭 및 파라미터 식별 기권 계약) 및 control_valve_deadband_stiction_response_time_positioner_dynamic_performance(밸브 dead time vs dynamic time) 보호를 위해 단독 '불감시간', '시간지연', 'Dead Time', '공정제어계 불감시간' alias 배제"
+  ]
+}
