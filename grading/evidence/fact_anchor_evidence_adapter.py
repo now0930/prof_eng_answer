@@ -21,6 +21,7 @@ from .fact_anchor_domain_policies import (
 from .fact_anchor_scoring_exclusions import excluded_from_scoring
 from .keyword_explanation_evaluator import evaluate_anchor_keyword_explanation
 from .priority_anchor_relations import relation_evidence
+from .process_control_loop_anchor_policy import select_process_control_loop_scope
 from .rbd_importance_redundancy_anchor_policy import (
     evaluate_rbd_importance_subrequirements,
     select_rbd_importance_redundancy_scope,
@@ -406,6 +407,15 @@ def _required_anchor_ids(topic_path: Path, question_text: str) -> tuple[set[str]
             return set(), {
                 "mode": "scope_unresolved",
                 "reason": "diagnostic_question_contract_unmatched",
+                "best_pattern_similarity": round(similarity, 6),
+            }
+        pcl_scope = select_process_control_loop_scope(topic_path.name, question_text)
+        if pcl_scope is not None:
+            return pcl_scope, {
+                "mode": "explicit_question_contract",
+                "reason": "process_control_loop_granular_scope",
+                "selected_anchor_count": len(pcl_scope),
+                "pass_required_anchor_ids": [],
                 "best_pattern_similarity": round(similarity, 6),
             }
         required, derived = _derived_anchor_scope(topic_path, question_text)
