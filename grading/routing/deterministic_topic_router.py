@@ -137,6 +137,7 @@ _SUPPLEMENTARY_ROUTING_ALIASES: dict[str, tuple[str, ...]] = {
     ),
     "pid_controller_tuning_sequence_gain_effects": (
         "비례 적분 미분 동작",
+        "비례, 적분, 미분 동작",
         "비례·적분·미분 동작",
     ),
 }
