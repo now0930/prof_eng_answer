@@ -53,6 +53,12 @@ def _matching_spans(
     return spans
 
 
+_HEADING_ARCH_RE = re.compile(
+    r"^(?:#{1,4}\s*|\d+[.)]\s*)?(?:피드\s*백|feed\s*back|[케캐]스케이드|cascade|"
+    r"피드\s*포워드|feed\s*forward|결론|요약|비교|종합)"
+)
+
+
 def _section_lines(
     lines: list[tuple[int, int, str]],
     keyword_pat: re.Pattern[str],
@@ -62,13 +68,10 @@ def _section_lines(
     active = False
     for row in lines:
         _, _, norm = row
-        if keyword_pat.search(norm):
+        if keyword_pat.search(norm) and (not active or _HEADING_ARCH_RE.match(norm)):
             active = True
             matched.append(row)
-        elif active and (
-            _CAS_CUE.search(norm) or _FF_CUE.search(norm) or _FB_CUE.search(norm)
-            or re.match(r"^(?:#{1,4}\s*)?(?:결론|요약|비교|종합|\d+[.)]\s*결론)", norm)
-        ):
+        elif active and _HEADING_ARCH_RE.match(norm) and not keyword_pat.search(norm):
             active = False
         elif active:
             matched.append(row)
