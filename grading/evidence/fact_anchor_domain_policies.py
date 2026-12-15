@@ -25,6 +25,10 @@ from grading.evidence.cavitation_flashing_anchor_policy import (
     CAVITATION_FLASHING_TOPIC_ID,
     evaluate_cavitation_flashing_evidence,
 )
+from grading.evidence.cv_kv_sizing_anchor_policy import (
+    CV_KV_SIZING_TOPIC_ID,
+    evaluate_cv_kv_sizing_precision,
+)
 from grading.evidence.dcs_plc_anchor_policy import (
     DCS_PLC_TOPIC_ID,
     evaluate_dpl_01_plc_dcs_definition_comparison,
@@ -701,6 +705,14 @@ def apply_anchor_domain_policy(
         if upgraded is not None:
             status, spans = upgraded
             evidence_mode = "bounded_cavitation_flashing_relation"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == CV_KV_SIZING_TOPIC_ID:
+        precision = evaluate_cv_kv_sizing_precision(anchor_id, answer_text, status)
+        if precision is not None:
+            status, spans = precision
+            evidence_mode = "bounded_cv_kv_sizing_precision_guard"
             clear_spans_on_missing = True
             matched_any = True
 
