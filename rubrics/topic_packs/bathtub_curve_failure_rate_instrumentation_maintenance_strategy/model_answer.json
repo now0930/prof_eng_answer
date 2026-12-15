@@ -1,0 +1,120 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+  "title_ko": "욕조곡선(Bathtub Curve)과 계장시스템 유지보수 전략",
+  "question_type": "IMPLEMENTATION_EVALUATION",
+  "expected_question_patterns": [
+    {
+      "pattern": "욕조곡선을 설명하고, 계장시스템 유지보수 전략을 논하시오.",
+      "required_anchor_ids": [
+        "bt_01_bathtub_curve_three_regions_definition",
+        "bt_02_early_failure_causes_and_burnin_commissioning",
+        "bt_03_random_failure_characteristics_and_countermeasures",
+        "bt_04_wearout_failure_tbm_cbm_and_renewal",
+        "bt_05_cbm_tbm_observability_and_life_prerequisites",
+        "bt_06_holistic_strategy_selection_and_ccf_constraints",
+        "bt_07_operational_support_spares_obsolescence_and_feedback"
+      ]
+    },
+    {
+      "pattern": "욕조곡선을 설명하고, 계장시스템 유지 보수 전략을 논하시오",
+      "required_anchor_ids": [
+        "bt_01_bathtub_curve_three_regions_definition",
+        "bt_02_early_failure_causes_and_burnin_commissioning",
+        "bt_03_random_failure_characteristics_and_countermeasures",
+        "bt_04_wearout_failure_tbm_cbm_and_renewal",
+        "bt_05_cbm_tbm_observability_and_life_prerequisites",
+        "bt_06_holistic_strategy_selection_and_ccf_constraints",
+        "bt_07_operational_support_spares_obsolescence_and_feedback"
+      ]
+    },
+    {
+      "pattern": "욕조곡선(Bathtub Curve)의 초기고장기·우발고장기·마모고장기별 고장 특성과 계장시스템 유지보수 전략을 설명하시오.",
+      "required_anchor_ids": [
+        "bt_01_bathtub_curve_three_regions_definition",
+        "bt_02_early_failure_causes_and_burnin_commissioning",
+        "bt_03_random_failure_characteristics_and_countermeasures",
+        "bt_04_wearout_failure_tbm_cbm_and_renewal",
+        "bt_05_cbm_tbm_observability_and_life_prerequisites",
+        "bt_06_holistic_strategy_selection_and_ccf_constraints"
+      ]
+    },
+    {
+      "pattern": "욕조곡선 구간별 고장 특성에 따른 계장설비 TBM과 CBM 적용 조건 및 유지보수 전략 선정 고려사항을 설명하시오.",
+      "required_anchor_ids": [
+        "bt_01_bathtub_curve_three_regions_definition",
+        "bt_03_random_failure_characteristics_and_countermeasures",
+        "bt_04_wearout_failure_tbm_cbm_and_renewal",
+        "bt_05_cbm_tbm_observability_and_life_prerequisites",
+        "bt_06_holistic_strategy_selection_and_ccf_constraints"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 욕조곡선(Bathtub Curve) 개요 및 구간 구분",
+      "intent": "운전시간에 따른 고장률 변화를 초기고장기(높고 감소)·우발고장기(낮고 일정)·마모고장기(열화 누적으로 상승) 세 구간으로 정의한다.",
+      "anchor_refs": [
+        "bt_01_bathtub_curve_three_regions_definition"
+      ]
+    },
+    {
+      "section": "2. 구간별 고장 특성 및 계장시스템 유지보수 전략",
+      "intent": "초기고장기(설계~시운전 결함 제거: Screening/Burn-in/FAT·SAT/RCA/피드백), 우발고장기(무작위 고장: 기능시험·자체진단·조건부 CBM·이중화·예비품·RTF), 마모고장기(노후·열화 누적: TBM·CBM·수리/갱신·단종/예비품)를 인과적으로 연결한다.",
+      "anchor_refs": [
+        "bt_02_early_failure_causes_and_burnin_commissioning",
+        "bt_03_random_failure_characteristics_and_countermeasures",
+        "bt_04_wearout_failure_tbm_cbm_and_renewal"
+      ]
+    },
+    {
+      "section": "3. 유지보수 전략(TBM·CBM) 선정 조건 및 공학적 고려사항",
+      "intent": "CBM(상태 측정·열화 추적 가능성)과 TBM(수명-고장률 관계 확인)의 성립 조건, 설비 중요도·안전/환경/생산 영향·비용·가용도·CCF 및 부품/고장모드 단위 선정을 설명한다.",
+      "anchor_refs": [
+        "bt_05_cbm_tbm_observability_and_life_prerequisites",
+        "bt_06_holistic_strategy_selection_and_ccf_constraints"
+      ]
+    },
+    {
+      "section": "4. 현장 운영 지원전략 및 결론",
+      "intent": "제조사 협업, 대응시간 단축, 교체 우선순위, 단종·예비품 관리, Standby 운용 등 현장 운영 사항을 핵심 전략 뒤에 배치해 안전성·신뢰성·가용도 확보로 마무리한다.",
+      "anchor_refs": [
+        "bt_07_operational_support_spares_obsolescence_and_feedback"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "초기고장기를 설계 결함에만 한정하지 않고 제조·조립·설치·배선·초기설정·시운전 결함을 Screening·Burn-in·FAT/SAT·시운전 점검·RCA·제조사 피드백으로 조기 제거한다.",
+    "우발고장기의 본질인 무작위 고장(일정한 고장률·예측 난해)을 정확히 짚고, 일괄 CBM 대신 기능시험·자체진단·열화 징후가 있는 모드에 한한 CBM·이중화·예비품·Run-to-Failure를 고장 영향에 맞게 조합한다.",
+    "마모고장기를 단순 수명연장이 아니라 노후화·열화 누적에 따른 TBM(수명-고장률 관계 확인 시)·CBM(열화 추적 가능 시)·수리/설비갱신 및 실운전조건·단종 예비품 관리로 서술한다.",
+    "CBM은 설비 중요도만으로 결정하지 않고 상태 측정·열화 추적 가능성이 기술적 선결조건임을 명시하고, 설비 영향·가용도·비용·CCF 및 부품/고장모드 단위 선정과 현장 운영체계(제조사 협업·Standby 등)를 논리 순서에 맞게 정리한다."
+  ],
+  "common_missing_points": [
+    "초기고장기를 설계·가속시험에만 한정하고 설치·배선·초기설정·시운전(FAT/SAT) 결함 검출 활동을 누락한다.",
+    "우발고장기를 작업자 실수나 호환성 문제로만 설명하고 무작위 고장 특성과 기능시험·자체진단·조건부 CBM 구분을 빠뜨린다.",
+    "CBM의 기술적 선결조건(상태 측정 가능성 및 열화 추적·예측 가능성) 없이 중요 설비라면 일률적으로 CBM을 적용한다.",
+    "마모고장기에서 TBM/CBM/수리·갱신 대신 단순 수명연장 검토나 운영상 예비품·제조사 협상 위주로만 기술해 핵심 논리가 흐려진다."
+  ],
+  "routing_aliases": [
+    "욕조곡선",
+    "욕조 곡선",
+    "Bathtub Curve",
+    "욕조곡선 유지보수",
+    "욕조곡선 계장시스템",
+    "욕조곡선 고장률",
+    "초기고장기 우발고장기 마모고장기",
+    "bathtub_curve_failure_rate_instrumentation_maintenance_strategy"
+  ],
+  "routing_field_points": [
+    "욕조곡선 초기고장기 우발고장기 마모고장기 고장률 변화",
+    "초기 결함 Screening Burn-in FAT SAT 시운전 RCA 피드백",
+    "우발 무작위 고장 기능시험 자체진단 이중화 Run-to-Failure",
+    "마모 노후화 열화 누적 TBM CBM 예방교체 수리 설비갱신",
+    "CBM 상태측정 열화추적 TBM 수명 고장률 관계 조건부 적용",
+    "고장영향 가용도 공통원인고장 CCF 부품 고장모드별 우선순위"
+  ],
+  "revision_notes": [
+    "욕조곡선(Bathtub Curve)과 계장시스템 유지보수 전략 신규 managed Topic Pack 작성",
+    "기존 preventive_tbm_condition_based_cbm_maintenance_priority_selection 및 control_system_operations_maintenance_calibration_inspection_spares_kpi 소유권 침범 방지를 위해 단독 TBM/CBM·예방보전·유지보수 전략 alias 제외"
+  ]
+}

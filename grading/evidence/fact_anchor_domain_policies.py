@@ -11,6 +11,16 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any, Callable
 
+from grading.evidence.bathtub_curve_maintenance_anchor_policy import (
+    BATHTUB_CURVE_TOPIC_ID,
+    evaluate_bt_01_bathtub_curve_three_regions_definition,
+    evaluate_bt_02_early_failure_causes_and_burnin_commissioning,
+    evaluate_bt_03_random_failure_characteristics_and_countermeasures,
+    evaluate_bt_04_wearout_failure_tbm_cbm_and_renewal,
+    evaluate_bt_05_cbm_tbm_observability_and_life_prerequisites,
+    evaluate_bt_06_holistic_strategy_selection_and_ccf_constraints,
+    evaluate_bt_07_operational_support_spares_obsolescence_and_feedback,
+)
 from grading.evidence.cavitation_flashing_anchor_policy import (
     CAVITATION_FLASHING_TOPIC_ID,
     evaluate_cavitation_flashing_evidence,
@@ -487,6 +497,34 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
         TBM_CBM_PRIORITY_TOPIC_ID,
         "tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition",
     ): ("tbm_cbm_bounded_relation_policy", evaluate_tbm_cbm_07_dynamic_feedback_monitoring_and_strategy_transition),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_01_bathtub_curve_three_regions_definition",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_01_bathtub_curve_three_regions_definition),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_02_early_failure_causes_and_burnin_commissioning",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_02_early_failure_causes_and_burnin_commissioning),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_03_random_failure_characteristics_and_countermeasures",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_03_random_failure_characteristics_and_countermeasures),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_04_wearout_failure_tbm_cbm_and_renewal",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_04_wearout_failure_tbm_cbm_and_renewal),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_05_cbm_tbm_observability_and_life_prerequisites",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_05_cbm_tbm_observability_and_life_prerequisites),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_06_holistic_strategy_selection_and_ccf_constraints",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_06_holistic_strategy_selection_and_ccf_constraints),
+    (
+        BATHTUB_CURVE_TOPIC_ID,
+        "bt_07_operational_support_spares_obsolescence_and_feedback",
+    ): ("bathtub_curve_bounded_relation_policy", evaluate_bt_07_operational_support_spares_obsolescence_and_feedback),
 }
 
 

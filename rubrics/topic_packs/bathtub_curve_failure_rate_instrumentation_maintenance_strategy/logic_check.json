@@ -1,0 +1,82 @@
+{
+  "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+  "title": "욕조곡선(Bathtub Curve)과 계장시스템 유지보수 전략",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "DESIGN_EVALUATION",
+    "topic_name": "욕조곡선(Bathtub Curve)과 계장시스템 유지보수 전략",
+    "topic_aliases": [
+      "욕조곡선",
+      "욕조 곡선",
+      "Bathtub Curve",
+      "욕조곡선 유지보수",
+      "욕조곡선 계장시스템",
+      "욕조곡선 고장률",
+      "초기고장기 우발고장기 마모고장기",
+      "bathtub_curve_failure_rate_instrumentation_maintenance_strategy"
+    ],
+    "question_type": "IMPLEMENTATION_EVALUATION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "욕조곡선 3구간(초기 감소·우발 일정·마모 증가)별 고장 원인과 대책의 인과관계 명확화(Screening/Burn-in/FAT·SAT/RCA → 기능시험/자체진단/이중화/RTF → TBM/CBM/수리·갱신)",
+      "CBM(상태 측정·열화 추적 가능성)과 TBM(수명-고장률 관계 확인)의 기술적 적용 조건 구분 및 설비 중요도 단독 CBM 결정 회피",
+      "설비 영향·비용·가용도·공통원인고장(CCF)·부품/고장모드별 선정 후 제조사 협업·단종·예비품·Standby 등 현장 운영사항을 핵심 전략 뒤에 배치"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "욕조곡선 초기고장기(설계~설치·배선·시운전 결함 제거)·우발고장기(무작위 고장·시험/진단/이중화)·마모고장기(열화 누적·TBM/CBM/갱신) 연결 논리",
+      "CBM 상태측정·열화추적 전제조건과 TBM 수명-고장률 전제조건 및 기계적 1:1 매핑 지양",
+      "설비 중요도·고장영향·비용·가용도·CCF 고려와 현장 운영전략(예비품·단종·제조사 협업)의 균형 배치"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "bt_e001_bathtub_regions_failure_rate_inverted",
+        "description": "욕조곡선 추세 오류(BT-E001): 초기고장기·우발고장기·마모고장기의 고장률 변화 방향을 반대로 서술한다(예: 초기고장기 고장률 증가 또는 마모고장기 고장률 일정/감소).",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "bt_e002_early_failure_design_only",
+        "description": "초기고장 원인 축소 오류(BT-E002): 초기고장이 오직 설계 결함에서만 발생하며 제조·설치·배선·초기설정·시운전 오류와는 무관하다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "bt_e003_blanket_cbm_all_random_failures",
+        "description": "우발기 일괄 CBM 오류(BT-E003): 열화 징후·측정 가능성과 무관하게 예측 불가능한 순수 무작위 고장까지 포함한 모든 우발고장을 CBM만으로 해결할 수 있다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "bt_e004_blanket_tbm_without_life_relation",
+        "description": "무작위 고장 TBM 오류(BT-E004): 수명과 고장률의 상관관계가 없는 순수 무작위 고장에도 고정 주기 일괄 교체(TBM)가 최선이라고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "bt_e005_cbm_by_criticality_alone",
+        "description": "CBM 성립조건 무시 오류(BT-E005): 상태 측정 가능성이나 열화 추적 가능성과 무관하게 설비 중요도나 가격만으로 CBM 적용 여부가 결정된다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      }
+    ],
+    "safe_conditions": [
+      "열화 징후를 측정·추적할 수 있는 고장모드에 한해 우발고장기 또는 마모고장기에 CBM을 적용한다고 조건부로 설명한다.",
+      "수명과 고장률의 관계가 확인되고 합리적 교체주기를 설정할 수 있는 마모 부품에 TBM을 적용한다.",
+      "오개념을 인용한 뒤 교정·부정하는 문장은 오류 주장으로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "우발고장기 중 열화 징후가 관측되는 특정 고장모드에 CBM을 선택적으로 적용한다는 서술을 '모든 우발고장 일괄 CBM' 오류로 오판하지 않는다.",
+      "초기고장기에 가속시험·Burn-in과 함께 현장 시운전 점검을 병행한다는 서술을 '설계 결함 한정' 오류로 오판하지 않는다.",
+      "오개념을 인용해 부정·교정하는 표현(예: '설비 중요도만으로 CBM을 결정하지 않는다', '모든 우발고장에 CBM을 일률 적용할 수 없다')은 오답으로 판정하지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "욕조곡선(Bathtub Curve)과 계장시스템 유지보수 전략 Topic Pack의 BT-E001~BT-E005 오답·과장 판정 규칙 반영"
+  ]
+}

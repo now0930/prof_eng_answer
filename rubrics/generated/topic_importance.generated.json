@@ -1,5 +1,5 @@
 {
-  "version": "sha256-391d82e5e884e40b487c60685e5e62d5d4daf81f9f6cc9ec479adfd12a427b56-generated-topic-pack-importance",
+  "version": "sha256-acb0410e1576ad7a57a9a74cd7c4a7a9516fdf0bfb5add411c796622cac69256-generated-topic-pack-importance",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.topic_importance.v1",
   "source": "rubrics/topic_packs/*/topic_importance.json",
@@ -45,6 +45,23 @@
         "COMPARE_SELECTION을 Primary Question Type으로 적용했다."
       ],
       "topic_label": "Balanced·Unbalanced Trim 구조·밀봉·적용"
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "difficulty": "DESIGN_EVALUATION",
+      "selection_importance": "HIGH",
+      "question_type": "IMPLEMENTATION_EVALUATION",
+      "high_band_unlock_conditions": [
+        "욕조곡선의 초기고장기(높고 감소)·우발고장기(낮고 일정)·마모고장기(노후화로 증가) 3구간 고장률 특성을 정확히 구분한다.",
+        "초기고장기를 설계뿐 아니라 제조·설치·배선·초기설정·시운전 결함까지 포괄해 Screening·Burn-in·FAT/SAT·RCA·제조사 피드백과 연결한다.",
+        "우발고장기의 본질(무작위 고장·예측 난해)에 맞춰 정기 기능시험·자체진단·조건부 CBM·이중화·예비품·Run-to-Failure를 조합하고, 마모고장기는 TBM·CBM·수리/설비갱신 및 실운전환경·단종 예비품 관리로 제시한다.",
+        "CBM(상태 측정·열화 추적 가능성)과 TBM(수명-고장률 관계) 성립 조건, 고장영향·비용·가용도·CCF 고려, 부품/고장모드별 선정과 현장 운영체계를 완결성 있게 서술한다."
+      ],
+      "note": "A/B/C는 욕조곡선 3구간 고장률 정의, 초기/우발/마모 구간별 대책, CBM/TBM 성립 조건, 전방위 선정 고려사항(CCF·영향), 현장 운영 연계 Fact와 BT-E001~E005 오답 규칙으로 결정론적 평가하고, D/E는 구간별 특성과 보전 전략 간 인과 논리 및 현장 운영 고려사항 배치 완성도를 정성 평가한다.",
+      "revision_notes": [
+        "욕조곡선과 계장시스템 유지보수 전략 Topic Pack v1 고득점 해금 조건 및 평가 기준 반영"
+      ]
     },
     {
       "schema_version": "topic_pack.topic_importance.v1",
