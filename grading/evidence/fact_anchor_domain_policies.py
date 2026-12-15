@@ -22,6 +22,10 @@ from grading.evidence.dcs_plc_anchor_policy import (
     evaluate_dpl_07_plc_dcs_convergence_selection,
     evaluate_dpl_08_dcs_sis_sil_boundary,
 )
+from grading.evidence.electromechanical_analogy_anchor_policy import (
+    ELECTROMECHANICAL_ANALOGY_TOPIC_ID,
+    evaluate_electromechanical_analogy_evidence,
+)
 from grading.evidence.fmea_fta_failure_analysis_anchor_policy import (
     FMEA_FTA_TOPIC_ID,
     evaluate_ff_01_fmea_definition_inductive_bottom_up,
@@ -560,6 +564,14 @@ def apply_anchor_domain_policy(
         if upgraded is not None:
             status, spans = upgraded
             evidence_mode = "bounded_process_control_loop_relation"
+            clear_spans_on_missing = True
+            matched_any = True
+
+    if topic_id == ELECTROMECHANICAL_ANALOGY_TOPIC_ID:
+        upgraded = evaluate_electromechanical_analogy_evidence(anchor_id, answer_text, status)
+        if upgraded is not None:
+            status, spans = upgraded
+            evidence_mode = "bounded_electromechanical_analogy_relation"
             clear_spans_on_missing = True
             matched_any = True
 
