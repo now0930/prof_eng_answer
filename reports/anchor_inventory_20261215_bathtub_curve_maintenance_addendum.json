@@ -1,0 +1,50 @@
+{
+  "schema_version": "topic_pack.anchor_inventory_addendum.v1",
+  "generated_date": "2026-12-15",
+  "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+  "review_status": "topic_pack_approved_fact_registry_pending",
+  "anchors": [
+    {
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "anchor_id": "bt_01_bathtub_curve_three_regions_definition",
+      "classification": "fact_registry_review_pending",
+      "statement": "욕조곡선(Bathtub Curve)은 계장설비·시스템의 운전시간 경과에 따른 고장률(Failure/Hazard Rate) 변화를 나타내는 신뢰성 모델로, 초기 결함 제거에 따라 고장률이 높고 점차 감소하는 초기고장기(Early Failure Period), 고장률이 비교적 낮고 일정한 우발고장기(Random Failure Period), 노후화와 열화 누적으로 고장률이 상승하는 마모고장기(Wear-out Period)의 세 구간으로 구분된다."
+    },
+    {
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "anchor_id": "bt_02_early_failure_causes_and_burnin_commissioning",
+      "classification": "fact_registry_review_pending",
+      "statement": "초기고장기의 고장은 설계 결함뿐 아니라 제조·조립·설치·배선·초기설정·시운전 과정의 오류에서도 발생하므로, Screening 및 Burn-in·가속시험, 공장수락시험(FAT)·현장수락시험(SAT), 시운전 점검 및 고장 발생 시 고장원인분석(RCA)과 제조사·설계 피드백으로 초기 결함을 조기에 검출·제거하고 중요 설비는 안정화 기간 중 이중화와 예비품 대책을 확보한다."
+    },
+    {
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "anchor_id": "bt_03_random_failure_characteristics_and_countermeasures",
+      "classification": "fact_registry_review_pending",
+      "statement": "우발고장기는 일반 욕조곡선 모델에서 고장률이 비교적 일정하고 개별 고장의 발생 시점을 예측하기 어려운 무작위 고장이 핵심이며(작업자 실수나 외란은 가능한 원인 중 하나임), 정기 기능시험과 자체진단으로 잠재고장을 확인하고 열화 징후 측정·추적이 가능한 고장모드에는 CBM을 적용하되, 예측이 어려운 무작위 고장에는 이중화·예비품 확보·고장 영향이 경미할 시 고장 후 교체(Run-to-Failure)를 조합해 대응한다."
+    },
+    {
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "anchor_id": "bt_04_wearout_failure_tbm_cbm_and_renewal",
+      "classification": "fact_registry_review_pending",
+      "statement": "마모고장기는 사용시간·운전횟수 증가 또는 설계수명 도래에 따른 부품 노후화와 열화 누적으로 고장률이 상승하는 구간이므로 단순 수명연장 위주 접근보다 예방교체(TBM)·상태기반교체(CBM)·수리 및 설비갱신을 중심으로 대응하며, 실제 운전환경·부품 사용빈도와 제조사 수명자료를 함께 검토해 교체주기를 산정하고 단종 부품 관리 및 예비품 확보를 수행한다."
+    },
+    {
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "anchor_id": "bt_05_cbm_tbm_observability_and_life_prerequisites",
+      "classification": "fact_registry_review_pending",
+      "statement": "유지보수 전략은 욕조곡선의 구간이나 설비 중요도만으로 기계적으로 일괄 연결하지 않고 고장모드 특성과 열화 관측 가능성에 근거해 선택한다. CBM은 상태를 측정할 수 있고 측정값으로 열화 진행을 추적하거나 고장을 합리적으로 예측할 수 있을 때 성립하며, TBM은 사용시간·횟수와 고장률의 관계가 확인되어 합리적 교체주기를 설정할 수 있을 때 적용한다."
+    },
+    {
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "anchor_id": "bt_06_holistic_strategy_selection_and_ccf_constraints",
+      "classification": "fact_registry_review_pending",
+      "statement": "계장시스템 유지보수 전략 수립 시에는 설비 중요도와 고장에 따른 안전·환경·생산 영향, 고장모드 및 열화 특성, 유지보수 비용 대비 가용도(Availability) 확보, 이중화 설계 시 공통원인고장(CCF) 회피를 종합 검토해야 하며, 특히 TBM과 CBM은 플랜트·설비 전체 일괄 적용이 아니라 부품 및 고장모드 단위로 차별화해 투자 우선순위를 결정한다."
+    },
+    {
+      "topic_id": "bathtub_curve_failure_rate_instrumentation_maintenance_strategy",
+      "anchor_id": "bt_07_operational_support_spares_obsolescence_and_feedback",
+      "classification": "fact_registry_review_pending",
+      "statement": "구간별 핵심 유지보수 전략과 더불어 현장 운영 관점에서는 제조사와의 기술 협업, 고장 대응시간 단축(예비품 전략 및 Cold/Warm Standby 대기운용), 부품별 교체 우선순위 설정, 단종(Obsolescence) 대응 및 예비품 수급 관리를 핵심 공학 논리 뒤에 보조 운영 고려사항으로 체계화하고 운전·정비 실적 피드백을 통해 전략을 지속 갱신한다."
+    }
+  ]
+}
