@@ -1,0 +1,98 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "nonisolated_dc_dc_converter_buck_boost_cuk_design",
+  "title_ko": "비절연형 DC-DC 컨버터(Buck·Boost·Buck-Boost·Cuk) 동작 원리와 설계",
+  "question_type": "PRINCIPLE_INTERPRETATION",
+  "expected_question_patterns": [
+    {
+      "pattern": "비절연형 DC-DC 컨버터(Buck, Boost, Buck-Boost, Cuk)의 Volt-Second 평형 기반 CCM/DCM 전압이득 유도와 강압형 인덕터·커패시터 설계 절차를 설명하시오.",
+      "required_anchor_ids": [
+        "dcdc_01_topology_classification_and_steady_state_assumptions",
+        "dcdc_02_inductor_capacitor_volt_second_and_current_second_balance",
+        "dcdc_03_buck_converter_ccm_and_dcm_voltage_gain",
+        "dcdc_04_boost_converter_ccm_and_dcm_voltage_gain",
+        "dcdc_05_buck_boost_and_cuk_converter_polarity_and_gain",
+        "dcdc_06_buck_inductor_ripple_ratio_and_ccm_bcm_design",
+        "dcdc_07_output_capacitor_ripple_and_component_ratings"
+      ]
+    },
+    {
+      "pattern": "Buck 및 Boost 컨버터의 CCM과 DCM 동작 원리, 전압이득 비교 및 실제 승압 한계를 설명하시오.",
+      "required_anchor_ids": [
+        "dcdc_01_topology_classification_and_steady_state_assumptions",
+        "dcdc_02_inductor_capacitor_volt_second_and_current_second_balance",
+        "dcdc_03_buck_converter_ccm_and_dcm_voltage_gain",
+        "dcdc_04_boost_converter_ccm_and_dcm_voltage_gain"
+      ]
+    },
+    {
+      "pattern": "강압형(Buck) DC-DC 컨버터의 전류 리플률(r), BCM 경계 인덕턴스(LBCM), 출력 커패시터 리플 및 부품 정격 선정 절차를 설명하시오.",
+      "required_anchor_ids": [
+        "dcdc_02_inductor_capacitor_volt_second_and_current_second_balance",
+        "dcdc_06_buck_inductor_ripple_ratio_and_ccm_bcm_design",
+        "dcdc_07_output_capacitor_ripple_and_component_ratings"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 비절연형 분류·가정 및 정상상태 평형 원리",
+      "intent": "Buck/Boost/Buck-Boost/Cuk 분류, 이상소자·CCM/DCM 가정, Volt-Second 및 Current-Second 평형을 제시한다.",
+      "anchor_refs": [
+        "dcdc_01_topology_classification_and_steady_state_assumptions",
+        "dcdc_02_inductor_capacitor_volt_second_and_current_second_balance"
+      ]
+    },
+    {
+      "section": "2. Buck·Boost CCM/DCM 전압이득 유도",
+      "intent": "ON/OFF 인덕터 전압으로부터 Buck(D, D/Da)와 Boost(1/(1-D), Da/(Da-D)) 및 실제 승압 한계를 유도·비교한다.",
+      "anchor_refs": [
+        "dcdc_03_buck_converter_ccm_and_dcm_voltage_gain",
+        "dcdc_04_boost_converter_ccm_and_dcm_voltage_gain"
+      ]
+    },
+    {
+      "section": "3. Buck-Boost 및 Cuk 컨버터 특성",
+      "intent": "출력 극성 반전, -D/(1-D) 이득, D=0.5 경계 및 Cuk 중간 커패시터 C1 에너지 전달을 설명한다.",
+      "anchor_refs": [
+        "dcdc_05_buck_boost_and_cuk_converter_polarity_and_gain"
+      ]
+    },
+    {
+      "section": "4. 강압형 L·C 리플 설계 및 부품 정격 검토",
+      "intent": "리플률 r, Imax/Imin, L>LBCM, ΔvC=ΔIL/(8Cfsw), ESR·포화·IL,rms·소자 정격으로 설계를 완결한다.",
+      "anchor_refs": [
+        "dcdc_06_buck_inductor_ripple_ratio_and_ccm_bcm_design",
+        "dcdc_07_output_capacitor_ripple_and_component_ratings"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "단순 공식 암기가 아닌 ON/OFF 인덕터 전압과 Volt-Second 평형으로 이득식을 유도한다.",
+    "CCM과 DCM의 전압이득(Da 표기 포함)과 실제 Boost 승압 한계를 명확히 구분한다.",
+    "Buck-Boost·Cuk의 반전 극성과 D=0.5 기준 강·승압 조건, Cuk의 C1 에너지 전달을 정확히 제시한다.",
+    "r<2(CCM), L>LBCM, ΔvC, ESR, 인덕터 포화 및 IL,rms 발열 정격까지 일관되게 연결한다."
+  ],
+  "common_missing_points": [
+    "CCM 가정과 DCM 휴지 구간을 구분하지 않고 동일 공식을 적용한다.",
+    "Buck-Boost의 반전 극성이나 Cuk 중간 커패시터 역할을 생략한다.",
+    "커패시터 ESR 추가 리플과 인덕터 포화·실효전류 정격을 누락한다."
+  ],
+  "routing_aliases": [
+    "비절연형 DC-DC 컨버터 Buck Boost Buck-Boost Cuk",
+    "Volt-Second 평형 Buck Boost CCM DCM 전압이득",
+    "강압형 Buck 컨버터 인덕터 커패시터 리플 설계",
+    "nonisolated_dc_dc_converter_buck_boost_cuk_design",
+    "nonisolated dc-dc converter buck boost cuk design"
+  ],
+  "routing_field_points": [
+    "비절연형 DC-DC Buck Boost Buck-Boost Cuk",
+    "Volt-Second Current-Second 평형 CCM DCM",
+    "강압형 승압형 전압이득 D/Da Da/(Da-D) -D/(1-D)",
+    "인덕터 리플률 BCM 경계 LBCM Imax Imin",
+    "출력 커패시터 리플 ESR 포화전류 ILrms 정격"
+  ],
+  "revision_notes": [
+    "제4장 4.1~4.5 비절연형 DC-DC 컨버터 동작 원리와 설계 managed Topic Pack v1"
+  ]
+}

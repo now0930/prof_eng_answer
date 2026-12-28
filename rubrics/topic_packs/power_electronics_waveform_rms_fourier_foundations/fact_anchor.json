@@ -1,0 +1,127 @@
+{
+  "schema_version": "topic_pack.fact_anchor.v1",
+  "topic_id": "power_electronics_waveform_rms_fourier_foundations",
+  "title_ko": "전력전자 기초: 전력변환 분류와 평균값·실효값·푸리에급수 파형 해석",
+  "anchors": [
+    {
+      "anchor_id": "pewf_01_power_electronics_conversion_definition_and_four_categories",
+      "statement": "전력전자공학은 전력반도체 스위칭으로 전기에너지를 부하가 원하는 형태로 변환·제어하는 융합 기술(전기기기·전력·전자·제어)이며, 4대 변환 방식은 AC→DC(정류), DC→DC(초퍼·컨버터), DC→AC(인버터), AC→AC(사이클로컨버터·매트릭스 컨버터 등)다.",
+      "keywords": [
+        "전력반도체 스위칭 전력변환",
+        "전기기기 전력 전자 제어 융합",
+        "4대 전력변환 방식 분류",
+        "사이클로컨버터 매트릭스 컨버터"
+      ],
+      "core_terms": [
+        "원하는 형태 변환과 제어",
+        "AC-DC DC-DC DC-AC AC-AC 분류",
+        "전압 전류 주파수 위상 제어",
+        "매트릭스 컨버터 회생 고조파억제"
+      ],
+      "accepted_explanations": [
+        "전력전자공학은 전력변환이 핵심이며 반도체 스위칭으로 전압·전류·주파수·위상을 제어하고, AC-DC·DC-DC·DC-AC·AC-AC의 4대 변환으로 나뉜다."
+      ],
+      "rejected_explanations": [
+        "전력전자공학은 전력 형태를 바꾸지 않고 저항으로 열을 소모해 크기만 낮추는 기술이다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.1"
+    },
+    {
+      "anchor_id": "pewf_02_average_value_vs_rms_definition_and_physical_meaning",
+      "statement": "평균값(Xavg=(1/T)∫x(t)dt)은 한 주기의 산술 평균으로 직류 성분과 순방향 전달량을, 실효값(Xrms=√[(1/T)∫x²(t)dt])은 저항에 동일한 평균 열효과를 만드는 등가 직류값을 의미한다. 대칭 교류는 한 주기 평균값이 0이어도 실효값은 0이 아니다.",
+      "keywords": [
+        "한 주기 산술 평균값 정의",
+        "동일 평균 열효과 실효값",
+        "대칭 교류 평균 0 실효값 비영",
+        "직류 성분 평가 vs 열효과 평가"
+      ],
+      "core_terms": [
+        "Xavg 한 주기 적분 평균",
+        "Xrms 제곱평균제곱근 정의",
+        "대칭파형 평균 영점 RMS 존재",
+        "평균값 실효값 목적 구분"
+      ],
+      "accepted_explanations": [
+        "평균값은 직류 성분과 순방향 전달량을 나타내고, 실효값은 같은 평균 열효과를 내는 직류 등가값이므로 해석 목적에 따라 구분해 사용한다."
+      ],
+      "rejected_explanations": [
+        "대칭 교류는 한 주기 평균값이 0이므로 실효값(RMS)과 발열도 0이다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.1; Mohan et al."
+    },
+    {
+      "anchor_id": "pewf_03_rms_thermal_power_and_current_rating_significance",
+      "statement": "저항의 순간전력은 p(t)=i²(t)R이고 평균전력은 P=Irms²·R(열량 Q=∫i²(t)Rdt)이므로 발열과 도체·소자의 전류 용량 평가에는 평균전류만으로 부족하며 실효전류가 필수적이다. 평균전류는 직류 출력 성분과 전하 전달량 평가에 상호 보완적으로 쓰인다.",
+      "keywords": [
+        "저항 평균전력 Irms 제곱 R",
+        "발열 열량 Q 적분 계산",
+        "도체 소자 열적 부담 평가",
+        "평균전류 직류 출력 전하 전달량"
+      ],
+      "core_terms": [
+        "P = Irms² R 열효과",
+        "도체 소자 실효전류 정격",
+        "평균전류 전하 전달량 평가",
+        "RMS 평균 상호보완 활용"
+      ],
+      "accepted_explanations": [
+        "전류 방향이 바뀌어도 i²은 항상 양수이므로 발열·도체 용량 평가에는 RMS 전류를, 직류 출력·전하량 평가에는 평균전류를 사용한다."
+      ],
+      "rejected_explanations": [
+        "전력전자에서 발열 평가와 도체 정격 선정은 항상 평균전류만 있으면 충분하고 실효값은 불필요하다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.1"
+    },
+    {
+      "anchor_id": "pewf_04_nonsinusoidal_fourier_series_dc_fundamental_harmonics",
+      "statement": "스위칭 동작으로 생긴 주기적 비정현파는 푸리에급수(f(t)=a0/2+∑[an·cos(nω0t)+bn·sin(nω0t)])로 직류 성분·기본파·고조파 성분으로 분해할 수 있다. 고조파 차수(홀수·짝수) 구성은 파형의 대칭 조건에 따라 달라진다.",
+      "keywords": [
+        "비정현파 푸리에급수 성분 분해",
+        "직류성분 기본파 고조파 합",
+        "파형 대칭 조건 고조파 차수",
+        "짝수차 홀수차 고조파 유무"
+      ],
+      "core_terms": [
+        "푸리에급수 직류 기본파 고조파",
+        "파형 대칭성 고조파 결정",
+        "비대칭 파형 짝수 고조파 가능",
+        "기본 주파수 정수배 성분"
+      ],
+      "accepted_explanations": [
+        "푸리에급수는 비정현파를 직류·기본파·고조파로 분해하며, 짝수차 소거와 특정 홀수차 존재 여부는 실제 파형의 대칭성에 따라 결정된다."
+      ],
+      "rejected_explanations": [
+        "모든 비정현파는 파형 대칭 조건과 상관없이 언제나 3·5·7차 같은 홀수차 고조파만 존재한다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.1; Mohan et al."
+    },
+    {
+      "anchor_id": "pewf_05_fourier_analysis_power_loss_and_filter_design_application",
+      "statement": "푸리에 분석은 고조파 차수별 분포, RMS 기여도, 고조파 저감 필터 설계의 기초가 된다. 다만 고조파 크기만으로 모든 전력·손실을 계산할 수는 없으며, 전압·전류의 각 고조파 성분, 위상관계 및 부하의 주파수 특성을 함께 고려해야 한다.",
+      "keywords": [
+        "고조파 차수별 분포 스펙트럼",
+        "필터 설계 기초자료 확보",
+        "전압 전류 위상관계 고려",
+        "부하 주파수 특성 전력 손실 해석"
+      ],
+      "core_terms": [
+        "고조파별 RMS 기여도 분석",
+        "고조파 필터 설계 기초",
+        "고조파 크기 단독 손실 계산 불가",
+        "위상관계 부하 주파수 특성"
+      ],
+      "accepted_explanations": [
+        "고조파 전력과 손실을 정확히 평가하려면 고조파 크기뿐 아니라 같은 차수 전압·전류의 위상차와 부하의 주파수 응답을 함께 반영해야 한다."
+      ],
+      "rejected_explanations": [
+        "전압·전류 위상관계나 부하 주파수 특성을 몰라도 고조파 크기만으로 모든 전력과 손실을 정확히 구할 수 있다."
+      ],
+      "importance": "important",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.1; IEEE 519 context"
+    }
+  ]
+}

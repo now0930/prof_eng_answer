@@ -1,185 +1,175 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "power_semiconductor_switching_device_characteristics",
-  "title": "전력반도체 스위칭 소자의 특성과 선정 기준",
+  "title_ko": "전력반도체 스위칭 소자의 특성과 선정 기준",
   "anchors": [
     {
-      "id": "power_semiconductor_switching_device_characteristics_a01",
-      "name": "전력반도체 소자의 역할",
-      "expected": "전력변환 회로에서 전압·전류를 개폐하여 정류, 변환, 제어를 수행하는 핵심 스위칭 소자임을 설명해야 한다.",
-      "core_terms": [
-        "전력반도체",
-        "소자",
-        "전력변환",
-        "회로",
-        "전압·전류",
-        "개폐하여",
-        "정류",
-        "변환"
-      ],
-      "support_terms": [
-        "제어",
-        "수행",
-        "SCR, GTO, IGBT, MOSFET",
-        "safe operating area",
-        "전력반도체 소자",
-        "스위칭 소자",
-        "전압·전류 rating",
-        "conduction loss",
-        "switching loss",
-        "gate drive",
-        "thermal impedance",
-        "short-circuit protection",
-        "dv/dt와 di/dt 제한"
-      ],
       "anchor_id": "power_semiconductor_switching_device_characteristics_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "이상적 스위치는 도통(ON) 시 전압강하가 0, 차단(OFF) 시 전류가 0이어서 이상 손실(P=VI=0)이지만, 실제 전력반도체는 도통손실(MOSFET은 Irms²·RDS(on), 전압강하형은 Von·Iavg)과 스위칭손실(Psw≈(Eon+Eoff)·fs)이 발생하며 스위칭 주파수와 수동소자(필터) 크기·손실 간 트레이드오프가 존재한다.",
+      "keywords": [
+        "이상적 스위치 전력손실",
+        "도통손실 스위칭손실 합",
+        "온저항 RDSon 도통손실",
+        "스위칭 에너지 주파수 비례"
+      ],
+      "core_terms": [
+        "이상 스위치 ON OFF 무손실",
+        "도통손실 Pc 스위칭손실 Psw",
+        "Irms 제곱 RDSon",
+        "Eon Eoff 스위칭주파수"
+      ],
+      "accepted_explanations": [
+        "실제 스위치는 도통전압·온저항에 따른 도통손실과 턴온·턴오프 과도 구간의 스위칭손실을 모두 가지며 주파수 상승 시 손실이 증가하는 대신 수동소자 크기를 줄일 수 있다."
+      ],
+      "rejected_explanations": [
+        "실제 전력반도체 스위치는 ON/OFF 상태 전환만 하므로 스위칭 주파수를 높여도 손실이 전혀 증가하지 않는다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.2; IEC 60747"
     },
     {
-      "id": "power_semiconductor_switching_device_characteristics_a02",
-      "name": "다이오드 역회복 특성",
-      "expected": "순방향 도통 후 역방향 전압이 인가되면 저장전하 제거 동안 역회복 전류가 흐르고, 역회복 시간과 최대 역회복 전류가 손실과 스파이크에 영향을 줌을 설명해야 한다.",
-      "core_terms": [
-        "다이오드",
-        "역회복",
-        "순방향",
-        "도통",
-        "역방향",
-        "전압",
-        "인가되면",
-        "저장전하"
-      ],
-      "support_terms": [
-        "제거",
-        "동안",
-        "전압·전류 rating",
-        "thermal impedance",
-        "다이오드 역회복",
-        "SCR, GTO, IGBT, MOSFET",
-        "conduction loss",
-        "switching loss",
-        "gate drive",
-        "safe operating area",
-        "short-circuit protection",
-        "dv/dt와 di/dt 제한",
-        "전류"
-      ],
       "anchor_id": "power_semiconductor_switching_device_characteristics_a02",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "PN 다이오드는 순방향 도통 시 저장된 소수 캐리어 때문에 역전압 인가 직후 역회복 전류가 흐르며, 역회복 시간(trr=ta+tb), 최대 역회복 전류(IRRM), 전류 적분 전하량(Qrr=∫|iR(t)|dt, Err≈Qrr·VR)을 함께 평가해야 한다. 쇼트키 다이오드는 다수 캐리어 전도로 저장전하 역회복이 매우 작다.",
+      "keywords": [
+        "PN 다이오드 소수캐리어 저장",
+        "역회복 시간 trr 전류 IRRM",
+        "역회복 전하량 Qrr 면적",
+        "쇼트키 다수캐리어 저역회복"
+      ],
+      "core_terms": [
+        "역회복 시간 ta tb 합",
+        "Qrr 역회복 전류 적분 면적",
+        "IRRM 최대 역회복 전류",
+        "쇼트키 다이오드 역회복 최소"
+      ],
+      "accepted_explanations": [
+        "Qrr은 역회복 전류 파형의 적분 면적이므로 trr이나 IRRM 어느 한쪽만으로 손실과 스트레스를 단정할 수 없으며 둘 다와 Qrr을 함께 확인해야 한다."
+      ],
+      "rejected_explanations": [
+        "Qrr이 작으려면 최대 역회복 전류 IRRM과 역회복 시간 trr이 둘 다 개별적으로 반드시 작아야 한다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.2; Mohan et al."
     },
     {
-      "id": "power_semiconductor_switching_device_characteristics_a03",
-      "name": "SCR의 턴온·턴오프 특성",
-      "expected": "SCR은 게이트 신호로 턴온되지만 홀딩 전류 이상에서는 계속 도통하며, 일반적으로 턴오프에는 전류 감소 또는 역전압 조건이 필요함을 설명해야 한다.",
-      "core_terms": [
-        "SCR",
-        "턴온·턴오프",
-        "게이트",
-        "신호로",
-        "턴온되지만",
-        "홀딩",
-        "전류",
-        "이상"
-      ],
-      "support_terms": [
-        "SCR은",
-        "계속",
-        "conduction loss",
-        "short-circuit protection",
-        "SCR, GTO, IGBT, MOSFET",
-        "전압·전류 rating",
-        "switching loss",
-        "gate drive",
-        "safe operating area",
-        "thermal impedance",
-        "dv/dt와 di/dt 제한",
-        "전압",
-        "턴온"
-      ],
       "anchor_id": "power_semiconductor_switching_device_characteristics_a03",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "전력반도체는 제어 수준에 따라 비제어(다이오드), 반제어(SCR·TRIAC: 게이트로 턴온만 가능하며 턴오프는 주전류를 유지전류 이하로 낮추고 소호·회복시간 확보 필요), 완전제어(GTO·BJT/달링턴·MOSFET·IGBT)로 구분하며 전류제어형(BJT·GTO 역게이트 전류)과 전압제어형(MOSFET·IGBT 절연 게이트) 구동 특성을 구별한다.",
+      "keywords": [
+        "비제어 반제어 완전제어 소자",
+        "SCR 유지전류 이하 소호",
+        "TRIAC 전류영점 자연 소호",
+        "전류제어형 전압제어형 구동"
+      ],
+      "core_terms": [
+        "다이오드 비제어 스위치",
+        "SCR TRIAC 게이트 턴오프 불가",
+        "GTO 역게이트 전류 턴오프",
+        "MOSFET IGBT 절연게이트 전압구동"
+      ],
+      "accepted_explanations": [
+        "SCR과 TRIAC은 게이트 신호로 턴온하지만 게이트 제거만으로 꺼지지 않는 반제어 소자이며, GTO는 큰 역방향 게이트 전류로 턴오프할 수 있는 완전제어 소자다."
+      ],
+      "rejected_explanations": [
+        "일반 SCR과 TRIAC은 게이트 신호를 제거하거나 반대 신호를 주면 즉시 임의 턴오프할 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.2; Rashid"
     },
     {
-      "id": "power_semiconductor_switching_device_characteristics_a04",
-      "name": "소자 비교와 선정 기준",
-      "expected": "MOSFET, BJT, IGBT, SCR, 다이오드는 구동 방식, 스위칭 속도, 전압·전류 정격, 손실 특성이 다르므로 용도에 맞게 선정해야 함을 설명해야 한다.",
-      "core_terms": [
-        "소자",
-        "비교",
-        "선정",
-        "MOSFET",
-        "BJT",
-        "IGBT",
-        "SCR",
-        "다이오드"
-      ],
-      "support_terms": [
-        "구동",
-        "스위칭",
-        "switching loss",
-        "dv/dt와 di/dt 제한",
-        "SCR, GTO, IGBT, MOSFET",
-        "전압·전류 rating",
-        "conduction loss",
-        "gate drive",
-        "safe operating area",
-        "thermal impedance",
-        "short-circuit protection",
-        "전압",
-        "전류"
-      ],
       "anchor_id": "power_semiconductor_switching_device_characteristics_a04",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "소자 선정은 스위칭 속도·전압/전류 정격·손실·구동 회로를 종합 비교해 결정한다. MOSFET은 다수 캐리어 고속 소자로 고주파 SMPS·저/중전압에 유리하며, IGBT는 MOS 게이트 구동 편의성과 바이폴라 전도를 결합해 고전압·대전류 구동에 유리하나 턴오프 꼬리전류로 고주파 손실이 커질 수 있다.",
+      "keywords": [
+        "MOSFET 고주파 다수캐리어 소자",
+        "IGBT 고전압 대전류 꼬리전류",
+        "달링턴 전류이득 포화전압 증가",
+        "정격 속도 손실 종합 선정"
+      ],
+      "core_terms": [
+        "MOSFET 저중전압 고주파 유리",
+        "IGBT 바이폴라 전도 꼬리전류",
+        "BJT 달링턴 포화전압 저장시간",
+        "스위치 용도별 종합 비교"
+      ],
+      "accepted_explanations": [
+        "고주파 저·중전압은 MOSFET이, 고전압·대전류는 IGBT가 유리하며, 달링턴 BJT는 전류 이득이 커지는 대신 포화전압과 저장시간이 늘어나는 대가가 있다."
+      ],
+      "rejected_explanations": [
+        "IGBT는 턴오프 꼬리전류가 전혀 없어 MOSFET보다 항상 더 높은 스위칭 주파수에 유리하다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.2; Mohan et al."
     },
     {
-      "id": "power_semiconductor_switching_device_characteristics_a05",
-      "name": "SOA, 손실, 보호설계",
-      "expected": "안전동작영역, 열저항, 스위칭 손실, 회로 인덕턴스, 스너버, 게이트 보호를 고려하지 않으면 발열, 과전압, 소자 파괴가 발생할 수 있음을 설명해야 한다.",
-      "core_terms": [
-        "SOA",
-        "손실",
-        "보호설계",
-        "안전동작영역",
-        "열저항",
-        "스위칭",
-        "회로",
-        "인덕턴스",
-        "스너버",
-        "게이트"
-      ],
-      "support_terms": [
-        "gate drive",
-        "SCR, GTO, IGBT, MOSFET",
-        "전압·전류 rating",
-        "conduction loss",
-        "switching loss",
-        "safe operating area",
-        "thermal impedance",
-        "short-circuit protection",
-        "dv/dt와 di/dt 제한",
-        "소자",
-        "전압"
-      ],
       "anchor_id": "power_semiconductor_switching_device_characteristics_a05",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "SOA(안전 동작 영역)는 최대 차단전압, 최대 전류, 정전력 제한선(P=VI), 펄스 폭, 접합온도 및 2차 항복 경계를 모두 반영한 허용 전압·전류 조합 영역이다. 개별 최대 정격(예: 600 V와 50 A)을 동시에 인가할 수 없으며, 열폭주(열적 파괴)와 국부 전류 집중(2차 항복) 방지를 위해 동작점을 SOA 내부에 유지해야 한다.",
+      "keywords": [
+        "SOA 안전동작영역 정전력선",
+        "최대전압 최대전류 동시인가 불가",
+        "펄스폭 온도별 허용영역",
+        "열폭주 2차항복 파괴 방지"
+      ],
+      "core_terms": [
+        "SOA Safe Operating Area",
+        "정전력 쌍곡선 제한선",
+        "열적파괴 열폭주 양의피드백",
+        "2차항복 국부전류 집중"
+      ],
+      "accepted_explanations": [
+        "600 V, 50 A 정격 소자라도 두 값을 동시에 인가하면 30 kW가 되어 파괴되므로 실제 동작점이 펄스 폭과 온도 조건의 SOA 내부에 있는지 확인해야 한다."
+      ],
+      "rejected_explanations": [
+        "600 V, 50 A 정격 MOSFET은 SOA 확인 없이 600 V와 50 A를 동시에 계속 인가해 사용할 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.2; IEC 60747"
+    },
+    {
+      "anchor_id": "power_semiconductor_switching_device_characteristics_a06",
+      "statement": "N채널 전력 MOSFET은 P-바디와 N-드리프트 사이 PN 접합으로 내부 바디 다이오드가 자연 형성되어 고주파 하프브리지·동기정류에서 역회복 손실과 오버슈트·링잉을 유발할 수 있다. 와이드 밴드갭 소자 중 SiC는 고전압·고온·고효율 변환에, GaN은 고속·고주파·고전력밀도에 유리하며 빠른 에지에 따른 레이아웃·구동·EMI 관리가 필요하다.",
+      "keywords": [
+        "MOSFET 내부 바디다이오드 역회복",
+        "P바디 N드리프트 PN접합 구조",
+        "와이드밴드갭 SiC 고전압 고온",
+        "GaN 고속스위칭 EMI 레이아웃"
+      ],
+      "core_terms": [
+        "MOSFET 바디다이오드 기생PN접합",
+        "SiC 쇼트키 변위전류 존재",
+        "SiC MOSFET 고전압 고효율",
+        "GaN HEMT 고주파 고전력밀도"
+      ],
+      "accepted_explanations": [
+        "MOSFET 바디 다이오드는 구조상 형성되는 PN 접합이므로 Qrr을 확인해야 하며, SiC 쇼트키 다이오드도 Qrr이 매우 작을 뿐 정전용량에 의한 변위전류까지 0은 아니다."
+      ],
+      "rejected_explanations": [
+        "MOSFET 내부 바디 다이오드는 역회복이 전혀 없고 SiC 쇼트키 다이오드는 변위전류까지 포함한 모든 과도전류가 0이다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.2; WBG application fundamentals"
+    },
+    {
+      "anchor_id": "power_semiconductor_switching_device_characteristics_a07",
+      "statement": "전력반도체 신뢰성 확보에는 게이트 구동회로(게이트 전하, 피크 전류, 게이트 저항, 절연, 데드타임, 밀러 효과), 열설계(접합온도 Tj, RθJC, RθJA, 과도 열임피던스 Zθ(t)) 및 보호회로(클램프/TVS, 크로우바, RC/RCD 스너버, desaturation·과전류 차단)를 함께 설계해야 한다.",
+      "keywords": [
+        "게이트 구동회로 데드타임 밀러효과",
+        "접합온도 열저항 방열설계",
+        "클램프 크로우바 스너버 보호",
+        "단락 과전류 desaturation 검출"
+      ],
+      "core_terms": [
+        "게이트전하 피크구동전류 절연",
+        "열저항 RthJC RthJA Zth",
+        "RC RCD 스너버 dv/dt 완화",
+        "과전압 클램프 TVS 크로우바"
+      ],
+      "accepted_explanations": [
+        "보호회로는 정격을 대체하지 않으므로 동작 완료 전까지의 에너지와 응답시간을 고려해 SOA와 단락 내량을 함께 검증하고, 열저항과 방열판으로 Tj를 제한한다."
+      ],
+      "rejected_explanations": [
+        "스너버나 과전류 보호회로만 달면 소자의 정격이나 방열 설계 및 SOA 검증을 생략해도 안전하다."
+      ],
+      "importance": "important",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.2; IEC 60747"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

@@ -1,0 +1,98 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "voltage_source_inverter_half_bridge_three_phase_pwm",
+  "title_ko": "전압원 인버터(VSI): 단상 하프 브리지와 3상 인버터(6-Step·SPWM·SVPWM·SHE)",
+  "question_type": "PRINCIPLE_INTERPRETATION",
+  "expected_question_patterns": [
+    {
+      "pattern": "단상 하프 브리지 전압원 인버터의 RL 부하 응답, 구형파 제어와 SPWM·과변조 특성 및 3상 전압원 인버터(6-스텝·SVPWM·SHE) 변조 기법을 설명하시오.",
+      "required_anchor_ids": [
+        "vsi_01_vsi_csi_dc_link_and_half_bridge_operation",
+        "vsi_02_rl_load_response_and_time_constant",
+        "vsi_03_square_wave_vs_spwm_modulation_and_overmodulation",
+        "vsi_04_three_phase_six_step_conduction_and_voltage_relations",
+        "vsi_05_space_vector_pwm_svpwm_synthesis",
+        "vsi_06_selective_harmonic_elimination_she_and_triplen_boundary",
+        "vsi_07_vsi_current_control_methods"
+      ]
+    },
+    {
+      "pattern": "3상 전압원 인버터의 6-스텝 극전압·선간전압 실효값 관계, 공간벡터 PWM(SVPWM)과 선택적 고조파 소거(SHE)의 차이 및 전류제어 방식을 설명하시오.",
+      "required_anchor_ids": [
+        "vsi_04_three_phase_six_step_conduction_and_voltage_relations",
+        "vsi_05_space_vector_pwm_svpwm_synthesis",
+        "vsi_06_selective_harmonic_elimination_she_and_triplen_boundary",
+        "vsi_07_vsi_current_control_methods"
+      ]
+    },
+    {
+      "pattern": "단상 하프 브리지 VSI의 데드타임·커패시터 중점 균형, RL 부하 시정수(τ=L/R) 응답 및 SPWM 선형 영역과 과변조 왜곡을 설명하시오.",
+      "required_anchor_ids": [
+        "vsi_01_vsi_csi_dc_link_and_half_bridge_operation",
+        "vsi_02_rl_load_response_and_time_constant",
+        "vsi_03_square_wave_vs_spwm_modulation_and_overmodulation"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. VSI/CSI DC 링크 및 하프 브리지 동작",
+      "intent": "DC 링크 소자 차이, ±Vdc/2 출력, 데드타임·역병렬 다이오드·중점 균형을 설명한다.",
+      "anchor_refs": [
+        "vsi_01_vsi_csi_dc_link_and_half_bridge_operation"
+      ]
+    },
+    {
+      "section": "2. RL 부하 시정수 응답과 SPWM·과변조",
+      "intent": "τ=L/R 지수 응답, 구형파 기본파/THD, SPWM 선형영역(ma≤1) 및 과변조(ma>1) 왜곡을 분석한다.",
+      "anchor_refs": [
+        "vsi_02_rl_load_response_and_time_constant",
+        "vsi_03_square_wave_vs_spwm_modulation_and_overmodulation"
+      ]
+    },
+    {
+      "section": "3. 3상 6-스텝·SVPWM·SHE 변조 비교",
+      "intent": "6-스텝 극전압/선간전압/기본파 RMS 구분, SVPWM αβ 벡터 합성(Ts=Tx+Ty+Tz), SHE 스위칭각과 3배수 경계를 비교한다.",
+      "anchor_refs": [
+        "vsi_04_three_phase_six_step_conduction_and_voltage_relations",
+        "vsi_05_space_vector_pwm_svpwm_synthesis",
+        "vsi_06_selective_harmonic_elimination_she_and_triplen_boundary"
+      ]
+    },
+    {
+      "section": "4. VSI 전류제어 기법",
+      "intent": "히스테리시스·삼각파 비교·예측 전류제어를 요약한다.",
+      "anchor_refs": [
+        "vsi_07_vsi_current_control_methods"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "VSI(커패시터)/CSI(인덕터) 구분과 하프 브리지 데드타임·중점 균형·역병렬 다이오드를 정확히 포함한다.",
+    "SPWM 선형 영역 (Vdc/2)·ma와 과변조 비선형·저차 고조파 증가 원인을 명확히 설명한다.",
+    "3상 6-스텝 극전압(Vdc/2), 선간 RMS(√(2/3)·Vdc), 선간 기본파 RMS((√6/π)·Vdc)를 정확히 구분한다.",
+    "SVPWM(αβ 벡터 시간 배분)과 SHE(비선형 연립방정식·선간 vs 극전압 3배수 경계)를 독립 원리로 대조한다."
+  ],
+  "common_missing_points": [
+    "6-스텝 전체 실효값과 기본파 실효값을 혼동한다.",
+    "과변조 영역에서 선형성 붕괴와 저차 고조파 증가를 빠뜨린다.",
+    "선간전압 3배수 상쇄와 극전압 3배수 잔존을 구분하지 못한다."
+  ],
+  "routing_aliases": [
+    "하프 브리지 전압원 인버터 RL부하 SPWM 과변조",
+    "3상 전압원 인버터 6-스텝 SVPWM SHE 고조파 소거",
+    "공간벡터 PWM 선택적 고조파 소거 극전압 선간전압",
+    "voltage_source_inverter_half_bridge_three_phase_pwm",
+    "voltage source inverter half bridge three phase pwm"
+  ],
+  "routing_field_points": [
+    "하프 브리지 데드타임 역병렬 다이오드 RL부하 시정수",
+    "SPWM 변조비 ma mf 과변조 저차 고조파",
+    "3상 6-스텝 극전압 선간전압 기본파 실효값",
+    "SVPWM αβ 좌표계 유효벡터 영벡터 Ts=Tx+Ty+Tz",
+    "SHE 선택적 고조파 소거 3배수 경계 전류제어"
+  ],
+  "revision_notes": [
+    "제6장 하프 브리지와 3상 전압원 인버터 managed Topic Pack v1"
+  ]
+}

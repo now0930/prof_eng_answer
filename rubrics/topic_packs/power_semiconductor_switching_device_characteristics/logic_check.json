@@ -2,65 +2,72 @@
   "topic_id": "power_semiconductor_switching_device_characteristics",
   "title": "전력반도체 스위칭 소자의 특성과 선정 기준",
   "deterministic_checks": {
-    "enabled": true,
+    "enabled": false,
     "difficulty_profile": "FIELD_APPLICATION",
-    "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+    "topic_name": "전력반도체 스위칭 소자의 특성과 선정 기준",
     "topic_aliases": [
       "전력반도체 스위칭 소자의 특성과 선정 기준",
+      "전력반도체 스위치 손실 SOA 역회복",
       "IGBT MOSFET SiC GaN 전력반도체 비교 선정",
       "전력반도체 스위칭 손실 도통 손실 선정 기준",
       "power_semiconductor_switching_device_characteristics",
       "power semiconductor switching device characteristics"
     ],
-    "question_type": "PRINCIPLE_INTERPRETATION",
-    "fatal_checks": [
-      {
-        "id": "iw_fatal_wireless_for_sis_esd",
-        "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
-        "patterns": [
-          "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
-        ],
-        "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
-      }
-    ],
-    "major_checks": [
-      {
-        "id": "iw_major_missing_site_survey_and_battery",
-        "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
-        "patterns": [],
-        "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
-      }
-    ],
-    "question_type_checks": [
-      {
-        "id": "iw_qtype_design_selection_structure",
-        "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
-        "patterns": [],
-        "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
-      }
-    ],
+    "question_type": "COMPARE_SELECTION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
     "next_practice_points": [
-      "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
-      "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
-      "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+      "이상적 스위치와 실제 도통·스위칭 손실 공식(Irms²·RDS(on), Von·Iavg, (Eon+Eoff)·fs) 및 주파수 트레이드오프 정리",
+      "비제어·반제어(SCR/TRIAC)·완전제어(GTO/BJT/MOSFET/IGBT) 분류 및 SOA·2차 항복·열폭주 경계 정리",
+      "역회복(trr, IRRM, Qrr 면적), MOSFET 바디 다이오드, SiC/GaN WBG 소자 및 구동·냉각·보호회로 설계 정리"
     ],
     "de_claim_trust": {}
   },
   "llm_profile": {
     "enabled": true,
     "focus": [
-      "TDMA·채널 호핑·자가 치유 메쉬 원리 정확성",
-      "WirelessHART와 ISA100.11a 비교 및 RF 사이트 서베이·배터리 수명주기 설계",
-      "SIS/고속 폐루프 제어 적용 한계와 게이트웨이 이중화·보안"
+      "이상적 스위치와 실제 도통·스위칭 손실 및 주파수 트레이드오프",
+      "제어 수준 분류(비제어/반제어/완전제어), 구동 방식 및 MOSFET·IGBT·SCR·GTO 선정 기준",
+      "SOA(정전력선, 펄스 폭, 열폭주, 2차 항복), 역회복(trr/IRRM/Qrr), 바디 다이오드, SiC/GaN 및 구동·냉각·보호"
     ],
     "fatal_conditions": [
-      "산업용 무선을 SIS/ESD 또는 밀리초급 고속 폐루프 제어의 기본 수단으로 단정",
-      "배터리 수명이 갱신 주기나 라우팅 부하와 무관하다고 단정",
-      "사이트 서베이 없이 카탈로그 전송 거리만으로 현장 설치가 보장된다고 단정"
+      {
+        "id": "psw_e001_simultaneous_max_rating_without_soa",
+        "description": "SOA 오류(PSW-E001): 소자의 최대 차단전압과 최대 정격전류를 SOA 검토 없이 동시에 인가할 수 있다고 단정한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "psw_e002_scr_triac_gate_only_turnoff",
+        "description": "반제어 소자 오류(PSW-E002): 일반 SCR 또는 TRIAC을 게이트 신호 제거·반대 게이트 신호만으로 임의 턴오프할 수 있다고 단정한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 12
+      },
+      {
+        "id": "psw_e003_qrr_misconception",
+        "description": "역회복 오류(PSW-E003): Qrr이 작으려면 IRRM과 trr이 둘 다 개별적으로 반드시 작아야 한다거나, trr만 보면 Qrr·IRRM은 무관하다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "psw_e004_body_diode_or_sic_zero_transient",
+        "description": "과도전류 오류(PSW-E004): MOSFET 바디 다이오드에는 역회복이 전혀 없거나 SiC 쇼트키 다이오드는 변위전류까지 포함한 모든 과도전류가 0이라고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      }
+    ],
+    "safe_conditions": [
+      "GTO는 큰 역방향 게이트 전류로 턴오프 가능하지만 일반 SCR과 TRIAC은 게이트만으로 턴오프할 수 없다고 구분한다.",
+      "SiC 쇼트키 다이오드는 소수 캐리어 저장에 의한 Qrr이 매우 작지만 정전용량 충·방전(변위전류)은 존재한다고 구분한다.",
+      "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "GTO의 역게이트 턴오프 설명을 SCR/TRIAC 게이트 턴오프 오류로 오판하지 않는다.",
+      "오개념 인용 및 부정 문장(예: '동시에 인가할 수 없다', '게이트만으로 끄지 못한다')을 오답으로 판정하지 않는다."
     ]
   },
   "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_logic_check_sw07_split_phase3"
+    "기존 복사 오염 제거 및 제2장 전력용 반도체 스위치 내용 복구·보강(a01~a07, PSW-E001~E004)"
   ]
 }

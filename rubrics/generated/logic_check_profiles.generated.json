@@ -1,5 +1,5 @@
 {
-  "version": "sha256-09a7541e055613879d7ebbeb80ec4b20a9c6a4fc46cdd2fdb7c6095a4a1c71af-generated-topic-pack-logic-check-profiles",
+  "version": "sha256-b14882a3541f8211d6a295067f8f4ec1e4096ad1398e9bf2a614588e866bb913-generated-topic-pack-logic-check-profiles",
   "description": "Generated LLM logic verifier profile bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_check_profiles.v1",
   "subject": "industrial_instrumentation_control",
@@ -22718,6 +22718,49 @@
       ]
     },
     {
+      "topic_id": "nonisolated_dc_dc_converter_buck_boost_cuk_design",
+      "enabled": true,
+      "focus": [
+        "Volt-Second / Current-Second 평형 기반 CCM/DCM 전압이득 유도 및 적용 조건",
+        "Buck·Boost·Buck-Boost·Cuk 토폴로지 특성과 출력 극성 반전 여부",
+        "강압형 인덕터·커패시터 리플 설계(L>LBCM, ΔvC) 및 ESR·포화·발열 정격 확인"
+      ],
+      "fatal_conditions": [
+        {
+          "id": "dcdc_e001_buck_boost_gain_inverted",
+          "description": "전압이득 역전 오류(DCDC-E001): Buck의 CCM 이득을 1/(1-D)로, Boost의 CCM 이득을 D로 서로 뒤바꾸어 서술한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 12
+        },
+        {
+          "id": "dcdc_e002_ccm_formula_unchanged_in_dcm",
+          "description": "도통모드 오류(DCDC-E002): DCM(불연속 도통모드)에서도 CCM 전압이득 식이 변화 없이 그대로 정확히 성립한다고 주장한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "dcdc_e003_buck_boost_noninverting_or_stepup_below_half",
+          "description": "극성·동작범위 오류(DCDC-E003): 기본 Buck-Boost 출력이 항상 비반전이라거나 D<0.5에서 승압, D>0.5에서 강압된다고 반대로 서술한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "dcdc_e004_infinite_boost_or_ignore_esr_saturation",
+          "description": "실제 설계 무시 오류(DCDC-E004): 실제 Boost에서 D→1이면 손실 없이 무한 승압이 가능하다거나 인덕터 포화·커패시터 ESR 리플을 고려할 필요가 없다고 주장한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "이상적 Boost의 CCM 이득이 D→1에서 발산하지만 실제 소자 손실·정격·안정성 때문에 무한 승압이 불가능하다고 구분한다.",
+        "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "이상적 식의 수학적 발산(1/(1-D)→∞)을 설명한 뒤 실제 한계를 명시한 답안을 DCDC-E004 오류로 오판하지 않는다.",
+        "오개념 인용 및 부정 문장을 오답으로 판정하지 않는다."
+      ]
+    },
+    {
       "topic_id": "nyquist_stability_criterion_gain_phase_margin",
       "display_name": "Nyquist 안정도 판별과 이득·위상여유",
       "difficulty": "THEORY_CORE",
@@ -26212,17 +26255,84 @@
       ]
     },
     {
+      "topic_id": "power_electronics_waveform_rms_fourier_foundations",
+      "enabled": true,
+      "focus": [
+        "전력변환 정의와 4대 변환 방식(AC-AC 매트릭스 컨버터 등 포함)",
+        "평균값과 실효값(RMS)의 물리적 정의 및 저항 열효과(P=Irms²·R) 구분",
+        "비정현파 푸리에급수 분해, 대칭성에 따른 고조파 구성 및 위상·부하 특성 반영"
+      ],
+      "fatal_conditions": [
+        {
+          "id": "pewf_e001_rms_equals_average_or_zero_heat",
+          "description": "RMS·평균 오류(PEWF-E001): 평균값이 0인 교류 파형은 RMS와 저항 발열도 0이라거나 평균값과 실효값이 항상 같은 물리량이라고 주장한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "pewf_e002_only_odd_harmonics_always",
+          "description": "고조파 대칭성 오류(PEWF-E002): 모든 비정현파는 파형 대칭 조건과 무관하게 언제나 홀수차 고조파만 존재한다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "pewf_e003_magnitude_only_harmonic_power",
+          "description": "고조파 전력 오류(PEWF-E003): 전압·전류 위상관계와 부하 주파수 특성을 무시하고 고조파 크기만으로 모든 전력과 손실을 계산할 수 있다고 주장한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "반파 대칭성이 성립하는 파형에서는 짝수차 고조파가 사라지고 홀수차 고조파만 남는다고 조건부로 설명한다.",
+        "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "반파 대칭 조건을 명시하고 홀수차만 존재한다고 쓴 정상 설명을 PEWF-E002 오류로 오판하지 않는다.",
+        "오개념 인용 및 부정 문장을 오답으로 판정하지 않는다."
+      ]
+    },
+    {
       "topic_id": "power_semiconductor_switching_device_characteristics",
       "enabled": true,
       "focus": [
-        "TDMA·채널 호핑·자가 치유 메쉬 원리 정확성",
-        "WirelessHART와 ISA100.11a 비교 및 RF 사이트 서베이·배터리 수명주기 설계",
-        "SIS/고속 폐루프 제어 적용 한계와 게이트웨이 이중화·보안"
+        "이상적 스위치와 실제 도통·스위칭 손실 및 주파수 트레이드오프",
+        "제어 수준 분류(비제어/반제어/완전제어), 구동 방식 및 MOSFET·IGBT·SCR·GTO 선정 기준",
+        "SOA(정전력선, 펄스 폭, 열폭주, 2차 항복), 역회복(trr/IRRM/Qrr), 바디 다이오드, SiC/GaN 및 구동·냉각·보호"
       ],
       "fatal_conditions": [
-        "산업용 무선을 SIS/ESD 또는 밀리초급 고속 폐루프 제어의 기본 수단으로 단정",
-        "배터리 수명이 갱신 주기나 라우팅 부하와 무관하다고 단정",
-        "사이트 서베이 없이 카탈로그 전송 거리만으로 현장 설치가 보장된다고 단정"
+        {
+          "id": "psw_e001_simultaneous_max_rating_without_soa",
+          "description": "SOA 오류(PSW-E001): 소자의 최대 차단전압과 최대 정격전류를 SOA 검토 없이 동시에 인가할 수 있다고 단정한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "psw_e002_scr_triac_gate_only_turnoff",
+          "description": "반제어 소자 오류(PSW-E002): 일반 SCR 또는 TRIAC을 게이트 신호 제거·반대 게이트 신호만으로 임의 턴오프할 수 있다고 단정한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 12
+        },
+        {
+          "id": "psw_e003_qrr_misconception",
+          "description": "역회복 오류(PSW-E003): Qrr이 작으려면 IRRM과 trr이 둘 다 개별적으로 반드시 작아야 한다거나, trr만 보면 Qrr·IRRM은 무관하다고 주장한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "psw_e004_body_diode_or_sic_zero_transient",
+          "description": "과도전류 오류(PSW-E004): MOSFET 바디 다이오드에는 역회복이 전혀 없거나 SiC 쇼트키 다이오드는 변위전류까지 포함한 모든 과도전류가 0이라고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "GTO는 큰 역방향 게이트 전류로 턴오프 가능하지만 일반 SCR과 TRIAC은 게이트만으로 턴오프할 수 없다고 구분한다.",
+        "SiC 쇼트키 다이오드는 소수 캐리어 저장에 의한 Qrr이 매우 작지만 정전용량 충·방전(변위전류)은 존재한다고 구분한다.",
+        "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "GTO의 역게이트 턴오프 설명을 SCR/TRIAC 게이트 턴오프 오류로 오판하지 않는다.",
+        "오개념 인용 및 부정 문장(예: '동시에 인가할 수 없다', '게이트만으로 끄지 못한다')을 오답으로 판정하지 않는다."
       ]
     },
     {
@@ -27038,14 +27148,44 @@
       "topic_id": "rectifier_source_inductance_commutation_overlap",
       "enabled": true,
       "focus": [
-        "TDMA·채널 호핑·자가 치유 메쉬 원리 정확성",
-        "WirelessHART와 ISA100.11a 비교 및 RF 사이트 서베이·배터리 수명주기 설계",
-        "SIS/고속 폐루프 제어 적용 한계와 게이트웨이 이중화·보안"
+        "전원·누설 인덕턴스와 전류 연속성에 의한 커뮤테이션 중첩 메커니즘",
+        "중복각 μ, 점호각 α, 소호각 β의 구분과 단상 브리지 평균 출력전압 저하식(적용조건 명시)",
+        "중첩의 고조파·손실·스트레스 영향, 설계·측정 대책, 부하별 정류 파형 및 AC-AC 변환 구분"
       ],
       "fatal_conditions": [
-        "산업용 무선을 SIS/ESD 또는 밀리초급 고속 폐루프 제어의 기본 수단으로 단정",
-        "배터리 수명이 갱신 주기나 라우팅 부하와 무관하다고 단정",
-        "사이트 서베이 없이 카탈로그 전송 거리만으로 현장 설치가 보장된다고 단정"
+        {
+          "id": "rsc_e001_overlap_equals_alpha_or_beta",
+          "description": "각도 혼동 오류(RSC-E001): 중복각 μ가 점호각 α 또는 R-L 소호각 β와 동일한 값이라고 혼동한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "rsc_e002_overlap_increases_dc_voltage",
+          "description": "전압 영향 역전 오류(RSC-E002): 커뮤테이션 중첩이 발생하면 평균 직류 출력전압이 이상 정류기보다 증가한다고 반대로 주장한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "rsc_e003_cap_filter_sinusoidal_current",
+          "description": "필터 파형 오류(RSC-E003): 커패시터 필터를 연결하면 다이오드·입력 전류가 펄스 없는 매끈한 정현파가 된다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "rsc_e004_ac_vc_frequency_or_1ph_3ph_mix",
+          "description": "적용조건 오류(RSC-E004): AC 전압제어기가 출력 주파수를 자유롭게 변환한다거나 단상 브리지 중복각 공식을 3상 브리지에 그대로 혼용할 수 있다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "단상 브리지 일정 Io 조건의 μ 및 Vo 식을 3상 브리지 식과 구분해 적용한다.",
+        "커패시터 필터는 출력전압을 평활하지만 입력/다이오드 전류를 좁고 큰 충전 펄스로 만든다고 설명한다.",
+        "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "사이클로컨버터가 저주파 교류를 직접 생성한다는 설명을 AC 전압제어기 주파수 변환 오류로 오판하지 않는다.",
+        "오개념 인용 및 부정 문장을 오답으로 판정하지 않는다."
       ]
     },
     {
@@ -27103,6 +27243,50 @@
         "정적 이진 시스템에서 RBD와 FTA를 서로 논리적 쌍대 모델로 변환할 수 있다는 서술을 'RBD와 FTA 동일시' 오류로 오판하지 않는다.",
         "순수 직렬계 예시에서 신뢰도가 가장 낮은 PLC를 우선 검토 대상으로 삼는 서술을 '무조건 단일 수치 결정' 오류로 오판하지 않는다.",
         "오개념을 인용한 뒤 부정·교정하는 표현(예: '1oo2가 항상 최선은 아니다', 'RBD와 FTA를 같은 그림으로 취급하지 않는다')은 오답으로 판정하지 않는다."
+      ]
+    },
+    {
+      "topic_id": "renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess",
+      "enabled": true,
+      "focus": [
+        "풍력 베츠 한계(59.3%), TSR/피치 제어, PMSG(발전기 자체 영구자석·기어리스 트레이드오프)",
+        "태양광 P&O/IncCond 판정식과 실제 조작 인자(DC-DC 듀티비·Vref)",
+        "연료전지 6종·단방향 컨디셔닝 및 ESS BMS/PCS/PMS 계층·인터리브드/DAB·계통연계"
+      ],
+      "fatal_conditions": [
+        {
+          "id": "rep_e001_exceed_betz_limit",
+          "description": "베츠 한계 위반 오류(REP-E001): 풍력 터빈이 베츠 한계(16/27, 약 59.3%)를 초과해 바람 에너지를 추출할 수 있다고 단정한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 12
+        },
+        {
+          "id": "rep_e002_pcs_pms_inverted_or_pmc",
+          "description": "ESS 제어 계층 오류(REP-E002): PCS가 상위 지령자/스케줄러이고 PMS가 변환기라고 역할을 역전하거나, 표준 약어 PMS를 PMC로 잘못 기술한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "rep_e003_bms_voltage_only_no_protection",
+          "description": "BMS 범위 축소 오류(REP-E003): BMS가 셀 전압(및 합산 전압)만 감시하면 충분하고 전류·온도·SOC/SOH 추정, 밸런싱, 과충전·과방전·열 보호는 포함되지 않는다고 축소한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "rep_e004_fuel_cell_bidirectional_or_pmsg_always_gearless",
+          "description": "설비 특성 오류(REP-E004): 일반 연료전지를 이차전지처럼 충·방전 양방향 저장장치로 서술하거나 모든 PMSG는 예외 없이 항상 기어리스이며 제약이 없다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "PMS가 충·방전 스케줄·지령을 내리고 PCS가 양방향 변환 및 실제 전압·주파수 조정을 수행한다고 계층을 구분한다.",
+        "PMSG가 다극 저속 구성에서 기어박스를 생략할 수 있으나 항상 기어리스인 것은 아니며 비용·무게와 비교해야 한다고 명시한다.",
+        "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "'PMC는 PMS의 오기이다' 또는 '셀 전압만으로는 부족하다'처럼 오개념을 교정·부정하는 표현을 오류로 판정하지 않는다.",
+        "PMSG가 기어리스에 유리할 수 있다고 조건부 서술한 문장을 REP-E004 오류로 오판하지 않는다."
       ]
     },
     {
@@ -33153,6 +33337,49 @@
         "fact anchor 충족 여부",
         "논리 전개와 현장 적용성",
         "fatal 오류 또는 유사 개념 혼동 여부"
+      ]
+    },
+    {
+      "topic_id": "voltage_source_inverter_half_bridge_three_phase_pwm",
+      "enabled": true,
+      "focus": [
+        "VSI/CSI DC 링크 특성, 하프 브리지 데드타임·역병렬 다이오드 및 RL 부하 과도응답",
+        "구형파 vs SPWM(선형 영역 ma≤1 및 과변조 ma>1 왜곡)",
+        "3상 6-스텝 전압 관계식, SVPWM αβ 벡터 합성, SHE 3배수 고조파 경계 및 VSI 전류제어"
+      ],
+      "fatal_conditions": [
+        {
+          "id": "vsi_e001_vsi_csi_dclink_inverted",
+          "description": "DC 링크 역전 오류(VSI-E001): VSI가 DC 링크 인덕터로 일정 전류를, CSI가 커패시터로 일정 전압을 유지한다고 반대로 서술한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 12
+        },
+        {
+          "id": "vsi_e002_no_deadtime_shoot_through_safe",
+          "description": "암 단락 무시 오류(VSI-E002): 하프 브리지 상·하단 스위치를 데드타임 없이 동시 턴온해도 DC 링크 단락이 발생하지 않는다고 주장한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        },
+        {
+          "id": "vsi_e003_overmodulation_linear_low_harmonic",
+          "description": "과변조 오류(VSI-E003): SPWM 과변조(ma>1) 영역에서도 기본파가 ma에 선형 비례하며 저차 고조파가 항상 감소한다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        },
+        {
+          "id": "vsi_e004_she_is_svpwm_or_pole_triplen_zero",
+          "description": "SHE·3배수 오류(VSI-E004): SHE가 SVPWM의 단순 정밀 확장이라거나 대칭 3상에서 극전압(Vao)에서도 3배수 고조파가 항상 사라진다고 단정한다.",
+          "severity": "major",
+          "recommended_ceiling": 14
+        }
+      ],
+      "safe_conditions": [
+        "대칭 3상 선간전압에서는 3배수 고조파가 상쇄되지만 극전압(Vao)에는 남을 수 있다고 구분한다.",
+        "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "대칭 3상 '선간전압'에서 3배수가 상쇄된다는 정확한 설명을 VSI-E004 오류로 오판하지 않는다.",
+        "오개념 인용 및 부정 문장을 오답으로 판정하지 않는다."
       ]
     }
   ]
