@@ -1,0 +1,19 @@
+# 유도전동기 인버터 구동의 고조파 및 전자파 간섭(EMI) 발생 원인, 설비 영향과 저감 대책
+
+## Topic ID
+`inverter_motor_drive_harmonics_emi_causes_impacts_mitigation`
+
+## Ownership
+산업용 유도전동기 인버터(VFD) 구동 시 발생하는 고조파(입력단 비선형 6-펄스 정류 $6k\pm 1$ + 출력단 구형파/PWM 스위칭) 및 전자파 간섭(높은 $dv/dt$, $di/dt$, 기생 공진, 공통모드 전압), 결합경로(전도·유도·용량·방사·누화), 전동기·전력계통·계장·통신 설비 영향, 발생원·변조·필터·배선/차폐/접지 저감 대책을 소유한다.
+
+## Boundary
+- 4대 변환단 개요 및 전동기 구동(V/f·벡터제어): `power_electronics_converters_motor_drive_control`
+- 일반 계장 전원·접지·차폐·UPS·ground loop·VFD 주변 계장 진단: `instrumentation_power_grounding_shielding_ups_ground_loop_emc`
+- 하프 브리지/3상 전압원 인버터 변조 이론(6-step·SPWM·SVPWM·SHE): `voltage_source_inverter_half_bridge_three_phase_pwm`
+
+## References
+- IEC 61800-3 (*Adjustable speed electrical power drive systems — EMC requirements*)
+- IEEE Std 519 (*Harmonic control in electric power systems*)
+- IEC 60034-17 / IEC 60034-25 (*Converter-fed induction motors*)
+- Mohan, Undeland & Robbins, *Power Electronics: Converters, Applications, and Design*
+- 『원리로 이해하는 전력전자공학 2판』 Chapter 3·Chapter 6

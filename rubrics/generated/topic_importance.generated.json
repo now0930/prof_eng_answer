@@ -1,5 +1,5 @@
 {
-  "version": "sha256-b14882a3541f8211d6a295067f8f4ec1e4096ad1398e9bf2a614588e866bb913-generated-topic-pack-importance",
+  "version": "sha256-71cf37e73507be5342b07d093095777c6622e9aa9a2a35534707fd0da96de9c1-generated-topic-pack-importance",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.topic_importance.v1",
   "source": "rubrics/topic_packs/*/topic_importance.json",
@@ -1465,6 +1465,22 @@
         "historical_frequency_not_used"
       ],
       "topic_label": "계측제어 시스템 설계기준, Code·Standard·Specification 및 Deviation 관리"
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "inverter_motor_drive_harmonics_emi_causes_impacts_mitigation",
+      "difficulty": "FIELD_APPLICATION",
+      "selection_importance": "HIGH",
+      "question_type": "DIAGNOSIS_ACTION",
+      "high_band_unlock_conditions": [
+        "입력 비선형 6-펄스 정류 고조파와 출력 PWM 고조파 및 dv/dt·di/dt·공통모드 전압 EMI 원인을 명확히 구분한다.",
+        "전동기·전력계통 영향(발열·토크 리플·공진·반사파·베어링 EDM)과 계장·통신 영향(CRC 재전송·오동작)을 함께 제시한다.",
+        "리액터·다중펄스/AFE·고조파/EMC/dv/dt 필터와 주파수별 차폐 접지(고주파 360° 양단 본딩 vs 저주파 루프), 트레이 분리·직각 교차·PE 유지를 통합 설계한다."
+      ],
+      "note": "A/B/C는 imhe_01~imhe_07 Fact와 IMHE-E001~E004 오답 규칙으로 결정론적 평가하고, D/E는 원인-경로-영향-대책 연계성 및 현장 적용 트레이드오프를 정성 평가한다.",
+      "revision_notes": [
+        "유도전동기 인버터 구동 고조파·EMI Topic Pack v1"
+      ]
     },
     {
       "schema_version": "topic_pack.topic_importance.v1",
