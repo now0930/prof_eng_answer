@@ -1,0 +1,175 @@
+{
+  "schema_version": "topic_pack.fact_anchor.v1",
+  "topic_id": "nonisolated_dc_dc_converter_buck_boost_cuk_design",
+  "title_ko": "비절연형 DC-DC 컨버터(Buck·Boost·Buck-Boost·Cuk) 동작 원리와 설계",
+  "anchors": [
+    {
+      "anchor_id": "dcdc_01_topology_classification_and_steady_state_assumptions",
+      "statement": "비절연형 DC-DC 컨버터는 변압기 절연 없이 스위치·인덕터·다이오드·커패시터로 강압(Buck, Vo<Vi), 승압(Boost, Vo>Vi), 승강압(Buck-Boost·Cuk)을 수행한다. 기본 전압이득식은 이상적 소자, 주기적 정상상태, 연속 도통모드(CCM) 가정 아래 유도하며 불연속 도통모드(DCM)에서는 인덕터 전류가 0인 휴지 구간을 별도 반영해야 한다.",
+      "keywords": [
+        "비절연형 강압 승압 승강압 분류",
+        "이상적 소자 주기적 정상상태 가정",
+        "CCM 연속 도통모드 기준 유도",
+        "DCM 불연속 휴지 구간 고려"
+      ],
+      "core_terms": [
+        "Buck Vo<Vi Boost Vo>Vi",
+        "변압기 비절연 스위칭 변환",
+        "CCM DCM 도통모드 구분",
+        "이상적 소자 정상상태 전제"
+      ],
+      "accepted_explanations": [
+        "비절연형 Buck·Boost·Buck-Boost의 기본 전압이득은 이상 소자와 CCM 정상상태를 전제로 하며, DCM에서는 전류 휴지 구간을 반영해 별도로 유도한다."
+      ],
+      "rejected_explanations": [
+        "DCM에서도 인덕터 전류 휴지 구간과 무관하게 CCM 전압이득 식이 그대로 정확히 성립한다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.4.1; Erickson & Maksimovic"
+    },
+    {
+      "anchor_id": "dcdc_02_inductor_capacitor_volt_second_and_current_second_balance",
+      "statement": "인덕터 관계 vL=L·diL/dt와 커패시터 관계 iC=C·dvC/dt로부터 정상상태 한 주기 동안 인덕터 평균전압이 0인 Volt-Second 평형(∫0T vL(t)dt=0)과 커패시터 평균전류가 0인 Current-Second(Ampere-Second) 평형이 성립하며, 이를 이용해 전압이득을 일관되게 유도한다.",
+      "keywords": [
+        "인덕터 Volt-Second 평형 조건",
+        "커패시터 Current-Second 평형",
+        "한 주기 평균전압 영점 조건",
+        "한 주기 평균전류 영점 조건"
+      ],
+      "core_terms": [
+        "vL=L diL/dt 전압 시간 면적",
+        "iC=C dvC/dt 전하 평형",
+        "ON 구간 OFF 구간 면적 상쇄",
+        "정상상태 평형 방정식 유도"
+      ],
+      "accepted_explanations": [
+        "정상상태에서 한 주기 후 인덕터 전류와 커패시터 전압이 원래 값으로 돌아오므로 Volt-Second 및 Current-Second 평형이 성립한다."
+      ],
+      "rejected_explanations": [
+        "정상상태 DC-DC 컨버터에서 인덕터의 한 주기 평균전압은 0이 아니라 출력전압과 같다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.4.1; Erickson & Maksimovic"
+    },
+    {
+      "anchor_id": "dcdc_03_buck_converter_ccm_and_dcm_voltage_gain",
+      "statement": "강압형(Buck) 컨버터는 스위치 ON 시 vL=Vi-Vo, OFF 시 vL=-Vo이므로 이상적 CCM 전압이득은 Vo/Vi=D(0<D<1)이다. DCM(전류 도통 비율 Da, 0<D<Da<1)에서는 (Vi-Vo)DT=Vo(Da-D)T로부터 Vo/Vi=D/Da가 되어 같은 듀티비 D에서 CCM보다 크게 나타난다.",
+      "keywords": [
+        "강압형 Buck CCM 이득 D",
+        "Buck ON Vi-Vo OFF -Vo",
+        "Buck DCM 전압이득 D/Da",
+        "동일 듀티비 DCM 이득 증가"
+      ],
+      "core_terms": [
+        "강압형 Volt-Second 평형 유도",
+        "CCM Vo/Vi = D 조건",
+        "DCM Vo/Vi = D/Da 표기",
+        "D < D/Da < 1 강압 유지"
+      ],
+      "accepted_explanations": [
+        "이상적 CCM Buck의 전압이득은 D이며, DCM에서는 인덕터 전류 도통비 Da에 의해 D/Da가 되어 여전히 강압이면서 같은 D의 CCM보다 크다."
+      ],
+      "rejected_explanations": [
+        "강압형 Buck 컨버터의 CCM 전압이득은 1/(1-D)이며 DCM에서도 동일하다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.4.2"
+    },
+    {
+      "anchor_id": "dcdc_04_boost_converter_ccm_and_dcm_voltage_gain",
+      "statement": "승압형(Boost) 컨버터는 스위치 ON 시 vL=Vi, OFF 시 vL=Vi-Vo이므로 이상적 CCM 전압이득은 Vo/Vi=1/(1-D)(0<D<1)이다. DCM(0<D<Da<1)에서는 Vo/Vi=Da/(Da-D)이며, 실제 회로에서는 소자 손실·정격·안정성 때문에 D→1에서도 무한 승압이 불가능하다.",
+      "keywords": [
+        "승압형 Boost CCM 이득 1/(1-D)",
+        "Boost ON Vi OFF Vi-Vo",
+        "Boost DCM 이득 Da/(Da-D)",
+        "실제 손실 무한승압 불가 한계"
+      ],
+      "core_terms": [
+        "승압형 Volt-Second 평형 유도",
+        "CCM Vo/Vi = 1/(1-D)",
+        "DCM Vo/Vi = 1/(1-D/Da)",
+        "기생손실 정격 제어안정성 제한"
+      ],
+      "accepted_explanations": [
+        "이상적 CCM Boost의 전압이득은 1/(1-D)이지만, 실제 소자 손실과 정격·제어 안정성 때문에 D가 1에 가까워져도 무한대 전압을 얻을 수 없다."
+      ],
+      "rejected_explanations": [
+        "실제 Boost 컨버터에서 듀티비 D가 1에 가까워지면 손실 없이 무한대 출력전압을 얻을 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.4.3"
+    },
+    {
+      "anchor_id": "dcdc_05_buck_boost_and_cuk_converter_polarity_and_gain",
+      "statement": "기본 Buck-Boost와 Cuk 컨버터는 출력 극성이 반전되며 이상적 CCM 전압이득은 Vo/Vi=-D/(1-D)이다(|Vo|은 D<0.5 강압, D>0.5 승압). Cuk 컨버터는 입력·출력 측에 각각 인덕터를 두고 중간 커패시터(C1, 평균전류 0)가 에너지 전달을 담당한다.",
+      "keywords": [
+        "Buck-Boost 극성 반전 -D/(1-D)",
+        "듀티비 0.5 기준 강압 승압",
+        "Cuk 컨버터 입출력 인덕터",
+        "중간 커패시터 C1 에너지 전달"
+      ],
+      "core_terms": [
+        "승강압형 출력 극성 반전",
+        "D<0.5 강압 D>0.5 승압",
+        "Cuk 중간 커패시터 평균전류 0",
+        "Vo/Vi = -D/(1-D) CCM"
+      ],
+      "accepted_explanations": [
+        "기본 Buck-Boost와 Cuk 컨버터는 모두 출력이 반전되며, Cuk은 입·출력 인덕터와 중간 커패시터 C1을 통해 에너지를 전달한다."
+      ],
+      "rejected_explanations": [
+        "기본 Buck-Boost 컨버터는 출력 극성이 반전되지 않으며 D<0.5에서 승압, D>0.5에서 강압한다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.4.4"
+    },
+    {
+      "anchor_id": "dcdc_06_buck_inductor_ripple_ratio_and_ccm_bcm_design",
+      "statement": "강압형 설계에서 전류 리플률 r=ΔIL/IL(IL=Io, CCM: r<2, BCM: r=2)로부터 Imax=Io(1+r/2), Imin=Io(1-r/2), L=(Vi-Vo)D/(r·IL·fsw)를 산정하며, CCM 유지를 위해 해당 운전점에서 L>LBCM=R(1-D)/(2fsw)임을 검증한다.",
+      "keywords": [
+        "인덕터 전류 리플률 r=ΔIL/IL",
+        "CCM r<2 BCM r=2 경계",
+        "최대 최소 인덕터전류 Imax Imin",
+        "인덕턴스 설계 L>LBCM 검증"
+      ],
+      "core_terms": [
+        "L=(Vi-Vo)D/(r IL fsw)",
+        "LBCM=R(1-D)/(2fsw) 조건",
+        "Imax 포화전류 Imin CCM확인",
+        "강압형 인덕터 설계 절차"
+      ],
+      "accepted_explanations": [
+        "허용 리플률 r을 선택해 Imax·Imin과 L을 계산하고, 경계 인덕턴스 LBCM보다 크게 설계해 목표 운전점에서 CCM을 유지한다."
+      ],
+      "rejected_explanations": [
+        "인덕터 값은 스위칭 주파수나 허용 전류 리플률과 무관하게 임의로 선택해도 CCM이 항상 유지된다."
+      ],
+      "importance": "must",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.4.5.1"
+    },
+    {
+      "anchor_id": "dcdc_07_output_capacitor_ripple_and_component_ratings",
+      "statement": "강압형 이상적 CCM 출력 커패시터 전압 리플은 ΔvC=ΔIL/(8·C·fsw)로 C≥ΔIL/(8·ΔvC,허용·fsw)를 산정하며, 실제 선정 시 커패시터 ESR 추가 리플·리플전류·정격전압·수명, 인덕터 포화(Imax) 및 발열(IL,rms=Io√(1+r²/12)), 스위치·다이오드 차단전압·피크/실효 전류를 모두 검토한다.",
+      "keywords": [
+        "출력 커패시터 전압 리플 공식",
+        "커패시터 ESR 추가 리플 수명",
+        "인덕터 포화전류 실효전류 발열",
+        "스위치 다이오드 정격 검토"
+      ],
+      "core_terms": [
+        "ΔvC = ΔIL/(8 C fsw)",
+        "ILrms = Io sqrt(1+r²/12)",
+        "커패시터 ESR 리플전류 정격",
+        "소자 차단전압 피크 평균 실효"
+      ],
+      "accepted_explanations": [
+        "이상적 커패시터 식 외에 실제 부품의 ESR 전압 리플과 리플전류, 인덕터 포화 및 실효전류 발열, 반도체 차단전압·전류 정격을 모두 확인한다."
+      ],
+      "rejected_explanations": [
+        "실제 DC-DC 컨버터 설계에서 커패시터 ESR에 의한 추가 리플과 인덕터 포화전류는 고려할 필요가 없다."
+      ],
+      "importance": "important",
+      "source_basis": "『원리로 이해하는 전력전자공학 2판』 Ch.4.5.1"
+    }
+  ]
+}

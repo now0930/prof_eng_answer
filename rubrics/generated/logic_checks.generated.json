@@ -1,5 +1,5 @@
 {
-  "version": "sha256-09a7541e055613879d7ebbeb80ec4b20a9c6a4fc46cdd2fdb7c6095a4a1c71af-generated-topic-pack-logic-checks",
+  "version": "sha256-b14882a3541f8211d6a295067f8f4ec1e4096ad1398e9bf2a614588e866bb913-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -3165,6 +3165,29 @@
       "de_claim_trust": {}
     },
     {
+      "topic_id": "nonisolated_dc_dc_converter_buck_boost_cuk_design",
+      "enabled": false,
+      "difficulty_profile": "DESIGN_EVALUATION",
+      "topic_name": "비절연형 DC-DC 컨버터(Buck·Boost·Buck-Boost·Cuk) 동작 원리와 설계",
+      "topic_aliases": [
+        "비절연형 DC-DC 컨버터 Buck Boost Buck-Boost Cuk",
+        "Volt-Second 평형 Buck Boost CCM DCM 전압이득",
+        "강압형 Buck 컨버터 인덕터 커패시터 리플 설계",
+        "nonisolated_dc_dc_converter_buck_boost_cuk_design",
+        "nonisolated dc-dc converter buck boost cuk design"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "ON/OFF 구간 인덕터 전압과 Volt-Second / Current-Second 평형으로 Buck·Boost·Buck-Boost·Cuk 이득 유도",
+        "CCM vs DCM(D_a 표기, 0<D<D_a<1) 전압이득 차이와 실제 손실에 의한 Boost 승압 한계 정리",
+        "강압형 리플률 r, Imax/Imin, L>LBCM, ΔvC=ΔIL/(8Cfsw), ESR·포화·IL,rms·소자 정격 설계 순서 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
       "topic_id": "nyquist_stability_criterion_gain_phase_margin",
       "enabled": false,
       "topic_name": "Nyquist 안정도 판별과 이득·위상여유",
@@ -3703,48 +3726,49 @@
       "de_claim_trust": {}
     },
     {
+      "topic_id": "power_electronics_waveform_rms_fourier_foundations",
+      "enabled": false,
+      "difficulty_profile": "THEORY_CORE",
+      "topic_name": "전력전자 기초: 전력변환 분류와 평균값·실효값·푸리에급수 파형 해석",
+      "topic_aliases": [
+        "전력전자 기초 평균값 실효값 푸리에급수",
+        "전력전자 파형 해석 RMS 평균값 고조파",
+        "비정현파 푸리에급수 고조파 대칭성 RMS 열효과",
+        "power_electronics_waveform_rms_fourier_foundations",
+        "power electronics waveform rms fourier foundations"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "전력전자공학의 핵심(변환+제어)과 4대 변환 분류(사이클로컨버터·매트릭스 컨버터 포함) 정리",
+        "평균값 vs 실효값(RMS) 정의, P=Irms²·R 열효과 및 상호 보완적 사용 목적 정리",
+        "푸리에급수 성분 분해, 파형 대칭성에 따른 고조파 차수 및 위상·부하 특성을 고려한 손실·필터 해석 정리"
+      ],
+      "de_claim_trust": {}
+    },
+    {
       "topic_id": "power_semiconductor_switching_device_characteristics",
-      "enabled": true,
+      "enabled": false,
       "difficulty_profile": "FIELD_APPLICATION",
-      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "topic_name": "전력반도체 스위칭 소자의 특성과 선정 기준",
       "topic_aliases": [
         "전력반도체 스위칭 소자의 특성과 선정 기준",
+        "전력반도체 스위치 손실 SOA 역회복",
         "IGBT MOSFET SiC GaN 전력반도체 비교 선정",
         "전력반도체 스위칭 손실 도통 손실 선정 기준",
         "power_semiconductor_switching_device_characteristics",
         "power semiconductor switching device characteristics"
       ],
-      "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [
-        {
-          "id": "iw_fatal_wireless_for_sis_esd",
-          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
-          "patterns": [
-            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
-          ],
-          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
-        }
-      ],
-      "major_checks": [
-        {
-          "id": "iw_major_missing_site_survey_and_battery",
-          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
-          "patterns": [],
-          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
-        }
-      ],
-      "question_type_checks": [
-        {
-          "id": "iw_qtype_design_selection_structure",
-          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
-          "patterns": [],
-          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
-        }
-      ],
+      "question_type": "COMPARE_SELECTION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
       "next_practice_points": [
-        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
-        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
-        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+        "이상적 스위치와 실제 도통·스위칭 손실 공식(Irms²·RDS(on), Von·Iavg, (Eon+Eoff)·fs) 및 주파수 트레이드오프 정리",
+        "비제어·반제어(SCR/TRIAC)·완전제어(GTO/BJT/MOSFET/IGBT) 분류 및 SOA·2차 항복·열폭주 경계 정리",
+        "역회복(trr, IRRM, Qrr 면적), MOSFET 바디 다이오드, SiC/GaN WBG 소자 및 구동·냉각·보호회로 설계 정리"
       ],
       "de_claim_trust": {}
     },
@@ -4024,47 +4048,26 @@
     },
     {
       "topic_id": "rectifier_source_inductance_commutation_overlap",
-      "enabled": true,
-      "difficulty_profile": "FIELD_APPLICATION",
-      "topic_name": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리",
+      "enabled": false,
+      "difficulty_profile": "DESIGN_EVALUATION",
+      "topic_name": "정류기 전원 인덕턴스와 커뮤테이션 중첩",
       "topic_aliases": [
         "정류기 전원 인덕턴스와 커뮤테이션 중첩",
         "정류기 커뮤테이션 중첩각 전압강하",
         "전원 인덕턴스 정류기 전류 중첩 현상",
+        "단상 정류기 RL 부하 소호각 커패시터 필터 충전펄스",
+        "SCR 위상제어 브리지 AC 전압제어기 사이클로컨버터",
         "rectifier_source_inductance_commutation_overlap",
         "rectifier source inductance commutation overlap"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [
-        {
-          "id": "iw_fatal_wireless_for_sis_esd",
-          "description": "WirelessHART/ISA100.11a 무선을 안전계장(SIS/ESD) 또는 초고속 폐루프 제어에 기본 적용 가능하다고 단정하는 오류.",
-          "patterns": [
-            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
-          ],
-          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
-        }
-      ],
-      "major_checks": [
-        {
-          "id": "iw_major_missing_site_survey_and_battery",
-          "description": "RF 사이트 서베이 또는 배터리 수명주기 관리 누락.",
-          "patterns": [],
-          "message": "RF 사이트 서베이(차폐·간섭·메쉬 경로)와 배터리 수명주기(갱신 주기·온도·방폭 교체)를 함께 설계해야 합니다."
-        }
-      ],
-      "question_type_checks": [
-        {
-          "id": "iw_qtype_design_selection_structure",
-          "description": "통신 원리-표준 비교-사이트 서베이/수명주기-적용 한계 구조로 전개되었는지 확인한다.",
-          "patterns": [],
-          "message": "무선 원리(TDMA/호핑/메쉬), 표준 비교, 사이트 서베이·배터리 관리, 적용 한계를 구조화해 전개해야 합니다."
-        }
-      ],
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
       "next_practice_points": [
-        "TDMA + 채널 호핑 + 블랙리스팅 + 자가 치유 메쉬의 신뢰성 확보 메커니즘 정리",
-        "WirelessHART(IEC 62591) vs ISA100.11a(IEC 62734) 비교표 정리",
-        "RF 사이트 서베이, 배터리 수명주기(갱신 주기·라우팅 부하·방폭), SIS 적용 한계 정리"
+        "전원 인덕턴스(Ls)의 v=L·di/dt 전류 연속성과 점호각(α)·소호각(β)·중복각(μ) 정의 명확 구분",
+        "중첩 노치·평균 출력전압 감소식(단상 브리지 조건 한정, 3상 식과 비혼용) 및 고조파·스트레스·동시 측정 대책 정리",
+        "단상 반파/전파 부하별(R, R-L, C-filter, 큰 L) 파형, SCR 위상제어 음수 구간, AC 전압제어기 vs 사이클로컨버터 구분"
       ],
       "de_claim_trust": {}
     },
@@ -4090,6 +4093,30 @@
         "RBD(성공 논리) 작성절차와 FMEA(귀납·고장형태/영향)·FTA(연역·Top Event 실패조합)·중요도 분석(우선순위)의 질문 및 방향 대비",
         "Birnbaum·Criticality·Fussell-Vesely·RAW/RRW 지표와 RBD 구조·고장 영향·CCF·비용을 결합한 개선 우선순위 결정",
         "왜(중요도·SPOF) → 무엇을(대상) → 어떻게(능동/대기/Voting 상충 및 CCF·진단·Proof Test 검증) 순서의 근거 기반 중복설계"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess",
+      "enabled": false,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "신재생에너지 전력변환 시스템(풍력·태양광 MPPT·연료전지·ESS)",
+      "topic_aliases": [
+        "신재생에너지 풍력 태양광 MPPT 연료전지 ESS",
+        "베츠 한계 PMSG MPPT P&O IncCond 듀티비",
+        "연료전지 6종 AFC SOFC ESS BMS PCS PMS",
+        "ESS 양방향 DC-DC 인터리브드 DAB 계통연계",
+        "renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess",
+        "renewable energy power conversion wind pv mppt fuel cell ess"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "베츠 한계(16/27≈59.3%), TSR·피치 제어 및 PMSG 기어리스 트레이드오프(DFIG와 구분) 정리",
+        "태양광 P&O·IncCond 원리(I/V+dI/dV=0) 및 실제 조작 인자(DC-DC 듀티비·Vref)와 연료전지 6종·승압 연계 정리",
+        "ESS BMS(감시·SOC/SOH·밸런싱·보호) / PCS(양방향 변환기) / PMS(상위 지령·스케줄러, PMC 오기 금지) 계층 및 인터리브드/DAB 정리"
       ],
       "de_claim_trust": {}
     },
@@ -5545,6 +5572,29 @@
         "회전 좌표계와 코리올리 가속도 크기식 정리",
         "구동축-감지축-변위 검출의 인과관계 설명",
         "직교 조건·교정과 인접 계측 Topic 경계 확인"
+      ],
+      "de_claim_trust": {}
+    },
+    {
+      "topic_id": "voltage_source_inverter_half_bridge_three_phase_pwm",
+      "enabled": false,
+      "difficulty_profile": "DESIGN_EVALUATION",
+      "topic_name": "전압원 인버터(VSI): 단상 하프 브리지와 3상 인버터(6-Step·SPWM·SVPWM·SHE)",
+      "topic_aliases": [
+        "하프 브리지 전압원 인버터 RL부하 SPWM 과변조",
+        "3상 전압원 인버터 6-스텝 SVPWM SHE 고조파 소거",
+        "공간벡터 PWM 선택적 고조파 소거 극전압 선간전압",
+        "voltage_source_inverter_half_bridge_three_phase_pwm",
+        "voltage source inverter half bridge three phase pwm"
+      ],
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "VSI/CSI DC 링크, 하프 브리지 데드타임·중점 균형 및 RL 부하 시정수 τ=L/R 응답 정리",
+        "구형파(THD 약 48.3%) vs SPWM(ma, mf, 선형영역 vs 과변조 비선형·저차 고조파) 정리",
+        "3상 6-스텝 극/선간/기본파 RMS, SVPWM(αβ 벡터, Ts=Tx+Ty+Tz), SHE(3배수 경계) 및 전류제어 기법 정리"
       ],
       "de_claim_trust": {}
     }

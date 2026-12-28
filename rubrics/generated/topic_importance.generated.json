@@ -1,5 +1,5 @@
 {
-  "version": "sha256-09a7541e055613879d7ebbeb80ec4b20a9c6a4fc46cdd2fdb7c6095a4a1c71af-generated-topic-pack-importance",
+  "version": "sha256-b14882a3541f8211d6a295067f8f4ec1e4096ad1398e9bf2a614588e866bb913-generated-topic-pack-importance",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.topic_importance.v1",
   "source": "rubrics/topic_packs/*/topic_importance.json",
@@ -1611,6 +1611,22 @@
     },
     {
       "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "nonisolated_dc_dc_converter_buck_boost_cuk_design",
+      "difficulty": "DESIGN_EVALUATION",
+      "selection_importance": "HIGH",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "high_band_unlock_conditions": [
+        "Volt-Second 및 Current-Second 평형을 이용해 Buck·Boost·Buck-Boost·Cuk CCM/DCM 전압이득을 일관되게 유도한다.",
+        "CCM/DCM 경계 조건과 실제 Boost 승압 한계(손실·정격·안정성)를 정확히 구분한다.",
+        "리플률 r, Imax/Imin, L>LBCM, ΔvC=ΔIL/(8Cfsw), ESR·포화·IL,rms 정격을 모두 반영한 설계 절차를 제시한다."
+      ],
+      "note": "A/B/C는 dcdc_01~dcdc_07 Fact와 DCDC-E001~E004 오답 규칙으로 결정론적 평가하고, D/E는 유도 논리와 실제 부품 선정 완결성을 정성 평가한다.",
+      "revision_notes": [
+        "제4장 4.1~4.5 비절연형 DC-DC 컨버터 Topic Pack v1"
+      ]
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
       "topic_id": "nyquist_stability_criterion_gain_phase_margin",
       "difficulty": "THEORY_CORE",
       "selection_importance": "CORE_MUST_PREPARE",
@@ -1917,22 +1933,36 @@
     },
     {
       "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "power_electronics_waveform_rms_fourier_foundations",
+      "difficulty": "THEORY_CORE",
+      "selection_importance": "NORMAL",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "high_band_unlock_conditions": [
+        "평균값과 실효값(RMS)의 물리적 정의와 저항 발열(P=Irms²·R) 및 전하 전달량 역할을 구분한다.",
+        "푸리에급수로 비정현파를 직류·기본파·고조파로 분해하고 파형 대칭성 조건을 명시한다.",
+        "고조파 크기뿐 아니라 전압·전류 위상관계와 부하 주파수 특성을 포함한 손실·필터 해석 한계를 설명한다."
+      ],
+      "note": "A/B/C는 pewf_01~pewf_05 Fact와 PEWF-E001~E003 오답 규칙으로 결정론적 평가하고, D/E는 물리적 해석 명료성과 조건 명시 완결성을 정성 평가한다.",
+      "revision_notes": [
+        "제1장 전력전자 기초 파형 해석 Topic Pack v1"
+      ]
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
       "topic_id": "power_semiconductor_switching_device_characteristics",
       "difficulty": "FIELD_APPLICATION",
       "selection_importance": "HIGH",
-      "question_type": "PRINCIPLE_INTERPRETATION",
+      "question_type": "COMPARE_SELECTION",
       "high_band_unlock_conditions": [
-        "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬(Mesh)가 산업용 무선 신뢰성을 확보하는 원리를 설명한다.",
-        "WirelessHART와 ISA100.11a의 구조 차이와 RF 사이트 서베이·배터리 수명주기 설계 요소를 구체화한다.",
-        "안전계장(SIS/ESD) 및 고속 폐루프 제어 적용 한계를 명확히 구분한다.",
-        "fatal logic error가 없다."
+        "이상/실제 스위치 손실식과 스위칭 주파수-수동소자 크기 트레이드오프를 정확히 설명한다.",
+        "비제어·반제어(SCR/TRIAC)·완전제어(GTO/BJT/MOSFET/IGBT) 및 MOSFET vs IGBT 특성을 명확히 비교한다.",
+        "SOA 정전력선·열폭주·2차 항복과 역회복(trr·IRRM·Qrr 면적)의 물리적 의미를 정확히 제시한다.",
+        "MOSFET 바디 다이오드·SiC/GaN WBG 소자와 게이트 구동·열설계·보호회로를 통합 설명한다."
       ],
-      "note": "SW-07에서 분리된 산업용 무선 통신(WirelessHART·ISA100.11a) 전담 팩(분할 3호).",
+      "note": "A/B/C는 a01~a07 Fact와 PSW-E001~E004 오답 규칙으로 결정론적 평가하고, D/E는 응용 조건별 소자 선정 타당성 및 구동·열·보호 설계 완결성을 정성 평가한다.",
       "revision_notes": [
-        "created_by=scripts/create_topic_pack.py",
-        "authored_for_sw07_split_phase3"
-      ],
-      "topic_label": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리"
+        "기존 복사 오염 제거 후 전력반도체 스위치 특성·선정 기준으로 복구·보강"
+      ]
     },
     {
       "schema_version": "topic_pack.topic_importance.v1",
@@ -2111,21 +2141,19 @@
     {
       "schema_version": "topic_pack.topic_importance.v1",
       "topic_id": "rectifier_source_inductance_commutation_overlap",
-      "difficulty": "FIELD_APPLICATION",
+      "difficulty": "DESIGN_EVALUATION",
       "selection_importance": "HIGH",
       "question_type": "PRINCIPLE_INTERPRETATION",
       "high_band_unlock_conditions": [
-        "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬(Mesh)가 산업용 무선 신뢰성을 확보하는 원리를 설명한다.",
-        "WirelessHART와 ISA100.11a의 구조 차이와 RF 사이트 서베이·배터리 수명주기 설계 요소를 구체화한다.",
-        "안전계장(SIS/ESD) 및 고속 폐루프 제어 적용 한계를 명확히 구분한다.",
-        "fatal logic error가 없다."
+        "전원·누설 인덕턴스와 전류 연속성을 커뮤테이션 중첩의 근본 원인으로 설명한다.",
+        "점호각 α, 소호각 β, 중복각 μ의 물리적 차이를 명확히 구분한다.",
+        "중첩 노치·평균 출력전압 감소와 단상 브리지 조건부 공식(3상 비혼용) 및 고조파·손실 영향을 제시한다.",
+        "설계·동시 측정 대책, 부하별 정류 파형 및 AC 전압제어기 vs 사이클로컨버터를 정확히 구분한다."
       ],
-      "note": "SW-07에서 분리된 산업용 무선 통신(WirelessHART·ISA100.11a) 전담 팩(분할 3호).",
+      "note": "A/B/C는 a01~a07 Fact와 RSC-E001~E004 오답 규칙으로 결정론적 평가하고, D/E는 파형 해석 순서·수식 전제 조건 엄밀성·전원품질 대책 완결성을 정성 평가한다.",
       "revision_notes": [
-        "created_by=scripts/create_topic_pack.py",
-        "authored_for_sw07_split_phase3"
-      ],
-      "topic_label": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리"
+        "기존 복사 오염 제거 후 제3장 정류·커뮤테이션 중첩 기준으로 복구·보강"
+      ]
     },
     {
       "schema_version": "topic_pack.topic_importance.v1",
@@ -2142,6 +2170,23 @@
       "note": "A/B/C는 RBD 성공논리 절차, 4대 기법 역할 구분, 계장 계층 분리, 중요도 지표·종합 우선순위, 근거 우선 중복설계·Voting 상충, CCF·검증 경계 사실과 RIR-E001~E006 오답 규칙으로 결정론적 평가하고, D/E는 질문 요구 적합성과 공학적 근거-방법 연계성을 정성 평가한다.",
       "revision_notes": [
         "신뢰성 블록도·부품 중요도 분석·중복설계 Topic Pack v1의 고득점 해금 조건 및 평가 기준 반영"
+      ]
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess",
+      "difficulty": "FIELD_APPLICATION",
+      "selection_importance": "HIGH",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "high_band_unlock_conditions": [
+        "풍력 베츠 한계(16/27≈59.3%), TSR/피치 제어 및 PMSG 기어리스 트레이드오프를 정확히 설명한다.",
+        "태양광 P&O·IncCond(I/V+dI/dV=0) 원리와 DC-DC 듀티비·Vref 조작 인자를 명확히 연결한다.",
+        "연료전지 6종(AFC~SOFC) 특징과 단방향 승압 DC-DC·인버터 연계를 설명한다.",
+        "ESS 계층(BMS·PCS·PMS) 정확한 역할·보호 범위와 인터리브드/DAB 양방향 컨버터 및 계통연계 요건을 제시한다."
+      ],
+      "note": "A/B/C는 rep_01~rep_07 Fact와 REP-E001~E004 오답 규칙으로 결정론적 평가하고, D/E는 신재생원별 변환 구조 연계와 ESS 계층·계통연계 설계 완결성을 정성 평가한다.",
+      "revision_notes": [
+        "제9장 신재생에너지 전력변환 시스템 Topic Pack v1"
       ]
     },
     {
@@ -2714,6 +2759,23 @@
       "revision_notes": [
         "created_by=scripts/create_topic_pack.py",
         "Scope from WordPress post 8253 HTML; delegated Astra approval is recorded separately."
+      ]
+    },
+    {
+      "schema_version": "topic_pack.topic_importance.v1",
+      "topic_id": "voltage_source_inverter_half_bridge_three_phase_pwm",
+      "difficulty": "DESIGN_EVALUATION",
+      "selection_importance": "HIGH",
+      "question_type": "PRINCIPLE_INTERPRETATION",
+      "high_band_unlock_conditions": [
+        "VSI/CSI DC 링크 차이와 하프 브리지 데드타임·RL 시정수 응답을 정확히 서술한다.",
+        "구형파 대 SPWM 선형 영역 및 과변조(ma>1) 비선형·고조파 왜곡 원인을 설명한다.",
+        "3상 6-스텝 극/선간/기본파 실효값, SVPWM αβ 벡터 합성 및 SHE 3배수 경계를 명확히 구분한다.",
+        "히스테리시스·삼각파 비교·예측 전류제어 기법을 연계해 설명한다."
+      ],
+      "note": "A/B/C는 vsi_01~vsi_07 Fact와 VSI-E001~E004 오답 규칙으로 결정론적 평가하고, D/E는 변조 기법 간 물리적 구분과 수식 적용 정확성을 정성 평가한다.",
+      "revision_notes": [
+        "제6장 전압원 인버터(하프 브리지·3상 PWM) Topic Pack v1"
       ]
     }
   ]

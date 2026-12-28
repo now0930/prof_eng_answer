@@ -1,0 +1,71 @@
+{
+  "topic_id": "nonisolated_dc_dc_converter_buck_boost_cuk_design",
+  "title": "비절연형 DC-DC 컨버터(Buck·Boost·Buck-Boost·Cuk) 동작 원리와 설계",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "DESIGN_EVALUATION",
+    "topic_name": "비절연형 DC-DC 컨버터(Buck·Boost·Buck-Boost·Cuk) 동작 원리와 설계",
+    "topic_aliases": [
+      "비절연형 DC-DC 컨버터 Buck Boost Buck-Boost Cuk",
+      "Volt-Second 평형 Buck Boost CCM DCM 전압이득",
+      "강압형 Buck 컨버터 인덕터 커패시터 리플 설계",
+      "nonisolated_dc_dc_converter_buck_boost_cuk_design",
+      "nonisolated dc-dc converter buck boost cuk design"
+    ],
+    "question_type": "PRINCIPLE_INTERPRETATION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "ON/OFF 구간 인덕터 전압과 Volt-Second / Current-Second 평형으로 Buck·Boost·Buck-Boost·Cuk 이득 유도",
+      "CCM vs DCM(D_a 표기, 0<D<D_a<1) 전압이득 차이와 실제 손실에 의한 Boost 승압 한계 정리",
+      "강압형 리플률 r, Imax/Imin, L>LBCM, ΔvC=ΔIL/(8Cfsw), ESR·포화·IL,rms·소자 정격 설계 순서 정리"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "Volt-Second / Current-Second 평형 기반 CCM/DCM 전압이득 유도 및 적용 조건",
+      "Buck·Boost·Buck-Boost·Cuk 토폴로지 특성과 출력 극성 반전 여부",
+      "강압형 인덕터·커패시터 리플 설계(L>LBCM, ΔvC) 및 ESR·포화·발열 정격 확인"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "dcdc_e001_buck_boost_gain_inverted",
+        "description": "전압이득 역전 오류(DCDC-E001): Buck의 CCM 이득을 1/(1-D)로, Boost의 CCM 이득을 D로 서로 뒤바꾸어 서술한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 12
+      },
+      {
+        "id": "dcdc_e002_ccm_formula_unchanged_in_dcm",
+        "description": "도통모드 오류(DCDC-E002): DCM(불연속 도통모드)에서도 CCM 전압이득 식이 변화 없이 그대로 정확히 성립한다고 주장한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "dcdc_e003_buck_boost_noninverting_or_stepup_below_half",
+        "description": "극성·동작범위 오류(DCDC-E003): 기본 Buck-Boost 출력이 항상 비반전이라거나 D<0.5에서 승압, D>0.5에서 강압된다고 반대로 서술한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "dcdc_e004_infinite_boost_or_ignore_esr_saturation",
+        "description": "실제 설계 무시 오류(DCDC-E004): 실제 Boost에서 D→1이면 손실 없이 무한 승압이 가능하다거나 인덕터 포화·커패시터 ESR 리플을 고려할 필요가 없다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      }
+    ],
+    "safe_conditions": [
+      "이상적 Boost의 CCM 이득이 D→1에서 발산하지만 실제 소자 손실·정격·안정성 때문에 무한 승압이 불가능하다고 구분한다.",
+      "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "이상적 식의 수학적 발산(1/(1-D)→∞)을 설명한 뒤 실제 한계를 명시한 답안을 DCDC-E004 오류로 오판하지 않는다.",
+      "오개념 인용 및 부정 문장을 오답으로 판정하지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "제4장 4.1~4.5 비절연형 DC-DC 컨버터 동작 원리와 강압형 설계 managed Topic Pack"
+  ]
+}

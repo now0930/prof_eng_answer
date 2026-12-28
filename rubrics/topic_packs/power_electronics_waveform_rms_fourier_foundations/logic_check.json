@@ -1,0 +1,65 @@
+{
+  "topic_id": "power_electronics_waveform_rms_fourier_foundations",
+  "title": "전력전자 기초: 전력변환 분류와 평균값·실효값·푸리에급수 파형 해석",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "THEORY_CORE",
+    "topic_name": "전력전자 기초: 전력변환 분류와 평균값·실효값·푸리에급수 파형 해석",
+    "topic_aliases": [
+      "전력전자 기초 평균값 실효값 푸리에급수",
+      "전력전자 파형 해석 RMS 평균값 고조파",
+      "비정현파 푸리에급수 고조파 대칭성 RMS 열효과",
+      "power_electronics_waveform_rms_fourier_foundations",
+      "power electronics waveform rms fourier foundations"
+    ],
+    "question_type": "PRINCIPLE_INTERPRETATION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "전력전자공학의 핵심(변환+제어)과 4대 변환 분류(사이클로컨버터·매트릭스 컨버터 포함) 정리",
+      "평균값 vs 실효값(RMS) 정의, P=Irms²·R 열효과 및 상호 보완적 사용 목적 정리",
+      "푸리에급수 성분 분해, 파형 대칭성에 따른 고조파 차수 및 위상·부하 특성을 고려한 손실·필터 해석 정리"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "전력변환 정의와 4대 변환 방식(AC-AC 매트릭스 컨버터 등 포함)",
+      "평균값과 실효값(RMS)의 물리적 정의 및 저항 열효과(P=Irms²·R) 구분",
+      "비정현파 푸리에급수 분해, 대칭성에 따른 고조파 구성 및 위상·부하 특성 반영"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "pewf_e001_rms_equals_average_or_zero_heat",
+        "description": "RMS·평균 오류(PEWF-E001): 평균값이 0인 교류 파형은 RMS와 저항 발열도 0이라거나 평균값과 실효값이 항상 같은 물리량이라고 주장한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "pewf_e002_only_odd_harmonics_always",
+        "description": "고조파 대칭성 오류(PEWF-E002): 모든 비정현파는 파형 대칭 조건과 무관하게 언제나 홀수차 고조파만 존재한다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "pewf_e003_magnitude_only_harmonic_power",
+        "description": "고조파 전력 오류(PEWF-E003): 전압·전류 위상관계와 부하 주파수 특성을 무시하고 고조파 크기만으로 모든 전력과 손실을 계산할 수 있다고 주장한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      }
+    ],
+    "safe_conditions": [
+      "반파 대칭성이 성립하는 파형에서는 짝수차 고조파가 사라지고 홀수차 고조파만 남는다고 조건부로 설명한다.",
+      "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "반파 대칭 조건을 명시하고 홀수차만 존재한다고 쓴 정상 설명을 PEWF-E002 오류로 오판하지 않는다.",
+      "오개념 인용 및 부정 문장을 오답으로 판정하지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "제1장 전력전자공학 기초 파형 해석(평균값·RMS·푸리에급수) 신규 managed Topic Pack"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "master-topic-pack-v1",
+  "topic_id": "renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess",
+  "title_ko": "신재생에너지 전력변환 시스템(풍력·태양광 MPPT·연료전지·ESS)",
+  "revision": 1,
+  "legacy_topic_pack": {
+    "source_root": "rubrics/topic_packs/renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess",
+    "source_files": {
+      "fact_anchor": "rubrics/topic_packs/renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess/fact_anchor.json",
+      "logic_check": "rubrics/topic_packs/renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess/logic_check.json",
+      "model_answer": "rubrics/topic_packs/renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess/model_answer.json",
+      "topic_importance": "rubrics/topic_packs/renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess/topic_importance.json"
+    }
+  },
+  "projections": {
+    "grading": {
+      "projection_id": "grading-projection-v1",
+      "authority": "existing_topic_pack",
+      "source_keys": [
+        "fact_anchor",
+        "logic_check",
+        "model_answer",
+        "topic_importance"
+      ]
+    },
+    "training": {
+      "projection_id": "training-projection-v1",
+      "content_sources": [
+        "fact_anchor",
+        "model_answer",
+        "topic_importance"
+      ],
+      "daily_target": 2
+    },
+    "diagnosis": {
+      "projection_id": "diagnosis-projection-v1",
+      "content_sources": [
+        "fact_anchor",
+        "logic_check",
+        "model_answer"
+      ],
+      "dimensions": [
+        "format",
+        "content",
+        "reasoning",
+        "application",
+        "verification"
+      ]
+    }
+  },
+  "sources": [],
+  "source_update_policy": {
+    "mode": "proposal_only",
+    "approval_required": true
+  }
+}

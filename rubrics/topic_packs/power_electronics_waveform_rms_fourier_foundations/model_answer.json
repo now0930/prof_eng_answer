@@ -1,0 +1,80 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "power_electronics_waveform_rms_fourier_foundations",
+  "title_ko": "전력전자 기초: 전력변환 분류와 평균값·실효값·푸리에급수 파형 해석",
+  "question_type": "PRINCIPLE_INTERPRETATION",
+  "expected_question_patterns": [
+    {
+      "pattern": "전력전자공학에서 평균값과 실효값(RMS)의 물리적 의미 차이와 저항 발열 평가에 RMS가 필수적인 이유, 그리고 비정현파 푸리에급수 해석을 설명하시오.",
+      "required_anchor_ids": [
+        "pewf_02_average_value_vs_rms_definition_and_physical_meaning",
+        "pewf_03_rms_thermal_power_and_current_rating_significance",
+        "pewf_04_nonsinusoidal_fourier_series_dc_fundamental_harmonics",
+        "pewf_05_fourier_analysis_power_loss_and_filter_design_application"
+      ]
+    },
+    {
+      "pattern": "전력전자공학의 정의와 4대 전력변환 방식 및 기초 파형 해석(평균값·실효값·푸리에급수)의 역할을 설명하시오.",
+      "required_anchor_ids": [
+        "pewf_01_power_electronics_conversion_definition_and_four_categories",
+        "pewf_02_average_value_vs_rms_definition_and_physical_meaning",
+        "pewf_03_rms_thermal_power_and_current_rating_significance",
+        "pewf_04_nonsinusoidal_fourier_series_dc_fundamental_harmonics",
+        "pewf_05_fourier_analysis_power_loss_and_filter_design_application"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 전력전자공학의 정의와 4대 전력변환 분류",
+      "intent": "변환+제어 개념과 융합 분야, 4대 변환 방식(매트릭스 컨버터 포함)을 정리한다.",
+      "anchor_refs": [
+        "pewf_01_power_electronics_conversion_definition_and_four_categories"
+      ]
+    },
+    {
+      "section": "2. 평균값과 실효값(RMS) 및 열효과 평가",
+      "intent": "Xavg와 Xrms 정의, 대칭 교류에서 평균 0·RMS 비영 대비, P=Irms²·R과 도체 정격 평가를 설명한다.",
+      "anchor_refs": [
+        "pewf_02_average_value_vs_rms_definition_and_physical_meaning",
+        "pewf_03_rms_thermal_power_and_current_rating_significance"
+      ]
+    },
+    {
+      "section": "3. 비정현파 푸리에급수 분해와 응용",
+      "intent": "직류·기본파·고조파 분해, 파형 대칭성 조건, 위상·부하 특성을 포함한 전력·손실 및 필터 설계 활용을 정리한다.",
+      "anchor_refs": [
+        "pewf_04_nonsinusoidal_fourier_series_dc_fundamental_harmonics",
+        "pewf_05_fourier_analysis_power_loss_and_filter_design_application"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "RMS를 단순 수학적 제곱이 아닌 동일 평균 열효과를 만드는 등가 직류값(P=Irms²·R)으로 정의한다.",
+    "평균값(직류·전하 전달량)과 실효값(발열·전류 용량)을 상호 보완 관계로 설명한다.",
+    "고조파 차수(홀수/짝수)가 파형 대칭성에 의존함을 명시한다.",
+    "전력·손실 해석 시 고조파 크기뿐 아니라 전압·전류 위상관계와 부하 주파수 특성을 함께 반영한다."
+  ],
+  "common_missing_points": [
+    "평균값과 RMS를 대체 관계로 설명하거나 평균값의 역할을 빠뜨린다.",
+    "모든 비정현파가 홀수차 고조파만 가진다고 일반화한다.",
+    "고조파 크기만으로 전력·손실이 결정된다고 단정한다."
+  ],
+  "routing_aliases": [
+    "전력전자 기초 평균값 실효값 푸리에급수",
+    "전력전자 파형 해석 RMS 평균값 고조파",
+    "비정현파 푸리에급수 고조파 대칭성 RMS 열효과",
+    "power_electronics_waveform_rms_fourier_foundations",
+    "power electronics waveform rms fourier foundations"
+  ],
+  "routing_field_points": [
+    "전력전자공학 4대 변환 매트릭스 컨버터",
+    "평균값 실효값 RMS 열효과 Irms 제곱 R",
+    "비정현파 푸리에급수 직류 기본파 고조파",
+    "파형 대칭성 고조파 차수 위상관계 필터 설계",
+    "도체 소자 실효전류 정격 전하 전달량 평가"
+  ],
+  "revision_notes": [
+    "제1장 전력전자 기초 파형 해석 managed Topic Pack v1"
+  ]
+}

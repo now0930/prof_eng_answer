@@ -1,0 +1,73 @@
+{
+  "topic_id": "renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess",
+  "title": "신재생에너지 전력변환 시스템(풍력·태양광 MPPT·연료전지·ESS)",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "FIELD_APPLICATION",
+    "topic_name": "신재생에너지 전력변환 시스템(풍력·태양광 MPPT·연료전지·ESS)",
+    "topic_aliases": [
+      "신재생에너지 풍력 태양광 MPPT 연료전지 ESS",
+      "베츠 한계 PMSG MPPT P&O IncCond 듀티비",
+      "연료전지 6종 AFC SOFC ESS BMS PCS PMS",
+      "ESS 양방향 DC-DC 인터리브드 DAB 계통연계",
+      "renewable_energy_power_conversion_wind_pv_mppt_fuel_cell_ess",
+      "renewable energy power conversion wind pv mppt fuel cell ess"
+    ],
+    "question_type": "PRINCIPLE_INTERPRETATION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "베츠 한계(16/27≈59.3%), TSR·피치 제어 및 PMSG 기어리스 트레이드오프(DFIG와 구분) 정리",
+      "태양광 P&O·IncCond 원리(I/V+dI/dV=0) 및 실제 조작 인자(DC-DC 듀티비·Vref)와 연료전지 6종·승압 연계 정리",
+      "ESS BMS(감시·SOC/SOH·밸런싱·보호) / PCS(양방향 변환기) / PMS(상위 지령·스케줄러, PMC 오기 금지) 계층 및 인터리브드/DAB 정리"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "풍력 베츠 한계(59.3%), TSR/피치 제어, PMSG(발전기 자체 영구자석·기어리스 트레이드오프)",
+      "태양광 P&O/IncCond 판정식과 실제 조작 인자(DC-DC 듀티비·Vref)",
+      "연료전지 6종·단방향 컨디셔닝 및 ESS BMS/PCS/PMS 계층·인터리브드/DAB·계통연계"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "rep_e001_exceed_betz_limit",
+        "description": "베츠 한계 위반 오류(REP-E001): 풍력 터빈이 베츠 한계(16/27, 약 59.3%)를 초과해 바람 에너지를 추출할 수 있다고 단정한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 12
+      },
+      {
+        "id": "rep_e002_pcs_pms_inverted_or_pmc",
+        "description": "ESS 제어 계층 오류(REP-E002): PCS가 상위 지령자/스케줄러이고 PMS가 변환기라고 역할을 역전하거나, 표준 약어 PMS를 PMC로 잘못 기술한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "rep_e003_bms_voltage_only_no_protection",
+        "description": "BMS 범위 축소 오류(REP-E003): BMS가 셀 전압(및 합산 전압)만 감시하면 충분하고 전류·온도·SOC/SOH 추정, 밸런싱, 과충전·과방전·열 보호는 포함되지 않는다고 축소한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "rep_e004_fuel_cell_bidirectional_or_pmsg_always_gearless",
+        "description": "설비 특성 오류(REP-E004): 일반 연료전지를 이차전지처럼 충·방전 양방향 저장장치로 서술하거나 모든 PMSG는 예외 없이 항상 기어리스이며 제약이 없다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      }
+    ],
+    "safe_conditions": [
+      "PMS가 충·방전 스케줄·지령을 내리고 PCS가 양방향 변환 및 실제 전압·주파수 조정을 수행한다고 계층을 구분한다.",
+      "PMSG가 다극 저속 구성에서 기어박스를 생략할 수 있으나 항상 기어리스인 것은 아니며 비용·무게와 비교해야 한다고 명시한다.",
+      "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "'PMC는 PMS의 오기이다' 또는 '셀 전압만으로는 부족하다'처럼 오개념을 교정·부정하는 표현을 오류로 판정하지 않는다.",
+      "PMSG가 기어리스에 유리할 수 있다고 조건부 서술한 문장을 REP-E004 오류로 오판하지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "제9장 신재생에너지(풍력·태양광 MPPT·연료전지·ESS) 및 학습 오개념 교정 규칙 반영 managed Topic Pack"
+  ]
+}

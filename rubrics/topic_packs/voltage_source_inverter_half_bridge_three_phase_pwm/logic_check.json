@@ -1,0 +1,71 @@
+{
+  "topic_id": "voltage_source_inverter_half_bridge_three_phase_pwm",
+  "title": "전압원 인버터(VSI): 단상 하프 브리지와 3상 인버터(6-Step·SPWM·SVPWM·SHE)",
+  "deterministic_checks": {
+    "enabled": false,
+    "difficulty_profile": "DESIGN_EVALUATION",
+    "topic_name": "전압원 인버터(VSI): 단상 하프 브리지와 3상 인버터(6-Step·SPWM·SVPWM·SHE)",
+    "topic_aliases": [
+      "하프 브리지 전압원 인버터 RL부하 SPWM 과변조",
+      "3상 전압원 인버터 6-스텝 SVPWM SHE 고조파 소거",
+      "공간벡터 PWM 선택적 고조파 소거 극전압 선간전압",
+      "voltage_source_inverter_half_bridge_three_phase_pwm",
+      "voltage source inverter half bridge three phase pwm"
+    ],
+    "question_type": "PRINCIPLE_INTERPRETATION",
+    "fatal_checks": [],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "VSI/CSI DC 링크, 하프 브리지 데드타임·중점 균형 및 RL 부하 시정수 τ=L/R 응답 정리",
+      "구형파(THD 약 48.3%) vs SPWM(ma, mf, 선형영역 vs 과변조 비선형·저차 고조파) 정리",
+      "3상 6-스텝 극/선간/기본파 RMS, SVPWM(αβ 벡터, Ts=Tx+Ty+Tz), SHE(3배수 경계) 및 전류제어 기법 정리"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "VSI/CSI DC 링크 특성, 하프 브리지 데드타임·역병렬 다이오드 및 RL 부하 과도응답",
+      "구형파 vs SPWM(선형 영역 ma≤1 및 과변조 ma>1 왜곡)",
+      "3상 6-스텝 전압 관계식, SVPWM αβ 벡터 합성, SHE 3배수 고조파 경계 및 VSI 전류제어"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "vsi_e001_vsi_csi_dclink_inverted",
+        "description": "DC 링크 역전 오류(VSI-E001): VSI가 DC 링크 인덕터로 일정 전류를, CSI가 커패시터로 일정 전압을 유지한다고 반대로 서술한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 12
+      },
+      {
+        "id": "vsi_e002_no_deadtime_shoot_through_safe",
+        "description": "암 단락 무시 오류(VSI-E002): 하프 브리지 상·하단 스위치를 데드타임 없이 동시 턴온해도 DC 링크 단락이 발생하지 않는다고 주장한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      },
+      {
+        "id": "vsi_e003_overmodulation_linear_low_harmonic",
+        "description": "과변조 오류(VSI-E003): SPWM 과변조(ma>1) 영역에서도 기본파가 ma에 선형 비례하며 저차 고조파가 항상 감소한다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      },
+      {
+        "id": "vsi_e004_she_is_svpwm_or_pole_triplen_zero",
+        "description": "SHE·3배수 오류(VSI-E004): SHE가 SVPWM의 단순 정밀 확장이라거나 대칭 3상에서 극전압(Vao)에서도 3배수 고조파가 항상 사라진다고 단정한다.",
+        "severity": "major",
+        "recommended_ceiling": 14
+      }
+    ],
+    "safe_conditions": [
+      "대칭 3상 선간전압에서는 3배수 고조파가 상쇄되지만 극전압(Vao)에는 남을 수 있다고 구분한다.",
+      "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "대칭 3상 '선간전압'에서 3배수가 상쇄된다는 정확한 설명을 VSI-E004 오류로 오판하지 않는다.",
+      "오개념 인용 및 부정 문장을 오답으로 판정하지 않는다."
+    ]
+  },
+  "revision_notes": [
+    "제6장 하프 브리지와 3상 전압원 인버터(6-Step·SPWM·SVPWM·SHE) managed Topic Pack"
+  ]
+}

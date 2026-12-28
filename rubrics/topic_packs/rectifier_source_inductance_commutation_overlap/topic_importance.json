@@ -1,19 +1,17 @@
 {
   "schema_version": "topic_pack.topic_importance.v1",
   "topic_id": "rectifier_source_inductance_commutation_overlap",
-  "difficulty": "FIELD_APPLICATION",
+  "difficulty": "DESIGN_EVALUATION",
   "selection_importance": "HIGH",
   "question_type": "PRINCIPLE_INTERPRETATION",
   "high_band_unlock_conditions": [
-    "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬(Mesh)가 산업용 무선 신뢰성을 확보하는 원리를 설명한다.",
-    "WirelessHART와 ISA100.11a의 구조 차이와 RF 사이트 서베이·배터리 수명주기 설계 요소를 구체화한다.",
-    "안전계장(SIS/ESD) 및 고속 폐루프 제어 적용 한계를 명확히 구분한다.",
-    "fatal logic error가 없다."
+    "전원·누설 인덕턴스와 전류 연속성을 커뮤테이션 중첩의 근본 원인으로 설명한다.",
+    "점호각 α, 소호각 β, 중복각 μ의 물리적 차이를 명확히 구분한다.",
+    "중첩 노치·평균 출력전압 감소와 단상 브리지 조건부 공식(3상 비혼용) 및 고조파·손실 영향을 제시한다.",
+    "설계·동시 측정 대책, 부하별 정류 파형 및 AC 전압제어기 vs 사이클로컨버터를 정확히 구분한다."
   ],
-  "note": "SW-07에서 분리된 산업용 무선 통신(WirelessHART·ISA100.11a) 전담 팩(분할 3호).",
+  "note": "A/B/C는 a01~a07 Fact와 RSC-E001~E004 오답 규칙으로 결정론적 평가하고, D/E는 파형 해석 순서·수식 전제 조건 엄밀성·전원품질 대책 완결성을 정성 평가한다.",
   "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_for_sw07_split_phase3"
-  ],
-  "topic_label": "산업용 무선 통신(WirelessHART·ISA100.11a) 원리, 사이트 서베이 및 수명주기 관리"
+    "기존 복사 오염 제거 후 제3장 정류·커뮤테이션 중첩 기준으로 복구·보강"
+  ]
 }
