@@ -71,6 +71,16 @@ from grading.evidence.iiot_smart_factory_anchor_policy import (
     IIOT_SMART_FACTORY_TOPIC_ID,
     evaluate_iiot_smart_factory_evidence,
 )
+from grading.evidence.inverter_motor_harmonics_emi_anchor_policy import (
+    IMHE_TOPIC_ID,
+    evaluate_imhe_01,
+    evaluate_imhe_02,
+    evaluate_imhe_03,
+    evaluate_imhe_04,
+    evaluate_imhe_05,
+    evaluate_imhe_06,
+    evaluate_imhe_07,
+)
 from grading.evidence.magnetostrictive_anchor_policy import (
     MAGNETOSTRICTIVE_TOPIC_ID,
     evaluate_ms_dual_float_interface_and_gwr_comparison,
@@ -699,6 +709,14 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
     (REP_TOPIC_ID, "rep_05_fuel_cell_electrochemistry_types_and_power_conditioning"): ("power_electronics_bounded_relation_policy", evaluate_rep_05),
     (REP_TOPIC_ID, "rep_06_ess_bms_pcs_pms_hierarchy_and_roles"): ("power_electronics_bounded_relation_policy", evaluate_rep_06),
     (REP_TOPIC_ID, "rep_07_ess_bidirectional_dc_dc_and_grid_tie_inverter_integration"): ("power_electronics_bounded_relation_policy", evaluate_rep_07),
+    # Inverter motor drive harmonics & EMI
+    (IMHE_TOPIC_ID, "imhe_01_harmonic_generation_rectifier_and_pwm_switching"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_01),
+    (IMHE_TOPIC_ID, "imhe_02_emi_generation_high_dvdt_didt_and_common_mode"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_02),
+    (IMHE_TOPIC_ID, "imhe_03_coupling_paths_conducted_inductive_capacitive_radiated"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_03),
+    (IMHE_TOPIC_ID, "imhe_04_motor_and_power_system_impacts"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_04),
+    (IMHE_TOPIC_ID, "imhe_05_instrumentation_comm_control_malfunction_impacts"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_05),
+    (IMHE_TOPIC_ID, "imhe_06_source_and_modulation_filter_mitigation"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_06),
+    (IMHE_TOPIC_ID, "imhe_07_wiring_shielding_grounding_emc_installation_mitigation"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_07),
 }
 
 

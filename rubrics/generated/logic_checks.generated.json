@@ -1,5 +1,5 @@
 {
-  "version": "sha256-b14882a3541f8211d6a295067f8f4ec1e4096ad1398e9bf2a614588e866bb913-generated-topic-pack-logic-checks",
+  "version": "sha256-71cf37e73507be5342b07d093095777c6622e9aa9a2a35534707fd0da96de9c1-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -2945,6 +2945,30 @@
         "Deviation closure에서 downstream document와 as-built 갱신을 확인한다."
       ],
       "reason": "설계규정과 deviation은 문서명·표준번호 하나가 아니라 적용근거, conflict, 영향평가, 승인과 lifecycle 문맥을 함께 보아야 하므로 단순 키워드 규칙으로 Fatal을 판정하지 않는다."
+    },
+    {
+      "topic_id": "inverter_motor_drive_harmonics_emi_causes_impacts_mitigation",
+      "enabled": false,
+      "difficulty_profile": "FIELD_APPLICATION",
+      "topic_name": "유도전동기 인버터 구동의 고조파 및 전자파 간섭(EMI) 발생 원인, 설비 영향과 저감 대책",
+      "topic_aliases": [
+        "유도전동기 인버터 고조파 전자파 간섭",
+        "유도 전동기 인버터 구동 고조파 전자파 간섭",
+        "인버터 구동 고조파 EMI 발생원인 영향 저감대책",
+        "유도전동기 VFD 고조파 EMI 저감대책",
+        "inverter motor drive harmonics emi",
+        "inverter_motor_drive_harmonics_emi_causes_impacts_mitigation"
+      ],
+      "question_type": "DIAGNOSIS_ACTION",
+      "fatal_checks": [],
+      "major_checks": [],
+      "question_type_checks": [],
+      "next_practice_points": [
+        "입력 6-펄스 정류(6k±1: 5·7·11·13차) + 출력 PWM 고조파와 높은 dv/dt·di/dt·공통모드 전압 EMI 원인 분리",
+        "전동기/계통 영향(동손·철손 발열, 토크 리플, 공진, 반사파 절연, 베어링 EDM)과 통신/계장 영향(CRC 재전송, 오동작) 병행 서술",
+        "리액터·AFE·필터(EMC/AHF/dv/dt)와 주파수별 차폐 접지(고주파 360° 양단 본딩 vs 저주파 루프), 트레이 분리·직각 교차, PE 유지"
+      ],
+      "de_claim_trust": {}
     },
     {
       "topic_id": "lead_lag_compensator_phase_margin_steady_state_error",

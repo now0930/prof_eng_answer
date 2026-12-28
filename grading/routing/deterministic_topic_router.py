@@ -23,9 +23,11 @@ ROOT = Path(__file__).resolve().parents[2]
 # from the auxiliary text-similarity calculation; explicit aliases, ontology
 # concepts, and authored question contracts remain intact.
 _GENERIC_DEMAND_CUES = re.compile(
-    r"측정\s*원리|발생\s*원리|작동\s*원리|원리|특성|특징|장단점|비교|"
+    r"측정\s*원리|발생\s*원리|작동\s*원리|원리|발생\s*원인|원인|발생하는|미치는|"
+    r"특성|특징|장단점|비교|"
     r"정확도(?:에|를|의)?|오차(?:요인|원인)?|영향을?\s*주는|영향|요인|"
-    r"개선\s*대책|개선\s*방안|개선|저감|방지|대책|예방|"
+    r"개선\s*대책|개선\s*방안|개선\s*방향|개선|보상\s*대책|방안|방향|"
+    r"저감|방지|대책|예방|"
     r"설계\s*기준|설계\s*요소|설계|기준|현장\s*적용|현장|적용\s*조건|적용|조건|"
     r"유지\s*보수|유지보수|경제성|선정|운영\s*고려|고려사항|고려|"
     r"설명하시오|서술하시오|기술하시오|제시하시오|검토하시오|비교하시오|"
