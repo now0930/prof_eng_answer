@@ -2,7 +2,7 @@
   "topic_id": "psd_position_sensitive_detector_principle_applications",
   "title": "PSD 위치감응검출기 원리와 응용",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "PSD 위치감응검출기 원리와 응용",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "position sensitive detector principle applications"
     ],
     "question_type": "PRINCIPLE_INTERPRETATION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "psd_e001_multi_spot_separation",
+        "severity": "major",
+        "message": "PSD가 동시 입사한 복수 광스폿을 개별 좌표로 분리 출력한다고 단정함.",
+        "description": "PSD multi-spot separation misconception",
+        "correct_rule": "PSD는 단일 광점의 무게중심(Centroid)만 아날로그 출력하므로 동시 입사한 여러 광스폿을 개별 좌표로 분리할 수 없다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "PSD(?:는|가)?[^.,;\\n]{0,24}(?:여러|다중|복수)[^.,;\\n]{0,12}(?:광스폿|스폿|광점)[^.,;\\n]{0,20}(?:개별\\s*좌표로\\s*)?분리\\s*(?:출력|검출)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "PSD는 여러 광스폿을 개별 좌표로 분리 출력한다."
+        ]
+      },
+      {
+        "id": "psd_e002_immune_to_background_light",
+        "severity": "major",
+        "message": "정규화 때문에 비균일 배경광이나 암전류가 유입돼도 위치 오차가 0이라고 단정함.",
+        "description": "PSD immunity to background light misconception",
+        "correct_rule": "총 광전류 정규화는 균일한 광량 변동만 상쇄하며 비균일 배경광·암전류 오프셋은 위치 오차를 유발하므로 필터와 동기 검파가 필요하다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "(?:배경광|외란광|암전류)[^.,;\\n]{0,24}위치\\s*오차(?:가|는)?\\s*(?:0|없)(?:이다|음|다|습니다)(?!\\s*(?:고\\s*볼\\s*수\\s*없|는\\s*틀))"
+        ],
+        "examples_or_patterns": [
+          "비균일 배경광이나 암전류가 유입돼도 위치 오차가 0이다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

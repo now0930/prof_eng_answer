@@ -2,7 +2,7 @@
   "topic_id": "ram_memory_architecture_timing_reliability_design",
   "title": "RAM 메모리 구조 타이밍과 신뢰성 설계",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "RAM 메모리 구조 타이밍과 신뢰성 설계",
     "topic_aliases": [
@@ -13,7 +13,37 @@
       "ram memory architecture timing reliability design"
     ],
     "question_type": "PRINCIPLE_INTERPRETATION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "ram_e001_dram_no_refresh",
+        "severity": "fatal",
+        "message": "DRAM이 리프레시나 파괴적 읽기 복원 없이 데이터를 영구 유지한다고 단정함.",
+        "description": "DRAM no refresh misconception",
+        "correct_rule": "1T1C DRAM은 커패시터 누설전류 때문에 주기적 리프레시(tREFI/tRFC)가 필수이며 파괴적 읽기 후 재기록(Restore)이 필요하다.",
+        "recommended_ceiling": 12.0,
+        "wrong_patterns": [
+          "DRAM(?:은|이|도)?[^.,;\\n]{0,24}(?:리프레시|재기록)[^.,;\\n]{0,12}없이(?:도)?[^.,;\\n]{0,20}(?:데이터를\\s*)?(?:영구\\s*)?유지(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "DRAM(?:은|이)?\\s*리프레시(?:가|는)?\\s*불필요(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "DRAM은 리프레시 없이도 데이터를 영구 유지한다."
+        ]
+      },
+      {
+        "id": "ram_e002_parity_corrects_bit",
+        "severity": "fatal",
+        "message": "단순 1비트 패리티 코드만으로 오류 위치를 특정해 자동 교정한다고 주장함.",
+        "description": "Parity bit auto-correction misconception",
+        "correct_rule": "단순 1비트 패리티는 단일 비트 오류의 검출만 가능하며, 자동 교정에는 SECDED ECC(해밍 코드 확장) 등 오류정정부호가 필요하다.",
+        "recommended_ceiling": 12.0,
+        "wrong_patterns": [
+          "패리티(?:\\s*코드|\\s*비트)?(?:만으로|로|는|가)?(?:(?!검출\\s*전용)[^.,;\\n]){0,22}(?:자동\\s*)?(?:교정|정정)(?:이|가)?\\s*(?:한다|함|된다|됨|가능|할\\s*수\\s*있)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "단순 1비트 패리티 코드만으로 오류를 자동 교정한다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

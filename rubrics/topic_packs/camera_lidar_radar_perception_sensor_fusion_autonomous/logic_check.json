@@ -2,7 +2,7 @@
   "topic_id": "camera_lidar_radar_perception_sensor_fusion_autonomous",
   "title": "카메라 라이다 레이다 인지 센서 퓨전",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "카메라 라이다 레이다 인지 센서 퓨전",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "camera lidar radar perception sensor fusion autonomous"
     ],
     "question_type": "COMPARE_SELECTION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "clr_e001_lidar_weather_immune",
+        "severity": "major",
+        "message": "LiDAR가 안개·폭우에서도 광산란 감쇠 없이 레이더와 동일하게 투과한다고 단정함.",
+        "description": "LiDAR weather immunity misconception",
+        "correct_rule": "LiDAR는 근적외선 광파를 사용하므로 안개·폭우·분진에서 미(Mie) 산란 감쇠 영향을 받아 전파 기반 레이더보다 악천후 내성이 낮다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "LiDAR(?:는|가|도)?[^.,;\\n]{0,24}(?:안개|폭우|악천후)[^.,;\\n]{0,24}(?:감쇠\\s*없이|레이더와\\s*동일하게)\\s*(?:투과|동작|측정)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)|못))"
+        ],
+        "examples_or_patterns": [
+          "LiDAR는 안개와 폭우에서도 감쇠 없이 레이더와 동일하게 투과한다."
+        ]
+      },
+      {
+        "id": "clr_e002_no_sync_fusion",
+        "severity": "major",
+        "message": "캘리브레이션과 시간 동기화 없이 다중 센서 융합 정합이 자동 보장된다고 단정함.",
+        "description": "Fusion without calibration/sync misconception",
+        "correct_rule": "다중 센서 융합은 내부·외부 캘리브레이션(공간 정합), PTP/PPS·트리거 기반 시간 동기화, 에고-모션 보정(Deskewing)이 선행되어야 한다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "(?:캘리브레이션|시간\\s*동기화)[^.,;\\n]{0,16}없이(?:도)?[^.,;\\n]{0,24}(?:융합|정합)(?:이|가)?\\s*(?:자동(?:으로)?\\s*)?(?:보장|일치)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|되(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)|불가))"
+        ],
+        "examples_or_patterns": [
+          "캘리브레이션과 시간 동기화 없이도 융합 정합이 자동으로 보장된다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

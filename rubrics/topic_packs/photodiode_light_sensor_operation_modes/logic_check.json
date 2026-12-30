@@ -2,7 +2,7 @@
   "topic_id": "photodiode_light_sensor_operation_modes",
   "title": "포토다이오드 광센서 동작 모드",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "포토다이오드 광센서 동작 모드",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "photodiode light sensor operation modes"
     ],
     "question_type": "PRINCIPLE_INTERPRETATION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "pd_e001_reverse_bias_lowers_dark_current",
+        "severity": "major",
+        "message": "역바이어스를 높이면 암전류가 광전지 모드보다 작아진다고 단정함.",
+        "description": "Reverse bias reduces dark current misconception",
+        "correct_rule": "역바이어스를 인가하는 광전도 모드는 공핍층 확장으로 C_j가 줄어 고속 응답에 유리하지만 암전류와 샷 잡음은 증가한다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "역바이어스[^.,;\\n]{0,24}암전류(?:가|는)?[^.,;\\n]{0,16}(?:작아|줄어|감소|낮아)(?!\\s*(?:지지\\s*않|드는\\s*것(?:은|이)\\s*아(?:니|닌|님)|는다는\\s*설명은\\s*틀))"
+        ],
+        "examples_or_patterns": [
+          "역바이어스를 높이면 암전류가 광전지 모드보다 작아진다."
+        ]
+      },
+      {
+        "id": "pd_e002_sub_bandgap_equal",
+        "severity": "major",
+        "message": "밴드갭보다 낮은 에너지의 광자도 동일 효율로 전자-정공 쌍을 생성한다고 단정함.",
+        "description": "Sub-bandgap photon equal efficiency misconception",
+        "correct_rule": "포토다이오드의 광전류 생성은 반도체 밴드갭 이상의 에너지를 가진 입사 광자에 의해 전자-정공 쌍(EHP)이 생성될 때 주로 일어난다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "밴드갭보다\\s*낮은[^.,;\\n]{0,20}광자(?:도|는)?[^.,;\\n]{0,20}동일(?:한)?\\s*효율로\\s*(?:EHP|전자-?정공)(?!\\s*(?:을|를)?\\s*(?:생성하지\\s*않|못))"
+        ],
+        "examples_or_patterns": [
+          "밴드갭보다 낮은 에너지의 광자도 동일한 효율로 EHP를 생성한다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

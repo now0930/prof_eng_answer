@@ -2,7 +2,7 @@
   "topic_id": "energy_harvesting_transduction_methods_power_management",
   "title": "에너지 하베스팅 변환 방식과 전력 관리",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "에너지 하베스팅 변환 방식과 전력 관리",
     "topic_aliases": [
@@ -13,7 +13,37 @@
       "energy harvesting transduction methods power management"
     ],
     "question_type": "COMPARE_SELECTION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "eh_e001_teg_no_deltat",
+        "severity": "fatal",
+        "message": "열전 하베스터가 온도차(ΔT=0) 없이 절대 온도만으로 연속 발전한다고 단정함.",
+        "description": "TEG generation without temperature gradient misconception",
+        "correct_rule": "제베크 효과 기반 열전(TEG) 발전은 고온부와 저온부 간 온도차(ΔT)가 있어야 가능하며 절대 온도만으로는 연속 발전할 수 없다.",
+        "recommended_ceiling": 12.0,
+        "wrong_patterns": [
+          "(?:열전|TEG)[^.,;\\n]{0,24}(?:온도차|ΔT)[^.,;\\n]{0,10}없이(?:도)?[^.,;\\n]{0,20}(?:연속\\s*)?발전(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|되(?:지|는\\s*것(?:은|이))\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "(?:절대\\s*온도만으로)[^.,;\\n]{0,16}(?:연속\\s*)?발전(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "열전 하베스터는 온도차 없이도 절대 온도만으로 연속 발전한다."
+        ]
+      },
+      {
+        "id": "eh_e002_energy_perpetual_deficit",
+        "severity": "fatal",
+        "message": "평균 수확 전력이 소비전력보다 작아도 저장소자만 키우면 영구 자급 운전이 가능하다고 주장함.",
+        "description": "Perpetual deficit energy budget misconception",
+        "correct_rule": "에너지 보존 법칙상 장기 평균 소비전력이 평균 수확 전력 이하가 되도록 듀티 사이클링을 설계해야 자급 운전이 가능하다.",
+        "recommended_ceiling": 12.0,
+        "wrong_patterns": [
+          "저장\\s*소자(?:만)?[^.,;\\n]{0,16}(?:키우|확대|늘리)면[^.,;\\n]{0,24}(?:영구\\s*(?:자급(?:\\s*운전)?|운전|동작))(?:이|가)?\\s*가능(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "수확 전력이 부족해도 저장소자만 키우면 영구 자급 운전이 가능하다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [
