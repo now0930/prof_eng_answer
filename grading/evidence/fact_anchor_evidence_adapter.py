@@ -102,21 +102,46 @@ def _anchor_identity_tokens(anchor: dict[str, Any]) -> list[str]:
     ]
 
 
+_ENGINEERING_UNIT_RE = (
+    r"ma|mv|kv|kw|mw|khz|mhz|hz|ohm|psig|psia|psi|bar|kpa|mpa|pa|"
+    r"mm|cm|km|ms|us|ns|min|hr|rpm|db|ppm|ppb|lpm|gpm|v|a|w|m|s|c|k|f"
+)
+_NUMERIC_RANGE_UNIT_RE = re.compile(
+    rf"(?<![0-9a-z])(\d+(?:\.\d+)?)\s*[~～–—−-]\s*(\d+(?:\.\d+)?)(?:\s*({_ENGINEERING_UNIT_RE}))?(?![0-9a-z가-힣])",
+    re.IGNORECASE,
+)
+_NUMERIC_UNIT_SPACE_RE = re.compile(
+    rf"(?<![0-9a-z])(\d+(?:\.\d+)?)\s+({_ENGINEERING_UNIT_RE})(?![0-9a-z가-힣])",
+    re.IGNORECASE,
+)
+
+
 def _tokens(value: str) -> set[str]:
-    return {
-        token for token in re.findall(r"[0-9a-zㄱ-ㆎ가-힣]+", _normalize(value))
+    normalized = _normalize(value)
+    range_tokens: set[str] = set()
+
+    def _collect_range(match: re.Match[str]) -> str:
+        lo, hi, unit = match.group(1), match.group(2), match.group(3) or ""
+        range_tokens.add(f"{lo}-{hi}{unit.casefold()}")
+        return " "
+
+    remainder = _NUMERIC_RANGE_UNIT_RE.sub(_collect_range, normalized)
+    remainder = _NUMERIC_UNIT_SPACE_RE.sub(lambda m: f"{m.group(1)}{m.group(2).casefold()}", remainder)
+    tokens = {
+        token for token in re.findall(r"[0-9a-zㄱ-ㆎ가-힣]+", remainder)
         if len(token) >= 2
     }
+    return tokens | range_tokens
 
 
 def _term_present(term: str, normalized_answer: str) -> bool:
     """Match an authored concept term, tolerating OCR/spacing variation."""
     if term in normalized_answer:
         return True
-    compact_term = re.sub(r"[\s·_-]+", "", term)
+    compact_term = re.sub(r"[\s·ㆍ•_~～–—−-]+", "", term)
     if len(compact_term) < 4:
         return False
-    compact_answer = re.sub(r"[\s·_-]+", "", normalized_answer)
+    compact_answer = re.sub(r"[\s·ㆍ•_~～–—−-]+", "", normalized_answer)
     if compact_term in compact_answer:
         return True
     # Preserve the direction of a stated physical trend while tolerating

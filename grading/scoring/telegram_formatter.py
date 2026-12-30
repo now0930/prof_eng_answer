@@ -332,8 +332,14 @@ def _format_result_core(parsed, sid=None, *, call_ollama_fn=None, summarize_fn=N
 
     # Pass/fail display must be based on the final displayed total score.
     # Upstream flags may still reflect pre-ceiling scores.
+    from grading.scoring.final_grading_decision import (
+        logic_check_has_fatal_or_core_error,
+    )
+
     pass_allowed = (
         parsed.get("passing_score_allowed") is not False
+        and not logic_check_has_fatal_or_core_error(parsed)
+        and parsed.get("question_flow_blocked") is not True
     )
     strong_allowed = (
         parsed.get("strong_verdict_allowed") is not False

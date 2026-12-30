@@ -40,11 +40,13 @@ def write_json(path: str | Path, data: Any) -> Path:
     return p
 
 
+_NORMALIZE_STRIP_RE = re.compile(r"[\s_\-~～–—−·ㆍ•]+")
+
+
 def normalize_text(text: Any) -> str:
     text = "" if text is None else str(text)
     text = text.lower()
-    text = re.sub(r"\s+", "", text)
-    return text.replace("_", "").replace("-", "")
+    return _NORMALIZE_STRIP_RE.sub("", text)
 
 
 def text_hits(text: str, terms: Iterable[Any]) -> List[str]:
