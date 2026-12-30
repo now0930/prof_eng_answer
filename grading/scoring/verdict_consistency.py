@@ -1638,6 +1638,7 @@ def enforce_final_score_status_narrative_consistency(
         )
         strong_disallowed = output.get("strong_verdict_allowed") is False
         if passing_disallowed:
+            output["passing_score_allowed"] = False
             expected_flags = {
                 "official_pass_met": False,
                 "practical_target_met": False,
@@ -1662,16 +1663,22 @@ def enforce_final_score_status_narrative_consistency(
                 threshold_flags_synchronized.append(key)
             output[key] = expected
 
-        canonical_status = (
-            "BELOW_PASS"
-            if passing_disallowed
-            else _status_from_score(
+        if passing_disallowed:
+            canonical_status = "BELOW_PASS"
+        else:
+            canonical_status = _status_from_score(
                 canonical_total,
                 official,
                 practical,
                 high,
             )
-        )
+            if strong_disallowed and canonical_status == "HIGH_SCORE":
+                if canonical_total >= practical:
+                    canonical_status = "PRACTICAL_TARGET"
+                elif canonical_total >= official:
+                    canonical_status = "OFFICIAL_PASS"
+                else:
+                    canonical_status = "BELOW_PASS"
         output["final_score_status"] = canonical_status
         output["score_status"] = canonical_status
     else:

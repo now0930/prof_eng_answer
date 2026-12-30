@@ -7,7 +7,7 @@ The primary purpose is professional-engineer exam preparation, not perpetual gra
 ### Preserve the current grading architecture
 
 - Preserve deterministic A/B/C authority, bounded D/E proposals and program-owned final decisions, A3/B6/C8/D6/E2 (25 points), pass criteria, Fatal/WRONG/ceiling, approved Fact eligibility, exclusions, Question Type/routing and question-specific demand scope. Reuse the existing Topic Pack, Question Contract, Engineering Ontology and evaluator. Do not infer missing knowledge or relax conditions to improve scores.
-- Preserve original answers, grades and review history; an authorized regrade is a separate record. The current 89 Topics / 2,096 Anchors are a reference inventory, not a permanent count constraint. Evidence-grounded corrections and approved additions are allowed through the existing workflow.
+- Preserve original answers, grades and review history; an authorized regrade is a separate record. The current 123 Topics / 2,342 Anchors are a reference inventory, not a permanent count constraint. Evidence-grounded corrections and approved additions are allowed through the existing workflow.
 - Change shared scoring architecture, approval rules or research admission only with separate explicit owner approval. A new Topic alone is not a reason to introduce another scoring path.
 
 ### New or revised Topic / Fact Anchor
