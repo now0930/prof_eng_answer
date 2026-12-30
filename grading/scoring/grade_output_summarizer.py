@@ -1195,9 +1195,14 @@ def _attach_decision_flags(payload: dict[str, Any], grade: dict[str, Any]) -> di
     if not isinstance(score, dict):
         return payload
 
+    from grading.scoring.final_grading_decision import (
+        logic_check_has_fatal_or_core_error,
+    )
+
     pass_allowed = (
-        grade.get("passing_score_allowed")
-        is not False
+        grade.get("passing_score_allowed") is not False
+        and not logic_check_has_fatal_or_core_error(grade)
+        and grade.get("question_flow_blocked") is not True
     )
     strong_allowed = (
         grade.get("strong_verdict_allowed")

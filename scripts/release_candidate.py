@@ -607,8 +607,13 @@ def validate(args: argparse.Namespace) -> Path:
     }
     path = artifact_dir / "manifest.json"
     _atomic_json(path, manifest)
+    pytest_worker_args = _resolve_pytest_args(
+        workers=getattr(args, "workers", None),
+        single_core=bool(getattr(args, "single_core", False)),
+    )
     command = (
         sys.executable, "-B", "-m", "pytest", "-q", "--tb=short",
+        *pytest_worker_args,
         "tests", *(f"--deselect={node}" for node in nodes),
     )
     try:

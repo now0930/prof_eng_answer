@@ -181,6 +181,10 @@ def build_final_grading_decision(grade: dict[str, Any]) -> FinalGradingDecision:
         and not fatal
         and not flow_blocked
     )
+    strong_allowed = (
+        (grade.get("strong_verdict_allowed") is not False)
+        and passing_allowed
+    )
 
     return FinalGradingDecision(
         total_score=total,
@@ -195,5 +199,5 @@ def build_final_grading_decision(grade: dict[str, Any]) -> FinalGradingDecision:
         high_score_target=high,
         official_pass_met=passing_allowed and (total >= official),
         practical_target_met=passing_allowed and (total >= practical),
-        high_score_met=passing_allowed and (total >= high),
+        high_score_met=strong_allowed and (total >= high),
     )
