@@ -31,7 +31,7 @@ _GENERIC_DEMAND_CUES = re.compile(
     r"설계\s*기준|설계\s*요소|설계|기준|현장\s*적용|현장|적용\s*조건|적용|조건|"
     r"유지\s*보수|유지보수|경제성|선정|운영\s*고려|고려사항|고려|"
     r"설명하시오|서술하시오|기술하시오|제시하시오|검토하시오|비교하시오|"
-    r"설명|기술|제시|검토|하시오|하라|"
+    r"설명|기술(?:하(?:시오|라|세요|십시오|되|고|며|여(?:라)?|는)|해(?:라|요|서)?|할\s*것)|제시|검토|하시오|하라|"
     r"measurement\s*principle|measurement|principle|characteristics?|features?|"
     r"accuracy|error\s*factors?|factors?|impact|effects?|improvement|mitigation|"
     r"prevention|design\s*criteria|design|field\s*application|application\s*conditions?|"
