@@ -5,73 +5,69 @@
   "question_type": "PRINCIPLE_INTERPRETATION",
   "expected_question_patterns": [
     {
-      "id": "mems_comb_drive_electrostatic_actuator_a01",
-      "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+      "pattern": "MEMS 빗살 구동 정전 구동기에 대하여 설명하시오.",
       "required_anchor_ids": [
+        "mems_comb_drive_electrostatic_actuator_a01",
         "mems_comb_drive_electrostatic_actuator_a02",
         "mems_comb_drive_electrostatic_actuator_a03",
         "mems_comb_drive_electrostatic_actuator_a04",
-        "mems_comb_drive_electrostatic_actuator_a05",
-        "mems_comb_drive_electrostatic_actuator_a01"
+        "mems_comb_drive_electrostatic_actuator_a05"
       ]
     },
     {
-      "id": "mems_comb_drive_electrostatic_actuator_a03",
-      "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+      "pattern": "정전 구동기의 힘의 평형·Pull-in 현상(1/3 간극)과 빗살 구동(Comb-drive)의 변위 독립 정전기력 특성을 설명하시오.",
       "required_anchor_ids": [
-        "mems_comb_drive_electrostatic_actuator_a04",
-        "mems_comb_drive_electrostatic_actuator_a05",
         "mems_comb_drive_electrostatic_actuator_a01",
         "mems_comb_drive_electrostatic_actuator_a02",
         "mems_comb_drive_electrostatic_actuator_a03"
+      ]
+    },
+    {
+      "pattern": "MEMS 빗살 구동기의 장점, Stiction/횡방향 Pull-in 한계 및 패키징·신뢰성 설계 고려사항을 제시하시오.",
+      "required_anchor_ids": [
+        "mems_comb_drive_electrostatic_actuator_a04",
+        "mems_comb_drive_electrostatic_actuator_a05"
       ]
     }
   ],
   "recommended_outline": [
     {
-      "section": "1. 개요 및 도입 배경",
-      "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+      "section": "1. 정전 구동 원리",
+      "intent": "에너지 변화율 기반 정전기력 수식과 V² 인력 특성을 설명한다.",
       "anchor_refs": [
-        "mems_comb_drive_electrostatic_actuator_a05"
+        "mems_comb_drive_electrostatic_actuator_a01"
       ]
     },
     {
-      "section": "2. 신뢰성 확보 원리 및 표준 비교",
-      "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+      "section": "2. 힘의 평형과 Pull-in 불안정",
+      "intent": "스프링 복원력 평형과 평행판 1/3 임계 변위를 설명한다.",
       "anchor_refs": [
-        "mems_comb_drive_electrostatic_actuator_a01",
-        "mems_comb_drive_electrostatic_actuator_a02",
-        "mems_comb_drive_electrostatic_actuator_a03",
-        "mems_comb_drive_electrostatic_actuator_a04"
+        "mems_comb_drive_electrostatic_actuator_a02"
       ]
     },
     {
-      "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
-      "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
-      "anchor_refs": [
-        "mems_comb_drive_electrostatic_actuator_a02",
-        "mems_comb_drive_electrostatic_actuator_a03",
-        "mems_comb_drive_electrostatic_actuator_a04",
-        "mems_comb_drive_electrostatic_actuator_a05"
-      ]
-    },
-    {
-      "section": "4. 적용 한계 및 결론",
-      "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+      "section": "3. 빗살(Comb-drive) 구조",
+      "intent": "교차 핑거의 일정 ∂C/∂x, 긴 스트로크 및 횡방향 Pull-in을 정리한다.",
       "anchor_refs": [
         "mems_comb_drive_electrostatic_actuator_a03"
+      ]
+    },
+    {
+      "section": "4. 장점, 한계 및 신뢰성 설계",
+      "intent": "저전력·집적화 장점과 Stiction·공차·허메틱 패키징으로 마무리한다.",
+      "anchor_refs": [
+        "mems_comb_drive_electrostatic_actuator_a04",
+        "mems_comb_drive_electrostatic_actuator_a05"
       ]
     }
   ],
   "high_score_points": [
-    "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
-    "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
-    "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+    "F = (1/2)·V²·(∂C/∂x) 수식과 평행판 Pull-in(1/3 gap) vs Comb-drive 일정 힘 특성을 대비한다.",
+    "Stiction·횡방향 Pull-in·습도/입자 단락 대책(SAM 코팅, 스토퍼, 밀봉 패키징)을 연결한다."
   ],
   "common_missing_points": [
-    "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
-    "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
-    "안전계장(SIS) 적용 한계를 구분하지 않음."
+    "Pull-in 임계점(초기 간극의 1/3)을 생략한다.",
+    "Stiction 원인과 습도/패키징 대책을 빠뜨린다."
   ],
   "routing_aliases": [
     "MEMS 빗살 구동 정전 구동기",
@@ -81,15 +77,13 @@
     "mems comb drive electrostatic actuator"
   ],
   "routing_field_points": [
-    "산업용 무선 통신 WirelessHART ISA100.11a",
-    "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
-    "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
-    "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
-    "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
-    "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+    "MEMS 빗살 구동 comb-drive 정전구동기",
+    "F=1/2 V2 dC/dx Pull-in 1/3",
+    "횡방향 Pull-in Stiction 모세관력",
+    "SAM 소수성 코팅 허메틱 패키징",
+    "평행판 스프링 복원력 에칭 공차 공기감쇠"
   ],
   "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_model_answer_sw07_split_phase3"
+    "2026-12-31: 기존 복사 오염 제거 및 고유 주제 내용으로 전면 복구"
   ]
 }

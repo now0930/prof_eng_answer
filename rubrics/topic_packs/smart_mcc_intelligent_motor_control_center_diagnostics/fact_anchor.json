@@ -1,172 +1,237 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "smart_mcc_intelligent_motor_control_center_diagnostics",
-  "title": "스마트 MCC 지능형 전동기 제어반 진단",
+  "title_ko": "스마트 MCC 지능형 전동기 제어반 진단",
   "anchors": [
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "expected": "유선 배선이 어렵거나 비용이 과다한 현장 조건에서 무선 계측을 도입하는 배경과 대표 적용 사례를 설명한다.",
+      "statement": "스마트 MCC(Intelligent Motor Control Center)는 기존의 하드와이어드 릴레이·접점·아날로그 계기 기반 재래식 MCC와 달리, 각 피더 유닛에 마이크로프로세서 기반 지능형 전자 보호계전기·제어기와 산업용 디지털 통신을 통합하여 원격 감시·제어·진단·배선 절감을 달성한다.",
+      "expected": "스마트 MCC 정의와 재래식 하드와이어드 MCC 대비 구조적 차이를 비교한다.",
       "keywords": [
-        "산업용 무선",
-        "배선 비용",
-        "회전 설비",
-        "임시 모니터링",
-        "기설 플랜트"
+        "스마트 MCC 정의",
+        "재래식 MCC 비교",
+        "하드와이어드 배선절감",
+        "지능형 피더 통합"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a01"
+      "core_terms": [
+        "스마트 MCC vs 재래식",
+        "전동기 제어반 디지털화"
+      ],
+      "accepted_explanations": [
+        "다심 제어 케이블을 통신 버스로 대체하고 운전·고장·예방진단 데이터를 실시간 상위 시스템으로 수집한다."
+      ],
+      "rejected_explanations": [
+        "스마트 MCC는 재래식 MCC에 단순 적산전력계만 추가한 것으로 디지털 통신이나 진단 기능이 없다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a02",
-      "statement": "WirelessHART와 ISA100.11a는 IEEE 802.15.4(2.4 GHz ISM) 물리계층 위에서 정밀 시간 동기화된 TDMA(시분할 다중 접속) 슬롯 스케줄링으로 패킷 충돌을 방지하고 저전력 동작을 구현한다.",
-      "expected": "IEEE 802.15.4 기반 TDMA 슬롯 할당과 시간 동기화가 충돌 방지 및 슬립 모드 절전에 기여하는 원리를 설명한다.",
+      "statement": "유닛 구성은 유지보수·교체 신속성을 위한 인출형(Draw-out) 버킷 구조에 차단기/단로기, 전자접촉기, 지능형 모터 보호계전기(EOCR/IMPR/MMPR), 소프트스타터 또는 인버터(VFD), CT/ZCT·전압 검출 및 통신 인터페이스를 모듈화한다.",
+      "expected": "인출형 버킷, 지능형 모터 보호계전기, VFD/소프트스타터 구성을 설명한다.",
       "keywords": [
-        "IEEE 802.15.4",
-        "2.4 GHz",
-        "TDMA",
-        "시간 동기화",
-        "슬롯",
-        "저전력"
+        "인출형 Draw-out 버킷",
+        "지능형 보호계전기 IMPR",
+        "소프트스타터 VFD 통합",
+        "CT ZCT 계측모듈"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a02"
+      "core_terms": [
+        "스마트 MCC 버킷 구성",
+        "EOCR IMPR 모듈화"
+      ],
+      "accepted_explanations": [
+        "인출형 구조는 정비 시 전원을 격리하고 유닛을 신속히 교체해 MTTR을 단축하며 부하 특성에 맞춰 기동 방식을 통합한다."
+      ],
+      "rejected_explanations": [
+        "스마트 MCC는 모든 전동기를 직입기동(DOL)으로만 운전할 수 있으며 VFD나 소프트스타터 통합이 불가능하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a03",
-      "statement": "매 전송마다 주파수 채널을 변경하는 채널 호핑(Channel Hopping)과 간섭 채널을 배제하는 블랙리스팅(Blacklisting)으로 Wi-Fi 등 2.4 GHz 대역 공존 간섭과 다중경로 페이딩을 완화한다.",
-      "expected": "채널 호핑과 블랙리스팅이 Wi-Fi 간섭 및 다중경로 페이딩 환경에서 통신 신뢰성을 높이는 메커니즘을 설명한다.",
+      "statement": "상위 DCS/PLC와의 연동은 Modbus RTU/TCP, Profibus-DP, DeviceNet, EtherNet/IP, Profinet 등 표준 산업용 네트워크를 사용하며, 이중화 토폴로지(링/이중 버스)와 결정적 스캔 주기·주소 관리로 수많은 피더의 입출력 배선·시운전 공수를 크게 줄인다.",
+      "expected": "산업용 네트워크 연동 방식, 이중화 토폴로지 및 배선·시운전 이점을 설명한다.",
       "keywords": [
-        "채널 호핑",
-        "Channel Hopping",
-        "블랙리스팅",
-        "Blacklisting",
-        "Wi-Fi",
-        "간섭"
+        "EtherNet IP Profinet",
+        "Profibus Modbus DeviceNet",
+        "링 이중화 토폴로지",
+        "I O 배선 절감"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a03"
+      "core_terms": [
+        "스마트 MCC 통신 연동",
+        "필드버스 이중화 배선절감"
+      ],
+      "accepted_explanations": [
+        "디지털 통신을 통해 I/O 카드와 제어선 단자대를 대폭 줄이지만, 네트워크 부하와 통신 주소·버전 관리가 필수적이다."
+      ],
+      "rejected_explanations": [
+        "스마트 MCC 통신은 단선이나 스위치 장애에 전혀 영향을 받지 않으므로 이중화 검토가 불필요하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a04",
-      "statement": "자가 구성·자가 치유 메쉬(Self-organizing / Self-healing Mesh) 토폴로지는 각 필드 기기가 라우터 역할을 겸하며, 장애물이나 노드 고장 시 다중 대체 경로로 자동 우회한다.",
-      "expected": "메쉬 네트워크의 다중 경로 이중화, 자가 치유(Self-healing) 및 인접 노드 라우팅 원리를 설명한다.",
+      "statement": "전기적 보호·계측 기능은 열모델(I²t) 기반 과부하, 결상·역상·전류 불평형, 지락(ZCT/잔류전류), 구속(Locked Rotor), 저전류(공회전/건식 운전 검출), 단락 협조 보호 및 전압·전류·역률·유효/무효전력·고조파 계측을 포함한다.",
+      "expected": "열모델 과부하, 결상·역상·지락·구속·저전류 보호 및 전력 계측 기능을 설명한다.",
       "keywords": [
-        "메쉬",
-        "Mesh",
-        "자가 치유",
-        "Self-healing",
-        "다중 경로",
-        "라우팅"
+        "열모델 I2t 과부하",
+        "결상 역상 불평형 지락",
+        "구속 저전류 건식운전",
+        "역률 전력 고조파 계측"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a04"
+      "core_terms": [
+        "전동기 보호 I2t 열모델",
+        "결상 지락 저전류 보호"
+      ],
+      "accepted_explanations": [
+        "단순 과전류 트립뿐 아니라 펌프 공회전(저전류)과 회전기 열이력 모델을 반영해 설비 손상 전에 보호한다."
+      ],
+      "rejected_explanations": [
+        "전동기 보호에서 저전류 감시는 항상 불필요하며 과전류 트립만으로 공회전·밸브 폐쇄 손상을 막을 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a05",
-      "statement": "WirelessHART(IEC 62591)는 기존 HART 자산·명령 체계와 높은 호환성에 초점을 맞추고, ISA100.11a(IEC 62734)는 IPv6/6LoWPAN 기반 객체 지향 구조와 백본 라우터를 통한 다중 프로토콜 확장성을 강조한다.",
-      "expected": "WirelessHART와 ISA100.11a의 표준, 호환성, IPv6/6LoWPAN 및 네트워크 구조 차이를 비교한다.",
+      "statement": "예방진단(PdM) 기능은 기동 전류·기동 시간 추이 감시, 운전 시간·기동 횟수·트립 카운터, 권선·베어링 온도(RTD/PTC), 절연저항·부분방전 온라인 감시, 전류 스펙트럼 분석(MCSA: 회전자 바 손상·편심·베어링 결함 징후)을 통해 계획 보전으로 전환한다.",
+      "expected": "기동 추이, 온도, 절연, MCSA 등 전동기 상태감시·예방진단 항목을 설명한다.",
       "keywords": [
-        "WirelessHART",
-        "ISA100.11a",
-        "IEC 62591",
-        "IEC 62734",
-        "IPv6",
-        "6LoWPAN"
+        "예방진단 MCSA 분석",
+        "기동전류 시간 추이",
+        "권선 베어링 RTD PTC",
+        "절연저항 트립 카운터"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a05"
+      "core_terms": [
+        "스마트 MCC 예방진단",
+        "MCSA 회전자 바 결함"
+      ],
+      "accepted_explanations": [
+        "보호계전기가 수집한 고해상도 전류·온도 트렌드를 누적해 열화와 기계 이상 징후를 사전에 탐지한다."
+      ],
+      "rejected_explanations": [
+        "MCSA나 온도 트렌드는 단순 On/Off 접점만으로 수집 가능해 스마트 보호계전기 계측이 필요 없다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a06",
-      "statement": "현장 설치 전 RF 사이트 서베이(Site Survey)를 통해 금속 배관·탱크 차폐, 다중경로 페이딩, 기존 Wi-Fi/무선 간섭 스펙트럼, 게이트웨이 커버리지와 최소 이웃 노드 수(예: 2~3개 이상)를 검증해야 한다.",
-      "expected": "RF 사이트 서베이의 목적, 금속 구조물 차폐·간섭 측정, 게이트웨이·안테나 배치 기준을 설명한다.",
+      "statement": "고장 시 밀리초(ms) 단위 이벤트 순서 기록(SOE), 트립 직전 전류·전압 파형(Fault Record/Oscillography)과 원인 코드를 저장하고 DCS/SCADA·자산관리시스템(AMS/CMMS)에 자동 연계하여 근본원인 분석(RCA)과 작업지시 생성을 가속화한다.",
+      "expected": "SOE, 트립 파형 저장 및 AMS/CMMS 연계 기반 고장 분석을 설명한다.",
       "keywords": [
-        "사이트 서베이",
-        "Site Survey",
-        "차폐",
-        "다중경로",
-        "페이딩",
-        "게이트웨이",
-        "안테나"
+        "SOE 이벤트 기록",
+        "트립 파형 Fault Record",
+        "AMS CMMS 자산관리",
+        "근본원인 분석 RCA"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a06"
+      "core_terms": [
+        "스마트 MCC SOE 파형",
+        "AMS CMMS 연계 진단"
+      ],
+      "accepted_explanations": [
+        "트립 순간의 전기 파형과 직전 운전 이력이 남으면 재기동 전 과부하·단락·외부 인터록 원인을 정확히 판별할 수 있다."
+      ],
+      "rejected_explanations": [
+        "스마트 MCC 트립 후에는 원인 기록 확인 없이 무조건 즉시 반복 재투입하는 것이 표준 복구 절차이다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a07",
-      "statement": "무선 계기의 배터리 수명은 데이터 갱신 주기(Update Rate), 메쉬 라우팅 홉 부하, 극저온·고온 환경에 크게 좌우되며, 방폭 구역 내 배터리 교체 절차와 예방정비 계획을 수명주기에 반영해야 한다.",
-      "expected": "갱신 주기·라우팅 부하·온도에 따른 배터리 수명 트레이드오프와 방폭 구역 교체·유지보수 계획을 설명한다.",
+      "statement": "통신 장애·마스터 고장 시 각 피더의 사전 설정 안전 동작(Hold Last State / De-energize Fail-safe) 및 현장 수동 전환(Local-Remote) 기능을 정의하고, 비상정지(ESD)·안전 인터록(SIS/SIL)은 통신 네트워크에 단독 의존하지 않고 독립 하드와이어드 회로로 분리한다.",
+      "expected": "통신 단절 Fail-safe 및 하드와이어드 ESD/안전 인터록 분리 원칙을 설명한다.",
       "keywords": [
-        "배터리",
-        "수명",
-        "갱신 주기",
-        "Update Rate",
-        "전력",
-        "방폭",
-        "교체"
+        "통신장애 Fail-safe Hold",
+        "Local Remote 수동전환",
+        "ESD 하드와이어드 분리",
+        "안전 인터록 독립성"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a07"
+      "core_terms": [
+        "통신장애 안전동작",
+        "하드와이어드 ESD 분리"
+      ],
+      "accepted_explanations": [
+        "네트워크 단절 시에도 공정 안전이 유지되도록 비상정지와 필수 보호 기능은 유닛 내 로컬 보호 또는 독립 유선 회로로 처리한다."
+      ],
+      "rejected_explanations": [
+        "비상정지(ESD)와 SIL 안전 인터록은 일반 비안전 스마트 MCC 통신 버스 하나로만 구성해도 완전히 독립적이다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a08",
-      "statement": "산업용 무선은 AES-128 암호화·메시지 무결성 검증, Join Key·Network Key·Session Key 계층 키 관리, 화이트리스트 기반 접근 제어와 게이트웨이 경계 보안을 적용한다.",
-      "expected": "AES-128 암호화, 키 계층 관리(Join/Network/Session Key) 및 게이트웨이 보안 경계를 설명한다.",
+      "statement": "전기 안전 설계는 아크플래시(Arc Flash) 위험 저감을 위한 원격 조작·폐문 상태 인출(Racking), 내부 아크 방지 등급(IEC 61439/61641), 절연 모선·셔터·격실 분리, 아크 검출 광센서 계전기, 에너지 표지 및 LOTO(Lock-Out Tag-Out) 절차를 포함한다.",
+      "expected": "아크플래시 저감 설계, 원격 조작/인출, 내부 아크 등급 및 LOTO를 설명한다.",
       "keywords": [
-        "AES-128",
-        "암호화",
-        "Join Key",
-        "보안",
-        "키 관리",
-        "게이트웨이"
+        "아크플래시 저감 설계",
+        "폐문 인출 원격조작",
+        "내부아크 IEC 61641",
+        "LOTO 전기안전 격실"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a08"
+      "core_terms": [
+        "스마트 MCC 아크플래시",
+        "원격 조작 LOTO 안전"
+      ],
+      "accepted_explanations": [
+        "스마트 MCC의 원격 계측·조작으로 작업자가 도어를 열지 않고 점검할 수 있어 아크플래시 노출 빈도가 크게 낮아진다."
+      ],
+      "rejected_explanations": [
+        "스마트 MCC는 디지털 통신을 쓰므로 아크플래시 보호구나 LOTO 격리 절차 없이 활선 도어 개방 작업이 안전하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a09",
-      "statement": "산업용 무선은 가변 지연, 갱신 주기 제약, 배터리 의존성 때문에 안전계장시스템(SIS/ESD)이나 밀리초급 고속 폐루프 제어에는 부적합하며, 공정 모니터링·자산 진단·저속 보조 제어에 적용한다.",
-      "expected": "SIS/ESD 및 고속 폐루프 제어에 무선을 배제해야 하는 이유와 적정 적용 범위(모니터링·저속 제어)를 구분한다.",
+      "statement": "VFD·소프트스타터가 밀집된 MCC는 스위칭 고조파(입력 리액터·필터 검토), 반 내 발열·환기·냉각 설계, PE/EMC 접지 본딩, 동력 케이블과 통신·계측 케이블의 트레이 분리 및 직교 교차 시공을 반영해 오동작과 통신 에러를 예방한다.",
+      "expected": "고조파·발열·환기·EMC 접지·동력/통신 분리 시공 대책을 제시한다.",
       "keywords": [
-        "SIS",
-        "ESD",
-        "안전계장",
-        "폐루프",
-        "모니터링",
-        "지연",
-        "적용 한계"
+        "VFD 고조파 입력리액터",
+        "MCC 발열 환기 냉각",
+        "EMC 접지 본딩",
+        "동력 통신 케이블 분리"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a09"
+      "core_terms": [
+        "스마트 MCC 열관리 고조파",
+        "EMC 케이블 이격 시공"
+      ],
+      "accepted_explanations": [
+        "고조파 발열과 스위칭 노이즈가 지능형 계전기 통신 패킷 손실이나 오트립을 유발하므로 전력-신호 이격과 접지가 중요하다."
+      ],
+      "rejected_explanations": [
+        "동력 VFD 출력선과 스마트 MCC 필드버스 통신선을 같은 덕트에 밀착 병행 포설하면 노이즈가 상쇄된다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "smart_mcc_intelligent_motor_control_center_diagnostics_a10",
-      "statement": "게이트웨이와 네트워크 매니저는 무선망의 단일 장애점(SPOF)이 될 수 있으므로 이중화(Redundancy)를 고려하고, RSSI·경로 안정도·배터리 잔량·재전송률을 상시 감시해야 한다.",
-      "expected": "게이트웨이 이중화와 RSSI·배터리·통신 품질 지표 기반의 운영 유지보수 방안을 제시한다.",
+      "statement": "도입 타당성은 높은 초기 패널·네트워크·교육 비용(CAPEX) 대비 배선·단자대·시운전 시간 절감과 예기치 않은 다운타임 축소(OPEX)를 반영한 생애주기비용(LCC)으로 평가하며, Brownfield 단계 개조 및 OT 사이버보안(계정·포트 통제·펌웨어 검증)을 병행한다.",
+      "expected": "LCC 경제성(CAPEX vs OPEX), Brownfield 개조 및 OT 사이버보안을 설명한다.",
       "keywords": [
-        "게이트웨이",
-        "이중화",
-        "SPOF",
-        "RSSI",
-        "배터리 잔량",
-        "경로 안정도"
+        "생애주기비용 LCC 평가",
+        "CAPEX OPEX 다운타임",
+        "Brownfield 단계 개조",
+        "OT 사이버보안 통제"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "smart_mcc_intelligent_motor_control_center_diagnostics_a10"
+      "core_terms": [
+        "스마트 MCC LCC 경제성",
+        "OT 사이버보안 펌웨어"
+      ],
+      "accepted_explanations": [
+        "핵심 공정 피더부터 단계적으로 스마트 유닛으로 전환하고 네트워크 분리·접근통제·펌웨어 서명 검증을 적용한다."
+      ],
+      "rejected_explanations": [
+        "스마트 MCC는 외부/상위 네트워크와 연결되므로 별도 계정 관리나 OT 보안 대책 없이 기본 비밀번호로 운영해도 된다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

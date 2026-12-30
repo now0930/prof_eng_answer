@@ -1,188 +1,122 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "photodiode_light_sensor_operation_modes",
-  "title": "포토다이오드 광센서 동작 모드",
+  "title_ko": "포토다이오드 광센서 동작 모드",
   "anchors": [
     {
-      "id": "photodiode_light_sensor_operation_modes_a01",
-      "name": "포토다이오드의 기본 원리",
-      "expected": "p-n 접합에 빛이 입사하면 전자-정공 쌍이 생성되고 광전류가 발생하여 광량을 전기신호로 변환함을 설명해야 한다.",
-      "core_terms": [
-        "포토다이오드",
-        "원리",
-        "p-n",
-        "접합에",
-        "빛이",
-        "입사하면",
-        "전자-정공",
-        "쌍이"
-      ],
-      "support_terms": [
-        "생성되고",
-        "광전류",
-        "photovoltaic mode",
-        "transimpedance amplifier",
-        "photodiode",
-        "photoconductive mode",
-        "reverse bias",
-        "responsivity",
-        "dark current",
-        "bandwidth",
-        "ambient light shielding",
-        "optical filter",
-        "전류"
-      ],
       "anchor_id": "photodiode_light_sensor_operation_modes_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "포토다이오드는 p-n 또는 p-i-n 접합 공핍층에 밴드갭 이상의 에너지를 갖는 광자가 입사할 때 전자-정공 쌍(EHP)이 생성되고, 내부/외부 전계에 의해 분리되어 입사 광량에 비례하는 광전류를 출력하는 반도체 광검출 소자이다.",
+      "expected": "p-n 접합에 빛이 입사하면 전자-정공 쌍이 생성되고 광전류가 발생하여 광량을 전기신호로 변환함을 설명해야 한다.",
+      "keywords": [
+        "포토다이오드 광전변환",
+        "전자 정공 쌍 EHP",
+        "밴드갭 광자 흡수",
+        "광전류 선형 비례"
+      ],
+      "core_terms": [
+        "포토다이오드 p-n EHP",
+        "광자 밴드갭 광전류"
+      ],
+      "accepted_explanations": [
+        "반도체 재질(Si, InGaAs 등)의 밴드갭이 검출 가능 파장 범위를 결정하며 광전류는 넓은 동적 범위에서 입사 광력에 비례한다."
+      ],
+      "rejected_explanations": [
+        "포토다이오드는 빛의 파장과 무관하게 밴드갭보다 낮은 에너지의 광자로도 동일한 전자-정공 쌍을 생성한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "photodiode_light_sensor_operation_modes_a02",
-      "name": "극성과 p-n 접합 구조",
-      "expected": "p형 영역은 양극, n형 영역은 음극이며 실제 회로에서는 패키지 마킹과 데이터시트로 극성을 확인해야 함을 설명해야 한다.",
-      "core_terms": [
-        "극성",
-        "p-n",
-        "접합",
-        "구조",
-        "p형",
-        "p",
-        "영역",
-        "양극",
-        "음극",
-        "실제"
-      ],
-      "support_terms": [
-        "n형",
-        "회로",
-        "패키지",
-        "photoconductive mode",
-        "bandwidth",
-        "photodiode",
-        "photovoltaic mode",
-        "reverse bias",
-        "responsivity",
-        "dark current",
-        "transimpedance amplifier",
-        "ambient light shielding",
-        "optical filter"
-      ],
       "anchor_id": "photodiode_light_sensor_operation_modes_a02",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "포토다이오드는 p형 영역이 애노드(양극), n형 영역이 캐소드(음극)로 일반 다이오드와 극성 구조가 같으며, 공핍층에서 생성된 캐리어가 전계로 분리되므로 광전류는 역방향(캐소드→애노드)으로 흐르고 실제 설계 시 패키지 마킹과 데이터시트로 극성을 반드시 확인해야 한다.",
+      "expected": "p형 영역은 양극, n형 영역은 음극이며 실제 회로에서는 패키지 마킹과 데이터시트로 극성을 확인해야 함을 설명해야 한다.",
+      "keywords": [
+        "p형 애노드 n형 캐소드",
+        "광전류 역방향 흐름",
+        "패키지 극성 확인",
+        "PIN 공핍층 확장"
+      ],
+      "core_terms": [
+        "포토다이오드 극성 구조",
+        "역방향 광전류 방향"
+      ],
+      "accepted_explanations": [
+        "광전류는 순방향 전류와 반대 방향으로 흐르므로 TIA 반전 입력 연결 시 출력 전압 부호와 전원 레일을 데이터시트로 검증한다."
+      ],
+      "rejected_explanations": [
+        "포토다이오드는 양극·음극 구분이 없는 완전 대칭 소자이므로 극성을 반대로 배선해도 동일하게 동작한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "photodiode_light_sensor_operation_modes_a03",
-      "name": "등가회로 구성",
-      "expected": "광전류원, 다이오드, 암전류, 접합 커패시턴스, 부하저항으로 포토다이오드의 정적·동적 특성을 설명할 수 있어야 한다.",
-      "core_terms": [
-        "등가회로",
-        "광전류원",
-        "다이오드",
-        "암전류",
-        "접합",
-        "커패시턴스",
-        "부하저항",
-        "포토다이오드"
-      ],
-      "support_terms": [
-        "정적·동적",
-        "reverse bias",
-        "ambient light shielding",
-        "photodiode",
-        "광전류",
-        "접합 커패시턴스",
-        "photovoltaic mode",
-        "photoconductive mode",
-        "responsivity",
-        "dark current",
-        "transimpedance amplifier",
-        "bandwidth",
-        "optical filter"
-      ],
       "anchor_id": "photodiode_light_sensor_operation_modes_a03",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "포토다이오드의 등가회로는 이상적 광전류원(I_p)에 병렬로 이상 다이오드, 병렬 분로 저항(R_sh: 무바이어스 열잡음·누설전류 영향, 역바이어스 암전류는 접합 생성-재결합 전류도 동시 기여), 접합 커패시턴스(C_j: 대역폭·응답속도 제한)가 연결되고, 직렬로 직렬 저항(R_s)이 결합된 모델로 정적·동적 특성을 해석한다.",
+      "expected": "광전류원, 다이오드, 암전류(분로저항), 접합 커패시턴스, 직렬/부하저항으로 포토다이오드의 정적·동적 특성을 설명할 수 있어야 한다.",
+      "keywords": [
+        "포토다이오드 등가회로",
+        "광전류원 분로저항 Rsh",
+        "접합 커패시턴스 Cj",
+        "직렬저항 Rs 시정수"
+      ],
+      "core_terms": [
+        "등가회로 Rsh Cj",
+        "접합용량 응답속도 제한"
+      ],
+      "accepted_explanations": [
+        "대면적 소자일수록 C_j가 커져 RC 시정수가 증가하므로 고속 응답에는 소면적·PIN 구조·저부하 저항(TIA)이 유리하다."
+      ],
+      "rejected_explanations": [
+        "포토다이오드 접합 커패시턴스 C_j는 고속 변조 광신호의 대역폭을 항상 무한대로 확장시켜 준다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "photodiode_light_sensor_operation_modes_a04",
-      "name": "광전지 모드와 광전도 모드",
-      "expected": "광전지 모드는 무바이어스 또는 제로바이어스 동작이고, 광전도 모드는 역바이어스 동작이며 응답속도와 노이즈 특성이 다름을 설명해야 한다.",
-      "core_terms": [
-        "광전지",
-        "모드",
-        "광전도",
-        "무바이어스",
-        "제로바이어스",
-        "역바이어스",
-        "응답속도",
-        "노이즈"
-      ],
-      "support_terms": [
-        "responsivity",
-        "optical filter",
-        "photodiode",
-        "광전지 모드",
-        "광전도 모드",
-        "photovoltaic mode",
-        "photoconductive mode",
-        "reverse bias",
-        "dark current",
-        "transimpedance amplifier",
-        "bandwidth",
-        "ambient light shielding",
-        "p"
-      ],
       "anchor_id": "photodiode_light_sensor_operation_modes_a04",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "동작 모드는 무바이어스(0V)로 동작하는 광전지 모드(Photovoltaic: 암전류 최소·낮은 1/f 잡음·고정밀 저조도 측정에 유리, C_j 커서 저속)와 역바이어스를 인가하는 광전도 모드(Photoconductive: 공핍층 확장으로 C_j 감소·고속 응답에 유리, 암전류와 샷 잡음 증가)로 구분한다.",
+      "expected": "광전지 모드는 무바이어스/제로바이어스, 광전도 모드는 역바이어스 동작이며 응답속도와 잡음 특성이 다름을 설명해야 한다.",
+      "keywords": [
+        "광전지 모드 무바이어스",
+        "광전도 모드 역바이어스",
+        "암전류 잡음 최소화",
+        "고속 응답 Cj 감소"
+      ],
+      "core_terms": [
+        "Photovoltaic vs Photoconductive",
+        "무바이어스 vs 역바이어스"
+      ],
+      "accepted_explanations": [
+        "정밀 DC/저속 미소 광량 계측은 광전지 모드를, 고속 펄스·광통신 수신은 역바이어스 광전도 모드를 선택한다."
+      ],
+      "rejected_explanations": [
+        "역바이어스 광전도 모드는 광전지 모드보다 암전류가 항상 더 작아 저조도 정밀 측정에 유리하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "photodiode_light_sensor_operation_modes_a05",
-      "name": "설계 고려사항",
-      "expected": "암전류, 접합 커패시턴스, 역바이어스 전압, 온도 drift, 응답속도, 증폭기 회로가 측정 정확도와 동특성에 영향을 줌을 설명해야 한다.",
-      "core_terms": [
-        "설계",
-        "고려사항",
-        "암전류",
-        "접합",
-        "커패시턴스",
-        "역바이어스",
-        "전압",
-        "온도",
-        "drift",
-        "응답속도"
-      ],
-      "support_terms": [
-        "dark current",
-        "photodiode",
-        "접합 커패시턴스",
-        "photovoltaic mode",
-        "photoconductive mode",
-        "reverse bias",
-        "responsivity",
-        "transimpedance amplifier",
-        "bandwidth",
-        "ambient light shielding",
-        "optical filter",
-        "전류"
-      ],
       "anchor_id": "photodiode_light_sensor_operation_modes_a05",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "회로 설계 시 암전류의 지수적 온도 상승, 접합 커패시턴스(C_j)와 귀환 커패시턴스(C_f)에 의한 TIA 발진 방지(위상 보상), 분로 저항 열잡음, 응답속도-감도 트레이드오프, 광학 파장 감도(Responsivity) 및 외란광 차폐를 함께 고려한다.",
+      "expected": "암전류, 접합 커패시턴스, 역바이어스 전압, 온도 drift, 응답속도, 증폭기 회로가 측정 정확도와 동특성에 영향을 줌을 설명해야 한다.",
+      "keywords": [
+        "암전류 온도 드리프트",
+        "TIA 위상보상 발진방지",
+        "응답속도 감도 트레이드오프",
+        "분광 감도 Responsivity"
+      ],
+      "core_terms": [
+        "TIA 보상 커패시터 Cf",
+        "암전류 온도 드리프트"
+      ],
+      "accepted_explanations": [
+        "TIA 귀환 저항 R_f에 병렬 보상 커패시터 C_f를 추가해 C_j가 만드는 폴을 안정화하고, 온도 상승 시 암전류 오프셋을 보상한다."
+      ],
+      "rejected_explanations": [
+        "TIA 귀환 저항 R_f를 키우면 이득과 함께 대역폭도 무제한 커지며 발진 위험은 사라진다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

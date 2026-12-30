@@ -5,73 +5,83 @@
   "question_type": "PRINCIPLE_INTERPRETATION",
   "expected_question_patterns": [
     {
-      "id": "ram_memory_architecture_timing_reliability_design_a01",
-      "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+      "pattern": "RAM 메모리 구조 타이밍과 신뢰성 설계에 대하여 설명하시오.",
       "required_anchor_ids": [
+        "ram_memory_architecture_timing_reliability_design_a01",
         "ram_memory_architecture_timing_reliability_design_a02",
         "ram_memory_architecture_timing_reliability_design_a03",
         "ram_memory_architecture_timing_reliability_design_a04",
         "ram_memory_architecture_timing_reliability_design_a05",
-        "ram_memory_architecture_timing_reliability_design_a06"
-      ]
-    },
-    {
-      "id": "ram_memory_architecture_timing_reliability_design_a03",
-      "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
-      "required_anchor_ids": [
-        "ram_memory_architecture_timing_reliability_design_a04",
-        "ram_memory_architecture_timing_reliability_design_a05",
-        "ram_memory_architecture_timing_reliability_design_a06",
         "ram_memory_architecture_timing_reliability_design_a07",
         "ram_memory_architecture_timing_reliability_design_a08"
       ]
-    }
-  ],
-  "recommended_outline": [
+    },
     {
-      "section": "1. 개요 및 도입 배경",
-      "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
-      "anchor_refs": [
+      "pattern": "SRAM과 DRAM의 셀 구조, 리프레시 및 파괴적 읽기, Bank/Row Buffer 구조와 주요 타이밍 파라미터(tRCD, CL, tRP, tRAS)를 설명하시오.",
+      "required_anchor_ids": [
+        "ram_memory_architecture_timing_reliability_design_a01",
+        "ram_memory_architecture_timing_reliability_design_a02",
+        "ram_memory_architecture_timing_reliability_design_a03",
+        "ram_memory_architecture_timing_reliability_design_a04",
         "ram_memory_architecture_timing_reliability_design_a05"
       ]
     },
     {
-      "section": "2. 신뢰성 확보 원리 및 표준 비교",
-      "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
-      "anchor_refs": [
+      "pattern": "산업용 실시간 제어기 RAM의 소프트/하드 에러 대응(SECDED ECC, 스크러빙, March C-), 캐시 일관성 및 전원·열·EMC 설계를 제시하시오.",
+      "required_anchor_ids": [
         "ram_memory_architecture_timing_reliability_design_a06",
-        "ram_memory_architecture_timing_reliability_design_a07",
-        "ram_memory_architecture_timing_reliability_design_a08",
-        "ram_memory_architecture_timing_reliability_design_a09"
-      ]
-    },
-    {
-      "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
-      "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
-      "anchor_refs": [
         "ram_memory_architecture_timing_reliability_design_a07",
         "ram_memory_architecture_timing_reliability_design_a08",
         "ram_memory_architecture_timing_reliability_design_a09",
         "ram_memory_architecture_timing_reliability_design_a10"
       ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. SRAM/DRAM 셀 구조 및 리프레시",
+      "intent": "6T vs 1T1C 구조, 누설·리프레시, 파괴적 읽기/복원을 설명한다.",
+      "anchor_refs": [
+        "ram_memory_architecture_timing_reliability_design_a01",
+        "ram_memory_architecture_timing_reliability_design_a02"
+      ]
     },
     {
-      "section": "4. 적용 한계 및 결론",
-      "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+      "section": "2. 메모리 계층, 타이밍 및 DDR 인터페이스",
+      "intent": "Bank/Row Buffer, tRCD/CL/tRP/tRAS, DDR·ODT 신호무결성을 정리한다.",
       "anchor_refs": [
-        "ram_memory_architecture_timing_reliability_design_a08"
+        "ram_memory_architecture_timing_reliability_design_a03",
+        "ram_memory_architecture_timing_reliability_design_a04",
+        "ram_memory_architecture_timing_reliability_design_a05"
+      ]
+    },
+    {
+      "section": "3. 실시간 제어기 배치 및 에러 모델",
+      "intent": "WCET·TCM·캐시 일관성과 소프트(SEU)/하드 에러 결함 모델을 구분한다.",
+      "anchor_refs": [
+        "ram_memory_architecture_timing_reliability_design_a06",
+        "ram_memory_architecture_timing_reliability_design_a07"
+      ]
+    },
+    {
+      "section": "4. 신뢰성 보호, 자가진단 및 하드웨어 설계",
+      "intent": "Parity/ECC/스크러빙, March C-, PDN·열·FRAM 백업으로 마무리한다.",
+      "anchor_refs": [
+        "ram_memory_architecture_timing_reliability_design_a08",
+        "ram_memory_architecture_timing_reliability_design_a09",
+        "ram_memory_architecture_timing_reliability_design_a10"
       ]
     }
   ],
   "high_score_points": [
-    "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
-    "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
-    "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+    "DRAM 파괴적 읽기와 tREFI/tRFC·온도 의존성, Row Hit/Miss 지연 차이를 정확히 설명한다.",
+    "CL/tRCD/tRP/tRAS를 절대 시간(ns) 관점과 실시간 WCET 결정성에 연결한다.",
+    "Parity vs SECDED ECC vs 스크러빙과 March C- 자가진단을 안전 요구(DC)와 결합한다."
   ],
   "common_missing_points": [
-    "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
-    "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
-    "안전계장(SIS) 적용 한계를 구분하지 않음."
+    "DRAM의 파괴적 읽기 후 복원(Restore) 과정을 빠뜨린다.",
+    "ECC만 언급하고 장기 1비트 오류 누적을 막는 스크러빙을 누락한다.",
+    "고온에서의 리프레시 주기 단축과 비휘발성 백업 대책을 생략한다."
   ],
   "routing_aliases": [
     "RAM 메모리 구조 타이밍과 신뢰성 설계",
@@ -81,15 +91,13 @@
     "ram memory architecture timing reliability design"
   ],
   "routing_field_points": [
-    "산업용 무선 통신 WirelessHART ISA100.11a",
-    "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
-    "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
-    "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
-    "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
-    "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+    "SRAM 6T DRAM 1T1C 리프레시 파괴적 읽기",
+    "Bank Row Buffer tRCD tCAS CL tRP tRAS DDR ODT",
+    "SEU 소프트에러 하드웨어 Stuck-at",
+    "SECDED ECC 스크러빙 March C- IEC61508 FRAM",
+    "DMA 캐시일관성 TCM 고온 리프레시 디레이팅"
   ],
   "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_model_answer_sw07_split_phase3"
+    "2026-12-31: 기존 복사 오염 제거 및 고유 주제 내용으로 전면 복구"
   ]
 }

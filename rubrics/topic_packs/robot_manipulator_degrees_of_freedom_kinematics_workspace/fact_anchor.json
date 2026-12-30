@@ -1,172 +1,237 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace",
-  "title": "로봇 매니퓰레이터 자유도와 기구학 작업공간",
+  "title_ko": "로봇 매니퓰레이터 자유도와 기구학 작업공간",
   "anchors": [
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "expected": "유선 배선이 어렵거나 비용이 과다한 현장 조건에서 무선 계측을 도입하는 배경과 대표 적용 사례를 설명한다.",
+      "statement": "자유도(DOF)는 로봇 매니퓰레이터의 위치와 자세를 독립적으로 결정하는 관절 변수의 최소 수이며, 3차원 공간에서 임의의 위치(3: x, y, z)와 자세(3: roll, pitch, yaw)를 모두 달성하려면 최소 6자유도가 필요하다. 7자유도 이상은 여유자유도(Redundant DOF)로 장애물·특이점 회피에 유리하다.",
+      "expected": "자유도(DOF) 정의, 6자유도 필요성 및 여유자유도의 장점을 설명한다.",
       "keywords": [
-        "산업용 무선",
-        "배선 비용",
-        "회전 설비",
-        "임시 모니터링",
-        "기설 플랜트"
+        "자유도 DOF 정의",
+        "위치3 자세3 6자유도",
+        "여유자유도 Redundant",
+        "장애물 특이점 회피"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a01"
+      "core_terms": [
+        "6자유도 위치 자세",
+        "여유자유도 활용"
+      ],
+      "accepted_explanations": [
+        "평면 작업은 3자유도, 임의 3D 위치·자세 작업은 6자유도가 기본이며 추가 자유도로 자세 최적화와 회피가 가능하다."
+      ],
+      "rejected_explanations": [
+        "3차원 공간에서 임의의 위치와 자세를 동시에 독립 제어하는 데는 3자유도만으로 항상 충분하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a02",
-      "statement": "WirelessHART와 ISA100.11a는 IEEE 802.15.4(2.4 GHz ISM) 물리계층 위에서 정밀 시간 동기화된 TDMA(시분할 다중 접속) 슬롯 스케줄링으로 패킷 충돌을 방지하고 저전력 동작을 구현한다.",
-      "expected": "IEEE 802.15.4 기반 TDMA 슬롯 할당과 시간 동기화가 충돌 방지 및 슬립 모드 절전에 기여하는 원리를 설명한다.",
+      "statement": "기구학적 구조는 직교(Cartesian), 원통(Cylindrical), 구면(Spherical), SCARA(수평면 고속 조립·수직 고강성), 수직다관절(Articulated, 6축 범용), 병렬/델타(저관성·고속·좁은 작업공간)로 구분되며, 강성·속도·작업공간 대비 설치면적에 따라 선정한다.",
+      "expected": "주요 매니퓰레이터 기구 구조의 특징, 장단점 및 적용 공정을 비교한다.",
       "keywords": [
-        "IEEE 802.15.4",
-        "2.4 GHz",
-        "TDMA",
-        "시간 동기화",
-        "슬롯",
-        "저전력"
+        "직교 원통 구면 SCARA",
+        "수직다관절 6축",
+        "병렬 델타 로봇",
+        "강성 속도 작업공간"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a02"
+      "core_terms": [
+        "SCARA 수직다관절 병렬",
+        "직렬 vs 병렬 구조"
+      ],
+      "accepted_explanations": [
+        "직렬 구조는 작업공간이 넓으나 처짐·오차가 누적되고, 병렬 구조는 강성·속도가 높으나 작업공간이 제한적이다."
+      ],
+      "rejected_explanations": [
+        "병렬 델타 로봇은 동일 풋프린트의 수직다관절 로봇보다 작업공간이 훨씬 넓고 회전 범위가 크다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a03",
-      "statement": "매 전송마다 주파수 채널을 변경하는 채널 호핑(Channel Hopping)과 간섭 채널을 배제하는 블랙리스팅(Blacklisting)으로 Wi-Fi 등 2.4 GHz 대역 공존 간섭과 다중경로 페이딩을 완화한다.",
-      "expected": "채널 호핑과 블랙리스팅이 Wi-Fi 간섭 및 다중경로 페이딩 환경에서 통신 신뢰성을 높이는 메커니즘을 설명한다.",
+      "statement": "링크 간 좌표계 관계는 회전행렬과 위치벡터를 결합한 4×4 동차변환행렬(Homogeneous Transformation)로 표현하며, Denavit-Hartenberg(D-H) 4개 파라미터(링크 길이 a, 링크 비틀림 α, 링크 오프셋 d, 관절각 θ)를 연쇄 곱하여 베이스에서 말단장치까지의 변환을 체계화한다.",
+      "expected": "4×4 동차변환행렬과 D-H 파라미터 4요소의 기구학 모델링을 설명한다.",
       "keywords": [
-        "채널 호핑",
-        "Channel Hopping",
-        "블랙리스팅",
-        "Blacklisting",
-        "Wi-Fi",
-        "간섭"
+        "동차변환행렬 4x4",
+        "Denavit-Hartenberg D-H",
+        "링크 파라미터 a alpha d theta",
+        "연쇄 행렬 곱"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a03"
+      "core_terms": [
+        "동차변환 D-H 파라미터",
+        "좌표계 연쇄 변환"
+      ],
+      "accepted_explanations": [
+        "D-H 규약은 인접 링크 좌표계 배치를 통일해 직렬 매니퓰레이터의 기구학을 최소 파라미터로 기술할 수 있게 한다."
+      ],
+      "rejected_explanations": [
+        "D-H 모델에서 3차원 공간의 일반 인접 링크 관계는 파라미터 1개만으로 항상 유일하게 표현된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a04",
-      "statement": "자가 구성·자가 치유 메쉬(Self-organizing / Self-healing Mesh) 토폴로지는 각 필드 기기가 라우터 역할을 겸하며, 장애물이나 노드 고장 시 다중 대체 경로로 자동 우회한다.",
-      "expected": "메쉬 네트워크의 다중 경로 이중화, 자가 치유(Self-healing) 및 인접 노드 라우팅 원리를 설명한다.",
+      "statement": "정기구학(Forward Kinematics)은 주어진 관절 변수 벡터(q)로부터 D-H 변환행렬의 연쇄 곱을 통해 말단장치(End-effector)의 위치와 자세를 구하는 문제로, 직렬 매니퓰레이터에서 해가 유일(Unique)하고 계산이 비교적 단순하다.",
+      "expected": "정기구학의 입력·출력, 해의 유일성 및 계산 특성을 설명한다.",
       "keywords": [
-        "메쉬",
-        "Mesh",
-        "자가 치유",
-        "Self-healing",
-        "다중 경로",
-        "라우팅"
+        "정기구학 Forward Kinematics",
+        "관절변수 말단위치",
+        "해의 유일성",
+        "변환행렬 연쇄곱"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a04"
+      "core_terms": [
+        "정기구학 유일해",
+        "FK 관절 to 작업공간"
+      ],
+      "accepted_explanations": [
+        "엔코더로 측정한 관절각을 대입하면 말단장치의 현재 3D 위치·자세를 유일하게 계산한다."
+      ],
+      "rejected_explanations": [
+        "직렬 매니퓰레이터의 정기구학은 일반적으로 무수히 많은 서로 다른 말단장치 위치를 해로 가진다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a05",
-      "statement": "WirelessHART(IEC 62591)는 기존 HART 자산·명령 체계와 높은 호환성에 초점을 맞추고, ISA100.11a(IEC 62734)는 IPv6/6LoWPAN 기반 객체 지향 구조와 백본 라우터를 통한 다중 프로토콜 확장성을 강조한다.",
-      "expected": "WirelessHART와 ISA100.11a의 표준, 호환성, IPv6/6LoWPAN 및 네트워크 구조 차이를 비교한다.",
+      "statement": "역기구학(Inverse Kinematics)은 목표 말단장치 위치·자세로부터 필요한 관절 변수를 구하는 비선형 문제로, 해가 존재하지 않거나 복수 해(Elbow-up/down, Wrist flip 등)가 존재할 수 있으며 해석적(Closed-form, 고속·정확) 또는 수치적(Jacobian 반복법, 범용) 해법과 최적 해 선택 기준이 필요하다.",
+      "expected": "역기구학의 다중 해/무해 특성, 해석적 vs 수치적 해법 및 선택 기준을 설명한다.",
       "keywords": [
-        "WirelessHART",
-        "ISA100.11a",
-        "IEC 62591",
-        "IEC 62734",
-        "IPv6",
-        "6LoWPAN"
+        "역기구학 Inverse Kinematics",
+        "다중해 Elbow-up down",
+        "해석적 수치적 해법",
+        "관절 이동 최소화"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a05"
+      "core_terms": [
+        "역기구학 다중해",
+        "해석적 vs 수치적 IK"
+      ],
+      "accepted_explanations": [
+        "다중 해 중 현재 자세와의 관절 이동량 최소화, 관절 한계·충돌 회피, 특이점 거리를 고려해 연속적인 해를 선택한다."
+      ],
+      "rejected_explanations": [
+        "6축 매니퓰레이터의 역기구학은 작업공간 내 모든 목표점에 대해 항상 단일한 유일해를 갖는다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a06",
-      "statement": "현장 설치 전 RF 사이트 서베이(Site Survey)를 통해 금속 배관·탱크 차폐, 다중경로 페이딩, 기존 Wi-Fi/무선 간섭 스펙트럼, 게이트웨이 커버리지와 최소 이웃 노드 수(예: 2~3개 이상)를 검증해야 한다.",
-      "expected": "RF 사이트 서베이의 목적, 금속 구조물 차폐·간섭 측정, 게이트웨이·안테나 배치 기준을 설명한다.",
+      "statement": "야코비안(Jacobian) 행렬 J(q)는 관절 속도와 말단장치 선속도·각속도 사이의 미분 사상(v = J·q̇)을 나타내며, 가상일 원리에 따라 전치행렬 Jᵀ는 말단장치 외력/모멘트와 정적 관절 토크 관계(τ = Jᵀ·F)를 연결한다.",
+      "expected": "야코비안의 속도 변환(J)과 정역학 힘-토크 변환(Jᵀ) 의미를 설명한다.",
       "keywords": [
-        "사이트 서베이",
-        "Site Survey",
-        "차폐",
-        "다중경로",
-        "페이딩",
-        "게이트웨이",
-        "안테나"
+        "야코비안 행렬 Jacobian",
+        "관절속도 말단속도",
+        "전치행렬 J^T 토크",
+        "가상일 원리"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a06"
+      "core_terms": [
+        "야코비안 v=Jqdot",
+        "정역학 토크 τ=J^T F"
+      ],
+      "accepted_explanations": [
+        "야코비안은 속도 제어, 힘/임피던스 제어, 조작성 지수(Manipulability) 및 특이점 해석의 핵심 수학 도구이다."
+      ],
+      "rejected_explanations": [
+        "말단장치에 작용하는 힘 F와 관절 토크 τ의 관계는 야코비안 역행렬 τ = J⁻¹·F로 주어진다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a07",
-      "statement": "무선 계기의 배터리 수명은 데이터 갱신 주기(Update Rate), 메쉬 라우팅 홉 부하, 극저온·고온 환경에 크게 좌우되며, 방폭 구역 내 배터리 교체 절차와 예방정비 계획을 수명주기에 반영해야 한다.",
-      "expected": "갱신 주기·라우팅 부하·온도에 따른 배터리 수명 트레이드오프와 방폭 구역 교체·유지보수 계획을 설명한다.",
+      "statement": "특이점(Singularity)은 야코비안이 랭크 결손(Rank Deficiency, 6축의 경우 det(J)=0)이 되는 자세로 경계 특이점(완전 신전/접힘), 내부 특이점, 손목 특이점(4·6축 정렬)이 있다. 이 근처에서는 유한한 말단 속도를 내기 위해 관절 속도가 발산하고 자유도 손실·제어 불안정이 발생하므로 경로 회피·감쇠 최소자승법(DLS)으로 대응한다.",
+      "expected": "특이점 정의(det(J)=0), 유형, 물리적 현상 및 회피/완화 대책을 설명한다.",
       "keywords": [
-        "배터리",
-        "수명",
-        "갱신 주기",
-        "Update Rate",
-        "전력",
-        "방폭",
-        "교체"
+        "특이점 Singularity detJ=0",
+        "경계 내부 손목특이점",
+        "관절속도 발산 자유도손실",
+        "감쇠 최소자승 DLS"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a07"
+      "core_terms": [
+        "야코비안 랭크 결손",
+        "손목 경계 특이점 회피"
+      ],
+      "accepted_explanations": [
+        "손목 5축이 0° 근처일 때 직교 직선 보간을 수행하면 4·6축이 급회전하므로 자세 조정이나 DLS 보간을 적용한다."
+      ],
+      "rejected_explanations": [
+        "특이점은 관절 모터 토크를 키우기만 하면 자유도 손실 없이 모든 방향으로 자유롭게 움직일 수 있는 최적 자세이다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a08",
-      "statement": "산업용 무선은 AES-128 암호화·메시지 무결성 검증, Join Key·Network Key·Session Key 계층 키 관리, 화이트리스트 기반 접근 제어와 게이트웨이 경계 보안을 적용한다.",
-      "expected": "AES-128 암호화, 키 계층 관리(Join/Network/Session Key) 및 게이트웨이 보안 경계를 설명한다.",
+      "statement": "작업공간(Workspace)은 말단장치가 도달 가능한 모든 위치 집합인 도달 가능 작업공간(Reachable Workspace)과 임의의 방향 자세까지 취할 수 있는 자유자세 작업공간(Dexterous Workspace)으로 구분되며, 실제 공정 설계에서는 관절 한계·특이점·지그/주변 설비 충돌 영역을 제외한 유효 작업공간을 산정한다.",
+      "expected": "도달 가능 vs 자유자세 작업공간과 관절·충돌 제약 반영 원칙을 설명한다.",
       "keywords": [
-        "AES-128",
-        "암호화",
-        "Join Key",
-        "보안",
-        "키 관리",
-        "게이트웨이"
+        "작업공간 Workspace",
+        "도달가능 Reachable",
+        "자유자세 Dexterous",
+        "관절한계 충돌제약"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a08"
+      "core_terms": [
+        "Reachable vs Dexterous",
+        "유효 작업공간 설계"
+      ],
+      "accepted_explanations": [
+        "자유자세 작업공간은 도달 가능 작업공간의 부분집합이며, 배치 최적화 시 공구 길이(TCP)와 케이블 간섭을 함께 반영한다."
+      ],
+      "rejected_explanations": [
+        "도달 가능 작업공간 내의 모든 점에서는 말단장치가 항상 임의의 모든 방향 자세를 취할 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a09",
-      "statement": "산업용 무선은 가변 지연, 갱신 주기 제약, 배터리 의존성 때문에 안전계장시스템(SIS/ESD)이나 밀리초급 고속 폐루프 제어에는 부적합하며, 공정 모니터링·자산 진단·저속 보조 제어에 적용한다.",
-      "expected": "SIS/ESD 및 고속 폐루프 제어에 무선을 배제해야 하는 이유와 적정 적용 범위(모니터링·저속 제어)를 구분한다.",
+      "statement": "궤적 계획(Trajectory Planning)은 관절공간 보간(특이점 영향 적고 계산 빠름, 곡선 경로)과 직교공간 보간(직선·원호 작업에 필수, 특이점·다중해 관리 필요)으로 나뉘며, 사다리꼴 또는 S-curve(저크 제한) 속도 프로파일로 충격·잔류 진동·구동기 포화를 억제한다.",
+      "expected": "관절공간 vs 직교공간 보간과 저크 제한(S-curve) 속도 프로파일을 설명한다.",
       "keywords": [
-        "SIS",
-        "ESD",
-        "안전계장",
-        "폐루프",
-        "모니터링",
-        "지연",
-        "적용 한계"
+        "관절공간 직교공간 보간",
+        "궤적 계획 Trajectory",
+        "사다리꼴 S-curve",
+        "저크 제한 진동억제"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a09"
+      "core_terms": [
+        "관절 vs 직교 보간",
+        "S-curve 저크 제한"
+      ],
+      "accepted_explanations": [
+        "용접·실링처럼 경로 형상이 중요하면 직교 보간을, 단순 이동은 관절 보간을 쓰며 S-curve로 가속도 불연속 충격을 줄인다."
+      ],
+      "rejected_explanations": [
+        "관절공간 보간을 수행하면 말단장치는 항상 3차원 공간에서 완전한 직선 경로를 따라 이동한다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a10",
-      "statement": "게이트웨이와 네트워크 매니저는 무선망의 단일 장애점(SPOF)이 될 수 있으므로 이중화(Redundancy)를 고려하고, RSSI·경로 안정도·배터리 잔량·재전송률을 상시 감시해야 한다.",
-      "expected": "게이트웨이 이중화와 RSSI·배터리·통신 품질 지표 기반의 운영 유지보수 방안을 제시한다.",
+      "statement": "현장 성능 평가는 반복정밀도(Repeatability: 동일 조건 재도달 산포)와 절대정밀도(Accuracy: 지령 좌표 대비 실제 오차)를 구분해 기구학 캘리브레이션으로 오차를 보정하고, 산업/협동 로봇 설치 시 ISO 10218 및 ISO/TS 15066에 따른 안전방호·속도/위치 감시·충돌 힘 제한을 적용한다.",
+      "expected": "반복정밀도 vs 절대정밀도, 캘리브레이션 및 로봇 안전 규격(ISO 10218/15066)을 정리한다.",
       "keywords": [
-        "게이트웨이",
-        "이중화",
-        "SPOF",
-        "RSSI",
-        "배터리 잔량",
-        "경로 안정도"
+        "반복정밀도 절대정밀도",
+        "기구학 캘리브레이션",
+        "ISO 10218 안전",
+        "ISO TS 15066 협동로봇"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a10"
+      "core_terms": [
+        "반복정밀도 vs 절대정밀도",
+        "ISO 10218 15066 안전"
+      ],
+      "accepted_explanations": [
+        "티칭 재생은 반복정밀도가, 오프라인 프로그래밍(OLP)은 절대정밀도와 TCP 캘리브레이션이 성패를 좌우한다."
+      ],
+      "rejected_explanations": [
+        "로봇 반복정밀도가 우수하면 캘리브레이션 없이도 오프라인 지령 좌표에 대한 절대정밀도가 항상 동일하게 우수하다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

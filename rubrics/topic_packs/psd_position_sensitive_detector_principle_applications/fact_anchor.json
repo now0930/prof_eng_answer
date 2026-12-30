@@ -1,172 +1,237 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "psd_position_sensitive_detector_principle_applications",
-  "title": "PSD 위치감응검출기 원리와 응용",
+  "title_ko": "PSD 위치감응검출기 원리와 응용",
   "anchors": [
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "expected": "유선 배선이 어렵거나 비용이 과다한 현장 조건에서 무선 계측을 도입하는 배경과 대표 적용 사례를 설명한다.",
+      "statement": "PSD(Position Sensitive Detector)는 균일한 저항층을 갖는 반도체 광센서로, 빛 스폿이 입사한 지점에서 발생한 광전류가 측면 광전효과(Lateral Photoeffect)에 의해 입사 위치에서 각 단자까지의 저항에 반비례하여 양단 전극으로 분배되는 원리를 이용한다.",
+      "expected": "PSD의 정의와 측면 광전효과 기반 연속 위치 검출 원리를 설명한다.",
       "keywords": [
-        "산업용 무선",
-        "배선 비용",
-        "회전 설비",
-        "임시 모니터링",
-        "기설 플랜트"
+        "PSD 측면 광전효과",
+        "균일 저항층 전류분배",
+        "연속 위치 검출",
+        "광스폿 무게중심"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a01"
+      "core_terms": [
+        "측면 광전효과 lateral photoeffect",
+        "저항 반비례 전류 분배"
+      ],
+      "accepted_explanations": [
+        "빛이 닿은 위치의 에너지 중심(Centroid)에서 양쪽 전극까지 저항 비에 따라 전류가 나뉘어 연속적인 아날로그 위치를 얻는다."
+      ],
+      "rejected_explanations": [
+        "PSD는 픽셀 단위의 불연속 격자 주소만 출력하며 측면 전류 분배는 일어나지 않는다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a02",
-      "statement": "WirelessHART와 ISA100.11a는 IEEE 802.15.4(2.4 GHz ISM) 물리계층 위에서 정밀 시간 동기화된 TDMA(시분할 다중 접속) 슬롯 스케줄링으로 패킷 충돌을 방지하고 저전력 동작을 구현한다.",
-      "expected": "IEEE 802.15.4 기반 TDMA 슬롯 할당과 시간 동기화가 충돌 방지 및 슬립 모드 절전에 기여하는 원리를 설명한다.",
+      "statement": "1차원/2차원 PSD는 p-i-n 또는 p-n 반도체 접합 위 균일한 저항층(p층/n층)과 양단 전극으로 구성되며, 역바이어스 인가 시 접합 정전용량을 낮춰 응답 속도와 선형성을 개선할 수 있으나 암전류가 증가한다.",
+      "expected": "PIN 구조, 저항층 역할 및 역바이어스 적용 시 속도-암전류 트레이드오프를 설명한다.",
       "keywords": [
-        "IEEE 802.15.4",
-        "2.4 GHz",
-        "TDMA",
-        "시간 동기화",
-        "슬롯",
-        "저전력"
+        "PIN 구조 저항층",
+        "1차원 2차원 전극",
+        "역바이어스 접합용량",
+        "응답속도 암전류"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a02"
+      "core_terms": [
+        "PSD PIN 접합 구조",
+        "역바이어스 속도 암전류"
+      ],
+      "accepted_explanations": [
+        "균일 시트 저항층의 품질이 선형성을 결정하며, 역바이어스는 용량을 줄여 빠르게 하지만 암전류와 잡음을 높인다."
+      ],
+      "rejected_explanations": [
+        "역바이어스를 높이면 접합 커패시턴스와 암전류가 동시에 0으로 감소한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a03",
-      "statement": "매 전송마다 주파수 채널을 변경하는 채널 호핑(Channel Hopping)과 간섭 채널을 배제하는 블랙리스팅(Blacklisting)으로 Wi-Fi 등 2.4 GHz 대역 공존 간섭과 다중경로 페이딩을 완화한다.",
-      "expected": "채널 호핑과 블랙리스팅이 Wi-Fi 간섭 및 다중경로 페이딩 환경에서 통신 신뢰성을 높이는 메커니즘을 설명한다.",
+      "statement": "길이 L인 1차원 PSD에서 양단 전류를 I1, I2라 하면 광스폿 중심 위치는 x = (L/2)·(I2 − I1)/(I1 + I2)로 계산되며, 분모(총 광전류 합)로 정규화하므로 일정 선형 범위 내에서는 입사 광량 변동이나 표면 반사율 변화에 크게 의존하지 않는다.",
+      "expected": "1D PSD 위치 산출식과 총전류 정규화에 의한 광강도 독립성을 설명한다.",
       "keywords": [
-        "채널 호핑",
-        "Channel Hopping",
-        "블랙리스팅",
-        "Blacklisting",
-        "Wi-Fi",
-        "간섭"
+        "위치 수식 정규화",
+        "I2-I1 합차 비율",
+        "입사 광량 독립성",
+        "반사율 변동 보상"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a03"
+      "core_terms": [
+        "PSD 위치식 정규화",
+        "광강도 변동 무관성"
+      ],
+      "accepted_explanations": [
+        "차이 전류를 합 전류로 나누면 입사 광량이 일정 비율로 변해도 위치 비율이 유지되어 측정 안정성이 높아진다."
+      ],
+      "rejected_explanations": [
+        "PSD 위치는 단일 전극 전류 I1만으로 계산하므로 입사 광량이 절반으로 줄어도 동일한 위치가 출력된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a04",
-      "statement": "자가 구성·자가 치유 메쉬(Self-organizing / Self-healing Mesh) 토폴로지는 각 필드 기기가 라우터 역할을 겸하며, 장애물이나 노드 고장 시 다중 대체 경로로 자동 우회한다.",
-      "expected": "메쉬 네트워크의 다중 경로 이중화, 자가 치유(Self-healing) 및 인접 노드 라우팅 원리를 설명한다.",
+      "statement": "2차원 PSD는 단일 저항층의 4변 전극을 쓰는 Tetra-lateral 구조(제작 용이·소형이나 모서리 핀쿠션 왜곡이 큼)와 상하 직교 저항층을 분리한 Duo-lateral 구조(선형성과 분해능이 우수하고 왜곡이 작으나 공정 복잡·비용 상승)로 구분된다.",
+      "expected": "2차원 Tetra-lateral vs Duo-lateral PSD의 구조·선형성·왜곡 차이를 비교한다.",
       "keywords": [
-        "메쉬",
-        "Mesh",
-        "자가 치유",
-        "Self-healing",
-        "다중 경로",
-        "라우팅"
+        "Tetra-lateral PSD",
+        "Duo-lateral PSD",
+        "핀쿠션 왜곡 선형성",
+        "상하 직교 저항층"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a04"
+      "core_terms": [
+        "Tetra-lateral Duo-lateral 비교",
+        "모서리 비선형 왜곡"
+      ],
+      "accepted_explanations": [
+        "정밀 2축 계측에는 Duo-lateral이 유리하고 일반 정렬·저비용 응용에는 Tetra-lateral이 적합하다."
+      ],
+      "rejected_explanations": [
+        "Tetra-lateral 구조는 전 영역 모서리까지 Duo-lateral보다 왜곡이 항상 0에 가깝다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a05",
-      "statement": "WirelessHART(IEC 62591)는 기존 HART 자산·명령 체계와 높은 호환성에 초점을 맞추고, ISA100.11a(IEC 62734)는 IPv6/6LoWPAN 기반 객체 지향 구조와 백본 라우터를 통한 다중 프로토콜 확장성을 강조한다.",
-      "expected": "WirelessHART와 ISA100.11a의 표준, 호환성, IPv6/6LoWPAN 및 네트워크 구조 차이를 비교한다.",
+      "statement": "PSD는 분할 포토다이오드(QPD: 갭 불감대 존재, 빔이 소자 중앙 부근일 때만 유효)나 CCD/CMOS(픽셀 주사 지연, 다중 스폿·형상 분석 가능)와 달리 갭 없는 연속 측정과 매우 빠른 아날로그 응답을 제공하나, 단일 광점 무게중심만 검출해 다중 스폿이나 강한 배경광 분리에 취약하다.",
+      "expected": "PSD vs QPD vs CCD/CMOS의 응답속도·불감대·다중스폿 처리 차이를 비교한다.",
       "keywords": [
-        "WirelessHART",
-        "ISA100.11a",
-        "IEC 62591",
-        "IEC 62734",
-        "IPv6",
-        "6LoWPAN"
+        "PSD QPD CCD CMOS",
+        "불감대 없는 연속검출",
+        "단일 광점 무게중심",
+        "다중 스폿 분리 불가"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a05"
+      "core_terms": [
+        "PSD vs QPD vs CCD",
+        "단일 스폿 무게중심 한계"
+      ],
+      "accepted_explanations": [
+        "2개 이상의 광점이 동시에 들어오면 PSD는 에너지 가중 평균 위치 하나만 출력하므로 다중 스폿 식별이 필요한 경우 어레이 센서를 사용한다."
+      ],
+      "rejected_explanations": [
+        "PSD는 복수의 레이저 빔이 동시에 입사해도 각 빔의 개별 좌표를 픽셀 이미지처럼 분리 출력한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a06",
-      "statement": "현장 설치 전 RF 사이트 서베이(Site Survey)를 통해 금속 배관·탱크 차폐, 다중경로 페이딩, 기존 Wi-Fi/무선 간섭 스펙트럼, 게이트웨이 커버리지와 최소 이웃 노드 수(예: 2~3개 이상)를 검증해야 한다.",
-      "expected": "RF 사이트 서베이의 목적, 금속 구조물 차폐·간섭 측정, 게이트웨이·안테나 배치 기준을 설명한다.",
+      "statement": "산업용 레이저 변위계는 발광 소자의 빔을 대상물에 투사하고 반사광을 수광 렌즈로 PSD 위에 결상시켜 광스폿 이동량(Δx)으로부터 삼각측량(Triangulation) 관계로 대상물 거리·변위·두께·진동을 비접촉 측정한다.",
+      "expected": "광학 삼각측량 기반 PSD 비접촉 변위·두께 측정 원리를 설명한다.",
       "keywords": [
-        "사이트 서베이",
-        "Site Survey",
-        "차폐",
-        "다중경로",
-        "페이딩",
-        "게이트웨이",
-        "안테나"
+        "광학 삼각측량 변위계",
+        "투광 수광 결상렌즈",
+        "스폿 이동량 거리환산",
+        "비접촉 두께 진동"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a06"
+      "core_terms": [
+        "레이저 삼각측량 PSD",
+        "비접촉 변위 결상"
+      ],
+      "accepted_explanations": [
+        "대상물 거리가 변하면 반사광의 입사 각도와 PSD 위 결상 위치가 변하며 비선형 기하 관계를 보정해 거리로 환산한다."
+      ],
+      "rejected_explanations": [
+        "광학 삼각측량에서는 대상물과 센서 거리가 변해도 PSD 위 결상 위치가 고정되고 광량만 변한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a07",
-      "statement": "무선 계기의 배터리 수명은 데이터 갱신 주기(Update Rate), 메쉬 라우팅 홉 부하, 극저온·고온 환경에 크게 좌우되며, 방폭 구역 내 배터리 교체 절차와 예방정비 계획을 수명주기에 반영해야 한다.",
-      "expected": "갱신 주기·라우팅 부하·온도에 따른 배터리 수명 트레이드오프와 방폭 구역 교체·유지보수 계획을 설명한다.",
+      "statement": "신호처리 회로는 저잡음 트랜스임피던스 증폭기(TIA)로 미세 광전류를 전압으로 변환한 뒤 합·차 연산 및 나눗셈(아날로그 제산기 또는 고속 ADC+DSP)을 수행하고, 배경광 억제를 위해 변조 레이저 광원과 동기 검파(Lock-in / 대역통과)를 적용한다.",
+      "expected": "TIA, 합/차/제산 연산, 변조광·동기 검파 신호처리를 설명한다.",
       "keywords": [
-        "배터리",
-        "수명",
-        "갱신 주기",
-        "Update Rate",
-        "전력",
-        "방폭",
-        "교체"
+        "트랜스임피던스 증폭기 TIA",
+        "합차 연산 제산기",
+        "변조광 동기 검파",
+        "배경광 노이즈 억제"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a07"
+      "core_terms": [
+        "PSD TIA 합차 제산",
+        "변조광 동기 검파"
+      ],
+      "accepted_explanations": [
+        "I1, I2 채널의 이득·오프셋·위상 정합이 어긋나면 위치 오차가 생기므로 정밀 매칭 회로와 동기 복조를 사용한다."
+      ],
+      "rejected_explanations": [
+        "합 전류 I1+I2가 0에 가까워도 제산기 출력은 항상 안정적이고 잡음이 전혀 증폭되지 않는다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a08",
-      "statement": "산업용 무선은 AES-128 암호화·메시지 무결성 검증, Join Key·Network Key·Session Key 계층 키 관리, 화이트리스트 기반 접근 제어와 게이트웨이 경계 보안을 적용한다.",
-      "expected": "AES-128 암호화, 키 계층 관리(Join/Network/Session Key) 및 게이트웨이 보안 경계를 설명한다.",
+      "statement": "주요 오차 요인은 외란광·배경광 오프셋, 암전류 및 온도 드리프트, 시트 저항 불균일과 전극 가장자리 비선형성, 대상물 경사·스페클·다중반사에 의한 빔 형상 비대칭(Centroid 편향), 수광 렌즈 수차 등이다.",
+      "expected": "외란광, 암전류, 온도, 가장자리 비선형, 스페클/중심 편향 오차를 설명한다.",
       "keywords": [
-        "AES-128",
-        "암호화",
-        "Join Key",
-        "보안",
-        "키 관리",
-        "게이트웨이"
+        "배경광 외란 오프셋",
+        "암전류 온도 드리프트",
+        "가장자리 비선형성",
+        "스페클 centroid 편향"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a08"
+      "core_terms": [
+        "PSD 외란광 암전류 오차",
+        "빔 형상 스페클 편향"
+      ],
+      "accepted_explanations": [
+        "균일하지 않은 배경광이 유입되면 합·차 비율 자체가 왜곡되므로 입사 빔이 작고 대칭이어야 고정밀 측정이 가능하다."
+      ],
+      "rejected_explanations": [
+        "PSD는 총전류 정규화를 쓰므로 비균일 배경광이나 암전류 오프셋이 유입돼도 위치 오차가 0이다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a09",
-      "statement": "산업용 무선은 가변 지연, 갱신 주기 제약, 배터리 의존성 때문에 안전계장시스템(SIS/ESD)이나 밀리초급 고속 폐루프 제어에는 부적합하며, 공정 모니터링·자산 진단·저속 보조 제어에 적용한다.",
-      "expected": "SIS/ESD 및 고속 폐루프 제어에 무선을 배제해야 하는 이유와 적정 적용 범위(모니터링·저속 제어)를 구분한다.",
+      "statement": "오차 저감을 위해 파장 선택 광학 대역통과 필터(Bandpass Filter)·차광 후드·변조 동기 검파를 병행하고, 기준 변위기(레이저 간섭계 등)를 이용한 다점 교정 후 룩업 테이블(LUT) 또는 다항식 보정으로 가장자리 비선형성을 제거한다.",
+      "expected": "광학 필터·차광·동기 검파 및 LUT/다항식 교정 절차를 제시한다.",
       "keywords": [
-        "SIS",
-        "ESD",
-        "안전계장",
-        "폐루프",
-        "모니터링",
-        "지연",
-        "적용 한계"
+        "광학 대역통과 필터",
+        "차광 후드 외란차단",
+        "다점 교정 LUT 보정",
+        "비선형성 다항식 보상"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a09"
+      "core_terms": [
+        "PSD 대역통과 필터",
+        "LUT 다항식 교정"
+      ],
+      "accepted_explanations": [
+        "저조도 환경뿐 아니라 강한 주변광 아래에서도 파장 필터와 동기 검파를 적용하고, 교정 곡선으로 기하·소자 비선형 오차를 줄인다."
+      ],
+      "rejected_explanations": [
+        "다점 교정 없이 이론 일차식만 사용하면 PSD 유효 영역 끝단까지 모든 비선형 오차가 사라진다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "psd_position_sensitive_detector_principle_applications_a10",
-      "statement": "게이트웨이와 네트워크 매니저는 무선망의 단일 장애점(SPOF)이 될 수 있으므로 이중화(Redundancy)를 고려하고, RSSI·경로 안정도·배터리 잔량·재전송률을 상시 감시해야 한다.",
-      "expected": "게이트웨이 이중화와 RSSI·배터리·통신 품질 지표 기반의 운영 유지보수 방안을 제시한다.",
+      "statement": "PSD는 고속 레이저 변위계, 광축·빔 정렬, 회전축 진동·런아웃, 미소 각도/처짐(Autocollimator) 계측에 널리 활용되며, 선정 시 요구 분해능·유효 수광면·응답 대역폭·광원 파장 감도·환경광·온도 범위 및 대상 표면 특성을 확인한다.",
+      "expected": "PSD의 대표 산업 응용과 현장 선정 체크포인트를 정리한다.",
       "keywords": [
-        "게이트웨이",
-        "이중화",
-        "SPOF",
-        "RSSI",
-        "배터리 잔량",
-        "경로 안정도"
+        "레이저 변위계 빔정렬",
+        "진동 런아웃 각도계측",
+        "파장감도 수광면 선정",
+        "환경광 온도 조건"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "psd_position_sensitive_detector_principle_applications_a10"
+      "core_terms": [
+        "PSD 산업 응용 선정",
+        "빔정렬 변위 계측"
+      ],
+      "accepted_explanations": [
+        "단일 고속 빔의 연속 위치 추적이 핵심인 응용에 최적이며, 표면 반사율 변화와 온도 환경에 맞춰 광학계·보호 등급을 설계한다."
+      ],
+      "rejected_explanations": [
+        "복잡한 문자 판독이나 다수 물체의 동시 윤곽 검사는 PSD 단독으로 CMOS 카메라보다 유리하다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }
