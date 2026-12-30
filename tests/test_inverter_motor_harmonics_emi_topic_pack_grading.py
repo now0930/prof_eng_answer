@@ -116,6 +116,22 @@ def test_strong_medium_and_shallow_synthetic_answers() -> None:
             "SPWM을 사용하면 모든 고조파가 완전히 제거된다.",
             "imhe_06_source_and_modulation_filter_mitigation",
         ),
+        (
+            "일반 전력 케이블에서도 철손이 크게 발생한다.",
+            "imhe_04_motor_and_power_system_impacts",
+        ),
+        (
+            "반사파에 의한 전압 오버슈트가 곧바로 동손·철손 증가를 유발한다.",
+            "imhe_04_motor_and_power_system_impacts",
+        ),
+        (
+            "정상 절연 상태에서 턴 사이에 직접 도전성 전류가 흐른다.",
+            "imhe_04_motor_and_power_system_impacts",
+        ),
+        (
+            "고조파는 통신선에만 영향을 주고 전동기에는 영향 없다.",
+            "imhe_04_motor_and_power_system_impacts",
+        ),
     ],
 )
 def test_misconceptions_flagged_wrong_unless_quoted_or_negated(
@@ -135,6 +151,39 @@ def test_misconceptions_flagged_wrong_unless_quoted_or_negated(
         qualitative_de_mode="off",
     )
     assert _status_map(safe)[target_anchor] != "WRONG"
+
+
+def test_copper_iron_loss_and_reflected_wave_separation_answer_passes() -> None:
+    answer = (
+        "1. 발생 원인\n"
+        "입력단 6-펄스 다이오드 정류기 비선형 전류(6k±1: 5차, 7차, 11차, 13차)와 출력단 구형파/PWM 스위칭 전압(푸리에급수 고차 고조파)에서 고조파가 발생한다.\n"
+        "반도체 IGBT 고속 스위칭의 높은 dv/dt·di/dt 과도현상, 기생 LC 링잉, 공통모드 전압(vcm≠0)이 전도·방사성 EMI를 만든다.\n"
+        "2. 결합경로 및 설비 영향\n"
+        "간섭원-결합경로-피해설비 구조에서 전도·유도성(자계)·용량성(전계)·방사성 결합과 평행 배선 누화(crosstalk)로 전달된다.\n"
+        "동손(P_cu=I^2R, 3상 케이블 P_cable=3I_rms^2R, R=ρL/A)은 권선과 케이블 도체에서 발생하며 고주파 표피효과·근접효과로 교류 저항이 커져 발열이 증가한다.\n"
+        "철손은 히스테리시스 손실(P_h ∝ fB_max^n)과 와전류 손실(P_e ∝ f^2B_max^2t^2)로 모터·변압기 철심에서 발생하며 적층 강판으로 줄인다. 일반적인 전력 케이블에서는 철손이 해당하지 않음.\n"
+        "5·7차 역상분 등에 의한 토크 맥동·역토크로 진동·소음이 증가하고 진상 콘덴서 공진이 발생할 수 있다.\n"
+        "장거리 케이블 반사파와 전압 오버슈트는 권선 분포정수 특성에 따라 첫 번째 턴 부근에 전압을 집중시켜 턴 간 절연 스트레스와 부분방전을 촉진한다. "
+        "중요한 점은 반사파에 의한 전압 오버슈트가 곧바로 동손·철손 증가를 의미하지는 않는다는 것이다. "
+        "또한 절연이 정상인 상태에서 턴 사이에 직접적인 도전성 전류가 흐르는 것은 아니며 변위전류나 부분방전이 문제가 될 수 있다.\n"
+        "공통모드 축전압과 베어링 방전전류(EDM) 손상도 발생한다.\n"
+        "계장·통신 설비에서는 아날로그 센서 신호 왜곡, CRC 오류와 재송신 증가로 네트워크 점유율이 상승하고 제어 오동작 및 불요 트립 급정거가 발생한다.\n"
+        "3. 저감 대책\n"
+        "입력단(6-펄스 5·7·11·13차)은 AC/DC 리액터, 12펄스/AFE 정류, AHF로 저감하고, 출력단(PWM·dv/dt·Vcm)은 SPWM·SVPWM·SHE 변조와 dv/dt 필터, 정현파 LC 필터, CM 초크, 축 접지/절연 베어링을 공간·손실·비용 조건에 맞춰 적용한다.\n"
+        "EMC 적합 기기(EMI/EMS)를 선정하고 저주파 아날로그는 ground loop 방지를 위해 한쪽 접지, 고주파 VFD 케이블은 양단 360° 고주파 본딩으로 구분한다.\n"
+        "전력·신호 트레이 분리, 금속 세퍼레이터, 90° 직각 교차, 원거리장 1/d^2·근거리장 1/d^3 물리 감쇠를 고려한 이격 및 보호접지(PE) 유지를 준수한다."
+    )
+    grade = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text=answer,
+        qualitative_de_mode="off",
+    )
+    assert grade["topic_id"] == TOPIC_ID
+    statuses = _status_map(grade)
+    assert ALL_SEVEN_ANCHORS <= set(statuses)
+    assert all(statuses[a] == "SATISFIED" for a in ALL_SEVEN_ANCHORS), statuses
+    assert sum(1 for v in statuses.values() if v == "WRONG") == 0
+    assert grade["verdict"] in {"PASS", "PRACTICAL_TARGET", "HIGH_SCORE"}
 
 
 def test_preserves_nearby_existing_owners() -> None:
