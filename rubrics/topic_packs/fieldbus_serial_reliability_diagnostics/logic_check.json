@@ -20,7 +20,7 @@
         "patterns": [
           "CAN\\s*통신에\\s*기반한\\s*RS-?485",
           "RS-?485\\s*(?:에\\s*)?기반한\\s*CAN",
-          "CAN(?:은|이)\\s*RS-?485\\s*기반"
+          "CAN(?:은|이)\\s*RS-?485\\s*기반(?!\\s*(?:이\\s*아니|아님|이\\s*아닌|규격이\\s*아니))"
         ],
         "message": "RS-485(TIA/EIA-485)와 CAN(ISO 11898)은 서로 다른 물리계층·트랜시버 규격이며 포함 관계가 아닙니다."
       },
@@ -65,38 +65,69 @@
         {
           "id": "principle",
           "intent": "차동 물리계층 및 프로토콜별 접근 제어 원리를 설명한다.",
-          "anchor_refs": ["fb_physical_layer_differential", "fb_mac_arbitration_methods"],
+          "anchor_refs": [
+            "fb_physical_layer_differential",
+            "fb_mac_arbitration_methods"
+          ],
           "required": true,
           "evidence_groups": [
-            ["차동", "differential"],
-            ["RS\\s*-?485", "CAN|DeviceNet|PROFIBUS|MBP"],
-            ["중재|폴링|토큰|token|master\\s*-?slave"]
+            [
+              "차동",
+              "differential"
+            ],
+            [
+              "RS\\s*-?485",
+              "CAN|DeviceNet|PROFIBUS|MBP"
+            ],
+            [
+              "중재|폴링|토큰|token|master\\s*-?slave"
+            ]
           ]
         },
         {
           "id": "reliability_causes",
           "intent": "배선·종단·접지·속도/거리 요인과 통신 오류의 원인 관계를 설명한다.",
-          "anchor_refs": ["fb_trunk_spur_speed_tradeoff", "fb_termination_impedance_reflection", "fb_shield_grounding_power_separation"],
+          "anchor_refs": [
+            "fb_trunk_spur_speed_tradeoff",
+            "fb_termination_impedance_reflection",
+            "fb_shield_grounding_power_separation"
+          ],
           "required": true,
           "evidence_groups": [
-            ["종단\\s*저항|termination", "반사|임피던스|저항값"],
-            ["실드|차폐|shield", "접지|ground"],
-            ["트렁크|스퍼|케이블|배선|전원선", "길이|속도|이격|노이즈|감쇠|왜곡"]
+            [
+              "종단\\s*저항|termination",
+              "반사|임피던스|저항값"
+            ],
+            [
+              "실드|차폐|shield",
+              "접지|ground"
+            ],
+            [
+              "트렁크|스퍼|케이블|배선|전원선",
+              "길이|속도|이격|노이즈|감쇠|왜곡"
+            ]
           ]
         },
         {
           "id": "field_diagnosis",
           "intent": "자가진단·부하/속도별 오류 확인 후 계측 및 구간 분리로 원인을 검증한다.",
-          "anchor_refs": ["fb_self_diagnostics_and_load_test", "fb_electrical_measurement_segmentation"],
+          "anchor_refs": [
+            "fb_self_diagnostics_and_load_test",
+            "fb_electrical_measurement_segmentation"
+          ],
           "required": true,
           "evidence_groups": [
-            ["에러율|오류율|CRC|카운터|LED|자가진단|종단\\s*전압|실드\\s*전류|구간\\s*분리|최원단"]
+            [
+              "에러율|오류율|CRC|카운터|LED|자가진단|종단\\s*전압|실드\\s*전류|구간\\s*분리|최원단"
+            ]
           ]
         }
       ],
       "order_policy": "diagnostic_only",
       "heading_names_are_evidence": false,
-      "revision_notes": ["Headings and numbering are ignored; stage evidence requires technical terms from each configured evidence group."]
+      "revision_notes": [
+        "Headings and numbering are ignored; stage evidence requires technical terms from each configured evidence group."
+      ]
     },
     "next_practice_points": [
       "RS-485·CAN·MBP 물리계층과 Master-Slave·Token-Passing·CAN 비트 중재(MAC) 정확히 구분",
