@@ -25,6 +25,7 @@ INTEGRATED_MAIN = "df499ba8643dc29225a91bd852b3561dc94f54b5"
 RESTORATION_HEAD = "a4a8ba003a3b4f9f48e003bd554816af0daea54e"
 APPROVAL_RESTORE_PARENT = "e0d18d0db09b5d962fd059081ba44a98c5409245"
 APPROVAL_RESTORE_LEDGER = REPORTS / "stage6_approval_scope_source_restore.json"
+POST_STAGE6_TRANSITION_POLICY = "managed_topic_pack_workflow"
 SOURCE_FILES = ("fact_anchor.json", "logic_check.json", "model_answer.json", "topic_importance.json")
 DISPOSITIONS = {
     "STYLE_ONLY", "KEEP", "SPLIT_PROPOSAL", "TECHNICAL_REVIEW",
@@ -146,10 +147,37 @@ def verified_approval_restoration(root: Path) -> dict[str, bytes]:
         "restore_from": INTEGRATED_MAIN,
         "paths": rows,
     }, "approval restoration ledger does not match recorded blobs and anchor IDs")
-    for relative, expected in restored.items():
-        require(source_path(root, relative).read_bytes() == expected,
-                f"unrecorded source change: {relative}")
     return restored
+
+
+def reconcile_live_sources(root: Path, frozen: dict[str, bytes]) -> tuple[dict[str, bytes], list[dict]]:
+    """Validate live topic pack sources after the frozen Stage-6 baseline and audit diffs."""
+    live: dict[str, bytes] = {}
+    transitions: list[dict] = []
+    for relative, frozen_raw in sorted(frozen.items()):
+        live_raw = source_path(root, relative).read_bytes()
+        live_payload = json.loads(live_raw)
+        topic = Path(relative).parent.name
+        require(isinstance(live_payload, dict) and live_payload.get("topic_id") == topic,
+                f"live topic identity mismatch: {relative}")
+        if relative.endswith("/fact_anchor.json"):
+            frozen_anchors = anchor_index(json.loads(frozen_raw))
+            live_anchors = anchor_index(live_payload)
+        if live_raw != frozen_raw:
+            entry: dict[str, Any] = {
+                "path": relative,
+                "topic_id": topic,
+                "frozen_blob_sha": blob_sha(frozen_raw),
+                "live_blob_sha": blob_sha(live_raw),
+            }
+            if relative.endswith("/fact_anchor.json"):
+                entry["changed_anchor_ids"] = sorted(
+                    aid for aid in (set(frozen_anchors) | set(live_anchors))
+                    if frozen_anchors.get(aid) != live_anchors.get(aid)
+                )
+            transitions.append(entry)
+        live[relative] = live_raw
+    return live, transitions
 
 
 def verified_source_history(root: Path, originals: dict[str, bytes]) -> dict[str, bytes]:
@@ -182,9 +210,6 @@ def verified_source_history(root: Path, originals: dict[str, bytes]) -> dict[str
     restored = verified_approval_restoration(root)
     require(restored.keys() <= current.keys(), "approval restoration path outside preview coverage")
     current.update(restored)
-    for relative, expected in current.items():
-        require(source_path(root, relative).read_bytes() == expected,
-                f"unrecorded source change: {relative}")
     return current
 
 
@@ -315,7 +340,8 @@ def verified_application_sources(root: Path, grouped: dict):
             stage2[relative] = blobs[f"{STYLE_HEAD}:{relative}"]
             require(stage2[relative] == originals[relative],
                     f"unrecorded Stage 2 source change: {relative}")
-    live = verified_source_history(root, stage2)
+    frozen = verified_source_history(root, stage2)
+    live, post_stage6_transitions = reconcile_live_sources(root, frozen)
     current = set()
     for topic, rows in grouped.items():
         anchors = anchor_index(json.loads(live[f"rubrics/topic_packs/{topic}/fact_anchor.json"]))
@@ -323,7 +349,7 @@ def verified_application_sources(root: Path, grouped: dict):
             aid = row["anchor_id"]
             if (topic, aid) in applied and anchors[aid][statement_field(anchors[aid])] == row["proposed"]:
                 current.add((topic, aid))
-    return originals, applied, current
+    return originals, applied, current, post_stage6_transitions
 
 
 def build(root: Path) -> tuple[dict, dict[str, bytes]]:
@@ -355,7 +381,7 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
     require(sum(counts.values()) == progress["anchors_total"] == 2096, "anchor count mismatch")
     require(len(grouped) == progress["topics_total"] == 89, "topic count mismatch")
 
-    original_sources, historical, applied = verified_application_sources(root, grouped)
+    original_sources, historical, applied, post_stage6_transitions = verified_application_sources(root, grouped)
     registry_path = root / "grading/evidence/approved_fact_registry.json"
     registry_raw = registry_path.read_bytes()
     registry = defaultdict(list)
@@ -454,6 +480,9 @@ def build(root: Path) -> tuple[dict, dict[str, bytes]]:
         "topics": len(grouped), "anchors": len(all_entries),
         "live_draft_applied_anchors": len(applied),
         "historically_applied_anchors": len(historical),
+        "post_stage6_transition_policy": POST_STAGE6_TRANSITION_POLICY,
+        "post_stage6_source_transition_count": len(post_stage6_transitions),
+        "post_stage6_source_transitions": post_stage6_transitions,
         "dispositions": dict(counts),
         "preview_text_changes": sum(e["materialized_in_preview"] for e in all_entries),
         "registry_linked_rows": sum(bool(e["registry_refs"]) for e in all_entries),
