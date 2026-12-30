@@ -1632,7 +1632,11 @@ def enforce_final_score_status_narrative_consistency(
         output["practical_target_score"] = practical
         output["high_score_target"] = high
 
-        passing_disallowed = output.get("passing_score_allowed") is False
+        passing_disallowed = (
+            output.get("passing_score_allowed") is False
+            or output.get("question_flow_blocked") is True
+        )
+        strong_disallowed = output.get("strong_verdict_allowed") is False
         if passing_disallowed:
             expected_flags = {
                 "official_pass_met": False,
@@ -1649,7 +1653,9 @@ def enforce_final_score_status_narrative_consistency(
                 "average_target_met": (
                     canonical_total >= practical
                 ),
-                "high_score_met": canonical_total >= high,
+                "high_score_met": (
+                    (not strong_disallowed) and (canonical_total >= high)
+                ),
             }
         for key, expected in expected_flags.items():
             if output.get(key) is not expected:
@@ -1747,7 +1753,11 @@ def _should_apply_score_consistency(value):
     ):
         return True
 
-    if value.get("passing_score_allowed") is False:
+    if (
+        value.get("passing_score_allowed") is False
+        or value.get("question_flow_blocked") is True
+        or value.get("strong_verdict_allowed") is False
+    ):
         return True
 
     if _collect_accuracy_conflicts(value):
