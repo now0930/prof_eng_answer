@@ -1,176 +1,122 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "measurement_repeatability_reproducibility",
-  "title": "계측 반복성과 재현성",
+  "title_ko": "계측 반복성과 재현성",
   "anchors": [
     {
-      "id": "measurement_repeatability_reproducibility_a01",
-      "name": "반복성의 정의",
-      "expected": "반복성은 동일 장비, 동일 작업자, 동일 시료, 동일 조건에서 반복 측정한 결과의 일치도임을 설명해야 한다.",
-      "core_terms": [
-        "반복성",
-        "동일",
-        "장비",
-        "작업자",
-        "시료",
-        "조건",
-        "반복",
-        "측정한"
-      ],
-      "support_terms": [
-        "Gage R&R",
-        "ANOVA",
-        "repeatability",
-        "reproducibility",
-        "operator variation",
-        "equipment variation",
-        "%GRR",
-        "calibration",
-        "measurement system analysis",
-        "품질검사 판정 신뢰성",
-        "결과",
-        "측정"
-      ],
       "anchor_id": "measurement_repeatability_reproducibility_a01",
-      "statement": "동일 조건(동일 측정자·장비·환경·시료)에서 반복 측정할 때 나타나는 결과의 일관성이다.",
-      "title": "계측 반복성과 재현성 앵커 1"
+      "statement": "반복성(Repeatability, 장비 변동 EV)은 동일 장비, 동일 작업자, 동일 시료, 동일 환경·절차 조건에서 단시간 내 반복 측정할 때 나타나는 결과의 일치도(내재된 계측기 산포)이다.",
+      "expected": "반복성은 동일 장비, 동일 작업자, 동일 시료, 동일 조건에서 반복 측정한 결과의 일치도임을 설명해야 한다.",
+      "keywords": [
+        "반복성 Repeatability EV",
+        "동일 장비 작업자 시료",
+        "단시간 내재 산포",
+        "측정 결과 일치도"
+      ],
+      "core_terms": [
+        "반복성 동일조건 EV",
+        "Repeatability 장비 변동"
+      ],
+      "accepted_explanations": [
+        "반복성 불량은 계측기 자체의 분해능 부족, 잡음, 마모, 헐거움 또는 고정 지그 불안정성에서 기인한다."
+      ],
+      "rejected_explanations": [
+        "반복성은 서로 다른 작업자·교대·장비를 변경해 측정할 때 발생하는 조건 간 변동이다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "measurement_repeatability_reproducibility_a02",
-      "name": "재현성의 정의",
-      "expected": "재현성은 작업자, 장비, 장소, 시간 등 조건이 달라져도 측정 결과가 일관되는 정도임을 설명해야 한다.",
-      "core_terms": [
-        "재현성",
-        "작업자",
-        "장비",
-        "장소",
-        "시간",
-        "조건",
-        "달라져도",
-        "측정"
-      ],
-      "support_terms": [
-        "repeatability",
-        "%GRR",
-        "reproducibility",
-        "Gage R&R",
-        "operator variation",
-        "equipment variation",
-        "ANOVA",
-        "calibration",
-        "measurement system analysis",
-        "품질검사 판정 신뢰성",
-        "결과",
-        "정도"
-      ],
       "anchor_id": "measurement_repeatability_reproducibility_a02",
-      "statement": "동일 조건(동일 측정자·장비·환경·시료)에서 반복 측정할 때 나타나는 결과의 일관성이다.",
-      "title": "계측 반복성과 재현성 앵커 2"
+      "statement": "재현성(Reproducibility, 작업자·조건 변동 AV)은 서로 다른 작업자, 교대, 장비, 장소 또는 장시간 등 측정 조건이 달라질 때 측정 평균이 일관되게 유지되는 정도를 평가한다.",
+      "expected": "재현성은 작업자, 장비, 장소, 시간 등 조건이 달라져도 측정 결과가 일관되는 정도임을 설명해야 한다.",
+      "keywords": [
+        "재현성 Reproducibility AV",
+        "상이한 작업자 장비 환경",
+        "조건 변화 평균 일관성",
+        "절차 표준화 지표"
+      ],
+      "core_terms": [
+        "재현성 조건변화 AV",
+        "Reproducibility 작업자 변동"
+      ],
+      "accepted_explanations": [
+        "재현성 불량은 작업자별 숙련도 차이, 애매한 SOP, 판독 기준·측정 위치·환경 관리 편차에서 비롯된다."
+      ],
+      "rejected_explanations": [
+        "재현성은 동일 작업자가 동일 시료와 동일 장비로 1분 안에 반복 측정한 산포만을 뜻한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "measurement_repeatability_reproducibility_a03",
-      "name": "반복성과 재현성의 차이",
-      "expected": "반복성은 동일 조건 내 변동, 재현성은 조건 변화에 따른 변동을 평가한다는 차이를 설명해야 한다.",
-      "core_terms": [
-        "반복성",
-        "재현성",
-        "차이",
-        "동일",
-        "조건",
-        "변동",
-        "변화에",
-        "평가"
-      ],
-      "support_terms": [
-        "reproducibility",
-        "calibration",
-        "repeatability",
-        "Gage R&R",
-        "operator variation",
-        "equipment variation",
-        "ANOVA",
-        "%GRR",
-        "measurement system analysis",
-        "품질검사 판정 신뢰성",
-        "반복",
-        "측정 시스템 분석",
-        "측정 일관성"
-      ],
       "anchor_id": "measurement_repeatability_reproducibility_a03",
-      "statement": "동일 조건(동일 측정자·장비·환경·시료)에서 반복 측정할 때 나타나는 결과의 일관성이다.",
-      "title": "계측 반복성과 재현성 앵커 3"
+      "statement": "반복성과 재현성은 모두 측정 정밀도(Precision)의 구성 요소이나, 반복성은 동일 조건 내 변동(Within-condition), 재현성은 조건 간 변동(Between-condition)을 구분하며 정확도(Accuracy/Bias: 참값과의 편차)와도 구별된다.",
+      "expected": "반복성은 동일 조건 내 변동, 재현성은 조건 변화에 따른 변동을 평가한다는 차이를 설명해야 한다.",
+      "keywords": [
+        "반복성 재현성 비교",
+        "조건내 조건간 변동",
+        "정밀도 정확도 구분",
+        "Bias 편향 분리"
+      ],
+      "core_terms": [
+        "반복성 vs 재현성 차이",
+        "정밀도와 정확도 구별"
+      ],
+      "accepted_explanations": [
+        "반복성·재현성이 모두 우수해도 교정 편향(Bias)이 크면 측정값은 정밀하지만 정확하지 않을 수 있다."
+      ],
+      "rejected_explanations": [
+        "반복성과 재현성이 우수하면 기준기 대비 계통오차(Bias)가 자동으로 0임이 보장된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "measurement_repeatability_reproducibility_a04",
-      "name": "계측 품질 평가 활용",
-      "expected": "반복성·재현성은 품질관리, 측정 시스템 분석, 교정 절차 검증, 시험실 간 비교에 활용됨을 설명해야 한다.",
-      "core_terms": [
-        "계측",
-        "품질",
-        "평가",
-        "활용",
-        "반복성·재현성",
-        "품질관리",
-        "측정",
-        "시스템",
-        "분석",
-        "교정"
-      ],
-      "support_terms": [
-        "검증",
-        "operator variation",
-        "measurement system analysis",
-        "반복성",
-        "재현성",
-        "repeatability",
-        "reproducibility",
-        "Gage R&R",
-        "측정 시스템 분석",
-        "equipment variation",
-        "ANOVA",
-        "%GRR",
-        "calibration",
-        "품질검사 판정 신뢰성"
-      ],
       "anchor_id": "measurement_repeatability_reproducibility_a04",
-      "statement": "동일 조건(동일 측정자·장비·환경·시료)에서 반복 측정할 때 나타나는 결과의 일관성이다.",
-      "title": "계측 반복성과 재현성 앵커 4"
+      "statement": "측정시스템분석(MSA)에서는 교차/내포형 Gage R&R(ANOVA 또는 평균-범위법)로 EV·AV와 총 R&R(√(EV²+AV²))을 산출하며, %GRR(공차 대비 변동: <10% 적합, 10~30% 조건부, >30% 부적합)과 구별 범주 수(ndc ≥ 5)로 품질 판정·교정 검증·시험실 간 비교에 활용한다.",
+      "expected": "반복성·재현성은 품질관리, 측정 시스템 분석(Gage R&R), 교정 절차 검증, 시험실 간 비교에 활용됨을 설명해야 한다.",
+      "keywords": [
+        "Gage R&R ANOVA",
+        "%GRR 판정기준 10 30",
+        "구별 범주 수 ndc",
+        "MSA 측정시스템 분석"
+      ],
+      "core_terms": [
+        "Gage R&R %GRR ndc",
+        "MSA 측정시스템 평가"
+      ],
+      "accepted_explanations": [
+        "반복성·재현성 변동을 정량 분해하면 공정 변동(PV)과 계측 변동(GRR)을 분리해 품질 판정 오류를 줄일 수 있다."
+      ],
+      "rejected_explanations": [
+        "%GRR이 30%를 초과해도 ndc 확인이나 개선 조치 없이 모든 고정밀 합격 판정에 그대로 사용 가능하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "measurement_repeatability_reproducibility_a05",
-      "name": "개선 방법",
-      "expected": "장비 분해능, 교정, 환경 안정화, 표준작업서, 작업자 교육, 측정 절차 표준화를 통해 개선할 수 있음을 설명해야 한다.",
-      "core_terms": [
-        "개선",
-        "장비",
-        "분해능",
-        "교정",
-        "환경",
-        "안정화",
-        "표준작업서",
-        "작업자"
-      ],
-      "support_terms": [
-        "교육",
-        "equipment variation",
-        "품질검사 판정 신뢰성",
-        "repeatability",
-        "reproducibility",
-        "Gage R&R",
-        "operator variation",
-        "ANOVA",
-        "%GRR",
-        "calibration",
-        "measurement system analysis",
-        "측정",
-        "표준화"
-      ],
       "anchor_id": "measurement_repeatability_reproducibility_a05",
-      "statement": "동일 조건(동일 측정자·장비·환경·시료)에서 반복 측정할 때 나타나는 결과의 일관성이다.",
-      "title": "계측 반복성과 재현성 앵커 5"
+      "statement": "원인별 개선 전략은 반복성(EV)이 클 경우 장비 분해능 향상·교정·정비·고정구(Fixture) 개선·환경(온도/진동) 안정화에 집중하고, 재현성(AV)이 클 경우 SOP 표준화·작업자 교육·시각적 판독 보조·자동화 계측 도입에 집중한다.",
+      "expected": "장비 분해능, 교정, 환경 안정화, 표준작업서, 작업자 교육, 측정 절차 표준화를 통해 개선할 수 있음을 설명해야 한다.",
+      "keywords": [
+        "EV 개선 장비 정비",
+        "AV 개선 SOP 교육",
+        "분해능 교정 환경안정",
+        "지그 자동화 표준화"
+      ],
+      "core_terms": [
+        "EV AV 원인별 개선",
+        "SOP 표준화 교육 교정"
+      ],
+      "accepted_explanations": [
+        "Gage R&R 결과 EV>AV이면 하드웨어·환경부터, AV>EV이면 절차·작업자 훈련부터 우선 개선해 투자 효율을 높인다."
+      ],
+      "rejected_explanations": [
+        "재현성(AV) 오차가 압도적으로 클 때 작업자 교육과 SOP 정비 없이 센서 가격만 올리면 항상 해결된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

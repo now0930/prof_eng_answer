@@ -1,181 +1,122 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "sensor_linearization_transfer_function_approximation",
-  "title": "센서 선형화와 전달함수 근사",
+  "title_ko": "센서 선형화와 전달함수 근사",
   "anchors": [
     {
-      "id": "sensor_linearization_transfer_function_approximation_a01",
-      "name": "센서 전달함수의 의미",
-      "expected": "센서 전달함수는 물리량 입력과 전기신호 출력 사이의 관계를 나타내며 static과 dynamic 특성으로 구분할 수 있음을 설명해야 한다.",
-      "core_terms": [
-        "센서",
-        "전달함수",
-        "물리량",
-        "전기신호",
-        "사이",
-        "관계",
-        "나타내며",
-        "static"
-      ],
-      "support_terms": [
-        "static transfer function",
-        "polynomial fitting",
-        "dynamic transfer function",
-        "piecewise linear approximation",
-        "lookup table",
-        "spline approximation",
-        "calibration data",
-        "외삽 오차",
-        "과적합",
-        "보정 데이터 품질",
-        "transfer",
-        "function",
-        "dynamic"
-      ],
       "anchor_id": "sensor_linearization_transfer_function_approximation_a01",
-      "statement": "비선형 센서 입출력 특성을 기준 동작점 주변에서 근사해 신호 처리와 제어를 단순화한다.",
-      "title": "센서 선형화와 전달함수 근사 앵커 1"
+      "statement": "센서 전달함수는 입력 물리량(압력·온도·유량 등)과 출력 전기신호 사이의 입출력 관계를 수학적으로 표현한 것으로, 정상상태 곡선을 다루는 정적 특성(감도·비선형성)과 시간·주파수 응답을 다루는 동적 특성(시정수·공진)으로 구분된다.",
+      "expected": "센서 전달함수는 물리량 입력과 전기신호 출력 사이의 관계를 나타내며 static과 dynamic 특성으로 구분할 수 있음을 설명해야 한다.",
+      "keywords": [
+        "센서 전달함수 정의",
+        "물리량 전기신호 사상",
+        "정적 동적 특성 구분",
+        "선형화 필요성"
+      ],
+      "core_terms": [
+        "센서 정적 동적 전달함수",
+        "입출력 수학 모델"
+      ],
+      "accepted_explanations": [
+        "비선형 센서를 그대로 사용하면 범위별 감도 오차가 커지므로 교정·선형화로 측정 정확도와 제어 안정성을 확보한다."
+      ],
+      "rejected_explanations": [
+        "센서 전달함수는 정적 정상상태 기울기만 포함하며 응답 지연이나 시정수 같은 동특성은 표현할 수 없다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "sensor_linearization_transfer_function_approximation_a02",
-      "name": "선형근사",
-      "expected": "E = As + B 같은 1차식으로 입력-출력 관계를 근사하고 least square로 계수를 구할 수 있음을 설명해야 한다.",
-      "core_terms": [
-        "선형근사",
-        "As",
-        "같은",
-        "1차식으로",
-        "입력-출력",
-        "B",
-        "차식",
-        "관계",
-        "근사",
-        "least"
-      ],
-      "support_terms": [
-        "square로",
-        "dynamic transfer function",
-        "spline approximation",
-        "static transfer function",
-        "piecewise linear approximation",
-        "lookup table",
-        "calibration data",
-        "polynomial fitting",
-        "외삽 오차",
-        "과적합",
-        "보정 데이터 품질",
-        "선형",
-        "transfer"
-      ],
       "anchor_id": "sensor_linearization_transfer_function_approximation_a02",
-      "statement": "다항식 보간, 조각별 선형화 및 룩업 테이블 방식은 연산량과 메모리 정확도 간 트레이드오프를 가진다.",
-      "title": "센서 선형화와 전달함수 근사 앵커 2"
+      "statement": "선형 근사는 기준 동작점 주변의 1차 테일러 전개 또는 전역 1차식(E = A·s + B)으로 입출력을 근사하며, 잔차 제곱합을 최소화하는 최소자승법(Least Squares)으로 최적 기울기(A)와 절편(B)을 구하되 동작 범위가 넓어지면 끝단 오차가 증가한다.",
+      "expected": "E = As + B 같은 1차식으로 입력-출력 관계를 근사하고 least square로 계수를 구할 수 있음을 설명해야 한다.",
+      "keywords": [
+        "1차 선형근사 E=As+B",
+        "최소자승법 Least Squares",
+        "테일러 동작점 근사",
+        "광범위 끝단 오차"
+      ],
+      "core_terms": [
+        "최소자승 1차 선형근사",
+        "테일러 급수 선형화"
+      ],
+      "accepted_explanations": [
+        "비선형성이 약한 구간이나 좁은 측정 스팬에서는 최소자승 1차식이 계산량이 가장 적고 노이즈에 강건하다."
+      ],
+      "rejected_explanations": [
+        "강한 비선형 곡선 전체에 1차 직선 근사를 적용해도 모든 측정점에서 오차는 항상 0이 된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "sensor_linearization_transfer_function_approximation_a03",
-      "name": "구간별 선형근사와 lookup table",
-      "expected": "입력 범위를 여러 구간으로 나누어 각 구간마다 다른 선형식을 적용하거나 lookup table로 보정값을 저장할 수 있음을 설명해야 한다.",
-      "core_terms": [
-        "구간별",
-        "선형근사",
-        "lookup",
-        "table",
-        "범위",
-        "여러",
-        "구간",
-        "나누어"
-      ],
-      "support_terms": [
-        "구간마다",
-        "다른",
-        "선형식",
-        "calibration data",
-        "외삽 오차",
-        "static transfer function",
-        "dynamic transfer function",
-        "piecewise linear approximation",
-        "lookup table",
-        "spline approximation",
-        "polynomial fitting",
-        "과적합",
-        "보정 데이터 품질",
-        "선형",
-        "보정",
-        "근사"
-      ],
       "anchor_id": "sensor_linearization_transfer_function_approximation_a03",
-      "statement": "테일러 급수 전개 및 소신호 전달함수 근사는 국소 동작 영역에서의 이득과 동적 특성을 나타낸다.",
-      "title": "센서 선형화와 전달함수 근사 앵커 3"
+      "statement": "구간별 선형 근사(Piecewise Linearization)와 룩업 테이블(Lookup Table + 선형 보간)은 전체 입력 범위를 다수 구간으로 분할해 구간별 기울기·절편 또는 교정 점을 저장하며, 임베디드 MCU에서 실시간 연산 부하를 낮추면서 복잡한 비선형성을 효과적으로 보정한다.",
+      "expected": "입력 범위를 여러 구간으로 나누어 각 구간마다 다른 선형식을 적용하거나 lookup table로 보정값을 저장할 수 있음을 설명해야 한다.",
+      "keywords": [
+        "구간별 선형근사 PWL",
+        "룩업테이블 LUT 보간",
+        "MCU 실시간 연산절감",
+        "메모리 정확도 균형"
+      ],
+      "core_terms": [
+        "구간별 선형화 LUT",
+        "룩업 테이블 선형보간"
+      ],
+      "accepted_explanations": [
+        "구간 수를 늘리면 보간 오차는 줄지만 메모리와 교정점 수가 증가하며, 구간 경계에서 기울기 불연속 여부를 고려해야 한다."
+      ],
+      "rejected_explanations": [
+        "룩업 테이블(LUT)은 교정점 사이를 전혀 보간하지 않아도 무한대의 연속 정밀도를 제공한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "sensor_linearization_transfer_function_approximation_a04",
-      "name": "비선형 근사",
-      "expected": "지수형, 로그형, 다항식, spline 근사 등을 사용하여 비선형 센서 특성을 모델링할 수 있음을 설명해야 한다.",
-      "core_terms": [
-        "비선형",
-        "근사",
-        "지수형",
-        "로그형",
-        "다항식",
-        "spline",
-        "등을",
-        "사용하여",
-        "센서",
-        "모델링할"
-      ],
-      "support_terms": [
-        "piecewise linear approximation",
-        "과적합",
-        "static transfer function",
-        "dynamic transfer function",
-        "lookup table",
-        "spline approximation",
-        "calibration data",
-        "polynomial fitting",
-        "외삽 오차",
-        "보정 데이터 품질",
-        "선형"
-      ],
       "anchor_id": "sensor_linearization_transfer_function_approximation_a04",
-      "statement": "온도·편향 등 외란 드리프트가 존재하는 경우 보정 계수와 근사 오차 한계를 함께 관리해야 한다.",
-      "title": "센서 선형화와 전달함수 근사 앵커 4"
+      "statement": "비선형 근사는 물리식(예: NTC 써미스터 Steinhart-Hart·β식, 열전대 ITS-90 다항식, 차압 유량 제곱근) 또는 지수·로그·다항식·스플라인(Spline: 구간 경계 연속성 확보)을 활용해 적은 파라미터로 넓은 범위의 곡률을 정밀하게 모델링한다.",
+      "expected": "지수형, 로그형, 다항식, spline 근사 등을 사용하여 비선형 센서 특성을 모델링할 수 있음을 설명해야 한다.",
+      "keywords": [
+        "다항식 지수 로그근사",
+        "스플라인 연속 미분",
+        "물리모델 Steinhart-Hart",
+        "ITS-90 열전대 보정"
+      ],
+      "core_terms": [
+        "다항식 스플라인 근사",
+        "비선형 물리식 보정"
+      ],
+      "accepted_explanations": [
+        "물리 법칙에 부합하는 함수 형태를 고르면 적은 교정점으로도 높은 보간 정확도를 얻으며, 3차 스플라인은 경계 꺾임을 방지한다."
+      ],
+      "rejected_explanations": [
+        "다항식 차수를 무한히 높이면 측정 잡음이 커져도 모든 구간과 교정 범위 밖 외삽 오차가 항상 0으로 수렴한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "sensor_linearization_transfer_function_approximation_a05",
-      "name": "선정 기준과 오차",
-      "expected": "정확도, 보정 비용, 계산량, 메모리, 실시간성, 과적합, 외삽 오차를 고려하여 근사 방법을 선택해야 함을 설명해야 한다.",
-      "core_terms": [
-        "선정",
-        "오차",
-        "정확도",
-        "보정",
-        "비용",
-        "계산량",
-        "메모리",
-        "실시간성"
-      ],
-      "support_terms": [
-        "과적합",
-        "외삽",
-        "lookup table",
-        "보정 데이터 품질",
-        "static transfer function",
-        "dynamic transfer function",
-        "piecewise linear approximation",
-        "spline approximation",
-        "calibration data",
-        "polynomial fitting",
-        "외삽 오차",
-        "근사",
-        "transfer",
-        "function"
-      ],
       "anchor_id": "sensor_linearization_transfer_function_approximation_a05",
-      "statement": "계측 채널 교정 범위와 샘플링 주기에 맞춰 선형화 모델 차수와 보간 구간을 선정한다.",
-      "title": "센서 선형화와 전달함수 근사 앵커 5"
+      "statement": "근사 기법 선정 시 요구 정확도, 교정 비용, MCU 계산량·메모리, 실시간성, 과적합(Overfitting: 잡음 추종·진동), 외삽 오차(Extrapolation: 교정 범위 밖 급격한 발산) 및 역함수 단조성/유일성 확보 여부를 종합 검토한다.",
+      "expected": "정확도, 보정 비용, 계산량, 메모리, 실시간성, 과적합, 외삽 오차를 고려하여 근사 방법을 선택해야 함을 설명해야 한다.",
+      "keywords": [
+        "정확도 비용 메모리 선정",
+        "과적합 Overfitting 위험",
+        "외삽 오차 발산",
+        "실시간성 역함수 단조성"
+      ],
+      "core_terms": [
+        "선형화 과적합 외삽오차",
+        "정확도 연산량 트레이드오프"
+      ],
+      "accepted_explanations": [
+        "교차검증으로 과적합을 점검하고 교정 범위 밖 입력은 클램핑하거나 경보를 발생시켜 고차 다항식 외삽 폭주를 막는다."
+      ],
+      "rejected_explanations": [
+        "고차 다항식은 교정 데이터 오차만 0으로 만들면 교정 범위 밖 외삽 구간에서도 항상 물리적으로 정확하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

@@ -5,73 +5,82 @@
   "question_type": "PRINCIPLE_INTERPRETATION",
   "expected_question_patterns": [
     {
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a01",
-      "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+      "pattern": "로봇 매니퓰레이터 자유도와 기구학 작업공간에 대하여 설명하시오.",
       "required_anchor_ids": [
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a01",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a02",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a03",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a04",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a05",
-        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a06"
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a08"
       ]
     },
     {
-      "id": "robot_manipulator_degrees_of_freedom_kinematics_workspace_a03",
-      "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+      "pattern": "D-H 파라미터 기반 정·역기구학, 야코비안(속도·힘 변환) 및 특이점 발생 원인과 회피 대책을 설명하시오.",
       "required_anchor_ids": [
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a03",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a04",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a05",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a06",
-        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a07",
-        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a08"
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a07"
+      ]
+    },
+    {
+      "pattern": "로봇 매니퓰레이터의 기구 구조 비교, 작업공간(Reachable vs Dexterous), 궤적 계획 및 정밀도·안전 규격을 제시하시오.",
+      "required_anchor_ids": [
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a01",
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a02",
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a08",
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a09",
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a10"
       ]
     }
   ],
   "recommended_outline": [
     {
-      "section": "1. 개요 및 도입 배경",
-      "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+      "section": "1. 자유도(DOF) 정의 및 기구 구조 분류",
+      "intent": "6자유도/여유자유도와 직렬·병렬 기구 구조를 비교한다.",
       "anchor_refs": [
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a01",
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a02"
+      ]
+    },
+    {
+      "section": "2. D-H 모델링 및 정·역기구학",
+      "intent": "동차변환행렬, 유일해(FK), 다중해/해석·수치해(IK)를 설명한다.",
+      "anchor_refs": [
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a03",
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a04",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a05"
       ]
     },
     {
-      "section": "2. 신뢰성 확보 원리 및 표준 비교",
-      "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+      "section": "3. 야코비안, 특이점 및 작업공간",
+      "intent": "속도/토크 변환, det(J)=0 특이점 회피, Reachable/Dexterous 범위를 정리한다.",
       "anchor_refs": [
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a06",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a07",
-        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a08",
-        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a09"
+        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a08"
       ]
     },
     {
-      "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
-      "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+      "section": "4. 궤적 계획, 정밀도 및 안전 기준",
+      "intent": "관절/직교 보간, S-curve, 반복/절대정밀도, ISO 10218/15066으로 마무리한다.",
       "anchor_refs": [
-        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a07",
-        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a08",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a09",
         "robot_manipulator_degrees_of_freedom_kinematics_workspace_a10"
-      ]
-    },
-    {
-      "section": "4. 적용 한계 및 결론",
-      "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
-      "anchor_refs": [
-        "robot_manipulator_degrees_of_freedom_kinematics_workspace_a08"
       ]
     }
   ],
   "high_score_points": [
-    "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
-    "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
-    "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+    "FK(유일해) vs IK(다중해/무해, 해석적/수치적)와 야코비안 v=J·q̇, τ=Jᵀ·F를 정확히 수식화한다.",
+    "특이점(경계·내부·손목)에서의 속도 발산과 회피/DLS 완화책을 연결한다.",
+    "도달 가능 vs 자유자세 작업공간, 반복정밀도 vs 절대정밀도 및 안전 규격을 구분한다."
   ],
   "common_missing_points": [
-    "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
-    "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
-    "안전계장(SIS) 적용 한계를 구분하지 않음."
+    "야코비안 정역학 관계에서 전치행렬 Jᵀ 대신 J⁻¹를 잘못 사용한다.",
+    "Reachable과 Dexterous 작업공간을 구분하지 않는다.",
+    "반복정밀도와 절대정밀도를 동일시하거나 안전 규격을 누락한다."
   ],
   "routing_aliases": [
     "로봇 매니퓰레이터 자유도와 기구학 작업공간",
@@ -81,15 +90,13 @@
     "robot manipulator degrees of freedom kinematics workspace"
   ],
   "routing_field_points": [
-    "산업용 무선 통신 WirelessHART ISA100.11a",
-    "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
-    "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
-    "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
-    "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
-    "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+    "로봇 매니퓰레이터 자유도 DOF 6축 SCARA 델타",
+    "동차변환 D-H 파라미터 정기구학 역기구학",
+    "야코비안 전치행렬 특이점 Singularity DLS",
+    "Reachable Dexterous 작업공간 S-curve ISO10218",
+    "관절 직교 보간 반복정밀도 절대정밀도 캘리브레이션"
   ],
   "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_model_answer_sw07_split_phase3"
+    "2026-12-31: 기존 WirelessHART 복사 오염 제거 및 고유 주제 내용으로 전면 복구"
   ]
 }

@@ -5,8 +5,7 @@
   "question_type": "PRINCIPLE_INTERPRETATION",
   "expected_question_patterns": [
     {
-      "id": "gpib_scpi_instrumentation_communication_a01",
-      "pattern": "산업용 무선 통신(WirelessHART, ISA100.11a)의 신뢰성 확보 원리(TDMA, 채널 호핑, 메쉬)와 두 표준의 차이를 설명하시오.",
+      "pattern": "GPIB와 SCPI 계측 장비 통신에 대하여 설명하시오.",
       "required_anchor_ids": [
         "gpib_scpi_instrumentation_communication_a01",
         "gpib_scpi_instrumentation_communication_a02",
@@ -16,62 +15,60 @@
       ]
     },
     {
-      "id": "gpib_scpi_instrumentation_communication_a02",
-      "pattern": "플랜트 현장에 산업용 무선 계측망을 도입할 때 RF 사이트 서베이, 배터리 수명주기 관리 및 적용 한계를 설명하시오.",
+      "pattern": "IEEE-488 GPIB의 16개 신호선, 3선 핸드셰이크(DAV/NRFD/NDAC) 및 Controller/Talker/Listener 역할을 설명하시오.",
       "required_anchor_ids": [
+        "gpib_scpi_instrumentation_communication_a01",
         "gpib_scpi_instrumentation_communication_a02",
-        "gpib_scpi_instrumentation_communication_a03",
+        "gpib_scpi_instrumentation_communication_a03"
+      ]
+    },
+    {
+      "pattern": "SCPI 표준 명령어 체계의 구조와 GPIB와의 계층적 차이, VISA 기반 다중 인터페이스(USB/LAN/RS-232) 활용을 설명하시오.",
+      "required_anchor_ids": [
         "gpib_scpi_instrumentation_communication_a04",
-        "gpib_scpi_instrumentation_communication_a05",
-        "gpib_scpi_instrumentation_communication_a01"
+        "gpib_scpi_instrumentation_communication_a05"
       ]
     }
   ],
   "recommended_outline": [
     {
-      "section": "1. 개요 및 도입 배경",
-      "intent": "배선 곤란·비용 절감 등 산업용 무선 도입 배경을 제시한다.",
+      "section": "1. GPIB(IEEE-488) 개요 및 물리 특성",
+      "intent": "8비트 병렬 버스, 장비 수·거리 제약을 설명한다.",
       "anchor_refs": [
-        "gpib_scpi_instrumentation_communication_a03"
+        "gpib_scpi_instrumentation_communication_a01"
       ]
     },
     {
-      "section": "2. 신뢰성 확보 원리 및 표준 비교",
-      "intent": "TDMA, 채널 호핑·블랙리스팅, 자가 치유 메쉬와 WirelessHART/ISA100.11a 차이를 설명한다.",
+      "section": "2. 16개 신호선 및 3선 핸드셰이크",
+      "intent": "DIO·DAV/NRFD/NDAC·관리선과 비동기 전송 원리를 설명한다.",
       "anchor_refs": [
-        "gpib_scpi_instrumentation_communication_a04",
-        "gpib_scpi_instrumentation_communication_a05",
-        "gpib_scpi_instrumentation_communication_a01",
         "gpib_scpi_instrumentation_communication_a02"
       ]
     },
     {
-      "section": "3. 현장 설계·운영(사이트 서베이·배터리·보안)",
-      "intent": "RF 사이트 서베이, 배터리 수명주기, AES-128 보안, 게이트웨이 이중화를 제시한다.",
+      "section": "3. 버스 역할 및 주소 지정",
+      "intent": "Controller/Talker/Listener/Device 역할과 단일 Talker 원칙을 제시한다.",
       "anchor_refs": [
-        "gpib_scpi_instrumentation_communication_a05",
-        "gpib_scpi_instrumentation_communication_a01",
-        "gpib_scpi_instrumentation_communication_a02",
         "gpib_scpi_instrumentation_communication_a03"
       ]
     },
     {
-      "section": "4. 적용 한계 및 결론",
-      "intent": "SIS/고속 폐루프 제어 배제 원칙과 적정 적용 전략을 정리한다.",
+      "section": "4. SCPI 명령어 체계 및 계층 구분",
+      "intent": "ASCII 계층 트리, 공통 명령, VISA 기반 USB/LAN 확장을 정리한다.",
       "anchor_refs": [
-        "gpib_scpi_instrumentation_communication_a01"
+        "gpib_scpi_instrumentation_communication_a04",
+        "gpib_scpi_instrumentation_communication_a05"
       ]
     }
   ],
   "high_score_points": [
-    "TDMA·채널 호핑·블랙리스팅·자가 치유 메쉬의 역할을 물리적 간섭/페이딩과 연결해 설명한다.",
-    "RF 사이트 서베이(차폐·간섭·이웃 노드 수)와 배터리 수명주기(갱신 주기·라우팅 부하·방폭 교체)를 구체화한다.",
-    "SIS/ESD 및 고속 폐루프 제어 적용 한계와 게이트웨이 이중화·RSSI 감시를 함께 제시한다."
+    "16개 신호선(데이터 8 + 핸드셰이크 3 + 관리 5)과 최저속 수신기 정합 원리를 정확히 서술한다.",
+    "Controller/Talker/Listener의 동시 활성 제약을 명확히 구분한다.",
+    "GPIB(전송 인터페이스)와 SCPI(명령어 체계)의 계층 분리 및 USB/LAN 확장을 연결한다."
   ],
   "common_missing_points": [
-    "단순히 '배선이 없다' 수준에 그치고 TDMA·채널 호핑·메쉬 메커니즘을 설명하지 않음.",
-    "배터리 교체·방폭 구역 유지보수 및 갱신 주기 트레이드오프가 누락됨.",
-    "안전계장(SIS) 적용 한계를 구분하지 않음."
+    "3선 핸드셰이크(DAV/NRFD/NDAC) 동작을 생략한다.",
+    "GPIB와 SCPI를 같은 물리 규격으로 혼동한다."
   ],
   "routing_aliases": [
     "GPIB와 SCPI 계측 장비 통신",
@@ -81,15 +78,13 @@
     "gpib scpi instrumentation communication"
   ],
   "routing_field_points": [
-    "산업용 무선 통신 WirelessHART ISA100.11a",
-    "IEEE 802.15.4 TDMA 시간 동기화 채널 호핑 블랙리스팅",
-    "자가 치유 메쉬 Self-healing Mesh 다중 경로 라우팅",
-    "RF 사이트 서베이 차폐 다중경로 페이딩 게이트웨이 배치",
-    "배터리 전력 예산 갱신 주기 방폭 구역 수명주기 관리",
-    "AES-128 무선 보안 SIS ESD 고속 폐루프 적용 한계"
+    "GPIB IEEE-488 병렬버스 DAV NRFD NDAC",
+    "Controller Talker Listener SRQ EOI",
+    "SCPI ASCII 명령어 트리 IDN RST",
+    "VISA USBTMC VXI-11 HiSLIP LAN",
+    "16개 신호선 ATN IFC REN 비동기 핸드셰이크"
   ],
   "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_model_answer_sw07_split_phase3"
+    "2026-12-31: 기존 WirelessHART 복사 오염 제거 및 고유 주제 내용으로 전면 복구"
   ]
 }

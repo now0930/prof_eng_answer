@@ -1,181 +1,122 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "mems_comb_drive_electrostatic_actuator",
-  "title": "MEMS 빗살 구동 정전 구동기",
+  "title_ko": "MEMS 빗살 구동 정전 구동기",
   "anchors": [
     {
-      "id": "mems_comb_drive_electrostatic_actuator_a01",
-      "name": "electrostatic actuator의 원리",
-      "expected": "전극 사이에 전압을 인가하여 발생하는 정전기력으로 미세 구조물을 움직이는 장치임을 설명해야 한다.",
-      "core_terms": [
-        "electrostatic",
-        "actuator의",
-        "원리",
-        "전극",
-        "사이에",
-        "actuator",
-        "전압",
-        "인가하여",
-        "발생",
-        "정전기력"
-      ],
-      "support_terms": [
-        "미세",
-        "구조물",
-        "pull-in",
-        "electrostatic actuator",
-        "stiction",
-        "comb finger 구조",
-        "전극 gap",
-        "구동 전압",
-        "변위와 capacitance 변화",
-        "공진 주파수",
-        "제작 공차와 패키징",
-        "MEMS",
-        "장치",
-        "전기"
-      ],
       "anchor_id": "mems_comb_drive_electrostatic_actuator_a01",
-      "statement": "인터디지털 빗살 전극 간 정전기력으로 구동 변위를 발생시키는 원리이다.",
-      "title": "MEMS 빗살 구동 정전 구동기 앵커 1"
+      "statement": "MEMS 정전 구동기(Electrostatic Actuator)는 서로 마주보는 미세 전극 사이에 전압(V)을 인가할 때 저장 정전에너지 변화율(F = (1/2)·V²·(∂C/∂x))로 발생하는 정전기력을 이용해 미세 구조물을 변위시키는 구동기이다.",
+      "expected": "전극 사이에 전압을 인가하여 발생하는 정전기력으로 미세 구조물을 움직이는 장치임을 설명해야 한다.",
+      "keywords": [
+        "MEMS 정전 구동기",
+        "정전기력 전압제곱 비례",
+        "에너지 변화율 dC dx",
+        "미세구조물 변위"
+      ],
+      "core_terms": [
+        "정전 구동기 F=1/2 V2 dC/dx",
+        "전압제곱 정전기력"
+      ],
+      "accepted_explanations": [
+        "전극 간 인가 전압의 제곱에 비례해 힘이 발생하므로 정전기력은 인력이며 극성 반전 시에도 동일한 방향으로 작용한다."
+      ],
+      "rejected_explanations": [
+        "정전 구동기의 발생력은 인가 전압 극성을 반대로 바꾸면 자동으로 척력(밀어내는 힘)으로 전환된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "mems_comb_drive_electrostatic_actuator_a02",
-      "name": "힘의 평형",
-      "expected": "정전기력과 기계적 스프링 복원력이 평형을 이루는 위치에서 변위가 결정됨을 설명해야 한다.",
-      "core_terms": [
-        "힘의",
-        "평형",
-        "정전기력",
-        "기계적",
-        "스프링",
-        "복원력",
-        "이루",
-        "위치",
-        "변위",
-        "결정됨"
-      ],
-      "support_terms": [
-        "comb finger 구조",
-        "stiction",
-        "pull-in",
-        "전극 gap",
-        "구동 전압",
-        "변위와 capacitance 변화",
-        "공진 주파수",
-        "제작 공차와 패키징",
-        "MEMS",
-        "전기",
-        "정전기",
-        "electrostatic"
-      ],
       "anchor_id": "mems_comb_drive_electrostatic_actuator_a02",
-      "statement": "빗살 중첩 면적 변화에 따른 정전용량 기울기가 구동력 특성을 결정한다.",
-      "title": "MEMS 빗살 구동 정전 구동기 앵커 2"
+      "statement": "구동 변위는 정전기력(F_e)과 미세 현가 빔(Flexure)의 기계적 복원력(F_k = k·x)이 평형을 이루는 점에서 결정된다. 평행판 간극 구동형은 간극 감소에 따라 정전기력이 비선형 급증해 초기 간극의 약 1/3 지점에서 구조물이 급격히 붙어버리는 Pull-in 불안정 현상이 발생한다.",
+      "expected": "정전기력과 기계적 스프링 복원력이 평형을 이루는 위치에서 변위가 결정됨을 설명해야 한다.",
+      "keywords": [
+        "힘의 평형 스프링복원력",
+        "Pull-in 불안정 1/3",
+        "평행판 간극 한계",
+        "비선형 정전강성"
+      ],
+      "core_terms": [
+        "정전력 스프링 평형",
+        "Pull-in 1/3 임계변위"
+      ],
+      "accepted_explanations": [
+        "스프링 선형 복원력 증가율을 정전기력 기울기가 추월하는 임계점(1/3 gap)에서 안정 평형점이 소실된다."
+      ],
+      "rejected_explanations": [
+        "평행판 정전 구동기는 전압만 서서히 조절하면 Pull-in 없이 초기 간극의 100% 끝까지 안정적으로 정밀 위치 제어된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "mems_comb_drive_electrostatic_actuator_a03",
-      "name": "comb-drive 구조",
-      "expected": "서로 맞물린 빗살형 전극의 겹침 변화와 전기장에 의해 선형 또는 회전 변위를 만드는 구조임을 설명해야 한다.",
-      "core_terms": [
-        "comb-drive",
-        "구조",
-        "서로",
-        "맞물린",
-        "빗살형",
-        "전극",
-        "겹침",
-        "변화",
-        "전기장에",
-        "의해"
-      ],
-      "support_terms": [
-        "전극 gap",
-        "공진 주파수",
-        "pull-in",
-        "stiction",
-        "정전기력",
-        "comb finger 구조",
-        "구동 전압",
-        "변위와 capacitance 변화",
-        "제작 공차와 패키징",
-        "MEMS",
-        "전기",
-        "electrostatic"
-      ],
       "anchor_id": "mems_comb_drive_electrostatic_actuator_a03",
-      "statement": "풀인(pull-in) 불안정성과 탄성 복원력 균형을 고려해 동작 전압과 스트로크를 설계한다.",
-      "title": "MEMS 빗살 구동 정전 구동기 앵커 3"
+      "statement": "빗살 구동(Comb-drive) 구조는 고정 전극과 가동 전극의 미세 핑거가 교차 맞물려(Interdigitated) 이동 방향(x)에 대해 정전용량 변화율(∂C/∂x = N·ε·h/g)이 일정하므로 변위에 무관한 선형 정전기력(F ∝ V²)과 긴 스트로크를 얻을 수 있다.",
+      "expected": "서로 맞물린 빗살형 전극의 겹침 변화와 전기장에 의해 선형 또는 회전 변위를 만드는 구조임을 설명해야 한다.",
+      "keywords": [
+        "빗살 comb-drive 전극",
+        "정전용량 변화율 일정",
+        "긴 스트로크 선형힘",
+        " 측면 Pull-in 주의"
+      ],
+      "core_terms": [
+        "comb-drive 빗살 구조",
+        "변위 독립 정전기력"
+      ],
+      "accepted_explanations": [
+        "평행판형과 달리 겹침 길이 변화 구동이므로 Pull-in 없이 넓은 변위 제어가 가능하나, 횡방향(Side) Pull-in 방지가 필요하다."
+      ],
+      "rejected_explanations": [
+        "빗살 구동기는 평행판형보다 이동 스트로크가 항상 짧고 변위에 따라 ∂C/∂x가 급격히 발산한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "mems_comb_drive_electrostatic_actuator_a04",
-      "name": "장점",
-      "expected": "MEMS 집적화, 저전력, 빠른 응답, 정밀 위치 제어에 유리함을 설명해야 한다.",
-      "core_terms": [
-        "장점",
-        "MEMS",
-        "집적화",
-        "저전력",
-        "빠른",
-        "응답",
-        "정밀",
-        "위치",
-        "제어에",
-        "유리함"
-      ],
-      "support_terms": [
-        "구동 전압",
-        "제작 공차와 패키징",
-        "pull-in",
-        "stiction",
-        "정전기력",
-        "comb finger 구조",
-        "전극 gap",
-        "변위와 capacitance 변화",
-        "공진 주파수",
-        "제어",
-        "electrostatic"
-      ],
       "anchor_id": "mems_comb_drive_electrostatic_actuator_a04",
-      "statement": "미세 가공 치수 편차, 댐핑 및 잔류 응력이 동적 응답과 주파수 특성에 영향을 준다.",
-      "title": "MEMS 빗살 구동 정전 구동기 앵커 4"
+      "statement": "정전 구동 방식은 CMOS/실리콘 미세공정 집적화가 용이하고, 정적 유지 시 전류가 거의 흐르지 않아 초저전력이며, 미세 질량 덕분에 빠른 응답속도(고주파 공진 구동 가능)와 정밀 위치 제어에 유리하다.",
+      "expected": "MEMS 집적화, 저전력, 빠른 응답, 정밀 위치 제어에 유리함을 설명해야 한다.",
+      "keywords": [
+        "MEMS CMOS 집적화",
+        "초저전력 정전유지",
+        "고속 응답 고주파",
+        "정밀 위치제어 장점"
+      ],
+      "core_terms": [
+        "MEMS 정전 저전력 고속",
+        "실리콘 공정 집적화"
+      ],
+      "accepted_explanations": [
+        "전류 소모가 큰 열구동이나 전자기 코일이 불필요한 마이크로미러·가속도계·공진기 등에 널리 쓰인다."
+      ],
+      "rejected_explanations": [
+        "정전 구동기는 미세 정적 변위를 유지하는 동안에도 큰 직류 Joule 열전류를 계속 소비한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "mems_comb_drive_electrostatic_actuator_a05",
-      "name": "한계와 설계 고려",
-      "expected": "pull-in, stiction, 구동 전압, 전극 간격, 제작 공차, 공진, 오염과 습도 영향이 성능과 신뢰성에 영향을 줌을 설명해야 한다.",
-      "core_terms": [
-        "설계",
-        "고려",
-        "pull-in",
-        "stiction",
-        "구동",
-        "전압",
-        "전극",
-        "간격"
-      ],
-      "support_terms": [
-        "제작",
-        "공차",
-        "변위와 capacitance 변화",
-        "정전기력",
-        "comb finger 구조",
-        "전극 gap",
-        "구동 전압",
-        "공진 주파수",
-        "제작 공차와 패키징",
-        "MEMS",
-        "electrostatic",
-        "actuator",
-        "MEMS actuator",
-        "electrostatic actuator"
-      ],
       "anchor_id": "mems_comb_drive_electrostatic_actuator_a05",
-      "statement": "관성 센서, 광학 미러 및 미세 위치 제어기 등 정밀 액추에이터에 활용된다.",
-      "title": "MEMS 빗살 구동 정전 구동기 앵커 5"
+      "statement": "설계 한계 및 신뢰성 고려사항은 횡방향 Pull-in, 표면 부착(Stiction: 습도·반데르발스·모세관력), 비교적 높은 구동 전압(수십 V), 미세 전극 간격(g)·에칭 공차, 공기 감쇠/공진 특성, 오염·입자·허메틱 패키징 요구이다.",
+      "expected": "pull-in, stiction, 구동 전압, 전극 간격, 제작 공차, 공진, 오염과 습도 영향이 성능과 신뢰성에 영향을 줌을 설명해야 한다.",
+      "keywords": [
+        "Stiction 표면부착 습도",
+        "횡방향 Pull-in 방지",
+        "고전압 에칭 공차",
+        "허메틱 패키징 공진"
+      ],
+      "core_terms": [
+        "MEMS Stiction 습도",
+        "허메틱 패키징 설계"
+      ],
+      "accepted_explanations": [
+        "미세 간극의 수분 응축과 방전·입자 단락을 막기 위해 소수성 코팅(SAM), 스토퍼, 밀봉 패키징을 적용한다."
+      ],
+      "rejected_explanations": [
+        "MEMS 빗살 전극은 노출된 다습·분진 대기에서도 Stiction이나 단락 위험 없이 영구 동작한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

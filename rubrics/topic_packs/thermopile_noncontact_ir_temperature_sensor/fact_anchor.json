@@ -1,186 +1,122 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "thermopile_noncontact_ir_temperature_sensor",
-  "title": "써모파일 비접촉 적외선 온도센서",
+  "title_ko": "써모파일 비접촉 적외선 온도센서",
   "anchors": [
     {
-      "id": "thermopile_noncontact_ir_temperature_sensor_a01",
-      "name": "thermopile 구조",
-      "expected": "여러 열전대를 직렬 연결하여 Seebeck 전압을 합산하고 감도를 높이는 센서임을 설명해야 한다.",
-      "core_terms": [
-        "thermopile",
-        "구조",
-        "여러",
-        "열전대",
-        "직렬",
-        "연결하여",
-        "Seebeck",
-        "전압",
-        "합산",
-        "감도"
-      ],
-      "support_terms": [
-        "infrared radiation",
-        "blackbody calibration",
-        "emissivity",
-        "Seebeck effect",
-        "field of view",
-        "ambient temperature compensation",
-        "lens contamination",
-        "response time",
-        "비접촉 온도 측정 거리",
-        "센서",
-        "IR temperature sensor"
-      ],
       "anchor_id": "thermopile_noncontact_ir_temperature_sensor_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "써모파일(Thermopile)은 수십~수백 개의 미세 열전대(온접점: 적외선 흡수 박막, 냉접점: 실리콘 열싱크/패키지 기준온도)를 직렬로 연결해 제베크(Seebeck) 전압을 합산하여 단일 열전대 대비 감도(SNR)를 크게 높인 센서이다.",
+      "expected": "여러 열전대를 직렬 연결하여 Seebeck 전압을 합산하고 감도를 높이는 센서임을 설명해야 한다.",
+      "keywords": [
+        "써모파일 직렬 열전대",
+        "온접점 흡수막 냉접점",
+        "Seebeck 전압 합산",
+        "감도 SNR 향상"
+      ],
+      "core_terms": [
+        "써모파일 직렬 적층",
+        "열전대 전압 합산"
+      ],
+      "accepted_explanations": [
+        "직렬 적층으로 출력 전압이 접합 수에 비례해 커지며 외부 전원 없이도 동작하는 수동형 소자이나 냉접점 온도 측정이 필수적이다."
+      ],
+      "rejected_explanations": [
+        "써모파일은 열전대를 병렬 연결하여 전압을 낮추는 대신 직류 전류를 공급받는 능동 발광 소자이다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "thermopile_noncontact_ir_temperature_sensor_a02",
-      "name": "비접촉 IR 원리",
-      "expected": "대상의 적외선 방사 에너지를 흡수해 접점 간 온도차와 전압을 만드는 원리를 설명해야 한다.",
-      "core_terms": [
-        "비접촉",
-        "IR",
-        "원리",
-        "대상",
-        "적외선",
-        "방사",
-        "에너지",
-        "흡수해",
-        "접점",
-        "온도차"
-      ],
-      "support_terms": [
-        "전압",
-        "Seebeck effect",
-        "lens contamination",
-        "thermopile",
-        "emissivity",
-        "infrared radiation",
-        "field of view",
-        "ambient temperature compensation",
-        "blackbody calibration",
-        "response time",
-        "비접촉 온도 측정 거리"
-      ],
       "anchor_id": "thermopile_noncontact_ir_temperature_sensor_a02",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "비접촉 적외선(IR) 온도 측정은 대상 표면이 방출하는 열복사 에너지(Stefan-Boltzmann 법칙: E = ε·σ·(T_obj⁴ − T_sen⁴))를 광학창/렌즈로 흡수막에 집속시켜 온접점과 냉접점 간 미소 온도차(ΔT)와 출력 전압을 생성하는 원리이다.",
+      "expected": "대상의 적외선 방사 에너지를 흡수해 접점 간 온도차와 전압을 만드는 원리를 설명해야 한다.",
+      "keywords": [
+        "비접촉 IR 복사온도",
+        "Stefan-Boltzmann T4",
+        "방사율 ε 흡수막",
+        "온접점 냉접점 온도차"
+      ],
+      "core_terms": [
+        "Stefan-Boltzmann 복사식",
+        "써모파일 IR 온도차"
+      ],
+      "accepted_explanations": [
+        "대상 온도와 센서 패키지 기준온도(T_sen)의 4제곱 차이에 비례하므로 내장 서미스터 등으로 T_sen을 정밀 보정해야 한다."
+      ],
+      "rejected_explanations": [
+        "써모파일 출력은 센서 자체 기준온도(T_sen)와 무관하게 항상 대상의 섭씨 온도 T_obj에 정확히 선형 비례한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "thermopile_noncontact_ir_temperature_sensor_a03",
-      "name": "접촉식 센서와 차이",
-      "expected": "열전대와 RTD는 접촉식, thermopile은 방사 에너지 기반 비접촉식 측정에 적합함을 설명해야 한다.",
-      "core_terms": [
-        "접촉식",
-        "센서",
-        "차이",
-        "열전대",
-        "RTD는",
-        "RTD",
-        "thermopile",
-        "방사",
-        "에너지",
-        "기반"
-      ],
-      "support_terms": [
-        "thermopile은",
-        "비접촉식",
-        "emissivity",
-        "response time",
-        "infrared radiation",
-        "Seebeck effect",
-        "field of view",
-        "ambient temperature compensation",
-        "blackbody calibration",
-        "lens contamination",
-        "비접촉 온도 측정 거리",
-        "비접촉"
-      ],
       "anchor_id": "thermopile_noncontact_ir_temperature_sensor_a03",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "열전대와 RTD는 대상과 직접 열평형이 필요한 접촉식 센서인 반면, 써모파일은 적외선 복사 기반 비접촉식이므로 회전체·이동 물체·고전압 활선·초고온/부식성·저열용량 대상 측정에 적합하나, 표면 온도만 측정하며 방사율 불확실성에 따른 오차가 크다.",
+      "expected": "열전대와 RTD는 접촉식, thermopile은 방사 에너지 기반 비접촉식 측정에 적합함을 설명해야 한다.",
+      "keywords": [
+        "접촉식 TC RTD 비교",
+        "비접촉 회전체 고전압",
+        "표면온도 내부온도 구분",
+        "방사율 불확실성"
+      ],
+      "core_terms": [
+        "써모파일 vs TC RTD",
+        "비접촉 표면온도 한계"
+      ],
+      "accepted_explanations": [
+        "대상 내부 온도가 아니라 표면 복사 온도를 측정하므로 내부 공정 온도가 중요하거나 투명체 측정 시 적용 한계를 검토해야 한다."
+      ],
+      "rejected_explanations": [
+        "써모파일은 불투명 금속 파이프 내부 유체의 중심 온도를 방사율 보정 없이 직접 투과 측정한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "thermopile_noncontact_ir_temperature_sensor_a04",
-      "name": "오차 요인",
-      "expected": "방사율, 시야각, 거리, 렌즈 오염, 주변 온도, 배경 복사가 오차 요인임을 설명해야 한다.",
-      "core_terms": [
-        "오차",
-        "방사율",
-        "시야각",
-        "거리",
-        "렌즈",
-        "오염",
-        "주변",
-        "온도"
-      ],
-      "support_terms": [
-        "배경",
-        "field of view",
-        "비접촉 온도 측정 거리",
-        "thermopile",
-        "emissivity",
-        "infrared radiation",
-        "Seebeck effect",
-        "ambient temperature compensation",
-        "blackbody calibration",
-        "lens contamination",
-        "response time",
-        "방사",
-        "복사"
-      ],
       "anchor_id": "thermopile_noncontact_ir_temperature_sensor_a04",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "주요 오차 요인은 대상 표면 방사율(ε) 오류 및 반사 배경복사, 시야각(FOV)·거리 대 스폿 비(D:S) 미준수(대상 외 배경 혼입), 렌즈/창 오염·수증기·분진 흡수, 주변 급온변에 따른 센서 열충격(T_sen 드리프트), 측정 파장대 불일치 등이다.",
+      "expected": "방사율, 시야각, 거리, 렌즈 오염, 주변 온도 드리프트가 오차 요인임을 설명해야 한다.",
+      "keywords": [
+        "방사율 반사배경 오차",
+        "시야각 FOV D:S비",
+        "렌즈오염 수증기 흡수",
+        "열충격 기준온도 드리프트"
+      ],
+      "core_terms": [
+        "IR 방사율 FOV D:S",
+        "렌즈오염 열충격 오차"
+      ],
+      "accepted_explanations": [
+        "광택 금속처럼 방사율이 낮은 표면은 주변 고온 설비 반사가 크게 섞이며, 대상이 측정 스폿보다 작으면 평균 온도 오차가 발생한다."
+      ],
+      "rejected_explanations": [
+        "광택 금속과 무광 흑체 표면은 방사율 보정을 하지 않아도 동일한 실제 온도에서 동일한 IR 출력을 낸다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "thermopile_noncontact_ir_temperature_sensor_a05",
-      "name": "선정 기준",
-      "expected": "대상 온도, 접촉 가능성, 응답속도, 설치 환경, 방사율 보정 가능성, 비용을 고려해야 함을 설명해야 한다.",
-      "core_terms": [
-        "선정",
-        "대상",
-        "온도",
-        "접촉",
-        "가능성",
-        "응답속도",
-        "설치",
-        "환경"
-      ],
-      "support_terms": [
-        "방사율",
-        "ambient temperature compensation",
-        "thermopile",
-        "emissivity",
-        "infrared radiation",
-        "Seebeck effect",
-        "field of view",
-        "blackbody calibration",
-        "lens contamination",
-        "response time",
-        "비접촉 온도 측정 거리",
-        "방사",
-        "보정"
-      ],
       "anchor_id": "thermopile_noncontact_ir_temperature_sensor_a05",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "정확도 확보 및 현장 선정 시 대상 재질에 맞는 방사율 설정·파장 대역 필터(일반 8~14 µm, 유리/금속 특수 파장), 적절한 D:S비와 설치 거리, 퍼지 에어·오염 방지 윈도우, 내장 기준온도(T_sen) 보상 및 흑체(Blackbody) 교정을 병행한다.",
+      "expected": "방사율 설정, 거리·시야각, 오염 방지 및 내장 기준온도 보상·선정 기준을 설명해야 한다.",
+      "keywords": [
+        "방사율 보정 파장필터",
+        "8 14 um 대기투과창",
+        "에어퍼지 윈도우 보호",
+        "흑체 교정 Tsen 보상"
+      ],
+      "core_terms": [
+        "IR 방사율 설정 8-14um",
+        "흑체 교정 기준온도 보상"
+      ],
+      "accepted_explanations": [
+        "현장에서는 표면 오염·반사를 고려해 필요 시 기준 접촉식 센서로 방사율을 실측 보정하고, 주기적으로 렌즈를 청결 유지한다."
+      ],
+      "rejected_explanations": [
+        "일반 8~14 µm 비접촉 IR 센서는 일반 유리창 너머 대상 온도를 창 감쇠 없이 그대로 정확히 측정한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

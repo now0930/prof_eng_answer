@@ -1,172 +1,241 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "camera_lidar_radar_perception_sensor_fusion_autonomous",
-  "title": "카메라 라이다 레이다 인지 센서 퓨전",
+  "title_ko": "카메라 라이다 레이다 인지 센서 퓨전",
   "anchors": [
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "expected": "유선 배선이 어렵거나 비용이 과다한 현장 조건에서 무선 계측을 도입하는 배경과 대표 적용 사례를 설명한다.",
+      "statement": "카메라는 고해상도 RGB 색상·텍스처·의미(Semantic) 정보를 제공하여 차선·신호등·표지판 인식에 강점이 있으나, 조도 변화·역광·야간·악천후에 취약하고 단안 카메라는 절대 깊이(Depth) 추정의 스케일 모호성이 존재한다.",
+      "expected": "카메라의 고해상도 의미 인식 장점과 조도·깊이 추정 한계를 구분해 설명한다.",
       "keywords": [
-        "산업용 무선",
-        "배선 비용",
-        "회전 설비",
-        "임시 모니터링",
-        "기설 플랜트"
+        "카메라 의미 인식",
+        "색상 텍스처 해상도",
+        "역광 조도 취약성",
+        "단안 깊이 모호성"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a01"
+      "core_terms": [
+        "카메라 RGB 의미 인식",
+        "조도 악천후 취약",
+        "단안 깊이 스케일 한계"
+      ],
+      "accepted_explanations": [
+        "카메라는 풍부한 색상·질감 정보로 객체 분류에 유리하지만 직접 거리 측정이 어렵고 저조도·역광에서 성능이 저하된다."
+      ],
+      "rejected_explanations": [
+        "단안 카메라는 추가 기준이나 보정 없이도 모든 조명 조건에서 LiDAR와 동일한 절대 거리 정확도를 보장한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a02",
-      "statement": "WirelessHART와 ISA100.11a는 IEEE 802.15.4(2.4 GHz ISM) 물리계층 위에서 정밀 시간 동기화된 TDMA(시분할 다중 접속) 슬롯 스케줄링으로 패킷 충돌을 방지하고 저전력 동작을 구현한다.",
-      "expected": "IEEE 802.15.4 기반 TDMA 슬롯 할당과 시간 동기화가 충돌 방지 및 슬립 모드 절전에 기여하는 원리를 설명한다.",
+      "statement": "LiDAR는 펄스 ToF(Time of Flight) 또는 FMCW 방식으로 정밀한 3차원 포인트클라우드 거리·형상 정보를 생성하나, 안개·폭우·분진의 미(Mie) 산란과 고반사/저반사(검은 차체) 표면에 민감하고 기계식/고체형 비용·내구·전력 제약이 있다.",
+      "expected": "LiDAR의 3D 형상 측정 원리(ToF/FMCW)와 악천후 산란·비용 한계를 설명한다.",
       "keywords": [
-        "IEEE 802.15.4",
-        "2.4 GHz",
-        "TDMA",
-        "시간 동기화",
-        "슬롯",
-        "저전력"
+        "LiDAR 3D 포인트클라우드",
+        "펄스 ToF FMCW",
+        "악천후 광산란 한계",
+        "반사율 저하 비용"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a02"
+      "core_terms": [
+        "LiDAR ToF 포인트클라우드",
+        "폭우 안개 산란 오차",
+        "FMCW 속도 측정"
+      ],
+      "accepted_explanations": [
+        "LiDAR는 능동 레이저로 정밀 3D 구조를 획득하지만 기상 입자 산란과 낮은 표면 반사율에서 검출 거리가 축소된다."
+      ],
+      "rejected_explanations": [
+        "LiDAR 레이저 광파는 밀리미터파 레이더와 동일하게 짙은 안개나 폭우를 감쇠 없이 투과한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a03",
-      "statement": "매 전송마다 주파수 채널을 변경하는 채널 호핑(Channel Hopping)과 간섭 채널을 배제하는 블랙리스팅(Blacklisting)으로 Wi-Fi 등 2.4 GHz 대역 공존 간섭과 다중경로 페이딩을 완화한다.",
-      "expected": "채널 호핑과 블랙리스팅이 Wi-Fi 간섭 및 다중경로 페이딩 환경에서 통신 신뢰성을 높이는 메커니즘을 설명한다.",
+      "statement": "밀리미터파 레이더(통상 77 GHz 대역)는 전파 투과성이 높아 비·안개·눈·야간에 강인하고 도플러 효과로 반경방향 상대속도를 직접 측정하나, 각분해능이 낮아 정지 객체의 형상 분류가 어렵고 다중경로·클러터(Clutter) 오검출이 발생한다.",
+      "expected": "레이더의 악천후 강인성·도플러 속도 측정 장점과 각분해능·클러터 한계를 설명한다.",
       "keywords": [
-        "채널 호핑",
-        "Channel Hopping",
-        "블랙리스팅",
-        "Blacklisting",
-        "Wi-Fi",
-        "간섭"
+        "밀리미터파 레이더 77GHz",
+        "도플러 상대속도 측정",
+        "악천후 강인성",
+        "각분해능 클러터 한계"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a03"
+      "core_terms": [
+        "레이더 도플러 상대속도",
+        "전파 악천후 투과성",
+        "정지객체 클러터 한계"
+      ],
+      "accepted_explanations": [
+        "레이더는 전자기파 특성상 악천후와 저조도에서 안정적으로 거리·속도를 측정하지만 좁은 물체 구분과 높이 분해능이 낮다."
+      ],
+      "rejected_explanations": [
+        "77 GHz 레이더는 단일 프레임만으로 신호등 색상과 문자 표지판을 카메라 수준으로 직접 판독할 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a04",
-      "statement": "자가 구성·자가 치유 메쉬(Self-organizing / Self-healing Mesh) 토폴로지는 각 필드 기기가 라우터 역할을 겸하며, 장애물이나 노드 고장 시 다중 대체 경로로 자동 우회한다.",
-      "expected": "메쉬 네트워크의 다중 경로 이중화, 자가 치유(Self-healing) 및 인접 노드 라우팅 원리를 설명한다.",
+      "statement": "카메라·LiDAR·레이더는 해상도, 거리 정확도, 속도 직접 측정, 의미 정보, 악천후 내성, 비용 측면에서 상호 보완적이므로 단일 센서 의존을 피하고 운행설계영역(ODD)과 요구 안전수준에 따라 센서 조합을 선정한다.",
+      "expected": "3종 센서의 핵심 지표 비교와 ODD 기반 상보적 조합 선정 원칙을 제시한다.",
       "keywords": [
-        "메쉬",
-        "Mesh",
-        "자가 치유",
-        "Self-healing",
-        "다중 경로",
-        "라우팅"
+        "센서 상보성 비교",
+        "ODD 기반 조합 선정",
+        "해상도 거리 속도",
+        "악천후 내성 비용"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a04"
+      "core_terms": [
+        "3종 센서 상보 매트릭스",
+        "운행설계영역 ODD 선정"
+      ],
+      "accepted_explanations": [
+        "카메라의 의미 인식, LiDAR의 3D 정밀 형상, 레이더의 악천후 거리·속도 정보를 결합해야 단일 센서의 맹점을 보완할 수 있다."
+      ],
+      "rejected_explanations": [
+        "최고 사양의 단일 센서 하나만 장착하면 모든 악천후·고속·저조도 ODD에서 중복 없이 완전한 인지가 가능하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a05",
-      "statement": "WirelessHART(IEC 62591)는 기존 HART 자산·명령 체계와 높은 호환성에 초점을 맞추고, ISA100.11a(IEC 62734)는 IPv6/6LoWPAN 기반 객체 지향 구조와 백본 라우터를 통한 다중 프로토콜 확장성을 강조한다.",
-      "expected": "WirelessHART와 ISA100.11a의 표준, 호환성, IPv6/6LoWPAN 및 네트워크 구조 차이를 비교한다.",
+      "statement": "다중 센서 융합의 선행 조건인 시공간 동기화는 외부 캘리브레이션(Extrinsic: 회전 R·병진 t)과 내부 캘리브레이션(Intrinsic)을 통한 공간 정합, PTP/PPS·하드웨어 트리거 기반 시간 스탬프 정렬, 주행 중 에고-모션 보정(Deskewing)으로 구성된다.",
+      "expected": "공간(내부·외부 캘리브레이션), 시간(PTP/트리거), 모션 보정 절차를 설명한다.",
       "keywords": [
-        "WirelessHART",
-        "ISA100.11a",
-        "IEC 62591",
-        "IEC 62734",
-        "IPv6",
-        "6LoWPAN"
+        "시공간 동기화 정합",
+        "외부 내부 캘리브레이션",
+        "PTP PPS 시간 정렬",
+        "모션 왜곡 보정"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a05"
+      "core_terms": [
+        "외부 캘리브레이션 R t",
+        "하드웨어 시간 동기화",
+        "에고모션 보정 deskewing"
+      ],
+      "accepted_explanations": [
+        "회전·이동 중인 차량에서 센서 간 획득 시점 차이와 좌표계 오차를 보정하지 않으면 고속 주행 시 객체 위치가 어긋난다."
+      ],
+      "rejected_explanations": [
+        "센서 장착 위치가 달라도 시간 스탬프 동기화 없이 데이터만 평균내면 시공간 정합이 자동으로 완성된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a06",
-      "statement": "현장 설치 전 RF 사이트 서베이(Site Survey)를 통해 금속 배관·탱크 차폐, 다중경로 페이딩, 기존 Wi-Fi/무선 간섭 스펙트럼, 게이트웨이 커버리지와 최소 이웃 노드 수(예: 2~3개 이상)를 검증해야 한다.",
-      "expected": "RF 사이트 서베이의 목적, 금속 구조물 차폐·간섭 측정, 게이트웨이·안테나 배치 기준을 설명한다.",
+      "statement": "융합 아키텍처는 원시 데이터를 결합하는 조기/저수준 융합(Early/Low-level), 특징 벡터를 결합하는 중기/특징 수준 융합(Mid/Feature-level), 각 센서 검출 결과를 결합하는 후기/객체 수준 융합(Late/Object-level)으로 구분되며 정보 손실, 연산량, 통신 대역폭, 고장 격리성 간 트레이드오프가 있다.",
+      "expected": "조기·중기·후기 융합 계층의 장단점과 대역폭·정보손실·고장격리 트레이드오프를 비교한다.",
       "keywords": [
-        "사이트 서베이",
-        "Site Survey",
-        "차폐",
-        "다중경로",
-        "페이딩",
-        "게이트웨이",
-        "안테나"
+        "조기 중기 후기 융합",
+        "Low Feature Object level",
+        "정보손실 대역폭 비교",
+        "센서 고장 격리성"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a06"
+      "core_terms": [
+        "Early Mid Late 융합 비교",
+        "원시데이터 특징 객체 융합"
+      ],
+      "accepted_explanations": [
+        "저수준 융합은 정보 손실이 적으나 정합·연산 요구가 크고, 객체 수준 융합은 확장성과 고장 격리에 유리하나 원시 단서를 잃는다."
+      ],
+      "rejected_explanations": [
+        "객체 수준(Late) 융합은 모든 원시 포인트와 화소 정보를 손실 없이 보존하면서 연산량도 가장 크다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a07",
-      "statement": "무선 계기의 배터리 수명은 데이터 갱신 주기(Update Rate), 메쉬 라우팅 홉 부하, 극저온·고온 환경에 크게 좌우되며, 방폭 구역 내 배터리 교체 절차와 예방정비 계획을 수명주기에 반영해야 한다.",
-      "expected": "갱신 주기·라우팅 부하·온도에 따른 배터리 수명 트레이드오프와 방폭 구역 교체·유지보수 계획을 설명한다.",
+      "statement": "추적 및 상태 추정 계층에서는 비선형 운동·측정 모델을 다루는 EKF/UKF/Particle Filter와 측정치-트랙을 연결하는 데이터 연관(Gating, Hungarian, JPDA 등)을 사용해 다중 객체의 위치·속도·공분산(불확실성)을 일관되게 갱신한다.",
+      "expected": "상태 추정 필터(EKF/UKF/PF)와 데이터 연관(Hungarian/JPDA)의 역할을 설명한다.",
       "keywords": [
-        "배터리",
-        "수명",
-        "갱신 주기",
-        "Update Rate",
-        "전력",
-        "방폭",
-        "교체"
+        "상태추정 EKF UKF",
+        "데이터 연관 Hungarian",
+        "JPDA 다중객체 추적",
+        "공분산 불확실성 갱신"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a07"
+      "core_terms": [
+        "확장 칼만 필터 EKF UKF",
+        "데이터 연관 트랙 관리"
+      ],
+      "accepted_explanations": [
+        "각 센서의 측정 오차 공분산을 반영해 필터로 결합하고 게이팅으로 오매칭을 걸러내야 안정적인 궤적 추적이 가능하다."
+      ],
+      "rejected_explanations": [
+        "서로 다른 잡음 특성을 가진 센서 측정값은 공분산 가중치 없이 단순 산술 평균하는 것이 항상 최적이다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a08",
-      "statement": "산업용 무선은 AES-128 암호화·메시지 무결성 검증, Join Key·Network Key·Session Key 계층 키 관리, 화이트리스트 기반 접근 제어와 게이트웨이 경계 보안을 적용한다.",
-      "expected": "AES-128 암호화, 키 계층 관리(Join/Network/Session Key) 및 게이트웨이 보안 경계를 설명한다.",
+      "statement": "센서 오염·가림·고장이나 측정치 상충 시 신뢰도(Confidence)·이상치 검출(Mahalanobis 거리·χ² 검증)로 불량 센서를 격리하고, 잔여 센서 기반의 성능 저하 운전(Degraded Mode / Fail-operational)과 최소 위험 상태(MRM) 전환 전략을 갖춰야 한다.",
+      "expected": "이상치 격리, 센서 간 모순 해소, Fail-operational/MRM 전략을 제시한다.",
       "keywords": [
-        "AES-128",
-        "암호화",
-        "Join Key",
-        "보안",
-        "키 관리",
-        "게이트웨이"
+        "센서 고장 이상치 격리",
+        "신뢰도 가중 모순 해소",
+        "Fail-operational 저하모드",
+        "최소 위험 상태 MRM"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a08"
+      "core_terms": [
+        "이상치 검증 격리",
+        "Degraded mode MRM 전환"
+      ],
+      "accepted_explanations": [
+        "카메라 눈부심이나 LiDAR 오염이 감지되면 해당 측정 가중치를 낮추고 잔여 센서로 안전 정차 또는 감속 모드로 이행한다."
+      ],
+      "rejected_explanations": [
+        "어느 한 센서가 고장 나면 오류 값을 그대로 융합 입력에 포함시켜 정상 가중치로 유지해야 안전하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a09",
-      "statement": "산업용 무선은 가변 지연, 갱신 주기 제약, 배터리 의존성 때문에 안전계장시스템(SIS/ESD)이나 밀리초급 고속 폐루프 제어에는 부적합하며, 공정 모니터링·자산 진단·저속 보조 제어에 적용한다.",
-      "expected": "SIS/ESD 및 고속 폐루프 제어에 무선을 배제해야 하는 이유와 적정 적용 범위(모니터링·저속 제어)를 구분한다.",
+      "statement": "인지 융합 시스템은 고속 주행 제어를 위한 단대단 지연(End-to-End Latency) 예산, 센서 대역폭(Automotive Ethernet/TSN), ECU 연산량(TOPS)·전력·방열 설계, 메모리 및 실시간 결정성 확보가 필수적이다.",
+      "expected": "지연시간 예산, 차량 네트워크 대역폭, 연산·열·전력 제약을 설명한다.",
       "keywords": [
-        "SIS",
-        "ESD",
-        "안전계장",
-        "폐루프",
-        "모니터링",
-        "지연",
-        "적용 한계"
+        "단대단 지연시간 예산",
+        "대역폭 TSN 이더넷",
+        "ECU 연산 전력 방열",
+        "실시간 결정성"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a09"
+      "core_terms": [
+        "인지 지연시간 latency",
+        "Automotive Ethernet 대역폭"
+      ],
+      "accepted_explanations": [
+        "인지 지연이 길어지면 제동·조향 제어 거리가 늘어나므로 대역폭·연산·열마진을 함께 관리해 최악 지연을 제한해야 한다."
+      ],
+      "rejected_explanations": [
+        "센서 융합은 평균 처리 시간만 빠르면 최악 지연(Worst-case latency)이 아무리 커도 실시간 제어에 안전하다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a10",
-      "statement": "게이트웨이와 네트워크 매니저는 무선망의 단일 장애점(SPOF)이 될 수 있으므로 이중화(Redundancy)를 고려하고, RSSI·경로 안정도·배터리 잔량·재전송률을 상시 감시해야 한다.",
-      "expected": "게이트웨이 이중화와 RSSI·배터리·통신 품질 지표 기반의 운영 유지보수 방안을 제시한다.",
+      "statement": "인지 융합 검증은 기능안전(ISO 26262)의 하드웨어·소프트웨어 고장 대응뿐 아니라 센서 성능 한계로 인한 위험을 다루는 의도된 기능 안전(SOTIF, ISO 21448)을 포함해 시뮬레이션(SIL/HIL), 폐쇄 시험장, 실도로 코너 케이스 시나리오로 정량 평가한다.",
+      "expected": "ISO 26262·SOTIF 검증 관점과 SIL/HIL/실도로 시나리오 평가 방법을 제시한다.",
       "keywords": [
-        "게이트웨이",
-        "이중화",
-        "SPOF",
-        "RSSI",
-        "배터리 잔량",
-        "경로 안정도"
+        "ISO 26262 기능안전",
+        "SOTIF ISO 21448",
+        "SIL HIL 시뮬레이션",
+        "코너케이스 시나리오 검증"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "camera_lidar_radar_perception_sensor_fusion_autonomous_a10"
+      "core_terms": [
+        "ISO 26262 SOTIF 검증",
+        "시나리오 기반 안전평가"
+      ],
+      "accepted_explanations": [
+        "하드웨어 고장이 없어도 역광·차폐 같은 인지 한계 위험이 발생하므로 SOTIF 관점의 미지·위험 시나리오 시험이 필요하다."
+      ],
+      "rejected_explanations": [
+        "하드웨어 고장률 목표(ISO 26262)만 만족하면 안개나 역광에서의 오인식 위험도 자동으로 제거된다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }
