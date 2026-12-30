@@ -1,172 +1,237 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "ram_memory_architecture_timing_reliability_design",
-  "title": "RAM 메모리 구조 타이밍과 신뢰성 설계",
+  "title_ko": "RAM 메모리 구조 타이밍과 신뢰성 설계",
   "anchors": [
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "expected": "유선 배선이 어렵거나 비용이 과다한 현장 조건에서 무선 계측을 도입하는 배경과 대표 적용 사례를 설명한다.",
+      "statement": "휘발성 RAM은 전원 차단 시 데이터가 소실되며, 6T 플립플롭 기반 SRAM(리프레시 불필요·고속·저밀도·고비용)과 1T1C 커패시터 기반 DRAM(고밀도·저비용·리프레시 필수·상대적 저속)으로 구분된다.",
+      "expected": "SRAM(6T)과 DRAM(1T1C)의 셀 구조, 속도, 밀도, 리프레시 차이를 설명한다.",
       "keywords": [
-        "산업용 무선",
-        "배선 비용",
-        "회전 설비",
-        "임시 모니터링",
-        "기설 플랜트"
+        "SRAM 6T 플립플롭",
+        "DRAM 1T1C 커패시터",
+        "휘발성 메모리 비교",
+        "밀도 속도 비용"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a01"
+      "core_terms": [
+        "SRAM vs DRAM 셀구조",
+        "휘발성 리프레시 필요성"
+      ],
+      "accepted_explanations": [
+        "SRAM은 캐시·레지스터·결정적 실시간 메모리에, DRAM은 대용량 주메모리에 주로 사용된다."
+      ],
+      "rejected_explanations": [
+        "DRAM은 6트랜지스터 플립플롭으로 전하를 유지하므로 전원 인가 중 리프레시가 전혀 필요 없다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a02",
-      "statement": "WirelessHART와 ISA100.11a는 IEEE 802.15.4(2.4 GHz ISM) 물리계층 위에서 정밀 시간 동기화된 TDMA(시분할 다중 접속) 슬롯 스케줄링으로 패킷 충돌을 방지하고 저전력 동작을 구현한다.",
-      "expected": "IEEE 802.15.4 기반 TDMA 슬롯 할당과 시간 동기화가 충돌 방지 및 슬립 모드 절전에 기여하는 원리를 설명한다.",
+      "statement": "DRAM 셀 커패시터의 전하는 누설전류로 점차 감소하므로 일정 주기마다 재충전하는 리프레시(tREFI/tRFC, Auto/Self Refresh)가 필요하며, 읽기 동작 시 전하 공유로 원 데이터가 변하므로 Sense Amplifier로 증폭해 다시 써주는 파괴적 읽기(Destructive Read) 후 재기록(Restore)이 필수적이다.",
+      "expected": "DRAM 누설·리프레시(tREFI/tRFC)와 파괴적 읽기/복원 메커니즘을 설명한다.",
       "keywords": [
-        "IEEE 802.15.4",
-        "2.4 GHz",
-        "TDMA",
-        "시간 동기화",
-        "슬롯",
-        "저전력"
+        "DRAM 리프레시 tREFI",
+        "tRFC 셀 전하누설",
+        "파괴적 읽기 복원",
+        "Self Auto Refresh"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a02"
+      "core_terms": [
+        "DRAM 파괴적 읽기",
+        "리프레시 주기 온도 의존"
+      ],
+      "accepted_explanations": [
+        "고온에서는 누설전류가 급증해 리프레시 주기를 단축해야 하며, 리프레시 구간(tRFC) 동안 정상 메모리 접근 지연이 증가한다."
+      ],
+      "rejected_explanations": [
+        "DRAM의 읽기 동작은 비파괴적이므로 Sense Amplifier의 재기록(Restore) 없이도 셀 전하가 영구 보존된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a03",
-      "statement": "매 전송마다 주파수 채널을 변경하는 채널 호핑(Channel Hopping)과 간섭 채널을 배제하는 블랙리스팅(Blacklisting)으로 Wi-Fi 등 2.4 GHz 대역 공존 간섭과 다중경로 페이딩을 완화한다.",
-      "expected": "채널 호핑과 블랙리스팅이 Wi-Fi 간섭 및 다중경로 페이딩 환경에서 통신 신뢰성을 높이는 메커니즘을 설명한다.",
+      "statement": "RAM 내부 계층은 Channel–Rank–Bank–Array로 병렬화되고 각 어레이는 Wordline(Row), Bitline(Column), Row Buffer, Sense Amplifier로 구성된다. 같은 Row 재접근(Row Hit)은 빠르지만 다른 Row 접근(Row Miss/Conflict)은 Precharge와 Activate가 추가되어 지연이 크게 증가한다.",
+      "expected": "Bank/Row/Column/Row Buffer 계층과 Row Hit vs Miss 지연 차이를 설명한다.",
       "keywords": [
-        "채널 호핑",
-        "Channel Hopping",
-        "블랙리스팅",
-        "Blacklisting",
-        "Wi-Fi",
-        "간섭"
+        "Bank Row Column 구조",
+        "Wordline Bitline",
+        "Row Buffer Hit Miss",
+        "Sense Amplifier"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a03"
+      "core_terms": [
+        "메모리 뱅크 행 버퍼",
+        "Row Conflict Precharge"
+      ],
+      "accepted_explanations": [
+        "다중 Bank 인터리빙으로 리프레시·Row Miss 지연을 은폐하며 공간 지역성이 높을수록 접근 효율이 향상된다."
+      ],
+      "rejected_explanations": [
+        "DRAM에서는 서로 다른 Row를 임의 순서로 접근해도 Row Buffer Hit와 동일한 최소 지연으로 읽힌다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a04",
-      "statement": "자가 구성·자가 치유 메쉬(Self-organizing / Self-healing Mesh) 토폴로지는 각 필드 기기가 라우터 역할을 겸하며, 장애물이나 노드 고장 시 다중 대체 경로로 자동 우회한다.",
-      "expected": "메쉬 네트워크의 다중 경로 이중화, 자가 치유(Self-healing) 및 인접 노드 라우팅 원리를 설명한다.",
+      "statement": "주요 DRAM 타이밍 파라미터는 Row 활성화 후 Column 읽기까지의 tRCD, Column 명령 후 첫 데이터 출력까지의 tCAS(CL), Row 닫기(Precharge) 시간 tRP, 최소 Row 활성 유지 시간 tRAS이며, 클록 주파수만 높여도 타이밍(ns)과 Row Miss 패턴이 맞지 않으면 실효 지연이 크게 줄지 않는다.",
+      "expected": "tRCD·tCAS(CL)·tRP·tRAS의 물리적 의미와 실효 지연 관계를 설명한다.",
       "keywords": [
-        "메쉬",
-        "Mesh",
-        "자가 치유",
-        "Self-healing",
-        "다중 경로",
-        "라우팅"
+        "tRCD tCAS CL",
+        "tRP tRAS 타이밍",
+        "클록 대역폭 지연",
+        "절대지연 ns 환산"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a04"
+      "core_terms": [
+        "DRAM 타이밍 파라미터",
+        "CL tRCD tRP tRAS"
+      ],
+      "accepted_explanations": [
+        "사이클 수 기반 파라미터는 클록 주기로 환산한 절대 시간(ns)으로 비교해야 실제 지연 성능을 정확히 판단할 수 있다."
+      ],
+      "rejected_explanations": [
+        "CAS Latency(CL) 숫자만 크면 클록 주파수와 무관하게 항상 메모리 응답 시간이 더 빠르다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a05",
-      "statement": "WirelessHART(IEC 62591)는 기존 HART 자산·명령 체계와 높은 호환성에 초점을 맞추고, ISA100.11a(IEC 62734)는 IPv6/6LoWPAN 기반 객체 지향 구조와 백본 라우터를 통한 다중 프로토콜 확장성을 강조한다.",
-      "expected": "WirelessHART와 ISA100.11a의 표준, 호환성, IPv6/6LoWPAN 및 네트워크 구조 차이를 비교한다.",
+      "statement": "동기식 DRAM(SDRAM/DDR)은 클록 상승·하강 에지 양쪽 전송(Double Data Rate), 버스트(Burst) 전송, 프리페치(Prefetch)로 피크 대역폭을 높이며, 고속 신호무결성 확보를 위해 차동 클록·DQS 스트로브·ODT(On-Die Termination)·트레이스 등길이 배선을 적용한다.",
+      "expected": "DDR 에지 전송·버스트·프리페치 및 DQS/ODT 신호무결성 대책을 설명한다.",
       "keywords": [
-        "WirelessHART",
-        "ISA100.11a",
-        "IEC 62591",
-        "IEC 62734",
-        "IPv6",
-        "6LoWPAN"
+        "DDR 양방향 에지 전송",
+        "버스트 프리페치",
+        "DQS 스트로브 ODT",
+        "신호무결성 등길이"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a05"
+      "core_terms": [
+        "DDR 버스트 프리페치",
+        "DQS ODT 종단 정합"
+      ],
+      "accepted_explanations": [
+        "전송 속도가 높아질수록 반사·크로스토크·스큐가 치명적이므로 ODT와 등길이 배선으로 타이밍 마진을 확보한다."
+      ],
+      "rejected_explanations": [
+        "고속 DDR 버스는 임피던스 정합이나 ODT 종단 없이 배선 길이 차이를 임의로 두어도 안정 동작한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a06",
-      "statement": "현장 설치 전 RF 사이트 서베이(Site Survey)를 통해 금속 배관·탱크 차폐, 다중경로 페이딩, 기존 Wi-Fi/무선 간섭 스펙트럼, 게이트웨이 커버리지와 최소 이웃 노드 수(예: 2~3개 이상)를 검증해야 한다.",
-      "expected": "RF 사이트 서베이의 목적, 금속 구조물 차폐·간섭 측정, 게이트웨이·안테나 배치 기준을 설명한다.",
+      "statement": "산업용·실시간 제어기는 평균 대역폭보다 최악 접근시간(WCET) 결정성이 중요하므로, 인터럽트/고속 제어 루프 코드는 결정적인 SRAM/TCM에 배치하고 DRAM 사용 시 캐시 일관성(DMA 시 Clean/Invalidate)·MPU 보호·리프레시 지터 영향을 설계에 반영한다.",
+      "expected": "실시간 제어기에서 SRAM/TCM vs DRAM 배치, WCET 및 캐시 일관성을 설명한다.",
       "keywords": [
-        "사이트 서베이",
-        "Site Survey",
-        "차폐",
-        "다중경로",
-        "페이딩",
-        "게이트웨이",
-        "안테나"
+        "실시간 WCET 결정성",
+        "SRAM TCM 배치",
+        "DMA 캐시 일관성",
+        "리프레시 지터"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a06"
+      "core_terms": [
+        "실시간 메모리 결정성",
+        "캐시 일관성 TCM"
+      ],
+      "accepted_explanations": [
+        "DMA가 DRAM을 직접 갱신할 때 캐시와 불일치가 발생하지 않도록 유지 연산을 수행하고, 결정적 태스크는 TCM/SRAM에 둔다."
+      ],
+      "rejected_explanations": [
+        "캐시와 DRAM 리프레시가 켜진 환경은 모든 사이클에서 완전 동일한 최악 접근시간을 자동으로 보장한다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a07",
-      "statement": "무선 계기의 배터리 수명은 데이터 갱신 주기(Update Rate), 메쉬 라우팅 홉 부하, 극저온·고온 환경에 크게 좌우되며, 방폭 구역 내 배터리 교체 절차와 예방정비 계획을 수명주기에 반영해야 한다.",
-      "expected": "갱신 주기·라우팅 부하·온도에 따른 배터리 수명 트레이드오프와 방폭 구역 교체·유지보수 계획을 설명한다.",
+      "statement": "메모리 고장은 일시적 비트 반전인 소프트 에러(SEU: 우주선·중성자·알파입자, 전원 글리치, 크로스토크)와 물리적 손상인 하드 에러(Stuck-at, Transition, Coupling, Data Retention Fault)로 나뉘며, 미세공정·저전압·고온일수록 발생률이 높아진다.",
+      "expected": "소프트 에러(SEU)와 하드 에러 결함 모델을 구분해 설명한다.",
       "keywords": [
-        "배터리",
-        "수명",
-        "갱신 주기",
-        "Update Rate",
-        "전력",
-        "방폭",
-        "교체"
+        "소프트 에러 SEU",
+        "하드 에러 결함모델",
+        "Stuck-at Coupling",
+        "미세공정 고온 영향"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a07"
+      "core_terms": [
+        "SEU 소프트 에러",
+        "Stuck-at Retention 고장"
+      ],
+      "accepted_explanations": [
+        "소프트 에러는 재기록으로 복구 가능하지만 누적 시 제어 오작동을 유발하고, 하드 에러는 해당 셀/뱅크가 영구 결함에 빠진다."
+      ],
+      "rejected_explanations": [
+        "소프트 에러(SEU)는 물리적 배선 단선과 같아서 전원 재인가나 재기록으로도 절대 복구되지 않는다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a08",
-      "statement": "산업용 무선은 AES-128 암호화·메시지 무결성 검증, Join Key·Network Key·Session Key 계층 키 관리, 화이트리스트 기반 접근 제어와 게이트웨이 경계 보안을 적용한다.",
-      "expected": "AES-128 암호화, 키 계층 관리(Join/Network/Session Key) 및 게이트웨이 보안 경계를 설명한다.",
+      "statement": "신뢰성 보호 기법은 검출 전용 패리티(Parity, 1비트 오류 검출·교정 불가), SECDED ECC(단일 비트 교정·2비트 검출, 해밍 코드 확장), 잠복 오류 누적을 막는 주기적 메모리 스크러빙(Scrubbing), 이중화/Chipkill 등으로 요구 SIL/가용성에 맞춰 설계한다.",
+      "expected": "Parity, SECDED ECC, 스크러빙, 이중화 기법의 검출·교정 능력을 비교한다.",
       "keywords": [
-        "AES-128",
-        "암호화",
-        "Join Key",
-        "보안",
-        "키 관리",
-        "게이트웨이"
+        "패리티 SECDED ECC",
+        "해밍코드 1비트교정",
+        "메모리 스크러빙",
+        "Chipkill 이중화"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a08"
+      "core_terms": [
+        "SECDED ECC 해밍",
+        "메모리 스크러빙 누적방지"
+      ],
+      "accepted_explanations": [
+        "스크러빙 없이 장기 운전하면 수정 가능한 1비트 오류가 누적되어 수정 불가 2비트 오류로 발전할 수 있다."
+      ],
+      "rejected_explanations": [
+        "단순 1비트 패리티만 적용하면 단일 비트 오류 위치를 특정해 자동으로 교정할 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a09",
-      "statement": "산업용 무선은 가변 지연, 갱신 주기 제약, 배터리 의존성 때문에 안전계장시스템(SIS/ESD)이나 밀리초급 고속 폐루프 제어에는 부적합하며, 공정 모니터링·자산 진단·저속 보조 제어에 적용한다.",
-      "expected": "SIS/ESD 및 고속 폐루프 제어에 무선을 배제해야 하는 이유와 적정 적용 범위(모니터링·저속 제어)를 구분한다.",
+      "statement": "고신뢰 제어기와 안전계장(IEC 61508 등)은 부팅 시 POST와 운전 중 비파괴 분할 자가진단으로 March C- 알고리즘 등을 수행해 Stuck-at·Transition·Coupling 결함을 검출하고, 목표 진단 커버리지(DC)와 워치독 안전 상태 전환을 확보한다.",
+      "expected": "POST·March C- 자가진단과 IEC 61508 진단 커버리지(DC) 확보 방안을 설명한다.",
       "keywords": [
-        "SIS",
-        "ESD",
-        "안전계장",
-        "폐루프",
-        "모니터링",
-        "지연",
-        "적용 한계"
+        "POST 자가진단",
+        "March C- 알고리즘",
+        "IEC 61508 진단커버리지",
+        "비파괴 분할시험"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a09"
+      "core_terms": [
+        "March C- 메모리 시험",
+        "안전 메모리 진단 DC"
+      ],
+      "accepted_explanations": [
+        "운전 중 RAM 시험은 대상 블록을 백업·인터럽트 보호 후 수행하고 실패 시 즉시 안전 정지(Safe State)로 전환한다."
+      ],
+      "rejected_explanations": [
+        "부팅 시 1회 단순 0/1 쓰기만 수행하면 운전 중 발생하는 모든 Coupling 결함과 SEU가 검출된다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "ram_memory_architecture_timing_reliability_design_a10",
-      "statement": "게이트웨이와 네트워크 매니저는 무선망의 단일 장애점(SPOF)이 될 수 있으므로 이중화(Redundancy)를 고려하고, RSSI·경로 안정도·배터리 잔량·재전송률을 상시 감시해야 한다.",
-      "expected": "게이트웨이 이중화와 RSSI·배터리·통신 품질 지표 기반의 운영 유지보수 방안을 제시한다.",
+      "statement": "신뢰성 있는 보드·시스템 설계는 저임피던스 전원분배망(PDN)과 디커플링 커패시터, 고온 디레이팅(85℃ 이상 리프레시 2배 등), EMC 차폐, 전원 차단 시 핵심 상태 보존을 위한 비휘발성 메모리(FRAM, MRAM, 배터리 백업 SRAM) 병용 및 수명주기 교체를 포함한다.",
+      "expected": "전원·열·EMC 설계, 비휘발성 백업(FRAM/MRAM) 및 현장 유지보수를 제시한다.",
       "keywords": [
-        "게이트웨이",
-        "이중화",
-        "SPOF",
-        "RSSI",
-        "배터리 잔량",
-        "경로 안정도"
+        "디커플링 전원분배망",
+        "고온 리프레시 디레이팅",
+        "FRAM MRAM 백업",
+        "EMC 접지 열관리"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "ram_memory_architecture_timing_reliability_design_a10"
+      "core_terms": [
+        "PDN 디커플링 열관리",
+        "FRAM NVRAM 전원차단 백업"
+      ],
+      "accepted_explanations": [
+        "고온 플랜트 제어반에서는 온도 마진과 정전 시 설정값 보존 수단(FRAM/MRAM 등)을 초기 설계에 반영해야 한다."
+      ],
+      "rejected_explanations": [
+        "휘발성 RAM 데이터는 배터리 백업이나 비휘발성 메모리 이전 없이도 정전 시 수년간 유지된다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

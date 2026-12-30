@@ -1,172 +1,237 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "energy_harvesting_transduction_methods_power_management",
-  "title": "에너지 하베스팅 변환 방식과 전력 관리",
+  "title_ko": "에너지 하베스팅 변환 방식과 전력 관리",
   "anchors": [
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "expected": "유선 배선이 어렵거나 비용이 과다한 현장 조건에서 무선 계측을 도입하는 배경과 대표 적용 사례를 설명한다.",
+      "statement": "에너지 하베스팅(Energy Harvesting)은 산업 현장의 미소 진동·폐열·주변광·RF 등 버려지는 환경 에너지를 수확해 전기로 변환하는 기술로, 배선 시공이나 빈번한 1차전지 교체가 곤란한 오지·회전체·원격 센서 노드의 유지보수 비용을 줄이기 위해 적용한다.",
+      "expected": "에너지 하베스팅의 정의와 산업 계측 적용 배경을 설명한다.",
       "keywords": [
-        "산업용 무선",
-        "배선 비용",
-        "회전 설비",
-        "임시 모니터링",
-        "기설 플랜트"
+        "에너지 하베스팅 정의",
+        "폐열 진동 주변광 수확",
+        "배터리 교체 절감",
+        "자율 센서 노드"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a01"
+      "core_terms": [
+        "주변 환경 에너지 수확",
+        "무배선 원격 센서 전원"
+      ],
+      "accepted_explanations": [
+        "환경 에너지를 수확해 초저전력 계측 노드의 전원을 자급하거나 배터리 수명을 연장하는 데 목적이 있다."
+      ],
+      "rejected_explanations": [
+        "에너지 하베스팅은 대용량 고출력 전력망이나 대형 전동기 주전원을 상시 대체하는 기술이다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a02",
-      "statement": "WirelessHART와 ISA100.11a는 IEEE 802.15.4(2.4 GHz ISM) 물리계층 위에서 정밀 시간 동기화된 TDMA(시분할 다중 접속) 슬롯 스케줄링으로 패킷 충돌을 방지하고 저전력 동작을 구현한다.",
-      "expected": "IEEE 802.15.4 기반 TDMA 슬롯 할당과 시간 동기화가 충돌 방지 및 슬립 모드 절전에 기여하는 원리를 설명한다.",
+      "statement": "압전(Piezoelectric) 진동 하베스터는 PZT·PVDF 등의 기계적 응력·변형으로 전하를 생성하며, 출력 전압이 높고 소형화에 유리하나 높은 출력 임피던스를 갖고 있어 설비 진동 주파수와 구조물의 공진 주파수가 불일치하면 출력이 급감한다.",
+      "expected": "압전 진동 변환 원리, 높은 임피던스 및 공진 주파수 정합 조건을 설명한다.",
       "keywords": [
-        "IEEE 802.15.4",
-        "2.4 GHz",
-        "TDMA",
-        "시간 동기화",
-        "슬롯",
-        "저전력"
+        "압전 진동 변환",
+        "PZT PVDF 전하생성",
+        "공진 주파수 정합",
+        "고임피던스 AC 출력"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a02"
+      "core_terms": [
+        "압전 에너지 하베스팅",
+        "공진 주파수 대역폭 제약"
+      ],
+      "accepted_explanations": [
+        "압전 변환은 정현파 진동에서 높은 개방전압을 내지만 좁은 공진 대역폭과 피로 수명·취성 파손을 고려해야 한다."
+      ],
+      "rejected_explanations": [
+        "압전 하베스터는 진동 주파수가 공진점과 크게 벗어나도 출력 전력이 항상 동일하게 유지된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a03",
-      "statement": "매 전송마다 주파수 채널을 변경하는 채널 호핑(Channel Hopping)과 간섭 채널을 배제하는 블랙리스팅(Blacklisting)으로 Wi-Fi 등 2.4 GHz 대역 공존 간섭과 다중경로 페이딩을 완화한다.",
-      "expected": "채널 호핑과 블랙리스팅이 Wi-Fi 간섭 및 다중경로 페이딩 환경에서 통신 신뢰성을 높이는 메커니즘을 설명한다.",
+      "statement": "전자기 유도(Electromagnetic) 진동 하베스터는 코일과 영구자석의 상대 운동(패러데이 법칙)으로 저전압·고전류 출력을 내어 저주파·대진폭 진동에 적합하고, 정전(Electrostatic) 방식은 MEMS 커패시터 정전용량 변화를 이용해 집적화에 유리하나 초기 바이어스(일렉트릿 등)와 고전압 제약이 있다.",
+      "expected": "전자기 유도형과 정전형 진동 하베스팅의 출력·구조·적용 차이를 비교한다.",
       "keywords": [
-        "채널 호핑",
-        "Channel Hopping",
-        "블랙리스팅",
-        "Blacklisting",
-        "Wi-Fi",
-        "간섭"
+        "전자기 유도 패러데이",
+        "저전압 고전류 출력",
+        "정전 용량변화 MEMS",
+        "초기 바이어스 일렉트릿"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a03"
+      "core_terms": [
+        "전자기 유도 진동발전",
+        "정전형 MEMS 에너지수확"
+      ],
+      "accepted_explanations": [
+        "전자기형은 강건하고 전류 구동력이 크지만 부피가 크며, 정전형은 미세공정 집적에 적합하나 바이어스 전압 관리가 필요하다."
+      ],
+      "rejected_explanations": [
+        "전자기 유도 하베스터는 코일 움직임이 전혀 없는 정적 압력 상태에서도 직류 전력을 연속 생산한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a04",
-      "statement": "자가 구성·자가 치유 메쉬(Self-organizing / Self-healing Mesh) 토폴로지는 각 필드 기기가 라우터 역할을 겸하며, 장애물이나 노드 고장 시 다중 대체 경로로 자동 우회한다.",
-      "expected": "메쉬 네트워크의 다중 경로 이중화, 자가 치유(Self-healing) 및 인접 노드 라우팅 원리를 설명한다.",
+      "statement": "열전(Thermoelectric, TEG) 하베스팅은 제베크(Seebeck) 효과에 따라 고온부와 저온부 간 온도차(ΔT)로 직류 전압을 발생시키며, 높은 절대 온도 자체가 아니라 열원-히트싱크 간 충분한 온도 구배와 열저항(Thermal Resistance) 정합 설계가 핵심이다.",
+      "expected": "열전 발전(TEG) 원리에서 절대 온도가 아닌 ΔT 유지 및 방열 설계를 설명한다.",
       "keywords": [
-        "메쉬",
-        "Mesh",
-        "자가 치유",
-        "Self-healing",
-        "다중 경로",
-        "라우팅"
+        "열전 발전 TEG",
+        "제베크 효과 온도차",
+        "히트싱크 열저항 정합",
+        "직류 저전압 승압"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a04"
+      "core_terms": [
+        "열전 제베크 ΔT 구배",
+        "방열판 열저항 정합"
+      ],
+      "accepted_explanations": [
+        "배관이 뜨거워도 주변과 온도차가 없으면 발전되지 않으므로 열전도 계면과 방열핀으로 ΔT를 지속적으로 유지해야 한다."
+      ],
+      "rejected_explanations": [
+        "열전 소자는 주변과 온도차가 0℃여도 절대 온도(℃)만 높으면 큰 전력을 지속적으로 생산한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a05",
-      "statement": "WirelessHART(IEC 62591)는 기존 HART 자산·명령 체계와 높은 호환성에 초점을 맞추고, ISA100.11a(IEC 62734)는 IPv6/6LoWPAN 기반 객체 지향 구조와 백본 라우터를 통한 다중 프로토콜 확장성을 강조한다.",
-      "expected": "WirelessHART와 ISA100.11a의 표준, 호환성, IPv6/6LoWPAN 및 네트워크 구조 차이를 비교한다.",
+      "statement": "광전(Photovoltaic) 방식은 실외 태양광에서 높은 전력 밀도를 얻으나 실내 조도(수백 lx)에서는 출력이 크게 줄고 분광 특성에 맞는 셀(a-Si 등) 선정이 필요하며, RF 하베스팅은 원거리 전력 감쇠가 커 매우 낮은 전력(µW 수준)에 국한된다.",
+      "expected": "광전(실외·실내)과 RF 하베스팅의 전력 밀도·환경 제약을 설명한다.",
       "keywords": [
-        "WirelessHART",
-        "ISA100.11a",
-        "IEC 62591",
-        "IEC 62734",
-        "IPv6",
-        "6LoWPAN"
+        "광전 태양전지 조도",
+        "실내 비정질실리콘",
+        "RF 하베스팅 감쇠",
+        "마이크로와트 저밀도"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a05"
+      "core_terms": [
+        "실내외 광전 변환",
+        "RF 자유공간 감쇠 한계"
+      ],
+      "accepted_explanations": [
+        "광전은 조도와 오염·차폐의 영향을 받으며, RF는 송신기 근거리 외에는 가용 전력이 극히 작아 초저전력 비콘 등에 제한된다."
+      ],
+      "rejected_explanations": [
+        "일반 실내 Wi-Fi 주변 RF 에너지 수확만으로 수 W급 산업용 트랜스미터를 상시 구동할 수 있다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a06",
-      "statement": "현장 설치 전 RF 사이트 서베이(Site Survey)를 통해 금속 배관·탱크 차폐, 다중경로 페이딩, 기존 Wi-Fi/무선 간섭 스펙트럼, 게이트웨이 커버리지와 최소 이웃 노드 수(예: 2~3개 이상)를 검증해야 한다.",
-      "expected": "RF 사이트 서베이의 목적, 금속 구조물 차폐·간섭 측정, 게이트웨이·안테나 배치 기준을 설명한다.",
+      "statement": "하베스팅 방식 선정은 가용 에너지원 특성(진동 스펙트럼, ΔT, 조도), 출력 전력 밀도(µW~mW/cm²), 연속성·간헐성, 출력 파형(AC/DC), 설치 공간, 환경 내구성(온도·진동·분진) 및 수명주기 비용을 종합 비교해 결정한다.",
+      "expected": "에너지원별 전력 밀도·연속성·환경 조건 기반 비교·선정 기준을 제시한다.",
       "keywords": [
-        "사이트 서베이",
-        "Site Survey",
-        "차폐",
-        "다중경로",
-        "페이딩",
-        "게이트웨이",
-        "안테나"
+        "전력밀도 비교 선정",
+        "연속성 간헐성 평가",
+        "AC DC 출력 파형",
+        "환경 내구성 비용"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a06"
+      "core_terms": [
+        "에너지원별 선정 매트릭스",
+        "출력 밀도 간헐성 비교"
+      ],
+      "accepted_explanations": [
+        "설비 운전 중 항상 진동이나 배관 온도차가 존재하는지 실측한 뒤 전력 버짓과 환경 조건에 맞는 변환기를 선택한다."
+      ],
+      "rejected_explanations": [
+        "모든 산업 현장에서 동일한 한 가지 하베스팅 소자가 항상 최고 전력 밀도와 경제성을 제공한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a07",
-      "statement": "무선 계기의 배터리 수명은 데이터 갱신 주기(Update Rate), 메쉬 라우팅 홉 부하, 극저온·고온 환경에 크게 좌우되며, 방폭 구역 내 배터리 교체 절차와 예방정비 계획을 수명주기에 반영해야 한다.",
-      "expected": "갱신 주기·라우팅 부하·온도에 따른 배터리 수명 트레이드오프와 방폭 구역 교체·유지보수 계획을 설명한다.",
+      "statement": "하베스터 출력은 매우 낮거나 불안정(저전압 DC 또는 고임피던스 AC)하므로 전력관리회로(PMIC)는 저손실 정류(동기 정류 등), 저전압 콜드 스타트(Cold Start) 승압 DC-DC 컨버터, 임피던스 정합 기반 MPPT(최대전력점 추종) 기능을 수행해야 한다.",
+      "expected": "PMIC의 정류·콜드 스타트·승압·MPPT 역할을 설명한다.",
       "keywords": [
-        "배터리",
-        "수명",
-        "갱신 주기",
-        "Update Rate",
-        "전력",
-        "방폭",
-        "교체"
+        "전력관리회로 PMIC",
+        "콜드 스타트 승압",
+        "동기 정류 저손실",
+        "MPPT 최대전력 추종"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a07"
+      "core_terms": [
+        "PMIC 콜드스타트 MPPT",
+        "저전압 승압 정류회로"
+      ],
+      "accepted_explanations": [
+        "수십 mV급 열전 전압이나 고임피던스 압전 AC를 부하가 쓸 수 있는 정전압으로 변환할 때 기동 전압과 자가소비 전력이 성능을 좌우한다."
+      ],
+      "rejected_explanations": [
+        "열전·압전 하베스터는 정류·승압 PMIC 없이 디지털 MCU와 무선 모듈에 직접 연결해도 안정 동작한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a08",
-      "statement": "산업용 무선은 AES-128 암호화·메시지 무결성 검증, Join Key·Network Key·Session Key 계층 키 관리, 화이트리스트 기반 접근 제어와 게이트웨이 경계 보안을 적용한다.",
-      "expected": "AES-128 암호화, 키 계층 관리(Join/Network/Session Key) 및 게이트웨이 보안 경계를 설명한다.",
+      "statement": "수확 에너지의 간헐성 보상을 위한 저장소자는 슈퍼커패시터(고충방전 수명·넓은 온도범위·낮은 에너지 밀도·높은 누설전류)와 박막/충전식 이차전지(높은 에너지 밀도·제한된 사이클 수명·온도 제약)의 특성을 비교해 선정한다.",
+      "expected": "슈퍼커패시터와 충전식/박막 배터리의 누설·수명·온도·밀도 트레이드오프를 비교한다.",
       "keywords": [
-        "AES-128",
-        "암호화",
-        "Join Key",
-        "보안",
-        "키 관리",
-        "게이트웨이"
+        "슈퍼커패시터 누설전류",
+        "충전식 박막 배터리",
+        "충방전 사이클 수명",
+        "에너지밀도 온도범위"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a08"
+      "core_terms": [
+        "슈퍼커패시터 vs 이차전지",
+        "저장소자 자가방전 비교"
+      ],
+      "accepted_explanations": [
+        "단시간 피크 통신 전류와 장수명이 필요하면 슈퍼커패시터가 유리하고, 장기 무발전 구간 유지가 필요하면 저누설 배터리를 검토한다."
+      ],
+      "rejected_explanations": [
+        "슈퍼커패시터는 자가방전과 누설전류가 전혀 없어 충전 후 수년간 에너지 손실 없이 저장량이 100% 유지된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a09",
-      "statement": "산업용 무선은 가변 지연, 갱신 주기 제약, 배터리 의존성 때문에 안전계장시스템(SIS/ESD)이나 밀리초급 고속 폐루프 제어에는 부적합하며, 공정 모니터링·자산 진단·저속 보조 제어에 적용한다.",
-      "expected": "SIS/ESD 및 고속 폐루프 제어에 무선을 배제해야 하는 이유와 적정 적용 범위(모니터링·저속 제어)를 구분한다.",
+      "statement": "초저전력 부하 관리는 센싱·연산·무선 전송의 에너지 버짓(Energy Budget)을 산정하고, 듀티 사이클링(저전력 슬립 모드·짧은 활성 구간), 로컬 데이터 압축·이벤트 기반 전송, 통신 주기 적응 제어를 통해 평균 소비전력을 수확 전력 이하로 유지한다.",
+      "expected": "에너지 버짓 산정, 듀티 사이클링, 슬립·이벤트 기반 전송 전략을 설명한다.",
       "keywords": [
-        "SIS",
-        "ESD",
-        "안전계장",
-        "폐루프",
-        "모니터링",
-        "지연",
-        "적용 한계"
+        "에너지 버짓 산정",
+        "듀티 사이클링 슬립",
+        "이벤트 기반 전송",
+        "평균 소비전력 제어"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a09"
+      "core_terms": [
+        "초저전력 듀티사이클링",
+        "센싱 통신 에너지버짓"
+      ],
+      "accepted_explanations": [
+        "무선 송신 피크가 전체 소비의 대부분을 차지하므로 전송 주기와 패킷 크기를 줄이고 수확량 변동에 맞춰 동작 모드를 조절한다."
+      ],
+      "rejected_explanations": [
+        "평균 수확 전력이 평균 소비전력보다 작아도 저장소자 용량만 키우면 외부 충전 없이 영구 자급 운전이 가능하다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
       "anchor_id": "energy_harvesting_transduction_methods_power_management_a10",
-      "statement": "게이트웨이와 네트워크 매니저는 무선망의 단일 장애점(SPOF)이 될 수 있으므로 이중화(Redundancy)를 고려하고, RSSI·경로 안정도·배터리 잔량·재전송률을 상시 감시해야 한다.",
-      "expected": "게이트웨이 이중화와 RSSI·배터리·통신 품질 지표 기반의 운영 유지보수 방안을 제시한다.",
+      "statement": "산업 현장 적용 시 방폭 구역 에너지 제한(본질안전 Ex ia 등 축전 에너지·열원 표면온도 검토), 설비 정지·장기 무발전 구간의 보조 1차전지 하이브리드 구성, 저전압 시 데이터 보존 및 Fail-safe 상태를 설계에 반영한다.",
+      "expected": "방폭 안전성, 하이브리드 백업, 저전압 Fail-safe 설계 고려사항을 제시한다.",
       "keywords": [
-        "게이트웨이",
-        "이중화",
-        "SPOF",
-        "RSSI",
-        "배터리 잔량",
-        "경로 안정도"
+        "방폭 본질안전 축전에너지",
+        "하이브리드 배터리 보조",
+        "설비정지 무발전 대응",
+        "저전압 Fail-safe"
       ],
-      "required": true,
-      "weight": 1.0,
-      "id": "energy_harvesting_transduction_methods_power_management_a10"
+      "core_terms": [
+        "하베스팅 방폭 안전",
+        "하이브리드 백업 설계"
+      ],
+      "accepted_explanations": [
+        "수확 중단 시 핵심 알람이 소실되지 않도록 하이브리드 백업과 안전 정지 모드를 두고, 위험지역의 최대 저장 에너지를 검증한다."
+      ],
+      "rejected_explanations": [
+        "하베스팅 전원은 저전력이므로 방폭 인증이나 설비 정지 시 Fail-safe 검토를 생략해도 된다."
+      ],
+      "importance": "important",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

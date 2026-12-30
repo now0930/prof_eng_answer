@@ -1,196 +1,122 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "induction_motor_dq_reference_frame_equivalent_circuit",
-  "title": "유도전동기의 d-q 좌표변환과 회전좌표계 등가회로",
+  "title_ko": "유도전동기의 d-q 좌표변환과 회전좌표계 등가회로",
   "anchors": [
     {
-      "id": "induction_motor_dq_reference_frame_equivalent_circuit_a01",
-      "name": "d-q 좌표변환의 목적",
-      "expected": "3상 시간변화 전압·전류·자속을 직교 좌표계로 변환하여 유도전동기의 해석과 제어를 단순화하는 방법임을 설명해야 한다.",
-      "core_terms": [
-        "d-q",
-        "좌표변환",
-        "시간변화",
-        "전압·전류·자속",
-        "직교",
-        "좌표계로",
-        "변환하여",
-        "유도전동기"
-      ],
-      "support_terms": [
-        "3상",
-        "해석",
-        "d-q 좌표변환",
-        "벡터제어",
-        "정지좌표계와 회전좌표계",
-        "Park/Clarke 변환",
-        "자속축과 토크축 분리",
-        "슬립 주파수",
-        "인버터 구동",
-        "전동기 파라미터 추정",
-        "전동기",
-        "좌표계"
-      ],
       "anchor_id": "induction_motor_dq_reference_frame_equivalent_circuit_a01",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "d-q 좌표변환(Clarke αβ 변환 + Park 회전 변환)은 시간과 위치에 따라 상호 인덕턴스가 계속 변하는 유도전동기 3상 교류 방정식을 직교 2축(d, q) 좌표계로 변환하여 시불변(Time-invariant) 직류량처럼 해석하고 고속 벡터제어를 구현하기 위해 사용한다.",
+      "expected": "3상 시간변화 전압·전류·자속을 직교 좌표계로 변환하여 유도전동기의 해석과 제어를 단순화하는 방법임을 설명해야 한다.",
+      "keywords": [
+        "d-q 좌표변환 목적",
+        "Clarke Park 변환",
+        "상호인덕턴스 시불변화",
+        "교류량 직류량 해석"
+      ],
+      "core_terms": [
+        "d-q Clarke Park 변환",
+        "3상 직교 2축 변환"
+      ],
+      "accepted_explanations": [
+        "회전자 위치 의존 상호 인덕턴스를 제거하고 동기좌표계에서 정상상태 전압·전류를 DC량으로 취급해 PI 제어기를 단순화한다."
+      ],
+      "rejected_explanations": [
+        "d-q 좌표변환을 적용하면 고정자 권선 저항 손실과 철손이 물리적으로 0이 된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "induction_motor_dq_reference_frame_equivalent_circuit_a02",
-      "name": "회전행렬과 역행렬 미분 항등식",
-      "expected": "T T^{-1}=I를 시간 미분하면 dT/dt T^{-1} + T dT^{-1}/dt = 0이 되며, 이 관계로 회전항의 부호가 결정됨을 설명해야 한다.",
-      "core_terms": [
-        "회전행렬",
-        "역행렬",
-        "미분",
-        "항등식",
-        "-1",
-        "T",
-        "I",
-        "시간",
-        "미분하면",
-        "dT/dt"
-      ],
-      "support_terms": [
-        "I를",
-        "dT",
-        "/dt",
-        "0이",
-        "정지좌표계와 회전좌표계",
-        "인버터 구동",
-        "d-q 좌표변환",
-        "벡터제어",
-        "Park/Clarke 변환",
-        "자속축과 토크축 분리",
-        "슬립 주파수",
-        "전동기 파라미터 추정",
-        "회전"
-      ],
       "anchor_id": "induction_motor_dq_reference_frame_equivalent_circuit_a02",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "회전변환 행렬 T와 역행렬 T⁻¹의 항등식 T·T⁻¹ = I를 시간 미분하면 (dT/dt)·T⁻¹ + T·(dT⁻¹/dt) = 0이므로 T·(dT⁻¹/dt) = −(dT/dt)·T⁻¹ 관계가 성립하며, 이 관계로부터 자속 미분항 변환 시 발생하는 회전 교차항(속도기전력 항)의 정확한 부호가 결정된다.",
+      "expected": "T T^{-1}=I를 시간 미분하면 dT/dt T^{-1} + T dT^{-1}/dt = 0이 되며, 이 관계로 회전항의 부호가 결정됨을 설명해야 한다.",
+      "keywords": [
+        "회전행렬 역행렬 미분",
+        "T T-1 항등식",
+        "회전항 부호 결정",
+        "교차결합 도출"
+      ],
+      "core_terms": [
+        "T T^{-1}=I 시간미분",
+        "회전행렬 미분 항등식"
+      ],
+      "accepted_explanations": [
+        "좌표계가 각속도 ω로 회전할 때 시간 미분 연산이 변환행렬을 통과하며 직교 축 간 부호 반전 교차항을 만들어낸다."
+      ],
+      "rejected_explanations": [
+        "회전변환 행렬 T는 시간에 대해 상수이므로 dT/dt = 0이 되어 속도기전력 항이 전혀 생기지 않는다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "induction_motor_dq_reference_frame_equivalent_circuit_a03",
-      "name": "회전좌표계 전압방정식의 속도기전력 항",
-      "expected": "회전좌표계 전압방정식에는 저항전압과 자속 미분항 외에 -omega lambda_q, +omega lambda_d 같은 속도기전력 결합항이 포함됨을 설명해야 한다.",
-      "core_terms": [
-        "회전좌표계",
-        "전압방정식",
-        "속도기전력",
-        "전압방정식에",
-        "저항전압",
-        "자속",
-        "미분항",
-        "외에",
-        "-omega",
-        "lambda_q"
-      ],
-      "support_terms": [
-        "lambda",
-        "Park/Clarke 변환",
-        "전동기 파라미터 추정",
-        "d-q 좌표변환",
-        "벡터제어",
-        "정지좌표계와 회전좌표계",
-        "자속축과 토크축 분리",
-        "슬립 주파수",
-        "인버터 구동",
-        "회전",
-        "좌표계",
-        "T",
-        "I"
-      ],
       "anchor_id": "induction_motor_dq_reference_frame_equivalent_circuit_a03",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "임의 각속도 ω로 회전하는 d-q 좌표계의 유도전동기 전압방정식은 저항 전압강하와 자속 시간미분항 외에 고정자 −ω·λ_q, +ω·λ_d 및 회전자 −(ω−ω_r)·λ_qr, +(ω−ω_r)·λ_dr와 같은 속도기전력(Speed EMF) 교차 결합항을 포함한다.",
+      "expected": "회전좌표계 전압방정식에는 저항전압과 자속 미분항 외에 -omega lambda_q, +omega lambda_d 같은 속도기전력 결합항이 포함됨을 설명해야 한다.",
+      "keywords": [
+        "회전좌표계 전압방정식",
+        "속도기전력 결합항",
+        "-ωλq +ωλd",
+        "슬립각속도 ω-ωr"
+      ],
+      "core_terms": [
+        "속도기전력 교차항 ωλ",
+        "동기좌표계 등가회로"
+      ],
+      "accepted_explanations": [
+        "동기좌표계에서는 회전자 측 속도기전력 항에 좌표계와 회전자 간 각속도 차인 슬립 각속도(ω_e − ω_r)가 나타난다."
+      ],
+      "rejected_explanations": [
+        "회전좌표계 등가회로에는 저항과 인덕턴스만 존재하고 속도기전력(ω·λ) 교차항은 존재하지 않는다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "induction_motor_dq_reference_frame_equivalent_circuit_a04",
-      "name": "d축·q축 물리적 의미",
-      "expected": "d축은 자속 성분, q축은 토크 성분으로 해석되며, 두 축의 결합을 분리하여 전동기 제어를 용이하게 함을 설명해야 한다.",
-      "core_terms": [
-        "d",
-        "축·q축",
-        "물리적",
-        "축은",
-        "자속",
-        "성분",
-        "토크",
-        "해석되며"
-      ],
-      "support_terms": [
-        "d축은",
-        "q축은",
-        "축의",
-        "자속축과 토크축 분리",
-        "d-q 좌표변환",
-        "벡터제어",
-        "정지좌표계와 회전좌표계",
-        "Park/Clarke 변환",
-        "슬립 주파수",
-        "인버터 구동",
-        "전동기 파라미터 추정",
-        "전동기",
-        "해석",
-        "제어",
-        "T",
-        "I"
-      ],
       "anchor_id": "induction_motor_dq_reference_frame_equivalent_circuit_a04",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "회전자 자속 기준 좌표계(FOC: Rotor Field-Oriented Control)에서 회전자 자속 벡터를 d축에 정렬하면 λ_qr = 0, λ_dr = λ_r이 되어 d축 전류(i_ds)는 자속 생성 성분, q축 전류(i_qs)는 토크 생성 성분으로 분리(Decoupling)되어 직류 전동기와 유사한 독립 제어가 가능하다.",
+      "expected": "d축·q축 물리적 의미(자속/토크 성분 분리)와 벡터제어에서의 결합 분리를 설명해야 한다.",
+      "keywords": [
+        "d축 자속 q축 토크",
+        "회전자 자속정렬 FOC",
+        "λqr=0 분리제어",
+        "직류기 유사 제어"
+      ],
+      "core_terms": [
+        "d축 자속 q축 토크성분",
+        "자속 기준 좌표계 FOC"
+      ],
+      "accepted_explanations": [
+        "동기좌표계에서 d-q 교차결합 전압을 전향보상(Decoupling)하면 i_ds로 자속을, i_qs로 토크를 독립적으로 제어한다."
+      ],
+      "rejected_explanations": [
+        "회전자 자속 기준 좌표계에서는 q축 전류가 자속을, d축 전류가 순시 토크를 주로 생성한다고 혼동한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "induction_motor_dq_reference_frame_equivalent_circuit_a05",
-      "name": "전자기 토크식과 벡터제어 의미",
-      "expected": "T_e = 3/2 p(lambda_d i_q - lambda_q i_d)이고, 자속 기준 좌표계에서 lambda_q=0이면 토크가 q축 전류에 비례하여 제어될 수 있음을 설명해야 한다.",
-      "core_terms": [
-        "전자기",
-        "토크식",
-        "벡터제어",
-        "T_e",
-        "3/",
-        "p(lambda_d",
-        "i_q",
-        "lambda_q"
-      ],
-      "support_terms": [
-        "3/2",
-        "lambda",
-        "이고",
-        "자속",
-        "좌표계",
-        "0이면",
-        "토크",
-        "슬립 주파수",
-        "d-q 좌표변환",
-        "정지좌표계와 회전좌표계",
-        "Park/Clarke 변환",
-        "자속축과 토크축 분리",
-        "인버터 구동",
-        "전동기 파라미터 추정",
-        "제어",
-        "T",
-        "I",
-        "d"
-      ],
       "anchor_id": "induction_motor_dq_reference_frame_equivalent_circuit_a05",
-      "statement": "산업용 무선 계측은 배선 곤란 구역, 회전·이동 설비, 임시 공정 감시, 기설 플랜트 추가 계측에서 배선·시공 비용을 절감하기 위해 적용한다.",
-      "keywords": [],
-      "required": true,
-      "weight": 1.0
+      "statement": "전력 불변/진폭 불변 변환 규약에 따라 전자기 토크는 진폭 불변 기준 T_e = (3/2)·p·(λ_ds·i_qs − λ_qs·i_ds)로 표현되며(p는 극쌍수 P/2, 전력 불변은 계수 3/2 없음), λ_qr = 0 조건에서 T_e = (3/2)·p·(L_m/L_r)·λ_r·i_qs로 일정한 회전자 자속(λ_r) 하에 q축 전류(i_qs)에 선형 비례해 고정밀 토크·속도 제어가 이루어진다.",
+      "expected": "전자기 토크식과 자속 기준 좌표계에서 토크가 q축 전류에 비례하는 벡터제어 의미를 설명해야 한다.",
+      "keywords": [
+        "전자기 토크식 Te",
+        "3/2 p λd iq",
+        "전력불변 진폭불변",
+        "토크 선형비례 제어"
+      ],
+      "core_terms": [
+        "전자기 토크식 FOC",
+        "진폭불변 계수 3/2"
+      ],
+      "accepted_explanations": [
+        "회전자 자속 크기를 일정하게 유지하면 전자기 토크가 q축 전류 지령에 직접 비례하여 빠른 과도 토크 응답을 얻는다."
+      ],
+      "rejected_explanations": [
+        "전력 불변 변환과 진폭 불변 변환의 토크식에는 동일한 3/2 계수를 조건 없이 항상 곱한다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }

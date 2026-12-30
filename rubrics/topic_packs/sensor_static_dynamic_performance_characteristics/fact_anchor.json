@@ -1,173 +1,122 @@
 {
+  "schema_version": "topic_pack.fact_anchor.v1",
   "topic_id": "sensor_static_dynamic_performance_characteristics",
-  "title": "센서 정적 및 동적 성능 특성",
+  "title_ko": "센서 정적 및 동적 성능 특성",
   "anchors": [
     {
-      "id": "sensor_static_dynamic_performance_characteristics_a01",
-      "name": "센서 정특성의 의미",
-      "expected": "감도, 정확성, 분해능, 선형성, 범위가 센서의 정상상태 입력-출력 성능을 나타내는 핵심 정특성임을 설명해야 한다.",
-      "core_terms": [
-        "센서",
-        "정특성",
-        "감도",
-        "정확성",
-        "분해능",
-        "선형성",
-        "범위",
-        "정상상태"
-      ],
-      "support_terms": [
-        "입력-출력",
-        "sensitivity",
-        "stability",
-        "resolution",
-        "linearity",
-        "hysteresis",
-        "repeatability",
-        "response time",
-        "bandwidth",
-        "noise",
-        "비용과 성능 trade-off",
-        "센서 특성"
-      ],
       "anchor_id": "sensor_static_dynamic_performance_characteristics_a01",
-      "statement": "정적 특성은 감도, 직선성, 히스테리시스, 분해능, 영점·스팬 드리프트 및 반복성으로 평가한다.",
-      "title": "센서 정적 및 동적 성능 특성 앵커 1"
+      "statement": "센서 정특성(Static Characteristics)은 입력이 시간에 대해 일정하거나 매우 느리게 변할 때의 정상상태 입출력 성능 지표로, 측정 범위(Range/Span), 감도(Sensitivity), 정확도(Accuracy), 정밀도(Precision), 분해능(Resolution), 직선성(Linearity), 히스테리시스, 데드존을 포함한다.",
+      "expected": "감도, 정확성, 분해능, 선형성, 범위가 센서의 정상상태 입력-출력 성능을 나타내는 핵심 정특성임을 설명해야 한다.",
+      "keywords": [
+        "센서 정특성 정의",
+        "정확도 정밀도 직선성",
+        "히스테리시스 데드존",
+        "측정범위 스팬"
+      ],
+      "core_terms": [
+        "센서 정특성 정상상태",
+        "직선성 히스테리시스"
+      ],
+      "accepted_explanations": [
+        "정특성은 정적 교정 곡선에서 평가하며, 실제 정확도는 직선성·히스테리시스·반복성·온도 드리프트를 종합 반영한다."
+      ],
+      "rejected_explanations": [
+        "히스테리시스와 데드존은 주파수 응답에만 나타나며 정적 교정 특성에서는 전혀 발생하지 않는다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "sensor_static_dynamic_performance_characteristics_a02",
-      "name": "감도와 분해능의 차이",
-      "expected": "감도는 입력 변화에 대한 출력 변화 비율이고, 분해능은 구분 가능한 최소 입력 변화임을 구분해야 한다.",
-      "core_terms": [
-        "감도",
-        "분해능",
-        "차이",
-        "변화에",
-        "변화",
-        "비율",
-        "가능한",
-        "최소"
-      ],
-      "support_terms": [
-        "resolution",
-        "response time",
-        "sensitivity",
-        "linearity",
-        "hysteresis",
-        "repeatability",
-        "stability",
-        "bandwidth",
-        "noise",
-        "비용과 성능 trade-off",
-        "센서 특성",
-        "sensor characteristics",
-        "선형성"
-      ],
       "anchor_id": "sensor_static_dynamic_performance_characteristics_a02",
-      "statement": "동적 특성은 1차·2차 계 모델의 시정수, 상승시간, 정착시간, 오버슈트 및 주파수 대역폭으로 나타낸다.",
-      "title": "센서 정적 및 동적 성능 특성 앵커 2"
+      "statement": "감도(Sensitivity = ΔOutput/ΔInput)는 단위 입력 변화에 대한 출력 변화 기울기(비율)이고, 분해능(Resolution)은 센서가 안정적으로 구분할 수 있는 최소 입력 변화량(디지털 계기는 LSB·잡음 한계 의존)으로 서로 다른 물리 지표이다.",
+      "expected": "감도는 입력 변화에 대한 출력 변화 비율이고, 분해능은 구분 가능한 최소 입력 변화임을 구분해야 한다.",
+      "keywords": [
+        "감도 분해능 차이",
+        "기울기 ΔOut ΔIn",
+        "최소 식별 입력변화",
+        "ADC LSB 잡음 한계"
+      ],
+      "core_terms": [
+        "감도 vs 분해능 구분",
+        "Resolution 잡음 한계"
+      ],
+      "accepted_explanations": [
+        "감도가 높아도 잡음이나 양자화 폭이 크면 분해능은 나쁠 수 있고, 분해능이 좋아도 교정 편향이 있으면 정확도는 낮을 수 있다."
+      ],
+      "rejected_explanations": [
+        "센서 감도와 분해능은 같은 물리량을 뜻하며 분해능이 좋으면 정확도(Accuracy)도 항상 최고 수준이다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "sensor_static_dynamic_performance_characteristics_a03",
-      "name": "선택도, 안정도, 복귀도",
-      "expected": "선택도는 원하는 자극에 대한 반응성, 안정도는 시간 경과에 따른 출력 유지성, 복귀도는 반복 입력에 대한 일관성을 의미함을 설명해야 한다.",
-      "core_terms": [
-        "선택도",
-        "안정도",
-        "복귀도",
-        "원하",
-        "자극에",
-        "반응성",
-        "시간",
-        "경과에"
-      ],
-      "support_terms": [
-        "linearity",
-        "bandwidth",
-        "sensitivity",
-        "resolution",
-        "hysteresis",
-        "repeatability",
-        "stability",
-        "response time",
-        "noise",
-        "비용과 성능 trade-off",
-        "정도",
-        "반응"
-      ],
       "anchor_id": "sensor_static_dynamic_performance_characteristics_a03",
-      "statement": "동일 입력 경로에서도 증·감 방향 차이는 히스테리시스 오차를, 잡음 하한은 분해능을 좌우한다.",
-      "title": "센서 정적 및 동적 성능 특성 앵커 3"
+      "statement": "선택도(Selectivity)는 간섭량(온도·습도·타 가스 등) 대비 목적 측정량에만 반응하는 능력, 안정도(Stability)는 시간 경과·환경 변화에 따른 영점/스팬 드리프트 억제 능력, 복귀도(Recovery/영점 복귀성, 반복성 Repeatability와 구별)는 과도·반복 입력 해제 후 원래 기준 출력으로 되돌아오는 일관성을 의미한다.",
+      "expected": "선택도는 원하는 자극에 대한 반응성, 안정도는 시간 경과에 따른 출력 유지성, 복귀도는 반복 입력에 대한 일관성을 의미함을 설명해야 한다.",
+      "keywords": [
+        "선택도 간섭량 억제",
+        "안정도 드리프트 유지",
+        "복귀도 반복 일관성",
+        "교차감도 보상"
+      ],
+      "core_terms": [
+        "센서 선택도 안정도 복귀도",
+        "드리프트 교차감도"
+      ],
+      "accepted_explanations": [
+        "가스·화학 센서에서는 교차 감도(선택도 부족)가, 장기 운전 계기에서는 영점·스팬 드리프트(안정도)가 핵심 오차 원인이 된다."
+      ],
+      "rejected_explanations": [
+        "선택도는 센서의 최대 허용 전압만을 뜻하며 타 물리량 간섭(교차 감도)과는 무관하다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "sensor_static_dynamic_performance_characteristics_a04",
-      "name": "동특성의 중요성",
-      "expected": "응답시간, 지연, 시정수, 대역폭 같은 동특성이 빠른 공정과 제어 루프의 측정 성능에 영향을 줌을 설명해야 한다.",
-      "core_terms": [
-        "동특성",
-        "중요성",
-        "응답시간",
-        "지연",
-        "시정수",
-        "대역폭",
-        "같은",
-        "빠른",
-        "공정",
-        "제어"
-      ],
-      "support_terms": [
-        "hysteresis",
-        "noise",
-        "sensitivity",
-        "resolution",
-        "linearity",
-        "repeatability",
-        "stability",
-        "response time",
-        "bandwidth",
-        "비용과 성능 trade-off",
-        "측정",
-        "응답"
-      ],
       "anchor_id": "sensor_static_dynamic_performance_characteristics_a04",
-      "statement": "측정 대상 신호의 변화 속도보다 센서 응답 대역폭이 충분해야 동적 감쇠와 위상 지연을 피할 수 있다.",
-      "title": "센서 정적 및 동적 성능 특성 앵커 4"
+      "statement": "동특성(Dynamic Characteristics)은 시간에 따라 변하는 입력에 대한 추종 성능으로, 1차계 시정수(τ: 계단 응답 63.2% 도달시간), 응답시간(t_90 등), 불감시간(Dead Time), 2차계 고유진동수·감쇠비 및 주파수 대역폭(−3 dB)이 고속 공정과 폐루프 제어 안정성을 좌우한다.",
+      "expected": "응답시간, 지연, 시정수, 대역폭 같은 동특성이 빠른 공정과 제어 루프의 측정 성능에 영향을 줌을 설명해야 한다.",
+      "keywords": [
+        "동특성 시정수 τ",
+        "63.2% t90 응답시간",
+        "불감시간 대역폭 -3dB",
+        "제어루프 위상지연"
+      ],
+      "core_terms": [
+        "센서 동특성 시정수",
+        "주파수 대역폭 지연"
+      ],
+      "accepted_explanations": [
+        "공정 변화 속도보다 센서 시정수가 크면 위상지연과 진폭 감쇠가 발생해 제어 루프가 진동하거나 과도 오차가 커진다."
+      ],
+      "rejected_explanations": [
+        "정적 정확도만 매우 높으면 시정수나 불감시간이 아무리 길어도 고속 진동·과도 제어에 왜곡 없이 추적된다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     },
     {
-      "id": "sensor_static_dynamic_performance_characteristics_a05",
-      "name": "센서 선정 기준",
-      "expected": "측정 범위, 요구 정확도, 응답속도, 환경조건, 출력 형식, 인터페이스, 신뢰성, 비용을 종합적으로 고려해야 함을 설명해야 한다.",
-      "core_terms": [
-        "센서",
-        "선정",
-        "측정",
-        "범위",
-        "요구",
-        "정확도",
-        "응답속도",
-        "환경조건"
-      ],
-      "support_terms": [
-        "형식",
-        "repeatability",
-        "비용과 성능 trade-off",
-        "sensitivity",
-        "resolution",
-        "linearity",
-        "hysteresis",
-        "stability",
-        "response time",
-        "bandwidth",
-        "noise",
-        "응답"
-      ],
       "anchor_id": "sensor_static_dynamic_performance_characteristics_a05",
-      "statement": "공정 조건과 계측 목표에 따라 정적 정확도와 동적 추종 성능의 우선순위를 결정한다.",
-      "title": "센서 정적 및 동적 성능 특성 앵커 5"
+      "statement": "센서 선정 시 측정 대상·범위(여유 마진), 요구 정특성(정확도·분해능·직선성)과 동특성(시정수·대역폭), 환경 조건(온도·압력·습도·진동·부식·방폭), 출력·통신 인터페이스(4–20 mA, HART, 디지털 버스), 신뢰성·교정 주기 및 LCC 비용을 종합 비교한다.",
+      "expected": "측정 범위, 요구 정확도, 응답속도, 환경조건, 출력 형식, 인터페이스, 신뢰성, 비용을 종합적으로 고려해야 함을 설명해야 한다.",
+      "keywords": [
+        "종합 센서 선정기준",
+        "범위 정확도 응답속도",
+        "환경 방폭 인터페이스",
+        "신뢰성 교정주기 LCC"
+      ],
+      "core_terms": [
+        "센서 선정 종합 매트릭스",
+        "정특성 동특성 LCC"
+      ],
+      "accepted_explanations": [
+        "최고 사양 센서만 고집하기보다 공정 요구 정확도(예: 1:4 이상 여유)와 환경 적합성·유지보수 비용의 균형으로 선정한다."
+      ],
+      "rejected_explanations": [
+        "모든 공정에서 응답속도나 환경 조건을 무시하고 최저 가격 센서 하나를 선택하는 것이 항상 최적이다."
+      ],
+      "importance": "must",
+      "source_basis": "산업계측제어기술사 표준 공학 원리"
     }
-  ],
-  "revision_notes": [
-    "created_by=scripts/create_topic_pack.py",
-    "authored_10_anchors_sw07_split_phase3"
   ]
 }
