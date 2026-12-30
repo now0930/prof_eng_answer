@@ -268,3 +268,87 @@ def test_plc_dcs_scada_difficulty_matches_logic_check_profile() -> None:
     ti = _load_json(tid, "topic_importance.json")
     lc = _load_json(tid, "logic_check.json")
     assert ti["difficulty"] == lc["deterministic_checks"]["difficulty_profile"]
+
+
+def _anchor_statement(tid: str, anchor_id: str) -> str:
+    fa = _load_json(tid, "fact_anchor.json")
+    for anchor in fa["anchors"]:
+        if (anchor.get("anchor_id") or anchor.get("id")) == anchor_id:
+            return str(anchor.get("statement") or "")
+    raise KeyError(f"{tid}:{anchor_id} not found")
+
+
+def test_engineering_formula_and_terminology_precision_guards() -> None:
+    bad_linear_v2 = re.compile(r"선형\s*정전기력\s*\(\s*F\s*[∝=]")
+    bad_hits: list[str] = []
+    for tid in _all_pack_ids():
+        fa = _load_json(tid, "fact_anchor.json")
+        for anchor in fa.get("anchors") or []:
+            stmt = str(anchor.get("statement") or "")
+            if bad_linear_v2.search(stmt):
+                aid = anchor.get("anchor_id") or anchor.get("id")
+                bad_hits.append(f"{tid}:{aid}: {stmt[:100]!r}")
+    assert not bad_hits, "\n".join(bad_hits)
+
+    mems_a03 = _anchor_statement(
+        "mems_comb_drive_electrostatic_actuator",
+        "mems_comb_drive_electrostatic_actuator_a03",
+    )
+    assert "2N·ε·h/g" in mems_a03
+    assert "F = N·ε·(h/g)·V²" in mems_a03
+    assert "일정 정전기력" in mems_a03
+    assert "선형 정전기력" not in mems_a03
+
+    im_a05 = _anchor_statement(
+        "induction_motor_dq_reference_frame_equivalent_circuit",
+        "induction_motor_dq_reference_frame_equivalent_circuit_a05",
+    )
+    assert "극쌍수" in im_a05
+    assert "L_m/L_r" in im_a05
+
+    tp_a02 = _anchor_statement(
+        "thermopile_noncontact_ir_temperature_sensor",
+        "thermopile_noncontact_ir_temperature_sensor_a02",
+    )
+    assert "절대온도 K" in tp_a02
+    assert "∝" in tp_a02
+    assert "E = ε·σ·" not in tp_a02
+
+    mrr_a04 = _anchor_statement(
+        "measurement_repeatability_reproducibility",
+        "measurement_repeatability_reproducibility_a04",
+    )
+    assert "%SV" in mrr_a04
+    assert "%Tol" in mrr_a04
+    assert "INT" in mrr_a04
+
+    ssdc_a03 = _anchor_statement(
+        "sensor_static_dynamic_performance_characteristics",
+        "sensor_static_dynamic_performance_characteristics_a03",
+    )
+    assert "영점 복귀성" in ssdc_a03
+    assert "Repeatability와 구별" in ssdc_a03
+
+    pd_a03 = _anchor_statement(
+        "photodiode_light_sensor_operation_modes",
+        "photodiode_light_sensor_operation_modes_a03",
+    )
+    assert "열잡음" in pd_a03
+    assert "생성-재결합" in pd_a03
+
+
+def test_repaired_14_topic_sheets_sync_with_fact_anchor_statements() -> None:
+    missing: list[str] = []
+    for tid, _ in REPAIRED_14_DOMAIN_QUESTIONS:
+        sheet = ROOT / "docs" / "topic_sheets" / f"{tid}.md"
+        if not sheet.is_file():
+            missing.append(f"{tid}: missing {sheet.relative_to(ROOT)}")
+            continue
+        sheet_text = sheet.read_text(encoding="utf-8")
+        fa = _load_json(tid, "fact_anchor.json")
+        for anchor in fa.get("anchors") or []:
+            stmt = (anchor.get("statement") or "").strip()
+            aid = anchor.get("anchor_id") or anchor.get("id")
+            if stmt and stmt not in sheet_text:
+                missing.append(f"{tid}:{aid}: statement missing from docs/topic_sheets/{tid}.md")
+    assert not missing, "\n".join(missing)
