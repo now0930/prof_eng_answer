@@ -9,7 +9,7 @@
     "note": "직접적인 반대 주장만 Fatal 후보로 판정하며 단순 누락은 답안 완전성 문제로 처리한다."
   },
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "진상·지상 보상기의 위상여유·정상상태 오차 설계",
     "question_type": "CALC_DESIGN",
     "difficulty_profile": "THEORY_CORE",
@@ -29,7 +29,38 @@
       "주파수응답 보상기 설계",
       "Bode 보상기 설계"
     ],
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "lead_lag_e001_lead_pole_closer_than_zero",
+        "severity": "fatal",
+        "message": "진상보상기의 극점이 영점보다 원점에 더 가깝다고 단정함.",
+        "description": "Lead compensator pole closer to origin than zero",
+        "correct_rule": "진상보상기(Lead)는 0<α<1이므로 영점 -1/T가 극점 -1/(αT)보다 원점에 더 가깝다(|z|<|p|).",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "진상\\s*보상기[^.,;\\n]{0,16}극점(?:이|은)\\s*영점보다\\s*원점에\\s*(?:더\\s*)?가깝(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "lead\\s*(?:compensator|보상기)[^.,;\\n]{0,16}극점(?:이|은)\\s*영점보다\\s*원점에\\s*(?:더\\s*)?가깝(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "진상보상기의 극점은 영점보다 원점에 더 가깝다."
+        ]
+      },
+      {
+        "id": "lead_lag_e002_lead_only_changes_phase",
+        "severity": "fatal",
+        "message": "진상보상기가 크기에는 영향을 주지 않고 위상만 증가시킨다고 단정함.",
+        "description": "Lead compensator changes phase only without magnitude effect",
+        "correct_rule": "진상보상기는 고주파 대역에서 양의 위상과 함께 이득 크기도 증가시키므로 이득교차주파수(ω_gc)와 대역폭이 이동한다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "진상\\s*보상기[^.,;\\n]{0,16}크기(?:에는|에|는)?\\s*(?:전혀\\s*)?(?:영향\\s*없이|변화\\s*없이|무관하게)[^.,;\\n]{0,12}위상만\\s*(?:증가|올린|바꾼|변화)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "진상\\s*보상기[^.,;\\n]{0,24}크기(?:는|를)?\\s*유지한\\s*채\\s*위상만\\s*(?:증가|올린|바꾼)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "진상보상기는 크기에는 전혀 영향 없이 위상만 증가시킨다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],
@@ -41,12 +72,42 @@
     "authority": "deterministic_topic_contract",
     "score_effect": "downstream_deterministic_only",
     "facts": [
-      {"fact_id": "lead_controls_phase_margin", "subject": "lead_compensator", "predicate": "controls", "object": "phase_margin", "polarity": "positive"},
-      {"fact_id": "lag_controls_steady_state_accuracy", "subject": "lag_compensator", "predicate": "controls", "object": "steady_state_accuracy", "polarity": "positive"}
+      {
+        "fact_id": "lead_controls_phase_margin",
+        "subject": "lead_compensator",
+        "predicate": "controls",
+        "object": "phase_margin",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "lag_controls_steady_state_accuracy",
+        "subject": "lag_compensator",
+        "predicate": "controls",
+        "object": "steady_state_accuracy",
+        "polarity": "positive"
+      }
     ],
     "requirement_rules": [
-      {"requirement_id": "lead_compensator_design", "required_fact_ids": ["lead_controls_phase_margin"], "minimum_match_count": 1, "contradiction_classification": "fatal", "contradiction_rule_id": "lead_lag_fatal_lead_only_changes_phase", "contradiction_recommended_ceiling": 10.0},
-      {"requirement_id": "lag_compensator_design", "required_fact_ids": ["lag_controls_steady_state_accuracy"], "minimum_match_count": 1, "contradiction_classification": "fatal", "contradiction_rule_id": "lead_lag_fatal_lag_always_improves_phase_margin", "contradiction_recommended_ceiling": 10.0}
+      {
+        "requirement_id": "lead_compensator_design",
+        "required_fact_ids": [
+          "lead_controls_phase_margin"
+        ],
+        "minimum_match_count": 1,
+        "contradiction_classification": "fatal",
+        "contradiction_rule_id": "lead_lag_fatal_lead_only_changes_phase",
+        "contradiction_recommended_ceiling": 10.0
+      },
+      {
+        "requirement_id": "lag_compensator_design",
+        "required_fact_ids": [
+          "lag_controls_steady_state_accuracy"
+        ],
+        "minimum_match_count": 1,
+        "contradiction_classification": "fatal",
+        "contradiction_rule_id": "lead_lag_fatal_lag_always_improves_phase_margin",
+        "contradiction_recommended_ceiling": 10.0
+      }
     ],
     "invariant_bindings": []
   },
