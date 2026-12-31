@@ -142,6 +142,10 @@ SAFE_CORRECTION_HINTS = [
     "위상 여유",
 ]
 
+SAFE_CORRECTION_HINT_TOPIC_IDS = frozenset({
+    "second_order_lag_response_by_damping_ratio",
+})
+
 
 def _load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -176,7 +180,12 @@ def _is_safe_correction_context(ctx: str) -> bool:
 
 
 
-def _find_wrong_pattern(text: str, pattern: str) -> tuple[bool, str]:
+def _find_wrong_pattern(
+    text: str,
+    pattern: str,
+    *,
+    use_safe_correction_hints: bool = False,
+) -> tuple[bool, str]:
     try:
         rx = re.compile(pattern, re.IGNORECASE)
     except re.error:
@@ -185,7 +194,9 @@ def _find_wrong_pattern(text: str, pattern: str) -> tuple[bool, str]:
     for m in rx.finditer(text):
         ctx = _context(text, m.start(), m.end())
         outer_ctx = _outer_context(text, m.start(), m.end())
-        if _is_negated_context(outer_ctx) or _is_safe_correction_context(ctx):
+        if _is_negated_context(outer_ctx):
+            continue
+        if use_safe_correction_hints and _is_safe_correction_context(ctx):
             continue
         return True, ctx
 
@@ -880,14 +891,26 @@ def evaluate_logic_checks(
         if not topic_check_enabled:
             break
 
+        _use_safe_correction_hints = (
+            str(topic_check.get("topic_id") or "").strip()
+            in SAFE_CORRECTION_HINT_TOPIC_IDS
+        )
         for check in topic_check.get("fatal_checks", []):
             for pattern in (check.get("wrong_patterns") or check.get("patterns") or []):
                 # Multiline/table rules depend on row boundaries.  Try the
                 # immutable answer first; use normalized text only as a
                 # compatibility fallback for symbol normalization.
-                matched, ctx = _find_wrong_pattern(answer_text, pattern)
+                matched, ctx = _find_wrong_pattern(
+                    answer_text,
+                    pattern,
+                    use_safe_correction_hints=_use_safe_correction_hints,
+                )
                 if not matched:
-                    matched, ctx = _find_wrong_pattern(text, pattern)
+                    matched, ctx = _find_wrong_pattern(
+                        text,
+                        pattern,
+                        use_safe_correction_hints=_use_safe_correction_hints,
+                    )
                 if not matched:
                     continue
 
