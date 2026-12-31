@@ -3,7 +3,7 @@
   "topic_id": "hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture",
   "title": "HIPPS 과압보호시스템의 구조, Voting Architecture 및 Relief System 비교",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "HIPPS 과압보호시스템의 구조, Voting Architecture 및 Relief System 비교",
     "question_type": "COMPARE_SELECTION",
     "difficulty_profile": "THEORY_CORE",
@@ -21,7 +21,37 @@
       "HIPPS common cause degraded voting",
       "HIPPS SRS proof test bypass"
     ],
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "hipps_e001_hipps_equals_relief_valve",
+        "severity": "fatal",
+        "message": "HIPPS가 Relief Valve와 동일한 장치라고 단정함.",
+        "description": "HIPPS equated with mechanical relief valve",
+        "correct_rule": "HIPPS는 과압 유입원을 차단하는 계장 기반 예방기능(SIF)이고, Relief Valve(PSV/PRV)는 유체를 배출해 압력을 제한하는 기계적 완화장치다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "HIPPS(?:는|은)\\s*(?:Relief\\s*Valve|릴리프\\s*밸브|안전밸브)(?:와|과)\\s*(?:동일한\\s*장치|같은\\s*장치|동일하다|같다)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "HIPPS는 Relief Valve와 동일한 장치이다."
+        ]
+      },
+      {
+        "id": "hipps_e002_2oo3_auto_guarantees_sil",
+        "severity": "fatal",
+        "message": "센서 2oo3 Voting만으로 공통원인(CCF)·시험조건과 무관하게 높은 SIL이 자동 보장된다고 단정함.",
+        "description": "2oo3 sensor voting alone automatically guarantees high SIL",
+        "correct_rule": "달성 SIL은 공통원인고장(CCF/β), 진단커버리지(DC), Proof Test 주기·커버리지, 로직솔버 및 최종요소(차단밸브)를 포함한 전체 SIF로 검증해야 한다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "2oo3[^.,;\\n]{0,24}(?:관계없이|무관하게)[^.,;\\n]{0,16}(?:높은\\s*)?SIL(?:이|가)?\\s*(?:자동\\s*)?보장(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "2oo3[^.,;\\n]{0,12}(?:구성만으로|구조만으로)[^.,;\\n]{0,16}(?:높은\\s*)?SIL(?:이|가)?\\s*(?:자동\\s*)?보장(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "Sensor를 2oo3로 구성하면 공통원인과 시험조건에 관계없이 높은 SIL이 자동 보장된다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],
@@ -33,13 +63,50 @@
     "authority": "deterministic_topic_contract",
     "score_effect": "downstream_deterministic_only",
     "facts": [
-      {"fact_id": "hipps_not_equivalent_to_relief", "subject": "hipps", "predicate": "equivalent_to", "object": "relief_system", "polarity": "negative"},
-      {"fact_id": "hipps_distinct_from_relief", "subject": "hipps", "predicate": "distinct_from", "object": "relief_system", "polarity": "positive"},
-      {"fact_id": "hipps_controls_overpressure_prevention", "subject": "hipps", "predicate": "controls", "object": "overpressure_prevention", "polarity": "positive"},
-      {"fact_id": "relief_controls_post_event_relief", "subject": "relief_system", "predicate": "controls", "object": "post_event_relief", "polarity": "positive"}
+      {
+        "fact_id": "hipps_not_equivalent_to_relief",
+        "subject": "hipps",
+        "predicate": "equivalent_to",
+        "object": "relief_system",
+        "polarity": "negative"
+      },
+      {
+        "fact_id": "hipps_distinct_from_relief",
+        "subject": "hipps",
+        "predicate": "distinct_from",
+        "object": "relief_system",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "hipps_controls_overpressure_prevention",
+        "subject": "hipps",
+        "predicate": "controls",
+        "object": "overpressure_prevention",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "relief_controls_post_event_relief",
+        "subject": "relief_system",
+        "predicate": "controls",
+        "object": "post_event_relief",
+        "polarity": "positive"
+      }
     ],
     "requirement_rules": [
-      {"requirement_id": "hipps_relief_role_boundary", "required_fact_ids": ["hipps_not_equivalent_to_relief", "hipps_distinct_from_relief", "hipps_controls_overpressure_prevention", "relief_controls_post_event_relief"], "minimum_match_count": 2, "allow_subject_mention_partial": true, "contradiction_classification": "fatal", "contradiction_rule_id": "hipps_equals_relief_valve", "contradiction_recommended_ceiling": 10.0}
+      {
+        "requirement_id": "hipps_relief_role_boundary",
+        "required_fact_ids": [
+          "hipps_not_equivalent_to_relief",
+          "hipps_distinct_from_relief",
+          "hipps_controls_overpressure_prevention",
+          "relief_controls_post_event_relief"
+        ],
+        "minimum_match_count": 2,
+        "allow_subject_mention_partial": true,
+        "contradiction_classification": "fatal",
+        "contradiction_rule_id": "hipps_equals_relief_valve",
+        "contradiction_recommended_ceiling": 10.0
+      }
     ],
     "invariant_bindings": []
   },
