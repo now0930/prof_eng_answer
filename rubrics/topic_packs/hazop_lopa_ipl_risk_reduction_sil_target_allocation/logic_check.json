@@ -3,7 +3,7 @@
   "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
   "title": "HAZOP·LOPA·독립보호계층을 이용한 목표 SIL 결정 및 SIF 할당",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "HAZOP·LOPA·독립보호계층을 이용한 목표 SIL 결정 및 SIF 할당",
     "question_type": "PRINCIPLE_INTERPRETATION",
     "difficulty_profile": "THEORY_CORE",
@@ -21,7 +21,37 @@
       "BPCS alarm operator IPL",
       "LOPA MOC revalidation"
     ],
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "hazop_lopa_e001_hazop_severity_assigns_sil",
+        "severity": "fatal",
+        "message": "HAZOP 위험등급이나 피해 심각도(severity)만으로 목표 SIL을 자동 결정한다고 단정함.",
+        "description": "HAZOP severity alone automatically assigns target SIL",
+        "correct_rule": "목표 SIL은 초기사건 빈도, 허용 위험도, 독립보호계층(IPL) PFD credit을 포함한 LOPA 또는 승인된 위험성 평가 절차로 결정한다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "HAZOP[^.,;\\n]{0,24}(?:위험등급|severity|심각도)만으로\\s*(?:목표\\s*)?SIL을?\\s*(?:자동\\s*)?결정(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "HAZOP 위험등급이나 consequence severity만으로 목표 SIL을 자동 결정한다."
+        ]
+      },
+      {
+        "id": "hazop_lopa_e002_dependent_ipl_multiplied",
+        "severity": "fatal",
+        "message": "동일 요소에 의존하는 보호기능의 PFD를 독립 IPL처럼 단순 곱셈한다고 단정함.",
+        "description": "Dependent IPL PFDs multiplied as independent",
+        "correct_rule": "공통원인·공유 자원(센서, 로직, 밸브, 전원, 절차)이 있는 보호계층은 독립 IPL이 아니므로 PFD를 그대로 곱할 수 없다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "의존하는\\s*보호기능[^.,;\\n]{0,16}PFD를?\\s*독립\\s*IPL처럼\\s*(?:모두\\s*)?곱(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "종속(?:적)?\\s*IPL[^.,;\\n]{0,16}PFD를?\\s*(?:그대로|모두|단순)\\s*곱(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "동일 전원에 의존하는 보호기능의 PFD를 독립 IPL처럼 모두 곱한다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],
@@ -121,32 +151,182 @@
     "authority": "deterministic_topic_contract",
     "score_effect": "downstream_deterministic_only",
     "facts": [
-      {"fact_id": "scenario_has_initiating_event", "subject": "lopa_scenario", "predicate": "bounded_by", "object": "initiating_event", "polarity": "positive"},
-      {"fact_id": "scenario_has_consequence_endpoint", "subject": "lopa_scenario", "predicate": "bounded_by", "object": "consequence_endpoint", "polarity": "positive"},
-      {"fact_id": "initiating_frequency_represents_cause_occurrence", "subject": "initiating_event_frequency", "predicate": "represents", "object": "cause_occurrence_frequency", "polarity": "positive"},
-      {"fact_id": "initiating_frequency_uses_reliability_data", "subject": "initiating_event_frequency", "predicate": "derived_from", "object": "operating_reliability_data", "polarity": "positive"},
-      {"fact_id": "ipl_requires_independent_verifiable_protection", "subject": "independent_protection_layer", "predicate": "qualifies_as", "object": "independent_verifiable_protection", "polarity": "positive"},
-      {"fact_id": "residual_frequency_uses_initiator_modifiers_ipls", "subject": "residual_frequency", "predicate": "derived_from", "object": "initiating_modifiers_ipls", "polarity": "positive"},
-      {"fact_id": "residual_frequency_uses_existing_ipls", "subject": "residual_frequency", "predicate": "derived_from", "object": "independent_protection_layer", "polarity": "positive"},
-      {"fact_id": "required_rrf_uses_residual_tolerable_ratio", "subject": "required_rrf", "predicate": "derived_by_ratio", "object": "residual_tolerable_frequency_ratio", "polarity": "positive"},
-      {"fact_id": "target_pfd_uses_inverse_rrf", "subject": "target_probability", "predicate": "derived_by_ratio", "object": "inverse_required_rrf", "polarity": "positive"},
-      {"fact_id": "target_pfd_uses_event_frequency_ratio", "subject": "target_probability", "predicate": "derived_by_ratio", "object": "event_frequencies", "polarity": "positive"},
-      {"fact_id": "target_sil_maps_integrity_band", "subject": "target_sil", "predicate": "mapped_from", "object": "sil_integrity_band", "polarity": "positive"},
-      {"fact_id": "sif_failure_contains_sensor_logic_final", "subject": "overall_sif_failure", "predicate": "composed_of", "object": "sensor_logic_final_element", "polarity": "positive"},
-      {"fact_id": "sis_architecture_contains_sensor_logic_final", "subject": "safety_instrumented_system", "predicate": "composed_of", "object": "sensor_logic_final_element", "polarity": "positive"},
-      {"fact_id": "sif_boundary_defines_safe_constraints", "subject": "sif_functional_boundary", "predicate": "defines", "object": "safe_function_constraints", "polarity": "positive"},
-      {"fact_id": "lopa_result_handed_to_srs", "subject": "lopa_result", "predicate": "handed_off_to", "object": "srs_inputs", "polarity": "positive"}
+      {
+        "fact_id": "scenario_has_initiating_event",
+        "subject": "lopa_scenario",
+        "predicate": "bounded_by",
+        "object": "initiating_event",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "scenario_has_consequence_endpoint",
+        "subject": "lopa_scenario",
+        "predicate": "bounded_by",
+        "object": "consequence_endpoint",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "initiating_frequency_represents_cause_occurrence",
+        "subject": "initiating_event_frequency",
+        "predicate": "represents",
+        "object": "cause_occurrence_frequency",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "initiating_frequency_uses_reliability_data",
+        "subject": "initiating_event_frequency",
+        "predicate": "derived_from",
+        "object": "operating_reliability_data",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "ipl_requires_independent_verifiable_protection",
+        "subject": "independent_protection_layer",
+        "predicate": "qualifies_as",
+        "object": "independent_verifiable_protection",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "residual_frequency_uses_initiator_modifiers_ipls",
+        "subject": "residual_frequency",
+        "predicate": "derived_from",
+        "object": "initiating_modifiers_ipls",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "residual_frequency_uses_existing_ipls",
+        "subject": "residual_frequency",
+        "predicate": "derived_from",
+        "object": "independent_protection_layer",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "required_rrf_uses_residual_tolerable_ratio",
+        "subject": "required_rrf",
+        "predicate": "derived_by_ratio",
+        "object": "residual_tolerable_frequency_ratio",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "target_pfd_uses_inverse_rrf",
+        "subject": "target_probability",
+        "predicate": "derived_by_ratio",
+        "object": "inverse_required_rrf",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "target_pfd_uses_event_frequency_ratio",
+        "subject": "target_probability",
+        "predicate": "derived_by_ratio",
+        "object": "event_frequencies",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "target_sil_maps_integrity_band",
+        "subject": "target_sil",
+        "predicate": "mapped_from",
+        "object": "sil_integrity_band",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "sif_failure_contains_sensor_logic_final",
+        "subject": "overall_sif_failure",
+        "predicate": "composed_of",
+        "object": "sensor_logic_final_element",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "sis_architecture_contains_sensor_logic_final",
+        "subject": "safety_instrumented_system",
+        "predicate": "composed_of",
+        "object": "sensor_logic_final_element",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "sif_boundary_defines_safe_constraints",
+        "subject": "sif_functional_boundary",
+        "predicate": "defines",
+        "object": "safe_function_constraints",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "lopa_result_handed_to_srs",
+        "subject": "lopa_result",
+        "predicate": "handed_off_to",
+        "object": "srs_inputs",
+        "polarity": "positive"
+      }
     ],
     "requirement_rules": [
-      {"requirement_id": "hazop_lopa_lopa_scenario_boundary", "required_fact_ids": ["scenario_has_initiating_event", "scenario_has_consequence_endpoint"], "minimum_match_count": 2},
-      {"requirement_id": "hazop_lopa_initiating_event_frequency", "required_fact_ids": ["initiating_frequency_represents_cause_occurrence", "initiating_frequency_uses_reliability_data"], "minimum_match_count": 2},
-      {"requirement_id": "hazop_lopa_ipl_definition", "required_fact_ids": ["ipl_requires_independent_verifiable_protection"], "minimum_match_count": 1},
-      {"requirement_id": "hazop_lopa_residual_frequency_after_existing_ipls", "required_fact_ids": ["residual_frequency_uses_initiator_modifiers_ipls", "residual_frequency_uses_existing_ipls"], "minimum_match_count": 1},
-      {"requirement_id": "hazop_lopa_required_rrf", "required_fact_ids": ["required_rrf_uses_residual_tolerable_ratio"], "minimum_match_count": 1},
-      {"requirement_id": "hazop_lopa_pfdavg_rrf_relation", "required_fact_ids": ["target_pfd_uses_inverse_rrf", "target_pfd_uses_event_frequency_ratio"], "minimum_match_count": 1},
-      {"requirement_id": "hazop_lopa_sil_band_mapping", "required_fact_ids": ["target_sil_maps_integrity_band"], "minimum_match_count": 1},
-      {"requirement_id": "hazop_lopa_sif_allocation_boundary", "required_fact_ids": ["sif_failure_contains_sensor_logic_final", "sis_architecture_contains_sensor_logic_final", "sif_boundary_defines_safe_constraints"], "minimum_match_count": 2},
-      {"requirement_id": "hazop_lopa_srs_handoff", "required_fact_ids": ["lopa_result_handed_to_srs"], "minimum_match_count": 1}
+      {
+        "requirement_id": "hazop_lopa_lopa_scenario_boundary",
+        "required_fact_ids": [
+          "scenario_has_initiating_event",
+          "scenario_has_consequence_endpoint"
+        ],
+        "minimum_match_count": 2
+      },
+      {
+        "requirement_id": "hazop_lopa_initiating_event_frequency",
+        "required_fact_ids": [
+          "initiating_frequency_represents_cause_occurrence",
+          "initiating_frequency_uses_reliability_data"
+        ],
+        "minimum_match_count": 2
+      },
+      {
+        "requirement_id": "hazop_lopa_ipl_definition",
+        "required_fact_ids": [
+          "ipl_requires_independent_verifiable_protection"
+        ],
+        "minimum_match_count": 1
+      },
+      {
+        "requirement_id": "hazop_lopa_residual_frequency_after_existing_ipls",
+        "required_fact_ids": [
+          "residual_frequency_uses_initiator_modifiers_ipls",
+          "residual_frequency_uses_existing_ipls"
+        ],
+        "minimum_match_count": 1
+      },
+      {
+        "requirement_id": "hazop_lopa_required_rrf",
+        "required_fact_ids": [
+          "required_rrf_uses_residual_tolerable_ratio"
+        ],
+        "minimum_match_count": 1
+      },
+      {
+        "requirement_id": "hazop_lopa_pfdavg_rrf_relation",
+        "required_fact_ids": [
+          "target_pfd_uses_inverse_rrf",
+          "target_pfd_uses_event_frequency_ratio"
+        ],
+        "minimum_match_count": 1
+      },
+      {
+        "requirement_id": "hazop_lopa_sil_band_mapping",
+        "required_fact_ids": [
+          "target_sil_maps_integrity_band"
+        ],
+        "minimum_match_count": 1
+      },
+      {
+        "requirement_id": "hazop_lopa_sif_allocation_boundary",
+        "required_fact_ids": [
+          "sif_failure_contains_sensor_logic_final",
+          "sis_architecture_contains_sensor_logic_final",
+          "sif_boundary_defines_safe_constraints"
+        ],
+        "minimum_match_count": 2
+      },
+      {
+        "requirement_id": "hazop_lopa_srs_handoff",
+        "required_fact_ids": [
+          "lopa_result_handed_to_srs"
+        ],
+        "minimum_match_count": 1
+      }
     ],
     "invariant_bindings": []
   },

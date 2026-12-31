@@ -1,5 +1,5 @@
 {
-  "version": "sha256-a0843b750413c3a24e7f3e610c73fdc31f66f9643bba0cceb335d98de2a19885-generated-topic-pack-logic-checks",
+  "version": "sha256-27a8572b6771dc3d2062ea458f61a2491ec4dcdd995994704dc3c24e04d541ba-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -69,10 +69,10 @@
     },
     {
       "topic_id": "bode_frequency_response_stability_margin_bandwidth",
-      "enabled": false,
-      "topic_name": "",
-      "question_type": "",
-      "difficulty_profile": "",
+      "enabled": true,
+      "topic_name": "Bode 선도에 의한 안정여유·대역폭 해석과 주파수응답 설계",
+      "question_type": "CALC_DESIGN",
+      "difficulty_profile": "THEORY_CORE",
       "topic_aliases": [
         "Bode",
         "Bode plot",
@@ -94,7 +94,37 @@
         "대역폭",
         "bandwidth"
       ],
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "bode_e001_margins_from_closed_loop",
+          "severity": "fatal",
+          "message": "위상여유와 이득여유를 폐루프 전달함수 T(s)의 Bode 선도에서 직접 구한다고 단정함.",
+          "description": "PM/GM read directly from closed-loop T(s) Bode plot",
+          "correct_rule": "고전적 위상여유(PM)와 이득여유(GM)는 개루프(루프) 전달함수 L(s)의 주파수응답에서 구하고, 폐루프 T(s)는 대역폭·공진첨두 평가에 사용한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:위상\\s*여유|이득\\s*여유|PM|GM)[^.,;\\n]{0,24}폐루프[^.,;\\n]{0,24}T\\s*\\(\\s*s\\s*\\)[^.,;\\n]{0,20}(?:직접\\s*)?(?:구한|산정|계산|읽는)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "폐루프\\s*전달함수\\s*T\\s*\\(\\s*s\\s*\\)[^.,;\\n]{0,24}Bode[^.,;\\n]{0,20}(?:직접\\s*)?(?:구한|산정|계산|읽는)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "위상여유와 이득여유는 폐루프 전달함수 T(s)의 Bode 선도에서 직접 구한다."
+          ]
+        },
+        {
+          "id": "bode_e002_crossover_freqs_identical",
+          "severity": "fatal",
+          "message": "이득교차주파수와 위상교차주파수가 항상 같다고 단정함.",
+          "description": "Gain and phase crossover frequencies always identical",
+          "correct_rule": "이득교차주파수 ω_gc는 |L(jω)|=1 조건이고 위상교차주파수 ω_pc는 ∠L(jω)=-(2k+1)180° 조건으로 서로 다른 주파수이며, 일치하면 임계안정(여유 0)이다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:이득\\s*교차\\s*주파수|gain\\s*crossover)[^.,;\\n]{0,16}(?:와|과|및)[^.,;\\n]{0,16}(?:위상\\s*교차\\s*주파수|phase\\s*crossover)[^.,;\\n]{0,12}(?:는|은)?\\s*(?:항상|언제나|무조건)\\s*(?:같|동일)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "이득교차주파수와 위상교차주파수는 항상 같은 주파수이다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -946,7 +976,7 @@
     },
     {
       "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "제어밸브의 데드밴드·스틱션·응답시간 및 포지셔너 동특성",
       "question_type": "DIAGNOSIS_ACTION",
       "difficulty_profile": "FIELD_APPLICATION",
@@ -964,7 +994,36 @@
         "포지셔너 동특성",
         "positioner dynamic performance"
       ],
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "cv_dyn_e001_deadband_equals_deadtime",
+          "severity": "fatal",
+          "message": "Deadband와 dead time(시간지연)을 같은 개념으로 혼동함.",
+          "description": "Deadband equated with dead time",
+          "correct_rule": "Deadband는 입력 방향 전환 시 출력이 변하지 않는 입력 폭(크기 영역, 진폭 특성)이고, dead time은 입력 변화 후 응답 시작까지 걸리는 시간지연이다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:Deadband|데드밴드)(?:와|과)\\s*(?:dead\\s*time|데드\\s*타임|시간\\s*지연)(?:은|는)\\s*(?:완전히\\s*)?(?:같은\\s*개념|동일한\\s*개념|같다|동일하다)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Deadband와 dead time은 같은 개념이다."
+          ]
+        },
+        {
+          "id": "cv_dyn_e002_hysteresis_equals_deadband",
+          "severity": "fatal",
+          "message": "Hysteresis와 deadband를 완전히 같은 개념으로 단정함.",
+          "description": "Hysteresis equated completely with deadband",
+          "correct_rule": "Deadband는 방향 반전 시 응답이 시작되지 않는 입력 범위의 폭이고, hysteresis는 상승·하강 경로의 출력 차이(에너지 손실·백래시·마찰 포함 루프 특성)로 완전히 동일하지 않다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:Hysteresis|히스테리시스)(?:와|과)\\s*(?:deadband|데드밴드)(?:은|는)\\s*(?:완전히\\s*)?(?:같은\\s*개념|동일한\\s*개념|같다|동일하다)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Hysteresis와 deadband는 완전히 같은 개념이다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -1098,7 +1157,7 @@
     },
     {
       "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "제어밸브의 Cv·Kv, 액체 사이징, Reynolds 보정 및 선정",
       "question_type": "CALC_DESIGN",
       "difficulty_profile": "FIELD_APPLICATION",
@@ -1126,7 +1185,37 @@
         "required Cv와 rated Cv 비교",
         "액체 밸브 과대 과소 선정"
       ],
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "cv_sizing_e001_cv_equals_opening_or_size",
+          "severity": "fatal",
+          "message": "Cv를 밸브 개도율(%) 또는 배관 구경(line size)과 동일하다고 단정함.",
+          "description": "Cv equated with valve opening percentage or line size",
+          "correct_rule": "Cv는 표준 조건(60°F 물, ΔP=1 psi)에서 밸브를 통과하는 유량(US gpm)으로 정의되는 유량계수이며 개도율이나 구경 그 자체와 동일하지 않다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?<![A-Za-z0-9_])Cv(?![A-Za-z0-9_])(?:는|은|가|이)\\s*(?:밸브\\s*개도(?:율)?|valve\\s*opening|배관\\s*구경|line\\s*size)[^.,;\\n]{0,16}(?:와|과)\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Cv는 밸브 개도율 또는 배관 구경과 동일하다."
+          ]
+        },
+        {
+          "id": "cv_sizing_e002_cv_kv_numerically_equal",
+          "severity": "fatal",
+          "message": "같은 밸브의 Cv와 Kv 수치가 단위변환 없이 항상 동일하다고 단정함.",
+          "description": "Cv and Kv treated as numerically identical without conversion",
+          "correct_rule": "Cv는 US 단위계, Kv는 SI/미터법 단위계 기반 유량계수로 Cv ≈ 1.156·Kv (Kv ≈ 0.865·Cv)의 단위변환 계수가 적용된다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?<![A-Za-z0-9_])Cv(?![A-Za-z0-9_])(?:와|과)\\s*(?<![A-Za-z0-9_])Kv(?![A-Za-z0-9_])[^.,;\\n]{0,16}(?:수치|숫자)?(?:는|은)?\\s*(?:단위\\s*변환\\s*없이\\s*)?(?:항상|언제나|무조건)\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "(?<![A-Za-z0-9_])Kv(?![A-Za-z0-9_])(?:와|과)\\s*(?<![A-Za-z0-9_])Cv(?![A-Za-z0-9_])[^.,;\\n]{0,16}(?:수치|숫자)?(?:는|은)?\\s*(?:단위\\s*변환\\s*없이\\s*)?(?:항상|언제나|무조건)\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "같은 밸브의 Cv와 Kv 숫자는 단위변환 없이 항상 동일하다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -1134,7 +1223,7 @@
     },
     {
       "topic_id": "control_valve_types_globe_rotary_body_actuator_selection",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "제어밸브 본체 형식과 액추에이터 종류 및 선정",
       "question_type": "COMPARE_SELECTION",
       "difficulty_profile": "FIELD_APPLICATION",
@@ -1156,7 +1245,36 @@
         "sanitary valve cleanability actuator selection",
         "reduced capacity trim body actuator selection"
       ],
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "cv_type_e001_rotary_onoff_only",
+          "severity": "fatal",
+          "message": "Rotary valve는 on-off 용도로만 가능하고 throttling(조절) 제어에는 불가하다고 단정함.",
+          "description": "Rotary valve claimed suitable for on-off only",
+          "correct_rule": "V-port ball, eccentric plug(rotary globe), high-performance butterfly 등 로터리 제어밸브는 throttling(연속 조절) 제어에도 널리 사용된다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:Rotary\\s*valve|로터리\\s*밸브)(?:는|은)\\s*(?:on[\\s-]*off|개폐)\\s*(?:용도로만|전용으로만)[^.,;\\n]{0,16}(?:사용|적용)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Rotary valve는 on-off 용도로만 사용할 수 있다."
+          ]
+        },
+        {
+          "id": "cv_type_e002_double_port_tighter_shutoff",
+          "severity": "fatal",
+          "message": "Double-port 구조가 single-port보다 항상 더 우수한 tight shutoff를 제공한다고 단정함.",
+          "description": "Double-port claimed always tighter shutoff than single-port",
+          "correct_rule": "Double-port 밸브는 열팽창 차이와 두 시트의 동시 밀착 어려움 때문에 일반적으로 single-port 구조보다 누설 등급(shutoff)이 불리하다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "Double[\\s-]*port[^.,;\\n]{0,16}single[\\s-]*port보다\\s*(?:항상|무조건)[^.,;\\n]{0,16}(?:우수한|뛰어난|더\\s*좋은)\\s*(?:tight\\s*)?shutoff(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Double-port 구조는 single-port보다 항상 더 우수한 tight shutoff를 제공한다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -1619,7 +1737,7 @@
     },
     {
       "topic_id": "fluid_power_hydraulic_pneumatic_systems_circuit_principles_selection",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "유공압 시스템·유압회로의 원리와 구성요소 선정",
       "topic_aliases": [
@@ -1630,7 +1748,36 @@
         "전기 유압 서보밸브"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "fluid_power_e001_hydraulic_uses_gas",
+          "severity": "fatal",
+          "message": "유압 시스템의 작동유체를 압축 공기 등 기체라고 단정함.",
+          "description": "Hydraulic working fluid claimed to be gas or compressed air",
+          "correct_rule": "일반 유압 시스템은 비압축성에 가까운 액체 작동유(광유계 등)를 사용하며, 기체(압축공기)는 공압 시스템의 작동유체다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "유압\\s*시스템[^.,;\\n]{0,16}작동\\s*유체(?:는|가|로)\\s*(?:압축\\s*공기[^.,;\\n]{0,8})?기체(?:를|이다|다|임)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "유압 시스템의 작동유체는 압축 공기 등 기체를 사용한다."
+          ]
+        },
+        {
+          "id": "fluid_power_e002_pneumatic_uses_liquid",
+          "severity": "fatal",
+          "message": "공압 시스템의 작동유체를 액체 작동유라고 단정함.",
+          "description": "Pneumatic working fluid claimed to be liquid oil",
+          "correct_rule": "공압 시스템은 압축 공기 등 기체 작동유체를 사용하며, 액체 작동유는 유압 시스템의 작동유체다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "공압\\s*시스템[^.,;\\n]{0,16}작동\\s*유체(?:는|가|로)\\s*액체(?:\\s*작동\\s*유)?(?:를|이다|다|임)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "공압 시스템의 작동유체는 액체 작동유를 사용한다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -1788,7 +1935,7 @@
     },
     {
       "topic_id": "hazop_lopa_ipl_risk_reduction_sil_target_allocation",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "HAZOP·LOPA·독립보호계층을 이용한 목표 SIL 결정 및 SIF 할당",
       "question_type": "PRINCIPLE_INTERPRETATION",
       "difficulty_profile": "THEORY_CORE",
@@ -1806,7 +1953,37 @@
         "BPCS alarm operator IPL",
         "LOPA MOC revalidation"
       ],
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "hazop_lopa_e001_hazop_severity_assigns_sil",
+          "severity": "fatal",
+          "message": "HAZOP 위험등급이나 피해 심각도(severity)만으로 목표 SIL을 자동 결정한다고 단정함.",
+          "description": "HAZOP severity alone automatically assigns target SIL",
+          "correct_rule": "목표 SIL은 초기사건 빈도, 허용 위험도, 독립보호계층(IPL) PFD credit을 포함한 LOPA 또는 승인된 위험성 평가 절차로 결정한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "HAZOP[^.,;\\n]{0,24}(?:위험등급|severity|심각도)만으로\\s*(?:목표\\s*)?SIL을?\\s*(?:자동\\s*)?결정(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "HAZOP 위험등급이나 consequence severity만으로 목표 SIL을 자동 결정한다."
+          ]
+        },
+        {
+          "id": "hazop_lopa_e002_dependent_ipl_multiplied",
+          "severity": "fatal",
+          "message": "동일 요소에 의존하는 보호기능의 PFD를 독립 IPL처럼 단순 곱셈한다고 단정함.",
+          "description": "Dependent IPL PFDs multiplied as independent",
+          "correct_rule": "공통원인·공유 자원(센서, 로직, 밸브, 전원, 절차)이 있는 보호계층은 독립 IPL이 아니므로 PFD를 그대로 곱할 수 없다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "의존하는\\s*보호기능[^.,;\\n]{0,16}PFD를?\\s*독립\\s*IPL처럼\\s*(?:모두\\s*)?곱(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "종속(?:적)?\\s*IPL[^.,;\\n]{0,16}PFD를?\\s*(?:그대로|모두|단순)\\s*곱(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "동일 전원에 의존하는 보호기능의 PFD를 독립 IPL처럼 모두 곱한다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -1814,7 +1991,7 @@
     },
     {
       "topic_id": "hipps_overpressure_protection_relief_system_2oo3_1oo2_architecture",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "HIPPS 과압보호시스템의 구조, Voting Architecture 및 Relief System 비교",
       "question_type": "COMPARE_SELECTION",
       "difficulty_profile": "THEORY_CORE",
@@ -1832,7 +2009,37 @@
         "HIPPS common cause degraded voting",
         "HIPPS SRS proof test bypass"
       ],
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "hipps_e001_hipps_equals_relief_valve",
+          "severity": "fatal",
+          "message": "HIPPS가 Relief Valve와 동일한 장치라고 단정함.",
+          "description": "HIPPS equated with mechanical relief valve",
+          "correct_rule": "HIPPS는 과압 유입원을 차단하는 계장 기반 예방기능(SIF)이고, Relief Valve(PSV/PRV)는 유체를 배출해 압력을 제한하는 기계적 완화장치다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "HIPPS(?:는|은)\\s*(?:Relief\\s*Valve|릴리프\\s*밸브|안전밸브)(?:와|과)\\s*(?:동일한\\s*장치|같은\\s*장치|동일하다|같다)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "HIPPS는 Relief Valve와 동일한 장치이다."
+          ]
+        },
+        {
+          "id": "hipps_e002_2oo3_auto_guarantees_sil",
+          "severity": "fatal",
+          "message": "센서 2oo3 Voting만으로 공통원인(CCF)·시험조건과 무관하게 높은 SIL이 자동 보장된다고 단정함.",
+          "description": "2oo3 sensor voting alone automatically guarantees high SIL",
+          "correct_rule": "달성 SIL은 공통원인고장(CCF/β), 진단커버리지(DC), Proof Test 주기·커버리지, 로직솔버 및 최종요소(차단밸브)를 포함한 전체 SIF로 검증해야 한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "2oo3[^.,;\\n]{0,24}(?:관계없이|무관하게)[^.,;\\n]{0,16}(?:높은\\s*)?SIL(?:이|가)?\\s*(?:자동\\s*)?보장(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "2oo3[^.,;\\n]{0,12}(?:구성만으로|구조만으로)[^.,;\\n]{0,16}(?:높은\\s*)?SIL(?:이|가)?\\s*(?:자동\\s*)?보장(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Sensor를 2oo3로 구성하면 공통원인과 시험조건에 관계없이 높은 SIL이 자동 보장된다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -2997,7 +3204,7 @@
     },
     {
       "topic_id": "lead_lag_compensator_phase_margin_steady_state_error",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "진상·지상 보상기의 위상여유·정상상태 오차 설계",
       "question_type": "CALC_DESIGN",
       "difficulty_profile": "THEORY_CORE",
@@ -3017,7 +3224,38 @@
         "주파수응답 보상기 설계",
         "Bode 보상기 설계"
       ],
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "lead_lag_e001_lead_pole_closer_than_zero",
+          "severity": "fatal",
+          "message": "진상보상기의 극점이 영점보다 원점에 더 가깝다고 단정함.",
+          "description": "Lead compensator pole closer to origin than zero",
+          "correct_rule": "진상보상기(Lead)는 0<α<1이므로 영점 -1/T가 극점 -1/(αT)보다 원점에 더 가깝다(|z|<|p|).",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "진상\\s*보상기[^.,;\\n]{0,16}극점(?:이|은)\\s*영점보다\\s*원점에\\s*(?:더\\s*)?가깝(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "lead\\s*(?:compensator|보상기)[^.,;\\n]{0,16}극점(?:이|은)\\s*영점보다\\s*원점에\\s*(?:더\\s*)?가깝(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "진상보상기의 극점은 영점보다 원점에 더 가깝다."
+          ]
+        },
+        {
+          "id": "lead_lag_e002_lead_only_changes_phase",
+          "severity": "fatal",
+          "message": "진상보상기가 크기에는 영향을 주지 않고 위상만 증가시킨다고 단정함.",
+          "description": "Lead compensator changes phase only without magnitude effect",
+          "correct_rule": "진상보상기는 고주파 대역에서 양의 위상과 함께 이득 크기도 증가시키므로 이득교차주파수(ω_gc)와 대역폭이 이동한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "진상\\s*보상기[^.,;\\n]{0,16}크기(?:에는|에|는)?\\s*(?:전혀\\s*)?(?:영향\\s*없이|변화\\s*없이|무관하게)[^.,;\\n]{0,12}위상만\\s*(?:증가|올린|바꾼|변화)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "진상\\s*보상기[^.,;\\n]{0,24}크기(?:는|를)?\\s*유지한\\s*채\\s*위상만\\s*(?:증가|올린|바꾼)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "진상보상기는 크기에는 전혀 영향 없이 위상만 증가시킨다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -3249,7 +3487,7 @@
     },
     {
       "topic_id": "nyquist_stability_criterion_gain_phase_margin",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "Nyquist 안정도 판별과 이득·위상여유",
       "question_type": "CALC_DESIGN",
       "difficulty_profile": "THEORY_CORE",
@@ -3266,7 +3504,36 @@
         "contour indentation",
         "이득·위상여유"
       ],
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "nyquist_e001_gm_at_gain_crossover",
+          "severity": "fatal",
+          "message": "이득여유(Gain margin)를 |L(jω)|=1인 이득교차주파수에서 계산한다고 단정함.",
+          "description": "Gain margin claimed measured at gain crossover instead of phase crossover",
+          "correct_rule": "이득여유(GM)는 위상이 -(2k+1)180°가 되는 위상교차주파수(ω_pc)에서 1/|L(jω_pc)|로 계산한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:이득\\s*여유|gain\\s*margin)[^.,;\\n]{0,24}(?:이득\\s*교차\\s*주파수|gain\\s*crossover)에서\\s*(?:계산|측정|구한)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "이득여유(Gain margin)는 |L(jω)|=1인 이득교차주파수에서 계산한다."
+          ]
+        },
+        {
+          "id": "nyquist_e002_pm_at_phase_crossover",
+          "severity": "fatal",
+          "message": "위상여유(Phase margin)를 ∠L(jω)=-180°인 위상교차주파수에서 계산한다고 단정함.",
+          "description": "Phase margin claimed measured at phase crossover instead of gain crossover",
+          "correct_rule": "위상여유(PM)는 |L(jω)|=1이 되는 이득교차주파수(ω_gc)에서 180°+∠L(jω_gc)로 계산한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:위상여유|phase\\s*margin)[^.,;\\n]{0,28}(?:위상\\s*교차\\s*주파수|phase\\s*crossover)에서\\s*(?:계산|측정|구한)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "위상여유(Phase margin)는 ∠L(jω)=-180°인 위상교차주파수에서 계산한다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -4301,7 +4568,7 @@
     },
     {
       "topic_id": "routh_hurwitz_stability_criterion_gain_range",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "Routh-Hurwitz 안정도 판별과 제어기 이득 범위",
       "question_type": "CALC_DESIGN",
       "difficulty_profile": "THEORY_CORE",
@@ -4323,7 +4590,37 @@
         "epsilon method",
         "상대안정도"
       ],
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "routh_e001_sign_changes_are_lhp",
+          "severity": "fatal",
+          "message": "Routh 표 첫 열의 부호 변화 횟수를 좌반평면(LHP) 극점 수로 단정함.",
+          "description": "Routh first-column sign changes treated as LHP poles",
+          "correct_rule": "Routh 표 첫 열의 부호 변화 횟수는 특성방정식의 우반평면(RHP) 근 개수(중복도 포함)와 같다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "첫\\s*열[^.,;\\n]{0,16}부호\\s*변화[^.,;\\n]{0,16}(?:횟수|수)?(?:는|은|가|이)?\\s*좌반평면[^.,;\\n]{0,12}(?:극점|근)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "첫\\s*열[^.,;\\n]{0,16}부호\\s*변화[^.,;\\n]{0,16}(?:횟수|수)?(?:는|은|가|이)?\\s*LHP\\s*(?:극점|근)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Routh 표 첫 열의 부호 변화 횟수는 좌반평면 극점 수와 같다."
+          ]
+        },
+        {
+          "id": "routh_e002_routh_entries_are_pole_locations",
+          "severity": "fatal",
+          "message": "Routh 배열의 원소를 실제 폐루프 극점 좌표로 단정함.",
+          "description": "Routh array entries claimed to be actual closed-loop pole locations",
+          "correct_rule": "Routh 배열은 특성근을 직접 구하지 않고 우반평면 근의 개수만 판별하는 대수적 배열이며, 배열 원소 자체는 극점 좌표가 아니다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "Routh\\s*(?:배열|표)[^.,;\\n]{0,16}원소(?:는|은|가|이)\\s*(?:실제\\s*)?(?:폐루프\\s*)?극점\\s*(?:좌표|위치)(?:를|이다|다|임|와)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Routh 배열의 원소는 실제 폐루프 극점 좌표를 나타낸다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [

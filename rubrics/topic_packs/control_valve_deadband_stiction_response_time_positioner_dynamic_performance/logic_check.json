@@ -3,7 +3,7 @@
   "topic_id": "control_valve_deadband_stiction_response_time_positioner_dynamic_performance",
   "title": "제어밸브의 데드밴드·스틱션·응답시간 및 포지셔너 동특성",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "제어밸브의 데드밴드·스틱션·응답시간 및 포지셔너 동특성",
     "question_type": "DIAGNOSIS_ACTION",
     "difficulty_profile": "FIELD_APPLICATION",
@@ -21,7 +21,36 @@
       "포지셔너 동특성",
       "positioner dynamic performance"
     ],
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "cv_dyn_e001_deadband_equals_deadtime",
+        "severity": "fatal",
+        "message": "Deadband와 dead time(시간지연)을 같은 개념으로 혼동함.",
+        "description": "Deadband equated with dead time",
+        "correct_rule": "Deadband는 입력 방향 전환 시 출력이 변하지 않는 입력 폭(크기 영역, 진폭 특성)이고, dead time은 입력 변화 후 응답 시작까지 걸리는 시간지연이다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?:Deadband|데드밴드)(?:와|과)\\s*(?:dead\\s*time|데드\\s*타임|시간\\s*지연)(?:은|는)\\s*(?:완전히\\s*)?(?:같은\\s*개념|동일한\\s*개념|같다|동일하다)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "Deadband와 dead time은 같은 개념이다."
+        ]
+      },
+      {
+        "id": "cv_dyn_e002_hysteresis_equals_deadband",
+        "severity": "fatal",
+        "message": "Hysteresis와 deadband를 완전히 같은 개념으로 단정함.",
+        "description": "Hysteresis equated completely with deadband",
+        "correct_rule": "Deadband는 방향 반전 시 응답이 시작되지 않는 입력 범위의 폭이고, hysteresis는 상승·하강 경로의 출력 차이(에너지 손실·백래시·마찰 포함 루프 특성)로 완전히 동일하지 않다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?:Hysteresis|히스테리시스)(?:와|과)\\s*(?:deadband|데드밴드)(?:은|는)\\s*(?:완전히\\s*)?(?:같은\\s*개념|동일한\\s*개념|같다|동일하다)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "Hysteresis와 deadband는 완전히 같은 개념이다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],
