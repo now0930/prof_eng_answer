@@ -2,7 +2,7 @@
   "topic_id": "measurement_repeatability_reproducibility",
   "title": "계측 반복성과 재현성",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "계측 반복성과 재현성",
     "topic_aliases": [
@@ -13,7 +13,37 @@
       "measurement repeatability reproducibility"
     ],
     "question_type": "COMPARE_SELECTION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "mrr_e001_swapped_def",
+        "severity": "fatal",
+        "message": "반복성과 재현성의 정의를 서로 반대로 서술함.",
+        "description": "Swapped repeatability vs reproducibility definition",
+        "correct_rule": "반복성(EV)은 동일 조건 내 단시간 산포(Within-condition)이고, 재현성(AV)은 작업자·장비·시간 등 조건 간 변동(Between-condition)이다.",
+        "recommended_ceiling": 12.0,
+        "wrong_patterns": [
+          "반복성(?:은|이란|는)?\\s*(?:서로\\s*다른\\s*)?(?:작업자|조건)\\s*간\\s*변동(?!\\s*(?:이\\s*아(?:니|닌|님)|아(?:니|닌|님)))",
+          "재현성(?:은|이란|는)?\\s*동일\\s*조건\\s*내?\\s*(?:단시간\\s*)?(?:산포|변동)(?!\\s*(?:이\\s*아(?:니|닌|님)|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "반복성은 서로 다른 작업자 간 변동이고 재현성은 동일 조건 내 산포이다."
+        ]
+      },
+      {
+        "id": "mrr_e002_precision_equals_accuracy",
+        "severity": "major",
+        "message": "반복성·재현성만 좋으면 편향(Bias)이 0이 되어 정확도가 자동 보장된다고 단정함.",
+        "description": "Precision automatically guarantees accuracy misconception",
+        "correct_rule": "반복성과 재현성은 정밀도(Precision) 요소이며 계통 편향(Bias)을 제거하는 교정과 구별되므로 정확도가 자동 보장되지 않는다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "(?:반복성|정밀도)[^.,;\\n]{0,20}좋으면[^.,;\\n]{0,24}정확도(?:가|도|는)?\\s*자동(?:으로)?\\s*보장(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|되(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "반복성과 재현성만 좋으면 정확도가 자동으로 보장된다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

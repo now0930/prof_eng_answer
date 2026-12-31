@@ -2,7 +2,7 @@
   "topic_id": "thermopile_noncontact_ir_temperature_sensor",
   "title": "써모파일 비접촉 적외선 온도센서",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "써모파일 비접촉 적외선 온도센서",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "thermopile noncontact ir temperature sensor"
     ],
     "question_type": "COMPARE_SELECTION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "tp_e001_ignore_emissivity",
+        "severity": "major",
+        "message": "광택 금속과 흑체가 방사율 보정 없이 동일 온도에서 동일 IR 출력을 낸다고 단정함.",
+        "description": "Ignore emissivity misconception",
+        "correct_rule": "복사 에너지는 표면 방사율(ε)에 비례하므로 방사율이 낮은 광택 금속과 흑체는 동일 온도에서도 IR 출력이 크게 다르다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "방사율\\s*보정\\s*없이(?:도)?[^.,;\\n]{0,24}동일(?:한)?\\s*(?:IR\\s*)?출력(?!\\s*(?:을|이)?\\s*(?:내지\\s*않|아니|같지\\s*않|불가))"
+        ],
+        "examples_or_patterns": [
+          "광택 금속과 흑체는 방사율 보정 없이도 동일 IR 출력을 낸다."
+        ]
+      },
+      {
+        "id": "tp_e002_ignore_tsen",
+        "severity": "major",
+        "message": "써모파일 출력이 센서 기준온도(T_sen)와 무관하게 대상 온도에만 선형 비례한다고 단정함.",
+        "description": "Ignore reference temperature T_sen misconception",
+        "correct_rule": "써모파일 순복사 출력은 E_net ∝ ε·σ·(T_obj⁴ − T_sen⁴)로 절대온도 4제곱 차에 의존하므로 내장 기준온도(T_sen) 보상이 필수이다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "T_?sen(?:\\s*와|\\s*과)?\\s*무관하게[^.,;\\n]{0,24}선형\\s*비례(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "써모파일 출력은 T_sen과 무관하게 대상 온도에만 선형 비례한다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

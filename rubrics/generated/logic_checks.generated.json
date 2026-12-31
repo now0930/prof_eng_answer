@@ -1,5 +1,5 @@
 {
-  "version": "sha256-f002fe5d5f03be763784c9bca87a62f31537b617317a67b95b818b2a8f5e64b9-generated-topic-pack-logic-checks",
+  "version": "sha256-a0843b750413c3a24e7f3e610c73fdc31f66f9643bba0cceb335d98de2a19885-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -102,7 +102,7 @@
     },
     {
       "topic_id": "camera_lidar_radar_perception_sensor_fusion_autonomous",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "카메라 라이다 레이다 인지 센서 퓨전",
       "topic_aliases": [
@@ -113,7 +113,36 @@
         "camera lidar radar perception sensor fusion autonomous"
       ],
       "question_type": "COMPARE_SELECTION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "clr_e001_lidar_weather_immune",
+          "severity": "major",
+          "message": "LiDAR가 안개·폭우에서도 광산란 감쇠 없이 레이더와 동일하게 투과한다고 단정함.",
+          "description": "LiDAR weather immunity misconception",
+          "correct_rule": "LiDAR는 근적외선 광파를 사용하므로 안개·폭우·분진에서 미(Mie) 산란 감쇠 영향을 받아 전파 기반 레이더보다 악천후 내성이 낮다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "LiDAR(?:는|가|도)?[^.,;\\n]{0,24}(?:안개|폭우|악천후)[^.,;\\n]{0,24}(?:감쇠\\s*없이|레이더와\\s*동일하게)\\s*(?:투과|동작|측정)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)|못))"
+          ],
+          "examples_or_patterns": [
+            "LiDAR는 안개와 폭우에서도 감쇠 없이 레이더와 동일하게 투과한다."
+          ]
+        },
+        {
+          "id": "clr_e002_no_sync_fusion",
+          "severity": "major",
+          "message": "캘리브레이션과 시간 동기화 없이 다중 센서 융합 정합이 자동 보장된다고 단정함.",
+          "description": "Fusion without calibration/sync misconception",
+          "correct_rule": "다중 센서 융합은 내부·외부 캘리브레이션(공간 정합), PTP/PPS·트리거 기반 시간 동기화, 에고-모션 보정(Deskewing)이 선행되어야 한다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "(?:캘리브레이션|시간\\s*동기화)[^.,;\\n]{0,16}없이(?:도)?[^.,;\\n]{0,24}(?:융합|정합)(?:이|가)?\\s*(?:자동(?:으로)?\\s*)?(?:보장|일치)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|되(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)|불가))"
+          ],
+          "examples_or_patterns": [
+            "캘리브레이션과 시간 동기화 없이도 융합 정합이 자동으로 보장된다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -1292,7 +1321,7 @@
     },
     {
       "topic_id": "energy_harvesting_transduction_methods_power_management",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "에너지 하베스팅 변환 방식과 전력 관리",
       "topic_aliases": [
@@ -1303,7 +1332,37 @@
         "energy harvesting transduction methods power management"
       ],
       "question_type": "COMPARE_SELECTION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "eh_e001_teg_no_deltat",
+          "severity": "fatal",
+          "message": "열전 하베스터가 온도차(ΔT=0) 없이 절대 온도만으로 연속 발전한다고 단정함.",
+          "description": "TEG generation without temperature gradient misconception",
+          "correct_rule": "제베크 효과 기반 열전(TEG) 발전은 고온부와 저온부 간 온도차(ΔT)가 있어야 가능하며 절대 온도만으로는 연속 발전할 수 없다.",
+          "recommended_ceiling": 12.0,
+          "wrong_patterns": [
+            "(?:열전|TEG)[^.,;\\n]{0,24}(?:온도차|ΔT)[^.,;\\n]{0,10}없이(?:도)?[^.,;\\n]{0,20}(?:연속\\s*)?발전(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|되(?:지|는\\s*것(?:은|이))\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "(?:절대\\s*온도만으로)[^.,;\\n]{0,16}(?:연속\\s*)?발전(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "열전 하베스터는 온도차 없이도 절대 온도만으로 연속 발전한다."
+          ]
+        },
+        {
+          "id": "eh_e002_energy_perpetual_deficit",
+          "severity": "fatal",
+          "message": "평균 수확 전력이 소비전력보다 작아도 저장소자만 키우면 영구 자급 운전이 가능하다고 주장함.",
+          "description": "Perpetual deficit energy budget misconception",
+          "correct_rule": "에너지 보존 법칙상 장기 평균 소비전력이 평균 수확 전력 이하가 되도록 듀티 사이클링을 설계해야 자급 운전이 가능하다.",
+          "recommended_ceiling": 12.0,
+          "wrong_patterns": [
+            "저장\\s*소자(?:만)?[^.,;\\n]{0,16}(?:키우|확대|늘리)면[^.,;\\n]{0,24}(?:영구\\s*(?:자급(?:\\s*운전)?|운전|동작))(?:이|가)?\\s*가능(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "수확 전력이 부족해도 저장소자만 키우면 영구 자급 운전이 가능하다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -1610,7 +1669,7 @@
     },
     {
       "topic_id": "gpib_scpi_instrumentation_communication",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "GPIB와 SCPI 계측 장비 통신",
       "topic_aliases": [
@@ -1621,7 +1680,36 @@
         "gpib scpi instrumentation communication"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "gpib_e001_scpi_only_gpib",
+          "severity": "major",
+          "message": "SCPI 명령어가 GPIB에서만 동작하고 USB/LAN에서는 불가능하다고 단정함.",
+          "description": "SCPI restricted to GPIB physical layer misconception",
+          "correct_rule": "SCPI는 응용 계층 명령어 체계이므로 GPIB뿐 아니라 RS-232, USB(USBTMC), LAN(VXI-11/HiSLIP/Raw Socket) 위에서도 동일하게 사용한다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "SCPI(?:는|가|\\s*명령어는|\\s*명령은)?[^.,;\\n]{0,24}GPIB(?:에서만\\s*(?:동작|사용)(?!\\s*(?:하지\\s*않|되지\\s*않|하는\\s*것(?:은|이)\\s*아(?:니|닌|님)|되는\\s*것(?:은|이)\\s*아(?:니|닌|님)|않|아(?:니|닌|님)))|\\s*전용(?!\\s*(?:이\\s*아(?:니|닌|님)|아(?:니|닌|님))))"
+          ],
+          "examples_or_patterns": [
+            "SCPI 명령어는 GPIB에서만 동작한다."
+          ]
+        },
+        {
+          "id": "gpib_e002_multiple_talkers",
+          "severity": "major",
+          "message": "한 GPIB 버스에서 여러 Talker가 동시에 송신해도 충돌하지 않는다고 주장함.",
+          "description": "Multiple simultaneous GPIB talkers misconception",
+          "correct_rule": "GPIB 버스에는 동시에 단 1대의 Talker만 활성화되어 데이터를 송신할 수 있으며, Listener는 동시에 다수 가능하다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "(?:여러|다수|복수)(?:의)?\\s*Talker(?:가|는)?[^.,;\\n]{0,20}동시에?\\s*(?:데이터를\\s*)?송신해도\\s*(?:충돌하지\\s*않(?!는다는\\s*(?:주장|설명|말)(?:은|이)?\\s*틀)|가능(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않)))"
+          ],
+          "examples_or_patterns": [
+            "여러 Talker가 동시에 데이터를 송신해도 충돌하지 않는다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -2127,7 +2215,7 @@
     },
     {
       "topic_id": "induction_motor_dq_reference_frame_equivalent_circuit",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "유도전동기의 d-q 좌표변환과 회전좌표계 등가회로",
       "topic_aliases": [
@@ -2138,7 +2226,36 @@
         "induction motor dq reference frame equivalent circuit"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "imdq_e001_no_speed_emf",
+          "severity": "fatal",
+          "message": "회전좌표계 전압방정식에서 속도기전력(ω·λ) 교차 결합항이 항상 0이라고 단정함.",
+          "description": "Missing speed EMF cross-coupling term error",
+          "correct_rule": "임의 각속도 ω로 회전하는 d-q 좌표계 전압방정식은 −ω·λ_q, +ω·λ_d 등 속도기전력(Speed EMF) 교차 결합항을 반드시 포함한다.",
+          "recommended_ceiling": 12.0,
+          "wrong_patterns": [
+            "속도\\s*기전력[^.,;\\n]{0,24}(?:항|교차\\s*결합항)(?:은|이)?\\s*항상\\s*0(?:이다|임|다|으로\\s*사라)(?!\\s*(?:가\\s*아(?:니|닌|님)|이\\s*아(?:니|닌|님)|라는\\s*주장은\\s*틀))"
+          ],
+          "examples_or_patterns": [
+            "회전좌표계에서 속도기전력 교차 결합항은 항상 0이다."
+          ]
+        },
+        {
+          "id": "imdq_e002_loss_vanishes",
+          "severity": "major",
+          "message": "d-q 좌표변환을 하면 유도전동기의 실제 물리적 동손·철손이 0으로 사라진다고 주장함.",
+          "description": "Physical loss vanishes under coordinate transform misconception",
+          "correct_rule": "d-q 변환은 수학적 해석 좌표계 변환일 뿐이며 실제 전동기 내부의 물리적 동손·철손을 제거하지 않는다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "(?:d-?q|좌표)\\s*변환[^.,;\\n]{0,24}(?:동손|철손|손실)[^.,;\\n]{0,16}(?:0으로\\s*)?사라(?:진|져|짐)(?!\\s*(?:지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "d-q 좌표변환을 하면 실제 동손·철손이 0으로 사라진다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -3006,7 +3123,7 @@
     },
     {
       "topic_id": "measurement_repeatability_reproducibility",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "계측 반복성과 재현성",
       "topic_aliases": [
@@ -3017,7 +3134,37 @@
         "measurement repeatability reproducibility"
       ],
       "question_type": "COMPARE_SELECTION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "mrr_e001_swapped_def",
+          "severity": "fatal",
+          "message": "반복성과 재현성의 정의를 서로 반대로 서술함.",
+          "description": "Swapped repeatability vs reproducibility definition",
+          "correct_rule": "반복성(EV)은 동일 조건 내 단시간 산포(Within-condition)이고, 재현성(AV)은 작업자·장비·시간 등 조건 간 변동(Between-condition)이다.",
+          "recommended_ceiling": 12.0,
+          "wrong_patterns": [
+            "반복성(?:은|이란|는)?\\s*(?:서로\\s*다른\\s*)?(?:작업자|조건)\\s*간\\s*변동(?!\\s*(?:이\\s*아(?:니|닌|님)|아(?:니|닌|님)))",
+            "재현성(?:은|이란|는)?\\s*동일\\s*조건\\s*내?\\s*(?:단시간\\s*)?(?:산포|변동)(?!\\s*(?:이\\s*아(?:니|닌|님)|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "반복성은 서로 다른 작업자 간 변동이고 재현성은 동일 조건 내 산포이다."
+          ]
+        },
+        {
+          "id": "mrr_e002_precision_equals_accuracy",
+          "severity": "major",
+          "message": "반복성·재현성만 좋으면 편향(Bias)이 0이 되어 정확도가 자동 보장된다고 단정함.",
+          "description": "Precision automatically guarantees accuracy misconception",
+          "correct_rule": "반복성과 재현성은 정밀도(Precision) 요소이며 계통 편향(Bias)을 제거하는 교정과 구별되므로 정확도가 자동 보장되지 않는다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "(?:반복성|정밀도)[^.,;\\n]{0,20}좋으면[^.,;\\n]{0,24}정확도(?:가|도|는)?\\s*자동(?:으로)?\\s*보장(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|되(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "반복성과 재현성만 좋으면 정확도가 자동으로 보장된다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -3028,7 +3175,7 @@
     },
     {
       "topic_id": "mems_comb_drive_electrostatic_actuator",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "MEMS 빗살 구동 정전 구동기",
       "topic_aliases": [
@@ -3039,7 +3186,36 @@
         "mems comb drive electrostatic actuator"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "mems_e001_polarity_repulsion",
+          "severity": "major",
+          "message": "정전 구동기가 전압 극성 반전만으로 인력이 척력으로 바뀐다고 단정함.",
+          "description": "Electrostatic polarity inversion repulsion misconception",
+          "correct_rule": "정전기력은 F = (1/2)·V²·(∂C/∂x)로 전압의 제곱에 비례하므로 전압 극성을 반전해도 힘의 방향은 바뀌지 않는다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "전압\\s*극성(?:만)?\\s*반전하면[^.,;\\n]{0,20}(?:인력이\\s*)?척력(?:으로)?\\s*(?:바뀐|변한|작용)(?!\\s*(?:지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "정전 구동기는 전압 극성만 반전하면 인력이 척력으로 바뀐다."
+          ]
+        },
+        {
+          "id": "mems_e002_no_pull_in",
+          "severity": "major",
+          "message": "평행판 정전 구동기가 Pull-in 없이 초기 간극의 100% 끝까지 안정 제어된다고 주장함.",
+          "description": "Parallel-plate actuator no pull-in misconception",
+          "correct_rule": "평행판 간극 구동형 정전 구동기는 간극 감소 시 비선형 정전기력 급증으로 초기 간극의 약 1/3 지점에서 Pull-in 불안정이 발생한다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "Pull-?in\\s*없이(?:도)?[^.,;\\n]{0,20}(?:초기\\s*간극의?\\s*)?100%\\s*끝까지\\s*안정\\s*제어(?!\\s*(?:되(?:지|는\\s*것(?:은|이))\\s*않|않|불가))"
+          ],
+          "examples_or_patterns": [
+            "평행판 구동기는 Pull-in 없이 초기 간극의 100% 끝까지 안정 제어된다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -3259,7 +3435,7 @@
     },
     {
       "topic_id": "photodiode_light_sensor_operation_modes",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "포토다이오드 광센서 동작 모드",
       "topic_aliases": [
@@ -3270,7 +3446,36 @@
         "photodiode light sensor operation modes"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "pd_e001_reverse_bias_lowers_dark_current",
+          "severity": "major",
+          "message": "역바이어스를 높이면 암전류가 광전지 모드보다 작아진다고 단정함.",
+          "description": "Reverse bias reduces dark current misconception",
+          "correct_rule": "역바이어스를 인가하는 광전도 모드는 공핍층 확장으로 C_j가 줄어 고속 응답에 유리하지만 암전류와 샷 잡음은 증가한다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "역바이어스[^.,;\\n]{0,24}암전류(?:가|는)?[^.,;\\n]{0,16}(?:작아|줄어|감소|낮아)(?!\\s*(?:지지\\s*않|드는\\s*것(?:은|이)\\s*아(?:니|닌|님)|는다는\\s*설명은\\s*틀))"
+          ],
+          "examples_or_patterns": [
+            "역바이어스를 높이면 암전류가 광전지 모드보다 작아진다."
+          ]
+        },
+        {
+          "id": "pd_e002_sub_bandgap_equal",
+          "severity": "major",
+          "message": "밴드갭보다 낮은 에너지의 광자도 동일 효율로 전자-정공 쌍을 생성한다고 단정함.",
+          "description": "Sub-bandgap photon equal efficiency misconception",
+          "correct_rule": "포토다이오드의 광전류 생성은 반도체 밴드갭 이상의 에너지를 가진 입사 광자에 의해 전자-정공 쌍(EHP)이 생성될 때 주로 일어난다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "밴드갭보다\\s*낮은[^.,;\\n]{0,20}광자(?:도|는)?[^.,;\\n]{0,20}동일(?:한)?\\s*효율로\\s*(?:EHP|전자-?정공)(?!\\s*(?:을|를)?\\s*(?:생성하지\\s*않|못))"
+          ],
+          "examples_or_patterns": [
+            "밴드갭보다 낮은 에너지의 광자도 동일한 효율로 EHP를 생성한다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -3803,7 +4008,7 @@
     },
     {
       "topic_id": "psd_position_sensitive_detector_principle_applications",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "PSD 위치감응검출기 원리와 응용",
       "topic_aliases": [
@@ -3814,7 +4019,36 @@
         "position sensitive detector principle applications"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "psd_e001_multi_spot_separation",
+          "severity": "major",
+          "message": "PSD가 동시 입사한 복수 광스폿을 개별 좌표로 분리 출력한다고 단정함.",
+          "description": "PSD multi-spot separation misconception",
+          "correct_rule": "PSD는 단일 광점의 무게중심(Centroid)만 아날로그 출력하므로 동시 입사한 여러 광스폿을 개별 좌표로 분리할 수 없다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "PSD(?:는|가)?[^.,;\\n]{0,24}(?:여러|다중|복수)[^.,;\\n]{0,12}(?:광스폿|스폿|광점)[^.,;\\n]{0,20}(?:개별\\s*좌표로\\s*)?분리\\s*(?:출력|검출)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "PSD는 여러 광스폿을 개별 좌표로 분리 출력한다."
+          ]
+        },
+        {
+          "id": "psd_e002_immune_to_background_light",
+          "severity": "major",
+          "message": "정규화 때문에 비균일 배경광이나 암전류가 유입돼도 위치 오차가 0이라고 단정함.",
+          "description": "PSD immunity to background light misconception",
+          "correct_rule": "총 광전류 정규화는 균일한 광량 변동만 상쇄하며 비균일 배경광·암전류 오프셋은 위치 오차를 유발하므로 필터와 동기 검파가 필요하다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "(?:배경광|외란광|암전류)[^.,;\\n]{0,24}위치\\s*오차(?:가|는)?\\s*(?:0|없)(?:이다|음|다|습니다)(?!\\s*(?:고\\s*볼\\s*수\\s*없|는\\s*틀))"
+          ],
+          "examples_or_patterns": [
+            "비균일 배경광이나 암전류가 유입돼도 위치 오차가 0이다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -3839,7 +4073,7 @@
     },
     {
       "topic_id": "ram_memory_architecture_timing_reliability_design",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "RAM 메모리 구조 타이밍과 신뢰성 설계",
       "topic_aliases": [
@@ -3850,7 +4084,37 @@
         "ram memory architecture timing reliability design"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "ram_e001_dram_no_refresh",
+          "severity": "fatal",
+          "message": "DRAM이 리프레시나 파괴적 읽기 복원 없이 데이터를 영구 유지한다고 단정함.",
+          "description": "DRAM no refresh misconception",
+          "correct_rule": "1T1C DRAM은 커패시터 누설전류 때문에 주기적 리프레시(tREFI/tRFC)가 필수이며 파괴적 읽기 후 재기록(Restore)이 필요하다.",
+          "recommended_ceiling": 12.0,
+          "wrong_patterns": [
+            "DRAM(?:은|이|도)?[^.,;\\n]{0,24}(?:리프레시|재기록)[^.,;\\n]{0,12}없이(?:도)?[^.,;\\n]{0,20}(?:데이터를\\s*)?(?:영구\\s*)?유지(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "DRAM(?:은|이)?\\s*리프레시(?:가|는)?\\s*불필요(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "DRAM은 리프레시 없이도 데이터를 영구 유지한다."
+          ]
+        },
+        {
+          "id": "ram_e002_parity_corrects_bit",
+          "severity": "fatal",
+          "message": "단순 1비트 패리티 코드만으로 오류 위치를 특정해 자동 교정한다고 주장함.",
+          "description": "Parity bit auto-correction misconception",
+          "correct_rule": "단순 1비트 패리티는 단일 비트 오류의 검출만 가능하며, 자동 교정에는 SECDED ECC(해밍 코드 확장) 등 오류정정부호가 필요하다.",
+          "recommended_ceiling": 12.0,
+          "wrong_patterns": [
+            "패리티(?:\\s*코드|\\s*비트)?(?:만으로|로|는|가)?(?:(?!검출\\s*전용)[^.,;\\n]){0,22}(?:자동\\s*)?(?:교정|정정)(?:이|가)?\\s*(?:한다|함|된다|됨|가능|할\\s*수\\s*있)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "단순 1비트 패리티 코드만으로 오류를 자동 교정한다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -3936,7 +4200,7 @@
     },
     {
       "topic_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "로봇 매니퓰레이터 자유도와 기구학 작업공간",
       "topic_aliases": [
@@ -3947,7 +4211,36 @@
         "robot manipulator degrees of freedom kinematics workspace"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "rob_e001_torque_inverse_jacobian",
+          "severity": "fatal",
+          "message": "정적 말단 힘과 관절 토크의 관계를 τ = J⁻¹·F라고 잘못 기술함.",
+          "description": "Static torque inverse Jacobian error",
+          "correct_rule": "가상일 원리에 의해 정적 말단 외력과 관절 토크 관계는 τ = Jᵀ·F(전치 야코비안)이다.",
+          "recommended_ceiling": 12.0,
+          "wrong_patterns": [
+            "τ\\s*=\\s*J\\s*(?:\\^?-1|⁻¹)\\s*[·*]?\\s*F(?!\\s*(?:가\\s*아(?:니|닌|님)|는\\s*틀|오류))"
+          ],
+          "examples_or_patterns": [
+            "정적 말단 힘과 관절 토크 관계는 τ = J⁻¹·F이다."
+          ]
+        },
+        {
+          "id": "rob_e002_ik_always_unique",
+          "severity": "major",
+          "message": "6축 매니퓰레이터 역기구학이 작업공간 모든 점에서 항상 유일해를 갖는다고 단정함.",
+          "description": "Inverse kinematics always unique misconception",
+          "correct_rule": "역기구학은 비선형 문제로 작업공간 경계 밖에서는 해가 없고 내부에서는 복수 해(Elbow-up/down, Wrist flip 등)가 존재할 수 있다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "역기구학(?:은|이)?[^.,;\\n]{0,24}항상\\s*유일해(?:를)?\\s*(?:갖(?!지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님))|가지(?!지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님))|존재(?!하지\\s*않|하는\\s*것(?:은|이)\\s*아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "6축 매니퓰레이터 역기구학은 항상 유일해를 갖는다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -4683,7 +4976,7 @@
     },
     {
       "topic_id": "sensor_linearization_transfer_function_approximation",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "센서 선형화와 전달함수 근사",
       "topic_aliases": [
@@ -4694,7 +4987,36 @@
         "sensor linearization transfer function approximation"
       ],
       "question_type": "PRINCIPLE_INTERPRETATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "lin_e001_high_order_extrapolation",
+          "severity": "major",
+          "message": "다항식 차수를 높이면 범위 밖 외삽 오차도 항상 0으로 수렴한다고 단정함.",
+          "description": "High-order polynomial zero extrapolation error misconception",
+          "correct_rule": "고차 다항식은 교정점 사이 과적합(Runge 진동)과 교정 범위 밖 외삽 시 급격한 오차 발산을 유발한다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "외삽\\s*오차(?:도|는|가)?[^.,;\\n]{0,16}항상\\s*0(?:으로)?\\s*수렴(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "다항식 차수를 높이면 외삽 오차도 항상 0으로 수렴한다."
+          ]
+        },
+        {
+          "id": "lin_e002_global_linear_always_exact",
+          "severity": "major",
+          "message": "최소자승 1차 선형근사만으로 모든 비선형 센서의 오차가 0이 된다고 단정함.",
+          "description": "Global linear approximation eliminates all nonlinearity misconception",
+          "correct_rule": "1차 선형근사는 동작 범위가 넓어지면 끝단 비선형 오차가 증가하므로 구간별 선형화·LUT·물리식/스플라인 보정이 필요하다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "(?:최소\\s*자승|1차)\\s*선형\\s*근사(?:만으로|는)?[^.,;\\n]{0,24}(?:비선형\\s*)?오차(?:가|는)?\\s*(?:항상\\s*)?0(?:이|가)?\\s*(?:된|됨|다)(?!\\s*(?:지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "최소자승 1차 선형근사만으로 모든 비선형 오차가 항상 0이 된다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -4705,7 +5027,7 @@
     },
     {
       "topic_id": "sensor_static_dynamic_performance_characteristics",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "센서 정적 및 동적 성능 특성",
       "topic_aliases": [
@@ -4716,7 +5038,36 @@
         "sensor static dynamic performance characteristics"
       ],
       "question_type": "COMPARE_SELECTION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "ssdc_e001_res_equals_accuracy",
+          "severity": "major",
+          "message": "분해능이 높으면 편향이나 비선형성이 있어도 정확도가 항상 높다고 단정함.",
+          "description": "High resolution guarantees high accuracy misconception",
+          "correct_rule": "분해능(최소 구분 입력 변화량)과 정확도(참값 일치도)는 별개 지표이므로 편향이 크면 분해능이 높아도 정확도는 낮다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "분해능이\\s*높으면[^.,;\\n]{0,24}정확도(?:도|가|는)?\\s*항상\\s*높(?!\\s*(?:지\\s*않|은\\s*것(?:은|이)\\s*아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "분해능이 높으면 편향이 있어도 정확도가 항상 높다."
+          ]
+        },
+        {
+          "id": "ssdc_e002_static_only_fast_control",
+          "severity": "major",
+          "message": "정특성 정확도만 높으면 시정수·불감시간이 길어도 고속 제어에서 왜곡이 없다고 단정함.",
+          "description": "Static accuracy suffices for fast dynamic control misconception",
+          "correct_rule": "고속 공정 및 폐루프 제어에서는 시정수(τ), 응답시간, 불감시간, 주파수 대역폭(−3 dB) 등 동특성이 추종 성능과 안정성을 좌우한다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "(?:정특성|정적\\s*정확도)[^.,;\\n]{0,20}높으면[^.,;\\n]{0,28}(?:왜곡|지연)(?:이|가)?\\s*(?:없|0)(?:다|음)(?!\\s*(?:고\\s*볼\\s*수\\s*없|지\\s*않))"
+          ],
+          "examples_or_patterns": [
+            "정특성 정확도만 높으면 시정수가 길어도 고속 제어에서 왜곡이 없다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -4842,7 +5193,7 @@
     },
     {
       "topic_id": "smart_mcc_intelligent_motor_control_center_diagnostics",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "스마트 MCC 지능형 전동기 제어반 진단",
       "topic_aliases": [
@@ -4853,7 +5204,36 @@
         "smart mcc intelligent motor control center diagnostics"
       ],
       "question_type": "COMPARE_SELECTION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "mcc_e001_esd_single_non_safety_bus",
+          "severity": "fatal",
+          "message": "비상정지(ESD)와 SIL 안전 인터록을 비안전 일반 통신 버스에 단독 의존해도 안전하다고 단정함.",
+          "description": "ESD solely on non-safety bus misconception",
+          "correct_rule": "비상정지(ESD)와 SIS/SIL 안전 인터록은 일반 통신 네트워크에 단독 의존하지 않고 독립 하드와이어드 회로로 분리해야 한다.",
+          "recommended_ceiling": 12.0,
+          "wrong_patterns": [
+            "(?:ESD|비상\\s*정지|SIL)[^.,;\\n]{0,24}(?:일반\\s*통신|비안전\\s*(?:통신|버스))[^.,;\\n]{0,16}단독\\s*의존해도\\s*안전(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "비상정지(ESD)는 일반 통신 버스에 단독 의존해도 안전하다."
+          ]
+        },
+        {
+          "id": "mcc_e002_bypass_loto_arc_flash",
+          "severity": "fatal",
+          "message": "스마트 MCC는 LOTO·아크플래시 보호구 없이 활선 점검이 안전하다고 주장함.",
+          "description": "Bypass LOTO and arc-flash protection misconception",
+          "correct_rule": "디지털 스마트 MCC에서도 전기 안전을 위해 아크플래시 등급·보호구·원격 조작 및 LOTO 절차를 반드시 준수해야 한다.",
+          "recommended_ceiling": 12.0,
+          "wrong_patterns": [
+            "(?:LOTO|아크\\s*플래시\\s*보호구)[^.,;\\n]{0,12}없이(?:도)?[^.,;\\n]{0,20}활선\\s*점검이\\s*안전(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "LOTO와 아크플래시 보호구 없이도 활선 점검이 안전하다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -5196,7 +5576,7 @@
     },
     {
       "topic_id": "thermopile_noncontact_ir_temperature_sensor",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "써모파일 비접촉 적외선 온도센서",
       "topic_aliases": [
@@ -5207,7 +5587,36 @@
         "thermopile noncontact ir temperature sensor"
       ],
       "question_type": "COMPARE_SELECTION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "tp_e001_ignore_emissivity",
+          "severity": "major",
+          "message": "광택 금속과 흑체가 방사율 보정 없이 동일 온도에서 동일 IR 출력을 낸다고 단정함.",
+          "description": "Ignore emissivity misconception",
+          "correct_rule": "복사 에너지는 표면 방사율(ε)에 비례하므로 방사율이 낮은 광택 금속과 흑체는 동일 온도에서도 IR 출력이 크게 다르다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "방사율\\s*보정\\s*없이(?:도)?[^.,;\\n]{0,24}동일(?:한)?\\s*(?:IR\\s*)?출력(?!\\s*(?:을|이)?\\s*(?:내지\\s*않|아니|같지\\s*않|불가))"
+          ],
+          "examples_or_patterns": [
+            "광택 금속과 흑체는 방사율 보정 없이도 동일 IR 출력을 낸다."
+          ]
+        },
+        {
+          "id": "tp_e002_ignore_tsen",
+          "severity": "major",
+          "message": "써모파일 출력이 센서 기준온도(T_sen)와 무관하게 대상 온도에만 선형 비례한다고 단정함.",
+          "description": "Ignore reference temperature T_sen misconception",
+          "correct_rule": "써모파일 순복사 출력은 E_net ∝ ε·σ·(T_obj⁴ − T_sen⁴)로 절대온도 4제곱 차에 의존하므로 내장 기준온도(T_sen) 보상이 필수이다.",
+          "recommended_ceiling": 14.0,
+          "wrong_patterns": [
+            "T_?sen(?:\\s*와|\\s*과)?\\s*무관하게[^.,;\\n]{0,24}선형\\s*비례(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "써모파일 출력은 T_sen과 무관하게 대상 온도에만 선형 비례한다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [

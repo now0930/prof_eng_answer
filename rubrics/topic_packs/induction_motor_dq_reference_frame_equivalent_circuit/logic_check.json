@@ -2,7 +2,7 @@
   "topic_id": "induction_motor_dq_reference_frame_equivalent_circuit",
   "title": "유도전동기의 d-q 좌표변환과 회전좌표계 등가회로",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "유도전동기의 d-q 좌표변환과 회전좌표계 등가회로",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "induction motor dq reference frame equivalent circuit"
     ],
     "question_type": "PRINCIPLE_INTERPRETATION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "imdq_e001_no_speed_emf",
+        "severity": "fatal",
+        "message": "회전좌표계 전압방정식에서 속도기전력(ω·λ) 교차 결합항이 항상 0이라고 단정함.",
+        "description": "Missing speed EMF cross-coupling term error",
+        "correct_rule": "임의 각속도 ω로 회전하는 d-q 좌표계 전압방정식은 −ω·λ_q, +ω·λ_d 등 속도기전력(Speed EMF) 교차 결합항을 반드시 포함한다.",
+        "recommended_ceiling": 12.0,
+        "wrong_patterns": [
+          "속도\\s*기전력[^.,;\\n]{0,24}(?:항|교차\\s*결합항)(?:은|이)?\\s*항상\\s*0(?:이다|임|다|으로\\s*사라)(?!\\s*(?:가\\s*아(?:니|닌|님)|이\\s*아(?:니|닌|님)|라는\\s*주장은\\s*틀))"
+        ],
+        "examples_or_patterns": [
+          "회전좌표계에서 속도기전력 교차 결합항은 항상 0이다."
+        ]
+      },
+      {
+        "id": "imdq_e002_loss_vanishes",
+        "severity": "major",
+        "message": "d-q 좌표변환을 하면 유도전동기의 실제 물리적 동손·철손이 0으로 사라진다고 주장함.",
+        "description": "Physical loss vanishes under coordinate transform misconception",
+        "correct_rule": "d-q 변환은 수학적 해석 좌표계 변환일 뿐이며 실제 전동기 내부의 물리적 동손·철손을 제거하지 않는다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "(?:d-?q|좌표)\\s*변환[^.,;\\n]{0,24}(?:동손|철손|손실)[^.,;\\n]{0,16}(?:0으로\\s*)?사라(?:진|져|짐)(?!\\s*(?:지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "d-q 좌표변환을 하면 실제 동손·철손이 0으로 사라진다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

@@ -39,7 +39,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install pytest
-        run: python3 -m pip install pytest==8.4.2
+        run: python3 -m pip install pytest==8.4.2 pytest-xdist==3.6.1
 
       - name: Compare protected grading contract with current main
         run: |

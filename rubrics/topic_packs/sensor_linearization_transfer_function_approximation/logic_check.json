@@ -2,7 +2,7 @@
   "topic_id": "sensor_linearization_transfer_function_approximation",
   "title": "센서 선형화와 전달함수 근사",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "센서 선형화와 전달함수 근사",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "sensor linearization transfer function approximation"
     ],
     "question_type": "PRINCIPLE_INTERPRETATION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "lin_e001_high_order_extrapolation",
+        "severity": "major",
+        "message": "다항식 차수를 높이면 범위 밖 외삽 오차도 항상 0으로 수렴한다고 단정함.",
+        "description": "High-order polynomial zero extrapolation error misconception",
+        "correct_rule": "고차 다항식은 교정점 사이 과적합(Runge 진동)과 교정 범위 밖 외삽 시 급격한 오차 발산을 유발한다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "외삽\\s*오차(?:도|는|가)?[^.,;\\n]{0,16}항상\\s*0(?:으로)?\\s*수렴(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "다항식 차수를 높이면 외삽 오차도 항상 0으로 수렴한다."
+        ]
+      },
+      {
+        "id": "lin_e002_global_linear_always_exact",
+        "severity": "major",
+        "message": "최소자승 1차 선형근사만으로 모든 비선형 센서의 오차가 0이 된다고 단정함.",
+        "description": "Global linear approximation eliminates all nonlinearity misconception",
+        "correct_rule": "1차 선형근사는 동작 범위가 넓어지면 끝단 비선형 오차가 증가하므로 구간별 선형화·LUT·물리식/스플라인 보정이 필요하다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "(?:최소\\s*자승|1차)\\s*선형\\s*근사(?:만으로|는)?[^.,;\\n]{0,24}(?:비선형\\s*)?오차(?:가|는)?\\s*(?:항상\\s*)?0(?:이|가)?\\s*(?:된|됨|다)(?!\\s*(?:지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "최소자승 1차 선형근사만으로 모든 비선형 오차가 항상 0이 된다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [
