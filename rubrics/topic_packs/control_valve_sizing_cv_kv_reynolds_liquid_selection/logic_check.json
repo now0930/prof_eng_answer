@@ -3,7 +3,7 @@
   "topic_id": "control_valve_sizing_cv_kv_reynolds_liquid_selection",
   "title": "제어밸브의 Cv·Kv, 액체 사이징, Reynolds 보정 및 선정",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "제어밸브의 Cv·Kv, 액체 사이징, Reynolds 보정 및 선정",
     "question_type": "CALC_DESIGN",
     "difficulty_profile": "FIELD_APPLICATION",
@@ -31,7 +31,37 @@
       "required Cv와 rated Cv 비교",
       "액체 밸브 과대 과소 선정"
     ],
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "cv_sizing_e001_cv_equals_opening_or_size",
+        "severity": "fatal",
+        "message": "Cv를 밸브 개도율(%) 또는 배관 구경(line size)과 동일하다고 단정함.",
+        "description": "Cv equated with valve opening percentage or line size",
+        "correct_rule": "Cv는 표준 조건(60°F 물, ΔP=1 psi)에서 밸브를 통과하는 유량(US gpm)으로 정의되는 유량계수이며 개도율이나 구경 그 자체와 동일하지 않다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?<![A-Za-z0-9_])Cv(?![A-Za-z0-9_])(?:는|은|가|이)\\s*(?:밸브\\s*개도(?:율)?|valve\\s*opening|배관\\s*구경|line\\s*size)[^.,;\\n]{0,16}(?:와|과)\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "Cv는 밸브 개도율 또는 배관 구경과 동일하다."
+        ]
+      },
+      {
+        "id": "cv_sizing_e002_cv_kv_numerically_equal",
+        "severity": "fatal",
+        "message": "같은 밸브의 Cv와 Kv 수치가 단위변환 없이 항상 동일하다고 단정함.",
+        "description": "Cv and Kv treated as numerically identical without conversion",
+        "correct_rule": "Cv는 US 단위계, Kv는 SI/미터법 단위계 기반 유량계수로 Cv ≈ 1.156·Kv (Kv ≈ 0.865·Cv)의 단위변환 계수가 적용된다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?<![A-Za-z0-9_])Cv(?![A-Za-z0-9_])(?:와|과)\\s*(?<![A-Za-z0-9_])Kv(?![A-Za-z0-9_])[^.,;\\n]{0,16}(?:수치|숫자)?(?:는|은)?\\s*(?:단위\\s*변환\\s*없이\\s*)?(?:항상|언제나|무조건)\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "(?<![A-Za-z0-9_])Kv(?![A-Za-z0-9_])(?:와|과)\\s*(?<![A-Za-z0-9_])Cv(?![A-Za-z0-9_])[^.,;\\n]{0,16}(?:수치|숫자)?(?:는|은)?\\s*(?:단위\\s*변환\\s*없이\\s*)?(?:항상|언제나|무조건)\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "같은 밸브의 Cv와 Kv 숫자는 단위변환 없이 항상 동일하다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],
