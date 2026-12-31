@@ -2,7 +2,7 @@
   "topic_id": "robot_manipulator_degrees_of_freedom_kinematics_workspace",
   "title": "로봇 매니퓰레이터 자유도와 기구학 작업공간",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "로봇 매니퓰레이터 자유도와 기구학 작업공간",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "robot manipulator degrees of freedom kinematics workspace"
     ],
     "question_type": "PRINCIPLE_INTERPRETATION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "rob_e001_torque_inverse_jacobian",
+        "severity": "fatal",
+        "message": "정적 말단 힘과 관절 토크의 관계를 τ = J⁻¹·F라고 잘못 기술함.",
+        "description": "Static torque inverse Jacobian error",
+        "correct_rule": "가상일 원리에 의해 정적 말단 외력과 관절 토크 관계는 τ = Jᵀ·F(전치 야코비안)이다.",
+        "recommended_ceiling": 12.0,
+        "wrong_patterns": [
+          "τ\\s*=\\s*J\\s*(?:\\^?-1|⁻¹)\\s*[·*]?\\s*F(?!\\s*(?:가\\s*아(?:니|닌|님)|는\\s*틀|오류))"
+        ],
+        "examples_or_patterns": [
+          "정적 말단 힘과 관절 토크 관계는 τ = J⁻¹·F이다."
+        ]
+      },
+      {
+        "id": "rob_e002_ik_always_unique",
+        "severity": "major",
+        "message": "6축 매니퓰레이터 역기구학이 작업공간 모든 점에서 항상 유일해를 갖는다고 단정함.",
+        "description": "Inverse kinematics always unique misconception",
+        "correct_rule": "역기구학은 비선형 문제로 작업공간 경계 밖에서는 해가 없고 내부에서는 복수 해(Elbow-up/down, Wrist flip 등)가 존재할 수 있다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "역기구학(?:은|이)?[^.,;\\n]{0,24}항상\\s*유일해(?:를)?\\s*(?:갖(?!지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님))|가지(?!지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님))|존재(?!하지\\s*않|하는\\s*것(?:은|이)\\s*아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "6축 매니퓰레이터 역기구학은 항상 유일해를 갖는다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

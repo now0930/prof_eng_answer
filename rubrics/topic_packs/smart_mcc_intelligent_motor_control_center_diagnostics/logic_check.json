@@ -2,7 +2,7 @@
   "topic_id": "smart_mcc_intelligent_motor_control_center_diagnostics",
   "title": "스마트 MCC 지능형 전동기 제어반 진단",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "스마트 MCC 지능형 전동기 제어반 진단",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "smart mcc intelligent motor control center diagnostics"
     ],
     "question_type": "COMPARE_SELECTION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "mcc_e001_esd_single_non_safety_bus",
+        "severity": "fatal",
+        "message": "비상정지(ESD)와 SIL 안전 인터록을 비안전 일반 통신 버스에 단독 의존해도 안전하다고 단정함.",
+        "description": "ESD solely on non-safety bus misconception",
+        "correct_rule": "비상정지(ESD)와 SIS/SIL 안전 인터록은 일반 통신 네트워크에 단독 의존하지 않고 독립 하드와이어드 회로로 분리해야 한다.",
+        "recommended_ceiling": 12.0,
+        "wrong_patterns": [
+          "(?:ESD|비상\\s*정지|SIL)[^.,;\\n]{0,24}(?:일반\\s*통신|비안전\\s*(?:통신|버스))[^.,;\\n]{0,16}단독\\s*의존해도\\s*안전(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "비상정지(ESD)는 일반 통신 버스에 단독 의존해도 안전하다."
+        ]
+      },
+      {
+        "id": "mcc_e002_bypass_loto_arc_flash",
+        "severity": "fatal",
+        "message": "스마트 MCC는 LOTO·아크플래시 보호구 없이 활선 점검이 안전하다고 주장함.",
+        "description": "Bypass LOTO and arc-flash protection misconception",
+        "correct_rule": "디지털 스마트 MCC에서도 전기 안전을 위해 아크플래시 등급·보호구·원격 조작 및 LOTO 절차를 반드시 준수해야 한다.",
+        "recommended_ceiling": 12.0,
+        "wrong_patterns": [
+          "(?:LOTO|아크\\s*플래시\\s*보호구)[^.,;\\n]{0,12}없이(?:도)?[^.,;\\n]{0,20}활선\\s*점검이\\s*안전(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "LOTO와 아크플래시 보호구 없이도 활선 점검이 안전하다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

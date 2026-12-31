@@ -2,7 +2,7 @@
   "topic_id": "mems_comb_drive_electrostatic_actuator",
   "title": "MEMS 빗살 구동 정전 구동기",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "MEMS 빗살 구동 정전 구동기",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "mems comb drive electrostatic actuator"
     ],
     "question_type": "PRINCIPLE_INTERPRETATION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "mems_e001_polarity_repulsion",
+        "severity": "major",
+        "message": "정전 구동기가 전압 극성 반전만으로 인력이 척력으로 바뀐다고 단정함.",
+        "description": "Electrostatic polarity inversion repulsion misconception",
+        "correct_rule": "정전기력은 F = (1/2)·V²·(∂C/∂x)로 전압의 제곱에 비례하므로 전압 극성을 반전해도 힘의 방향은 바뀌지 않는다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "전압\\s*극성(?:만)?\\s*반전하면[^.,;\\n]{0,20}(?:인력이\\s*)?척력(?:으로)?\\s*(?:바뀐|변한|작용)(?!\\s*(?:지\\s*않|는\\s*것(?:은|이)\\s*아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "정전 구동기는 전압 극성만 반전하면 인력이 척력으로 바뀐다."
+        ]
+      },
+      {
+        "id": "mems_e002_no_pull_in",
+        "severity": "major",
+        "message": "평행판 정전 구동기가 Pull-in 없이 초기 간극의 100% 끝까지 안정 제어된다고 주장함.",
+        "description": "Parallel-plate actuator no pull-in misconception",
+        "correct_rule": "평행판 간극 구동형 정전 구동기는 간극 감소 시 비선형 정전기력 급증으로 초기 간극의 약 1/3 지점에서 Pull-in 불안정이 발생한다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "Pull-?in\\s*없이(?:도)?[^.,;\\n]{0,20}(?:초기\\s*간극의?\\s*)?100%\\s*끝까지\\s*안정\\s*제어(?!\\s*(?:되(?:지|는\\s*것(?:은|이))\\s*않|않|불가))"
+        ],
+        "examples_or_patterns": [
+          "평행판 구동기는 Pull-in 없이 초기 간극의 100% 끝까지 안정 제어된다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [

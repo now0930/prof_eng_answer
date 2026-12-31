@@ -2,7 +2,7 @@
   "topic_id": "gpib_scpi_instrumentation_communication",
   "title": "GPIB와 SCPI 계측 장비 통신",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "GPIB와 SCPI 계측 장비 통신",
     "topic_aliases": [
@@ -13,7 +13,36 @@
       "gpib scpi instrumentation communication"
     ],
     "question_type": "PRINCIPLE_INTERPRETATION",
-    "fatal_checks": [],
+    "fatal_checks": [
+      {
+        "id": "gpib_e001_scpi_only_gpib",
+        "severity": "major",
+        "message": "SCPI 명령어가 GPIB에서만 동작하고 USB/LAN에서는 불가능하다고 단정함.",
+        "description": "SCPI restricted to GPIB physical layer misconception",
+        "correct_rule": "SCPI는 응용 계층 명령어 체계이므로 GPIB뿐 아니라 RS-232, USB(USBTMC), LAN(VXI-11/HiSLIP/Raw Socket) 위에서도 동일하게 사용한다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "SCPI(?:는|가|\\s*명령어는|\\s*명령은)?[^.,;\\n]{0,24}GPIB(?:에서만\\s*(?:동작|사용)(?!\\s*(?:하지\\s*않|되지\\s*않|하는\\s*것(?:은|이)\\s*아(?:니|닌|님)|되는\\s*것(?:은|이)\\s*아(?:니|닌|님)|않|아(?:니|닌|님)))|\\s*전용(?!\\s*(?:이\\s*아(?:니|닌|님)|아(?:니|닌|님))))"
+        ],
+        "examples_or_patterns": [
+          "SCPI 명령어는 GPIB에서만 동작한다."
+        ]
+      },
+      {
+        "id": "gpib_e002_multiple_talkers",
+        "severity": "major",
+        "message": "한 GPIB 버스에서 여러 Talker가 동시에 송신해도 충돌하지 않는다고 주장함.",
+        "description": "Multiple simultaneous GPIB talkers misconception",
+        "correct_rule": "GPIB 버스에는 동시에 단 1대의 Talker만 활성화되어 데이터를 송신할 수 있으며, Listener는 동시에 다수 가능하다.",
+        "recommended_ceiling": 14.0,
+        "wrong_patterns": [
+          "(?:여러|다수|복수)(?:의)?\\s*Talker(?:가|는)?[^.,;\\n]{0,20}동시에?\\s*(?:데이터를\\s*)?송신해도\\s*(?:충돌하지\\s*않(?!는다는\\s*(?:주장|설명|말)(?:은|이)?\\s*틀)|가능(?!\\s*(?:하(?:지|는\\s*것(?:은|이))\\s*않|않)))"
+        ],
+        "examples_or_patterns": [
+          "여러 Talker가 동시에 데이터를 송신해도 충돌하지 않는다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [
