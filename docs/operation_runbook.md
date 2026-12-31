@@ -48,6 +48,9 @@ docker logs --tail=120 prof_eng_answer_bot
 ### 기본 오프라인 검증
 
 ```bash
+# 1-커맨드 읽기 전용 운영 준비 상태 점검
+python3 -B scripts/check_ops_readiness.py
+
 VALIDATION_LIVE_API=0 pytest -q
 python3 -B scripts/rubric_manager.py validate-all
 python3 -B scripts/check_generated_rubrics_freshness.py
