@@ -3,12 +3,49 @@
   "topic_id": "control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim",
   "title": "제어밸브의 공력·수력 소음, 소음 예측 및 저소음 트림",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "제어밸브의 공력·수력 소음, 소음 예측 및 저소음 트림",
     "question_type": "PRINCIPLE_INTERPRETATION",
     "difficulty_profile": "FIELD_APPLICATION",
-    "topic_aliases": [],
-    "fatal_checks": [],
+    "topic_aliases": [
+      "공력 소음",
+      "수력 소음",
+      "저소음 트림",
+      "aerodynamic noise",
+      "hydrodynamic noise",
+      "low-noise trim"
+    ],
+    "fatal_checks": [
+      {
+        "id": "cv_noise_e001_power_equals_pressure_level",
+        "severity": "fatal",
+        "message": "음향 파워 레벨(Lw)과 음압 레벨(Lp)을 같은 물리량이며 항상 같은 숫자라고 단정함.",
+        "description": "Sound power level and sound pressure level equated",
+        "correct_rule": "음향 파워 레벨(Lw)은 음원의 총 방사 에너지 특성이고 음압 레벨(Lp)은 거리·지향성·반사 환경에 따라 달라지는 관측 위치 물리량이다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "Sound\\s*power\\s*level과\\s*sound\\s*pressure\\s*level(?:은|는)[^.,;\\n]{0,16}(?:같은\\s*물리량|동일한\\s*물리량)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "음향\\s*파워\\s*레벨과\\s*음압\\s*레벨(?:은|는)[^.,;\\n]{0,16}(?:같은\\s*물리량|동일한\\s*물리량|항상\\s*같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "Sound power level과 sound pressure level은 같은 물리량이며 항상 같은 숫자이다."
+        ]
+      },
+      {
+        "id": "cv_noise_e002_db_arithmetic_sum",
+        "severity": "fatal",
+        "message": "독립 소음원의 dB 레벨을 산술합한다고 단정함.",
+        "description": "Independent noise source dB levels summed arithmetically",
+        "correct_rule": "독립 소음원의 합성 소음 레벨은 에너지 합인 10·log10[Σ10^(Li/10)]로 계산하며, 같은 레벨 2개 합성 시 약 +3 dB 증가한다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "독립\\s*소음원[^.,;\\n]{0,16}(?<![A-Za-z0-9_])dB(?![A-Za-z0-9_])[^.,;\\n]{0,16}산술\\s*합(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "독립 소음원의 dB 레벨을 산술합한다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],
@@ -384,7 +421,7 @@
       "Diffuser·orifice는 system pressure drop을 분담하지만 capacity, erosion과 자체 noise를 함께 검토한다.",
       "Silencer, insulation과 enclosure는 서로 다른 transmission-path treatment이다.",
       "Valve size 확대는 velocity를 줄일 수 있으나 low-travel, rangeability와 installed-performance tradeoff를 만든다.",
-    "저소음 트림의 소음저감과 유량용량 관계는 설계별로 다르다. Emerson은 전통적인 복잡형 저소음 트림에서 더 높은 소음저감이 통상 더 낮은 유량용량 및 더 높은 비용과 동반될 수 있다고 설명하지만, WhisperFlo 및 Whisper NXG 사례처럼 용량을 높이면서 소음저감을 제공하는 제품도 제시한다. 따라서 보편적인 고정 tradeoff로 단정하지 말고 해당 밸브·트림의 제조사 용량·범위 및 소음자료로 선정한다.",
+      "저소음 트림의 소음저감과 유량용량 관계는 설계별로 다르다. Emerson은 전통적인 복잡형 저소음 트림에서 더 높은 소음저감이 통상 더 낮은 유량용량 및 더 높은 비용과 동반될 수 있다고 설명하지만, WhisperFlo 및 Whisper NXG 사례처럼 용량을 높이면서 소음저감을 제공하는 제품도 제시한다. 따라서 보편적인 고정 tradeoff로 단정하지 말고 해당 밸브·트림의 제조사 용량·범위 및 소음자료로 선정한다.",
       "Small passage와 multi-stage trim은 plugging, erosion, particle tolerance와 maintenance를 검토한다.",
       "Minimum·normal·maximum 및 startup·shutdown condition별로 noise를 예측한다.",
       "Parallel valve와 bypass source는 independent-source logarithmic sum으로 결합한다.",

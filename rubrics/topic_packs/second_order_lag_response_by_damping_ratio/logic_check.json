@@ -29,11 +29,7 @@
         "id": "zeta_wrong_inverse_sine_definition",
         "severity": "fatal",
         "wrong_patterns": [
-          "ζ\\s*=\\s*\\\\?sin\\s*\\^\\s*-?1",
-          "\\\\zeta\\s*=\\s*\\\\?sin\\s*\\^\\s*-?1",
-          "zeta\\s*=\\s*\\\\?sin\\s*\\^\\s*-?1",
-          "감쇠비.*sin\\s*\\^\\s*-?1",
-          "sin\\s*\\^\\s*-?1\\s*\\(?\\s*ωd\\s*/\\s*ωn"
+          "감쇠비[^.,;\\n]{0,24}sin\\s*\\^\\s*-?1"
         ],
         "message": "감쇠비 ζ를 sin^-1(ωd/ωn)로 표현하여 표준 감쇠비 정의와 충돌한다.",
         "correct_rule": "부족감쇠 영역에서는 ωd = ωn√(1-ζ²) 관계로 설명해야 한다. s-평면 극점각을 사용할 경우 각도 정의에 따라 ζ=cosθ 관계를 쓸 수 있다.",

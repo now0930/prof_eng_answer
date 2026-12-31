@@ -3,12 +3,48 @@
   "topic_id": "control_valve_severe_service_high_low_flow_temperature_cryogenic_particles",
   "title": "제어밸브 가혹 운전: 고·저유량, 고온·저온·극저온 및 입자성 유체",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "제어밸브 가혹 운전: 고·저유량, 고온·저온·극저온 및 입자성 유체",
     "question_type": "COMPARE_SELECTION",
     "difficulty_profile": "FIELD_APPLICATION",
-    "topic_aliases": [],
-    "fatal_checks": [],
+    "topic_aliases": [
+      "가혹 운전",
+      "severe service",
+      "극저온 밸브",
+      "cryogenic valve",
+      "입자성 유체",
+      "다단 감압"
+    ],
+    "fatal_checks": [
+      {
+        "id": "cv_sev_e001_single_threshold_defines_severe",
+        "severity": "fatal",
+        "message": "가혹 운전(Severe service)을 단일 임계값(차압·온도·입자 크기 하나)만으로 판정한다고 단정함.",
+        "description": "Severe service claimed determinable by a single threshold",
+        "correct_rule": "가혹 운전은 압력·차압·온도·상변화·침식·부식·소음·입자·고/저유량 등 복합 운전 조건과 밸브 형상·재질을 함께 평가해야 한다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?:Severe\\s*service|가혹\\s*운전)(?:를|은|는)[^.,;\\n]{0,24}단일\\s*(?:임계값|threshold)만으로\\s*판정(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "Severe service를 단일 임계값만으로 판정한다."
+        ]
+      },
+      {
+        "id": "cv_sev_e002_velocity_irrelevant_to_damage",
+        "severity": "fatal",
+        "message": "고유량 가혹 운전에서 국소 유속과 하류 배관 형상이 손상과 무관하다고 단정함.",
+        "description": "Local velocity and downstream geometry claimed irrelevant to damage",
+        "correct_rule": "고유량 서비스에서는 국소 유속 급증과 하류 형상 변화가 침식·진동·소음·충격 손상을 좌우하므로 함께 검토해야 한다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?:국소\\s*유속|local\\s*velocity)[^.,;\\n]{0,24}(?:손상|damage)(?:과|와)\\s*(?:무관|관계없)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "고유량 서비스에서 국소 유속과 하류 형상은 손상과 무관하다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],

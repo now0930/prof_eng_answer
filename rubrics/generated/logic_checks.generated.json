@@ -1,5 +1,5 @@
 {
-  "version": "sha256-27a8572b6771dc3d2062ea458f61a2491ec4dcdd995994704dc3c24e04d541ba-generated-topic-pack-logic-checks",
+  "version": "sha256-970061fe5afc22f41ae3fac6cb9057213297ee217467df7406caa8609869d5a8-generated-topic-pack-logic-checks",
   "description": "Generated deterministic logic check bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_checks.v1",
   "subject": "industrial_instrumentation_control",
@@ -30,12 +30,49 @@
     },
     {
       "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "Balanced·Unbalanced Trim의 구조, 밀봉 및 적용",
       "question_type": "COMPARE_SELECTION",
       "difficulty_profile": "FIELD_APPLICATION",
-      "topic_aliases": [],
-      "fatal_checks": [],
+      "topic_aliases": [
+        "balanced trim",
+        "unbalanced trim",
+        "밸런스드 트림",
+        "언밸런스드 트림",
+        "cage-guided",
+        "seat leakage"
+      ],
+      "fatal_checks": [
+        {
+          "id": "cv_trim_e001_balanced_unbalanced_same_structure",
+          "severity": "fatal",
+          "message": "Balanced trim과 unbalanced trim의 압력 경로와 밀봉 구조가 동일하다고 단정함.",
+          "description": "Balanced and unbalanced trims claimed to share identical structure",
+          "correct_rule": "Balanced trim은 밸런스 홀(또는 통로)과 상부 2차 시일(seal ring/O-ring 등)로 플러그 상하 압력을 상쇄하는 구조이며 unbalanced trim과 압력 경로·밀봉 구조가 다르다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "Balanced\\s*trim(?:과|와)\\s*unbalanced\\s*trim(?:은|는)[^.,;\\n]{0,24}구조가\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "밸런스드\\s*트림(?:과|와)\\s*언밸런스드\\s*트림(?:은|는)[^.,;\\n]{0,24}구조가\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Balanced trim과 unbalanced trim은 압력 경로와 밀봉 구조가 동일하다."
+          ]
+        },
+        {
+          "id": "cv_trim_e002_balanced_trim_zero_force_always",
+          "severity": "fatal",
+          "message": "Balanced trim이 모든 압력·개도·과도 조건에서 압력 불평형력이 정확히 0이라고 단정함.",
+          "description": "Balanced trim claimed to have exactly zero force in all conditions",
+          "correct_rule": "Balanced trim은 스템 면적 차이, 2차 시일 마찰, 과도 압력차 때문에 모든 조건에서 불평형력이 정확히 0이 되지 않는다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:Balanced\\s*trim|밸런스드\\s*트림)(?:은|는)[^.,;\\n]{0,24}(?:모든\\s*조건|항상)[^.,;\\n]{0,20}(?:압력\\s*힘|불평형력)(?:이|가)\\s*(?:정확히\\s*)?0(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Balanced trim은 모든 조건에서 불평형력이 정확히 0이다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -942,12 +979,51 @@
     },
     {
       "topic_id": "control_valve_cavitation_flashing_choked_flow_damage_prevention",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "제어밸브의 캐비테이션·플래싱·액체 초크 유동 및 손상 방지",
       "question_type": "PRINCIPLE_INTERPRETATION",
       "difficulty_profile": "FIELD_APPLICATION",
-      "topic_aliases": [],
-      "fatal_checks": [],
+      "topic_aliases": [
+        "캐비테이션",
+        "플래싱",
+        "초크 유동",
+        "cavitation",
+        "flashing",
+        "choked flow",
+        "FL",
+        "FF"
+      ],
+      "fatal_checks": [
+        {
+          "id": "cv_cav_e001_gauge_pressure_for_phase_change",
+          "severity": "fatal",
+          "message": "상변화(캐비테이션·플래싱) 계산에서 게이지 압력을 그대로 P1·P2·Pv·Pc에 사용한다고 단정함.",
+          "description": "Gauge pressure used directly in cavitation/flashing calculations",
+          "correct_rule": "캐비테이션·플래싱 및 증기압 비교 계산의 P1, P2, Pvc, Pv, Pc는 모두 절대압(absolute pressure) 기준으로 변환해 사용해야 한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:게이지\\s*압력|gauge\\s*pressure)(?:을|를)?\\s*그대로\\s*P1[^\\n.;]{0,24}(?:사용|적용|대입)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "상변화[^.,;\\n]{0,16}(?:게이지\\s*압력|gauge\\s*pressure)(?:을|를)?\\s*(?:그대로\\s*)?(?:사용|적용|대입)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Gauge pressure를 그대로 P1, P2, Pv 계산에 사용한다."
+          ]
+        },
+        {
+          "id": "cv_cav_e002_vapor_pressure_temp_independent",
+          "severity": "fatal",
+          "message": "액체 증기압(Pv)이 온도와 무관하다고 단정함.",
+          "description": "Liquid vapor pressure claimed independent of temperature",
+          "correct_rule": "액체 증기압(Pv)은 운전 온도에 따라 지수적으로 크게 변하므로 실제 운전 온도에서의 Pv 값을 적용해야 한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:증기압|vapor\\s*pressure|(?<![A-Za-z0-9_])Pv(?![A-Za-z0-9_]))\\)?(?:는|은|가|이)?\\s*온도(?:와|과)\\s*(?:무관|관계없)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "액체 증기압(Pv)은 온도와 무관하다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -1031,12 +1107,49 @@
     },
     {
       "topic_id": "control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "제어밸브에 작용하는 유체력, 불평형력, 마찰력과 액추에이터·Fail-Safe 설계",
       "question_type": "PRINCIPLE_INTERPRETATION",
       "difficulty_profile": "FIELD_APPLICATION",
-      "topic_aliases": [],
-      "fatal_checks": [],
+      "topic_aliases": [
+        "유체력",
+        "불평형력",
+        "패킹 마찰",
+        "액추에이터 사이징",
+        "fail-safe",
+        "FTO",
+        "FTC"
+      ],
+      "fatal_checks": [
+        {
+          "id": "cv_force_e001_unbalance_always_dp_times_port",
+          "severity": "fatal",
+          "message": "모든 제어밸브의 불평형력이 항상 (P1-P2)×포트면적이라고 단정함.",
+          "description": "All valves unbalance force claimed always (P1-P2)*port area",
+          "correct_rule": "불평형력은 트림 구조(unbalanced/balanced/double-port), 스템 면적, 시트 접촉 면적 및 유동 방향에 따라 유효 면적이 달라진다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "모든\\s*밸브[^.,;\\n]{0,12}불평형력(?:은|이)\\s*항상\\s*\\(\\s*P1\\s*[-−]\\s*P2\\s*\\)\\s*[×x*]\\s*포트\\s*면적(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "모든 밸브의 불평형력은 항상 (P1-P2)×포트면적이다."
+          ]
+        },
+        {
+          "id": "cv_force_e002_flow_up_always_fto",
+          "severity": "fatal",
+          "message": "유동 방향이 아래에서 위면 항상 FTO이고 반대면 항상 FTC라고 단정함.",
+          "description": "Flow direction alone claimed to determine FTO vs FTC",
+          "correct_rule": "FTO(Flow-to-Open)와 FTC(Flow-to-Close)는 플러그 시트 기준 유체력이 밸브를 여는 방향인지 닫는 방향인지에 따라 정해지며, 액추에이터 fail-safe 방향(ATO/ATC)과도 구분된다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "아래에서\\s*위로\\s*흐르면\\s*항상\\s*(?<![A-Za-z0-9_])FTO(?![A-Za-z0-9_])(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "아래에서 위로 흐르면 항상 FTO이고 반대 방향이면 항상 FTC이다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -1044,12 +1157,49 @@
     },
     {
       "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "제어밸브의 가스·증기 사이징, 팽창계수 및 초크 유동",
       "question_type": "CALC_DESIGN",
       "difficulty_profile": "FIELD_APPLICATION",
-      "topic_aliases": [],
-      "fatal_checks": [],
+      "topic_aliases": [
+        "가스 사이징",
+        "증기 사이징",
+        "팽창계수",
+        "임계압력비",
+        "xT",
+        "gas sizing",
+        "expansion factor"
+      ],
+      "fatal_checks": [
+        {
+          "id": "cv_gas_e001_pressure_ratio_uses_p2_denom",
+          "severity": "fatal",
+          "message": "압력강하비 x를 ΔP/P2로 정의함.",
+          "description": "Pressure-drop ratio x defined as ΔP/P2 instead of ΔP/P1",
+          "correct_rule": "IEC 60534 / ISA-75.01 가스 사이징의 압력강하비 x는 입구 절대압 기준 ΔP/P1(=(P1-P2)/P1)이다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:압력\\s*강하비|pressure[\\s-]*drop\\s*ratio)[^.,;\\n]{0,16}(?:ΔP|dP)\\s*/\\s*P2(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "압력강하비 x는 ΔP/P2이다."
+          ]
+        },
+        {
+          "id": "cv_gas_e002_std_actual_mass_identical",
+          "severity": "fatal",
+          "message": "표준체적유량·실제체적유량·질량유량이 조건과 무관하게 항상 같은 값이라고 단정함.",
+          "description": "Standard, actual, and mass flow claimed identical regardless of conditions",
+          "correct_rule": "압축성 유체는 압력·온도·밀도에 따라 표준체적유량, 실제체적유량, 질량유량 값이 서로 다르므로 기준 조건을 명확히 환산해야 한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:표준|standard)[^\\n.;]{0,24}(?:실제|actual)[^\\n.;]{0,24}(?:질량|mass)[^\\n.;]{0,28}(?:무관하게|관계없이)\\s*(?:항상\\s*)?(?:같은\\s*값|동일)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Standard volume, actual volume와 mass flow는 조건과 단위에 관계없이 같은 값이다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -1092,12 +1242,49 @@
     },
     {
       "topic_id": "control_valve_noise_aerodynamic_hydrodynamic_low_noise_trim",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "제어밸브의 공력·수력 소음, 소음 예측 및 저소음 트림",
       "question_type": "PRINCIPLE_INTERPRETATION",
       "difficulty_profile": "FIELD_APPLICATION",
-      "topic_aliases": [],
-      "fatal_checks": [],
+      "topic_aliases": [
+        "공력 소음",
+        "수력 소음",
+        "저소음 트림",
+        "aerodynamic noise",
+        "hydrodynamic noise",
+        "low-noise trim"
+      ],
+      "fatal_checks": [
+        {
+          "id": "cv_noise_e001_power_equals_pressure_level",
+          "severity": "fatal",
+          "message": "음향 파워 레벨(Lw)과 음압 레벨(Lp)을 같은 물리량이며 항상 같은 숫자라고 단정함.",
+          "description": "Sound power level and sound pressure level equated",
+          "correct_rule": "음향 파워 레벨(Lw)은 음원의 총 방사 에너지 특성이고 음압 레벨(Lp)은 거리·지향성·반사 환경에 따라 달라지는 관측 위치 물리량이다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "Sound\\s*power\\s*level과\\s*sound\\s*pressure\\s*level(?:은|는)[^.,;\\n]{0,16}(?:같은\\s*물리량|동일한\\s*물리량)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "음향\\s*파워\\s*레벨과\\s*음압\\s*레벨(?:은|는)[^.,;\\n]{0,16}(?:같은\\s*물리량|동일한\\s*물리량|항상\\s*같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Sound power level과 sound pressure level은 같은 물리량이며 항상 같은 숫자이다."
+          ]
+        },
+        {
+          "id": "cv_noise_e002_db_arithmetic_sum",
+          "severity": "fatal",
+          "message": "독립 소음원의 dB 레벨을 산술합한다고 단정함.",
+          "description": "Independent noise source dB levels summed arithmetically",
+          "correct_rule": "독립 소음원의 합성 소음 레벨은 에너지 합인 10·log10[Σ10^(Li/10)]로 계산하며, 같은 레벨 2개 합성 시 약 +3 dB 증가한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "독립\\s*소음원[^.,;\\n]{0,16}(?<![A-Za-z0-9_])dB(?![A-Za-z0-9_])[^.,;\\n]{0,16}산술\\s*합(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "독립 소음원의 dB 레벨을 산술합한다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -1144,12 +1331,48 @@
     },
     {
       "topic_id": "control_valve_severe_service_high_low_flow_temperature_cryogenic_particles",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "제어밸브 가혹 운전: 고·저유량, 고온·저온·극저온 및 입자성 유체",
       "question_type": "COMPARE_SELECTION",
       "difficulty_profile": "FIELD_APPLICATION",
-      "topic_aliases": [],
-      "fatal_checks": [],
+      "topic_aliases": [
+        "가혹 운전",
+        "severe service",
+        "극저온 밸브",
+        "cryogenic valve",
+        "입자성 유체",
+        "다단 감압"
+      ],
+      "fatal_checks": [
+        {
+          "id": "cv_sev_e001_single_threshold_defines_severe",
+          "severity": "fatal",
+          "message": "가혹 운전(Severe service)을 단일 임계값(차압·온도·입자 크기 하나)만으로 판정한다고 단정함.",
+          "description": "Severe service claimed determinable by a single threshold",
+          "correct_rule": "가혹 운전은 압력·차압·온도·상변화·침식·부식·소음·입자·고/저유량 등 복합 운전 조건과 밸브 형상·재질을 함께 평가해야 한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:Severe\\s*service|가혹\\s*운전)(?:를|은|는)[^.,;\\n]{0,24}단일\\s*(?:임계값|threshold)만으로\\s*판정(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "Severe service를 단일 임계값만으로 판정한다."
+          ]
+        },
+        {
+          "id": "cv_sev_e002_velocity_irrelevant_to_damage",
+          "severity": "fatal",
+          "message": "고유량 가혹 운전에서 국소 유속과 하류 배관 형상이 손상과 무관하다고 단정함.",
+          "description": "Local velocity and downstream geometry claimed irrelevant to damage",
+          "correct_rule": "고유량 서비스에서는 국소 유속 급증과 하류 형상 변화가 침식·진동·소음·충격 손상을 좌우하므로 함께 검토해야 한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?:국소\\s*유속|local\\s*velocity)[^.,;\\n]{0,24}(?:손상|damage)(?:과|와)\\s*(?:무관|관계없)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "고유량 서비스에서 국소 유속과 하류 형상은 손상과 무관하다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -1374,7 +1597,7 @@
     },
     {
       "topic_id": "dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation",
-      "enabled": false,
+      "enabled": true,
       "difficulty_profile": "FIELD_APPLICATION",
       "topic_name": "DP transmitter manifold 정비",
       "topic_aliases": [
@@ -1382,7 +1605,38 @@
         "3 valve manifold"
       ],
       "question_type": "IMPLEMENTATION_EVALUATION",
-      "fatal_checks": [],
+      "fatal_checks": [
+        {
+          "id": "dp_man_e001_bleed_with_process_open",
+          "severity": "fatal",
+          "message": "H/L 프로세스 차단밸브가 열린 상태에서 bleed를 열어 안전하게 zero energy가 된다고 단정함.",
+          "description": "Opening bleed with process block valves open claimed safe zero-energy",
+          "correct_rule": "정비·분리 전에는 반드시 H/L 프로세스 차단밸브를 먼저 닫아 격리한 뒤 equalize 및 bleed/vent로 잔류압을 안전하게 해소해야 한다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "차단\\s*밸브(?:가|를)?\\s*열린\\s*상태에서\\s*(?:bleed|블리드)[^.,;\\n]{0,20}zero\\s*energy(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "process\\s*block(?:가|이)?\\s*열린\\s*상태에서\\s*(?:bleed|블리드)[^.,;\\n]{0,20}zero\\s*energy(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "H/L process block가 열린 상태에서 bleed를 열면 안전하게 zero energy가 된다."
+          ]
+        },
+        {
+          "id": "dp_man_e002_equalizer_open_in_normal_op",
+          "severity": "fatal",
+          "message": "정상 차압(DP) 측정 중에 equalizing valve를 열어 둔다고 단정함.",
+          "description": "Equalizing valve claimed kept open during normal DP measurement",
+          "correct_rule": "정상 차압 측정 시에는 H/L 차단밸브를 열고 equalizing valve를 반드시 닫아야 하며, 열어 두면 H/L이 단락되어 차압이 0으로 소실된다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "정상\\s*(?<![A-Za-z0-9_])DP(?![A-Za-z0-9_])\\s*측정\\s*중[^.,;\\n]{0,16}equaliz(?:ing|er)\\s*valve를?\\s*열어\\s*둔(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "정상\\s*차압\\s*측정\\s*중[^.,;\\n]{0,16}(?:균압|이퀄라이징)\\s*밸브를?\\s*열어\\s*둔(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "정상 DP 측정 중 equalizing valve를 열어 둔다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [
@@ -1697,12 +1951,48 @@
     },
     {
       "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
-      "enabled": false,
+      "enabled": true,
       "topic_name": "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험",
       "question_type": "IMPLEMENTATION_EVALUATION",
       "difficulty_profile": "FIELD_APPLICATION",
-      "topic_aliases": [],
-      "fatal_checks": [],
+      "topic_aliases": [
+        "ESD 밸브",
+        "최종제어요소",
+        "final control element",
+        "partial stroke test",
+        "PST",
+        "SIS valve"
+      ],
+      "fatal_checks": [
+        {
+          "id": "fce_sil_e001_esd_valve_alone_equals_sif",
+          "severity": "fatal",
+          "message": "ESD 밸브 패키지만 설치하면 센서와 로직 솔버 없이도 완전한 SIF가 된다고 단정함.",
+          "description": "ESD valve alone claimed to constitute a complete SIF",
+          "correct_rule": "SIF는 센서(Sensor), 로직 솔버(Logic Solver), 최종제어요소(Final Control Element)가 모두 결합되어 위험감소 기능을 수행하는 루프 전체로 구성된다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "(?<![A-Za-z0-9_])ESD(?![A-Za-z0-9_])\\s*(?:valve|밸브)[^.,;\\n]{0,24}없이(?:도)?\\s*(?:완전한\\s*)?(?<![A-Za-z0-9_])SIF(?![A-Za-z0-9_])(?:가|이)\\s*(?:된|성립|구성)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "ESD valve 패키지만 설치하면 센서와 로직 솔버 없이도 완전한 SIF가 된다."
+          ]
+        },
+        {
+          "id": "fce_sil_e002_fail_close_always_safe_state",
+          "severity": "fatal",
+          "message": "모든 공정에서 fail-close가 항상 안전상태(safe state)라고 단정함.",
+          "description": "Fail-close claimed always the safe state in every process",
+          "correct_rule": "안전상태(FC/FO/FL)는 공정별 위험성 평가(HAZOP/SRS)로 결정하며, 냉각수·배기·방압 라인 등에서는 fail-open이 안전상태일 수 있다.",
+          "recommended_ceiling": 10.0,
+          "wrong_patterns": [
+            "모든\\s*공정에서\\s*fail[\\s-]*close(?:가|는)\\s*항상\\s*(?:safe\\s*state|안전\\s*상태)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ],
+          "examples_or_patterns": [
+            "모든 공정에서 fail-close가 항상 safe state이다."
+          ]
+        }
+      ],
       "major_checks": [],
       "question_type_checks": [],
       "next_practice_points": [],
@@ -2501,7 +2791,10 @@
           "patterns": [
             "OPC\\s*UA(?:가|는)\\s*모든\\s*(?:실시간\\s*)?필드버스(?:를|와).*완전히\\s*대체"
           ],
-          "message": "OPC UA는 상위 OT/IT 정보 통합 표준이며, 단독으로 모든 초고속 결정적 필드 I/O 버스를 즉시 대체하지 않습니다."
+          "message": "OPC UA는 상위 OT/IT 정보 통합 표준이며, 단독으로 모든 초고속 결정적 필드 I/O 버스를 즉시 대체하지 않습니다.",
+          "wrong_patterns": [
+            "OPC\\s*UA(?:가|는)\\s*모든\\s*(?:실시간\\s*)?필드버스(?:를|와)[^.,;\\n]{0,24}완전히\\s*대체(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ]
         },
         {
           "id": "ieo_fatal_conformance_guarantees_interop",
@@ -2509,7 +2802,10 @@
           "patterns": [
             "(?:적합성|Conformance)\\s*인증만\\s*(?:받으면|있으면).*상호운용성\\s*시험(?:은|이)\\s*불필요"
           ],
-          "message": "Conformance 인증은 개별 기기 규격 준수 확인이며, 이기종 조합의 현장 Interoperability 통합 시험을 대체하지 않습니다."
+          "message": "Conformance 인증은 개별 기기 규격 준수 확인이며, 이기종 조합의 현장 Interoperability 통합 시험을 대체하지 않습니다.",
+          "wrong_patterns": [
+            "(?:적합성|Conformance)\\s*인증만\\s*(?:받으면|있으면)[^.,;\\n]{0,24}상호운용성\\s*시험(?:은|이)\\s*불필요(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ]
         }
       ],
       "major_checks": [
@@ -2651,7 +2947,10 @@
           "patterns": [
             "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을).*SIS.*(?:기본|직접)\\s*적용"
           ],
-          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다."
+          "message": "산업용 무선은 지연·배터리·간섭 제약으로 인해 SIS/ESD 및 고속 폐루프 제어에는 부적합하며 모니터링·저속 보조 제어에 적용합니다.",
+          "wrong_patterns": [
+            "(?:WirelessHART|ISA100|산업용\\s*무선)(?:은|는|을)[^.,;\\n]{0,24}SIS[^.,;\\n]{0,16}(?:기본|직접)\\s*적용(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+          ]
         }
       ],
       "major_checks": [
@@ -3789,9 +4088,9 @@
           "correct_rule": "일반적인 현장 튜닝은 P로 기본 응답성과 안정성을 확보하고, I로 정상상태 오차를 제거한 뒤, D는 필요한 경우에만 감쇠와 overshoot 저감 목적으로 추가한다.",
           "recommended_ceiling": 10.0,
           "wrong_patterns": [
-            "D.*(먼저|우선).*(튜닝|조정)",
-            "미분.*(먼저|우선).*(튜닝|조정)",
-            "D.*크게.*주.*안정"
+            "(?<![A-Za-z])D(?![A-Za-z])[^.,;\\n]{0,20}(?:먼저|우선)[^.,;\\n]{0,16}(?:튜닝|조정|잡아야|잡는)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "미분[^.,;\\n]{0,20}(?:먼저|우선)[^.,;\\n]{0,16}(?:튜닝|조정|잡아야|잡는)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "(?<![A-Za-z])D(?![A-Za-z])[^.,;\\n]{0,16}크게[^.,;\\n]{0,12}주[^.,;\\n]{0,12}안정(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
           ],
           "examples_or_patterns": [
             "PID 튜닝은 D 게인을 먼저 잡아야 한다.",
@@ -3827,7 +4126,8 @@
             "(?<![A-Za-z])D(?![A-Za-z])[^.,;\\n]{0,24}(?:정상\\s*상태)\\s*오차[^.,;\\n]{0,12}(?:제거(?!보다)|해소|없앰)",
             "(?<![A-Za-z])D(?![A-Za-z])[^.,;\\n]{0,24}(?:오프셋|offset)[^.,;\\n]{0,12}(?:제거(?!보다)|해소|없앰)",
             "미분[^.,;\\n]{0,24}(?:정상\\s*상태)\\s*오차[^.,;\\n]{0,12}(?:제거(?!보다)|해소|없앰)",
-            "미분[^.,;\\n]{0,24}(?:오프셋|offset)[^.,;\\n]{0,12}(?:제거(?!보다)|해소|없앰)"
+            "미분[^.,;\\n]{0,24}(?:오프셋|offset)[^.,;\\n]{0,12}(?:제거(?!보다)|해소|없앰)",
+            "정상\\s*상태\\s*오차를?\\s*(?:없애려면|제거하려면)[^.,;\\n]{0,16}(?:(?<![A-Za-z])D(?![A-Za-z])|미분)[^.,;\\n]{0,12}(?:게인|이득)?을?\\s*(?:키운|증가|높인)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
           ],
           "examples_or_patterns": [
             "D 제어는 offset을 제거한다.",
@@ -3842,10 +4142,10 @@
           "correct_rule": "PD 제어기는 존재한다. 정상상태 오차 제거보다 빠른 응답과 감쇠가 중요한 위치 제어, 서보, 기계계에서 사용할 수 있다. 다만 일반적인 process control에서는 PI 또는 PID가 더 흔하다.",
           "recommended_ceiling": 10.0,
           "wrong_patterns": [
-            "PD.*존재하지.*(않는다|않음)",
-            "PD.*제어기.*없다",
-            "PD.*없다",
-            "I.*없으면.*제어기.*성립.*않"
+            "PD[^.,;\\n]{0,16}존재하지\\s*(?:않는다|않음)",
+            "PD[^.,;\\n]{0,12}제어기(?:는|가)?\\s*없다",
+            "PD[^.,;\\n]{0,8}없다",
+            "(?<![A-Za-z])I(?![A-Za-z])(?:가|이)?\\s*없으면[^.,;\\n]{0,16}제어기(?:가|는)?\\s*성립(?:하지)?\\s*않"
           ],
           "examples_or_patterns": [
             "PD 제어기는 없다.",
@@ -3860,10 +4160,10 @@
           "correct_rule": "P 게인은 응답 속도를 높이고 오차를 줄일 수 있지만, 과도하게 키우면 overshoot, hunting, 진동, 불안정을 증가시킬 수 있다.",
           "recommended_ceiling": 10.0,
           "wrong_patterns": [
-            "P.*게인.*키우면.*항상.*안정",
-            "P.*게인.*클수록.*안정",
-            "Kp.*키우면.*항상.*안정",
-            "Kp.*클수록.*무조건.*좋"
+            "(?<![A-Za-z])P(?![A-Za-z])\\s*게인[^.,;\\n]{0,16}키우면[^.,;\\n]{0,12}항상[^.,;\\n]{0,8}안정(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "(?<![A-Za-z])P(?![A-Za-z])\\s*게인[^.,;\\n]{0,12}클수록[^.,;\\n]{0,12}(?:항상|무조건)?\\s*(?:안정|좋)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "Kp[^.,;\\n]{0,16}키우면[^.,;\\n]{0,16}(?:항상|계속)[^.,;\\n]{0,12}(?:안정|좋아)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "Kp[^.,;\\n]{0,12}클수록[^.,;\\n]{0,12}무조건[^.,;\\n]{0,8}좋(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
           ],
           "examples_or_patterns": [
             "Kp를 계속 키우면 안정도가 계속 좋아진다.",
@@ -3878,12 +4178,12 @@
           "correct_rule": "I 동작은 누적 오차를 사용하므로 actuator saturation 상황에서 적분 windup이 발생할 수 있으며, anti-windup과 output limit 고려가 필요하다.",
           "recommended_ceiling": 10.0,
           "wrong_patterns": [
-            "I.*windup.*없다",
-            "I.*와인드업.*없다",
-            "적분.*windup.*없다",
-            "적분.*와인드업.*없다",
-            "적분.*포화.*문제.*없다",
-            "anti.?windup.*필요.*없"
+            "(?<![A-Za-z])I(?![A-Za-z])[^.,;\\n]{0,16}windup[^.,;\\n]{0,12}없다",
+            "(?<![A-Za-z])I(?![A-Za-z])[^.,;\\n]{0,16}와인드업[^.,;\\n]{0,12}없다",
+            "적분[^.,;\\n]{0,16}windup[^.,;\\n]{0,12}없다",
+            "적분[^.,;\\n]{0,16}와인드업[^.,;\\n]{0,12}없다",
+            "(?:적분|(?<![A-Za-z])I(?![A-Za-z])\\s*제어)[^.,;\\n]{0,20}포화\\s*문제(?:는|가)?\\s*없다",
+            "anti[\\s-]?windup[^.,;\\n]{0,16}필요\\s*없"
           ],
           "examples_or_patterns": [
             "I 제어는 누적되지만 포화 문제는 없다.",
@@ -3984,7 +4284,7 @@
     {
       "topic_id": "plc_dcs_scada_remote_io_architecture_redundancy_availability_reliability",
       "enabled": false,
-      "topic_name": "공정 압력·온도·유량·유체 및 수명주기를 고려한 제어시스템 선정 절차",
+      "topic_name": "PLC·DCS·SCADA·PC 기반 및 Remote I/O 제어시스템의 구조·이중화·가용도·신뢰도",
       "question_type": "COMPARE_SELECTION",
       "difficulty_profile": "THEORY_CORE",
       "topic_aliases": [
@@ -4717,11 +5017,7 @@
           "id": "zeta_wrong_inverse_sine_definition",
           "severity": "fatal",
           "wrong_patterns": [
-            "ζ\\s*=\\s*\\\\?sin\\s*\\^\\s*-?1",
-            "\\\\zeta\\s*=\\s*\\\\?sin\\s*\\^\\s*-?1",
-            "zeta\\s*=\\s*\\\\?sin\\s*\\^\\s*-?1",
-            "감쇠비.*sin\\s*\\^\\s*-?1",
-            "sin\\s*\\^\\s*-?1\\s*\\(?\\s*ωd\\s*/\\s*ωn"
+            "감쇠비[^.,;\\n]{0,24}sin\\s*\\^\\s*-?1"
           ],
           "message": "감쇠비 ζ를 sin^-1(ωd/ωn)로 표현하여 표준 감쇠비 정의와 충돌한다.",
           "correct_rule": "부족감쇠 영역에서는 ωd = ωn√(1-ζ²) 관계로 설명해야 한다. s-평면 극점각을 사용할 경우 각도 정의에 따라 ζ=cosθ 관계를 쓸 수 있다.",
@@ -5729,6 +6025,12 @@
           "recommended_ceiling": 12.0,
           "affected_layers": [
             "C"
+          ],
+          "wrong_patterns": [
+            "센서[^.,;\\n]{0,16}정확도[^.,;\\n]{0,12}만[^.,;\\n]{0,16}오차(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "교정[^.,;\\n]{0,12}만[^.,;\\n]{0,12}하면[^.,;\\n]{0,16}해결(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "열전달[^.,;\\n]{0,16}(?:무관|관계없)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "전도[^.,;\\n]{0,12}대류[^.,;\\n]{0,12}복사[^.,;\\n]{0,16}(?:무관|관계없)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
           ]
         },
         {
@@ -5745,6 +6047,12 @@
           "recommended_ceiling": 12.0,
           "affected_layers": [
             "C"
+          ],
+          "wrong_patterns": [
+            "보호관[^.,;\\n]{0,16}항상[^.,;\\n]{0,12}정확(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "thermowell[^.,;\\n]{0,16}always[^.,;\\n]{0,16}accur",
+            "보호관[^.,;\\n]{0,16}사용[^.,;\\n]{0,16}오차[^.,;\\n]{0,8}없(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+            "써모웰[^.,;\\n]{0,16}항상[^.,;\\n]{0,12}정확(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
           ]
         }
       ],
