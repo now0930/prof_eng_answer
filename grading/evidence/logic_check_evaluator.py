@@ -106,10 +106,17 @@ from grading.evidence.logic_check_llm_semantic import (
 NEGATION_HINTS = [
     "아니다",
     "아니며",
+    "아니라",
+    "아니고",
     "않",
     "틀림",
     "틀렸",
-    "오류",
+    "틀리다",
+    "오류이다",
+    "오류다",
+    "오류에 해당",
+    "오류이며",
+    "오류임",
     "잘못",
     "금지",
     "표현하지 않",
@@ -149,6 +156,12 @@ def _context(text: str, start: int, end: int, window: int = 40) -> str:
     return text[max(0, start - window): min(len(text), end + window)]
 
 
+def _outer_context(text: str, start: int, end: int, window: int = 40) -> str:
+    left = text[max(0, start - window):start]
+    right = text[end:min(len(text), end + window)]
+    return f"{left} {right}"
+
+
 def _is_negated_context(ctx: str) -> bool:
     return any(hint in ctx for hint in NEGATION_HINTS)
 
@@ -171,7 +184,8 @@ def _find_wrong_pattern(text: str, pattern: str) -> tuple[bool, str]:
 
     for m in rx.finditer(text):
         ctx = _context(text, m.start(), m.end())
-        if _is_negated_context(ctx) or _is_safe_correction_context(ctx):
+        outer_ctx = _outer_context(text, m.start(), m.end())
+        if _is_negated_context(outer_ctx) or _is_safe_correction_context(ctx):
             continue
         return True, ctx
 
