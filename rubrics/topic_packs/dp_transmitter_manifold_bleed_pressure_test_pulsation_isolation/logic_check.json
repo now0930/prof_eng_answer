@@ -1,11 +1,85 @@
 {
   "topic_id": "dp_transmitter_manifold_bleed_pressure_test_pulsation_isolation",
   "title": "DP transmitter manifold·bleed·압력시험·pulsation isolation",
-  "deterministic_checks": {"enabled": false, "difficulty_profile": "FIELD_APPLICATION", "topic_name": "DP transmitter manifold 정비", "topic_aliases": ["DP manifold bleed", "3 valve manifold"], "question_type": "IMPLEMENTATION_EVALUATION", "fatal_checks": [], "major_checks": [], "question_type_checks": [], "next_practice_points": ["정상·격리·복귀 순서", "DP test reference", "damping trade-off"], "de_claim_trust": {}},
-  "llm_profile": {"enabled": true, "focus": ["valve 상태와 조작순서", "pressure-test reference", "vent/drain·damping·isolation"], "fatal_conditions": [
-    {"id": "dp_manifold_fatal_bleed_under_process", "description": "H/L process block가 열린 상태에서 bleed를 열어 안전하게 zero energy가 된다고 주장", "severity": "fatal", "recommended_ceiling": 12.0},
-    {"id": "dp_manifold_fatal_equalized_span_test", "description": "equalizing valve를 연 상태에서 DP span pressure test를 수행한다고 주장", "severity": "fatal", "recommended_ceiling": 13.0},
-    {"id": "dp_manifold_fatal_equalizer_normal_open", "description": "정상 DP 측정 중 equalizing valve를 열어 둔다고 주장", "severity": "fatal", "recommended_ceiling": 12.0}
-  ]},
-  "revision_notes": ["직접 위험 또는 측정 원리 반대 주장만 fatal 후보로 정의했다."]
+  "deterministic_checks": {
+    "enabled": true,
+    "difficulty_profile": "FIELD_APPLICATION",
+    "topic_name": "DP transmitter manifold 정비",
+    "topic_aliases": [
+      "DP manifold bleed",
+      "3 valve manifold"
+    ],
+    "question_type": "IMPLEMENTATION_EVALUATION",
+    "fatal_checks": [
+      {
+        "id": "dp_man_e001_bleed_with_process_open",
+        "severity": "fatal",
+        "message": "H/L 프로세스 차단밸브가 열린 상태에서 bleed를 열어 안전하게 zero energy가 된다고 단정함.",
+        "description": "Opening bleed with process block valves open claimed safe zero-energy",
+        "correct_rule": "정비·분리 전에는 반드시 H/L 프로세스 차단밸브를 먼저 닫아 격리한 뒤 equalize 및 bleed/vent로 잔류압을 안전하게 해소해야 한다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "차단\\s*밸브(?:가|를)?\\s*열린\\s*상태에서\\s*(?:bleed|블리드)[^.,;\\n]{0,20}zero\\s*energy(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "process\\s*block(?:가|이)?\\s*열린\\s*상태에서\\s*(?:bleed|블리드)[^.,;\\n]{0,20}zero\\s*energy(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "H/L process block가 열린 상태에서 bleed를 열면 안전하게 zero energy가 된다."
+        ]
+      },
+      {
+        "id": "dp_man_e002_equalizer_open_in_normal_op",
+        "severity": "fatal",
+        "message": "정상 차압(DP) 측정 중에 equalizing valve를 열어 둔다고 단정함.",
+        "description": "Equalizing valve claimed kept open during normal DP measurement",
+        "correct_rule": "정상 차압 측정 시에는 H/L 차단밸브를 열고 equalizing valve를 반드시 닫아야 하며, 열어 두면 H/L이 단락되어 차압이 0으로 소실된다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "정상\\s*(?<![A-Za-z0-9_])DP(?![A-Za-z0-9_])\\s*측정\\s*중[^.,;\\n]{0,16}equaliz(?:ing|er)\\s*valve를?\\s*열어\\s*둔(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "정상\\s*차압\\s*측정\\s*중[^.,;\\n]{0,16}(?:균압|이퀄라이징)\\s*밸브를?\\s*열어\\s*둔(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "정상 DP 측정 중 equalizing valve를 열어 둔다."
+        ]
+      }
+    ],
+    "major_checks": [],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "정상·격리·복귀 순서",
+      "DP test reference",
+      "damping trade-off"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "valve 상태와 조작순서",
+      "pressure-test reference",
+      "vent/drain·damping·isolation"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "dp_manifold_fatal_bleed_under_process",
+        "description": "H/L process block가 열린 상태에서 bleed를 열어 안전하게 zero energy가 된다고 주장",
+        "severity": "fatal",
+        "recommended_ceiling": 12.0
+      },
+      {
+        "id": "dp_manifold_fatal_equalized_span_test",
+        "description": "equalizing valve를 연 상태에서 DP span pressure test를 수행한다고 주장",
+        "severity": "fatal",
+        "recommended_ceiling": 13.0
+      },
+      {
+        "id": "dp_manifold_fatal_equalizer_normal_open",
+        "description": "정상 DP 측정 중 equalizing valve를 열어 둔다고 주장",
+        "severity": "fatal",
+        "recommended_ceiling": 12.0
+      }
+    ]
+  },
+  "revision_notes": [
+    "직접 위험 또는 측정 원리 반대 주장만 fatal 후보로 정의했다."
+  ]
 }

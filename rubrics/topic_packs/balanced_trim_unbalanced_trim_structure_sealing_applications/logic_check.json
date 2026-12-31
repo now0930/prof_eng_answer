@@ -3,12 +3,49 @@
   "topic_id": "balanced_trim_unbalanced_trim_structure_sealing_applications",
   "title": "Balanced·Unbalanced Trim의 구조, 밀봉 및 적용",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "Balanced·Unbalanced Trim의 구조, 밀봉 및 적용",
     "question_type": "COMPARE_SELECTION",
     "difficulty_profile": "FIELD_APPLICATION",
-    "topic_aliases": [],
-    "fatal_checks": [],
+    "topic_aliases": [
+      "balanced trim",
+      "unbalanced trim",
+      "밸런스드 트림",
+      "언밸런스드 트림",
+      "cage-guided",
+      "seat leakage"
+    ],
+    "fatal_checks": [
+      {
+        "id": "cv_trim_e001_balanced_unbalanced_same_structure",
+        "severity": "fatal",
+        "message": "Balanced trim과 unbalanced trim의 압력 경로와 밀봉 구조가 동일하다고 단정함.",
+        "description": "Balanced and unbalanced trims claimed to share identical structure",
+        "correct_rule": "Balanced trim은 밸런스 홀(또는 통로)과 상부 2차 시일(seal ring/O-ring 등)로 플러그 상하 압력을 상쇄하는 구조이며 unbalanced trim과 압력 경로·밀봉 구조가 다르다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "Balanced\\s*trim(?:과|와)\\s*unbalanced\\s*trim(?:은|는)[^.,;\\n]{0,24}구조가\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))",
+          "밸런스드\\s*트림(?:과|와)\\s*언밸런스드\\s*트림(?:은|는)[^.,;\\n]{0,24}구조가\\s*(?:동일|같)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "Balanced trim과 unbalanced trim은 압력 경로와 밀봉 구조가 동일하다."
+        ]
+      },
+      {
+        "id": "cv_trim_e002_balanced_trim_zero_force_always",
+        "severity": "fatal",
+        "message": "Balanced trim이 모든 압력·개도·과도 조건에서 압력 불평형력이 정확히 0이라고 단정함.",
+        "description": "Balanced trim claimed to have exactly zero force in all conditions",
+        "correct_rule": "Balanced trim은 스템 면적 차이, 2차 시일 마찰, 과도 압력차 때문에 모든 조건에서 불평형력이 정확히 0이 되지 않는다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?:Balanced\\s*trim|밸런스드\\s*트림)(?:은|는)[^.,;\\n]{0,24}(?:모든\\s*조건|항상)[^.,;\\n]{0,20}(?:압력\\s*힘|불평형력)(?:이|가)\\s*(?:정확히\\s*)?0(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "Balanced trim은 모든 조건에서 불평형력이 정확히 0이다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],

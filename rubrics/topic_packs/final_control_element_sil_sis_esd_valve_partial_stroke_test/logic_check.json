@@ -3,12 +3,48 @@
   "topic_id": "final_control_element_sil_sis_esd_valve_partial_stroke_test",
   "title": "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "최종제어요소의 SIL·SIS·ESD 밸브와 부분행정시험",
     "question_type": "IMPLEMENTATION_EVALUATION",
     "difficulty_profile": "FIELD_APPLICATION",
-    "topic_aliases": [],
-    "fatal_checks": [],
+    "topic_aliases": [
+      "ESD 밸브",
+      "최종제어요소",
+      "final control element",
+      "partial stroke test",
+      "PST",
+      "SIS valve"
+    ],
+    "fatal_checks": [
+      {
+        "id": "fce_sil_e001_esd_valve_alone_equals_sif",
+        "severity": "fatal",
+        "message": "ESD 밸브 패키지만 설치하면 센서와 로직 솔버 없이도 완전한 SIF가 된다고 단정함.",
+        "description": "ESD valve alone claimed to constitute a complete SIF",
+        "correct_rule": "SIF는 센서(Sensor), 로직 솔버(Logic Solver), 최종제어요소(Final Control Element)가 모두 결합되어 위험감소 기능을 수행하는 루프 전체로 구성된다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?<![A-Za-z0-9_])ESD(?![A-Za-z0-9_])\\s*(?:valve|밸브)[^.,;\\n]{0,24}없이(?:도)?\\s*(?:완전한\\s*)?(?<![A-Za-z0-9_])SIF(?![A-Za-z0-9_])(?:가|이)\\s*(?:된|성립|구성)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "ESD valve 패키지만 설치하면 센서와 로직 솔버 없이도 완전한 SIF가 된다."
+        ]
+      },
+      {
+        "id": "fce_sil_e002_fail_close_always_safe_state",
+        "severity": "fatal",
+        "message": "모든 공정에서 fail-close가 항상 안전상태(safe state)라고 단정함.",
+        "description": "Fail-close claimed always the safe state in every process",
+        "correct_rule": "안전상태(FC/FO/FL)는 공정별 위험성 평가(HAZOP/SRS)로 결정하며, 냉각수·배기·방압 라인 등에서는 fail-open이 안전상태일 수 있다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "모든\\s*공정에서\\s*fail[\\s-]*close(?:가|는)\\s*항상\\s*(?:safe\\s*state|안전\\s*상태)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "모든 공정에서 fail-close가 항상 safe state이다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],
