@@ -3,12 +3,49 @@
   "topic_id": "control_valve_gas_sizing_choked_flow_critical_pressure_ratio",
   "title": "제어밸브의 가스·증기 사이징, 팽창계수 및 초크 유동",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "제어밸브의 가스·증기 사이징, 팽창계수 및 초크 유동",
     "question_type": "CALC_DESIGN",
     "difficulty_profile": "FIELD_APPLICATION",
-    "topic_aliases": [],
-    "fatal_checks": [],
+    "topic_aliases": [
+      "가스 사이징",
+      "증기 사이징",
+      "팽창계수",
+      "임계압력비",
+      "xT",
+      "gas sizing",
+      "expansion factor"
+    ],
+    "fatal_checks": [
+      {
+        "id": "cv_gas_e001_pressure_ratio_uses_p2_denom",
+        "severity": "fatal",
+        "message": "압력강하비 x를 ΔP/P2로 정의함.",
+        "description": "Pressure-drop ratio x defined as ΔP/P2 instead of ΔP/P1",
+        "correct_rule": "IEC 60534 / ISA-75.01 가스 사이징의 압력강하비 x는 입구 절대압 기준 ΔP/P1(=(P1-P2)/P1)이다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?:압력\\s*강하비|pressure[\\s-]*drop\\s*ratio)[^.,;\\n]{0,16}(?:ΔP|dP)\\s*/\\s*P2(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "압력강하비 x는 ΔP/P2이다."
+        ]
+      },
+      {
+        "id": "cv_gas_e002_std_actual_mass_identical",
+        "severity": "fatal",
+        "message": "표준체적유량·실제체적유량·질량유량이 조건과 무관하게 항상 같은 값이라고 단정함.",
+        "description": "Standard, actual, and mass flow claimed identical regardless of conditions",
+        "correct_rule": "압축성 유체는 압력·온도·밀도에 따라 표준체적유량, 실제체적유량, 질량유량 값이 서로 다르므로 기준 조건을 명확히 환산해야 한다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "(?:표준|standard)[^\\n.;]{0,24}(?:실제|actual)[^\\n.;]{0,24}(?:질량|mass)[^\\n.;]{0,28}(?:무관하게|관계없이)\\s*(?:항상\\s*)?(?:같은\\s*값|동일)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "Standard volume, actual volume와 mass flow는 조건과 단위에 관계없이 같은 값이다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],

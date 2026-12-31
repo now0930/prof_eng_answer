@@ -2,12 +2,49 @@
   "schema_version": "topic_pack.logic_check.v1",
   "topic_id": "control_valve_fluid_forces_unbalance_friction_actuator_sizing_fail_safe",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "topic_name": "제어밸브에 작용하는 유체력, 불평형력, 마찰력과 액추에이터·Fail-Safe 설계",
     "question_type": "PRINCIPLE_INTERPRETATION",
     "difficulty_profile": "FIELD_APPLICATION",
-    "topic_aliases": [],
-    "fatal_checks": [],
+    "topic_aliases": [
+      "유체력",
+      "불평형력",
+      "패킹 마찰",
+      "액추에이터 사이징",
+      "fail-safe",
+      "FTO",
+      "FTC"
+    ],
+    "fatal_checks": [
+      {
+        "id": "cv_force_e001_unbalance_always_dp_times_port",
+        "severity": "fatal",
+        "message": "모든 제어밸브의 불평형력이 항상 (P1-P2)×포트면적이라고 단정함.",
+        "description": "All valves unbalance force claimed always (P1-P2)*port area",
+        "correct_rule": "불평형력은 트림 구조(unbalanced/balanced/double-port), 스템 면적, 시트 접촉 면적 및 유동 방향에 따라 유효 면적이 달라진다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "모든\\s*밸브[^.,;\\n]{0,12}불평형력(?:은|이)\\s*항상\\s*\\(\\s*P1\\s*[-−]\\s*P2\\s*\\)\\s*[×x*]\\s*포트\\s*면적(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "모든 밸브의 불평형력은 항상 (P1-P2)×포트면적이다."
+        ]
+      },
+      {
+        "id": "cv_force_e002_flow_up_always_fto",
+        "severity": "fatal",
+        "message": "유동 방향이 아래에서 위면 항상 FTO이고 반대면 항상 FTC라고 단정함.",
+        "description": "Flow direction alone claimed to determine FTO vs FTC",
+        "correct_rule": "FTO(Flow-to-Open)와 FTC(Flow-to-Close)는 플러그 시트 기준 유체력이 밸브를 여는 방향인지 닫는 방향인지에 따라 정해지며, 액추에이터 fail-safe 방향(ATO/ATC)과도 구분된다.",
+        "recommended_ceiling": 10.0,
+        "wrong_patterns": [
+          "아래에서\\s*위로\\s*흐르면\\s*항상\\s*(?<![A-Za-z0-9_])FTO(?![A-Za-z0-9_])(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|할\\s*수\\s*없|불가|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "아래에서 위로 흐르면 항상 FTO이고 반대 방향이면 항상 FTC이다."
+        ]
+      }
+    ],
     "major_checks": [],
     "question_type_checks": [],
     "next_practice_points": [],
