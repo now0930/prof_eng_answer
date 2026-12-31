@@ -42,6 +42,7 @@
 ### 운영·배포·로드맵
 | 문서 | 설명 |
 |---|---|
+| [`operations_mode_handover_20261231.md`](operations_mode_handover_20261231.md) | 운영 모드 전환 기준선, 일상 `/grade`·`/review` 루프, 보류 백로그 및 상태 구분 |
 | [`operation_runbook.md`](operation_runbook.md) | Bot 점검·재시작·polling 확인, offline pytest 배포 절차, 과거 답안 재채점, 장애 대응 |
 | [`docker_compose_usage.md`](docker_compose_usage.md) | Docker Compose 서비스, 마운트, 네트워크 및 실행 명령 |
 | [`validation_api_cost_policy.md`](validation_api_cost_policy.md) | 채점 API와 검증 API 분리 및 유료 호출 한도 정책 |
@@ -53,7 +54,7 @@
 |---|---|---|
 | 배점 체계 | A3 / B6 / C8 / D6 / E2 (총 25점) | `rubrics/scoring_model/default.json` |
 | Active Question Type | 4종 (문제문 기반 결정론 lens) | `rubrics/question_types/default.json`, `grading/routing/question_type_router.py` |
-| Topic Pack / Bank | **109개** Topic Pack, generated bank 6개 (`RUBRIC_BANK_MODE=generated`) | `rubrics/generated/topic_pack_manifest.generated.json`, `grading/rubrics/rubric_bank_paths.py` |
+| Topic Pack / Bank | **123개** Topic Pack, generated bank 6개 (`RUBRIC_BANK_MODE=generated`) | `rubrics/generated/topic_pack_manifest.generated.json`, `grading/rubrics/rubric_bank_paths.py` |
 | 결정론적 Primary | A/B/C, 요구 상태, `WRONG`/Fatal, 상한·최종 판정 소유 | `grading/scoring/deterministic_primary_grader.py`, `deterministic_score_engine.py` |
 | 정성 보정 | 기본 D-only 의도 평가(`d_intent_evaluator.py`), 선택 `QUALITATIVE_DE_MODE=argon`(`de_shadow.py`) | `grading/qualitative/` |
 | API 키 오류 처리 | API 키 미설정·인증 오류 시 채점 중단 및 Telegram 안내 | `grading/scoring/deterministic_primary_grader.py`, `bot.py` |
