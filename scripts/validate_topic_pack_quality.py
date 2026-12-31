@@ -321,7 +321,7 @@ def _validate_logic_check(pack_dir: Path, errors: list[str], warnings: list[str]
         return
 
     aliases = _list_strings(deterministic.get("topic_aliases"))
-    if not aliases:
+    if deterministic.get("enabled") is not False and not aliases:
         warnings.append(f"{topic_id}: logic_check deterministic_checks.topic_aliases empty")
 
     for key in ["fatal_checks", "major_checks"]:
