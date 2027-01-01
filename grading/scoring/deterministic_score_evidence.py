@@ -32,8 +32,108 @@ _BOUND_DESIGN_CONSTRAINT_RELATIONS = (
     (("포화 한계", "입력 포화", "actuator saturation", "input saturation"), ("반복 조정", "재조정", "tuning")),
 )
 _LINK_CUES = ("때문", "따라서", "반면", "그러므로", "인해", "하면", "연결")
-_FULL_DEPTH_ASCII_UNITS = 1800
+_FULL_DEPTH_ASCII_UNITS = 1700
 _HIGH_SCORE_INELIGIBLE_CEILING = 18.5
+_TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?(?:\s*:?-{2,}:?\s*\|)+\s*$")
+_TABLE_MARKER_RE = re.compile(r"비교표|\[표\s*\d*\]|표\s*\d+\s*[.:]|\bTable\s*\d+", re.IGNORECASE)
+_COMPARISON_LINE_RE = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s*|\||\t|\bvs\.?\b|대비", re.IGNORECASE)
+_DIAGRAM_BOX_RE = re.compile(r"[┌┐└┘├┤┬┴┼│]|─{2,}")
+_DIAGRAM_FLOW_RE = re.compile(r"\[[^\]\n]{1,30}\]\s*(?:->|→|⇒)\s*\[[^\]\n]{1,30}\]")
+_DIAGRAM_LABEL_RE = re.compile(
+    r"블록도|구성도|계통도|파형도|등가회로도|흐름도|\[그림\s*\d*\]|그림\s*\d+\s*[.:]|\bFig\.?\s*\d+",
+    re.IGNORECASE,
+)
+_QUANTITATIVE_PATTERNS = (
+    re.compile(r"(?i)(?:THD(?:_[VI])?|TDD)\s*(?:[≤<≥>~:=]|약|이하|미만|이내)?\s*\d+(?:\.\d+)?\s*%"),
+    re.compile(r"(?i)(?:dv/dt|di/dt)\s*(?:[≤<≥>~:=]|약)?\s*\d+(?:\.\d+)?"),
+    re.compile(
+        r"(?:투자비|비용|원가|효율|손실|감쇠|이격\s*거리|이격|거리|감소|저감|절감)"
+        r".{0,18}\d+(?:\.\d+)?\s*(?:%|배|dB|mm|cm|km|m(?![A-Za-z])|원|만\s*원|억)"
+    ),
+    re.compile(
+        r"\d+(?:\.\d+)?\s*(?:%|kHz|MHz|kV|mV|dBμV|dB|μs|us|ns|ms|mH|μH|μF|nF|pF|mm|cm|km|m(?![A-Za-z])|배|원|만\s*원|억)"
+        r"\s*(?:이하|미만|이상|초과|이내|수준|감소|저감|절감|증가)"
+    ),
+    re.compile(
+        r"(?:이하|미만|이상|초과|이내|제한|허용|기준|목표)\s*(?:[:=≤<≥>])?\s*"
+        r"\d+(?:\.\d+)?\s*(?:%|kHz|MHz|kV|mV|dBμV|dB|μs|us|ns|ms|mm|cm|km|m(?![A-Za-z])|배)"
+    ),
+)
+
+
+def _evaluate_depth_evidence(text: str) -> dict[str, Any]:
+    """Detect structured table, diagram, and quantitative engineering evidence."""
+    lines = text.splitlines()
+    pipe_rows = sum(line.count("|") >= 2 for line in lines)
+    has_table_sep = any(_TABLE_SEPARATOR_RE.match(line) for line in lines)
+    has_table_marker = bool(_TABLE_MARKER_RE.search(text))
+    comparison_lines = sum(bool(_COMPARISON_LINE_RE.search(line)) for line in lines)
+    has_table = bool(pipe_rows >= 2 or has_table_sep or (has_table_marker and comparison_lines >= 2))
+
+    has_diagram = bool(
+        _DIAGRAM_BOX_RE.search(text)
+        or _DIAGRAM_FLOW_RE.search(text)
+        or _DIAGRAM_LABEL_RE.search(text)
+    )
+
+    has_quantitative_criteria = any(pattern.search(text) for pattern in _QUANTITATIVE_PATTERNS)
+
+    items = (
+        ("표/비교표", has_table),
+        ("도식/블록도", has_diagram),
+        ("정량 근거", has_quantitative_criteria),
+    )
+    present_items = [label for label, present in items if present]
+    missing_items = [label for label, present in items if not present]
+    return {
+        "has_table": has_table,
+        "has_diagram": has_diagram,
+        "has_quantitative_criteria": has_quantitative_criteria,
+        "evidence_count": len(present_items),
+        "present_items": present_items,
+        "missing_items": missing_items,
+    }
+
+
+def _tiered_high_score_eligibility(
+    volume: dict[str, Any],
+    depth_evidence: dict[str, Any],
+) -> dict[str, Any]:
+    ascii_count = int(volume["ascii_equivalent_count"])
+    ev_count = int(depth_evidence["evidence_count"])
+    if ascii_count >= _FULL_DEPTH_ASCII_UNITS:
+        eligible = True
+        tier = "full_depth"
+        ceiling = _HIGH_SCORE_INELIGIBLE_CEILING
+    elif ascii_count < 600:
+        eligible = False
+        tier = "short_under_1p"
+        ceiling = _HIGH_SCORE_INELIGIBLE_CEILING
+    elif ascii_count < 900:
+        eligible = False
+        if ev_count >= 2:
+            tier, ceiling = "compact_1p_rich_evidence", 20.5
+        elif ev_count == 1:
+            tier, ceiling = "compact_1p_partial_evidence", 19.5
+        else:
+            tier, ceiling = "compact_1p_prose_only", _HIGH_SCORE_INELIGIBLE_CEILING
+    else:
+        eligible = False
+        if ev_count >= 2:
+            tier, ceiling = "compact_2p_rich_evidence", 21.5
+        elif ev_count == 1:
+            tier, ceiling = "compact_2p_partial_evidence", 20.5
+        else:
+            tier, ceiling = "compact_2p_prose_only", _HIGH_SCORE_INELIGIBLE_CEILING
+    return {
+        "eligible": eligible,
+        "minimum_ascii_equivalent_count": _FULL_DEPTH_ASCII_UNITS,
+        "ascii_equivalent_count": ascii_count,
+        "page_equivalent": volume.get("page_equivalent"),
+        "ceiling_when_ineligible": ceiling,
+        "tier": tier,
+        "depth_evidence": depth_evidence,
+    }
 
 
 def evaluate_score_evidence(
@@ -142,6 +242,7 @@ def evaluate_score_evidence(
         },
     }
     volume = estimate_ascii_answer_volume(text)
+    depth_evidence = _evaluate_depth_evidence(text)
     return {
         "version": VERSION,
         "marker": MARKER,
@@ -167,10 +268,7 @@ def evaluate_score_evidence(
             "technical_evidence_span_count": len(bound_evidence),
         },
         "volume": volume,
+        "depth_evidence": depth_evidence,
         "keyword_supporting_evidence": keyword_supporting_evidence,
-        "high_score_eligibility": {
-            "eligible": volume["ascii_equivalent_count"] >= _FULL_DEPTH_ASCII_UNITS,
-            "minimum_ascii_equivalent_count": _FULL_DEPTH_ASCII_UNITS,
-            "ceiling_when_ineligible": _HIGH_SCORE_INELIGIBLE_CEILING,
-        },
+        "high_score_eligibility": _tiered_high_score_eligibility(volume, depth_evidence),
     }

@@ -431,6 +431,8 @@ def _format_result_core(parsed, sid=None, *, call_ollama_fn=None, summarize_fn=N
                 breakdown_total, final_total, abs_tol=0.01
             ):
                 reasons = []
+                applied_ceiling = None
+                binding_reasons = []
                 if effective_floor is not None:
                     reasons.append(effective_floor)
 
@@ -560,11 +562,66 @@ def _format_result_core(parsed, sid=None, *, call_ollama_fn=None, summarize_fn=N
                             and high_score_eligibility.get("eligible")
                             is False
                         ):
+                            eff_vol_cap = high_score_eligibility.get("effective_ceiling")
+                            vol_ceiling = (
+                                eff_vol_cap
+                                if isinstance(eff_vol_cap, (int, float))
+                                and not isinstance(eff_vol_cap, bool)
+                                else high_score_eligibility.get("ceiling_when_ineligible")
+                            )
+                            volume_meta = (
+                                score_evidence.get("volume") or {}
+                                if isinstance(score_evidence, dict)
+                                else {}
+                            )
+                            ascii_count = high_score_eligibility.get(
+                                "ascii_equivalent_count",
+                                volume_meta.get("ascii_equivalent_count")
+                                if isinstance(volume_meta, dict)
+                                else None,
+                            )
+                            min_ascii = high_score_eligibility.get(
+                                "minimum_ascii_equivalent_count"
+                            )
+                            depth_ev = (
+                                high_score_eligibility.get("depth_evidence")
+                                or (
+                                    score_evidence.get("depth_evidence")
+                                    if isinstance(score_evidence, dict)
+                                    else None
+                                )
+                                or {}
+                            )
+                            missing_items = (
+                                list(depth_ev.get("missing_items") or [])
+                                if isinstance(depth_ev, dict)
+                                else []
+                            )
+                            present_items = (
+                                list(depth_ev.get("present_items") or [])
+                                if isinstance(depth_ev, dict)
+                                else []
+                            )
+                            detail_parts = []
+                            if (
+                                isinstance(ascii_count, (int, float))
+                                and not isinstance(ascii_count, bool)
+                                and isinstance(min_ascii, (int, float))
+                                and not isinstance(min_ascii, bool)
+                            ):
+                                detail_parts.append(
+                                    f"ASCII 환산 {int(ascii_count)}자/{int(min_ascii)}자"
+                                )
+                            if missing_items:
+                                detail_parts.append(f"미포함: {'·'.join(missing_items)}")
+                            if present_items:
+                                detail_parts.append(f"확인: {'·'.join(present_items)}")
+                            vol_label = "분량 고득점 증거 미충족"
+                            if detail_parts:
+                                vol_label += ": " + ", ".join(detail_parts)
                             add_ceiling_candidate(
-                                high_score_eligibility.get(
-                                    "ceiling_when_ineligible"
-                                ),
-                                "분량 고득점 증거 미충족",
+                                vol_ceiling,
+                                vol_label,
                             )
                         elif (
                             not isinstance(high_score_eligibility, dict)
@@ -640,6 +697,21 @@ def _format_result_core(parsed, sid=None, *, call_ollama_fn=None, summarize_fn=N
                     f"최종 점수 {_display_score(final_total)}점; "
                     f"조정 사유: {'; '.join(reasons)}"
                 )
+                if (
+                    binding_reasons
+                    and isinstance(applied_ceiling, (int, float))
+                    and not isinstance(applied_ceiling, bool)
+                    and math.isfinite(float(applied_ceiling))
+                    and math.isclose(final_total, float(applied_ceiling), abs_tol=0.01)
+                    and isinstance(raw_score, (int, float))
+                    and not isinstance(raw_score, bool)
+                    and float(raw_score) > float(applied_ceiling)
+                ):
+                    lines.append(
+                        f"※ 원점수(항목 합계): {_display_score(breakdown_total)}점"
+                        f" | 적용 상한: {_display_score(applied_ceiling)}점"
+                        f" | 최종 점수: {_display_score(final_total)}점"
+                    )
     lines.append(f"예상 점수대: {score_range}")
     lines.append(f"신뢰도: {confidence}")
     if deterministic_grade:

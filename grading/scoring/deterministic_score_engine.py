@@ -170,6 +170,10 @@ def calculate_deterministic_score(
             technical_evidence_texts=technical_evidence_texts,
         ) if answer_text is not None else None
     )
+    d_depth_cap_applied = False
+    d_depth_cap: float | None = None
+    d_score_before_depth_cap: float | None = None
+    d_depth_cap_reason: str | None = None
     if score_evidence is None:
         raw_score = float(max_score) * requirement_ratio
         breakdown = None
@@ -202,6 +206,28 @@ def calculate_deterministic_score(
             breakdown["E_linkage"] = min(
                 float(de_override["E_linkage"]),
                 round(2.0 * requirement_ratio, 6),
+            )
+        ascii_count = int(score_evidence["volume"]["ascii_equivalent_count"])
+        full_depth_units = int(
+            score_evidence["high_score_eligibility"]["minimum_ascii_equivalent_count"]
+        )
+        depth_ev = score_evidence.get("depth_evidence") or {}
+        ev_count = int(depth_ev.get("evidence_count", 0))
+        if ascii_count >= full_depth_units or ev_count >= 2:
+            d_depth_cap = None
+        elif ev_count == 1:
+            d_depth_cap = 4.5
+        else:
+            d_depth_cap = 3.5
+        d_score_before_depth_cap = float(breakdown["D_engineering_judgment"])
+        if d_depth_cap is not None and breakdown["D_engineering_judgment"] > d_depth_cap:
+            breakdown["D_engineering_judgment"] = d_depth_cap
+            d_depth_cap_applied = True
+            missing_items = list(depth_ev.get("missing_items") or [])
+            missing_text = "·".join(missing_items) if missing_items else "표·도식·정량 근거"
+            d_depth_cap_reason = (
+                f"압축 답안(ASCII 환산 {ascii_count}자)에서 {missing_text}가 확인되지 않아 "
+                f"D 항목 상한 {d_depth_cap:g}/6.0점을 적용했습니다."
             )
         raw_score = sum(breakdown.values())
     score_before_floors = raw_score
@@ -274,13 +300,47 @@ def calculate_deterministic_score(
     )
     if not high_score_evidence_eligible:
         all_ceilings.append(float(max_score) * HIGH_SCORE_EVIDENCE_CEILING_RATIO)
-    if (
-        score_evidence is not None
-        and not score_evidence["high_score_eligibility"]["eligible"]
-    ):
-        all_ceilings.append(
-            float(score_evidence["high_score_eligibility"]["ceiling_when_ineligible"])
+    effective_volume_ceiling: float | None = None
+    volume_ceiling_relaxation_applied = False
+    if score_evidence is not None:
+        eligibility = dict(score_evidence["high_score_eligibility"])
+        if not eligibility["eligible"]:
+            ascii_count = int(score_evidence["volume"]["ascii_equivalent_count"])
+            depth_ev = score_evidence.get("depth_evidence") or {}
+            ev_count = int(depth_ev.get("evidence_count", 0))
+            defect_free_comprehensive = bool(
+                wrong_count == 0
+                and missing_ratio == 0.0
+                and satisfied_ratio == 1.0
+                and len(scoring_groups) >= 6
+            )
+            if defect_free_comprehensive and ascii_count >= 1500:
+                eligibility["eligible"] = True
+                volume_ceiling_relaxation_applied = True
+                effective_volume_ceiling = None
+            else:
+                effective_volume_ceiling = float(eligibility["ceiling_when_ineligible"])
+                if defect_free_comprehensive and ascii_count >= 900:
+                    relaxed = 22.0 if ev_count >= 2 else 21.5 if ev_count == 1 else 21.0
+                elif defect_free_comprehensive and ascii_count >= 600:
+                    relaxed = 20.5 if ev_count >= 2 else 20.0 if ev_count == 1 else 19.5
+                else:
+                    relaxed = effective_volume_ceiling
+                if relaxed > effective_volume_ceiling:
+                    effective_volume_ceiling = relaxed
+                    volume_ceiling_relaxation_applied = True
+                all_ceilings.append(effective_volume_ceiling)
+        else:
+            effective_volume_ceiling = float(eligibility["ceiling_when_ineligible"])
+        eligibility["effective_ceiling"] = (
+            round(effective_volume_ceiling, 2)
+            if effective_volume_ceiling is not None and not eligibility["eligible"]
+            else None
         )
+        eligibility["defect_free_comprehensive_relaxation_applied"] = (
+            volume_ceiling_relaxation_applied
+        )
+        score_evidence = {**score_evidence, "high_score_eligibility": eligibility}
     total = min([raw_score, *all_ceilings]) if all_ceilings else raw_score
     total = round(total, 2)
     fatal = bool(requirement_evaluation.get("fatal_or_core_error"))
@@ -328,8 +388,17 @@ def calculate_deterministic_score(
             float(max_score) * MAXIMUM_AUTOMATIC_SCORE_RATIO, 2
         ),
         "high_score_ineligible_ceiling": round(
-            float(score_evidence["high_score_eligibility"]["ceiling_when_ineligible"]), 2
-        ) if score_evidence is not None else None,
+            effective_volume_ceiling, 2
+        ) if effective_volume_ceiling is not None else None,
+        "volume_ceiling_relaxation_applied": volume_ceiling_relaxation_applied,
+        "d_depth_cap_applied": d_depth_cap_applied,
+        "d_depth_cap_value": d_depth_cap,
+        "d_score_before_depth_cap": (
+            round(d_score_before_depth_cap, 6)
+            if d_score_before_depth_cap is not None
+            else None
+        ),
+        "d_depth_cap_reason": d_depth_cap_reason,
         "pass_evidence_eligible": pass_evidence_eligible,
         "high_score_evidence_eligible": high_score_evidence_eligible,
         "missing_requirement_ratio": round(missing_ratio, 6),
