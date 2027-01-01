@@ -1,5 +1,5 @@
 {
-  "version": "sha256-a639d4791cafdeff2aac81489ee7960f2813bcf2e3d029fd6abf89d716b7e971-generated-topic-pack-importance",
+  "version": "sha256-a6dc72b269e2077c64a78996f868e2129422d260b3d2bf38df3b2d9580d13d11-generated-topic-pack-importance",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.topic_importance.v1",
   "source": "rubrics/topic_packs/*/topic_importance.json",
@@ -1470,6 +1470,7 @@
       "question_type": "DIAGNOSIS_ACTION",
       "high_band_unlock_conditions": [
         "입력 비선형 6-펄스 정류 고조파(6k±1: 5·7·11·13차, 영상분 3n 구분)와 출력 PWM 고조파 및 dv/dt·di/dt·공통모드 전압 EMI 원인을 명확히 구분한다.",
+        "평형 3상 5차 역상분·6차 영상분·7차 정상분을 대칭분과 회전자계 방향으로 구분하고 THD/TDD 및 PCC 평가 기준을 고조파 차수·계통 강도와 연결한다.",
         "전동기·전력계통 영향(동손·철손 및 모터/케이블 구분, 정상분 6k+1 슬립·토크 리플, 영상분 3n 중성선 과전류·변압기 과열, 반사파 서지 권선 절연 열화·부분방전과 손실 인과 구분, 공진, 베어링 전식/EDM)과 계장·통신 영향(CRC 재전송·오동작)을 함께 제시한다.",
         "입력단(리액터·다중펄스/AFE·AHF: 계통 고조파 유출 억제)과 출력단/EMI 전용(EMI 필터 CM/DM 초크·dv/dt·정현파/사인파 LC·축 접지) 역할을 분리하고 실드 케이블 360° 양단 본딩 vs 저주파 루프, 트레이 분리·직각 교차·PE 유지 및 IEEE 519·IEC 61800-3 정량 기준을 통합 설계한다."
       ],
@@ -1477,7 +1478,8 @@
       "revision_notes": [
         "유도전동기 인버터 구동 고조파·EMI Topic Pack v1",
         "v2: 동손·철손(모터 vs 케이블) 및 반사파 오버슈트 인과 구분, IMHE-E005 추가",
-        "v3: imhe_08(IEEE 519/IEC 61800-3) 추가, 영상분(3n)·베어링 전식·권선 절연 열화·EMI 전용 필터 및 IMHE-E006~E008 추가"
+        "v3: imhe_08(IEEE 519/IEC 61800-3) 추가, 영상분(3n)·베어링 전식·권선 절연 열화·EMI 전용 필터 및 IMHE-E006~E008 추가",
+        "v4: 제공 WordPress 학습 자료의 5·6·7차 대칭분과 THD/TDD·PCC 관점을 보강"
       ]
     },
     {

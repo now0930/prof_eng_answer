@@ -12,6 +12,7 @@
   - IEC 60034-17 / IEC 60034-25 (*Rotating electrical machines — Cage induction motors fed from converters*)
   - Mohan, Undeland & Robbins, *Power Electronics: Converters, Applications, and Design* (harmonics, EMI, common-mode voltage, filters)
   - 『원리로 이해하는 전력전자공학 2판』 Chapter 6·Chapter 3 (PWM 고조파, 필터, 대칭성)
+  - 제공 학습 자료: https://now0930.pe.kr/wordpress/harmonics-induction-motor-ieee519-thd-tdd-20270101/ (5·6·7차 대칭분, THD/TDD/PCC 보강 후보)
 
 ## 2. 기존 Topic 경계 및 중복 방지
 - `power_electronics_converters_motor_drive_control`: 4대 변환단 개요 및 `"전력변환기 및 전동기 구동설비의 고조파, 효율, 열, EMC·보호와 시운전 고려사항을 설명하시오."` 대표 문항을 소유한다. 단독 `전력변환기`, `인버터`, `고조파`, `EMC` alias를 두지 않는다.
