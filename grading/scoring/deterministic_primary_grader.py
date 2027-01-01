@@ -151,6 +151,64 @@ def _unresolved_requirement_ids(
     return sorted(affected)
 
 
+def _attach_invariant_only_evidence(
+    requirement_evaluation: dict[str, Any],
+    violations: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Attach exact violation spans/text to deterministic_invariant_only rows."""
+    if not violations:
+        return requirement_evaluation
+    by_code: dict[str, list[dict[str, Any]]] = {}
+    for row in violations:
+        code = str(row.get("code") or "").strip()
+        if code:
+            by_code.setdefault(code, []).append(row)
+    codes_by_req: dict[tuple[str, str], list[str]] = {}
+    for finding in requirement_evaluation.get("findings", []):
+        owner = str(finding.get("owner_topic_id") or "").strip()
+        code = str(finding.get("invariant_code") or "").strip()
+        if not owner or not code:
+            continue
+        for req_id in finding.get("requirement_refs", []):
+            key = (owner, str(req_id).strip())
+            bucket = codes_by_req.setdefault(key, [])
+            if code not in bucket:
+                bucket.append(code)
+    rows = []
+    changed = False
+    for row in requirement_evaluation.get("requirements", []):
+        if (
+            row.get("evidence_mode") == "deterministic_invariant_only"
+            and not row.get("source_span")
+        ):
+            key = (
+                str(row.get("owner_topic_id") or "").strip(),
+                str(row.get("requirement_id") or "").strip(),
+            )
+            matched_violations = [
+                v
+                for code in codes_by_req.get(key, [])
+                for v in by_code.get(code, [])
+                if isinstance(v.get("source_span"), dict)
+            ]
+            if matched_violations:
+                spans = [dict(v["source_span"]) for v in matched_violations]
+                first_text = str(matched_violations[0].get("source_text") or "").strip()
+                row = {
+                    **row,
+                    "source_span": spans[0],
+                    "source_spans": spans,
+                    "evidence_text": first_text,
+                }
+                if "importance" not in row:
+                    row["importance"] = "important"
+                changed = True
+        rows.append(row)
+    if not changed:
+        return requirement_evaluation
+    return {**requirement_evaluation, "requirements": rows}
+
+
 def _apply_symbolic_formula_candidates(
     requirement_evaluation: dict[str, Any],
     candidates: list[dict[str, Any]],
@@ -335,6 +393,7 @@ def grade_deterministically(
         requirements,
         fact_anchors,
     )
+    requirements = _attach_invariant_only_evidence(requirements, violations)
     requirements = _apply_symbolic_formula_candidates(
         requirements, extraction.get("symbolic_formula_candidates", []),
     )

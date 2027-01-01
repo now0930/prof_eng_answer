@@ -80,6 +80,7 @@ from grading.evidence.inverter_motor_harmonics_emi_anchor_policy import (
     evaluate_imhe_05,
     evaluate_imhe_06,
     evaluate_imhe_07,
+    evaluate_imhe_08,
 )
 from grading.evidence.magnetostrictive_anchor_policy import (
     MAGNETOSTRICTIVE_TOPIC_ID,
@@ -717,6 +718,7 @@ BOUNDED_SPAN_RELATION_POLICIES: dict[
     (IMHE_TOPIC_ID, "imhe_05_instrumentation_comm_control_malfunction_impacts"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_05),
     (IMHE_TOPIC_ID, "imhe_06_source_and_modulation_filter_mitigation"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_06),
     (IMHE_TOPIC_ID, "imhe_07_wiring_shielding_grounding_emc_installation_mitigation"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_07),
+    (IMHE_TOPIC_ID, "imhe_08_standards_and_quantitative_criteria"): ("inverter_harmonics_emi_bounded_relation_policy", evaluate_imhe_08),
 }
 
 

@@ -94,21 +94,26 @@ def _judge_anchor(
 def evaluate_imhe_01(answer_text: str) -> tuple[str, list[dict[str, int]]]:
     """IMHE-01: Rectifier 6k±1 input harmonics + PWM/square-wave switching voltage harmonics."""
     full = _norm(answer_text)
-    has_rect = bool(re.search(r"정류\s*부|정류기|6\s*[-–]?\s*펄스|6\s*k\s*[±+-]\s*1|5차|7차|11차|비선형\s*(?:부하|정류)", full))
+    has_rect = bool(re.search(r"정류\s*부|정류기|6\s*[-–]?\s*펄스|6\s*[kn]\s*(?:±|\+\s*/?\s*-)\s*1|5차|7차|11차|13차|비선형\s*(?:부하|정류)", full))
     has_pwm = bool(re.search(r"구형파|pwm|스위칭|푸리에|고차\s*고조파|기본파", full))
     return _judge_anchor(
         answer_text,
         wrong_pat=re.compile(r"인버터\s*(?:입력|출력).{0,20}고조파.{0,16}(?:전혀\s*없|0)"),
         satisfied=has_rect and has_pwm,
         partial=has_rect or has_pwm,
-        span_pat=re.compile(r"정류|6\s*[-–]?\s*펄스|6k|5차|7차|구형파|pwm|푸리에|고조파"),
+        span_pat=re.compile(r"정류|6\s*[-–]?\s*펄스|6[kn]|5차|7차|11차|13차|구형파|pwm|푸리에|고조파"),
     )
 
 
 def evaluate_imhe_02(answer_text: str) -> tuple[str, list[dict[str, int]]]:
     """IMHE-02: High dv/dt, di/dt, parasitic ringing, and common-mode voltage (not spark)."""
     full = _norm(answer_text)
-    has_trans = bool(re.search(r"dv\s*/\s*dt|di\s*/\s*dt|급격한\s*(?:전압|전류)\s*변화|기생\s*(?:인덕턴스|커패시턴스|용량|성분)|링잉", full))
+    has_trans = bool(
+        re.search(
+            r"dv\s*/\s*dt|di\s*/\s*dt|\\frac\s*\{\s*d\s*[vi]\s*\}\s*\{\s*d\s*t\s*\}|급격한\s*(?:전압|전류)\s*변화|기생\s*(?:인덕턴스|커패시턴스|용량|성분)|링잉",
+            full,
+        )
+    )
     has_cm = bool(re.search(r"공통\s*모드|common\s*mode|v_?cm|전도성?\s*노이즈|방사성?\s*노이즈", full))
     has_sw_ctx = bool(re.search(r"스위칭|반도체|igbt|mosfet|commutation|커뮤테이션", full))
     return _judge_anchor(
@@ -118,7 +123,9 @@ def evaluate_imhe_02(answer_text: str) -> tuple[str, list[dict[str, int]]]:
         ),
         satisfied=has_trans and (has_cm or has_sw_ctx),
         partial=has_trans or has_cm or has_sw_ctx,
-        span_pat=re.compile(r"dv\s*/\s*dt|di\s*/\s*dt|공통\s*모드|common\s*mode|링잉|기생|스위칭"),
+        span_pat=re.compile(
+            r"dv\s*/\s*dt|di\s*/\s*dt|\\frac\s*\{\s*d\s*[vi]\s*\}\s*\{\s*d\s*t\s*\}|distributed|분포\s*정수|공통\s*모드|common\s*mode|링잉|기생|스위칭"
+        ),
     )
 
 
@@ -146,7 +153,7 @@ def evaluate_imhe_03(answer_text: str) -> tuple[str, list[dict[str, int]]]:
 
 
 def evaluate_imhe_04(answer_text: str) -> tuple[str, list[dict[str, int]]]:
-    """IMHE-04: Motor/power system impacts (copper/iron loss, torque ripple, resonance, reflected wave, bearing EDM)."""
+    """IMHE-04: Motor/power system impacts (copper/iron loss, torque ripple, resonance, reflected wave, bearing EDM, zero-sequence 3n)."""
     full = _norm(answer_text)
     hits = sum(
         bool(re.search(p, full))
@@ -154,8 +161,9 @@ def evaluate_imhe_04(answer_text: str) -> tuple[str, list[dict[str, int]]]:
             r"동손|철손|추가\s*손실|발열|과열|디레이팅|효율\s*저하|표피\s*효과|근접\s*효과|교류\s*저항|히스테리시스|와전류|적층\s*(?:강판|철심)",
             r"토크\s*리플|토크\s*맥동|역\s*토크|역방향\s*회전\s*자계|진동|소음",
             r"공진|진상\s*콘덴서",
-            r"반사파|오버슈트|분포\s*정수|첫\s*번째\s*턴|턴\s*간|부분\s*방전|절연\s*(?:스트레스|열화)|서지|과전압",
-            r"축\s*전압|베어링\s*(?:전류|방전|손상)|(?<![a-z])edm(?![a-z])",
+            r"권선\s*(?:절연|스트레스|열화|분포)|절연\s*(?:스트레스|열화|파괴)|부분\s*방전|턴\s*간|첫\s*번째\s*턴|전압\s*오버슈트|서지\s*전압|(?:모터|전동기|동력|장거리)\s*케이블[^.,;\n]{0,20}반사파|반사파[^.,;\n]{0,20}(?:절연|권선|오버슈트|과전압|서지)",
+            r"축\s*전압|베어링\s*(?:전식|전류|방전|손상|부식)|bearing\s*current|(?<![a-z])edm(?![a-z])",
+            r"영상(?:분)?\s*고조파|3\s*n\s*차|중성선\s*(?:과전류|전류\s*(?:증가|집중|과다)|과열|소손)|변압기\s*(?:과열|순환\s*전류|델타|δ|Δ)",
         )
     )
     wrong_pat = re.compile(
@@ -167,10 +175,10 @@ def evaluate_imhe_04(answer_text: str) -> tuple[str, list[dict[str, int]]]:
     return _judge_anchor(
         answer_text,
         wrong_pat=wrong_pat,
-        satisfied=hits >= 2,
+        satisfied=hits >= 3,
         partial=hits >= 1,
         span_pat=re.compile(
-            r"동손|철손|표피\s*효과|근접\s*효과|히스테리시스|와전류|발열|토크\s*리플|토크\s*맥동|진동|소음|공진|반사파|오버슈트|턴\s*간|부분\s*방전|절연|축\s*전압|베어링|(?<![a-z])edm(?![a-z])"
+            r"동손|철손|표피\s*효과|근접\s*효과|히스테리시스|와전류|발열|토크\s*리플|토크\s*맥동|진동|소음|공진|반사파|오버슈트|턴\s*간|부분\s*방전|절연|권선|서지|축\s*전압|베어링|bearing\s*current|(?<![a-z])edm(?![a-z])|영상(?:분)?\s*고조파|3\s*n\s*차|중성선|변압기\s*(?:과열|순환\s*전류)"
         ),
     )
 
@@ -178,30 +186,45 @@ def evaluate_imhe_04(answer_text: str) -> tuple[str, list[dict[str, int]]]:
 def evaluate_imhe_05(answer_text: str) -> tuple[str, list[dict[str, int]]]:
     """IMHE-05: Instrumentation/comm/control malfunction impacts (CRC, retransmission, false trip)."""
     full = _norm(answer_text)
-    has_comm = bool(re.search(r"통신|crc|재송신|재전송|네트워크|network|노이즈\s*유도|아날로그|센서\s*신호", full))
-    has_trip = bool(re.search(r"오동작|불요\s*트립|급정거|가동률\s*저하|신호\s*차단|제어\s*입력", full))
+    has_comm = bool(re.search(r"통신|crc|재송신|재전송|재시도|retry|fext|next|네트워크|network|노이즈\s*유도|아날로그|센서\s*신호", full))
+    has_trip = bool(re.search(r"오동작|불요\s*트립|급정거|가동률\s*저하|신호\s*차단|제어\s*입력|채널\s*사용률\s*(?:증가|상승)|결정론적\s*통신\s*시간\s*미확보|실시간성\s*(?:저하|미확보)|통신\s*지연", full))
     return _judge_anchor(
         answer_text,
         wrong_pat=None,
         satisfied=has_comm and has_trip,
         partial=has_comm or has_trip,
-        span_pat=re.compile(r"통신|crc|재송신|재전송|오동작|급정거|불요\s*트립|가동률|센서"),
+        span_pat=re.compile(r"통신|crc|재송신|재전송|재시도|retry|fext|next|채널\s*사용률|결정론적\s*통신|오동작|급정거|불요\s*트립|가동률|센서"),
     )
 
 
 def evaluate_imhe_06(answer_text: str) -> tuple[str, list[dict[str, int]]]:
-    """IMHE-06: Modulation (SPWM/SVPWM/SHE) and reactor/filter mitigation (trade-offs)."""
+    """IMHE-06: Modulation (SPWM/SVPWM/SHE), input reactor/filter (grid emission suppression), and EMI/output filter mitigation."""
     full = _norm(answer_text)
     has_mod = bool(re.search(r"spwm|svpwm|she|programmed|선택적\s*고조파\s*소거|반송파|삼각파", full))
-    has_filt = bool(re.search(r"리액터|다중\s*펄스|12\s*펄스|18\s*펄스|afe|ahf|능동\s*(?:고조파\s*)?필터|수동\s*(?:고조파\s*)?필터|lpf|emc\s*(?:라인\s*)?필터|정현파\s*필터|sine\s*-?\s*wave|dv\s*/\s*dt\s*필터|공통\s*모드\s*초크|cm\s*초크|축\s*접지|절연\s*베어링|필터", full))
+    has_input_filt = bool(
+        re.search(
+            r"리액터|reactor|다중\s*펄스|12\s*펄스|18\s*펄스|afe|ahf|능동\s*(?:고조파\s*)?필터|수동\s*(?:고조파\s*)?필터|lpf",
+            full,
+        )
+    )
+    has_emi_out_filt = bool(
+        re.search(
+            r"emi\s*필터|emc\s*(?:라인\s*)?필터|cm\s*(?:[/·]\s*dm)?\s*초크|dm\s*초크|공통\s*모드\s*초크|차동\s*모드\s*초크|dv\s*/\s*dt\s*필터|정현파\s*(?:lc\s*)?필터|사인파\s*(?:lc\s*)?필터|sine\s*-?\s*wave",
+            full,
+        )
+    )
+    has_any_filt = has_input_filt or has_emi_out_filt or bool(re.search(r"필터", full))
+    spwm_wrong_pat = re.compile(
+        r"spwm.{0,30}(?:모든|전체)\s*고조파.{0,18}(?:완전히\s*)?(?:0|사라|제거)"
+    )
     return _judge_anchor(
         answer_text,
-        wrong_pat=re.compile(
-            r"spwm.{0,30}(?:모든|전체)\s*고조파.{0,18}(?:완전히\s*)?(?:0|사라|제거)"
+        wrong_pat=spwm_wrong_pat,
+        satisfied=has_mod and has_input_filt and has_emi_out_filt,
+        partial=has_mod or has_any_filt,
+        span_pat=re.compile(
+            r"spwm|svpwm|she|programmed|리액터|reactor|필터|emi\s*필터|초크|사인파|정현파|dv\s*/\s*dt|lpf|afe|12\s*펄스"
         ),
-        satisfied=has_mod and has_filt,
-        partial=has_mod or has_filt,
-        span_pat=re.compile(r"spwm|svpwm|she|programmed|리액터|필터|lpf|afe|12\s*펄스"),
     )
 
 
@@ -210,8 +233,8 @@ def evaluate_imhe_07(answer_text: str) -> tuple[str, list[dict[str, int]]]:
     full = _norm(answer_text)
     has_emc = bool(re.search(r"emc|emi|ems|적합\s*제품|내성|방출", full))
     has_wire = bool(re.search(r"트레이|세퍼레이터|격벽|직각|90\s*°|이격|거리\s*확보", full))
-    has_shield = bool(re.search(r"실드|shield|차폐|본딩|360\s*°|접지", full))
-    has_freq_gnd = bool(re.search(r"양단\s*접지|양단\s*360|360\s*°|고주파\s*본딩|주파수.{0,16}(?:한쪽|양단|접지)|그라운드\s*루프|ground\s*loop|한쪽\s*접지|단일\s*점\s*접지|근거리장|원거리장|1\s*/\s*d\s*\^?\s*[23]", full))
+    has_shield = bool(re.search(r"실드|shield|차폐|본딩|360\s*(?:°|도)|접지", full))
+    has_freq_gnd = bool(re.search(r"양단\s*접지|양단\s*360|360\s*(?:°|도)|고주파\s*본딩|주파수.{0,16}(?:한쪽|양단|접지)|그라운드\s*루프|ground\s*loop|한쪽\s*접지|단일\s*점\s*접지|근거리장|원거리장|1\s*/\s*d\s*\^?\s*[23]", full))
     wrong_pat = re.compile(
         r"p\s*=\s*k\s*/\s*p_?t\s*\^?\s*4|"
         r"(?:보호\s*접지|(?<![a-z])pe(?![a-z])).{0,22}(?:해제|제거|분리|떼어|끊어)(?:해|하|야|면\s*된|도\s*된)|"
@@ -223,5 +246,26 @@ def evaluate_imhe_07(answer_text: str) -> tuple[str, list[dict[str, int]]]:
         wrong_pat=wrong_pat,
         satisfied=sum((has_emc, has_wire, has_shield)) >= 3 and has_freq_gnd,
         partial=sum((has_emc, has_wire, has_shield)) >= 1,
-        span_pat=re.compile(r"emc|emi|ems|실드|shield|차폐|트레이|세퍼레이터|직각|본딩|접지|이격"),
+        span_pat=re.compile(r"emc|emi|ems|실드|shield|차폐|트레이|세퍼레이터|직각|본딩|360\s*(?:°|도)|접지|이격"),
+    )
+
+
+def evaluate_imhe_08(answer_text: str) -> tuple[str, list[dict[str, int]]]:
+    """IMHE-08: International standards & quantitative criteria (IEEE 519, IEC 61800-3, IEC 60034-17/25)."""
+    full = _norm(answer_text)
+    has_ieee519 = bool(re.search(r"ieee\s*(?:std\.?\s*)?519", full))
+    has_iec61800 = bool(re.search(r"iec\s*61800\s*[-–]?\s*3", full))
+    has_iec60034 = bool(re.search(r"iec\s*60034\s*[-–]?\s*(?:17|25)", full))
+    has_quant = bool(
+        re.search(
+            r"(?<![a-z])thd(?:_[vi])?(?![a-z])|(?<![a-z])tdd(?![a-z])|총\s*고조파\s*왜형률|전류\s*왜형률|전압\s*왜형률|범주\s*c\s*[1-4]|category\s*c\s*[1-4]|(?<![a-z])pcc(?![a-z])|공통\s*결합점|방출\s*한계|내성\s*기준",
+            full,
+        )
+    )
+    return _judge_anchor(
+        answer_text,
+        wrong_pat=None,
+        satisfied=(has_ieee519 and has_iec61800) or ((has_ieee519 or has_iec61800) and (has_quant or has_iec60034)),
+        partial=has_ieee519 or has_iec61800 or has_iec60034 or has_quant,
+        span_pat=re.compile(r"ieee\s*(?:std\.?\s*)?519|iec\s*61800\s*[-–]?\s*3|iec\s*60034\s*[-–]?\s*(?:17|25)|(?<![a-z])thd(?:_[vi])?(?![a-z])|(?<![a-z])tdd(?![a-z])|범주\s*c\s*[1-4]|category\s*c\s*[1-4]|(?<![a-z])pcc(?![a-z])|공통\s*결합점|왜형률|방출\s*한계|내성\s*기준"),
     )
