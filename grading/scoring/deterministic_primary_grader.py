@@ -257,6 +257,71 @@ def _apply_symbolic_formula_candidates(
     return output
 
 
+def _describe_binding_ceiling(score: dict[str, Any]) -> str | None:
+    """Return a concise explanation of the ceiling that reduced raw_score, if any."""
+    applied_ceiling = score.get("applied_ceiling")
+    raw_score = score.get("raw_score")
+    total = score.get("total_score")
+    if (
+        not isinstance(applied_ceiling, (int, float))
+        or isinstance(applied_ceiling, bool)
+        or not isinstance(raw_score, (int, float))
+        or isinstance(raw_score, bool)
+        or not isinstance(total, (int, float))
+        or isinstance(total, bool)
+    ):
+        return None
+    cap = float(applied_ceiling)
+    if float(raw_score) <= float(total) + 0.01 or abs(float(total) - cap) > 0.01:
+        return None
+
+    from grading.scoring.deterministic_score_engine import (
+        HIGH_SCORE_EVIDENCE_CEILING_RATIO,
+        NO_SATISFIED_NONFATAL_CEILING_RATIO,
+        PASS_EVIDENCE_CEILING_RATIO,
+    )
+
+    score_evidence = score.get("score_evidence") or {}
+    eligibility = (
+        score_evidence.get("high_score_eligibility") or {}
+        if isinstance(score_evidence, dict)
+        else {}
+    )
+    if isinstance(eligibility, dict) and eligibility.get("eligible") is False:
+        vol_cap = eligibility.get("effective_ceiling", eligibility.get("ceiling_when_ineligible"))
+        if isinstance(vol_cap, (int, float)) and abs(float(vol_cap) - cap) <= 0.01:
+            volume = score_evidence.get("volume") or {}
+            ascii_count = eligibility.get("ascii_equivalent_count", volume.get("ascii_equivalent_count"))
+            min_ascii = eligibility.get("minimum_ascii_equivalent_count")
+            depth_ev = eligibility.get("depth_evidence") or score_evidence.get("depth_evidence") or {}
+            missing_items = list(depth_ev.get("missing_items") or []) if isinstance(depth_ev, dict) else []
+            details = []
+            if isinstance(ascii_count, (int, float)) and isinstance(min_ascii, (int, float)):
+                details.append(f"ASCII 환산 {int(ascii_count)}자/{int(min_ascii)}자")
+            if missing_items:
+                details.append(f"미포함: {'·'.join(missing_items)}")
+            suffix = f"({', '.join(details)})" if details else ""
+            return f"분량·표현 상한 {cap:g}점{suffix}"
+
+    max_score = float(score.get("max_score") or 25.0)
+    if score.get("pass_evidence_eligible") is False and abs(max_score * PASS_EVIDENCE_CEILING_RATIO - cap) <= 0.01:
+        return f"합격 증거 기준 상한 {cap:g}점"
+    if (
+        score.get("high_score_evidence_eligible") is False
+        and abs(max_score * HIGH_SCORE_EVIDENCE_CEILING_RATIO - cap) <= 0.01
+    ):
+        return f"고득점 요구조건 상한 {cap:g}점"
+    if (
+        score.get("no_satisfied_nonfatal_ceiling_applied") is True
+        and abs(max_score * NO_SATISFIED_NONFATAL_CEILING_RATIO - cap) <= 0.01
+    ):
+        return f"충족 요건 없는 비치명 답안 상한 {cap:g}점"
+    auto_cap = score.get("maximum_automatic_score")
+    if isinstance(auto_cap, (int, float)) and abs(float(auto_cap) - cap) <= 0.01:
+        return f"일반 자동 점수 상한 {cap:g}점"
+    return f"상한 {cap:g}점"
+
+
 def _resolve_d_intent_llm_fn(
     d_intent_llm_fn: "Callable[[str], str] | None",
     *,
@@ -531,6 +596,8 @@ def grade_deterministically(
                     "status": "APPLIED", "score_effect": "replace_de",
                     "proposed_scores": proposed,
                     "effective_scores": {key: score["score_breakdown"][key] for key in proposed},
+                    "d_depth_cap_applied": bool(score.get("d_depth_cap_applied")),
+                    "d_depth_cap_reason": score.get("d_depth_cap_reason"),
                     "criteria": shadow["criteria"],
                     "interview_questions": shadow["interview_questions"],
                 })
@@ -585,7 +652,17 @@ def grade_deterministically(
                     "effective_total": score["total_score"],
                 }
     breakdown = [
-        {"layer_id": key[0], "item": key, "score": value, "max_score": maximum}
+        {
+            "layer_id": key[0],
+            "item": key,
+            "score": value,
+            "max_score": maximum,
+            **(
+                {"reason": score["d_depth_cap_reason"]}
+                if key == "D_engineering_judgment" and score.get("d_depth_cap_applied") and score.get("d_depth_cap_reason")
+                else {}
+            ),
+        }
         for key, value, maximum in (
             ("A_structure", score["score_breakdown"]["A_structure"], 3.0),
             ("B_requirement_completeness", score["score_breakdown"]["B_requirement_completeness"], 6.0),
@@ -613,6 +690,8 @@ def grade_deterministically(
     score_range = (
         f"{max(0.0, total - 0.5):.1f}~{min(upper_bound, total + 0.5):.1f}"
     )
+    raw_total = float(score.get("raw_score", total))
+    ceiling_desc = _describe_binding_ceiling(score)
     if requirements["fatal_or_core_error"]:
         summary = (
             "검증된 핵심 기술 오류가 확인되었습니다. 현장 적용과 답안 구조의 "
@@ -629,18 +708,32 @@ def grade_deterministically(
                 "LLM의 근거 제안이 채택되지 않아 교차 Topic의 결정론적 근거만으로 "
                 f"{total}/25.0점을 산정했습니다."
             )
-    else:
-        summary = (
-            f"외부 LLM 없이 Topic Pack과 공학 ontology의 결정론적 evidence로 "
-            f"{total}/25.0점을 산정했습니다."
-            if de_evaluation["status"] != "APPLIED" else
-            f"Topic Pack과 공학 ontology의 결정론적 A/B/C evidence로 "
-            f"{total}/25.0점을 산정했습니다."
-        )
-    if de_evaluation["status"] == "APPLIED":
+    elif de_evaluation["status"] == "APPLIED":
         provider_name = "CLOVA" if de_evaluation.get("provider") == "clova" else "Gemini Argon"
-        summary += f" A/B/C는 결정론적으로 유지하고, {provider_name}의 근거 검증된 D/E 제안을 반영했습니다."
-    elif de_evaluation["status"] == "FALLBACK":
+        if ceiling_desc is not None:
+            summary = (
+                f"결정론적 A/B/C와 {provider_name}의 근거 검증된 D/E를 합산한 "
+                f"원점수는 {raw_total:g}/25.0점이나, {ceiling_desc} 적용으로 "
+                f"최종 점수를 {total:g}/25.0점으로 산정했습니다."
+            )
+        else:
+            summary = (
+                f"결정론적 A/B/C와 {provider_name}의 근거 검증된 D/E를 합산해 "
+                f"최종 점수 {total:g}/25.0점을 산정했습니다."
+            )
+    else:
+        if ceiling_desc is not None:
+            summary = (
+                "외부 LLM 없이 Topic Pack과 공학 ontology의 결정론적 evidence로 산정한 "
+                f"A~E 원점수는 {raw_total:g}/25.0점이나, {ceiling_desc} 적용으로 "
+                f"최종 점수를 {total:g}/25.0점으로 산정했습니다."
+            )
+        else:
+            summary = (
+                "외부 LLM 없이 Topic Pack과 공학 ontology의 결정론적 evidence로 "
+                f"최종 점수 {total:g}/25.0점을 산정했습니다."
+            )
+    if de_evaluation["status"] == "FALLBACK":
         provider_name = "CLOVA" if de_evaluation.get("provider") == "clova" else "Gemini Argon"
         summary += f" {provider_name} D/E 평가가 유효하지 않아 기존 결정론적 D/E를 사용했습니다."
     if unresolved_claim_requirement_ids:

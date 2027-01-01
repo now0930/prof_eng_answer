@@ -143,6 +143,7 @@ def _default_d_prompt(
                 "Every evidence quote must appear verbatim inside answer_text and must not come from WRONG spans.",
                 "Use 15.0/25.0 as the passing reference line and reward only facts/judgments aligned with the question intent and answer claim (ignore off-intent items).",
                 "Evaluate D conservatively: reward concrete application conditions, operational countermeasures, and justified maintenance rationale; never award credit for claiming SIL compliance from self-diagnosis alone.",
+                "Reserve D >= 4.0/6.0 for answers that substantiate engineering judgments with quantitative criteria (e.g., THD/TDD %, cost/loss comparisons), structured tradeoff tables/diagrams, or explicit verification bounds; keep concise prose-only answers without those artifacts in 2.5~3.5/6.0.",
             ],
             "intent_contract": intent_contract,
             "d_baseline": d_baseline,
@@ -455,6 +456,23 @@ def apply_d_intent_to_grade(
     out["qualitative_d_intent_evaluation"] = eval_meta
     delta = float(eval_meta.get("delta") or 0.0)
     d_effective = float(eval_meta.get("d_effective") if eval_meta.get("d_effective") is not None else d_baseline)
+
+    det_meta = out.get("deterministic_score")
+    if isinstance(det_meta, dict) and delta > 0.0:
+        cap_raw = det_meta.get("d_depth_cap_value")
+        if (
+            isinstance(cap_raw, (int, float))
+            and not isinstance(cap_raw, bool)
+            and d_effective > float(cap_raw)
+        ):
+            d_effective = max(d_baseline, float(cap_raw))
+            delta = round(d_effective - d_baseline, 2)
+            eval_meta["d_effective"] = d_effective
+            eval_meta["delta"] = delta
+            if delta == 0.0:
+                eval_meta["status"] = "UNCHANGED"
+                eval_meta["score_effect"] = "none"
+            out["qualitative_d_intent_evaluation"] = eval_meta
 
     if delta != 0.0 and isinstance(breakdown_rows, list):
         new_breakdown = []
