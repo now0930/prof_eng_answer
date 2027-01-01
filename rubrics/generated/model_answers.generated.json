@@ -1,5 +1,5 @@
 {
-  "version": "sha256-970061fe5afc22f41ae3fac6cb9057213297ee217467df7406caa8609869d5a8-generated-topic-pack-model-answers",
+  "version": "sha256-a639d4791cafdeff2aac81489ee7960f2813bcf2e3d029fd6abf89d716b7e971-generated-topic-pack-model-answers",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.model_answers.v1",
   "source": "rubrics/topic_packs/*/model_answer.json",
@@ -20388,7 +20388,8 @@
             "imhe_04_motor_and_power_system_impacts",
             "imhe_05_instrumentation_comm_control_malfunction_impacts",
             "imhe_06_source_and_modulation_filter_mitigation",
-            "imhe_07_wiring_shielding_grounding_emc_installation_mitigation"
+            "imhe_07_wiring_shielding_grounding_emc_installation_mitigation",
+            "imhe_08_standards_and_quantitative_criteria"
           ]
         },
         {
@@ -20400,7 +20401,8 @@
             "imhe_04_motor_and_power_system_impacts",
             "imhe_05_instrumentation_comm_control_malfunction_impacts",
             "imhe_06_source_and_modulation_filter_mitigation",
-            "imhe_07_wiring_shielding_grounding_emc_installation_mitigation"
+            "imhe_07_wiring_shielding_grounding_emc_installation_mitigation",
+            "imhe_08_standards_and_quantitative_criteria"
           ]
         }
       ],
@@ -20415,7 +20417,7 @@
         },
         {
           "section": "2. 결합경로 및 설비 영향",
-          "intent": "전도·유도·용량·방사·누화 경로를 거쳐 전동기·계통(동손 vs 철손 및 모터/케이블 구분, 토크 리플·공진·반사파 오버슈트 절연 스트레스와 손실 인과 구분·베어링 EDM)과 통신·제어(CRC 재전송·오동작)에 미치는 영향을 분석한다.",
+          "intent": "전도·유도·용량·방사·누화 경로를 거쳐 전동기·계통(동손 vs 철손 및 모터/케이블 구분, 정상분 6k+1 슬립·토크 리플, 영상분 3n 중성선 과전류·변압기 과열, 반사파 서지 권선 절연 열화·부분방전과 손실 인과 구분, 베어링 전식/EDM)과 통신·제어(CRC 재전송·오동작)에 미치는 영향을 분석한다.",
           "anchor_refs": [
             "imhe_03_coupling_paths_conducted_inductive_capacitive_radiated",
             "imhe_04_motor_and_power_system_impacts",
@@ -20424,7 +20426,7 @@
         },
         {
           "section": "3. 저감 대책 (발생원·변조·필터·배선·접지)",
-          "intent": "SPWM/SVPWM/SHE, 리액터·AFE·고조파/EMC/dv/dt 필터와 EMC 적합기기, 주파수별 차폐 본딩, 트레이 분리·직각 교차, PE 유지를 제시한다.",
+          "intent": "SPWM/SVPWM/SHE, 입력 리액터·AFE·고조파 필터(계통 고조파 유출 억제), EMI 필터(CM/DM 초크)·출력 dv/dt·정현파(사인파) 필터와 EMC 적합기기, 실드 케이블 360° 본딩, 트레이 분리·직각 교차, PE 유지를 제시한다.",
           "anchor_refs": [
             "imhe_06_source_and_modulation_filter_mitigation",
             "imhe_07_wiring_shielding_grounding_emc_installation_mitigation"
@@ -20432,26 +20434,28 @@
         },
         {
           "section": "4. 결론 및 현장 적용 판단",
-          "intent": "사전 EMC 설계의 경제성과 필터 공간·손실·비용 트레이드오프 및 시운전 검증을 요약한다.",
+          "intent": "사전 EMC 설계의 경제성, 필터 공간·손실·비용 트레이드오프, IEEE 519·IEC 61800-3 정량 기준 및 시운전 검증을 요약한다.",
           "anchor_refs": [
             "imhe_06_source_and_modulation_filter_mitigation",
-            "imhe_07_wiring_shielding_grounding_emc_installation_mitigation"
+            "imhe_07_wiring_shielding_grounding_emc_installation_mitigation",
+            "imhe_08_standards_and_quantitative_criteria"
           ]
         }
       ],
       "high_score_points": [
-        "입력 6-펄스 정류(5·7·11·13차) 고조파와 출력 PWM 고조파 및 dv/dt·di/dt·공통모드 전압 EMI 원인을 구분한다.",
-        "전도·유도·용량·방사 결합경로와 전동기/전력계통 영향(발열·토크 리플·공진·반사파·베어링 EDM) 및 통신/계장 영향을 균형 있게 다룬다.",
+        "입력 6-펄스 정류 특성 고조파(6k±1: 5·7·11·13차, 영상분 3n 구분)와 출력 PWM 고조파 및 dv/dt·di/dt·공통모드 전압 EMI 원인을 구분한다.",
+        "전도·유도·용량·방사 결합경로와 전동기/전력계통 영향(발열·정상분/역상분 토크 리플·영상분 3n 중성선 과전류/변압기 과열·공진·권선 절연 열화/부분방전·베어링 전식 EDM) 및 통신/계장 영향을 균형 있게 다룬다.",
         "동손(도체 I²R, 표피·근접효과)과 철손(철심 히스테리시스·와전류; 일반 전력 케이블은 해당 없음) 및 반사파 오버슈트(첫 번째 턴 전압 집중·절연 스트레스)와 고주파 동손·철손 증가의 물리적 인과를 구분한다.",
-        "입력단 저감(AC/DC 리액터·다중펄스·AFE·AHF)과 출력단 저감(dv/dt·정현파 LC·CM 초크·축 접지)의 역할을 위치·고조파 차수 기준으로 분리하고 공간·손실·비용 트레이드오프를 제시한다.",
-        "저주파 ground loop 방지(한쪽 접지)와 고주파 VFD EMI 차폐(360° 양단 본딩)를 구분하고 보호접지(PE) 유지를 명시한다."
+        "입력단 저감(AC/DC 리액터·다중펄스·AFE·AHF: 정류부 고조파의 계통 유출 억제·파형 개선)과 출력단/EMI 전용 대책(EMI 필터 CM/DM 초크·dv/dt·정현파/사인파 LC 필터·축 접지)의 역할을 분리하고 공간·손실·비용 트레이드오프를 제시한다.",
+        "저주파 ground loop 방지(한쪽 접지)와 고주파 VFD EMI 차폐(실드 케이블 360° 양단 본딩)를 구분하고 보호접지(PE) 유지 및 국제 규격(IEEE 519 THD/TDD, IEC 61800-3 C1~C4) 정량 검증을 명시한다."
       ],
       "common_missing_points": [
-        "통신 노이즈·누화만 다루고 전동기 발열·토크 리플·반사파 절연 스트레스·베어링 EDM 영향을 누락한다.",
+        "6-펄스 특성 고조파를 5·6·11·13차(6차 포함)로 오기하거나 정상분(6n+1) 고조파가 목표 속도보다 빠르게 구동한다고 오해한다.",
+        "영상분(3n: 3·6·9차) 중성선 과전류·변압기 과열, 베어링 전식(Bearing Current/EDM), 권선 절연 열화(서지 전압/부분방전)를 누락한다.",
+        "입력단 리액터/필터의 핵심 목적을 계통 유출 억제가 아닌 외부 고조파 유입 방지로 혼동한다.",
+        "EMI 전용 대책(CM/DM 초크 EMI 필터, dv/dt·사인파 필터, 실드 케이블 360° 본딩)과 국제 규격(IEEE 519, IEC 61800-3)을 누락한다.",
         "동손과 철손(모터 vs 케이블)을 구분하지 않거나 반사파 전압 오버슈트를 곧바로 동손·철손 증가와 동일시한다.",
-        "반도체 스위칭(dv/dt·di/dt) 대신 기계 접점 스파크로 EMI 원인을 잘못 설명한다.",
-        "입력 6-펄스 정류기(6k±1) 고조파와 리액터/AFE/dv/dt 필터 대책을 빠뜨린다.",
-        "고주파 VFD 환경에서도 차폐 케이블을 무조건 한쪽만 접지해야 한다고 단정한다."
+        "반도체 스위칭(dv/dt·di/dt) 대신 기계 접점 스파크로 EMI 원인을 잘못 설명하거나 고주파 VFD 차폐를 무조건 한쪽만 접지해야 한다고 단정한다."
       ],
       "routing_aliases": [
         "유도전동기 인버터 고조파 전자파 간섭",
@@ -20465,12 +20469,14 @@
         "유도전동기 인버터 고조파 6펄스 정류 6k±1",
         "반도체 고속 스위칭 dv/dt di/dt 공통모드 전압",
         "결합경로 전도 유도 용량 방사 누화 crosstalk",
-        "전동기 발열 토크리플 공진 반사파 베어링 EDM",
-        "리액터 AFE EMC 필터 360도 본딩 트레이 분리 직각 교차"
+        "영상분 3n 중성선 과전류 베어링 전식 EDM 권선 절연 열화",
+        "리액터 AFE EMI 필터 CM DM 초크 dv/dt 사인파 필터 360도 본딩",
+        "IEEE 519 THD TDD IEC 61800-3 EMC C1 C4"
       ],
       "revision_notes": [
         "유도전동기 인버터 구동 고조파·EMI 발생 원인·영향·저감 대책 managed Topic Pack v1",
-        "v2: 동손·철손(모터 vs 케이블), 반사파 오버슈트와 동손·철손 증가 인과 구분, 입력/출력 저감 역할 분리 반영"
+        "v2: 동손·철손(모터 vs 케이블), 반사파 오버슈트와 동손·철손 증가 인과 구분, 입력/출력 저감 역할 분리 반영",
+        "v3: imhe_08(IEEE 519/IEC 61800-3 정량 기준) 추가, 영상분(3n)·베어링 전식·권선 절연 열화·EMI 전용 필터 및 E006~E008 오개념 반영"
       ],
       "id": "inverter_motor_drive_harmonics_emi_causes_impacts_mitigation_COMPARE_v1",
       "title": "유도전동기 인버터 구동의 고조파 및 전자파 간섭(EMI) 발생 원인, 설비 영향과 저감 대책",
@@ -20491,30 +20497,32 @@
       ],
       "model_answer_outline": [
         "입력 6-펄스 정류(6k±1) 및 출력 PWM 고조파와 고속 스위칭(dv/dt, di/dt, 기생 공진, 공통모드 전압) EMI 원인을 분리한다.",
-        "전도·유도·용량·방사·누화 경로를 거쳐 전동기·계통(동손 vs 철손 및 모터/케이블 구분, 토크 리플·공진·반사파 오버슈트 절연 스트레스와 손실 인과 구분·베어링 EDM)과 통신·제어(CRC 재전송·오동작)에 미치는 영향을 분석한다.",
-        "SPWM/SVPWM/SHE, 리액터·AFE·고조파/EMC/dv/dt 필터와 EMC 적합기기, 주파수별 차폐 본딩, 트레이 분리·직각 교차, PE 유지를 제시한다.",
-        "사전 EMC 설계의 경제성과 필터 공간·손실·비용 트레이드오프 및 시운전 검증을 요약한다."
+        "전도·유도·용량·방사·누화 경로를 거쳐 전동기·계통(동손 vs 철손 및 모터/케이블 구분, 정상분 6k+1 슬립·토크 리플, 영상분 3n 중성선 과전류·변압기 과열, 반사파 서지 권선 절연 열화·부분방전과 손실 인과 구분, 베어링 전식/EDM)과 통신·제어(CRC 재전송·오동작)에 미치는 영향을 분석한다.",
+        "SPWM/SVPWM/SHE, 입력 리액터·AFE·고조파 필터(계통 고조파 유출 억제), EMI 필터(CM/DM 초크)·출력 dv/dt·정현파(사인파) 필터와 EMC 적합기기, 실드 케이블 360° 본딩, 트레이 분리·직각 교차, PE 유지를 제시한다.",
+        "사전 EMC 설계의 경제성, 필터 공간·손실·비용 트레이드오프, IEEE 519·IEC 61800-3 정량 기준 및 시운전 검증을 요약한다."
       ],
       "high_score_features": [
-        "입력 6-펄스 정류(5·7·11·13차) 고조파와 출력 PWM 고조파 및 dv/dt·di/dt·공통모드 전압 EMI 원인을 구분한다.",
-        "전도·유도·용량·방사 결합경로와 전동기/전력계통 영향(발열·토크 리플·공진·반사파·베어링 EDM) 및 통신/계장 영향을 균형 있게 다룬다.",
+        "입력 6-펄스 정류 특성 고조파(6k±1: 5·7·11·13차, 영상분 3n 구분)와 출력 PWM 고조파 및 dv/dt·di/dt·공통모드 전압 EMI 원인을 구분한다.",
+        "전도·유도·용량·방사 결합경로와 전동기/전력계통 영향(발열·정상분/역상분 토크 리플·영상분 3n 중성선 과전류/변압기 과열·공진·권선 절연 열화/부분방전·베어링 전식 EDM) 및 통신/계장 영향을 균형 있게 다룬다.",
         "동손(도체 I²R, 표피·근접효과)과 철손(철심 히스테리시스·와전류; 일반 전력 케이블은 해당 없음) 및 반사파 오버슈트(첫 번째 턴 전압 집중·절연 스트레스)와 고주파 동손·철손 증가의 물리적 인과를 구분한다.",
-        "입력단 저감(AC/DC 리액터·다중펄스·AFE·AHF)과 출력단 저감(dv/dt·정현파 LC·CM 초크·축 접지)의 역할을 위치·고조파 차수 기준으로 분리하고 공간·손실·비용 트레이드오프를 제시한다.",
-        "저주파 ground loop 방지(한쪽 접지)와 고주파 VFD EMI 차폐(360° 양단 본딩)를 구분하고 보호접지(PE) 유지를 명시한다."
+        "입력단 저감(AC/DC 리액터·다중펄스·AFE·AHF: 정류부 고조파의 계통 유출 억제·파형 개선)과 출력단/EMI 전용 대책(EMI 필터 CM/DM 초크·dv/dt·정현파/사인파 LC 필터·축 접지)의 역할을 분리하고 공간·손실·비용 트레이드오프를 제시한다.",
+        "저주파 ground loop 방지(한쪽 접지)와 고주파 VFD EMI 차폐(실드 케이블 360° 양단 본딩)를 구분하고 보호접지(PE) 유지 및 국제 규격(IEEE 519 THD/TDD, IEC 61800-3 C1~C4) 정량 검증을 명시한다."
       ],
       "low_score_patterns": [
-        "통신 노이즈·누화만 다루고 전동기 발열·토크 리플·반사파 절연 스트레스·베어링 EDM 영향을 누락한다.",
+        "6-펄스 특성 고조파를 5·6·11·13차(6차 포함)로 오기하거나 정상분(6n+1) 고조파가 목표 속도보다 빠르게 구동한다고 오해한다.",
+        "영상분(3n: 3·6·9차) 중성선 과전류·변압기 과열, 베어링 전식(Bearing Current/EDM), 권선 절연 열화(서지 전압/부분방전)를 누락한다.",
+        "입력단 리액터/필터의 핵심 목적을 계통 유출 억제가 아닌 외부 고조파 유입 방지로 혼동한다.",
+        "EMI 전용 대책(CM/DM 초크 EMI 필터, dv/dt·사인파 필터, 실드 케이블 360° 본딩)과 국제 규격(IEEE 519, IEC 61800-3)을 누락한다.",
         "동손과 철손(모터 vs 케이블)을 구분하지 않거나 반사파 전압 오버슈트를 곧바로 동손·철손 증가와 동일시한다.",
-        "반도체 스위칭(dv/dt·di/dt) 대신 기계 접점 스파크로 EMI 원인을 잘못 설명한다.",
-        "입력 6-펄스 정류기(6k±1) 고조파와 리액터/AFE/dv/dt 필터 대책을 빠뜨린다.",
-        "고주파 VFD 환경에서도 차폐 케이블을 무조건 한쪽만 접지해야 한다고 단정한다."
+        "반도체 스위칭(dv/dt·di/dt) 대신 기계 접점 스파크로 EMI 원인을 잘못 설명하거나 고주파 VFD 차폐를 무조건 한쪽만 접지해야 한다고 단정한다."
       ],
       "field_connection_points": [
         "유도전동기 인버터 고조파 6펄스 정류 6k±1",
         "반도체 고속 스위칭 dv/dt di/dt 공통모드 전압",
         "결합경로 전도 유도 용량 방사 누화 crosstalk",
-        "전동기 발열 토크리플 공진 반사파 베어링 EDM",
-        "리액터 AFE EMC 필터 360도 본딩 트레이 분리 직각 교차"
+        "영상분 3n 중성선 과전류 베어링 전식 EDM 권선 절연 열화",
+        "리액터 AFE EMI 필터 CM DM 초크 dv/dt 사인파 필터 360도 본딩",
+        "IEEE 519 THD TDD IEC 61800-3 EMC C1 C4"
       ],
       "source_schema_version": "topic_pack.model_answer.v1"
     },

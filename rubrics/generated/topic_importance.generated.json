@@ -1,5 +1,5 @@
 {
-  "version": "sha256-970061fe5afc22f41ae3fac6cb9057213297ee217467df7406caa8609869d5a8-generated-topic-pack-importance",
+  "version": "sha256-a639d4791cafdeff2aac81489ee7960f2813bcf2e3d029fd6abf89d716b7e971-generated-topic-pack-importance",
   "subject": "industrial_instrumentation_control",
   "schema_version": "generated.topic_importance.v1",
   "source": "rubrics/topic_packs/*/topic_importance.json",
@@ -1469,14 +1469,15 @@
       "selection_importance": "HIGH",
       "question_type": "DIAGNOSIS_ACTION",
       "high_band_unlock_conditions": [
-        "입력 비선형 6-펄스 정류 고조파와 출력 PWM 고조파 및 dv/dt·di/dt·공통모드 전압 EMI 원인을 명확히 구분한다.",
-        "전동기·전력계통 영향(동손·철손 및 모터/케이블 구분, 반사파 오버슈트 절연 스트레스와 손실 인과 구분, 토크 리플, 공진, 베어링 EDM)과 계장·통신 영향(CRC 재전송·오동작)을 함께 제시한다.",
-        "입력단(리액터·다중펄스/AFE·AHF)과 출력단(dv/dt·정현파 LC·CM 초크) 역할을 분리하고 주파수별 차폐 접지(고주파 360° 양단 본딩 vs 저주파 루프), 트레이 분리·직각 교차·PE 유지를 통합 설계한다."
+        "입력 비선형 6-펄스 정류 고조파(6k±1: 5·7·11·13차, 영상분 3n 구분)와 출력 PWM 고조파 및 dv/dt·di/dt·공통모드 전압 EMI 원인을 명확히 구분한다.",
+        "전동기·전력계통 영향(동손·철손 및 모터/케이블 구분, 정상분 6k+1 슬립·토크 리플, 영상분 3n 중성선 과전류·변압기 과열, 반사파 서지 권선 절연 열화·부분방전과 손실 인과 구분, 공진, 베어링 전식/EDM)과 계장·통신 영향(CRC 재전송·오동작)을 함께 제시한다.",
+        "입력단(리액터·다중펄스/AFE·AHF: 계통 고조파 유출 억제)과 출력단/EMI 전용(EMI 필터 CM/DM 초크·dv/dt·정현파/사인파 LC·축 접지) 역할을 분리하고 실드 케이블 360° 양단 본딩 vs 저주파 루프, 트레이 분리·직각 교차·PE 유지 및 IEEE 519·IEC 61800-3 정량 기준을 통합 설계한다."
       ],
-      "note": "A/B/C는 imhe_01~imhe_07 Fact와 IMHE-E001~E005 오답 규칙으로 결정론적 평가하고, D/E는 원인-경로-영향-대책 연계성 및 현장 적용 트레이드오프를 정성 평가한다.",
+      "note": "A/B/C는 imhe_01~imhe_08 Fact와 IMHE-E001~E008 오답 규칙으로 결정론적 평가하고, D/E는 원인-경로-영향-대책 연계성, 규격 정량 검증 및 현장 적용 트레이드오프를 정성 평가한다.",
       "revision_notes": [
         "유도전동기 인버터 구동 고조파·EMI Topic Pack v1",
-        "v2: 동손·철손(모터 vs 케이블) 및 반사파 오버슈트 인과 구분, IMHE-E005 추가"
+        "v2: 동손·철손(모터 vs 케이블) 및 반사파 오버슈트 인과 구분, IMHE-E005 추가",
+        "v3: imhe_08(IEEE 519/IEC 61800-3) 추가, 영상분(3n)·베어링 전식·권선 절연 열화·EMI 전용 필터 및 IMHE-E006~E008 추가"
       ]
     },
     {

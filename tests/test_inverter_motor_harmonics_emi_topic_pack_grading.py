@@ -226,3 +226,184 @@ def test_zero_ontology_alias_collisions() -> None:
                 key = normalize_text(term)
                 assert key not in ont_idx, (anchor["anchor_id"], field, term)
                 assert key not in all_ont, (anchor["anchor_id"], field, term)
+
+
+@pytest.mark.parametrize(
+    "wrong_sentence,target_error_req,expected_code",
+    [
+        (
+            "AC 전원을 만드는 과정에서 5, 6, 11, 13의 고조파가 문제이다.",
+            "imhe_err_wrong_characteristic_harmonic_order",
+            "IMHE_WRONG_HARMONIC_ORDER_6TH",
+        ),
+        (
+            "정상 고조파는 6n+1의 차수를 갖으며 목표 속도보다 빠르게 설비를 구동시킨다.",
+            "imhe_err_positive_seq_harmonic_overspeed",
+            "IMHE_POSITIVE_SEQ_HARMONIC_OVERSPEED",
+        ),
+        (
+            "인버터 입력단에 외부 고조파 유입 방지 위해 리액터와 LPF를 적용한다.",
+            "imhe_err_input_filter_role_confusion",
+            "IMHE_INPUT_FILTER_ROLE_CONFUSION",
+        ),
+    ],
+)
+def test_v3_session_errors_trigger_wrong_and_invariant_finding(
+    wrong_sentence: str,
+    target_error_req: str,
+    expected_code: str,
+) -> None:
+    bad = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text=wrong_sentence,
+        qualitative_de_mode="off",
+    )
+    bad_rows = {row["requirement_id"]: row for row in bad["requirements"]}
+    assert target_error_req in bad_rows
+    assert bad_rows[target_error_req]["status"] == "WRONG"
+    assert bad_rows[target_error_req].get("evidence_text")
+    assert isinstance(bad_rows[target_error_req].get("source_span"), dict)
+    finding_codes = {
+        row["invariant_code"]
+        for row in bad["logic_check_evaluation"]["findings"]
+    }
+    assert expected_code in finding_codes
+
+    safe = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text=f"오해 예시: '{wrong_sentence}' 라고 볼 수 없다.",
+        qualitative_de_mode="off",
+    )
+    assert target_error_req not in _status_map(safe)
+    safe_codes = {
+        row["invariant_code"]
+        for row in safe["logic_check_evaluation"]["findings"]
+    }
+    assert expected_code not in safe_codes
+
+
+def test_v3_separated_errors_preserve_positive_credit_and_realistic_ceiling() -> None:
+    mixed_answer = (
+        "1. 발생 원인\n"
+        "IGBT 고속 스위칭과 Commutation 과정에서 I = C \\frac{dv}{dt}로 과도 전류가 흐른다.\n"
+        "AC 전원을 만드는 과정에서 5, 6, 11, 13의 고조파가 문제이다.\n"
+        "2. 설비 영향\n"
+        "유도전동기에는 동손과 철손이 발생한다.\n"
+        "정상 고조파는 6n+1의 차수를 갖으며 목표 속도보다 빠르게 설비를 구동시킨다.\n"
+        "역상 고조파는 6n-1의 차수로 역방향 토크와 발열을 유발한다.\n"
+        "평행 배선 crosstalk, FEXT, NEXT와 반사파로 통신 채널 노이즈가 증가한다.\n"
+        "유선 채널에서 CRC와 재시도 증가로 채널 사용률이 상승해 CAN 통신의 결정론적 통신 시간 미확보가 발생한다.\n"
+        "3. 저감 대책\n"
+        "구형파 대신 삼각파와 정현파로 PWM을 적용하고 선택적 고조파 소거(SHE)를 검토한다.\n"
+        "인버터 입력단에 외부 고조파 유입 방지 위해 리액터와 LPF를 적용한다.\n"
+        "EMI는 거리에 따라 줄어드므로 일정 거리 이격 시공한다.\n"
+        "4. 상황에 맞는 대안 비교\n"
+        "투자 비용, 적용 환경, 보전성, 공간 등 여러 관점에서 비교한다."
+    )
+    grade = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text=mixed_answer,
+        qualitative_de_mode="off",
+    )
+    statuses = _status_map(grade)
+    c_score = next(
+        row["score"] for row in grade["breakdown"] if row["item"] == "C_fact_correctness"
+    )
+    assert grade["requirement_summary"]["WRONG"] == 3
+    assert grade["requirement_summary"]["SATISFIED"] == 2
+    assert statuses["imhe_02_emi_generation_high_dvdt_didt_and_common_mode"] == "SATISFIED"
+    assert statuses["imhe_05_instrumentation_comm_control_malfunction_impacts"] == "SATISFIED"
+    assert statuses["imhe_01_harmonic_generation_rectifier_and_pwm_switching"] == "PARTIAL"
+    assert statuses["imhe_04_motor_and_power_system_impacts"] == "PARTIAL"
+    assert statuses["imhe_06_source_and_modulation_filter_mitigation"] == "PARTIAL"
+    assert statuses["imhe_08_standards_and_quantitative_criteria"] == "MISSING"
+    assert 3.5 <= c_score <= 4.5
+    assert grade["deterministic_score"]["applied_ceiling"] == pytest.approx(14.5)
+    assert 11.0 <= grade["total_score"] <= 12.5
+
+
+def test_v3_safe_contexts_do_not_trigger_false_positives() -> None:
+    answer = (
+        "3상 6-펄스 정류기 특성 고조파는 5, 7, 11, 13차이며 "
+        "3, 6, 9차는 영상분(3n) 고조파로 중성선 과전류와 변압기 과열을 유발한다.\n"
+        "인버터 입력단 리액터는 정류부 발생 고조파의 계통 유출 억제가 핵심 목적이며 "
+        "부수적으로 외부 고조파 유입 방지 효과도 있다."
+    )
+    grade = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text=answer,
+        qualitative_de_mode="off",
+    )
+    statuses = _status_map(grade)
+    assert statuses["imhe_01_harmonic_generation_rectifier_and_pwm_switching"] != "WRONG"
+    assert statuses["imhe_04_motor_and_power_system_impacts"] != "WRONG"
+    assert statuses["imhe_06_source_and_modulation_filter_mitigation"] != "WRONG"
+    assert grade["logic_check_evaluation"]["findings"] == []
+
+
+def test_v3_coverage_and_standards_anchor_sensitivity() -> None:
+    # Bare communication-line reflected wave + copper/iron loss does not satisfy imhe_04.
+    partial_motor = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text=(
+            "유도전동기에는 동손과 철손이 있다.\n"
+            "반사파를 유발하여 설비 통신 채널에 노이즈가 증가한다."
+        ),
+        qualitative_de_mode="off",
+    )
+    assert _status_map(partial_motor)["imhe_04_motor_and_power_system_impacts"] == "PARTIAL"
+
+    # Adding zero-sequence 3n + winding insulation degradation + bearing current/EDM satisfies imhe_04.
+    full_motor = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text=(
+            "유도전동기에는 동손과 철손이 있다.\n"
+            "영상분(3n: 3·6·9차) 고조파가 중성선 과전류와 변압기 과열을 유발한다.\n"
+            "서지 전압과 부분방전으로 권선 절연 열화가 발생하고 베어링 전식(EDM) 손상이 생긴다."
+        ),
+        qualitative_de_mode="off",
+    )
+    assert _status_map(full_motor)["imhe_04_motor_and_power_system_impacts"] == "SATISFIED"
+
+    # Bare SPWM + LPF is PARTIAL on imhe_06.
+    partial_filter = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text="SPWM과 LPF 필터를 적용한다.",
+        qualitative_de_mode="off",
+    )
+    assert _status_map(partial_filter)["imhe_06_source_and_modulation_filter_mitigation"] == "PARTIAL"
+
+    # Adding input reactor + EMI filter (CM/DM choke) / dv/dt / sine-wave filter satisfies imhe_06.
+    full_filter = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text=(
+            "SPWM 변조와 입력 리액터(계통 유출 억제), "
+            "EMI 필터(CM/DM 초크), 출력 dv/dt 필터 및 사인파 필터를 적용한다."
+        ),
+        qualitative_de_mode="off",
+    )
+    assert _status_map(full_filter)["imhe_06_source_and_modulation_filter_mitigation"] == "SATISFIED"
+
+    # Omitting standards marks imhe_08 MISSING and lowers B score relative to citing IEEE 519 + IEC 61800-3.
+    without_std = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text="SPWM 변조와 입력 리액터, EMI 필터(CM/DM 초크), 출력 dv/dt 필터를 적용한다.",
+        qualitative_de_mode="off",
+    )
+    with_std = grade_deterministically(
+        question_text=MAIN_QUESTION,
+        answer_text=(
+            "SPWM 변조와 입력 리액터, EMI 필터(CM/DM 초크), 출력 dv/dt 필터를 적용한다.\n"
+            "고조파는 IEEE 519(PCC 기준 THD/TDD), EMC는 IEC 61800-3(범주 C1~C4) 기준으로 검증한다."
+        ),
+        qualitative_de_mode="off",
+    )
+    assert _status_map(without_std)["imhe_08_standards_and_quantitative_criteria"] == "MISSING"
+    assert _status_map(with_std)["imhe_08_standards_and_quantitative_criteria"] == "SATISFIED"
+    b_without = next(
+        row["score"] for row in without_std["breakdown"] if row["item"] == "B_requirement_completeness"
+    )
+    b_with = next(
+        row["score"] for row in with_std["breakdown"] if row["item"] == "B_requirement_completeness"
+    )
+    assert b_with > b_without

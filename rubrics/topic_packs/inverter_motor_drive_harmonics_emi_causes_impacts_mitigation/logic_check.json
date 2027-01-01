@@ -2,7 +2,7 @@
   "topic_id": "inverter_motor_drive_harmonics_emi_causes_impacts_mitigation",
   "title": "유도전동기 인버터 구동의 고조파 및 전자파 간섭(EMI) 발생 원인, 설비 영향과 저감 대책",
   "deterministic_checks": {
-    "enabled": false,
+    "enabled": true,
     "difficulty_profile": "FIELD_APPLICATION",
     "topic_name": "유도전동기 인버터 구동의 고조파 및 전자파 간섭(EMI) 발생 원인, 설비 영향과 저감 대책",
     "topic_aliases": [
@@ -15,21 +15,68 @@
     ],
     "question_type": "DIAGNOSIS_ACTION",
     "fatal_checks": [],
-    "major_checks": [],
+    "major_checks": [
+      {
+        "id": "imhe_e006_wrong_characteristic_harmonic_order",
+        "severity": "major",
+        "message": "3상 6-펄스 정류기 특성 고조파 차수를 5·6·11·13차(6차 포함)로 잘못 서술함.",
+        "description": "6th harmonic misclassified as a 6-pulse characteristic harmonic order",
+        "correct_rule": "3상 6-펄스 정류기 특성 고조파는 6k±1(5·7·11·13차)이며 6차(3n)는 영상분 고조파로 특성 고조파가 아니다.",
+        "recommended_ceiling": 15,
+        "wrong_patterns": [
+          "(?<!\\d)5\\s*차?\\s*[,·/\\s]+\\s*6\\s*차?\\s*[,·/\\s]+\\s*11\\s*차?(?:\\s*[,·/\\s]+\\s*13\\s*차?)?[^.,;\\n]{0,18}고조파(?!\\s*(?:가\\s*아니|아님|는\\s*오류|는\\s*틀))",
+          "고조파[^.,;\\n]{0,24}(?<!\\d)5\\s*차?\\s*[,·/\\s]+\\s*6\\s*차?\\s*[,·/\\s]+\\s*11\\s*차?(?!\\s*(?:가\\s*아니|아님|는\\s*오류|는\\s*틀))",
+          "(?:6\\s*[-–]?\\s*펄스|6\\s*[kn]\\s*[±+-]\\s*1|특성\\s*고조파)[^.,;\\n]{0,20}(?<!3[,·/])(?<!3[,·/]\\s)(?<!\\d)6\\s*차[^.,;\\n]{0,14}(?:가\\s*특성|에\\s*해당|로\\s*발생|가\\s*문제|가\\s*대표|이다|임)(?!\\s*(?:가\\s*아니|아님|않))"
+        ],
+        "examples_or_patterns": [
+          "AC 전원을 만드는 과정에서 5, 6, 11, 13의 고조파가 문제이다."
+        ]
+      },
+      {
+        "id": "imhe_e007_positive_sequence_harmonic_overspeed_drive",
+        "severity": "major",
+        "message": "정상분 고조파(6n+1)가 목표 속도보다 빠르게 설비를 구동한다고 잘못 서술함.",
+        "description": "Positive-sequence harmonic claimed to overspeed the motor above target speed",
+        "correct_rule": "정상분 고조파(6n+1)는 동기속도가 기본파의 (6n+1)배라 슬립(s)이 커져 구동 속도를 높이지 않고 토크 리플(진동)과 추가 손실·발열을 유발한다.",
+        "recommended_ceiling": 15,
+        "wrong_patterns": [
+          "(?:정상(?:분)?\\s*고조파|6\\s*[kn]\\s*\\+\\s*1(?:차)?(?:\\s*의?\\s*차수)?)[^.,;\\n]{0,44}(?:목표\\s*속도|정격\\s*속도|기본파\\s*속도|기준\\s*속도|동기\\s*속도)\\s*보다\\s*(?:빠르|높|초과)[^.,;\\n]{0,24}(?:구동|회전|운전)(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|않|아(?:니|닌|님)))",
+          "(?:정상(?:분)?\\s*고조파|6\\s*[kn]\\s*\\+\\s*1(?:차)?)[^.,;\\n]{0,36}(?:속도를\\s*높여|가속시켜|과속\\s*(?:구동|회전))(?!\\s*(?:하(?:지|는\\s*것(?:은|이))?\\s*않|않|아(?:니|닌|님)))"
+        ],
+        "examples_or_patterns": [
+          "정상 고조파는 6n+1의 차수를 갖으며 목표 속도보다 빠르게 설비를 구동시킨다."
+        ]
+      },
+      {
+        "id": "imhe_e008_input_filter_role_confusion",
+        "severity": "major",
+        "message": "인버터 입력단 리액터/LPF의 핵심 목적을 외부 고조파 유입 방지로 혼동함.",
+        "description": "Input reactor/LPF core purpose misattributed to blocking external harmonic inflow",
+        "correct_rule": "인버터 입력단 리액터·필터의 핵심 목적은 정류부가 계통으로 내보내는 고조파 전류 억제와 파형 개선이며 외부 서지 보호는 부수적이다.",
+        "recommended_ceiling": 15,
+        "wrong_patterns": [
+          "(?:인버터\\s*)?입력\\s*(?:단|측)[^.,;\\n]{0,28}외부\\s*(?:계통\\s*)?고조파\\s*(?:유입|침투)\\s*(?:방지|차단|억제)(?!\\s*(?:는\\s*부수적|가\\s*핵심(?:이|은)\\s*아니|만\\s*아님|않|아니))",
+          "(?:리액터|reactor|lpf|고조파\\s*필터)[^.,;\\n]{0,28}외부\\s*(?:계통\\s*)?고조파\\s*(?:유입|침투)\\s*(?:방지|차단)(?!\\s*(?:는\\s*부수적|가\\s*핵심(?:이|은)\\s*아니|만\\s*아님|않|아니))"
+        ],
+        "examples_or_patterns": [
+          "인버터 입력단에 외부 고조파 유입 방지 위해 리액터와 LPF를 적용한다."
+        ]
+      }
+    ],
     "question_type_checks": [],
     "next_practice_points": [
-      "입력 6-펄스 정류(6k±1: 5·7·11·13차) + 출력 PWM 고조파와 높은 dv/dt·di/dt·공통모드 전압 EMI 원인 분리",
-      "전동기/계통 영향(동손 vs 철손·모터/케이블 구분, 반사파 오버슈트 절연 스트레스와 손실 인과 구분, 토크 리플, 공진, 베어링 EDM)과 통신/계장 영향(CRC 재전송, 오동작) 병행 서술",
-      "입력단(리액터·다중펄스·AFE·AHF) vs 출력단(dv/dt·정현파 LC·CM 초크) 역할 분리와 주파수별 차폐 접지(고주파 360° 양단 본딩 vs 저주파 루프), 트레이 분리·직각 교차, PE 유지"
+      "입력 6-펄스 정류(6k±1: 5·7·11·13차, 6차 비포함) + 출력 PWM 고조파와 높은 dv/dt·di/dt·공통모드 전압 EMI 원인 분리",
+      "전동기/계통 영향(동손 vs 철손·모터/케이블 구분, 정상분 6k+1 슬립 증가에 따른 토크 리플/발열, 영상분 3n 중성선 과전류/변압기 과열, 반사파 서지 전압 권선 절연 열화·부분방전과 손실 인과 구분, 공진, 베어링 전식/EDM)과 통신/계장 영향(CRC 재전송, 오동작) 병행 서술",
+      "입력단(리액터·다중펄스·AFE·AHF: 계통 고조파 유출 억제) vs 출력단/EMI 전용(EMI 필터 CM/DM 초크·dv/dt·정현파 LC·축 접지) 역할 분리, 실드 케이블 360° 양단 본딩 vs 저주파 루프, 트레이 분리·직각 교차, PE 유지 및 국제 규격(IEEE 519, IEC 61800-3) 정량 기준"
     ],
     "de_claim_trust": {}
   },
   "llm_profile": {
     "enabled": true,
     "focus": [
-      "입력 비선형 정류(6k±1) 및 출력 PWM 고조파와 반도체 고속 스위칭(dv/dt, di/dt, 공통모드 전압) EMI 원인",
-      "Source-Path-Victim 결합경로(전도·유도·용량·방사·누화) 및 동손·철손(모터 vs 케이블)·반사파 절연 스트레스 vs 손실 구분을 포함한 전동기/계통·통신/계장 영향 균형",
-      "입력단/출력단 변조·리액터·필터 대책 역할 분리와 EMC 적합기기·주파수별 차폐 접지·배선 분리·PE 유지"
+      "입력 비선형 정류(6k±1: 5·7·11·13차, 영상분 3n 구분) 및 출력 PWM 고조파와 반도체 고속 스위칭(dv/dt, di/dt, 공통모드 전압) EMI 원인",
+      "Source-Path-Victim 결합경로(전도·유도·용량·방사·누화), 동손·철손(모터 vs 케이블), 정상분(6k+1) 토크 리플·영상분(3n) 중성선 과전류/변압기 과열·권선 절연 열화(서지/부분방전)·베어링 전식(EDM)을 포함한 전동기/계통·통신/계장 영향 균형",
+      "입력단(계통 유출 억제)/출력단/EMI 전용(CM/DM 초크·dv/dt·정현파 필터) 대책 역할 분리, EMC 적합기기·360° 실드 본딩·배선 분리·PE 유지 및 IEEE 519·IEC 61800-3 정량 기준"
     ],
     "fatal_conditions": [
       {
@@ -61,9 +108,30 @@
         "description": "손실·반사파 인과 오개념(IMHE-E005): 일반 전력 케이블에서 철손이 크게 발생한다고 단정하거나, 반사파 전압 오버슈트가 곧바로 동손·철손 증가와 동일하다고 혼동하거나, 정상 절연 상태에서 턴 사이에 직접적인 도전성 전류가 흐른다고 서술한다.",
         "severity": "major",
         "recommended_ceiling": 15
+      },
+      {
+        "id": "imhe_e006_wrong_characteristic_harmonic_order",
+        "description": "고조파 차수 오류(IMHE-E006): 3상 6-펄스 정류기 특성 고조파를 5·6·11·13차(6차 포함)로 잘못 서술한다(6차는 3n 영상분).",
+        "severity": "major",
+        "recommended_ceiling": 15
+      },
+      {
+        "id": "imhe_e007_positive_sequence_harmonic_overspeed_drive",
+        "description": "정상분 고조파 영향 오류(IMHE-E007): 정상분 고조파(6n+1)가 목표 속도보다 빠르게 설비를 구동한다고 단정한다(실제는 큰 슬립으로 토크 리플·추가 손실 유발).",
+        "severity": "major",
+        "recommended_ceiling": 15
+      },
+      {
+        "id": "imhe_e008_input_filter_role_confusion",
+        "description": "입력단 필터 역할 혼동(IMHE-E008): 인버터 입력단 리액터/LPF의 핵심 목적을 외부 고조파 유입 방지로 서술한다(핵심은 정류부 고조파의 계통 유출 억제·파형 개선).",
+        "severity": "major",
+        "recommended_ceiling": 15
       }
     ],
     "safe_conditions": [
+      "3상 6-펄스 정류기 특성 고조파를 5·7·11·13차(6k±1)로 적고, 3·6·9차(3n)는 영상분 고조파로 구분한다.",
+      "정상분 고조파(6n+1)는 큰 슬립으로 인해 목표 속도보다 빠르게 구동시키지 않고 토크 리플·진동·추가 손실을 유발한다고 설명한다.",
+      "인버터 입력단 리액터/필터의 핵심 목적을 정류부 발생 고조파의 계통 유출 억제 및 파형 개선으로 명시하고 외부 서지/고조파 유입 방지는 부수적이라고 설명한다.",
       "저주파 ground loop 방지를 위한 한쪽 접지와 고주파 VFD EMI 차폐를 위한 360° 양단 본딩을 주파수·조건별로 구분한다.",
       "SPWM은 저차 고조파를 줄이거나 반송파 주변으로 이동시키며 필터와 병행해야 한다고 설명한다.",
       "일반 전력 케이블에서는 철손이 해당하지 않으며 주로 동손이 발생한다고 구분한다.",
@@ -71,13 +139,94 @@
       "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
     ],
     "false_positive_cautions": [
+      "영상분(3n: 3·6·9차) 고조파를 6-펄스 특성 고조파(5·7·11·13차)와 구분해 설명한 문장을 IMHE-E006 오류로 오판하지 않는다.",
+      "입력단 리액터의 주 목적(계통 유출 억제)을 명시하면서 부수적 외부 유입 방지 효과를 병기한 문장을 IMHE-E008 오류로 오판하지 않는다.",
       "저주파 아날로그 계측 신호의 ground loop 방지를 위해 한쪽 접지를 조건부로 설명한 답안을 IMHE-E002 오류로 오판하지 않는다.",
       "케이블 동손과 모터 철손을 구분하거나 반사파 오버슈트가 곧바로 동손·철손 증가를 의미하지 않고 정상 절연에서는 턴 간 직접 도전성 전류가 흐르지 않는다고 설명한 문장을 IMHE-E005 오류로 오판하지 않는다.",
       "오개념 인용 및 부정 문장을 오답으로 판정하지 않는다."
     ]
   },
+  "machine_contract": {
+    "schema_version": "topic_machine_contract_v1",
+    "owner_topic_id": "inverter_motor_drive_harmonics_emi_causes_impacts_mitigation",
+    "authority": "deterministic_topic_contract",
+    "score_effect": "downstream_deterministic_only",
+    "facts": [
+      {
+        "fact_id": "imhe_fact_six_pulse_characteristic_order",
+        "subject": "six_pulse_rectifier",
+        "predicate": "generates_order",
+        "object": "six_k_plus_minus_one",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "imhe_fact_pos_seq_harmonic_torque_ripple",
+        "subject": "positive_sequence_harmonic",
+        "predicate": "causes_effect",
+        "object": "torque_ripple_and_loss",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "imhe_fact_input_filter_grid_emission_suppression",
+        "subject": "inverter_input_reactor_filter",
+        "predicate": "suppresses_flow",
+        "object": "rectifier_grid_harmonic_emission",
+        "polarity": "positive"
+      }
+    ],
+    "requirement_rules": [
+      {
+        "requirement_id": "imhe_err_wrong_characteristic_harmonic_order",
+        "required_fact_ids": [],
+        "minimum_match_count": 0,
+        "violation_only": true
+      },
+      {
+        "requirement_id": "imhe_err_positive_seq_harmonic_overspeed",
+        "required_fact_ids": [],
+        "minimum_match_count": 0,
+        "violation_only": true
+      },
+      {
+        "requirement_id": "imhe_err_input_filter_role_confusion",
+        "required_fact_ids": [],
+        "minimum_match_count": 0,
+        "violation_only": true
+      }
+    ],
+    "invariant_bindings": [
+      {
+        "invariant_code": "IMHE_WRONG_HARMONIC_ORDER_6TH",
+        "rule_id": "imhe_e006_wrong_characteristic_harmonic_order",
+        "classification": "major",
+        "requirement_refs": [
+          "imhe_err_wrong_characteristic_harmonic_order"
+        ],
+        "recommended_ceiling": 15.0
+      },
+      {
+        "invariant_code": "IMHE_POSITIVE_SEQ_HARMONIC_OVERSPEED",
+        "rule_id": "imhe_e007_positive_sequence_harmonic_overspeed_drive",
+        "classification": "major",
+        "requirement_refs": [
+          "imhe_err_positive_seq_harmonic_overspeed"
+        ],
+        "recommended_ceiling": 15.0
+      },
+      {
+        "invariant_code": "IMHE_INPUT_FILTER_ROLE_CONFUSION",
+        "rule_id": "imhe_e008_input_filter_role_confusion",
+        "classification": "major",
+        "requirement_refs": [
+          "imhe_err_input_filter_role_confusion"
+        ],
+        "recommended_ceiling": 15.0
+      }
+    ]
+  },
   "revision_notes": [
     "유도전동기 인버터 구동 고조파·EMI 발생 원인, 설비 영향과 저감 대책 신규 managed Topic Pack",
-    "v2: IMHE-E005(케이블 철손·반사파 손실 혼동·정상 절연 도전성 전류 오개념) 및 부정 안전 조건 추가"
+    "v2: IMHE-E005(케이블 철손·반사파 손실 혼동·정상 절연 도전성 전류 오개념) 및 부정 안전 조건 추가",
+    "v3: IMHE-E006(6차 특성고조파 오류)·IMHE-E007(정상분 고조파 과속 구동 오류)·IMHE-E008(입력단 필터 역할 혼동) 결정론적 규칙/machine_contract 추가(전용 violation_only requirement 분리) 및 영상분(3n)·전동기 본체 영향·EMI 전용 필터·IEEE 519/IEC 61800-3 기준 보강"
   ]
 }

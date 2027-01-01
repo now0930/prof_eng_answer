@@ -146,6 +146,31 @@ def evaluate_engineering_invariants(
                     normalized, matches[0].end()
                 ):
                     continue
+                if rule["code"].startswith("IMHE_"):
+                    if re.search(
+                        r'["“”「」『』\'`]|오해|오개념|혼동|'
+                        r"잘못된\s*(?:주장|예|표현)|틀린\s*(?:주장|예|표현)|"
+                        r"볼\s*수\s*없|아니(?:다|며|라|고|므로|ㄴ|ㅁ)|"
+                        r"않(?:는다|고|으며|아야|음|은)",
+                        source,
+                        re.I,
+                    ) or re.search(
+                        r'["“”「」『』\'`]|오해|오개념|혼동|'
+                        r"잘못된\s*(?:주장|예|표현)|틀린\s*(?:주장|예|표현)|"
+                        r"볼\s*수\s*없|아니(?:다|며|라|고|므로|ㄴ|ㅁ)|"
+                        r"않(?:는다|고|으며|아야|음|은)",
+                        normalized,
+                        re.I,
+                    ):
+                        continue
+                    if rule["code"] == "IMHE_INPUT_FILTER_ROLE_CONFUSION" and re.search(
+                        r"부수적|부가적|"
+                        r"정류[^.,;\n]{0,18}(?:고조파|유출|전파)|"
+                        r"계통(?:으로)?\s*(?:유출|전파|방출)[^.,;\n]{0,14}(?:억제|저감|방지)",
+                        normalized,
+                        re.I,
+                    ):
+                        continue
                 # Cable metal screens may be designed and qualified as protective
                 # conductors in specific standards. A conditionally qualified
                 # installation must not be classified as an unconditional claim.
