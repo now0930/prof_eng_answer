@@ -24,6 +24,9 @@ def test_order_provenance_conditions_and_immutability(tmp_path):
     messages = learning_review_messages(training)
     output = '\n'.join(messages)
     assert output.index('학습 목표') < output.index('Lesson 0') < output.index('Lesson 1') < output.index('자가 점검')
+    assert '[학습 목표]' in output
+    assert '[학습 절 1: Lesson 0]' in output
+    assert '[자가 점검]' in output
     for text in ['Only under condition A','Exception B','rad/s','작성한 설명','원문 인용','LLM 검토·사람 검토 대기','https://example.org','점수 영향 없음']:
         assert text in output
     assert before == training

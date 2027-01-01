@@ -152,6 +152,107 @@ def resolve_review_topic(
     return (matches[0] if len(matches) == 1 else None), matches
 
 
+def build_external_review_prompt(
+    *,
+    master_directory: str | Path,
+    topic_id: str,
+) -> str:
+    """Build a non-executing external-AI review prompt from the read-only Training View."""
+    master_path = Path(master_directory) / f"{topic_id}.json"
+    master = load_master_topic_pack(master_path)
+    repository_root = Path(master_directory).resolve().parent
+    training = project_training(repository_root, master)
+
+    def display_item(value: Any) -> str:
+        if isinstance(value, str):
+            return value.strip()
+        if not isinstance(value, dict):
+            return ""
+        for key in ("section", "statement", "claim", "description", "pattern", "text"):
+            text = value.get(key)
+            if isinstance(text, str) and text.strip():
+                intent = value.get("intent")
+                return f"{text.strip()} — {intent.strip()}" if isinstance(intent, str) and intent.strip() else text.strip()
+        return ""
+
+    def numbered(title: str, values: list[Any]) -> list[str]:
+        items = [display_item(value) for value in values]
+        items = [item for item in items if item]
+        if not items:
+            return []
+        lines = ["", f"[{title}]"]
+        lines.extend(f"{index}. {item}" for index, item in enumerate(items, 1))
+        return lines
+
+    question = ""
+    examples = training.get("question_examples")
+    if not isinstance(examples, list) or not examples:
+        examples = [
+            item.get("pattern") for item in training.get("question_patterns", [])
+            if isinstance(item, dict)
+        ]
+    question = next((item.strip() for item in examples if isinstance(item, str) and item.strip()), "")
+
+    lines = [
+        "[외부 AI 심화 검토 요청]",
+        f"Topic: {master['title_ko']}",
+        f"topic_id: {topic_id}",
+        "",
+        "역할:",
+        "- 산업계측제어 기술사 답안 관점의 보완 지식과 관점을 검토하세요.",
+        "- 핵심 사실, 적용 조건, 예외, 공식 용어, 인과관계와 현장 판단을 분리해서 설명하세요.",
+        "- 출처가 확인되지 않은 내용은 '검토 필요'로 표시하고 추정을 사실처럼 단정하지 마세요.",
+        "",
+        "출력 형식:",
+        "1. 이 주제의 핵심 원리",
+        "2. 기술사 답안에 필요한 근거와 논리",
+        "3. 관련 지식과 인접 개념",
+        "4. 설계·운영 관점과 검증 포인트",
+        "5. 누락하기 쉬운 예외·조건",
+        "6. 오답 가능성",
+        "7. 출처와 검토 상태",
+        "",
+        "중요 제한:",
+        "- 이 검토를 현재 채점 결과나 합격 판정으로 사용하지 마세요.",
+        "- 현재 Topic Pack 또는 Fact Anchor를 자동 수정·승인하지 마세요.",
+        "- AI 검토를 사람 검토로 표시하지 마세요.",
+        "- 점수 영향 없음 상태를 유지하세요.",
+    ]
+    if question:
+        lines.extend(["", "[문제 범위]", question])
+    lines.extend(numbered("학습 개요", training.get("recommended_outline", [])))
+    lines.extend(numbered("핵심 사실 후보", training.get("fact_anchors", [])))
+    lines.extend(numbered("고득점 관점 후보", training.get("high_score_points", [])))
+    lines.extend(numbered("관련 학습 자료 후보", training.get("curated_learning_materials", [])))
+
+    source_references = training.get("source_references", [])
+    source_lines = []
+    for source in source_references if isinstance(source_references, list) else []:
+        if not isinstance(source, dict):
+            continue
+        title = source.get("title")
+        url = source.get("source_url") or source.get("wordpress_url")
+        locator = source.get("section") or source.get("page")
+        label = title if isinstance(title, str) and title.strip() else "관련 자료"
+        detail = f"{label}"
+        if isinstance(url, str) and url.strip():
+            detail += f" — {url.strip()}"
+        if locator is not None:
+            detail += f" / {locator}"
+        source_lines.append(detail)
+    if source_lines:
+        lines.extend(["", "[출처 후보]"])
+        lines.extend(f"{index}. {source}" for index, source in enumerate(source_lines, 1))
+
+    lines.extend([
+        "",
+        "[검토 요청]",
+        "위 자료를 바탕으로 오답 가능성과 누락 가능성을 구체적으로 제시하고,",
+        "각 항목마다 '원칙·조건·현장 적용·검증 방법·근거 상태'를 가능한 한 명시하세요.",
+    ])
+    return "\n".join(lines)
+
+
 def review_material_for_topic(
     history: TrainingHistoryStore,
     *,

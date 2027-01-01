@@ -17,3 +17,4 @@
 - IEC 60034-17 / IEC 60034-25 (*Converter-fed induction motors*)
 - Mohan, Undeland & Robbins, *Power Electronics: Converters, Applications, and Design*
 - 『원리로 이해하는 전력전자공학 2판』 Chapter 3·Chapter 6
+- [전력계통 고조파가 유도전동기에 미치는 영향과 IEEE 519-2022의 THD·TDD 관리 기준](https://now0930.pe.kr/wordpress/harmonics-induction-motor-ieee519-thd-tdd-20270101/) (제공 학습 자료; 고조파 대칭분 및 THD/TDD/PCC 설명 보강, 개별 표준 수치는 원 표준 재확인 필요)

@@ -64,6 +64,7 @@ HELP_TEXT = """
 /status  현재 세션 상태
 /rubric  현재 채점 기준 보기
 /review <topic_id 또는 주제명>  원하는 주제 바로 복습
+/review deep <topic_id 또는 주제명>  외부 AI 검토용 프롬프트 생성
 /help    도움말
 /provider 현재 LLM Provider 확인
 /provider auto|gemini|clova|reset
@@ -1140,6 +1141,33 @@ def _handle_review_command(chat_id, command_text):
         )
         return
 
+    if arguments[1].lower() == "deep":
+        if len(arguments) != 3 or not arguments[2].strip():
+            send_message(chat_id, "사용법: /review deep <topic_id 또는 주제명>")
+            return
+        master = resolve_or_explain(arguments[2].strip())
+        if master is None:
+            return
+        try:
+            from study.learning_runtime import build_external_review_prompt
+            from study.review_presentation import _pages
+            prompt = build_external_review_prompt(
+                master_directory=master_directory,
+                topic_id=master["topic_id"],
+            )
+        except Exception as exc:
+            log(f"external review prompt unavailable for {master['topic_id']}: {exc}")
+            send_message(chat_id, "외부 AI 검토 프롬프트를 생성하지 못했습니다.")
+            return
+        for page in _pages(prompt):
+            send_message(chat_id, page)
+        send_message(
+            chat_id,
+            "위 프롬프트를 외부 AI에 전달하세요. AI 결과는 학습용 검토안이며 "
+            "Topic Pack·Fact Anchor·채점 규칙에 자동 반영되지 않습니다.",
+        )
+        return
+
     query = command_text.split(maxsplit=1)[1].strip()
     master = resolve_or_explain(query)
     if master is None:
@@ -1169,6 +1197,13 @@ def _handle_review_command(chat_id, command_text):
 
     lines = [f"요청 주제 복습: {title}", f"topic_id: {topic_id}"]
 
+    def append_numbered_section(label, items):
+        if not items:
+            return
+        lines.append("")
+        lines.append(f"[{label}]")
+        lines.extend(f"{index}. {item}" for index, item in enumerate(items, 1))
+
     def display_item(value):
         if isinstance(value, str):
             text = value.strip()
@@ -1196,19 +1231,16 @@ def _handle_review_command(chat_id, command_text):
         ]
     question = next((item.strip() for item in examples if isinstance(item, str) and item.strip()), "")
     if question:
-        lines.append("복습 문제: " + question)
+        append_numbered_section("복습 문제", [question])
     outline = [display_item(value) for value in training.get("recommended_outline", [])]
     outline = [value for value in outline if value][:2]
-    if outline:
-        lines.append("학습 개요: " + " / ".join(outline))
+    append_numbered_section("학습 개요", outline)
     facts = [display_item(value) for value in training.get("fact_anchors", [])]
     facts = [value for value in facts if value][:2]
-    if facts:
-        lines.append("핵심 사실: " + " / ".join(facts))
+    append_numbered_section("핵심 사실", facts)
     high_score = [display_item(value) for value in training.get("high_score_points", [])]
     high_score = [value for value in high_score if value][:2]
-    if high_score:
-        lines.append("고득점 포인트: " + " / ".join(high_score))
+    append_numbered_section("고득점 포인트", high_score)
 
     from study.review_presentation import source_review_lines
     lines.extend(source_review_lines(training))
@@ -1224,15 +1256,13 @@ def _handle_review_command(chat_id, command_text):
         focus = [display_item(value) for value in focus]
         focus = [value for value in focus if value][:2]
         advice = missing or focus
-        if advice:
-            lines.append("이전 채점 시점의 피드백 가이드 (점수 영향 없음): " + " / ".join(advice))
+        append_numbered_section("이전 채점 피드백 (점수 영향 없음)", advice)
 
     prior = material.get("prior_diagnosis", {})
     if isinstance(prior, dict):
         weaknesses = [display_item(value) for value in prior.get("weaknesses", [])]
         weaknesses = [value for value in weaknesses if value][:2]
-        if weaknesses:
-            lines.append("이전 진단 약점: " + " / ".join(weaknesses))
+        append_numbered_section("이전 진단 약점", weaknesses)
     from study.review_presentation import learning_review_messages, review_model_answer_messages
     learning_messages = learning_review_messages(training)
     if material.get("matched_question") or not material.get("has_attempts"):

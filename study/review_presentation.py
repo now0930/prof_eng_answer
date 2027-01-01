@@ -38,25 +38,33 @@ def learning_review_messages(training):
     messages = _pages('\n'.join([
         '주제 학습: ' + path['title'],
         f"구성 버전: {doc['revision']} / {status} / 점수 영향 없음",
-        '학습 목표:', *['- ' + value for value in path['objectives']],
+        '',
+        '[학습 목표]',
+        *[f"{index}. {value}" for index, value in enumerate(path['objectives'], 1)],
     ]))
     for number, section in enumerate(path['sections'], 1):
         items = [knowledge[k] for k in section['knowledge_ids']]
         if section['section_id'] not in allowed or any(k['review']['status'] not in review_labels for k in items):
             messages.append(f'{number}. 학습 절 보류 — 초안·미해결 충돌 또는 출처 확인 필요')
             continue
-        lines = [f"{number}. {section['title']} [{section['section_id']}]",
-                 origins[section['origin']] + ' / ' + status, section['body']]
+        lines = [f"[학습 절 {number}: {section['title']}]",
+                 f"학습 구분: {section['section_id']} / " + origins[section['origin']] + ' / ' + status,
+                 '',
+                 section['body']]
         refs = list(section['evidence_ids'])
-        for item in items:
-            lines.extend(['개념: ' + item['title'] + ' / ' + review_labels[item['review']['status']],
+        for concept_number, item in enumerate(items, 1):
+            lines.extend(['',
+                          f"개념 {concept_number}: " + item['title'] + ' / ' + review_labels[item['review']['status']],
                           origins[item['origin']] + ': ' + item['statement']])
             for field, label in [('conditions','적용 조건'), ('units','단위'), ('exceptions','예외·한계')]:
                 if item[field]:
                     lines.extend([label + ':', *['- ' + value for value in item[field]]])
             refs.extend(item['evidence_ids'])
         for check in section['self_check']:
-            lines.extend(['자가 점검: ' + check['question'], '확인 답안: ' + check['answer']])
+            lines.extend(['',
+                          '[자가 점검]',
+                          '질문: ' + check['question'],
+                          '확인 답안: ' + check['answer']])
         for ref in dict.fromkeys(refs):
             source = evidence[ref]
             lines.append(f"출처: {source['source_url']} / {source['locator']} / 버전 {source['source_version']}")
@@ -77,12 +85,14 @@ def review_model_answer_messages(training, attempts=None):
         return []
     lines = ["학습용 모범답안: " + answer["title"],
              "검토 상태: " + status + " / 점수 영향 없음",
-             "문제: " + answer["question"]]
+             "",
+             "[문제]",
+             answer["question"]]
     output = _pages("\n".join(lines))
     for section in answer["sections"]:
-        output.extend(_pages(section["title"] + "\n" + section["body"]))
-    output.extend(_pages("자가 점검:\n" + "\n".join("- " + x for x in answer["self_check"])))
-    output.extend(_pages("학습 자료 출처:\n" + "\n".join(
+        output.extend(_pages("\n[" + section["title"] + "]\n" + section["body"]))
+    output.extend(_pages("[자가 점검]\n" + "\n".join(f"{index}. {x}" for index, x in enumerate(answer["self_check"], 1))))
+    output.extend(_pages("[학습 자료 출처]\n" + "\n".join(
         "- " + s["url"] + " / " + s["locator"] for s in answer["sources"])))
     if attempts:
         messages = ["이 문항의 이전 확정 채점 (점수 변경 없음):"]
