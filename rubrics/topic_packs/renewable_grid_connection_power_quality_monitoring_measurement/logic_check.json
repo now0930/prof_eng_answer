@@ -1,0 +1,251 @@
+{
+  "topic_id": "renewable_grid_connection_power_quality_monitoring_measurement",
+  "title": "신재생에너지(태양광·풍력) 계통연계 전력품질 문제, 발생 원인 및 감시·계측 방법",
+  "deterministic_checks": {
+    "enabled": true,
+    "difficulty_profile": "FIELD_APPLICATION",
+    "topic_name": "신재생에너지(태양광·풍력) 계통연계 전력품질 문제, 발생 원인 및 감시·계측 방법",
+    "topic_aliases": [
+      "태양광 풍력 전력품질",
+      "신재생 전력품질",
+      "신재생에너지 전력품질",
+      "계통연계 전력품질",
+      "전력계통 연계 전력품질",
+      "전력품질 문제",
+      "전력품질 감시",
+      "전력품질 계측",
+      "전력품질 측정",
+      "전력품질 저하",
+      "전력품질 이상",
+      "IEC 61000-4-30",
+      "IEC 61000-4-7",
+      "IEC 61000-4-15",
+      "IEEE 1159",
+      "renewable grid connection power quality monitoring",
+      "renewable_grid_connection_power_quality_monitoring_measurement"
+    ],
+    "question_type": "DIAGNOSIS_ACTION",
+    "fatal_checks": [
+      {
+        "id": "rgpq_e004_renewable_no_grid_code_or_no_anti_islanding_needed",
+        "severity": "fatal",
+        "message": "정전·고장 시 단독운전 방지 보호나 계통 동기화·그리드 코드 없이 분산전원이 계통에 계속 전력을 공급해도 안전하다고 잘못 서술함.",
+        "description": "Claims distributed PV/wind can operate safely without anti-islanding protection or grid-code/synchronization requirements",
+        "correct_rule": "계통 정전·고장 시 작업자 감전과 설비 손상을 막기 위해 단독운전(Islanding) 방지 보호, 계통 동기화 및 그리드 코드 준수가 필수적이다.",
+        "recommended_ceiling": 13,
+        "wrong_patterns": [
+          "단독\\s*운전\\s*(?:방지)?[^.,;\\n]{0,20}(?:불필요|필요\\s*없|생략\\s*가능|없어도\\s*(?:안전|무방|된다))(?!\\s*(?:지\\s*않|않|아니))",
+          "(?:그리드\\s*코드|계통\\s*동기화)[^.,;\\n]{0,24}(?:불필요|필요\\s*없|무시해도\\s*(?:안전|무방|된다)|없이도\\s*(?:연계|공급|가압)[^.,;\\n]{0,12}(?:안전|무방|된다))(?!\\s*(?:지\\s*않|않|아니))",
+          "정전\\s*시[^.,;\\n]{0,28}(?:태양광|풍력|분산\\s*전원|신재생)[^.,;\\n]{0,24}(?:계속\\s*(?:공급|가압|운전)[^.,;\\n]{0,16}(?:안전|무방|해야))(?!\\s*(?:지\\s*않|않|아니))"
+        ],
+        "examples_or_patterns": [
+          "정전 시 태양광 발전기가 단독운전 방지 보호 없이 계속 공급해도 안전하다."
+        ]
+      }
+    ],
+    "major_checks": [
+      {
+        "id": "rgpq_e001_grid_frequency_tolerance_overwide",
+        "severity": "major",
+        "message": "상용 60/50 Hz 전력계통의 정상 주파수 유지 범위를 ±5% 또는 ±10%로 과대 서술함.",
+        "description": "Asserts commercial 60/50 Hz power grid normal frequency tolerance is ±5% or ±10%",
+        "correct_rule": "상용 교류 전력계통 주파수는 그리드 코드상 정격 60/50 Hz 주변의 매우 좁은 범위(예: 국내 정상 운전 60±0.2 Hz 수준)로 유지된다.",
+        "recommended_ceiling": 15,
+        "wrong_patterns": [
+          "(?:60|50)\\s*hz\\s*(?:±|\\+\\s*/\\s*-)\\s*(?:5|10)\\s*%(?!\\s*(?:가\\s*아니|아님|는\\s*오류|는\\s*틀))",
+          "주파수[^.,;\\n]{0,28}(?:±|\\+\\s*/\\s*-)\\s*(?:5|10)\\s*%[^.,;\\n]{0,20}(?:유지|허용|범위|기준)(?!\\s*(?:가\\s*아니|아님|않))"
+        ],
+        "examples_or_patterns": [
+          "AC 전력 계통 사용으로 60Hz±10%를 유지하고 있음."
+        ]
+      },
+      {
+        "id": "rgpq_e002_power_grid_rf_impedance_reflection_conflation",
+        "severity": "major",
+        "message": "60/50 Hz 신재생 계통연계 전력품질을 고주파 전송선로 특성임피던스 정합·반사계수 Γ=(ZL-Z0)/(ZL+Z0) 문제로 혼동함.",
+        "description": "Conflates 60/50 Hz power grid interconnection quality with RF transmission-line reflection matching",
+        "correct_rule": "60/50 Hz 송배전 계통연계는 고주파 반사계수 정합이 아니라 단락용량/SCR, 선로 임피던스(R/X 비), PCC 전압 상승/강하 및 고조파 임피던스 공진으로 평가한다.",
+        "recommended_ceiling": 15,
+        "wrong_patterns": [
+          "반사\\s*계수[^.,;\\n]{0,24}\\(\\s*z_?l\\s*[-−]\\s*z_?0\\s*\\)\\s*/\\s*\\(\\s*z_?l\\s*\\+\\s*z_?0\\s*\\)",
+          "(?:계통|선로)[^.,;\\n]{0,24}특성\\s*임피던스[^.,;\\n]{0,28}발전소[^.,;\\n]{0,24}(?:특성\\s*)?임피던스[^.,;\\n]{0,16}(?:같|일치(?!\\s*하지\\s*않)|정합)",
+          "(?:계통|선로|발전소|신재생|태양광|풍력)[^.,;\\n]{0,36}임피던스[^.,;\\n]{0,28}(?:일치하지\\s*않|불일치)[^.,;\\n]{0,24}반사(?:파)?(?:가)?\\s*발생"
+        ],
+        "examples_or_patterns": [
+          "반사 계수 = (Z_L - Z_0) / (Z_L + Z_0)이므로 선로의 특성 임피던스와 발전소 특성 임피던스를 같도록 유지 필요."
+        ]
+      },
+      {
+        "id": "rgpq_e003_tdd_thd_denominator_or_definition_inverted",
+        "severity": "major",
+        "message": "TDD와 THD의 분모 정의를 역전하거나 경부하에서 TDD가 THD보다 왜형률을 과대평가한다고 서술함.",
+        "description": "Inverts TDD and THD denominators or overestimation behavior at light load",
+        "correct_rule": "THD는 현재 순간 기본파 실효값 대비 비율이고, TDD는 최대수요부하전류(IL) 대비 고조파 전류 실효값 비율이므로 경부하에서는 THD가 왜형률을 과대평가한다.",
+        "recommended_ceiling": 15,
+        "wrong_patterns": [
+          "(?<![a-z])tdd(?![a-z])(?:(?!(?<![a-z])thd(?![a-z]))[^.,;\\n]){0,24}(?:현재|순간)?\\s*기본파(?:(?!(?<![a-z])thd(?![a-z]))[^.,;\\n]){0,16}(?:분모|기준|대비)(?!\\s*(?:가\\s*아니|아님|않))",
+          "(?<![a-z])thd(?![a-z])(?:(?!(?<![a-z])tdd(?![a-z]))[^.,;\\n]){0,24}(?:최대\\s*수요|정격\\s*수요|demand)[^.,;\\n]{0,16}전류[^.,;\\n]{0,16}(?:분모|기준|대비)(?!\\s*(?:가\\s*아니|아님|않))",
+          "경부하[^.,;\\n]{0,24}(?<![a-z])tdd(?![a-z])[^.,;\\n]{0,24}(?:과대\\s*평가|더\\s*크게)(?!\\s*(?:되(?:지|는\\s*것(?:은|이))?\\s*않|않|아니))"
+        ],
+        "examples_or_patterns": [
+          "TDD는 현재 기본파를 분모로 하고 THD는 최대수요부하전류를 분모로 계산한다."
+        ]
+      }
+    ],
+    "question_type_checks": [],
+    "next_practice_points": [
+      "일사량·풍속 간헐성, 역조류 전압 상승(ΔV≈(PR+QX)/V), 플리커(Pst/Plt), 저관성·RoCoF 및 그리드 코드 정상 주파수 범위(60±0.2 Hz 수준) 정리",
+      "계통연계 인버터 PWM 고조파·상호고조파·직류분 유입·공진, 전압 불평형(V2/V1), 단독운전 방지 및 FRT/LVRT·Volt-VAR 정리",
+      "PCC 계측 항목(Urms(1/2)·주파수·THD vs IL 기준 TDD·Pst/Plt·V2/V1·P/Q/PF·직류분), IEC 61000-4-30/4-7/4-15 측정 체인 및 SCR·R/X 평가(반사계수 정합과 구분) 정리"
+    ],
+    "de_claim_trust": {}
+  },
+  "llm_profile": {
+    "enabled": true,
+    "focus": [
+      "태양광·풍력 간헐성, 역조류 전압 상승(ΔV≈(PR+QX)/V), 플리커(Pst/Plt), 저관성 주파수 변동(60±0.2 Hz 협소 정상 대역)",
+      "인버터 고조파·상호고조파·직류분 유입·공진, 3상 전압 불평형(V2/V1), 단독운전 방지 및 FRT/LVRT·무효전력 제어",
+      "PCC 계측 항목(True RMS/Urms(1/2)·THD/TDD 분모 구분·Pst/Plt·V2/V1·P/Q/PF·직류분), 광대역 센서·동기 샘플링·IEC 61000-4-30/4-7/4-15, SCR·R/X 평가 및 대책 환류"
+    ],
+    "fatal_conditions": [
+      {
+        "id": "rgpq_e001_grid_frequency_tolerance_overwide",
+        "description": "주파수 유지 범위 오류(RGPQ-E001): 상용 60/50 Hz 전력계통의 정상 주파수 허용 범위를 ±5% 또는 ±10%(예: 60Hz±10%)로 잘못 기술한다.",
+        "severity": "major",
+        "recommended_ceiling": 15
+      },
+      {
+        "id": "rgpq_e002_power_grid_rf_impedance_reflection_conflation",
+        "description": "계통 임피던스 혼동(RGPQ-E002): 60/50 Hz 신재생 계통연계 전력품질을 고주파 전송선로 반사계수 Γ=(ZL-Z0)/(ZL+Z0) 특성임피던스 정합 문제로 기술한다.",
+        "severity": "major",
+        "recommended_ceiling": 15
+      },
+      {
+        "id": "rgpq_e003_tdd_thd_denominator_or_definition_inverted",
+        "description": "THD/TDD 정의 역전(RGPQ-E003): TDD와 THD의 분모(최대수요부하전류 IL vs 순간 기본파)를 반대로 기술하거나 경부하에서 TDD가 과대평가된다고 서술한다.",
+        "severity": "major",
+        "recommended_ceiling": 15
+      },
+      {
+        "id": "rgpq_e004_renewable_no_grid_code_or_no_anti_islanding_needed",
+        "description": "안전·보호 치명 오류(RGPQ-E004): 단독운전 방지 보호나 그리드 코드·계통 동기화 없이 정전 계통을 가압해도 안전하다고 단정한다.",
+        "severity": "fatal",
+        "recommended_ceiling": 13
+      }
+    ],
+    "safe_conditions": [
+      "상용 계통 정상 주파수 범위를 60±0.2 Hz 등 좁은 그리드 코드 기준으로 설명하고 ±10%는 오답 예시로 부정한다.",
+      "고주파 전송선로 반사계수 정합과 60/50 Hz 전력계통 단락용량(SCR)·선로 임피던스(R/X 비)·고조파 공진 평가를 명확히 구분한다.",
+      "TDD는 최대수요부하전류(IL) 기준, THD는 현재 기본파 기준이라고 구분한다.",
+      "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+    ],
+    "false_positive_cautions": [
+      "'반사계수 정합이 아니라 단락용량·R/X 비로 평가한다'처럼 오개념을 교정·대비하는 표현을 RGPQ-E002 오류로 오판하지 않는다.",
+      "'60Hz±10%는 잘못된 범위이다'처럼 부정·교정하는 표현을 RGPQ-E001 오류로 오판하지 않는다.",
+      "고주파 제어/통신 케이블이나 인버터-모터 장거리 케이블 반사파를 전력계통과 구분해 설명한 문장을 RGPQ-E002 오류로 오판하지 않는다."
+    ]
+  },
+  "machine_contract": {
+    "schema_version": "topic_machine_contract_v1",
+    "owner_topic_id": "renewable_grid_connection_power_quality_monitoring_measurement",
+    "authority": "deterministic_topic_contract",
+    "score_effect": "downstream_deterministic_only",
+    "facts": [
+      {
+        "fact_id": "rgpq_fact_narrow_grid_frequency_band",
+        "subject": "commercial_ac_power_grid",
+        "predicate": "maintains_narrow_band",
+        "object": "nominal_frequency_grid_code",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "rgpq_fact_grid_impedance_scr_rx_evaluation",
+        "subject": "grid_interconnection_60hz",
+        "predicate": "evaluated_by",
+        "object": "scr_rx_and_harmonic_impedance",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "rgpq_fact_tdd_uses_max_demand_current",
+        "subject": "tdd_metric",
+        "predicate": "normalized_by",
+        "object": "maximum_demand_load_current",
+        "polarity": "positive"
+      },
+      {
+        "fact_id": "rgpq_fact_anti_islanding_grid_code_required",
+        "subject": "grid_tied_renewable_resource",
+        "predicate": "requires_safety",
+        "object": "anti_islanding_and_grid_code",
+        "polarity": "positive"
+      }
+    ],
+    "requirement_rules": [
+      {
+        "requirement_id": "rgpq_err_grid_frequency_tolerance_overwide",
+        "required_fact_ids": [],
+        "minimum_match_count": 0,
+        "violation_only": true
+      },
+      {
+        "requirement_id": "rgpq_err_power_grid_rf_impedance_reflection_conflation",
+        "required_fact_ids": [],
+        "minimum_match_count": 0,
+        "violation_only": true
+      },
+      {
+        "requirement_id": "rgpq_err_tdd_thd_denominator_inverted",
+        "required_fact_ids": [],
+        "minimum_match_count": 0,
+        "violation_only": true
+      },
+      {
+        "requirement_id": "rgpq_err_no_grid_code_or_anti_islanding",
+        "required_fact_ids": [],
+        "minimum_match_count": 0,
+        "violation_only": true
+      }
+    ],
+    "invariant_bindings": [
+      {
+        "invariant_code": "RGPQ_GRID_FREQUENCY_TOLERANCE_OVERWIDE",
+        "rule_id": "rgpq_e001_grid_frequency_tolerance_overwide",
+        "classification": "major",
+        "requirement_refs": [
+          "rgpq_err_grid_frequency_tolerance_overwide"
+        ],
+        "recommended_ceiling": 15.0
+      },
+      {
+        "invariant_code": "RGPQ_POWER_GRID_RF_IMPEDANCE_REFLECTION_CONFLATION",
+        "rule_id": "rgpq_e002_power_grid_rf_impedance_reflection_conflation",
+        "classification": "major",
+        "requirement_refs": [
+          "rgpq_err_power_grid_rf_impedance_reflection_conflation"
+        ],
+        "recommended_ceiling": 15.0
+      },
+      {
+        "invariant_code": "RGPQ_TDD_THD_DENOMINATOR_INVERTED",
+        "rule_id": "rgpq_e003_tdd_thd_denominator_or_definition_inverted",
+        "classification": "major",
+        "requirement_refs": [
+          "rgpq_err_tdd_thd_denominator_inverted"
+        ],
+        "recommended_ceiling": 15.0
+      },
+      {
+        "invariant_code": "RGPQ_NO_GRID_CODE_OR_ANTI_ISLANDING",
+        "rule_id": "rgpq_e004_renewable_no_grid_code_or_no_anti_islanding_needed",
+        "classification": "fatal",
+        "requirement_refs": [
+          "rgpq_err_no_grid_code_or_anti_islanding"
+        ],
+        "recommended_ceiling": 13.0
+      }
+    ]
+  },
+  "revision_notes": [
+    "신재생에너지(태양광·풍력) 계통연계 전력품질 문제·원인·감시 계측 방법 신규 managed Topic Pack v1"
+  ]
+}

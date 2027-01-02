@@ -1,5 +1,5 @@
 {
-  "version": "sha256-a6dc72b269e2077c64a78996f868e2129422d260b3d2bf38df3b2d9580d13d11-generated-topic-pack-logic-check-profiles",
+  "version": "sha256-f4a8c871a273c40f72075000cef9ffc8c9b5e7aef7c9ddcb4e063dfc3057e0d2-generated-topic-pack-logic-check-profiles",
   "description": "Generated LLM logic verifier profile bank from topic_packs. Do not edit manually.",
   "schema_version": "generated.logic_check_profiles.v1",
   "subject": "industrial_instrumentation_control",
@@ -27534,6 +27534,52 @@
       "false_positive_cautions": [
         "'PMC는 PMS의 오기이다' 또는 '셀 전압만으로는 부족하다'처럼 오개념을 교정·부정하는 표현을 오류로 판정하지 않는다.",
         "PMSG가 기어리스에 유리할 수 있다고 조건부 서술한 문장을 REP-E004 오류로 오판하지 않는다."
+      ]
+    },
+    {
+      "topic_id": "renewable_grid_connection_power_quality_monitoring_measurement",
+      "enabled": true,
+      "focus": [
+        "태양광·풍력 간헐성, 역조류 전압 상승(ΔV≈(PR+QX)/V), 플리커(Pst/Plt), 저관성 주파수 변동(60±0.2 Hz 협소 정상 대역)",
+        "인버터 고조파·상호고조파·직류분 유입·공진, 3상 전압 불평형(V2/V1), 단독운전 방지 및 FRT/LVRT·무효전력 제어",
+        "PCC 계측 항목(True RMS/Urms(1/2)·THD/TDD 분모 구분·Pst/Plt·V2/V1·P/Q/PF·직류분), 광대역 센서·동기 샘플링·IEC 61000-4-30/4-7/4-15, SCR·R/X 평가 및 대책 환류"
+      ],
+      "fatal_conditions": [
+        {
+          "id": "rgpq_e001_grid_frequency_tolerance_overwide",
+          "description": "주파수 유지 범위 오류(RGPQ-E001): 상용 60/50 Hz 전력계통의 정상 주파수 허용 범위를 ±5% 또는 ±10%(예: 60Hz±10%)로 잘못 기술한다.",
+          "severity": "major",
+          "recommended_ceiling": 15
+        },
+        {
+          "id": "rgpq_e002_power_grid_rf_impedance_reflection_conflation",
+          "description": "계통 임피던스 혼동(RGPQ-E002): 60/50 Hz 신재생 계통연계 전력품질을 고주파 전송선로 반사계수 Γ=(ZL-Z0)/(ZL+Z0) 특성임피던스 정합 문제로 기술한다.",
+          "severity": "major",
+          "recommended_ceiling": 15
+        },
+        {
+          "id": "rgpq_e003_tdd_thd_denominator_or_definition_inverted",
+          "description": "THD/TDD 정의 역전(RGPQ-E003): TDD와 THD의 분모(최대수요부하전류 IL vs 순간 기본파)를 반대로 기술하거나 경부하에서 TDD가 과대평가된다고 서술한다.",
+          "severity": "major",
+          "recommended_ceiling": 15
+        },
+        {
+          "id": "rgpq_e004_renewable_no_grid_code_or_no_anti_islanding_needed",
+          "description": "안전·보호 치명 오류(RGPQ-E004): 단독운전 방지 보호나 그리드 코드·계통 동기화 없이 정전 계통을 가압해도 안전하다고 단정한다.",
+          "severity": "fatal",
+          "recommended_ceiling": 13
+        }
+      ],
+      "safe_conditions": [
+        "상용 계통 정상 주파수 범위를 60±0.2 Hz 등 좁은 그리드 코드 기준으로 설명하고 ±10%는 오답 예시로 부정한다.",
+        "고주파 전송선로 반사계수 정합과 60/50 Hz 전력계통 단락용량(SCR)·선로 임피던스(R/X 비)·고조파 공진 평가를 명확히 구분한다.",
+        "TDD는 최대수요부하전류(IL) 기준, THD는 현재 기본파 기준이라고 구분한다.",
+        "오개념을 인용한 뒤 부정·교정하는 문장은 오류로 판정하지 않는다."
+      ],
+      "false_positive_cautions": [
+        "'반사계수 정합이 아니라 단락용량·R/X 비로 평가한다'처럼 오개념을 교정·대비하는 표현을 RGPQ-E002 오류로 오판하지 않는다.",
+        "'60Hz±10%는 잘못된 범위이다'처럼 부정·교정하는 표현을 RGPQ-E001 오류로 오판하지 않는다.",
+        "고주파 제어/통신 케이블이나 인버터-모터 장거리 케이블 반사파를 전력계통과 구분해 설명한 문장을 RGPQ-E002 오류로 오판하지 않는다."
       ]
     },
     {

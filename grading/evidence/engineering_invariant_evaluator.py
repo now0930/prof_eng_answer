@@ -146,20 +146,25 @@ def evaluate_engineering_invariants(
                     normalized, matches[0].end()
                 ):
                     continue
-                if rule["code"].startswith("IMHE_"):
+                if rule["code"].startswith(("IMHE_", "RGPQ_")):
+                    _guard_src = source
+                    _guard_norm = normalized
+                    if rule["code"] == "RGPQ_POWER_GRID_RF_IMPEDANCE_REFLECTION_CONFLATION":
+                        _guard_src = re.sub(r"일치하지\s*않(?:으면|는다면|을\s*때)", "불일치시", _guard_src)
+                        _guard_norm = re.sub(r"일치하지\s*않(?:으면|는다면|을\s*때)", "불일치시", _guard_norm)
                     if re.search(
                         r'["“”「」『』\'`]|오해|오개념|혼동|'
                         r"잘못된\s*(?:주장|예|표현)|틀린\s*(?:주장|예|표현)|"
                         r"볼\s*수\s*없|아니(?:다|며|라|고|므로|ㄴ|ㅁ)|"
                         r"않(?:는다|고|으며|아야|음|은)",
-                        source,
+                        _guard_src,
                         re.I,
                     ) or re.search(
                         r'["“”「」『』\'`]|오해|오개념|혼동|'
                         r"잘못된\s*(?:주장|예|표현)|틀린\s*(?:주장|예|표현)|"
                         r"볼\s*수\s*없|아니(?:다|며|라|고|므로|ㄴ|ㅁ)|"
                         r"않(?:는다|고|으며|아야|음|은)",
-                        normalized,
+                        _guard_norm,
                         re.I,
                     ):
                         continue
@@ -169,6 +174,16 @@ def evaluate_engineering_invariants(
                         r"계통(?:으로)?\s*(?:유출|전파|방출)[^.,;\n]{0,14}(?:억제|저감|방지)",
                         normalized,
                         re.I,
+                    ):
+                        continue
+                    if (
+                        rule["code"] == "RGPQ_POWER_GRID_RF_IMPEDANCE_REFLECTION_CONFLATION"
+                        and re.search(
+                            r"(?:단락\s*용량|(?<![a-z])scr(?![a-z])|r\s*/\s*x|고조파\s*임피던스)[^.,;\n]{0,20}(?:로|으로)?\s*(?:평가|검토|해석|판단)|"
+                            r"고주파\s*(?:전송|신호)\s*선로[^.,;\n]{0,20}(?:와|과)\s*(?:구분|다르)",
+                            normalized,
+                            re.I,
+                        )
                     ):
                         continue
                 # Cable metal screens may be designed and qualified as protective
