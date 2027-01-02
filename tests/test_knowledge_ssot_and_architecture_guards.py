@@ -74,7 +74,7 @@ def test_master_topic_packs_title_ko_matches_canonical_topic_packs() -> None:
 
 def test_all_123_topic_sheets_are_synced_with_canonical_fact_anchors() -> None:
     checked, drifted = check_topic_sheets(ROOT)
-    assert checked == 123
+    assert checked == 124
     assert not drifted, f"Run python3 -B scripts/sync_topic_sheets.py --write; drifted: {drifted}"
 
     missing: list[str] = []

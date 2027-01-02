@@ -27,7 +27,7 @@ def test_check_ops_readiness_json_contract_passes() -> None:
 
     inv = payload["inventory"]
     assert inv["parity_ok"] is True
-    assert inv["topic_pack_count"] == inv["master_pack_count"] == inv["generated_pack_count"] == 123
+    assert inv["topic_pack_count"] == inv["master_pack_count"] == inv["generated_pack_count"] == 124
 
     det = payload["deterministic_checks"]
     assert det["greedy_dotstar_count"] == 0

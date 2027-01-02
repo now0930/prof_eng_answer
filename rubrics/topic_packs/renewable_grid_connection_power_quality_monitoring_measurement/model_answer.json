@@ -1,0 +1,120 @@
+{
+  "schema_version": "topic_pack.model_answer.v1",
+  "topic_id": "renewable_grid_connection_power_quality_monitoring_measurement",
+  "title_ko": "신재생에너지(태양광·풍력) 계통연계 전력품질 문제, 발생 원인 및 감시·계측 방법",
+  "question_type": "DIAGNOSIS_ACTION",
+  "expected_question_patterns": [
+    {
+      "pattern": "태양광, 풍력 발전 설비 전력계통 연계 시 발생하는 전력품질 문제 종류, 발생 원인을 설명하고 전력품질 감시를 위한 주요 계측 항목 및 측정 방법을 제시하시오.",
+      "required_anchor_ids": [
+        "rgpq_01_voltage_variation_reverse_power_flow_and_flicker",
+        "rgpq_02_frequency_variation_low_inertia_and_grid_code_limits",
+        "rgpq_03_inverter_harmonics_interharmonics_dc_injection_and_resonance",
+        "rgpq_04_voltage_unbalance_and_grid_protection_islanding_frt",
+        "rgpq_05_pq_monitoring_parameters_rms_thd_tdd_flicker_unbalance_power",
+        "rgpq_06_pq_measurement_methods_sensors_fft_window_sync_standards",
+        "rgpq_07_grid_impedance_vs_rf_reflection_and_pcc_monitoring_mitigation"
+      ]
+    },
+    {
+      "pattern": "신재생에너지(태양광·풍력) 분산형전원의 전력계통 연계 시 발생하는 전력품질 문제, 발생 원인 및 전력품질 감시 계측 항목과 측정 방법을 설명하시오.",
+      "required_anchor_ids": [
+        "rgpq_01_voltage_variation_reverse_power_flow_and_flicker",
+        "rgpq_02_frequency_variation_low_inertia_and_grid_code_limits",
+        "rgpq_03_inverter_harmonics_interharmonics_dc_injection_and_resonance",
+        "rgpq_04_voltage_unbalance_and_grid_protection_islanding_frt",
+        "rgpq_05_pq_monitoring_parameters_rms_thd_tdd_flicker_unbalance_power",
+        "rgpq_06_pq_measurement_methods_sensors_fft_window_sync_standards",
+        "rgpq_07_grid_impedance_vs_rf_reflection_and_pcc_monitoring_mitigation"
+      ]
+    },
+    {
+      "pattern": "태양광·풍력 계통연계 시 전압변동, 플리커, 고조파, 주파수 변동 및 전압 불평형 발생 원인과 IEC 61000-4-30 기반 전력품질 계측·감시 방법을 설명하시오.",
+      "required_anchor_ids": [
+        "rgpq_01_voltage_variation_reverse_power_flow_and_flicker",
+        "rgpq_02_frequency_variation_low_inertia_and_grid_code_limits",
+        "rgpq_03_inverter_harmonics_interharmonics_dc_injection_and_resonance",
+        "rgpq_04_voltage_unbalance_and_grid_protection_islanding_frt",
+        "rgpq_05_pq_monitoring_parameters_rms_thd_tdd_flicker_unbalance_power",
+        "rgpq_06_pq_measurement_methods_sensors_fft_window_sync_standards",
+        "rgpq_07_grid_impedance_vs_rf_reflection_and_pcc_monitoring_mitigation"
+      ]
+    }
+  ],
+  "recommended_outline": [
+    {
+      "section": "1. 태양광·풍력 계통연계 특성 및 전압·플리커·주파수 문제",
+      "intent": "일사량·풍속 간헐성, 배전선로 역조류 전압 상승(ΔV≈(PR+QX)/V), 플리커(Pst/Plt), 저관성·RoCoF와 그리드 코드 협소 주파수 유지 범위(60±0.2 Hz 수준)를 제시한다.",
+      "anchor_refs": [
+        "rgpq_01_voltage_variation_reverse_power_flow_and_flicker",
+        "rgpq_02_frequency_variation_low_inertia_and_grid_code_limits"
+      ]
+    },
+    {
+      "section": "2. 고조파·직류유입·전압불평형 및 단독운전·FRT 요건",
+      "intent": "계통연계 인버터 PWM 고조파·상호고조파·직류분 유입·공진, 단상 편중에 따른 3상 불평형(V2/V1), 단독운전 방지 및 FRT/LVRT·Volt-VAR 제어를 설명한다.",
+      "anchor_refs": [
+        "rgpq_03_inverter_harmonics_interharmonics_dc_injection_and_resonance",
+        "rgpq_04_voltage_unbalance_and_grid_protection_islanding_frt"
+      ]
+    },
+    {
+      "section": "3. 전력품질 감시 주요 계측 항목 및 표준 측정 방법",
+      "intent": "True RMS(Urms(1/2)), 주파수, THD/TDD(분모 IL 구분), Pst/Plt, V2/V1, P/Q/PF/직류분과 광대역 PT/CT·로고스키/홀센서·안티앨리어싱·PLL/GPS 동기화·IEC 61000-4-30/4-7/4-15 측정 체인을 정리한다.",
+      "anchor_refs": [
+        "rgpq_05_pq_monitoring_parameters_rms_thd_tdd_flicker_unbalance_power",
+        "rgpq_06_pq_measurement_methods_sensors_fft_window_sync_standards"
+      ]
+    },
+    {
+      "section": "4. 계통 임피던스(SCR·R/X) 관점 검증 및 저감·환류 대책",
+      "intent": "고주파 반사계수 정합과의 차이를 명확히 하고 SCR·R/X 비·고조파 임피던스 평가 및 Volt-VAR/LCL/AHF/STATCOM/ESS·IEEE 519/1547 환류 검증으로 마무리한다.",
+      "anchor_refs": [
+        "rgpq_07_grid_impedance_vs_rf_reflection_and_pcc_monitoring_mitigation"
+      ]
+    }
+  ],
+  "high_score_points": [
+    "배전선로 역조류 전압 상승식(ΔV≈(PR+QX)/V), 플리커(Pst/Plt), IBR 저관성·RoCoF와 좁은 정상 주파수 범위(예: 60±0.2 Hz)를 정확히 설명한다.",
+    "인버터 스위칭 고조파·상호고조파·직류분 유입·공진, 3상 전압 불평형(V2/V1), 단독운전 방지 및 FRT/LVRT 무효전력 지원을 균형 있게 다룬다.",
+    "PCC 계측 항목에서 THD(순간 기본파 기준)와 TDD(최대수요부하전류 IL 기준) 분모 차이를 정확히 구분하고 Urms(1/2)·Pst/Plt·V2/V1·P/Q/PF·직류분을 포함한다.",
+    "광대역 PT/CT·로고스키/홀센서, 안티앨리어싱, PLL/GPS 시간동기 샘플링과 IEC 61000-4-30 Class A·4-7(200 ms FFT)·4-15 표준 측정 방법을 구체화한다.",
+    "60/50 Hz 계통연계는 반사계수 정합이 아닌 SCR·R/X 비·고조파 임피던스로 평가하고 Volt-VAR/AHF/STATCOM/ESS 및 IEEE 519/1547 검증으로 환류한다."
+  ],
+  "common_missing_points": [
+    "상용 계통 주파수 허용 범위를 60 Hz±10% 같은 과도한 범위로 오기한다.",
+    "60/50 Hz 전력계통 임피던스를 고주파 전송선로 반사계수 Γ=(ZL-Z0)/(ZL+Z0) 정합으로 혼동한다.",
+    "TDD와 THD의 분모(최대수요부하전류 IL vs 기본파)를 반대로 기술하거나 플리커·불평형률·직류분 유입을 누락한다.",
+    "IEC 61000-4-30/4-7/4-15 윈도·집계 및 PLL/GPS 동기화, 단독운전 방지·FRT/LVRT를 생략한다."
+  ],
+  "routing_aliases": [
+    "태양광 풍력 전력품질",
+    "신재생 전력품질",
+    "신재생에너지 전력품질",
+    "계통연계 전력품질",
+    "전력계통 연계 전력품질",
+    "전력품질 문제",
+    "전력품질 감시",
+    "전력품질 계측",
+    "전력품질 측정",
+    "전력품질 저하",
+    "전력품질 이상",
+    "IEC 61000-4-30",
+    "IEC 61000-4-7",
+    "IEC 61000-4-15",
+    "IEEE 1159",
+    "renewable grid connection power quality monitoring",
+    "renewable_grid_connection_power_quality_monitoring_measurement"
+  ],
+  "routing_field_points": [
+    "태양광 풍력 역조류 전압상승 플리커 Pst Plt",
+    "저관성 RoCoF 60Hz±0.2Hz 그리드 코드",
+    "고조파 상호고조파 직류유입 공진 전압불평형 V2/V1",
+    "단독운전 방지 FRT LVRT Volt-VAR",
+    "True RMS Urms THD TDD IL P/Q/PF",
+    "PT CT 로고스키 PLL GPS IEC 61000-4-30 4-7 4-15 SCR R/X"
+  ],
+  "revision_notes": [
+    "신재생에너지(태양광·풍력) 계통연계 전력품질 문제·원인·감시 계측 방법 managed Topic Pack v1"
+  ]
+}

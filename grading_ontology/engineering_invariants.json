@@ -196,6 +196,41 @@
         "(?:인버터\\s*)?입력\\s*(?:단|측)[^.,;\\n]{0,28}외부\\s*(?:계통\\s*)?고조파\\s*(?:유입|침투)\\s*(?:방지|차단|억제)",
         "(?:리액터|reactor|lpf|고조파\\s*필터)[^.,;\\n]{0,28}외부\\s*(?:계통\\s*)?고조파\\s*(?:유입|침투)\\s*(?:방지|차단)"
       ]
+    },
+    {
+      "code": "RGPQ_GRID_FREQUENCY_TOLERANCE_OVERWIDE",
+      "owner_topic_id": "renewable_grid_connection_power_quality_monitoring_measurement",
+      "match_patterns": [
+        "(?:60|50)\\s*hz\\s*(?:±|\\+\\s*/\\s*-)\\s*(?:5|10)\\s*%",
+        "주파수[^.,;\\n]{0,28}(?:±|\\+\\s*/\\s*-)\\s*(?:5|10)\\s*%[^.,;\\n]{0,20}(?:유지|허용|범위|기준)"
+      ]
+    },
+    {
+      "code": "RGPQ_POWER_GRID_RF_IMPEDANCE_REFLECTION_CONFLATION",
+      "owner_topic_id": "renewable_grid_connection_power_quality_monitoring_measurement",
+      "match_patterns": [
+        "반사\\s*계수[^.,;\\n]{0,24}\\(\\s*z_?l\\s*[-−]\\s*z_?0\\s*\\)\\s*/\\s*\\(\\s*z_?l\\s*\\+\\s*z_?0\\s*\\)",
+        "(?:계통|선로)[^.,;\\n]{0,24}특성\\s*임피던스[^.,;\\n]{0,28}발전소[^.,;\\n]{0,24}(?:특성\\s*)?임피던스[^.,;\\n]{0,16}(?:같|일치(?!\\s*하지\\s*않)|정합)",
+        "(?:계통|선로|발전소|신재생|태양광|풍력)[^.,;\\n]{0,36}임피던스[^.,;\\n]{0,28}(?:일치하지\\s*않|불일치)[^.,;\\n]{0,24}반사(?:파)?(?:가)?\\s*발생"
+      ]
+    },
+    {
+      "code": "RGPQ_TDD_THD_DENOMINATOR_INVERTED",
+      "owner_topic_id": "renewable_grid_connection_power_quality_monitoring_measurement",
+      "match_patterns": [
+        "(?<![a-z])tdd(?![a-z])(?:(?!(?<![a-z])thd(?![a-z]))[^.,;\\n]){0,24}(?:현재|순간)?\\s*기본파(?:(?!(?<![a-z])thd(?![a-z]))[^.,;\\n]){0,16}(?:분모|기준|대비)",
+        "(?<![a-z])thd(?![a-z])(?:(?!(?<![a-z])tdd(?![a-z]))[^.,;\\n]){0,24}(?:최대\\s*수요|정격\\s*수요|demand)[^.,;\\n]{0,16}전류[^.,;\\n]{0,16}(?:분모|기준|대비)",
+        "경부하[^.,;\\n]{0,24}(?<![a-z])tdd(?![a-z])[^.,;\\n]{0,24}(?:과대\\s*평가|더\\s*크게)"
+      ]
+    },
+    {
+      "code": "RGPQ_NO_GRID_CODE_OR_ANTI_ISLANDING",
+      "owner_topic_id": "renewable_grid_connection_power_quality_monitoring_measurement",
+      "match_patterns": [
+        "단독\\s*운전\\s*(?:방지)?[^.,;\\n]{0,20}(?:불필요|필요\\s*없|생략\\s*가능|없어도\\s*(?:안전|무방|된다))",
+        "(?:그리드\\s*코드|계통\\s*동기화)[^.,;\\n]{0,24}(?:불필요|필요\\s*없|무시해도\\s*(?:안전|무방|된다)|없이도\\s*(?:연계|공급|가압)[^.,;\\n]{0,12}(?:안전|무방|된다))",
+        "정전\\s*시[^.,;\\n]{0,28}(?:태양광|풍력|분산\\s*전원|신재생)[^.,;\\n]{0,24}(?:계속\\s*(?:공급|가압|운전)[^.,;\\n]{0,16}(?:안전|무방|해야))"
+      ]
     }
   ]
 }

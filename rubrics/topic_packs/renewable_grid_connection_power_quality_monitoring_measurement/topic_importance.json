@@ -1,0 +1,17 @@
+{
+  "schema_version": "topic_pack.topic_importance.v1",
+  "topic_id": "renewable_grid_connection_power_quality_monitoring_measurement",
+  "difficulty": "FIELD_APPLICATION",
+  "selection_importance": "HIGH",
+  "question_type": "DIAGNOSIS_ACTION",
+  "high_band_unlock_conditions": [
+    "태양광·풍력 간헐성과 배전선로 역조류(ΔV≈(PR+QX)/V), 플리커(Pst/Plt), 저관성·RoCoF 및 그리드 코드 정상 주파수 범위(60±0.2 Hz 수준)를 정확히 설명한다.",
+    "인버터 PWM 고조파·상호고조파·직류분 유입·공진, 3상 전압 불평형(V2/V1), 단독운전 방지 및 FRT/LVRT·무효전력 지원을 통합 제시한다.",
+    "PCC 계측 항목(Urms(1/2)·주파수·THD vs IL 기준 TDD·Pst/Plt·V2/V1·P/Q/PF·직류분)과 측정 체인(광대역 PT/CT·로고스키/홀센서·안티앨리어싱·PLL/GPS 동기화·IEC 61000-4-30/4-7/4-15)을 구체화한다.",
+    "60/50 Hz 계통 임피던스(SCR·R/X 비·고조파 공진) 평가를 고주파 반사계수 정합과 구분하고 계측 결과의 제어·필터·ESS 환류 및 IEEE 519·IEEE 1547 기준 검증으로 완결한다."
+  ],
+  "note": "A/B/C는 rgpq_01~rgpq_07 Fact와 RGPQ-E001~E004 오답 규칙으로 결정론적 평가하고, D/E는 원인-문제-계측-대책 환류 연계성 및 규격 기반 공학 판단을 정성 평가한다.",
+  "revision_notes": [
+    "신재생에너지(태양광·풍력) 계통연계 전력품질 Topic Pack v1"
+  ]
+}
